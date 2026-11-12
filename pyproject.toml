@@ -7,7 +7,9 @@ authors = [
     { name = "Hart Traveller", email = "24962209+harttraveller@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "cyclopts>=5.4.1",
+]
 
 [project.scripts]
 drosophila = "drosophila.cli.__main__:app"
