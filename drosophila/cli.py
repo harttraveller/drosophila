@@ -2,8 +2,28 @@ from drosophila.util import cli
 
 
 class drosophila:
-    @staticmethod
-    def download(directory: str | None = None, overwrite: bool = False) -> None: ...
+    class data:
+        @staticmethod
+        def download(overwrite: bool = False) -> None:
+            """
+            Download all datasets necessary to simulate the drosophila brain
+            to the local `~/.drosophila` directory.
+
+            Args:
+                overwrite (bool): Whether to overwrite existing files.
+            """
+            from drosophila import data
+
+            data.download(overwrite, show_progress=True)
+
+        @staticmethod
+        def delete() -> None:
+            """
+            Delete all datasets saved in the local cache path.
+            """
+            from drosophila import data
+
+            data.delete(verbose=True)
 
 
 app = cli.build(drosophila)

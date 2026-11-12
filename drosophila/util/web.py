@@ -1,6 +1,7 @@
 import os
 from collections.abc import Iterator
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx2 as httpx
 from tqdm import tqdm
@@ -94,6 +95,13 @@ def _progress_total(response: httpx.Response) -> int | None:
     return int(value) if value.isdigit() else None
 
 
+def _get_desc(url: str) -> str:
+    path = urlsplit(url).path
+    if "/" in path and len(path) > 1:
+        return path.split("/")[-1]
+    return url
+
+
 def _stream(url: str, show_progress: bool, chunk_size: int) -> Iterator[bytes]:
     """
     Stream the resource at the url in chunks, raising on an error status.
@@ -106,6 +114,7 @@ def _stream(url: str, show_progress: bool, chunk_size: int) -> Iterator[bytes]:
             unit="B",
             unit_divisor=1024,
             disable=not show_progress,
+            desc=_get_desc(url),
         ) as bar:
             for chunk in response.iter_bytes(chunk_size):
                 yield chunk

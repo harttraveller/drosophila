@@ -227,7 +227,7 @@ class Walk:
 
     def wheels(self) -> tuple[float, float]:
         """Differential-drive mix: (left, right), each -1 to 1."""
-        clamp = lambda x: max(-1.0, min(1.0, x))  # noqa: E731
+        clamp = lambda x: max(-1.0, min(1.0, x))
         return clamp(self.forward - self.turn), clamp(self.forward + self.turn)
 
 
