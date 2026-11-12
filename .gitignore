@@ -1,3 +1,5 @@
+.local
+
 # uv
 .python-version
 uv.lock
