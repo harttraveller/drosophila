@@ -1,0 +1,14 @@
+[package]
+name = "drosophila"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "drosophila"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29.1", features = ["generate-import-lib"] }
+
+[profile.release]
+strip = "none" # Fix LINKEDIT error when compiling on mac
