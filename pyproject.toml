@@ -8,7 +8,10 @@ authors = [
     { name = "Hart Traveller", email = "24962209+harttraveller@users.noreply.github.com" },
 ]
 requires-python = ">=3.13"
-dependencies = ["cyclopts>=5.4.1"]
+dependencies = [
+    "cyclopts>=5.4.1",
+    "numpy>=2.5.4",
+]
 
 [project.scripts]
 drosophila = "drosophila.cli.__main__:app"
@@ -19,3 +22,9 @@ module-name = "drosophila.rs"
 [build-system]
 requires = ["maturin>=1.12,<2.0"]
 build-backend = "maturin"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "ruff>=0.17.5",
+]
