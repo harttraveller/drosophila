@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-drosophila = "drosophila.cli.__main__:app"
+drosophila = "drosophila.__main__:app"
 
 [tool.maturin]
 module-name = "drosophila.rs"
