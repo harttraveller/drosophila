@@ -9,3 +9,7 @@ Build robotic body for fly, have QR codes stimulate taste sensors.
 ## Meta review
 
 Mine awesome-fly implementations for implementation and research: https://github.com/cobanov/awesome-fly
+
+## GUI
+
+Maybe add an interactive tauri app with a bunch of mini simulations, or tauri UI for evolutionary convergence idea.
