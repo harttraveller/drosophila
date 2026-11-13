@@ -6,10 +6,12 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import urlsplit
 
-from drosophila import user
-from drosophila.util import web
+from python.drosophila import user
+from python.drosophila.util import web
 
-MALE_CNS_BASE_URL = "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/"
+MALE_CNS_BASE_URL = (
+    "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/"
+)
 FLYWIRE_VALIDATION_BASE_URL = "https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/"
 
 
