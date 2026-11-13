@@ -28,8 +28,6 @@ dev = [
     "ruff>=0.17.5",
 ]
 
-[optional-depedencies]
-
 [tool.uv.sources]
 drosophila = {workspace = true}
 
