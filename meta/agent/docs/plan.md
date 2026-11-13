@@ -28,7 +28,7 @@ The first version has four deliverables:
 3. **A simulated fly in a simulated world**, written in Rust so it runs without Python or a window: a body that walks, flies, feeds and escapes; an environment with objects, food, odour, light and other flies; and replay that reproduces a run exactly.
 4. **A desktop app** (Tauri) that shows that simulation, lets you edit the world while it runs, and shows what the brain is doing.
 
-The work is seven phases (section 6). Each ends with something that runs and a test that says whether to go on.
+The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body) and 9 (training) are exploratory and follow it.
 
 Three things you should know before reading further:
 
@@ -64,7 +64,7 @@ Not in the first version:
 - A ROS 2 node or any hardware bridge. The Python API stays ready for robots, but no transport ships.
 - A GPU backend.
 - The female connectome, mating, and the evolutionary search itself.
-- Learning or plasticity. Six projects tried it and none showed improvement through the connectome.
+- Learning or plasticity. Six projects tried it and none showed improvement through the connectome. It is phase 9, and the kernel is built so it stays possible (rule 15).
 - Vision from photoreceptors. It does not work in this model; visual signals are measured by the body and injected at motion and loom detecting cells.
 - Muscle-level control of legs and wings.
 
@@ -78,11 +78,18 @@ Each has my recommendation. I will proceed on the recommendations unless you cha
 |---|---|---|---|---|
 | 1 | Where the simulation loop runs | In Rust: brain, mapping, body and world advance together in one crate. Python and the app are two hosts of it | The search needs many flies with no Python or window in the loop. It also gives one clock, which one project needed before its results stopped depending on display rate | A Python loop with a Rust kernel only. Simpler now, but the body, world and mapping would have to be rewritten for the search |
 | 2 | How detailed the body is | Reduced-order: a kinematic walker with a rule-based leg cycle, and a rigid body with stroke-averaged wing forces in flight | It costs almost nothing per fly, so hundreds are affordable. The detailed alternative is the whole cost of the simulation | The flybody or NeuroMechFly model in MuJoCo. One project runs it at 0.2 times real time per fly, and flight needs 20,000 physics steps per simulated second |
-| 3 | What the app's fly runs by default | The library default is the plain Shiu model. The app's fly uses a named preset that adds a small set of declared parts (gait, flight stabiliser, hunger, and any resting-state fix phase 3 finds necessary), each listed on screen with an off switch | Without them the fly in the app will mostly stand still, which fails your goal of watching it move around. Declaring them keeps the claim honest | Plain model in the app too. Faithful, but likely a fly that only twitches at stimuli |
-| 4 | Repository layout | A Cargo workspace under `crates/`, the app under `app/`, Python tests under `tests/`. The Python module stays `drosophila.rs` | The kernel must build and test without Python, and the app must depend on the simulation without PyO3 | Keep the single crate at the root. Works until the app needs it |
+| 3 | What the app's fly runs by default | The library default is the plain Shiu model. The app's fly uses a named preset that adds a small set of declared parts (gait, flight stabiliser, hunger, and any resting-state fix phase 3 finds necessary), each listed on screen with an off switch | Under the plain model the fly on screen is expected to stand still between stimuli: the model has no source of spontaneous activity, so nothing starts a walk. That fails your goal of watching it move around. Declaring the added parts keeps the claim honest | Plain model in the app too. Faithful, but likely a fly that only twitches at stimuli |
+| 4 | Repository layout | A Cargo workspace with two crates, `drosophila-core` (all the Rust that does the work) and `drosophila-py` (the Python bindings); the app under `app/`; Python tests under `tests/`. The Python module stays `drosophila.rs` | The core must build and test without Python, and the app must depend on it without PyO3 | Keep the single crate at the root. Works until the app needs it |
 | 5 | Step size | 0.1 ms is the reference. 0.5 ms is offered only if phase 3 shows it reproduces the validation numbers | It is a fivefold saving, three MaleCNS projects use it, and none validated it | Fix 0.1 ms and accept the speed |
 | 6 | Early tests of the search premise | Include the first one (an input-output atlas, phase 4) in this version. It also checks the literature mapping. Run two more (planted-mapping recovery and a noise floor) right after phase 4 if you want an early answer | They need only the kernel and the mapping format, take hours, and say whether the search can work before the multi-fly world is built for it | Leave all of it until the search layer |
 | 7 | The prototype | Delete `drosophila/prototype/` when phase 4 passes the same behaviour checks on the real package | Two copies drift | Keep it as a reference |
+
+Decided so far:
+
+- **1, decided 2026-11-13:** the loop runs in Rust, with Python bindings as the user-facing way in. One `drosophila-core` crate holds the computation. The Python bindings depend on it, and the Tauri app depends on it separately and does not need the Python package. Decision 4's layout follows from this.
+- **2, decided 2026-11-13:** both bodies are supported. The first version ships the reduced-order body. An articulated body, with the fine motor control a real fly has, is where the project is heading, and nothing in the first version may foreclose it. It is expected to fail at first; the point is to have something to refine. It may need a different brain model or interface. What this requires now is in section 5 (rules 12 to 14) and the work is phase 8.
+- **7, decided 2026-11-13:** the prototype stays. It was never meant as working code; it is the expected system written down as code. Phase 4 ports its behaviour checks to the real package and leaves `drosophila/prototype/` in place.
+- **3, decided 2026-11-13:** the added parts are parameters. The app offers the plain Shiu model and the preset with declared additions, and each addition can be switched on its own.
 
 ---
 
@@ -108,12 +115,18 @@ A robot takes the place of `body` and `world`: Python supplies channel values an
 
 | Crate | Holds | Depends on |
 |---|---|---|
-| `crates/kernel` | Graph in memory, per-fly state, the step, random numbers, checkpoints, spike counters | nothing outside the standard library |
-| `crates/data` | Reads the Feather and Parquet sources, applies the graph and sign policy, writes and loads the graph file and unit table | `kernel`, an Arrow reader |
-| `crates/harness` | Channel list, mapping format, encoders, decoders, run conditions, warm-up and calibration | `kernel`, `data` |
-| `crates/sim` | Body, world, scenarios, the tick, populations of flies, recording and replay, scores | `harness`, a collision library |
-| `crates/py` | PyO3 bindings, built by maturin as `drosophila.rs` | all of the above |
-| `app/` | Tauri shell and web frontend | `sim` |
+| `crates/drosophila-core` | All the Rust that does the work, as the four modules below | an Arrow reader, a collision library |
+| `crates/drosophila-py` | PyO3 bindings, built by maturin as `drosophila.rs` | `drosophila-core` |
+| `app/` | Tauri shell and web frontend | `drosophila-core` |
+
+Modules inside `drosophila-core`, lowest first. Each uses only the ones above it in this table, so any of them can become its own crate later without untangling.
+
+| Module | Holds |
+|---|---|
+| `kernel` | Graph in memory, per-fly state, the step, random numbers, checkpoints, spike counters. Uses nothing outside the standard library |
+| `data` | Reads the Feather and Parquet sources, applies the graph and sign policy, writes and loads the graph file and unit table |
+| `harness` | Channel list, mapping format, encoders, decoders, run conditions, warm-up and calibration |
+| `sim` | Body, world, scenarios, the tick, populations of flies, recording and replay, scores |
 
 ### Terms
 
@@ -122,6 +135,7 @@ A robot takes the place of `body` and `world`: Python supplies channel values an
 - **Harness**: your word, used here for the data file that connects channels to units. A sense entry is (channel, unit, gain, input kind). An action entry is a decoder: units with weights, a full-scale rate, a time constant, and whether it is a level, a left-right difference or an event. The mapping taken from the literature is one harness file. A random mapping is another file with the same schema.
 - **Tick**: one pass of sense, encode, brain, decode, body, world. Its length is a parameter. Results must not depend on how calls are split into ticks.
 - **Fly-second**: one second of simulated time for one fly. Throughput is fly-seconds per second of wall-clock time.
+- **Reduced-order body**: a body described by a few whole-body quantities (position, heading, speed, where each leg is in its stepping cycle) instead of by every joint and the forces on it. The brain's forward and turn commands set the body's speed and turn rate directly; the legs are then drawn stepping at the rate a real fly's would at that speed. In flight the body is one rigid object pushed by the average force of a wing stroke, not by each of 200 strokes a second. The opposite is an articulated body, where a physics engine solves the forces on about 40 joints every 0.1 ms and walking only happens if the joint commands are right.
 
 ### What is data, not code
 
@@ -162,6 +176,15 @@ Each rule is checked in the phase named.
 | 10 | A graph is a handle, so two datasets can be loaded at once (a male and a female graph in one world, later) | 1, 2 |
 | 11 | Throughput in fly-seconds per wall-second is measured from the first kernel benchmark onward | 2 |
 
+Three more rules keep the articulated body possible (decision 2):
+
+| # | Rule | Phase |
+|---|---|---|
+| 12 | The body is an interface, not a type. The simulation, the harness and the app talk to "a body with these channels", and the reduced-order body is one implementation of it | 5 |
+| 13 | The channel list has the fine-grained channels from the start, even though the reduced body leaves them unconnected: per-leg muscle commands (6 legs by 6 muscle groups, matching the motor neuron pools named by muscle), wing steering muscles, and per-leg joint angle, load and contact going back | 4 |
+| 15 | Weights can differ per fly without copying the graph. Each fly may carry an overlay: a sparse list of edge changes applied on top of the shared read-only graph. This keeps training, and later a search that mutates weights, possible with hundreds of flies | 2 |
+| 14 | The neuron model is replaceable. The harness and the simulation use the brain through a small interface (set input, advance, read spikes or rates), so a model with graded neurons or a rhythm generator can stand in for the Shiu kernel without changes above it | 2, 4 |
+
 ---
 
 ## 6. Phases
@@ -178,6 +201,8 @@ Sizes are relative effort, not time.
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | not started |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
+| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
+| 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 
 ### Phase 0: foundations
 
@@ -189,7 +214,7 @@ Work:
 - Three short tests of unknowns, each a throwaway program with a written answer:
   - **Tauri message throughput.** Binary snapshots at 30 to 60 Hz through Tauri channels against a local WebSocket. No reference project uses Tauri, so there is no evidence.
   - **The eye in Rust.** Cost of casting about 1,800 rays (two eyes) at 100 Hz against a simple scene, and of the motion and loom measurements on the result.
-  - **Collision library.** Whether Rapier's results are identical across thread counts and between macOS and Linux, and whether objects can be added and moved while it runs. One browser project could not add obstacles to a live physics world.
+  - **Collision library.** Whether Rapier's results are identical across thread counts and between macOS and Linux, whether objects can be added and moved while it runs, and whether its articulated joints are stable at a fly's scale (for phase 8). One browser project could not add obstacles to a live physics world.
 
 Done when: every check runs with one command, and the three answers are written into this plan.
 
@@ -219,8 +244,14 @@ Work, in order:
 3. **The dense Rust kernel**: every neuron updated every step. 32-bit state. Integer accumulation of contact counts, scaled once, which makes the result independent of spike order. A delay ring of fired-neuron lists that cannot drop spikes. Kept short and readable: it is the reference, and the version to read first.
 4. **Random numbers**: our own counter-based generator, a pure function of (fly seed, stream, neuron, step). No dependence on draw order, thread count or batch. Also an explicit event-list input, for the Brian2 tests and for replay.
 5. **Many flies**: a population of fly states over one shared graph, one thread per fly, advanced by one call. Per-fly reset, checkpoint to bytes, and copying one warmed-up state into many flies.
+   A fly may also carry a weight overlay (rule 15): edge changes held per fly and applied during delivery. A fly with an empty overlay must give the same state hash as one without the feature.
 6. **The lazy kernel**: skip a neuron while it provably cannot reach threshold and bring it up to date in closed form when input arrives. No platform `exp` at run time. Results must not depend on how calls are split.
 7. **Readout**: spike counts per registered group inside the kernel, and spike events on request, with overflow as an error.
+8. **`drosophila test <seconds>`**: a check that the downloaded data runs as a brain. It builds or loads the graph, runs the kernel for the given number of simulated seconds with input on the sensory neurons, and shows the activity live in the terminal (built with `textual`, already a dependency).
+   - Input: random drive on random sensory neurons by default; `--stimulus <name>` for a named one such as `sugar`, so a known response (MN9) can be watched.
+   - Display: firing-rate bars per region and per named population, a scrolling raster for a sample of neurons, spikes per second, the real-time factor.
+   - Output: the spikes of the motor and descending neurons written to a file with the seed, so the run can be repeated.
+   - Exit code is non-zero if the graph fails its checks or the run produces no spikes under drive, so it works as a test without the display too.
 
 Tests:
 
@@ -270,7 +301,8 @@ Work:
 - The harness format and the literature harness for MaleCNS as a file, each entry with its source.
 - The runtime in Rust: encode, advance, decode in one call per tick. Inputs from several senses add. Stateful decoders (level, left-right difference with baseline and silence gate, event with refractory period and veto, switch with hysteresis). The ten run conditions. Warm-up, calibration, reset, checkpoint, record and replay.
 - The Python package: move the prototype's `Fly`, slots, decorators, pacing and wiring onto the runtime. Function-valued encoders and decoders stay available for robots. `ScriptedBrain` stays for tests.
-- Port the prototype's 59 behaviour checks to `tests/`, then delete the prototype (decision 7).
+- Port the prototype's 59 behaviour checks to `tests/`. The prototype stays (decision 7).
+- **Graph research round trip**, as an optional extra (`rustworkx` is not a default dependency): `to_rustworkx()` exports the brain as a directed graph with contact counts on the edges and annotations on the nodes, for path, reachability and centrality queries. An edited graph is built back into a graph file, hashed as a derived graph, and simulated. The kernel keeps its own layout. Record the export's memory and build time in `benchmarks.md`.
 
 Experiments, all open loop, each against blank input, crossed sides and a shuffled graph:
 
@@ -358,6 +390,34 @@ Done when: you can open a scenario, watch the fly, add and move food, a light, a
 - A notices file: data licences (MaleCNS is CC BY; FlyWire is stated as CC BY-NC by several projects and must be checked at the source before anything derived from it is redistributed), the fly mesh, and the eye column table, which has no stated licence.
 - Final `fidelity.md` and `benchmarks.md`.
 - A README covering install, the first run and what the fly does and does not do. You said you intend to write the docs yourself, so this is a draft for you to replace.
+
+### Phase 8: articulated body
+
+Exploratory, and expected to fail at first. The aim is a body with the fine motor control a real fly has, as a second implementation of the body interface, so that there is something to refine.
+
+Starting facts:
+
+- MaleCNS has 381 leg motor neurons whose types are muscle names, and 67 wing motor neurons. Those are the fly's actual degrees of control, and far fewer than "every joint".
+- The Shiu model is the obstacle, not our code. It makes every neuron a spiking cell with one set of constants. The nerve cord circuits that produce stepping rely on non-spiking neurons, rhythm generation and feedback from the legs, none of which it has. Two projects drove legs from its motor neurons and the fly fell over; one drove wings and found the motor neurons do not distinguish flight from standing.
+- So this phase is as much about the brain model as the body. Rule 14 exists for it.
+
+Work, in rough order:
+
+1. Choose the physics: Rapier's articulated joints, or MuJoCo with the flybody or NeuroMechFly model. Phase 0's collision test looks at Rapier's joints for this reason.
+2. A leg model at the grain of the motor pools: six muscle groups per leg, joint angles, load and contact fed back through the proprioceptive and touch units.
+3. Read the motor units directly and record what the unmodified model does. This is the baseline to improve on.
+4. Then iterate on the brain side, each change declared: graded transmission for cord interneurons, a rhythm source, calibrated feedback gains. Compare each against the gait the reduced body produces and against real stepping data.
+
+There is no "done when". After each iteration, record in `fidelity.md` what the fly can do with the articulated body and which additions it took.
+
+### Phase 9: training
+
+After the first version. A pipeline that modifies connections, in two forms:
+
+- **Offline**: produce a changed graph file and simulate it. This reuses the derived-graph mechanism from the controls and the round trip in phase 4.
+- **Online**: weights change while the fly runs, through the per-fly overlay (rule 15) and a learning rule in the kernel.
+
+Start with the mushroom body, where a real fly's associative learning happens and the synapses involved can be identified in MaleCNS. Every result is compared with the same training on a shuffled graph. Six reference projects tried plasticity and none showed behaviour improving through it, so this is exploratory and has no "done when".
 
 ---
 

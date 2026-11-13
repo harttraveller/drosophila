@@ -21,3 +21,7 @@ Create a training pipeline for the fly that actually modifies connections.
 ## rustworkx?
 
 Maybe could integrate rustworkx in a way that allows you to load the brain as a graph, and then do graph operations on it for research purposes, or to edit neurons and observe behavior?
+
+## Test CLI
+
+- start process in CLI, apply random inputs, view random outputs, TUI visualization with textual

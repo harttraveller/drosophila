@@ -33,3 +33,11 @@ Move the prototype to a first, full working version: a Rust kernel, the Python f
 - `research-and-design.md` is still uncorrected; the plan schedules that in phase 0.
 - The research reports quote other projects' own figures. Only the claims marked as read in source or computed from data were checked.
 - Nothing in the reference repositories was run.
+
+## Follow-up: decisions and additions from discussion
+
+- Decisions 1, 2, 3 and 7 recorded as decided in section 3 of the plan: one `drosophila-core` crate with Python bindings and the app each depending on it; both a reduced-order and an articulated body supported, reduced first; engineered additions are parameters and the plain model is selectable in the app; the prototype is kept.
+- Added rules 12 to 15 (body as an interface, fine-grained channels from the start, replaceable neuron model, per-fly weight overlay).
+- Added `drosophila test <seconds>` (terminal display with `textual`, random or named stimulus) to phase 2.
+- Added the optional rustworkx round trip to phase 4.
+- Added phase 8 (articulated body) and phase 9 (training), both exploratory.
