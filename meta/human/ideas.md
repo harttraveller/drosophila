@@ -13,3 +13,11 @@ Mine awesome-fly implementations for implementation and research: https://github
 ## GUI
 
 Maybe add an interactive tauri app with a bunch of mini simulations, or tauri UI for evolutionary convergence idea.
+
+## Training
+
+Create a training pipeline for the fly that actually modifies connections.
+
+## rustworkx?
+
+Maybe could integrate rustworkx in a way that allows you to load the brain as a graph, and then do graph operations on it for research purposes, or to edit neurons and observe behavior?
