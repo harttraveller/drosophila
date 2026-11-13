@@ -1,3 +1,4 @@
 - have claude implement rust backend, ui, get working fly simulation running in simulated environment
+- have claude write comprehensive docs
 - reimplement myself mostly as claude did, so I understand, and as a way to get better at rust, write docs, flesh out comprehensive and deep understanding
 - reimplement a second time from scratch, starting from a place where I understand exactly what's going on and can implement it in a way that makes the most sense to me
