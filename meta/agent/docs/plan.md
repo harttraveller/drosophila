@@ -1,0 +1,425 @@
+# Plan: from prototype to a first working version
+
+Written 2026-11-13. This is the living plan: update the status column in section 6 as phases finish, and record changed decisions in section 3.
+
+Sections 1 to 3 are the part to read. Sections 4 to 9 are reference for whoever does the work.
+
+## Contents
+
+1. Summary
+2. What the first version will and will not do
+3. Decisions for you
+4. Architecture
+5. Rules that keep the evolutionary search possible
+6. Phases
+7. Testing, benchmarking and working method
+8. Risks
+9. First steps
+10. Sources
+
+---
+
+## 1. Summary
+
+The first version has four deliverables:
+
+1. **A Rust kernel** that runs the Shiu spiking model on the MaleCNS connectome, tested spike for spike against Brian2 on small networks and against Shiu's published firing rates on the whole network, with measured speed.
+2. **A Python package** built on it: the prototype's `Fly` API running on the real kernel, with the literature mapping of senses and actions to neurons, controls, and recording and replay.
+3. **A simulated fly in a simulated world**, written in Rust so it runs without Python or a window: a body that walks, flies, feeds and escapes; an environment with objects, food, odour, light and other flies; and replay that reproduces a run exactly.
+4. **A desktop app** (Tauri) that shows that simulation, lets you edit the world while it runs, and shows what the brain is doing.
+
+The work is seven phases (section 6). Each ends with something that runs and a test that says whether to go on.
+
+Three things you should know before reading further:
+
+- **The spiking model produces reflexes, not a whole animal.** Across 48 reference projects, the real wiring beats a control only on short pathways: sugar to proboscis extension, a looming object to the escape neuron, visual rotation to turning, leg touch. Nothing in the model generates a walking rhythm, and wing motor neurons fire the same on the ground as in flight. So the simulated fly's gait and flight stabilisation have to be supplied by the body and labelled as engineered. Section 2 says which behaviours come from where.
+- **Speed is unproven.** No CPU kernel in the references runs MaleCNS in real time at the model's 0.1 ms step; the nearest reaches 0.2 to 0.66 times real time. A kernel at real time on your M2 Max looks plausible by arithmetic but has not been shown. The app is designed to run in slow motion if it has to. Phase 2 measures this before anything is built on top.
+- **The evolutionary search shapes the architecture now.** It needs hundreds of flies running at once with no Python and no window in the loop, and it needs the mapping from body to neurons to be a data file. That is why the simulation loop is in Rust and both Python and the app sit on top of it (section 4). The research also found direct evidence against the search's premise as stated; section 8 covers it and proposes cheap experiments that test the premise before much is spent on it.
+
+---
+
+## 2. What the first version will and will not do
+
+"Realistic" in this version means realistic at the level of the body: real mass, speeds, gait timing, eye geometry and sensor placement. It does not mean muscles and joints driven by motor neurons. Two projects tried that and both failed; in the one that measured it, the fly stood upright 3% of the time.
+
+What to expect from the fly in the app:
+
+| Behaviour | Where it comes from | Confidence it will work |
+|---|---|---|
+| Extends its proboscis and feeds on sugar; rejects bitter | Connectome pathway (sugar neurons to MN9). Reproduced by Shiu and three projects against controls | High |
+| Takes off when an object looms | Connectome pathway (LPLC2 and LC4 to the Giant Fiber). The loom measurement and jump direction are engineered | High for the trigger |
+| Turns with visual rotation | Connectome pathway (HS cells to DNa02). The motion measurement is engineered | Medium |
+| Reacts to touch on a leg | Connectome pathway. Survived a crossed-wiring control in one project | Medium |
+| Leg rhythm and coordination | Engineered gait generator, driven by forward and turn commands read from descending neurons | Engineered |
+| Staying airborne and upright | Engineered flight model and stabiliser | Engineered |
+| Hunger | A number kept by the body, coupled to the brain through a declared gain | Engineered |
+| Deciding to walk forward | Unknown. No project found a dependable forward signal in the unmodified model | Low |
+| Steering in flight | Unknown. No project has it from the connectome | Low |
+| Finding food by smell, courtship, reacting to other flies | Unknown. The world supplies the signals; whether behaviour follows is an open result | Low |
+
+Everything in the "engineered" rows is declared in the code, listed on screen in the app and can be switched off.
+
+Not in the first version:
+
+- A ROS 2 node or any hardware bridge. The Python API stays ready for robots, but no transport ships.
+- A GPU backend.
+- The female connectome, mating, and the evolutionary search itself.
+- Learning or plasticity. Six projects tried it and none showed improvement through the connectome.
+- Vision from photoreceptors. It does not work in this model; visual signals are measured by the body and injected at motion and loom detecting cells.
+- Muscle-level control of legs and wings.
+
+---
+
+## 3. Decisions for you
+
+Each has my recommendation. I will proceed on the recommendations unless you change them. Decisions 1 to 3 are the ones that are expensive to reverse.
+
+| # | Decision | Recommendation | Why | The alternative |
+|---|---|---|---|---|
+| 1 | Where the simulation loop runs | In Rust: brain, mapping, body and world advance together in one crate. Python and the app are two hosts of it | The search needs many flies with no Python or window in the loop. It also gives one clock, which one project needed before its results stopped depending on display rate | A Python loop with a Rust kernel only. Simpler now, but the body, world and mapping would have to be rewritten for the search |
+| 2 | How detailed the body is | Reduced-order: a kinematic walker with a rule-based leg cycle, and a rigid body with stroke-averaged wing forces in flight | It costs almost nothing per fly, so hundreds are affordable. The detailed alternative is the whole cost of the simulation | The flybody or NeuroMechFly model in MuJoCo. One project runs it at 0.2 times real time per fly, and flight needs 20,000 physics steps per simulated second |
+| 3 | What the app's fly runs by default | The library default is the plain Shiu model. The app's fly uses a named preset that adds a small set of declared parts (gait, flight stabiliser, hunger, and any resting-state fix phase 3 finds necessary), each listed on screen with an off switch | Without them the fly in the app will mostly stand still, which fails your goal of watching it move around. Declaring them keeps the claim honest | Plain model in the app too. Faithful, but likely a fly that only twitches at stimuli |
+| 4 | Repository layout | A Cargo workspace under `crates/`, the app under `app/`, Python tests under `tests/`. The Python module stays `drosophila.rs` | The kernel must build and test without Python, and the app must depend on the simulation without PyO3 | Keep the single crate at the root. Works until the app needs it |
+| 5 | Step size | 0.1 ms is the reference. 0.5 ms is offered only if phase 3 shows it reproduces the validation numbers | It is a fivefold saving, three MaleCNS projects use it, and none validated it | Fix 0.1 ms and accept the speed |
+| 6 | Early tests of the search premise | Include the first one (an input-output atlas, phase 4) in this version. It also checks the literature mapping. Run two more (planted-mapping recovery and a noise floor) right after phase 4 if you want an early answer | They need only the kernel and the mapping format, take hours, and say whether the search can work before the multi-fly world is built for it | Leave all of it until the search layer |
+| 7 | The prototype | Delete `drosophila/prototype/` when phase 4 passes the same behaviour checks on the real package | Two copies drift | Keep it as a reference |
+
+---
+
+## 4. Architecture
+
+```
+        Python package                    Desktop app (Tauri)
+   robots, scripts, experiments          view, edit, inspect
+              │                                   │
+              └─────────────────┬─────────────────┘
+                                ▼
+  sim       flies and world advanced together; recording, replay, scores
+  ├ world   arena, objects, food, odour, light, wind, other flies
+  └ body    the simulated fly: sensor channels out, actuator channels in
+  harness   channels to neurons and back; a data file
+  kernel    the spiking network; many flies on one shared graph
+  data      source files to a graph file and a unit table
+```
+
+A robot takes the place of `body` and `world`: Python supplies channel values and receives actuator values. The simulated fly is one more device that speaks the same channels.
+
+### Crates
+
+| Crate | Holds | Depends on |
+|---|---|---|
+| `crates/kernel` | Graph in memory, per-fly state, the step, random numbers, checkpoints, spike counters | nothing outside the standard library |
+| `crates/data` | Reads the Feather and Parquet sources, applies the graph and sign policy, writes and loads the graph file and unit table | `kernel`, an Arrow reader |
+| `crates/harness` | Channel list, mapping format, encoders, decoders, run conditions, warm-up and calibration | `kernel`, `data` |
+| `crates/sim` | Body, world, scenarios, the tick, populations of flies, recording and replay, scores | `harness`, a collision library |
+| `crates/py` | PyO3 bindings, built by maturin as `drosophila.rs` | all of the above |
+| `app/` | Tauri shell and web frontend | `sim` |
+
+### Terms
+
+- **Channel**: one named, typed signal of a body, with a unit and a range. `loom_expansion` (per eye, rad/s) is a sensor channel; `walk_turn` (-1 to 1) is an actuator channel. The list is fixed and each channel has a stable index.
+- **Unit**: a named group of input or output neurons, by default one cell type on one side. MaleCNS has 743 sensory units, 367 motor units and 951 descending units at that grain.
+- **Harness**: your word, used here for the data file that connects channels to units. A sense entry is (channel, unit, gain, input kind). An action entry is a decoder: units with weights, a full-scale rate, a time constant, and whether it is a level, a left-right difference or an event. The mapping taken from the literature is one harness file. A random mapping is another file with the same schema.
+- **Tick**: one pass of sense, encode, brain, decode, body, world. Its length is a parameter. Results must not depend on how calls are split into ticks.
+- **Fly-second**: one second of simulated time for one fly. Throughput is fly-seconds per second of wall-clock time.
+
+### What is data, not code
+
+| File | Contents | Identified by |
+|---|---|---|
+| Graph file | Neurons, edges as signed contact counts, body IDs | Hash of the source files and the build policy |
+| Unit table | Units with selectors, enforced counts, side, class, cross-dataset type links, dimorphism flags | Annotation version |
+| Channel list | Every sensor and actuator channel with shape, unit and range | Version number |
+| Harness | Sense and action entries, each with its provenance (literature, hand-set, evolved) | Content hash |
+| Scenario | Arena, objects, flies, seed, enabled engineered parts, score terms | Content hash and task version |
+| Recording | Seed, the hashes above, the code version, then every input by tick, with a state hash every N ticks | |
+
+Every result a run produces carries these hashes and its run condition.
+
+### One rule for features
+
+Measuring something from the world (how fast an object grows on the retina, how much sugar a leg touches) belongs to the body and is the same for every fly. Connecting that measurement to neurons belongs to the harness and is linear: a gain into a unit. This keeps the harness a sparse table that can be compared, mutated and searched, and keeps the hand-built measurement code out of the thing being evolved.
+
+Python users can still write an encoder or decoder as a function for a robot. Those run between ticks through the brain handle and are marked as not searchable.
+
+---
+
+## 5. Rules that keep the evolutionary search possible
+
+Each rule is checked in the phase named.
+
+| # | Rule | Phase |
+|---|---|---|
+| 1 | The loop runs with no Python and no window in it | 4, 5 |
+| 2 | The harness is data; the literature mapping and a random one share a schema; entries name units, never body IDs | 4 |
+| 3 | The body has a fixed, enumerated channel list with stable indices, and offers more channels than the literature uses | 4, 5 |
+| 4 | Supplied machinery (gait, flight stabiliser, hunger) is identical for every fly, declared, and can be switched off | 5 |
+| 5 | Many flies share one read-only graph; each has private state and its own thread | 2 |
+| 6 | A fly's random numbers depend on its own seed only, not on thread count or on which other flies are running | 2 |
+| 7 | Results are bit-identical on a CPU for a seed; a warmed-up brain can be checkpointed and copied into many flies | 2 |
+| 8 | Controls (shuffled graph, crossed sides, blank input and the rest) are run conditions available on any fly in a batch | 4 |
+| 9 | Scenarios are data, seeded, and report each score term separately beside fixed baselines | 5 |
+| 10 | A graph is a handle, so two datasets can be loaded at once (a male and a female graph in one world, later) | 1, 2 |
+| 11 | Throughput in fly-seconds per wall-second is measured from the first kernel benchmark onward | 2 |
+
+---
+
+## 6. Phases
+
+Sizes are relative effort, not time.
+
+| # | Phase | Delivers | Needs | Size | Status |
+|---|---|---|---|---|---|
+| 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | not started |
+| 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | not started |
+| 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | not started |
+| 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | not started |
+| 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | not started |
+| 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | not started |
+| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started |
+| 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
+
+### Phase 0: foundations
+
+Work:
+
+- Convert to a Cargo workspace; keep `maturin develop` working with the module name `drosophila.rs`.
+- Add `pytest`, a `tests/` directory and one command that runs every check (Rust tests, Python tests, pyright, ruff, clippy, rustfmt).
+- Correct `research-and-design.md` where the review found it wrong (review section 3), so later work does not copy the errors.
+- Three short tests of unknowns, each a throwaway program with a written answer:
+  - **Tauri message throughput.** Binary snapshots at 30 to 60 Hz through Tauri channels against a local WebSocket. No reference project uses Tauri, so there is no evidence.
+  - **The eye in Rust.** Cost of casting about 1,800 rays (two eyes) at 100 Hz against a simple scene, and of the motion and loom measurements on the result.
+  - **Collision library.** Whether Rapier's results are identical across thread counts and between macOS and Linux, and whether objects can be added and moved while it runs. One browser project could not add obstacles to a live physics world.
+
+Done when: every check runs with one command, and the three answers are written into this plan.
+
+### Phase 1: data
+
+Work:
+
+- Build the MaleCNS graph: the 166,700 neurons with a superclass, 25.6 million edges, stored by source neuron with targets sorted, as 32-bit targets and signed 16-bit contact counts (the largest count is 2,591; about 154 MB).
+- Graph and sign policy as named, recorded choices (which neurons, minimum contacts, sign per transmitter including zero). A manifest records how many neurons and edges each choice removed.
+- Graph file: versioned header, aligned sections that can be memory-mapped, a hash per section, checks on load.
+- Unit table: every sensory, motor, descending and ascending unit with its selector and enforced count, plus the columns the search will want later (`dimorphism`, `fruDsx`, `flywireType`, `mancType`, entry and exit nerve).
+- The same for FlyWire in Shiu's format, for validation only. Add the v630 files, because Shiu's published result files are for v630. This is where the backlog item "make the FlyWire files opt-in" gets done.
+- A verifier that rebuilds the counts from the raw tables through separate code.
+
+Tests: neuron, edge and contact totals match the known figures; every population in the prototype resolves to its recorded count; the build is byte-identical when repeated; a corrupted file is refused.
+
+Done when: `drosophila data build` produces both graph files and the verifier passes.
+
+### Phase 2: kernel
+
+This is the fidelity core. The step order is settled by three projects that tested against Brian2: exact update of voltage and synaptic variable, strict threshold, delivery of delayed spikes with input to refractory neurons dropped, external input with the same rule, then reset.
+
+Work, in order:
+
+1. **An oracle in Python**: about 80 lines of NumPy in 64-bit floats, written for clarity. Every later kernel is compared with it.
+2. **Golden files from Brian2**, generated once by our own short scripts and checked in: six two- or three-neuron cases (rest, delay and refractory boundary, mixed-sign convergence, silencing, input erased by a reset), a four-neuron network with a self-connection run at two call lengths, random 20-neuron networks over three seeds, and one connected piece of the real graph of 800 to 2,000 neurons. This also settles whether refractory input is dropped or held on our own evidence.
+3. **The dense Rust kernel**: every neuron updated every step. 32-bit state. Integer accumulation of contact counts, scaled once, which makes the result independent of spike order. A delay ring of fired-neuron lists that cannot drop spikes. Kept short and readable: it is the reference, and the version to read first.
+4. **Random numbers**: our own counter-based generator, a pure function of (fly seed, stream, neuron, step). No dependence on draw order, thread count or batch. Also an explicit event-list input, for the Brian2 tests and for replay.
+5. **Many flies**: a population of fly states over one shared graph, one thread per fly, advanced by one call. Per-fly reset, checkpoint to bytes, and copying one warmed-up state into many flies.
+6. **The lazy kernel**: skip a neuron while it provably cannot reach threshold and bring it up to date in closed form when input arrives. No platform `exp` at run time. Results must not depend on how calls are split.
+7. **Readout**: spike counts per registered group inside the kernel, and spike events on request, with overflow as an error.
+
+Tests:
+
+- Oracle equals Brian2 spike for spike on every golden file. Rust dense kernel equals the oracle in per-neuron counts.
+- Lazy against dense on small graphs with changing input.
+- The same seed gives the same state hash at 1, 2 and 12 threads, for any set of companion flies, for any split of calls, and after checkpoint, perturb, restore, replay.
+- Recording on or off does not change the result. A silenced neuron still fires but delivers nothing.
+- A golden state hash for one fixed run, with an assertion that the run actually exercises firing, inhibition, refractory hits and waking.
+- Random small graphs: Rust equals oracle (property test).
+
+Benchmarks (each reports spikes and edges delivered per simulated second, wall time per simulated second, and a result hash, so a speed is tied to a result):
+
+- Four fixed conditions on MaleCNS: silent, sparse sugar drive, a hub drive, heavy visual drive.
+- Dense against lazy on each.
+- Fly-seconds per wall-second at 1, 2, 4, 8 and 12 flies.
+- Memory per fly (expected 2 to 3 MB) and for the graph.
+
+Targets on the M2 Max, one fly: at least 1.0 times real time under sparse drive, at least 0.25 under heavy visual drive. These are targets, not promises; no reference project meets the first on MaleCNS at 0.1 ms.
+
+Done when: all tests pass and the benchmark table is in `meta/agent/docs/benchmarks.md`.
+
+If the targets are missed: the options, in order, are the lazy kernel's tuning, the 0.5 ms step if phase 3 allows it, a minimum-contact threshold on the graph, and a GPU backend brought into scope. The app works in slow motion in the meantime.
+
+### Phase 3: model validation
+
+Work:
+
+- Reproduce Shiu on FlyWire. v630: sugar neurons at 100 Hz give MN9 67.0 ± 6.6 Hz with 404 active neurons; at 200 Hz, 93.3 ± 3.2 Hz with 448. v783: sugar with bitter gives MN9 under 1 Hz; LC4 at 200 Hz gives the Giant Fiber about 130 Hz.
+- Compare with one independent MaleCNS figure: 17 right-side sweet neurons at 100 Hz give MN9 53 Hz on the left and 0.2 Hz on the right at 0.275 mV.
+- Answer the open questions by experiment, each with a control:
+  - Does the network settle into self-sustaining activity on MaleCNS, for which stimuli, after how long? Read per region, not only a global count.
+  - Which weight scale, with which contact threshold? Projects disagree fourfold (0.075 to 0.32 mV). Sweep and look for a plateau on two pathways at once.
+  - Which sign for histamine, monoamines and unpredicted neurons, and how many neurons and edges each choice touches.
+  - Is a 0.5 ms step acceptable against 0.1 ms on the numbers above?
+  - Do 32-bit and 64-bit state agree in population statistics over 10 s?
+- A Shiu-compatible entry point (`run_exp`), so the upstream validation runs on our kernel unchanged.
+
+Done when: the FlyWire numbers fall inside Shiu's reported spread, and `meta/agent/docs/fidelity.md` records each answer and the default model preset chosen from them.
+
+If the network runs away at rest on MaleCNS: pick a fix, declare it as an addition with an off switch, and record what it changes. Do not start phase 4 on an unstable resting state.
+
+### Phase 4: harness and Python
+
+Work:
+
+- The channel list: one vocabulary for robots and for the simulated body, about 20 sensor groups and 26 actuator channels (proposed in `plan-research/R2-body-world.md`, section 9b).
+- The harness format and the literature harness for MaleCNS as a file, each entry with its source.
+- The runtime in Rust: encode, advance, decode in one call per tick. Inputs from several senses add. Stateful decoders (level, left-right difference with baseline and silence gate, event with refractory period and veto, switch with hysteresis). The ten run conditions. Warm-up, calibration, reset, checkpoint, record and replay.
+- The Python package: move the prototype's `Fly`, slots, decorators, pacing and wiring onto the runtime. Function-valued encoders and decoders stay available for robots. `ScriptedBrain` stays for tests.
+- Port the prototype's 59 behaviour checks to `tests/`, then delete the prototype (decision 7).
+
+Experiments, all open loop, each against blank input, crossed sides and a shuffled graph:
+
+- Sugar to MN9; looming to the Giant Fiber; HS cells to DNa02; leg touch.
+- The remaining review questions: does any forward signal exist in DNg100, DNg97 or DNp09 under our encoders; does tilt on the gravity cells produce anything except grooming; is the left-right bias in DNa02 explained by unequal cell counts.
+- **The input-output atlas**: pulse each sensory unit and record every motor and descending unit. For each literature pair this gives the rank of the literature input among all inputs to that output. It checks the literature harness, and it is the first measurement the search needs.
+- A 60-second closed loop with the prototype's two-wheel rover, to see what the fly does after the first few seconds.
+
+Benchmarks: Python overhead per tick (target: under 5% of the tick, one call across the boundary per tick, the interpreter lock released while Rust runs).
+
+Done when: the ported checks pass, and at least three of the four short pathways beat all three controls on our kernel.
+
+If fewer than three do: stop and find out why before building the world. Everything after this phase assumes those pathways work.
+
+### Phase 5: body and world
+
+All in Rust, with no window. The body and world parts can be built and tested against a scripted brain while phases 1 to 4 run.
+
+Body:
+
+- **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a published cycle law (stance time falls with speed; swing about 30 ms), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.
+- **In the air**: a rigid body of about 1 mg with stroke-averaged wing force (hover at amplitude 1, capped near 2.2 body weights), yaw torque from the left-right amplitude difference, linear drag, and an engineered roll and pitch stabiliser. Take-off as an impulse; landing on contact.
+- **Other actions**: proboscis extension and ingestion, grooming as scripted programs with a strength, wing extension.
+- **Internal state**: energy, spent by time, walking and flight, restored by feeding. Coupled to the brain only through a declared gain.
+- **Sensors, computed in Rust**: the eye by ray casting with motion, loom and small-target measurements; odour at two antenna points; taste at the legs and proboscis; touch; leg contact and load; airflow; rotation and gravity. Sensors that report the fly's own motion default to off or to a form with the self-generated part removed, because those loops ran away in several projects.
+
+World:
+
+- An arena with static obstacles; surfaces to stand on.
+- Food with sugar, bitter and water content, a finite amount, and an odour source.
+- An odour field with an optional wind-blown plume.
+- A looming threat on a trajectory in simulated time, never wall-clock time.
+- Light: a directional source plus an ambient level.
+- Other flies, each a full body, sensed by sight, smell, contact taste and touch.
+- Objects that can be added, moved and removed at tick boundaries.
+- Scenario files, and scores reported per term (time to feed, escape distance, energy at the end) beside baselines: standing still, an open-loop clock, a random harness, the crossed harness, blank input.
+
+Later within this phase or after it: walking on walls and ceilings, heat and humidity, sound, uneven terrain.
+
+Tests:
+
+- Physical checks: hover holds height at amplitude 1; cruise speed and walking speed fall in the real range; gait frequency matches the cycle law.
+- One run split into different tick lengths gives the same result.
+- Replay from a recording reproduces the state hash at every checkpoint.
+- A run driven through the app's command path equals the same run headless.
+- Each scenario is run over at least 12 seeds, and the same harness twice gives the noise floor for each score.
+
+Benchmarks: body and world cost per fly-second (target: under 5% of the brain's); eye cost; throughput with 1, 12 and 100 flies in one world.
+
+Done when: under the literature harness the fly feeds, escapes and turns with visual rotation in headless scenarios, each beating every baseline by more than the measured noise.
+
+If it does not: the app still ships as a way to watch and probe the brain, and the claims in section 2 are cut to what was shown.
+
+### Phase 6: desktop app
+
+Architecture (traced to evidence in `plan-research/R3-app-ui.md`, section 10):
+
+- The simulation runs on its own thread in the Rust side and owns the clock. The web view never steps it.
+- Two pacing modes over one stepping function: interactive (run as close to real time as possible; when behind, the world slows and the factor is shown; neural steps are never dropped) and lockstep (exactly N ticks on request; used by tests, replay and video export).
+- Commands from the view go into a queue, are applied at tick boundaries, are acknowledged with the tick they took effect, and are written to the recording. Dragging sends a target; the view draws the position the simulation returns.
+- Snapshots to the view are small, binary and versioned, pushed at 30 to 60 Hz: poses, object changes, decoded outputs, per-unit rates, spikes per tick, the real-time factor. Heavy data (spike indices, the eye image, a raster) is sent only while its panel is open. A late snapshot is counted, never fatal.
+- Rendering with three.js on WebGL. With the brain in Rust the view needs no GPU compute. Eleven reference projects use it, including for clouds of 127,000 to 165,000 neurons.
+- The fly model is our own reduced mesh derived from the flybody meshes (Apache-2.0), with a notice file.
+
+Panels, in the order the reference projects found them useful:
+
+1. Transport and clocks: pause, single step, speed, simulated time, real-time factor, compute time per tick.
+2. The 3D world: orbit and follow cameras; tools to place food, odour, light, obstacles and flies; drag to move.
+3. Decoded outputs beside the raw left and right rates of the neurons each one reads, with silence shown as "no signal".
+4. Meters for named populations.
+5. Sensor views: the two eyes, odour, taste.
+6. Engineered parts and run conditions as switches, with a visible tag for whichever layer is driving the body.
+7. The neuron cloud with spike flashes; click to select or stimulate.
+8. A raster for a fixed sample of neurons.
+9. Recording, replay and the event log.
+
+Tests: snapshot layout generated from the Rust definition, with fixtures checked on both sides; the headless-equals-app test from phase 5; a smoke test that opens a scenario, steps and closes.
+
+Done when: you can open a scenario, watch the fly, add and move food, a light, an obstacle and a second fly while it runs, trigger a loom, switch a control on and see the output change, and replay the session exactly.
+
+### Phase 7: release
+
+- Wheels for macOS arm64 and Linux x86-64; the same golden state hash on both in CI.
+- An app bundle for macOS.
+- A notices file: data licences (MaleCNS is CC BY; FlyWire is stated as CC BY-NC by several projects and must be checked at the source before anything derived from it is redistributed), the fly mesh, and the eye column table, which has no stated licence.
+- Final `fidelity.md` and `benchmarks.md`.
+- A README covering install, the first run and what the fly does and does not do. You said you intend to write the docs yourself, so this is a draft for you to replace.
+
+---
+
+## 7. Testing, benchmarking and working method
+
+- **Three levels of fidelity test**, kept separate: the step against Brian2 on small networks (exact), the whole network against published firing rates (statistical), behaviour against controls (statistical, over seeds).
+- **A test threshold is never loosened to make it pass.** A failing fidelity test changes the code or is recorded in `fidelity.md` as a known difference with its size.
+- **Every benchmark figure carries the result hash of the run it timed**, the hardware, the dataset and the condition. One project retracted a 213-fold speed claim that came from extrapolating a short run.
+- **Seeds**: every statistical test fixes its seeds, uses at least 12 for a comparison, and reports the spread.
+- **Two living records** hold results: `meta/agent/docs/fidelity.md` and `meta/agent/docs/benchmarks.md`. No other write-ups unless you ask.
+- **Each phase** starts by checking `meta/agent/directives/`, ends with a worklog entry and an update to the status column here, and stops at its "done when" for you to look before the next begins.
+- **Readability**: your roadmap has you reimplementing this to learn it. The dense kernel and the oracle are kept short and plain for that reason, and speed work goes in the lazy kernel beside them.
+
+---
+
+## 8. Risks
+
+| Risk | Evidence | What the plan does |
+|---|---|---|
+| The kernel is slower than real time | Best comparable CPU kernel: 0.2 to 0.66 times real time on MaleCNS | Measured in phase 2, before anything depends on it. The app shows slow motion and the factor. Four fallbacks are listed in phase 2 |
+| The model shows little beyond reflexes | No project shows the real wiring beating a control on a task longer than a short pathway | Section 2 sets the expectation. Phase 4 has a stop point before the world and app are built on it |
+| Engineered layers end up doing the work | In one project a graph-only score was 0.12 against 0.62 with its helpers | Every such layer is declared, shown in the app and switchable. Scenario scores are always reported beside baselines |
+| The MaleCNS weight scale is wrong | Fourfold disagreement between projects; MaleCNS has 1.9 times the input contacts per neuron of the graph the value was fitted on | Phase 3 sweeps it against two pathways with controls |
+| Tauri or the eye in Rust costs more than expected | No evidence in any reference project | The three short tests in phase 0 |
+| Licences | FlyWire stated as non-commercial; eye column table unlicensed; Nern eye maps GPL | Ship MaleCNS only; FlyWire stays a validation download; check the column table before using it |
+| The plan is large | | Each phase ends in something that runs. Phases 0 to 4 are a complete Python toolkit without the world or the app |
+
+### The evolutionary search
+
+You asked for design compatibility, not an assessment, but the research turned up evidence you should have before the search is built:
+
+- **Nobody has searched over an input mapping.** The nearest attempt searched an output mapping (1,314 descending rates to two walking commands) with 64 flies for 40 generations. It learned nothing: 19 ± 101 against 37 ± 138 for standing still.
+- **Many mappings may be equally fit.** Readouts chosen by how strongly they respond differ from the literature's. A fitted readout on a scrambled graph beat the real one fourfold in one project. If any strong path from a sensor to an output is a solution, the search can converge on the model's strongest paths and not the fly's.
+- **The literature mapping may not be the fittest in our simulator.** The premise needs it to sit near a fitness peak. On whole-animal scores so far, shuffled wiring is not worse: survival of 164.9 shuffled against 154.8 intact in one project.
+- **Fitness is noisy.** A change known to do nothing moved one project's score by 0.10 on a 0 to 1 scale.
+- **Throughput.** A modest search is about 1.5 million fly-seconds. That is 43 hours at 10 fly-seconds per wall-second and 89 days at 0.2. On one 12-core machine at the model's full step we should expect the low end.
+- **Mating.** Almost no sensory or motor neuron is annotated as dimorphic. The male data has 1,258 male-specific neurons that could be removed, but no female receptivity circuit to add. A female brain-and-cord dataset (BANC) exists; it is a sparser reconstruction and would need its own calibration.
+
+None of this rules the idea out. It says the search should begin on the short pathways where the right mapping is known to win, with the answer hidden, before it is tried on survival in a world. Three experiments do that with only the kernel and the harness format: the atlas (in phase 4), planted-mapping recovery (hide which units carry sugar and see whether a search returns them, then repeat on a shuffled graph), and a noise floor. If recovery fails there, it will not succeed in the world. Details are in `plan-research/R4-search-multifly.md`, section 9.7.
+
+A practical point for the mapping's grain: a gene per neuron is about 20,000 genes. A gene per unit, with left and right tied, is a few hundred, and the MaleCNS authors themselves analyse sensorimotor flow at 9 modalities by 11 motor domains.
+
+---
+
+## 9. First steps
+
+1. You answer the decisions in section 3, or let the recommendations stand.
+2. Phase 0: the workspace, the check command and the three short tests.
+3. Phase 1, then phase 2 up to the dense kernel passing the Brian2 files. That is the first point where the project has a brain that provably matches the reference model.
+
+In parallel from the end of phase 0, if you want it: the body and world of phase 5 against a scripted brain, which has no dependency on the kernel.
+
+---
+
+## 10. Sources
+
+- `meta/agent/docs/reference-review.md` and `reference-review/`: the first review of the 48 reference repositories, aimed at the prototype's API.
+- `meta/agent/docs/plan-research/`: four further reports written for this plan, with file and line evidence.
+  - `R1-kernel.md`: kernel internals, tests against Brian2, determinism, measured speeds, a proposed kernel design.
+  - `R2-body-world.md`: flight and walking models, sensor models, real-fly numbers, proposed channel lists and environment features.
+  - `R3-app-ui.md`: stacks, the simulation and view split, panels, replay, assets, a proposed app architecture.
+  - `R4-search-multifly.md`: search attempts, evidence on the premise, multi-fly throughput, dimorphism and female data, the size of the mapping, early experiments.
+- `meta/agent/docs/research-and-design.md`: the original research document. Parts are superseded; phase 0 corrects it.
+
+Figures quoted from other projects are their own reports unless this plan says they were checked. Counts from the MaleCNS annotation file were computed from our local copy.
