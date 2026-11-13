@@ -27,8 +27,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Literal
 
+from drosophila.literal import Side
+
 type Image = Any  # H x W x 3 uint8 array once numpy is a dependency
-type Side = Literal["left", "right"]
 SIDES: tuple[Side, Side] = ("left", "right")
 
 TICK_MS = 20.0  # one control tick of fly time; user code runs once per tick
@@ -78,15 +79,12 @@ class Population:
             value = row.get(column)
             options = (accepted,) if isinstance(accepted, str) else accepted
             if not isinstance(value, str) or not any(
-                re.fullmatch(o[1:], value) if o.startswith("~") else o == value
-                for o in options
+                re.fullmatch(o[1:], value) if o.startswith("~") else o == value for o in options
             ):
                 return False
         return True
 
-    def resolve(
-        self, rows: Iterable[Mapping[str, Any]], *, side: Side | None = None
-    ) -> list[int]:
+    def resolve(self, rows: Iterable[Mapping[str, Any]], *, side: Side | None = None) -> list[int]:
         """Body IDs of the matching neurons. Never returns an empty list: a
         selector that matches nothing is the silent failure this guards against."""
         ids = [
@@ -97,9 +95,7 @@ class Population:
         if not ids:
             raise SelectorError(f"{self.name}: selector matches no neurons")
         if side is None and self.count is not None and len(ids) != self.count:
-            raise SelectorError(
-                f"{self.name}: expected {self.count} neurons, found {len(ids)}"
-            )
+            raise SelectorError(f"{self.name}: expected {self.count} neurons, found {len(ids)}")
         return ids
 
 
@@ -183,9 +179,7 @@ DNP09 = of_type(
 DNA02 = of_type("DNa02", count=2, sides=_PAIR, source="turning during forwards walking")
 DNA01 = of_type("DNa01", count=2, sides=_PAIR, source="turning during forwards walking")
 MDN = of_type("MDN", count=4, sides=(2, 2), source="backwards walking")
-GIANT_FIBER = of_type(
-    "Giant Fiber", "DNp01", count=2, sides=_PAIR, source="escape takeoff"
-)
+GIANT_FIBER = of_type("Giant Fiber", "DNp01", count=2, sides=_PAIR, source="escape takeoff")
 DNG62 = of_type("DNg62", count=2, sides=_PAIR, source="antennal grooming (aDN1)")
 DNGE078 = of_type("DNge078", count=2, sides=_PAIR, source="antennal grooming (aDN2)")
 MN9 = of_type("MN9", count=2, sides=_PAIR, source="proboscis extension (Shiu)")
@@ -194,9 +188,7 @@ LEG_MOTOR = Population(
     {"superclass": "vnc_motor", "subclass": ("fl", "ml", "hl")},
     381,
 )
-MOTOR = Population(
-    "motor neurons", {"superclass": ("vnc_motor", "cb_motor")}, 815, (409, 406)
-)
+MOTOR = Population("motor neurons", {"superclass": ("vnc_motor", "cb_motor")}, 815, (409, 406))
 MOTOR_DOMAINS = {  # subclass code -> body part
     "fl": "front leg",
     "ml": "middle leg",
@@ -262,9 +254,7 @@ class Model:
     weight_mv: float = 0.275  # jump in g per contact; 0.043 mV at the membrane
     excitatory_gain: float = 1.0
     inhibitory_gain: float = 1.0
-    class_gain: Mapping[str, float] = field(
-        default_factory=dict
-    )  # presynaptic superclass -> gain
+    class_gain: Mapping[str, float] = field(default_factory=dict)  # presynaptic superclass -> gain
     signs: Signs = Signs()
     threshold_gap_mv: Mapping[str, float] = field(
         default_factory=dict
@@ -289,9 +279,7 @@ class Model:
         """The Strandbeest rig's "live model". Each deviation from `shiu` is declared."""
         return cls(
             weight_mv=0.31,
-            signs=Signs(
-                unpredicted="class_majority", by_type={"lLN1_bc": -1, "GLNO": -1}
-            ),
+            signs=Signs(unpredicted="class_majority", by_type={"lLN1_bc": -1, "GLNO": -1}),
             threshold_gap_mv={"Kenyon_Cell": 21.5},
             additions=(
                 Addition(
@@ -442,9 +430,7 @@ class Brain:
             return "right" if side == "left" else "left"
         return side
 
-    def _hold(
-        self, population: Population, side: Side | None, source: str, value: Input
-    ) -> None:
+    def _hold(self, population: Population, side: Side | None, source: str, value: Input) -> None:
         self._held[source, population.name, self._crossed(side)] = value
 
     # ---- changes to the network -----------------------------------------
@@ -504,9 +490,9 @@ class Brain:
     def checkpoint(self) -> dict[str, Any]:
         """Everything needed to continue: clock, seed, held inputs and, in a
         real kernel, voltages, delay buffers and the random generator."""
-        state = copy.deepcopy(
-            {k: v for k, v in vars(self).items() if k not in ("model", "dataset")}
-        )
+        state = copy.deepcopy({
+            k: v for k, v in vars(self).items() if k not in ("model", "dataset")
+        })
         return {"identity": (self.model, self.dataset), "state": state}
 
     def restore(self, checkpoint: Mapping[str, Any]) -> None:
@@ -539,9 +525,7 @@ class ScriptedBrain(Brain):
         self._rates: dict[tuple[str, Side], float] = {}
         self._counts: dict[tuple[str, Side], float] = {}
 
-    def script(
-        self, population: Population, hz: float, *, side: Side | None = None
-    ) -> None:
+    def script(self, population: Population, hz: float, *, side: Side | None = None) -> None:
         """Make each cell of a population fire at `hz` from now on."""
         for s in SIDES if side is None else (side,):
             self._rates[population.name, s] = hz
@@ -550,9 +534,7 @@ class ScriptedBrain(Brain):
         super().advance(ms)
         for (name, side), hz in self._rates.items():
             if name not in self._muted:
-                self._counts[name, side] = self._counts.get((name, side), 0.0) + (
-                    hz * ms / 1000.0
-                )
+                self._counts[name, side] = self._counts.get((name, side), 0.0) + (hz * ms / 1000.0)
 
     def reset(self, seed: int | None = None) -> None:
         super().reset(seed)
@@ -680,14 +662,10 @@ class Port:
     def __init__(self, brain: Brain, source: str, gain: float = 1.0) -> None:
         self._brain, self._source, self._gain = brain, source, gain
 
-    def drive(
-        self, population: Population, mv: float, *, side: Side | None = None
-    ) -> None:
+    def drive(self, population: Population, mv: float, *, side: Side | None = None) -> None:
         self._brain.drive(population, mv * self._gain, side=side, source=self._source)
 
-    def fire(
-        self, population: Population, hz: float, *, side: Side | None = None
-    ) -> None:
+    def fire(self, population: Population, hz: float, *, side: Side | None = None) -> None:
         self._brain.fire(population, hz * self._gain, side=side, source=self._source)
 
 
@@ -722,9 +700,7 @@ def level_mv(level: float) -> float:
 
 
 FLOW_FULL_SCALE_DEG_S = 300.0  # UNCALIBRATED
-LOOM_GATE_DEG_S = (
-    4.6  # growth below this fades the size term (xhoxe2--fly-brain: 0.08 rad/s)
-)
+LOOM_GATE_DEG_S = 4.6  # growth below this fades the size term (xhoxe2--fly-brain: 0.08 rad/s)
 RECEPTOR_FULL_SCALE_HZ = 150.0  # UNCALIBRATED rate of a body receptor at full stimulus
 
 
@@ -769,16 +745,12 @@ def _encode_tilt(port: Port, v: Tilt) -> None:
 
 def _encode_leg_speed(port: Port, v: LegSpeed) -> None:
     for side, speed in zip(SIDES, (v.left, v.right)):
-        port.fire(
-            LEG_CHORDOTONAL, RECEPTOR_FULL_SCALE_HZ * min(abs(speed), 1.0), side=side
-        )
+        port.fire(LEG_CHORDOTONAL, RECEPTOR_FULL_SCALE_HZ * min(abs(speed), 1.0), side=side)
 
 
 def _encode_touch(port: Port, v: Touch) -> None:
     for side, contact in zip(SIDES, (v.left, v.right)):
-        port.fire(
-            LEG_TOUCH, RECEPTOR_FULL_SCALE_HZ * max(0.0, min(contact, 1.0)), side=side
-        )
+        port.fire(LEG_TOUCH, RECEPTOR_FULL_SCALE_HZ * max(0.0, min(contact, 1.0)), side=side)
 
 
 def _encode_taste(port: Port, v: Taste) -> None:
@@ -1033,25 +1005,16 @@ class Difference(Decoder[float]):
     def step(self, brain: Brain, dt_ms: float) -> float:
         weight = sum(t.weight for t in self.terms)
         self._l = (
-            sum(
-                t.weight * m.update(brain, dt_ms) for t, m in zip(self.terms, self.left)
-            )
-            / weight
+            sum(t.weight * m.update(brain, dt_ms) for t, m in zip(self.terms, self.left)) / weight
         )
         self._r = (
-            sum(
-                t.weight * m.update(brain, dt_ms)
-                for t, m in zip(self.terms, self.right)
-            )
-            / weight
+            sum(t.weight * m.update(brain, dt_ms) for t, m in zip(self.terms, self.right)) / weight
         )
         raw = self._l - self._r
         gate = min(1.0, (self._l + self._r) / self.rest_sum) if self.rest_sum else 1.0
         value = gate * (raw - self.baseline) / self.full_scale_hz
         if self.recenter_s:
-            self.baseline += min(1.0, dt_ms / (self.recenter_s * 1000.0)) * (
-                raw - self.baseline
-            )
+            self.baseline += min(1.0, dt_ms / (self.recenter_s * 1000.0)) * (raw - self.baseline)
         return max(-1.0, min(1.0, value))
 
     def calibrate(self) -> None:
@@ -1160,9 +1123,7 @@ class WalkDecoder(Decoder[Walk]):
     def step(self, brain: Brain, dt_ms: float) -> Walk:
         forward, turn = self.forward.step(brain, dt_ms), self.turn.step(brain, dt_ms)
         mdn = self.mdn.update(brain, dt_ms)
-        self._reversing_ms = (
-            self._reversing_ms + dt_ms if mdn > REVERSE_ABOVE_HZ else 0.0
-        )
+        self._reversing_ms = self._reversing_ms + dt_ms if mdn > REVERSE_ABOVE_HZ else 0.0
         if self._reversing_ms >= REVERSE_AFTER_MS:
             forward = -0.5 * min(1.0, mdn / (2 * REVERSE_ABOVE_HZ))
         return Walk(forward, turn)
@@ -1325,9 +1286,7 @@ SENSES: dict[str, Sense[Any]] = {
         SMELL,
     )
 }
-ACTIONS: dict[str, Action[Any]] = {
-    a.name: a for a in (WALK, STEER, ESCAPE, FEED, GROOM, BODY_MAP)
-}
+ACTIONS: dict[str, Action[Any]] = {a.name: a for a in (WALK, STEER, ESCAPE, FEED, GROOM, BODY_MAP)}
 
 
 # --------------------------------------------------------------------------
@@ -1351,9 +1310,7 @@ class Pace:
 
     def wait(self, fly_ms: float) -> None:
         """Call after each tick with the fly time reached so far."""
-        late_ms = (
-            (time.monotonic() - self._start) * 1000.0 - self._written_off_ms - fly_ms
-        )
+        late_ms = (time.monotonic() - self._start) * 1000.0 - self._written_off_ms - fly_ms
         if late_ms < 0:
             time.sleep(-late_ms / 1000.0)
         elif late_ms > self.max_debt_ms:

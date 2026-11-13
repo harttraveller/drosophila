@@ -6,8 +6,8 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import urlsplit
 
-from python.drosophila import user
-from python.drosophila.util import web
+from drosophila import user
+from drosophila.util import web
 
 MALE_CNS_BASE_URL = (
     "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/"

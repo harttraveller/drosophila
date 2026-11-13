@@ -1,0 +1,23 @@
+[package]
+name = "spike-tauri-ipc"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Standalone: the repository root is a workspace that excludes scripts/.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# custom-protocol: production mode, as the tauri CLI builds it (without the
+# feature tauri is in "dev" mode and would load `build.devUrl` if one were set).
+tauri = { version = "2", features = ["custom-protocol"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tungstenite = "0.26"
+
+[profile.release]
+opt-level = 3
+debug = false

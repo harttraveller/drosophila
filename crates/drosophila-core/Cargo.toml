@@ -1,0 +1,8 @@
+[package]
+name = "drosophila-core"
+description = "Fly nervous system simulation: kernel, data, harness and simulated world."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

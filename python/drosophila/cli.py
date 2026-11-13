@@ -1,4 +1,4 @@
-from python.drosophila.util import cli
+from drosophila.util import cli
 
 
 class drosophila:
@@ -14,7 +14,7 @@ class drosophila:
             Args:
                 overwrite (bool): Whether to overwrite existing files.
             """
-            from python.drosophila import data
+            from drosophila import data
 
             data.download(overwrite, show_progress=True)
 
@@ -23,7 +23,7 @@ class drosophila:
             """
             Delete all datasets saved in the local cache path.
             """
-            from python.drosophila import data
+            from drosophila import data
 
             data.delete(verbose=True)
 

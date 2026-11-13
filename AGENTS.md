@@ -34,3 +34,7 @@ When you are starting a task, check meta/agent/directives/ to see if there is a 
 When you complete a task, add a log of it to meta/agent/worklog/.
 
 When you want to write docs, markdown write ups, etc, add them to meta/agent/docs/ instead of elsewhere in the repository. This is because your text throughput is orders of magnitude higher than human throughput, so if you just scatter them around the project the developer(s) won't have the time to read them, and so they'll become noise.
+
+## Checks
+
+`uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust` or `uv run check python` runs one half. The tool lives in `tools/check/`.

@@ -1,0 +1,26 @@
+# Throwaway spike: is Rapier usable for the drosophila world? See src/main.rs.
+[package]
+name = "spike-rapier"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# The repository root is a Cargo workspace that excludes scripts/; keep this crate standalone.
+[workspace]
+
+[features]
+default = []
+# Switches for the Rapier features under test (rapier3d 0.36.1 has no `simd-stable` /
+# `simd-nightly` any more: 4-lane SIMD through `wide` is always on, `simd8` is the only knob).
+enhanced-determinism = ["rapier3d/enhanced-determinism"]
+parallel = ["rapier3d/parallel"]
+simd8 = ["rapier3d/simd8"]
+
+[dependencies]
+rapier3d = { version = "=0.36.1", features = ["serde-serialize"] }
+bincode = "1"
+serde_json = "1"
+
+[profile.release]
+strip = "none"
+debug = false

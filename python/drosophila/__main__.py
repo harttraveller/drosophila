@@ -1,3 +1,3 @@
-from python.drosophila.cli import app
+from drosophila.cli import app
 
 __all__ = ["app"]

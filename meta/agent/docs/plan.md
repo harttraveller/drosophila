@@ -207,7 +207,7 @@ Sizes are relative effort, not time.
 
 | # | Phase | Delivers | Needs | Size | Status |
 |---|---|---|---|---|---|
-| 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | not started |
+| 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | done 2026-11-13 |
 | 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | not started |
 | 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | not started |
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | not started |
@@ -231,6 +231,49 @@ Work:
   - **Collision library.** Whether Rapier's results are identical across thread counts and between macOS and Linux, whether objects can be added and moved while it runs, and whether its articulated joints are stable at a fly's scale (for phase 8). One browser project could not add obstacles to a live physics world.
 
 Done when: every check runs with one command, and the three answers are written into this plan.
+
+Answers from the three tests (2026-11-13, M2 Max, a loaded machine, macOS only). The programs and their raw results are in `scripts/spike-*/`.
+
+**Tauri message throughput: sufficient, with about 30 times headroom.**
+
+- Raw-byte channels delivered every message in order with a median latency of about 1 ms. The planned traffic is about 280 messages per second. Channels stay reliable to about 4,000 per second and saturate at 8,000 to 10,000. The limit is the number of messages, not their size: 8 MB at 120 Hz was fine.
+- A WebSocket carries three to four times the message rate but stalls for up to 100 ms when the window is hidden. It is not needed.
+- Consequences for phase 6:
+  - Send bytes as `InvokeResponseBody::Raw` on a channel, and large pulls as a command returning `tauri::ipc::Response` (8 MB in about 3 ms). A `Vec<u8>` is silently sent as a JSON array of numbers.
+  - The content security policy must list `ipc:` in `connect-src`. Without it Tauri falls back, with only a console warning, to a path that turns raw bytes into JSON; a 1 MB pull went from 0.65 ms to 23 ms.
+  - A channel has no backpressure: a sender that outruns the page fills memory silently. The simulation thread must drop or replace stale snapshots itself.
+  - `thread::sleep` on macOS overshoots (about 4.7 ms on a 33 ms sleep), so the push timer needs a sleep-then-spin.
+- Not tested: Windows, Linux, a minimised window, runs longer than 10 s.
+
+**The eye in Rust: cheap.**
+
+- Both eyes (1,772 rays) with luminance, a motion detector and loom measures cost 0.09 ms per frame against 10 objects, 0.13 ms against 100, 0.23 ms against 1,000 and 0.68 ms against 10,000. At 100 Hz that is 0.9% to 2.6% of real time per fly up to 1,000 objects. There is no cost reason to cut the ommatidia count or the rate.
+- Consequences for phase 5:
+  - Use parry3d's bounding-volume tree directly, with our own analytic ray tests for sphere, box, cylinder and capsule. Parry's cylinder ray cast is wrong at fly scale in metre units (463 phantom hits in 5,000 rays; hit points off by up to 5 mm) and nine times slower. With our own tests the hits are identical whatever the tree looks like.
+  - For moving objects, reinsert them with a 1 mm margin and refit partially. Refitting alone is cheap per frame but degrades the tree: ray casts were 8 times slower at 10,000 objects after 11 simulated seconds.
+  - Rapier's query pipeline is 1.1 to 3.7 times slower than the tree used directly, so vision should not go through it.
+  - Bound the loom search range: at 10,000 objects it was a third of the eye's cost.
+  - Results were identical run to run and across 1 to 8 threads. Switching the maths backend changed every hit hash, so replay that must hold across machines needs the maths pinned (software `sin`, `cos`, `atan2`; no SIMD-dependent paths). Other platforms were not tested.
+  - Vision for 200 flies in a 1,000-object scene needs about 4.5 cores at 100 Hz.
+
+**Collision library (Rapier 0.36.1): usable for exact replay, with conditions. Not a good base for many articulated flies.**
+
+- Determinism, on a 300-body pile over 3,000 steps:
+  - Every build was bit-identical across repeated runs, separate processes, 1 to 12 threads, and a snapshot and restore mid-run.
+  - Only builds with the `enhanced-determinism` feature were identical between arm64 and x86-64. Its measured cost was negligible. x86-64 here means a macOS build under Rosetta; Linux was not tested.
+  - The order bodies are inserted in changes the result from the first step, in every build. So does the feature set.
+- Live edits all worked without rebuilding the world: inserting, teleporting and removing bodies and colliders while stepping. Edited runs replayed exactly.
+- Queries (ray, shape cast, overlap) work without stepping the dynamics, after one `detect_collisions` call following any change.
+- Consequences for phase 5:
+  - Build with `enhanced-determinism`; never `simd8`. The exact Rapier version, the feature set and the order of inserts and edits are part of the recording format. Add a golden-hash test on Linux in CI before relying on replay across machines.
+  - Use Rapier's dynamics for the objects a user can push around; the fly is a kinematic body moved by our own code, using queries. How a 1 mg fly pushes things needs its own rule: a Rapier kinematic body pushes with unlimited strength.
+  - World units are millimetres, milligrams and seconds. In SI units the articulated solver returns NaN at fly scale, and resting contacts sink visibly unless contact stiffness is raised (300 Hz or more).
+  - Store full handles, never slot indices: removed slots are reused. Wake nearby bodies by hand after inserting geometry. Never use a zero-length step to refresh queries; in this version it broke them.
+  - Rapier's `parallel` feature changed nothing and sped nothing up at these sizes. Leave it off.
+- For phase 8, an 18-joint toy fly (6 legs of 3 segments):
+  - Rapier's reduced-coordinate joints stood and stepped stably in millimetre units, even at a 1 ms step, after overriding two defaults. Its other joint type never came to rest.
+  - Cost is the problem: at best 66 microseconds per step per fly, so 100 flies at a 0.2 ms step run 32 times slower than real time on one core. Threads did not help, and the cost grows with joint count.
+  - So Rapier is workable for one or a few articulated flies, and phase 8 should plan on MuJoCo for more. MuJoCo was not measured here.
 
 ### Phase 1: data
 
@@ -351,7 +394,8 @@ World:
 - A looming threat on a trajectory in simulated time, never wall-clock time.
 - Light: a directional source plus an ambient level.
 - Other flies, each a full body, sensed by sight, smell, contact taste and touch.
-- Objects that can be added, moved and removed at tick boundaries.
+- Objects that can be added, moved and removed at tick boundaries, in a fixed order that the recording stores. Pushable objects use Rapier's dynamics.
+- Units: millimetres, milligrams, seconds (from phase 0's collision test).
 - Scenario files, and scores reported per term (time to feed, escape distance, energy at the end) beside baselines: standing still, an open-loop clock, a random harness, the crossed harness, blank input.
 
 Later within this phase or after it: walking on walls and ceilings, heat and humidity, sound, uneven terrain.
@@ -417,7 +461,7 @@ Starting facts:
 
 Work, in rough order:
 
-1. Choose the physics: Rapier's articulated joints, or MuJoCo with the flybody or NeuroMechFly model. Phase 0's collision test looks at Rapier's joints for this reason.
+1. Choose the physics. Phase 0 measured Rapier's articulated joints: stable at fly scale in millimetre units, but too slow for more than a few flies. Start with Rapier for a single fly, since it is already in the world, and measure MuJoCo with the flybody or NeuroMechFly model before committing to either.
 2. A leg model at the grain of the motor pools: six muscle groups per leg, joint angles, load and contact fed back through the proprioceptive and touch units.
 3. Read the motor units directly and record what the unmodified model does. This is the baseline to improve on.
 4. Then iterate on the brain side, each change declared: graded transmission for cord interneurons, a rhythm source, calibrated feedback gains. Compare each against the gait the reduced body produces and against real stepping data.
@@ -455,7 +499,7 @@ Start with the mushroom body, where a real fly's associative learning happens an
 | The model shows little beyond reflexes | No project shows the real wiring beating a control on a task longer than a short pathway | Section 2 sets the expectation. Phase 4 has a stop point before the world and app are built on it |
 | Engineered layers end up doing the work | In one project a graph-only score was 0.12 against 0.62 with its helpers | Every such layer is declared, shown in the app and switchable. Scenario scores are always reported beside baselines |
 | The MaleCNS weight scale is wrong | Fourfold disagreement between projects; MaleCNS has 1.9 times the input contacts per neuron of the graph the value was fitted on | Phase 3 sweeps it against two pathways with controls |
-| Tauri or the eye in Rust costs more than expected | No evidence in any reference project | The three short tests in phase 0 |
+| Tauri or the eye in Rust costs more than expected | Measured in phase 0: Tauri channels have about 30 times headroom; the eye is under 3% of real time per fly | Closed on macOS. Windows and Linux are untested |
 | Licences | FlyWire stated as non-commercial; eye column table unlicensed; Nern eye maps GPL | Ship MaleCNS only; FlyWire stays a validation download; check the column table before using it |
 | The plan is large | | Each phase ends in something that runs. Phases 0 to 4 are a complete Python toolkit without the world or the app |
 

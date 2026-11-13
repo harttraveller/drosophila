@@ -63,7 +63,9 @@ import math
 import threading
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Literal, overload
+from typing import Any, overload
+
+from drosophila.literal import Aggregate
 
 from . import core
 from .core import (
@@ -81,9 +83,7 @@ from .core import (
     Walk,
 )
 
-type Source[T] = Callable[
-    [], T | None
-]  # returns a new sample, or None for "nothing new"
+type Source[T] = Callable[[], T | None]  # returns a new sample, or None for "nothing new"
 type Sink = Callable[..., None]
 
 
@@ -99,12 +99,9 @@ def _average(samples: list[Any]) -> Any:
             or dataclasses.is_dataclass(getattr(first, f.name))
             for f in fields
         ):
-            return type(first)(
-                **{
-                    f.name: _average([getattr(s, f.name) for s in samples])
-                    for f in fields
-                }
-            )
+            return type(first)(**{
+                f.name: _average([getattr(s, f.name) for s in samples]) for f in fields
+            })
     return samples[-1]
 
 
@@ -129,7 +126,7 @@ class SenseSlot[T]:
         *,
         every_ms: float = ...,
         timeout_ms: float | None = ...,
-        aggregate: Literal["last", "mean"] = ...,
+        aggregate: Aggregate = ...,
     ) -> Callable[[Source[T]], Source[T]]: ...
     def __call__(
         self,
@@ -137,7 +134,7 @@ class SenseSlot[T]:
         *,
         every_ms: float = core.TICK_MS,
         timeout_ms: float | None = None,
-        aggregate: Literal["last", "mean"] = "last",
+        aggregate: Aggregate = "last",
     ) -> Any:
         """Register the function the fly polls (one per slot), or set options
         for pushed samples with `fly.sense.tilt(aggregate="mean")`.
@@ -357,9 +354,7 @@ class Actions:
     feed: float = 0.0
     groom: bool = False
     body_map: tuple[float, ...] = ()
-    custom: dict[str, Any] = field(
-        default_factory=dict
-    )  # user-defined actions, by name
+    custom: dict[str, Any] = field(default_factory=dict)  # user-defined actions, by name
     lost: tuple[str, ...] = ()  # senses that timed out
 
 
@@ -395,9 +390,7 @@ class Fly:
         self.brain = brain or core.Brain(model, seed=seed, condition=condition)
         self.sense = Senses()
         self.act = Acts()
-        self.realtime_factor: float | None = (
-            None  # fly time over wall time, last real-time run
-        )
+        self.realtime_factor: float | None = None  # fly time over wall time, last real-time run
         self._stop = threading.Event()
         self._tick = 0
         self._recording: Recording | None = None
@@ -474,9 +467,7 @@ class Fly:
             self.brain.clear(name)
             slot.lost, slot._held = True, None
             return
-        if slot._held is not None and (
-            sample is not None or slot.gain != slot._held_gain
-        ):
+        if slot._held is not None and (sample is not None or slot.gain != slot._held_gain):
             slot.sense.encode(self.brain, slot._held, slot.gain)
             slot._held_gain = slot.gain
 
@@ -653,8 +644,7 @@ class Fly:
 
         def cells(channel: Any) -> str:
             return ", ".join(
-                f"{p.name} ({p.count})" if p.count else p.name
-                for p in channel.populations
+                f"{p.name} ({p.count})" if p.count else p.name for p in channel.populations
             )
 
         lines = [f"condition: {self.condition.name.lower()}"]
@@ -662,9 +652,7 @@ class Fly:
             f"{'*' if on else ' '} {kind:5} {ch.name:13} {cells(ch)}  [{ch.evidence.name.lower()}]"
             for kind, ch, on in rows
         ]
-        lines += [
-            f"! {ch.name}: {ch.warning}" for _, ch, on in rows if on and ch.warning
-        ]
+        lines += [f"! {ch.name}: {ch.warning}" for _, ch, on in rows if on and ch.warning]
         return "\n".join(lines)
 
     def engineered(self) -> list[str]:
@@ -679,9 +667,7 @@ class Fly:
             for slot in channels:
                 channel = slot.sense if isinstance(slot, SenseSlot) else slot.action
                 if slot.connected:
-                    out += [
-                        f"{kind} {channel.name}: {part}" for part in channel.engineered
-                    ]
+                    out += [f"{kind} {channel.name}: {part}" for part in channel.engineered]
         return out
 
 
@@ -705,9 +691,7 @@ class RangeAsLoom:
 
     def __call__(self, port: core.Port, metres: float) -> None:
         size = math.degrees(2 * math.atan(self.width / (2 * max(metres, 0.01))))
-        growth = (
-            0.0 if self._size is None else (size - self._size) / (core.TICK_MS / 1000)
-        )
+        growth = 0.0 if self._size is None else (size - self._size) / (core.TICK_MS / 1000)
         self._size = size
         loom = core.Loom(size, max(growth, 0.0))
         # Written through this sense's own port, so it adds to the camera's
@@ -724,9 +708,7 @@ RANGE = core.Sense(
     "Ultrasonic or lidar range, as looming.",
     RangeAsLoom(),
     blank=math.inf,
-    engineered=(
-        "range rate converted to angular expansion; flies have no ranging sense",
-    ),
+    engineered=("range rate converted to angular expansion; flies have no ranging sense",),
 )
 
 # A user-defined action: a decoder over any population, declared as data.
@@ -800,9 +782,7 @@ def demo_step() -> None:
     fly = Fly(Model.shiu())
     out = Actions()
     for _ in range(50):
-        out = fly.step(
-            tilt=Tilt(*rover.read_imu()), leg_speed=LegSpeed(*rover.read_wheels())
-        )
+        out = fly.step(tilt=Tilt(*rover.read_imu()), leg_speed=LegSpeed(*rover.read_wheels()))
         rover.set_wheels(*out.walk.wheels())
     print("step:", out.walk, "lost:", out.lost)
 
@@ -855,9 +835,7 @@ def demo_controls() -> None:
         out = fly.step(touch=Touch(left=1.0))
         left = fly.brain.applied(core.LEG_TOUCH, "left").hz
         right = fly.brain.applied(core.LEG_TOUCH, "right").hz
-        print(
-            f"{out.condition.name:14} touch drive left {left:5.1f} Hz, right {right:5.1f} Hz"
-        )
+        print(f"{out.condition.name:14} touch drive left {left:5.1f} Hz, right {right:5.1f} Hz")
 
 
 def demo_record_replay() -> None:

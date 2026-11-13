@@ -1,0 +1,390 @@
+{
+  "page": {
+    "clockEnd": {
+      "dateNowMinusPerfMs": 1,
+      "offsetMaxMs": -1.039,
+      "offsetMeanMs": -1.448,
+      "offsetMinMs": -1.837,
+      "rttMeanMs": 0.245
+    },
+    "clockOffsetAppliedMs": -1.478,
+    "clockResolutionMs": 0.9999999999999964,
+    "clockStart": {
+      "dateNowMinusPerfMs": 1,
+      "offsetMaxMs": -1.066,
+      "offsetMeanMs": -1.478,
+      "offsetMinMs": -3.113,
+      "rttMeanMs": 0.29
+    },
+    "crossOriginIsolated": false,
+    "devicePixelRatio": 2,
+    "flood": [
+      {
+        "badFill": 0,
+        "badLen": 0,
+        "count": 1000,
+        "deliveredHz": 8840.71,
+        "dup": 0,
+        "gaps": 0,
+        "how": "complete",
+        "hz": 0,
+        "interArrivalMs": {
+          "max": 67,
+          "mean": 0.113,
+          "median": 0,
+          "min": 0,
+          "n": 999,
+          "p95": 0,
+          "p99": 1,
+          "std": 2.282
+        },
+        "label": "22KB",
+        "latencyFirstTenthMedianMs": 72.663,
+        "latencyLastTenthMedianMs": 105.927,
+        "latencyMs": {
+          "max": 107.094,
+          "mean": 84.659,
+          "median": 73.923,
+          "min": 3.622,
+          "n": 1000,
+          "p95": 106.725,
+          "p99": 106.948,
+          "std": 20.336
+        },
+        "latencyRawMs": {
+          "max": 105.616,
+          "mean": 83.181,
+          "median": 72.445,
+          "min": 2.144,
+          "n": 1000,
+          "p95": 105.247,
+          "p99": 105.47,
+          "std": 20.336
+        },
+        "lost": 0,
+        "mbPerSec": 185.9,
+        "msgsPerSec": 8652.76,
+        "path": "channel",
+        "rafFps": null,
+        "received": 1000,
+        "reorderedLate": 0,
+        "sender": {
+          "elapsedUs": 10767,
+          "errors": 0,
+          "firstError": null,
+          "maxLateUs": 0,
+          "maxSendCallUs": 83,
+          "meanSendCallUs": 7.48,
+          "sent": 1000
+        },
+        "sentRequested": 1000,
+        "size": 22528,
+        "tag": "flood",
+        "totalMs": 115.57,
+        "types": {
+          "ArrayBuffer": 1000
+        },
+        "unique": 1000
+      }
+    ],
+    "invoke": [
+      {
+        "badLen": 0,
+        "callsPerSec": 3030.3,
+        "label": "22KB",
+        "mbPerSec": 65.1,
+        "meanRoundTripMs": 0.33,
+        "n": 100,
+        "path": "invoke-raw",
+        "roundTripMs": {
+          "max": 1,
+          "mean": 0.32,
+          "median": 0,
+          "min": 0,
+          "n": 100,
+          "p95": 1,
+          "p99": 1,
+          "std": 0.466
+        },
+        "rustToJsMs": {
+          "max": 0.749,
+          "mean": 0.165,
+          "median": 0.132,
+          "min": -0.321,
+          "n": 100,
+          "p95": 0.636,
+          "p99": 0.688,
+          "std": 0.294
+        },
+        "size": 22528,
+        "types": {
+          "ArrayBuffer": 100
+        }
+      },
+      {
+        "badLen": 0,
+        "callsPerSec": 1538.46,
+        "label": "1MB",
+        "mbPerSec": 1538.46,
+        "meanRoundTripMs": 0.65,
+        "n": 20,
+        "path": "invoke-raw",
+        "roundTripMs": {
+          "max": 1,
+          "mean": 0.65,
+          "median": 1,
+          "min": 0,
+          "n": 20,
+          "p95": 1,
+          "p99": 1,
+          "std": 0.477
+        },
+        "rustToJsMs": {
+          "max": 1.001,
+          "mean": 0.459,
+          "median": 0.447,
+          "min": 0.002,
+          "n": 20,
+          "p95": 0.898,
+          "p99": 1.001,
+          "std": 0.295
+        },
+        "size": 1048576,
+        "types": {
+          "ArrayBuffer": 20
+        }
+      }
+    ],
+    "location": "tauri://localhost",
+    "mode": "csp",
+    "paced": [
+      {
+        "badFill": 0,
+        "badLen": 0,
+        "count": 100,
+        "deliveredHz": 100,
+        "dup": 0,
+        "gaps": 0,
+        "how": "complete",
+        "hz": 100,
+        "interArrivalMs": {
+          "max": 13,
+          "mean": 10,
+          "median": 10,
+          "min": 8,
+          "n": 99,
+          "p95": 11,
+          "p99": 13,
+          "std": 0.696
+        },
+        "label": "22KB",
+        "latSamples": [
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          0.69,
+          2.69,
+          0.69,
+          1.67,
+          1.69,
+          2.66,
+          1.69,
+          1.68,
+          0.69,
+          2.72,
+          1.69,
+          1.69,
+          1.65,
+          2.68,
+          1.69,
+          2.68,
+          0.69,
+          0.69,
+          0.69,
+          1.69,
+          0.69
+        ],
+        "latencyFirstTenthMedianMs": 0.688,
+        "latencyLastTenthMedianMs": 1.654,
+        "latencyMs": {
+          "max": 2.722,
+          "mean": 0.949,
+          "median": 0.69,
+          "min": 0.686,
+          "n": 100,
+          "p95": 1.693,
+          "p99": 2.691,
+          "std": 0.539
+        },
+        "latencyRawMs": {
+          "max": 1.244,
+          "mean": -0.529,
+          "median": -0.788,
+          "min": -0.792,
+          "n": 100,
+          "p95": 0.215,
+          "p99": 1.213,
+          "std": 0.539
+        },
+        "lost": 0,
+        "mbPerSec": 2.17,
+        "msgsPerSec": 101.09,
+        "path": "channel",
+        "rafFps": null,
+        "received": 100,
+        "reorderedLate": 0,
+        "sender": {
+          "elapsedUs": 990051,
+          "errors": 0,
+          "firstError": null,
+          "maxLateUs": 964,
+          "maxSendCallUs": 400,
+          "meanSendCallUs": 40.32,
+          "sent": 100
+        },
+        "sentRequested": 100,
+        "size": 22528,
+        "tag": "paced",
+        "totalMs": 989.21,
+        "types": {
+          "ArrayBuffer": 100
+        },
+        "unique": 100
+      }
+    ],
+    "pageStateEnd": {
+      "hasFocus": false,
+      "visibility": "visible"
+    },
+    "pageStateStart": {
+      "hasFocus": false,
+      "visibility": "visible"
+    },
+    "quick": false,
+    "startedAt": "2026-11-13T20:04:29.321Z",
+    "totalSeconds": 2.12,
+    "types": {
+      "channelRaw2048": {
+        "len": 2048,
+        "type": "ArrayBuffer"
+      },
+      "channelRaw512": {
+        "len": 512,
+        "type": "ArrayBuffer"
+      },
+      "channelVecU8_2048": {
+        "len": 2048,
+        "type": "Array"
+      },
+      "invokeResponse2048": {
+        "len": 2048,
+        "type": "ArrayBuffer"
+      },
+      "invokeResponse64": {
+        "len": 64,
+        "type": "ArrayBuffer"
+      },
+      "invokeVecU8_2048": {
+        "len": 2048,
+        "type": "Array"
+      }
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+    "warnings": [],
+    "ws": {
+      "error": "SecurityError: The operation is insecure.",
+      "ok": false
+    }
+  },
+  "versions": {
+    "cpu": "Apple M2 Max",
+    "csp": "Some(Policy(\"default-src 'self'; connect-src ipc: http://ipc.localhost\"))",
+    "macos": "26.5",
+    "macosBuild": "25F71",
+    "mode": "csp",
+    "profile": "release",
+    "tao": "0.37.2",
+    "tauri": "2.12.5",
+    "tauriLocked": "2.12.5",
+    "tauriRuntimeWry": "2.12.3",
+    "tungstenite": "0.26.2",
+    "webview": "21624.2.5.11.4",
+    "wry": "0.57.2"
+  }
+}

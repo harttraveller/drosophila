@@ -1,0 +1,19 @@
+[package]
+name = "spike-eye-raycast"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+parry3d = "0.31.1"
+rapier3d = "0.36.1"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[features]
+# Cross-check only: forces libm and scalar (non-SIMD) glam maths in parry3d / rapier3d.
+enhanced-determinism = ["parry3d/enhanced-determinism", "rapier3d/enhanced-determinism"]
