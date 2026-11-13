@@ -41,3 +41,4 @@ Move the prototype to a first, full working version: a Rust kernel, the Python f
 - Added `drosophila test <seconds>` (terminal display with `textual`, random or named stimulus) to phase 2.
 - Added the optional rustworkx round trip to phase 4.
 - Added phase 8 (articulated body) and phase 9 (training), both exploratory.
+- After the user reorganised the repository (root uv workspace, `python/`, `crates/drosophila-core/`, `tauri/`, `tools/`, `scripts/`), renamed the plan's layout references to match, added a "Repository layout" table to section 4, and recorded decision 4 as decided. Python tests go in `python/tests/`.

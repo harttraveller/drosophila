@@ -79,16 +79,17 @@ Each has my recommendation. I will proceed on the recommendations unless you cha
 | 1 | Where the simulation loop runs | In Rust: brain, mapping, body and world advance together in one crate. Python and the app are two hosts of it | The search needs many flies with no Python or window in the loop. It also gives one clock, which one project needed before its results stopped depending on display rate | A Python loop with a Rust kernel only. Simpler now, but the body, world and mapping would have to be rewritten for the search |
 | 2 | How detailed the body is | Reduced-order: a kinematic walker with a rule-based leg cycle, and a rigid body with stroke-averaged wing forces in flight | It costs almost nothing per fly, so hundreds are affordable. The detailed alternative is the whole cost of the simulation | The flybody or NeuroMechFly model in MuJoCo. One project runs it at 0.2 times real time per fly, and flight needs 20,000 physics steps per simulated second |
 | 3 | What the app's fly runs by default | The library default is the plain Shiu model. The app's fly uses a named preset that adds a small set of declared parts (gait, flight stabiliser, hunger, and any resting-state fix phase 3 finds necessary), each listed on screen with an off switch | Under the plain model the fly on screen is expected to stand still between stimuli: the model has no source of spontaneous activity, so nothing starts a walk. That fails your goal of watching it move around. Declaring the added parts keeps the claim honest | Plain model in the app too. Faithful, but likely a fly that only twitches at stimuli |
-| 4 | Repository layout | A Cargo workspace with two crates, `drosophila-core` (all the Rust that does the work) and `drosophila-py` (the Python bindings); the app under `app/`; Python tests under `tests/`. The Python module stays `drosophila.rs` | The core must build and test without Python, and the app must depend on it without PyO3 | Keep the single crate at the root. Works until the app needs it |
+| 4 | Repository layout | As reorganised on 2026-11-13: the Rust core in `crates/drosophila-core`; the Python package with its bindings crate in `python/`; the app in `tauri/`; Python tests in `python/tests/`. The root is a uv workspace for development. A root Cargo workspace joins the Rust crates. The Python module stays `drosophila.rs` | The core must build and test without Python, and the app must depend on it without PyO3 | Keep the single crate at the root. Works until the app needs it |
 | 5 | Step size | 0.1 ms is the reference. 0.5 ms is offered only if phase 3 shows it reproduces the validation numbers | It is a fivefold saving, three MaleCNS projects use it, and none validated it | Fix 0.1 ms and accept the speed |
 | 6 | Early tests of the search premise | Include the first one (an input-output atlas, phase 4) in this version. It also checks the literature mapping. Run two more (planted-mapping recovery and a noise floor) right after phase 4 if you want an early answer | They need only the kernel and the mapping format, take hours, and say whether the search can work before the multi-fly world is built for it | Leave all of it until the search layer |
-| 7 | The prototype | Delete `drosophila/prototype/` when phase 4 passes the same behaviour checks on the real package | Two copies drift | Keep it as a reference |
+| 7 | The prototype | Delete `python/drosophila/prototype/` when phase 4 passes the same behaviour checks on the real package | Two copies drift | Keep it as a reference |
 
 Decided so far:
 
 - **1, decided 2026-11-13:** the loop runs in Rust, with Python bindings as the user-facing way in. One `drosophila-core` crate holds the computation. The Python bindings depend on it, and the Tauri app depends on it separately and does not need the Python package. Decision 4's layout follows from this.
 - **2, decided 2026-11-13:** both bodies are supported. The first version ships the reduced-order body. An articulated body, with the fine motor control a real fly has, is where the project is heading, and nothing in the first version may foreclose it. It is expected to fail at first; the point is to have something to refine. It may need a different brain model or interface. What this requires now is in section 5 (rules 12 to 14) and the work is phase 8.
-- **7, decided 2026-11-13:** the prototype stays. It was never meant as working code; it is the expected system written down as code. Phase 4 ports its behaviour checks to the real package and leaves `drosophila/prototype/` in place.
+- **7, decided 2026-11-13:** the prototype stays. It was never meant as working code; it is the expected system written down as code. Phase 4 ports its behaviour checks to the real package and leaves `python/drosophila/prototype/` in place.
+- **4, decided 2026-11-13:** the layout in the table above, which is the one now in the repository. See "Repository layout" in section 4.
 - **3, decided 2026-11-13:** the added parts are parameters. The app offers the plain Shiu model and the preset with declared additions, and each addition can be switched on its own.
 
 ---
@@ -116,8 +117,8 @@ A robot takes the place of `body` and `world`: Python supplies channel values an
 | Crate | Holds | Depends on |
 |---|---|---|
 | `crates/drosophila-core` | All the Rust that does the work, as the four modules below | an Arrow reader, a collision library |
-| `crates/drosophila-py` | PyO3 bindings, built by maturin as `drosophila.rs` | `drosophila-core` |
-| `app/` | Tauri shell and web frontend | `drosophila-core` |
+| `python/` | The `drosophila` Python package and its PyO3 bindings crate, built by maturin as `drosophila.rs` | `drosophila-core` |
+| `tauri/` | Tauri shell and web frontend | `drosophila-core` |
 
 Modules inside `drosophila-core`, lowest first. Each uses only the ones above it in this table, so any of them can become its own crate later without untangling.
 
@@ -127,6 +128,19 @@ Modules inside `drosophila-core`, lowest first. Each uses only the ones above it
 | `data` | Reads the Feather and Parquet sources, applies the graph and sign policy, writes and loads the graph file and unit table |
 | `harness` | Channel list, mapping format, encoders, decoders, run conditions, warm-up and calibration |
 | `sim` | Body, world, scenarios, the tick, populations of flies, recording and replay, scores |
+
+### Repository layout
+
+| Path | Holds |
+|---|---|
+| `crates/drosophila-core/` | The Rust core. Its tests and benchmarks live with it |
+| `python/` | The published `drosophila` package: Python source, the bindings crate, `python/tests/` |
+| `tauri/` | The desktop app, with its own tests |
+| `tools/` | Extra Python packages, each a uv workspace member: maintenance tools and small standalone research packages (the Brian2 golden-file generator, benchmark runners, the model experiments of phase 3) |
+| `scripts/` | Throwaway scripts in any language (the three short tests of phase 0, one-off checks) |
+| `docs/` | The public documentation site |
+| `meta/` | Plans, research, worklog |
+| root `pyproject.toml` | `drosophila-project`: the development environment only, not published |
 
 ### Terms
 
@@ -208,8 +222,8 @@ Sizes are relative effort, not time.
 
 Work:
 
-- Convert to a Cargo workspace; keep `maturin develop` working with the module name `drosophila.rs`.
-- Add `pytest`, a `tests/` directory and one command that runs every check (Rust tests, Python tests, pyright, ruff, clippy, rustfmt).
+- Add a root Cargo workspace over `crates/*`, `python` and the app's Rust side, so there is one lock file and one build; keep `maturin develop` working with the module name `drosophila.rs`.
+- Add `python/tests/` and one command that runs every check (Rust tests, Python tests, pyright, ruff, clippy, rustfmt).
 - Correct `research-and-design.md` where the review found it wrong (review section 3), so later work does not copy the errors.
 - Three short tests of unknowns, each a throwaway program with a written answer:
   - **Tauri message throughput.** Binary snapshots at 30 to 60 Hz through Tauri channels against a local WebSocket. No reference project uses Tauri, so there is no evidence.
@@ -240,7 +254,7 @@ This is the fidelity core. The step order is settled by three projects that test
 Work, in order:
 
 1. **An oracle in Python**: about 80 lines of NumPy in 64-bit floats, written for clarity. Every later kernel is compared with it.
-2. **Golden files from Brian2**, generated once by our own short scripts and checked in: six two- or three-neuron cases (rest, delay and refractory boundary, mixed-sign convergence, silencing, input erased by a reset), a four-neuron network with a self-connection run at two call lengths, random 20-neuron networks over three seeds, and one connected piece of the real graph of 800 to 2,000 neurons. This also settles whether refractory input is dropped or held on our own evidence.
+2. **Golden files from Brian2**, generated once by our own generator (a small package in `tools/`, so Brian2 never becomes a dependency of the library) and checked in: six two- or three-neuron cases (rest, delay and refractory boundary, mixed-sign convergence, silencing, input erased by a reset), a four-neuron network with a self-connection run at two call lengths, random 20-neuron networks over three seeds, and one connected piece of the real graph of 800 to 2,000 neurons. This also settles whether refractory input is dropped or held on our own evidence.
 3. **The dense Rust kernel**: every neuron updated every step. 32-bit state. Integer accumulation of contact counts, scaled once, which makes the result independent of spike order. A delay ring of fired-neuron lists that cannot drop spikes. Kept short and readable: it is the reference, and the version to read first.
 4. **Random numbers**: our own counter-based generator, a pure function of (fly seed, stream, neuron, step). No dependence on draw order, thread count or batch. Also an explicit event-list input, for the Brian2 tests and for replay.
 5. **Many flies**: a population of fly states over one shared graph, one thread per fly, advanced by one call. Per-fly reset, checkpoint to bytes, and copying one warmed-up state into many flies.
@@ -301,7 +315,7 @@ Work:
 - The harness format and the literature harness for MaleCNS as a file, each entry with its source.
 - The runtime in Rust: encode, advance, decode in one call per tick. Inputs from several senses add. Stateful decoders (level, left-right difference with baseline and silence gate, event with refractory period and veto, switch with hysteresis). The ten run conditions. Warm-up, calibration, reset, checkpoint, record and replay.
 - The Python package: move the prototype's `Fly`, slots, decorators, pacing and wiring onto the runtime. Function-valued encoders and decoders stay available for robots. `ScriptedBrain` stays for tests.
-- Port the prototype's 59 behaviour checks to `tests/`. The prototype stays (decision 7).
+- Port the prototype's 59 behaviour checks to `python/tests/`. The prototype stays (decision 7).
 - **Graph research round trip**, as an optional extra (`rustworkx` is not a default dependency): `to_rustworkx()` exports the brain as a directed graph with contact counts on the edges and annotations on the nodes, for path, reachability and centrality queries. An edited graph is built back into a graph file, hashed as a derived graph, and simulated. The kernel keeps its own layout. Record the export's memory and build time in `benchmarks.md`.
 
 Experiments, all open loop, each against blank input, crossed sides and a shuffled graph:
