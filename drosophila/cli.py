@@ -3,6 +3,8 @@ from drosophila.util import cli
 
 class drosophila:
     class data:
+        """Manage the required data to run the simulation."""
+
         @staticmethod
         def download(overwrite: bool = False) -> None:
             """
