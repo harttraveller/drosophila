@@ -6,7 +6,7 @@ use super::SimError;
 use super::recording::{self, Mark, Recording, What};
 use crate::data::GraphFile;
 use crate::harness::{Condition, Harness, InputKind, Layout, Rig};
-use crate::kernel::{self, Kernel, Model, Network, Real};
+use crate::kernel::{self, Graph, Kernel, Model, Network, Real};
 
 /// How a [`Fly`] is made.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -81,6 +81,31 @@ impl<R: Real> Fly<R> {
     /// Under a condition that changes the wiring the fly runs on a control graph
     /// made from the file's with `options.control_seed`.
     pub fn new(file: &GraphFile, harness: &Harness, options: Options) -> Result<Self, SimError> {
+        Self::on_graph(file, Arc::clone(file.graph()), "", harness, options)
+    }
+
+    /// A fly at rest on a graph that is not the file's own: one made from it by
+    /// changing signs or connections, to test what depends on them. The file
+    /// still supplies the neurons' names, which the harness is resolved against,
+    /// so the graph must have the file's neurons in the file's order.
+    ///
+    /// `tag` names the change. It becomes part of the identity a recording
+    /// carries, so that a recording made on one graph is refused on another. An
+    /// empty tag means the file's own graph.
+    pub fn on_graph(
+        file: &GraphFile,
+        graph: Arc<Graph>,
+        tag: &str,
+        harness: &Harness,
+        options: Options,
+    ) -> Result<Self, SimError> {
+        if graph.neuron_count() != file.graph().neuron_count() {
+            return Err(SimError::World(format!(
+                "the graph has {} neurons and the file {}",
+                graph.neuron_count(),
+                file.graph().neuron_count()
+            )));
+        }
         let steps = (options.tick_ms / options.model.dt).round();
         // A tick that is not a number at all fails the first test too.
         let whole = steps.is_finite()
@@ -94,9 +119,9 @@ impl<R: Real> Fly<R> {
         }
         let mut rig = Rig::new(harness, file)?;
         rig.set_condition(options.condition);
-        let graph = match options.condition.graph(file.graph(), options.control_seed) {
+        let graph = match options.condition.graph(&graph, options.control_seed) {
             Some(control) => Arc::new(control),
-            None => Arc::clone(file.graph()),
+            None => graph,
         };
         let net = Network::new(graph, options.model)?;
         let mut brain = kernel::Fly::new(net, options.kernel, options.seed);
@@ -104,7 +129,11 @@ impl<R: Real> Fly<R> {
         Ok(Self {
             brain,
             rig,
-            graph_id: file.id(),
+            graph_id: if tag.is_empty() {
+                file.id()
+            } else {
+                format!("{}+{tag}", file.id())
+            },
             harness_id: harness.id(),
             control_seed: options.control_seed,
             tick_ms: options.tick_ms,

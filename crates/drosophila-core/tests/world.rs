@@ -8,7 +8,7 @@ mod common;
 
 use std::collections::BTreeMap;
 
-use common::harness_graph_file;
+use common::{WORLD_HARNESS as HARNESS, harness_graph_file};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
 use drosophila_core::sim::body::{Body, ReducedBody};
@@ -16,35 +16,6 @@ use drosophila_core::sim::{
     Beat, Clock, Creature, Fly, Mind, Options, Scenario, SimError, Simulation, World,
     WorldRecording,
 };
-
-const HARNESS: &str = r#"{
-  "format": 1,
-  "name": "world-test",
-  "dataset": "test-v1",
-  "channels": 2,
-  "senses": [
-    {"channel": "taste_labellum", "element": "sugar",
-     "target": {"where": {"type": ["LB3c"]}, "count": 2},
-     "input": "rate", "gain": 400.0, "provenance": "literature", "source": "a test"},
-    {"channel": "flow_yaw", "element": "left",
-     "target": {"unit": "DNa02@L"}, "input": "current", "gain": 10.0, "offset": 7.0,
-     "provenance": "hand_set"},
-    {"channel": "flow_yaw", "element": "right",
-     "target": {"unit": "DNa02@R"}, "input": "current", "gain": 10.0, "offset": 7.0,
-     "provenance": "hand_set"}
-  ],
-  "actions": [
-    {"channel": "proboscis_extend",
-     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
-     "provenance": "literature"},
-    {"channel": "ingest",
-     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
-     "provenance": "literature"},
-    {"channel": "walk_turn",
-     "decoder": {"difference": {"terms": [{"left": {"unit": "DNa02@L"}, "right": {"unit": "DNa02@R"}}], "full_scale": 50.0, "tau": 60.0}},
-     "provenance": "literature"}
-  ]
-}"#;
 
 const FEED: &str = include_str!("../scenarios/feed.json");
 const DRINK: &str = include_str!("../scenarios/drink.json");

@@ -77,6 +77,40 @@ impl Model {
         }
     }
 
+    /// The names of the constants, as [`Model::set`] takes them.
+    pub const NAMES: [&'static str; 10] = [
+        "dt",
+        "v_rest",
+        "v_reset",
+        "v_threshold",
+        "tau_membrane",
+        "tau_synapse",
+        "refractory",
+        "delay",
+        "weight",
+        "input_weight",
+    ];
+
+    /// Sets one constant by its name. `None` if there is no constant of that
+    /// name. Setting `weight` leaves `input_weight` as it is.
+    pub fn set(&mut self, name: &str, value: f64) -> Option<()> {
+        let field = match name {
+            "dt" => &mut self.dt,
+            "v_rest" => &mut self.v_rest,
+            "v_reset" => &mut self.v_reset,
+            "v_threshold" => &mut self.v_threshold,
+            "tau_membrane" => &mut self.tau_membrane,
+            "tau_synapse" => &mut self.tau_synapse,
+            "refractory" => &mut self.refractory,
+            "delay" => &mut self.delay,
+            "weight" => &mut self.weight,
+            "input_weight" => &mut self.input_weight,
+            _ => return None,
+        };
+        *field = value;
+        Some(())
+    }
+
     /// The delay in whole steps, rounded to the nearest as Brian2 does.
     pub fn delay_steps(&self) -> u32 {
         (self.delay / self.dt).round() as u32

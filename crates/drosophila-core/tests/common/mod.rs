@@ -389,3 +389,35 @@ pub const HARNESS: &str = r#"{
      "provenance": "hand_set"}
   ]
 }"#;
+
+/// A harness for the same graph file with what a fly in a world needs: sugar at
+/// the proboscis drives the motor neuron that extends it and pumps, and image
+/// motion on one eye drives that side's turning neuron.
+pub const WORLD_HARNESS: &str = r#"{
+  "format": 1,
+  "name": "world-test",
+  "dataset": "test-v1",
+  "channels": 2,
+  "senses": [
+    {"channel": "taste_labellum", "element": "sugar",
+     "target": {"where": {"type": ["LB3c"]}, "count": 2},
+     "input": "rate", "gain": 400.0, "provenance": "literature", "source": "a test"},
+    {"channel": "flow_yaw", "element": "left",
+     "target": {"unit": "DNa02@L"}, "input": "current", "gain": 10.0, "offset": 7.0,
+     "provenance": "hand_set"},
+    {"channel": "flow_yaw", "element": "right",
+     "target": {"unit": "DNa02@R"}, "input": "current", "gain": 10.0, "offset": 7.0,
+     "provenance": "hand_set"}
+  ],
+  "actions": [
+    {"channel": "proboscis_extend",
+     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
+     "provenance": "literature"},
+    {"channel": "ingest",
+     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
+     "provenance": "literature"},
+    {"channel": "walk_turn",
+     "decoder": {"difference": {"terms": [{"left": {"unit": "DNa02@L"}, "right": {"unit": "DNa02@R"}}], "full_scale": 50.0, "tau": 60.0}},
+     "provenance": "literature"}
+  ]
+}"#;

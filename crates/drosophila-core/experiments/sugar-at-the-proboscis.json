@@ -1,0 +1,126 @@
+{
+  "name": "sugar at the proboscis",
+  "about": "Sugar on the labellum drives the motor neuron of proboscis extension, and it halts the walking neurons. The first is the published model's own headline result; the second is the model result of Sapkal et al. 2024. Each arm is a walking fly; the sugar is an arm.",
+  "source": "Shiu et al. 2024; Sapkal et al. 2024",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "walking",
+      "sensors": {
+        "walk_drive": 0.5
+      }
+    },
+    {
+      "name": "walking, sugar",
+      "sensors": {
+        "walk_drive": 0.5,
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "sugar",
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "sugar, rewired",
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      },
+      "condition": "rewired",
+      "control_seed": 1
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.5,
+      "window": [
+        0.5,
+        1.5
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "MN11D": {
+      "type": [
+        "MN11D"
+      ]
+    },
+    "BDN2": {
+      "type": [
+        "DNg100"
+      ]
+    },
+    "oDN1": {
+      "type": [
+        "DNg97"
+      ]
+    },
+    "Bluebell": {
+      "type": [
+        "DNg60"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar, rewired",
+      "is": "lower",
+      "than": "sugar",
+      "in_fly": "a control of this project: the response depends on the wiring",
+      "source": "fidelity.md, section 13"
+    },
+    {
+      "measure": "BDN2",
+      "variant": "walking",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating BDN2 starts forward walking; here the drive is on it",
+      "source": "Sapkal et al. 2024"
+    },
+    {
+      "measure": "BDN2",
+      "variant": "walking, sugar",
+      "is": "lower",
+      "than": "walking",
+      "by": 5.0,
+      "in_fly": "in the authors' model, sugar taste neurons driven with walking commands suppress oDN1 and BDN2; flies halt at food",
+      "source": "Sapkal et al. 2024"
+    },
+    {
+      "measure": "oDN1",
+      "variant": "walking, sugar",
+      "is": "lower",
+      "than": "walking",
+      "by": 5.0,
+      "in_fly": "the same",
+      "source": "Sapkal et al. 2024"
+    },
+    {
+      "measure": "act:walk_forward",
+      "variant": "walking, sugar",
+      "is": "lower",
+      "than": "walking",
+      "by": 0.1,
+      "in_fly": "flies halt at food",
+      "source": "Sapkal et al. 2024"
+    }
+  ]
+}

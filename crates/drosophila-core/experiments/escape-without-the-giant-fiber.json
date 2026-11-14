@@ -1,0 +1,58 @@
+{
+  "name": "escape without the giant fiber",
+  "about": "A ball comes at a walking fly from the side, with the Giant Fiber (DNp01) and with it silenced. The harness reads the jump from the Giant Fiber, so silencing it must abolish the jump: that checks the bench against something known by construction. Whether the fly still leaves the ground, by its take-off neurons, is what the run shows. The arms' recordings can be played side by side.",
+  "source": "this project's harness",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "no giant fiber",
+      "silence": [
+        {
+          "type": [
+            "DNp01"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rewired",
+      "condition": "rewired",
+      "control_seed": 1
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/escape.json"
+    }
+  },
+  "read": {
+    "giant fiber": {
+      "type": [
+        "DNp01"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "answered",
+      "variant": "intact",
+      "is": "above",
+      "value": 0.5
+    },
+    {
+      "measure": "act:jump",
+      "variant": "no giant fiber",
+      "is": "lower",
+      "in_fly": "by construction: the jump is read from the neuron that is silenced",
+      "source": "this project's harness"
+    },
+    {
+      "measure": "answered",
+      "variant": "rewired",
+      "is": "lower"
+    }
+  ],
+  "seeds": 6
+}

@@ -1,0 +1,243 @@
+{
+  "name": "sugar on the legs",
+  "about": "The leg taste cells proposed to taste sugar are driven on all six legs. In the fly this stops walking and brings the proboscis out, and the path is traced: from LgLG4 through AN01B004 to the proboscis motor neuron MN9 and to a neuron that halts walking, and through AN05B106 to the pump (MN11D). The arms after the first three are the hypotheses of question Q026 for why the model does not carry it.",
+  "source": "Tastekin et al. 2026; Thoma et al. 2016",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "sugar",
+      "about": "the stimulus, under settled",
+      "hold": [
+        {
+          "where": {
+            "type": [
+              "LgLG3",
+              "LgLG4",
+              "LgAG2"
+            ]
+          },
+          "rate": 150.0
+        }
+      ]
+    },
+    {
+      "name": "walking",
+      "sensors": {
+        "walk_drive": 0.5
+      }
+    },
+    {
+      "name": "walking, sugar",
+      "extends": [
+        "sugar"
+      ],
+      "sensors": {
+        "walk_drive": 0.5
+      }
+    },
+    {
+      "name": "H1 unpredicted excite",
+      "about": "neurons with no usable transmitter prediction excite, as in the published rule",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "H1 monoamines excite",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "dopamine",
+              "serotonin",
+              "octopamine"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "H2 weight 0.275",
+      "extends": [
+        "sugar"
+      ],
+      "model": {
+        "weight": 0.275
+      }
+    },
+    {
+      "name": "H3 no DNg103",
+      "extends": [
+        "sugar"
+      ],
+      "silence": [
+        {
+          "type": [
+            "DNg103"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H2 and H3",
+      "extends": [
+        "H2 weight 0.275",
+        "H3 no DNg103"
+      ]
+    },
+    {
+      "name": "published model",
+      "about": "every sign and the weight as published",
+      "extends": [
+        "sugar"
+      ],
+      "model": {
+        "weight": 0.275
+      },
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "histamine",
+              "dopamine",
+              "serotonin",
+              "octopamine",
+              "unclear",
+              "absent"
+            ]
+          },
+          "sign": 1
+        },
+        {
+          "where": {
+            "type": [
+              "GLNO",
+              "lLN1_bc"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "window": [
+        0.5,
+        1.0
+      ]
+    }
+  },
+  "read": {
+    "AN01B004": {
+      "type": [
+        "AN01B004"
+      ]
+    },
+    "AN05B106": {
+      "type": [
+        "AN05B106"
+      ]
+    },
+    "Dandelion": {
+      "type": [
+        "AN13B002"
+      ]
+    },
+    "DNg103": {
+      "type": [
+        "DNg103"
+      ]
+    },
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "MN11D": {
+      "type": [
+        "MN11D"
+      ]
+    },
+    "BDN2": {
+      "type": [
+        "DNg100"
+      ]
+    },
+    "oDN1": {
+      "type": [
+        "DNg97"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "AN01B004",
+      "variant": "sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "LgLG4 connects to Bract I and II in two hops via the ascending neuron AN01B004",
+      "source": "Tastekin et al. 2026"
+    },
+    {
+      "measure": "DNg103",
+      "variant": "sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "DNg103 receives direct inputs from LgLG4, its strongest partner, and LgAG2",
+      "source": "Tastekin et al. 2026"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "a sensorimotor arc connecting LgLG4 to MN9; leg stimulation elicits proboscis extension",
+      "source": "Tastekin et al. 2026"
+    },
+    {
+      "measure": "MN11D",
+      "variant": "sugar",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "AN05B106 connects LgLG4 to the motor neurons controlling pharyngeal pumping, MN11D",
+      "source": "Tastekin et al. 2026"
+    },
+    {
+      "measure": "BDN2",
+      "variant": "walking, sugar",
+      "is": "lower",
+      "than": "walking",
+      "by": 5.0,
+      "in_fly": "on a floor of sugar walking is greatly reduced; leg sweet cells that end in the cord suppress locomotion",
+      "source": "Thoma et al. 2016"
+    },
+    {
+      "measure": "act:walk_forward",
+      "variant": "walking, sugar",
+      "is": "lower",
+      "than": "walking",
+      "by": 0.1,
+      "in_fly": "the same",
+      "source": "Thoma et al. 2016"
+    }
+  ]
+}

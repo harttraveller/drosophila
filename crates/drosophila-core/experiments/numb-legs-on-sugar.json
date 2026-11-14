@@ -1,0 +1,51 @@
+{
+  "name": "numb legs on sugar",
+  "about": "A walking fly on a floor of sugar, with its leg sugar cells and with them silenced. In the fly, wild-type flies all but stop on sugar and flies with the leg sweet cells that end in the thoracic ganglia blocked stay restless.",
+  "source": "Thoma et al. 2016",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "numb legs",
+      "silence": [
+        {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ]
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/floor-sugar.json"
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "BDN2": {
+      "type": [
+        "DNg100"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "path",
+      "variant": "intact",
+      "is": "lower",
+      "than": "numb legs",
+      "by": 50.0,
+      "in_fly": "locomotion of wild-type flies was greatly reduced on sucrose; with the cells blocked the flies tended to be restless even on sugar",
+      "source": "Thoma et al. 2016"
+    }
+  ],
+  "seeds": 6
+}

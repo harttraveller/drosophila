@@ -1,0 +1,4 @@
+{
+  "name": "shiu",
+  "about": "The published model, unchanged: Shiu et al. 2024. A connection inhibits if its neuron is predicted to release GABA or glutamate and excites otherwise, and a contact weighs 0.275 mV."
+}

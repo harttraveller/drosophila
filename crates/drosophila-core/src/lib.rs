@@ -6,8 +6,11 @@
 //! - [`data`]: source tables to a graph file, and loading one.
 //! - [`harness`]: a body's channels connected to a brain's neurons, as data.
 //! - [`sim`]: a fly as a whole (brain, harness and clock), with recording and
-//!   replay. Its body and world follow in a later phase of the plan.
+//!   replay, its body, its world, and scenarios.
+//! - [`bench`]: experiments on the fly as data. Variants of the model and the
+//!   graph, run side by side over seeds, with what is expected of each.
 
+pub mod bench;
 pub mod data;
 pub mod harness;
 pub mod kernel;

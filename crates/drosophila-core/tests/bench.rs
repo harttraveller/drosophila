@@ -1,0 +1,507 @@
+//! The experiment bench on the nine-neuron test graph: variants, experiments,
+//! expectations, traces, recordings and screens.
+//!
+//! In that graph two taste neurons (LB3c) drive the left descending neuron
+//! (DNa02) hard, which drives the motor neuron (MN9) hard. The right DNa02 is
+//! inhibitory and weakly connected.
+
+mod common;
+
+use std::sync::Arc;
+
+use common::{WORLD_HARNESS, harness_graph_file};
+use drosophila_core::bench::{
+    Bench, Experiment, Keep, Protocol, Relation, Screen, Variant, between,
+};
+use drosophila_core::data::{GraphFile, Selector};
+use drosophila_core::harness::Harness;
+use drosophila_core::kernel::Model;
+use drosophila_core::sim::SimError;
+
+const DRINK: &str = include_str!("../scenarios/drink.json");
+
+struct Lab {
+    file: GraphFile,
+    harness: Harness,
+    _directory: tempfile::TempDir,
+}
+
+fn lab() -> Lab {
+    let directory = tempfile::tempdir().unwrap();
+    Lab {
+        file: harness_graph_file(directory.path()),
+        harness: Harness::from_json(WORLD_HARNESS).unwrap(),
+        _directory: directory,
+    }
+}
+
+impl Lab {
+    fn bench(&self) -> Bench<'_> {
+        Bench {
+            file: &self.file,
+            harness: &self.harness,
+        }
+    }
+}
+
+fn variant(json: &str) -> Variant {
+    Variant::from_json(json).unwrap()
+}
+
+/// Sugar at the proboscis from 0.2 s to 0.8 s of one second, read at the relay
+/// and at the motor neuron.
+const SUGAR: &str = r#"{
+  "name": "sugar",
+  "about": "Sugar at the proboscis drives the motor neuron through one relay.",
+  "source": "a test",
+  "variants": [
+    {"name": "no relay", "silence": [{"type": ["DNa02"], "side": ["L"]}]},
+    {"name": "muted relay", "mute": [{"type": ["DNa02"], "side": ["L"]}]},
+    {"name": "weak", "edges": [{"from": {"type": ["DNa02"]}, "to": {"type": ["MN9"]}, "scale": 0.01}]},
+    {"name": "reversed", "signs": [{"where": {"type": ["DNa02"], "side": ["L"]}, "sign": -1}]},
+    {"name": "light", "model": {"weight": 0.001}},
+    {"name": "light and weak", "extends": ["light", "weak"]},
+    {"name": "held", "hold": [{"where": {"type": ["MN9"]}, "current": 15.0}]},
+    {"name": "no wiring", "condition": "edges_removed"}
+  ],
+  "protocol": {"brain": {
+    "seconds": 1.0,
+    "steps": [{"from": 0.2, "until": 0.8, "sensors": {"taste_labellum.sugar": 1.0}}],
+    "window": [0.3, 0.8]
+  }},
+  "read": {"relay": {"type": ["DNa02"], "side": ["L"]}, "motor": {"type": ["MN9"]}},
+  "expect": [
+    {"measure": "motor", "variant": "intact", "is": "above", "value": 20.0},
+    {"measure": "motor", "variant": "no relay", "is": "lower", "by": 10.0,
+     "in_fly": "nothing; this is the test graph", "source": "a test"},
+    {"measure": "relay", "variant": "weak", "is": "same"},
+    {"measure": "motor", "variant": "weak", "is": "higher"},
+    {"measure": "act:proboscis_extend", "variant": "reversed", "is": "below", "value": 0.01}
+  ],
+  "seeds": 4
+}"#;
+
+#[test]
+fn presets_are_variants_and_variants_fold_what_they_extend() {
+    let settled = Variant::preset("settled").unwrap();
+    assert_eq!(settled.model["weight"], 0.2);
+    assert_eq!(settled.signs.len(), 4);
+    assert!(Variant::preset("shiu").unwrap().is_plain());
+    assert!(Variant::preset("nothing").is_none());
+    assert_eq!(Variant::presets().len(), 2);
+
+    // A variant that leaves one addition of a preset out says so by overriding
+    // it: later rules win.
+    let known = [variant(
+        r#"{"name": "quiet", "silence": [{"type": ["KC"]}], "model": {"weight": 0.3}}"#,
+    )];
+    let child = variant(
+        r#"{"name": "child", "extends": ["settled", "quiet"],
+            "signs": [{"where": {"transmitter": ["histamine"]}, "sign": 1}],
+            "model": {"delay": 1.0}}"#,
+    );
+    let resolved = child.resolved(&known).unwrap();
+    assert_eq!(resolved.name, "child");
+    assert_eq!(resolved.signs.len(), 5, "the preset's four, then its own");
+    assert_eq!(resolved.signs[4].sign, 1);
+    assert_eq!(
+        (resolved.model["weight"], resolved.model["delay"]),
+        (0.3, 1.0)
+    );
+    assert_eq!(resolved.silence.len(), 1);
+    let model = resolved.model(Model::shiu()).unwrap();
+    assert_eq!(
+        (model.weight, model.delay, model.tau_synapse),
+        (0.3, 1.0, 5.0)
+    );
+    assert!(
+        resolved
+            .changes()
+            .iter()
+            .any(|line| line.contains("weight = 0.3"))
+    );
+
+    // The tag is of what changes, not of the name.
+    let mut renamed = resolved.clone();
+    renamed.name = "other".to_owned();
+    renamed.about = "the same changes".to_owned();
+    assert_eq!(renamed.tag(), resolved.tag());
+    assert_eq!(resolved.tag().len(), 16);
+    assert_eq!(Variant::default().tag(), "");
+    renamed.control_seed = 9;
+    assert_ne!(renamed.tag(), resolved.tag());
+
+    // Two variants that share a base, combined: the base is taken once, so it
+    // does not undo what the first of them changed.
+    let family = [
+        variant(r#"{"name": "base", "model": {"weight": 0.2}, "silence": [{"type": ["KC"]}]}"#),
+        variant(r#"{"name": "heavy", "extends": ["base"], "model": {"weight": 0.5}}"#),
+        variant(r#"{"name": "slow", "extends": ["base"], "model": {"delay": 3.0}}"#),
+    ];
+    let both = variant(r#"{"name": "both", "extends": ["heavy", "slow"]}"#)
+        .resolved(&family)
+        .unwrap();
+    assert_eq!((both.model["weight"], both.model["delay"]), (0.5, 3.0));
+    assert_eq!(both.silence.len(), 1, "the base's changes are made once");
+
+    assert!(
+        variant(r#"{"extends": ["nobody"]}"#)
+            .resolved(&known)
+            .is_err()
+    );
+    let round = [variant(r#"{"name": "a", "extends": ["a"]}"#)];
+    assert!(round[0].resolved(&round).is_err());
+    assert!(
+        variant(r#"{"model": {"wait": 1.0}}"#)
+            .model(Model::shiu())
+            .is_err()
+    );
+    assert!(
+        variant(r#"{"condition": "upside_down"}"#)
+            .condition()
+            .is_err()
+    );
+    assert!(Variant::from_json(r#"{"sign": 1}"#).is_err());
+}
+
+#[test]
+fn a_variant_makes_its_graph_from_the_file_without_touching_it() {
+    let lab = lab();
+    let base = lab.file.graph();
+    // Rows: 0 and 1 are DNa02 left and right, 2 and 3 LB3c, 6 MN9.
+    assert_eq!(
+        (base.count(0, 6), base.count(2, 0), base.count(1, 6)),
+        (300, 400, -6)
+    );
+
+    // Nothing to change: the file's own graph, shared.
+    let plain = variant(r#"{"silence": [{"type": ["KC"]}]}"#);
+    assert!(Arc::ptr_eq(&plain.graph(&lab.file).unwrap(), base));
+
+    // A sign is given whatever the neuron had: the inhibitory right DNa02
+    // excites, the excitatory left one inhibits.
+    let flipped = variant(
+        r#"{"signs": [{"where": {"type": ["DNa02"], "side": ["R"]}, "sign": 1},
+                      {"where": {"type": ["DNa02"], "side": ["L"]}, "sign": -1}]}"#,
+    )
+    .graph(&lab.file)
+    .unwrap();
+    assert_eq!(
+        (
+            flipped.count(1, 6),
+            flipped.count(0, 6),
+            flipped.count(2, 0)
+        ),
+        (6, -300, 400)
+    );
+    assert_eq!(flipped.edge_count(), base.edge_count());
+
+    // A sign of zero removes every connection the neurons make.
+    let cut = variant(r#"{"signs": [{"where": {"type": ["LB3c"]}, "sign": 0}]}"#)
+        .graph(&lab.file)
+        .unwrap();
+    assert_eq!(
+        (cut.count(2, 0), cut.count(3, 0), cut.count(0, 6)),
+        (0, 0, 300)
+    );
+    assert!(cut.edge_count() < base.edge_count());
+
+    // Connections between two groups scaled, then removed, then reversed.
+    let scaled = |scale: f64| {
+        variant(&format!(
+            r#"{{"edges": [{{"from": {{"type": ["DNa02"]}}, "to": {{"type": ["MN9"]}}, "scale": {scale}}}]}}"#
+        ))
+        .graph(&lab.file)
+        .unwrap()
+    };
+    assert_eq!(
+        (scaled(0.5).count(0, 6), scaled(0.5).count(1, 6)),
+        (150, -3)
+    );
+    assert_eq!(
+        scaled(0.5).count(2, 0),
+        400,
+        "other connections are left alone"
+    );
+    assert_eq!(scaled(0.0).count(0, 6), 0);
+    assert_eq!(scaled(-1.0).count(0, 6), -300);
+    assert_eq!(
+        scaled(1000.0).count(0, 6),
+        i16::MAX,
+        "held to what an edge can store"
+    );
+    assert_eq!(base.count(0, 6), 300);
+
+    // A selector that picks nothing is refused, as a misspelt name would be.
+    let typo = variant(r#"{"signs": [{"where": {"type": ["DNa2"]}, "sign": 1}]}"#);
+    assert!(matches!(typo.graph(&lab.file), Err(SimError::World(_))));
+    let typo = variant(r#"{"name": "x", "silence": [{"type": ["MN99"]}]}"#);
+    assert!(lab.bench().fly(&typo, 20.0, 0).is_err());
+}
+
+#[test]
+fn an_experiment_runs_every_arm_and_judges_what_was_expected() {
+    let lab = lab();
+    let experiment = Experiment::from_json(SUGAR).unwrap();
+    assert_eq!(
+        Experiment::from_json(&experiment.to_json()).unwrap(),
+        experiment
+    );
+    let report = lab
+        .bench()
+        .run(
+            &experiment,
+            Keep {
+                traces: true,
+                recordings: false,
+            },
+        )
+        .unwrap();
+    let names: Vec<&str> = report.arms.iter().map(|arm| arm.name.as_str()).collect();
+    assert_eq!(names[..3], ["intact", "no relay", "muted relay"]);
+    assert_eq!(report.arms.len(), 9);
+    let mean = |arm: &str, measure: &str| report.arm(arm).unwrap().measures[measure].mean;
+
+    // Intact: the relay and the motor neuron fire, and the proboscis goes out.
+    assert!(mean("intact", "relay") > 50.0 && mean("intact", "motor") > 50.0);
+    assert!(mean("intact", "act:proboscis_extend") > 0.3);
+    assert!(mean("intact", "spikes") > 100.0);
+    // Without the relay, or with the relay's sign reversed, the motor neuron
+    // is silent though the taste neurons still fire.
+    assert_eq!(mean("no relay", "motor"), 0.0);
+    assert_eq!(mean("reversed", "motor"), 0.0);
+    assert!(mean("reversed", "relay") > 50.0);
+    // A silenced neuron does not fire. A muted one fires and is not heard.
+    assert_eq!(mean("no relay", "relay"), 0.0);
+    assert!(mean("muted relay", "relay") > 50.0);
+    assert_eq!(mean("muted relay", "motor"), 0.0);
+    // A weak connection, a light weight, and both together.
+    assert!(mean("weak", "motor") < mean("intact", "motor"));
+    assert!(mean("light", "relay") < mean("intact", "relay"));
+    assert!(mean("light and weak", "motor") <= mean("light", "motor"));
+    // A current held on the motor neuron fires it before the sugar comes.
+    assert!(mean("held", "motor") > mean("intact", "motor"));
+    // With no wiring the taste neurons fire alone.
+    assert_eq!(
+        (mean("no wiring", "relay"), mean("no wiring", "motor")),
+        (0.0, 0.0)
+    );
+    assert!(mean("no wiring", "spikes") > 100.0);
+
+    // Each arm says what it changes, and carries its variant resolved.
+    let arm = report.arm("light and weak").unwrap();
+    assert_eq!(arm.changes.len(), 2);
+    assert_eq!(arm.variant.model["weight"], 0.001);
+    assert!(report.arm("intact").unwrap().changes.is_empty());
+    assert_eq!(arm.runs.len(), 4);
+
+    // The expectations: the fourth is wrong on purpose.
+    let met: Vec<bool> = report.outcomes.iter().map(|outcome| outcome.met).collect();
+    assert_eq!(met, [true, true, true, false, true]);
+    assert_eq!(report.score(), Some(0.8));
+    assert_eq!(report.outcomes[1].expectation.is, Relation::Lower);
+    assert!(report.outcomes[1].against > 50.0 && report.outcomes[1].found == 0.0);
+
+    // The first seed of each arm, tick by tick: nothing before the sugar.
+    let trace = report.arm("intact").unwrap().trace.as_ref().unwrap();
+    assert_eq!(trace.tick_ms, 20.0);
+    let motor = &trace.series["motor"];
+    assert_eq!(motor.len(), 50);
+    assert!(motor[..10].iter().all(|&rate| rate == 0.0) && motor[20] > 50.0);
+    let proboscis = &trace.series["act:proboscis_extend"];
+    assert_eq!(proboscis.len(), 50);
+    assert!(proboscis[5] == 0.0 && proboscis[30] > 0.3);
+    assert!(
+        !trace.series.contains_key("act:jump"),
+        "an action that never acts is left out"
+    );
+
+    // The report as text and as data.
+    let text = report.markdown();
+    assert!(text.contains("| `motor` |") && text.contains("**no relay**"));
+    assert!(text.contains("| **no** |") && !text.contains("act:jump"));
+    assert!(report.to_json().contains("\"experiment\":\"sugar\""));
+
+    // The same experiment again gives the same numbers.
+    let again = lab.bench().run(&experiment, Keep::default()).unwrap();
+    assert_eq!(
+        again.arm("weak").unwrap().runs,
+        report.arm("weak").unwrap().runs
+    );
+    assert!(again.arm("weak").unwrap().trace.is_none());
+}
+
+#[test]
+fn an_experiment_is_refused_when_it_names_what_is_not_there() {
+    let lab = lab();
+    let change = |from: &str, to: &str| Experiment::from_json(&SUGAR.replacen(from, to, 1));
+    let run = |experiment: Result<Experiment, SimError>| {
+        lab.bench().run(&experiment.unwrap(), Keep::default())
+    };
+    assert!(
+        run(change(
+            r#""relay": {"type": ["DNa02"]"#,
+            r#""relay": {"type": ["DNa03"]"#
+        ))
+        .is_err()
+    );
+    assert!(run(change("taste_labellum.sugar", "taste_labellum.umami")).is_err());
+    assert!(run(change(r#""measure": "relay""#, r#""measure": "delay""#)).is_err());
+    assert!(
+        run(change(
+            r#""variant": "weak", "is": "same""#,
+            r#""variant": "week", "is": "same""#
+        ))
+        .is_err()
+    );
+    assert!(run(change(r#""name": "weak""#, r#""name": "no relay""#)).is_err());
+    assert!(
+        change(r#""name": "weak", "#, "").is_err(),
+        "a variant with no name"
+    );
+    assert!(change(r#""seeds": 4"#, r#""seeds": 4, "sedes": 1"#).is_err());
+}
+
+#[test]
+fn an_experiment_in_a_world_reports_the_scenario_and_keeps_a_recording() {
+    let lab = lab();
+    // The experiment and its scenario as two files, the one naming the other.
+    let folder = tempfile::tempdir().unwrap();
+    std::fs::write(folder.path().join("drink.json"), DRINK).unwrap();
+    let path = folder.path().join("experiment.json");
+    std::fs::write(
+        &path,
+        r#"{
+          "name": "drink",
+          "variants": [{"name": "no relay", "silence": [{"type": ["DNa02"], "side": ["L"]}]}],
+          "protocol": {"world": {"scenario_file": "drink.json"}},
+          "read": {"motor": {"type": ["MN9"]}},
+          "expect": [{"measure": "ingested", "variant": "no relay", "is": "lower"},
+                     {"measure": "responds", "variant": "intact", "is": "above", "value": 0.5}],
+          "seeds": 2
+        }"#,
+    )
+    .unwrap();
+    let experiment = Experiment::from_file(&path).unwrap();
+    assert!(matches!(
+        &experiment.protocol,
+        Protocol::World {
+            scenario: Some(_),
+            ..
+        }
+    ));
+    let report = lab
+        .bench()
+        .run(
+            &experiment,
+            Keep {
+                traces: true,
+                recordings: true,
+            },
+        )
+        .unwrap();
+    // The scenario's terms are measures, beside the readings.
+    let intact = report.arm("intact").unwrap();
+    assert!(intact.measures["ingested"].mean > 0.1 && intact.measures["motor"].mean > 5.0);
+    let cut = report.arm("no relay").unwrap();
+    assert_eq!(
+        (cut.measures["ingested"].mean, cut.measures["motor"].mean),
+        (0.0, 0.0)
+    );
+    assert!(report.outcomes.iter().all(|outcome| outcome.met));
+    assert!(
+        report
+            .engineered
+            .iter()
+            .any(|line| line.contains("tethered"))
+    );
+    assert_eq!(intact.trace.as_ref().unwrap().series["motor"].len(), 500);
+
+    // Each arm's first run can be played back on a fly of that arm, and not on
+    // a fly of another.
+    let bench = lab.bench();
+    for arm in &report.arms {
+        let recording = arm.recording.as_ref().unwrap();
+        let fly = bench.fly(&arm.variant, experiment.tick_ms, 0).unwrap();
+        let replayed = recording.replay(vec![fly]).unwrap();
+        assert_eq!(replayed.tally(0).ingested, arm.runs[0]["ingested"]);
+    }
+    let other = bench.fly(&cut.variant, experiment.tick_ms, 0).unwrap();
+    assert!(matches!(
+        intact.recording.as_ref().unwrap().replay(vec![other]),
+        Err(SimError::Diverged { .. })
+    ));
+    assert!(Experiment::from_file(&folder.path().join("missing.json")).is_err());
+}
+
+#[test]
+fn a_screen_ranks_candidates_by_what_they_change() {
+    let lab = lab();
+    let graph = lab.file.graph();
+    let rows = |kind: &str| {
+        lab.file
+            .neurons()
+            .select(&Selector::new([("type", vec![kind])]))
+            .unwrap()
+    };
+    // Between the taste neurons and the motor neuron, in two connections: the
+    // left relay. The right one takes a connection from the left and gives one
+    // to the motor neuron, so it is on a path of three.
+    assert_eq!(between(graph, &rows("LB3c"), &rows("MN9"), 2, 1), [0]);
+    assert_eq!(between(graph, &rows("LB3c"), &rows("MN9"), 3, 1), [0, 1]);
+    assert_eq!(
+        between(graph, &rows("LB3c"), &rows("MN9"), 3, 100),
+        [0],
+        "only strong connections"
+    );
+    assert!(
+        between(graph, &rows("MN9"), &rows("LB3c"), 4, 1).is_empty(),
+        "paths have a direction"
+    );
+
+    let screen = |candidates: &str, more: &str| {
+        Screen::from_json(&format!(
+            r#"{{"name": "what the proboscis needs", "experiment": {SUGAR},
+                "measure": "motor", "candidates": {candidates}{more}}}"#
+        ))
+        .unwrap()
+    };
+    // Silencing each in turn: the relay matters, the Kenyon cell does not.
+    let silenced = screen(r#"{"types": ["KC", "DNa02"]}"#, "");
+    let report = silenced.run(&lab.bench()).unwrap();
+    assert!(report.intact.mean > 50.0);
+    assert_eq!(report.rows[0].kind, "DNa02");
+    assert_eq!(
+        (report.rows[0].neurons, report.rows[0].measure.mean),
+        (2, 0.0)
+    );
+    assert!(report.rows[0].change < -50.0);
+    assert_eq!(
+        (report.rows[1].kind.as_str(), report.rows[1].change),
+        ("KC", 0.0)
+    );
+    assert!(report.markdown().contains("| `DNa02` | 2 |"));
+    assert!(report.to_json().contains("\"screen\""));
+
+    // The candidates found in the graph, not listed.
+    let found = screen(
+        r#"{"between": {"from": {"type": ["LB3c"]}, "to": {"type": ["MN9"]}, "hops": 3, "min_contacts": 1}}"#,
+        "",
+    );
+    assert_eq!(
+        found.kinds(&lab.file, graph).unwrap(),
+        [("DNa02".to_owned(), 2)]
+    );
+    assert_eq!(found.run(&lab.bench()).unwrap().rows.len(), 1);
+
+    // Driving each candidate instead: the Kenyon cell reaches the motor neuron.
+    let driven = screen(r#"{"types": ["KC"]}"#, r#", "activate": 200.0, "seeds": 3"#);
+    assert_eq!(driven.seeds, 3);
+    let report = driven.run(&lab.bench()).unwrap();
+    assert!(report.rows[0].change > 0.0, "{:?}", report.rows[0]);
+    assert!(
+        screen(r#"{"types": ["KD"]}"#, "")
+            .run(&lab.bench())
+            .is_err()
+    );
+}
