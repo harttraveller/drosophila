@@ -23,6 +23,7 @@ Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spik
 15. Phase 4: a closed loop, and three questions from the review
 16. The walking drive and the fly's actions
 17. Phase 5: the fly in a world
+18. Sugar on the legs
 
 ---
 
@@ -561,3 +562,36 @@ The primary term of each scenario, mean ± standard deviation:
 | Feeds | No | A walking fly does not feed (Q022). A fly given sugar at the proboscis responds, above every comparison but sides crossed, which taste cannot tell apart; and it drinks less than the clock |
 
 Costs are in `benchmarks.md`.
+
+**Note, later on 2026-11-14.** Taste on the legs was connected the same day, after the user supplied the article that names the cells. The harness is now `4ae10c88e332ddfa`. The four other scenarios were run again under it and every figure above is unchanged. `feed` is unchanged too, for another reason: section 18.
+
+## 18. Sugar on the legs
+
+2026-11-14. The literature harness gained taste on each leg: sugar to that leg's `LgLG3`, `LgLG4` and `LgAG2` cells and bitter to its `LgAG1` cells, at up to 150 events per second, and low salt at the proboscis to `LB3b` (Tastekin et al. 2026, text read). 166 senses, 20,200 neurons driven, id `4ae10c88e332ddfa`.
+
+**In a world.** `cargo run --release -p drosophila-core --example scenarios`, as in section 17, 12 seeds, `settled`.
+
+| Scenario | Fly | Other seeds | Clock | Sides crossed | Rewired |
+|---|---|---|---|---|---|
+| `feed`: `ingested`, microlitres | 0 | 0 | 0 | 0 | 0 |
+| `feed`: seconds with the proboscis out | 0 | 0 | 5.0 | 0 | 0 |
+| `floor-sugar`: path in 10 s, mm | 198.3 ± 6.0 | 195.5 ± 6.1 | 40.0 ± 3.1 | 128.1 ± 28.8 | 69.6 ± 5.4 |
+| `floor-plain`: path in 10 s, mm | 194.3 ± 10.6 | 201.7 ± 4.8 | 40.0 ± 3.1 | 138.6 ± 24.1 | 70.3 ± 5.8 |
+
+- **The fly does not stop for sugar and does not feed.** It walks as far on a floor of sugar as on a plain one. In the fly, walking on a floor of sugar is greatly reduced (Thoma et al. 2016, text read).
+- **A fly that is not driven to walk starts walking on sugar.** On a floor of sugar with no walking drive, the forward command is 0.77 within a second and the fly covers 156 mm in 8 s (2 seeds). Each of the three sugar types alone does the same; `LgAG2` alone also brings a leap.
+
+**In the bare brain.** `uv run validate legs`: each group driven at 150 events per second for 1 s, the last 0.5 s read, 12 flies, Hz per neuron.
+
+| Driven | Cells | AN01B004 | AN05B106 | Dandelion | DNg103 | MN9 | MN11D | BDN2 | oDN1 | Bluebell | P9 | Whole network, spikes/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Proboscis: LB3b, LB3c | 34 | 0 | 0 | 86.8 ± 2.6 | 62.2 ± 1.3 | 21.7 ± 4.5 | 15.8 ± 33.7 | 0 | 0 | 4.7 ± 1.6 | 0 | 18,347 ± 869 |
+| Legs: LgLG3 | 162 | 0 | 0 | 265.3 ± 0.7 | 0 | 0 | 0 | 0.2 ± 0.6 | 0.4 ± 1.0 | 0 | 0 | 46,195 ± 490 |
+| Legs: LgLG4 | 43 | 49.4 ± 0.7 | 80.0 ± 1.4 | 63.2 ± 1.9 | 120.9 ± 2.7 | 2.1 ± 1.1 | 0 | 0.2 ± 0.6 | 0.1 ± 0.3 | 0 | 0 | 14,735 ± 628 |
+| Legs: LgAG2 | 11 | 3.1 ± 0.7 | 9.5 ± 1.0 | 0 | 91.8 ± 3.2 | 0 | 0 | 0 | 0 | 0 | 0 | 3,657 ± 105 |
+| Legs: all three | 216 | 59.2 ± 1.2 | 82.1 ± 1.0 | 266.6 ± 0.9 | 148.2 ± 1.8 | 0 | 0 | 0 | 0 | 0 | 0 | 64,330 ± 925 |
+
+- **The first relays are the ones the article traces.** `LgLG4` reaches `AN01B004`, `AN05B106`, Dandelion and `DNg103`; `LgLG3` reaches Dandelion; `LgAG2` reaches `DNg103` (Tastekin et al. 2026, text read). The typing and the wiring agree at this step.
+- **The signal goes no further.** `MN9` fires at 2 Hz from `LgLG4` alone and not at all from the three together. The pump does not fire. From the proboscis, the same model gives `MN9` 22 Hz.
+- **The walking neurons do not fire in the bare brain.** So the walking seen in the world is not driven through BDN2, oDN1 or P9 directly; a spike or two there, and then the fly's own image motion (`findings.md`, entry 24), is the likeliest route. Not tested.
+- Why the signal stops is Q026.

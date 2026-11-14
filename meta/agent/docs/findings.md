@@ -25,12 +25,13 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 17. Water does nothing
 18. What the literature check changed
 19. The fly's own leg speed slows its walk
-20. A walking fly cannot find food
+20. A walking fly does not stop for food
 21. The fly drinks, slowly
 22. The fly follows a turning drum at half its rate
 23. Image motion makes the fly walk, and leap
 24. Walking in a world is faster than walking in the dark
 25. A rewired brain leaps at random
+26. Sugar on the legs reaches its first relays and no further
 
 ---
 
@@ -216,14 +217,15 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Why it matters:** the body of plan phase 5 will report joint movement. Whether that should reach the brain, and how strongly, is the same question as for leg contact.
 - **Open question:** Q002.
 
-## 20. A walking fly cannot find food
+## 20. A walking fly does not stop for food
 
-2026-11-14 (`fidelity.md`, section 17, `feed`).
+2026-11-14 (`fidelity.md`, sections 17 and 18).
 
-- **Seen:** driven to walk, the fly crosses a patch of sugar in about 0.7 s and does nothing. Its feet are on sugar and the body reports it; its proboscis stays in.
-- **Why:** the harness connects taste at the proboscis only. A fly's legs touch food first, and sugar on the legs is what stops it and brings the proboscis out (Thoma et al. 2016, abstract). Which of the typed leg taste cells in MaleCNS taste sugar is not known to this project, so no entry was written for them.
+- **Seen:** driven to walk, the fly crosses a patch of sugar in about 0.7 s and does nothing. On a floor that is all sugar it walks as far as on a plain one.
+- **First cause, removed:** the harness had no taste on the legs. A fly's legs touch food first, and sugar on the legs is what stops it and brings the proboscis out (Thoma et al. 2016). The cell types were not known to this project until the user supplied the article that proposes them (Tastekin et al. 2026, text read); they are connected now.
+- **What remains:** with them connected, nothing changes. See entry 26.
 - **Not done about it:** letting the proboscis taste food it is only standing over would have made the fly feed. That would be an engineered behaviour (`AGENTS.md`).
-- **Open question:** Q022.
+- **Open question:** Q026.
 
 ## 21. The fly drinks, slowly
 
@@ -266,3 +268,13 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Seen:** on a graph connected at random, with the walking drive, the body leaps 6 times in 6 s in `escape` and 14.5 ± 1.2 times in 20 s in `feed`, whatever is in the world. The intact brain leaps once, when the ball comes.
 - **Why it matters:** it shows what the `answered` score is for. Counting leaps while the ball is coming would give the rewired brain a point on every run.
 - **Open question:** none.
+
+## 26. Sugar on the legs reaches its first relays and no further
+
+2026-11-14 (`fidelity.md`, section 18).
+
+- **Seen:** driving the leg cells proposed to taste sugar fires the second-order neurons the literature traces from them, strongly: `AN01B004`, `AN05B106`, Dandelion, `DNg103` (Tastekin et al. 2026, text read). The motor neuron that extends the proboscis and the pump's stay silent, and the walking neurons are not held back. Sugar at the proboscis, in the same model, does reach them.
+- **Also seen:** a fly standing on sugar, not driven to walk, starts walking.
+- **Might mean:** the `settled` preset has cut the path (it silences every neuron with no usable transmitter prediction), or the weight is too low for a long path, or `DNg103`'s inhibition is too strong, or the path works by releasing an inhibition that a silent model does not have. The agreement at the first step says the cells are probably the right ones.
+- **Why it matters:** it is a published pathway that the model does not carry, with every neuron on it named. It is the kind of case the project is for.
+- **Open question:** Q026.

@@ -24,6 +24,7 @@ The aim is a fly whose vision starts where a fly's does. The feature path does t
 - A supplementary table of the MaleCNS release lists, for 892 right and 880 left columns, the column's L1, R7 and R8 neurons (`plan-research/R2-body-world.md`, section 3.1; seen by the research agent, not opened in this task).
 - Nothing in the references gives the direction a column looks in. Reference projects each made a rule of their own (the same section).
 - A unit, which is what a harness entry names, is one cell type on one side (`graph-file-format.md`, section 7). It cannot name one column.
+- A harness entry can already pick neurons by any text column of the neuron table (`where`), as the leg entries do with the nerve a cell enters by. So the brain's side needs a column on the neuron table that names each photoreceptor's ommatidium, and not a change to units.
 
 ## Tried
 

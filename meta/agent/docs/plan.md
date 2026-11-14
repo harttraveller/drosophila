@@ -559,7 +559,7 @@ Stage 3, built 2026-11-14: the world, scenarios and scores. All in `drosophila_c
 - **`Simulation`**: a world and several creatures, ticked in a fixed order, each creature on its own thread. A tally per creature of what it did. Inputs a run holds (the walking drive) and three ways to hold a fly (free, pivot, fixed) are stated conditions and are listed with the results.
 - **`Scenario`**: a simulation as a JSON file, seeded, with the mirror image run on odd seeds where the file says so, events that change the world at set times, the clock it is compared with, and score terms reported one by one.
 - **`WorldRecording`**: the scenario, the seed, every change to the world with its tick, and the hash of everything every so many ticks. A replay stops at the first hash that differs.
-- **Five scenario files** in `crates/drosophila-core/scenarios/`: `drink`, `feed`, `escape`, `turn`, `follow`.
+- **Seven scenario files** in `crates/drosophila-core/scenarios/`: `drink`, `feed`, `escape`, `turn`, `follow`, and `floor-sugar` with its comparison `floor-plain`, after a published experiment.
 - **The runner**: `cargo run --release -p drosophila-core --example scenarios`, which prints each term for the fly beside the comparisons, over seeds.
 - Tests: 5 for the eye, 5 for the world, 1 for the clock, 8 for scenarios with a small brain (drinking, turning, the ball, replay and its refusals, flies that see, hear and touch each other, several brains giving the same run twice).
 - Not built: see `backlog.md`, "The world: what the first version leaves out".
@@ -568,7 +568,7 @@ Stage 4, run 2026-11-14: the gate (`fidelity.md`, section 17).
 
 - **Turning with image motion: met.** Above every comparison; reversed with the eyes crossed.
 - **Escape: met in part.** The fly leaps when a ball comes, every time and at no other time, and is not struck. It ties with the crossed harness, since neither the score nor the leap has a side (Q008).
-- **Feeding: not met.** A walking fly crosses sugar and does not feed, because taste on the legs is not connected and it is not known which cells to connect (Q022). Given sugar at the proboscis it puts the proboscis out and drinks, slowly (Q025).
+- **Feeding: not met.** A walking fly crosses sugar and does not feed. At first taste on the legs was not connected (Q022, answered the same day from an article the user supplied). With it connected the fly still does not stop or feed: the signal reaches the first relays the literature traces and no further (Q026; `fidelity.md`, section 18). Given sugar at the proboscis it puts the proboscis out and drinks, slowly (Q025).
 - Nothing was engineered to meet it (rule 18).
 - Costs: the body and the world take under 1% of the brain's time (`benchmarks.md`).
 
@@ -613,7 +613,7 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Wing state (flying or not) | No | Q009: how a flight state should gate landing and the other flight commands |
 | Rotation, acceleration, gravity, airspeed | No | A gyroscope into the haltere cells produced a runaway spin in two reference projects; needs the self-generated part removed, and Q007 for the antennal cells |
 | Antennal wind and gravity | Yes, as one population | Q007: what each kind of cell does |
-| Taste on the legs; water and low salt on the proboscis | Sugar, bitter, water and high salt on the proboscis only | Q022 for the legs: which typed leg cells taste what. Without it a walking fly cannot find food. Q004 and Q017 for the proboscis |
+| Taste on the legs; water and low salt on the proboscis | Sugar and bitter on each leg; sugar, bitter, water, low salt and high salt on the proboscis | Q026: sugar on the legs does not reach the feeding or the halting neurons in the model. Pheromone on the legs needs more than one element (`backlog.md`). Q004 and Q017 for the proboscis |
 | Image motion other than yaw and pitch; loom direction; small targets | Yaw, pitch, loom size and growth, target size | Q008 for direction; a control experiment for each as it is added |
 | Vision from the photoreceptors | No. The body reports the light on each ommatidium; nothing carries it to the brain yet | Stage 5 and Q023: a unit per column, and which photoreceptor sits in which. Then a model in which the eye works (`fidelity.md`, section 6; phase 10) |
 | Sound, temperature, humidity, harmful heat and damage, carbon dioxide | No | A source for which cells carry each; the experiment library of phase 11 |
@@ -644,7 +644,7 @@ Tests:
 
 Benchmarks: body and world cost per fly-second (target: under 5% of the brain's); eye cost; throughput with 1, 12 and 100 flies in one world.
 
-Done when: under the literature harness the fly feeds, escapes and turns with visual rotation in headless scenarios, each beating every baseline by more than the measured noise. As of 2026-11-14 this is met for turning only (stage 4, above). What stands between the fly and the rest is research, in Q022 and Q008, not more engineering.
+Done when: under the literature harness the fly feeds, escapes and turns with visual rotation in headless scenarios, each beating every baseline by more than the measured noise. As of 2026-11-14 this is met for turning only (stage 4, above). What stands between the fly and the rest is research, in Q026 and Q008, not more engineering.
 
 If it does not: the app still ships as a way to watch and probe the brain, and the claims in section 2 are cut to what was shown.
 

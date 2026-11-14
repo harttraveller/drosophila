@@ -1,13 +1,19 @@
 ---
 id: Q022
 title: Which leg taste cells carry sugar, and which carry each other taste?
-status: open
+status: answered
 opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
 
 # Q022: Which leg taste cells carry sugar, and which carry each other taste?
+
+## Answer
+
+2026-11-14. The user supplied the article. Sugar: `LgLG3` and `LgLG4`, which end in the nerve cord, and `LgAG2`, which ascends. Bitter: `LgAG1`. Pheromones: `LgLG1a`, `LgLG1b`, `LgLG2`, `LgLG5` to `LgLG8`, and `LgAG1` again. Each is the authors' proposal from matching a type to labelled receptor lines (Tastekin et al. 2026, text read); `references.md` has the detail. No leg type was assigned to water.
+
+The literature harness now has `taste_leg` entries for sugar and bitter on each leg. Connecting them did not make the fly feed: that is Q026.
 
 MaleCNS types the taste cells of the legs by shape and wiring (`LgLG1a`, `LgLG1b`, `LgLG2` to `LgLG8`, `LgAG1` to `LgAG9`) and does not say what each tastes. The harness connects taste at the proboscis only, so a walking fly cannot taste the food it stands on.
 

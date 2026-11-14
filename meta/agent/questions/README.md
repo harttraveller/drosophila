@@ -63,7 +63,8 @@ Two or three sentences that say what is not known.
 | [Q019](Q019-sapkal-name-correspondence.md) | Do the MaleCNS types match the neurons named in Sapkal et al. 2024? | open | literature | agent |
 | [Q020](Q020-alarm-and-landing.md) | Is there a fading alarm that ends a flight? | open | both | user |
 | [Q021](Q021-body-constants.md) | Are the reduced body's physical constants right at their sources? | open | literature | agent |
-| [Q022](Q022-leg-taste-cells.md) | Which leg taste cells carry sugar, and which carry each other taste? | open | literature | agent |
+| [Q022](answered/Q022-leg-taste-cells.md) | Which leg taste cells carry sugar, and which carry each other taste? | answered 2026-11-14 | literature | agent |
 | [Q023](Q023-photoreceptor-columns.md) | Which photoreceptors belong to which ommatidium, and where does each ommatidium look? | open | both | user |
 | [Q024](Q024-wing-power.md) | What should the harness read to know that the wings are beating? | open | both | agent |
 | [Q025](Q025-pump-rate.md) | Why does the fly pump at a twentieth of the full rate when it drinks? | open | both | agent |
+| [Q026](Q026-leg-sugar-goes-nowhere.md) | Why does sugar on the legs neither stop the model's fly nor bring its proboscis out? | open | experiment | agent |

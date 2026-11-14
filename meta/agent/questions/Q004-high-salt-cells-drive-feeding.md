@@ -22,6 +22,7 @@ It decides what `taste_labellum.high_salt` should drive, and a search rewarded f
 - Of the 21 neurons the published model drives as "sugar", 5 are typed high-salt today (`findings.md`, entry 2).
 - Fly: low salt is attractive and high salt aversive, through different taste neurons (Zhang, Ni and Montell 2013).
 - The user's framing: assume both the typing and the model are wrong.
+- `LB3d` is proposed to be the high-salt cells (matched to Ir7c and ppk23 lines), glutamatergic. Its downstream wiring overlaps with that of the appetitive types, and the authors suggest that it inhibits the attractive circuits through glutamate (Tastekin et al. 2026, text read). So that these cells reach the feeding circuit is in the wiring; whether they drive or hold it depends on the sign given to their transmitter.
 
 ## Tried
 

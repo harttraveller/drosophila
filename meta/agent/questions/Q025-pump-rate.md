@@ -20,6 +20,7 @@ Whether the fly "feeds" is scored by what it takes in. If the weak pump is the m
 - 0.026 ± 0.018 microlitres in 5 s from a drop of 0.2, which the pump at full rate would empty in 2 s (`fidelity.md`, section 17).
 - The `ingest` action reads the motor neurons of muscles 11 and 12 (Manzo et al. 2012). Its full scale is hand-set.
 - The body's intake at full rate (0.1 microlitres per second) and the crop's size (1 microlitre) are hand-set too (Q021).
+- The pump's motor neurons are `MN11D` and `MN11V`; `MN12V` has no anatomical match in MaleCNS (Tastekin et al. 2026, text read). In the bare brain, sugar at the proboscis drives `MN11D` at 15.8 ± 33.7 Hz: some flies' pumps fire and some do not (`fidelity.md`, section 18).
 
 ## Tried
 

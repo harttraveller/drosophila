@@ -20,6 +20,7 @@ Silencing it is the decisive test of the "feeding stops walking" result: in the 
 - Foxglove and Bluebell are GABAergic neurons of the lower brain that descend to the front of the nerve cord. They are downstream of the sugar pathway and connect directly to the Fdg neurons. Foxglove strongly inhibits BDN2 and, with P9 active, oDN1 (Sapkal et al. 2024, full text; `references.md`).
 - MaleCNS's neuron table carries the article's names for Bluebell (DNg60), BDN2 (DNg100) and oDN1 (DNg97) in its `synonyms` column. It has no entry for Foxglove.
 - In the model, sugar silences DNg100 and DNg97 while their current is still on, and DNg60 fires at 4 Hz (`fidelity.md`, section 16). Bluebell firing so little suggests most of the suppression comes by another route, which would be Foxglove.
+- Foxglove takes input from the ascending neuron `AN01B004` directly, and from the interneurons the authors call Rattle and Fdg; it inhibits BDN2 and oDN1 (Tastekin et al. 2026, text read). The text does not give its MaleCNS type. That is a test: a GABAergic neuron downstream of `AN01B004` and upstream of `DNg100` and `DNg97`.
 
 ## Tried
 

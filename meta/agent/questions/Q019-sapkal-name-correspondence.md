@@ -19,6 +19,7 @@ Everything in `fidelity.md`, section 16 that is compared with the article depend
 
 - The article's supplement includes a table of FlyWire, FANC and MANC identifiers for every neuron it names (Sapkal et al. 2024, full text). It was not available through PubMed Central.
 - AN19A018 has six neurons per side, and the article numbers its Brake neurons 1 to 6.
+- A second article uses the names BDN2, oDN1, Foxglove and Bluebell for MaleCNS neurons, in its figure 7 (Tastekin et al. 2026, text read). Its text gives no type names for them; its Table S1 was not read.
 
 ## Tried
 

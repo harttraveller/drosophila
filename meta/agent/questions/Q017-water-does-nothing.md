@@ -20,6 +20,7 @@ Either the cells typed as water are not the ones, or the response needs a thirst
 - No action changes; a few thousand spikes per second are added (`fidelity.md`, section 16).
 - The published model's water-sensing neurons predict the neurons needed to start feeding (Shiu et al. 2024, abstract).
 - The harness drives LB3a as water, a label taken from FlyWire's annotation by cell type.
+- `LB3a` is matched to the ppk28 cells, proposed to sense water (Tastekin et al. 2026, text read). So the cells are probably the right ones.
 
 ## Tried
 

@@ -19,6 +19,7 @@ It decides what the default model can be used for, how fast the kernel runs, and
 
 - Three measured contributions and seven hypotheses with their status are in `saturation.md`, sections 3 and 4.
 - Four driven neurons are enough to start it (`findings.md`, entry 11).
+- An independent group simulated MaleCNS with the Shiu model under the published sign rule at 0.275 mV per contact, every proofread neuron, taste cells at 200 Hz, and reports robust `MN9` firing (Tastekin et al. 2026, text read). It reports no other neuron, so it does not say whether the rest of the brain ran away.
 
 ## Tried
 

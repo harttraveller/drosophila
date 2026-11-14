@@ -119,3 +119,7 @@ From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; th
 - **Food does not restore energy.** The crop fills and the energy account does not draw on it (Q021 for the numbers).
 - **The head does not move.** The eyes are fixed to the body; the `head` channel is carried out as a posture and does not turn the gaze.
 - **A run through the app's command path against the same run headless**: a test the plan asks for, which waits for the app (phase 6).
+
+## Pheromone taste on the legs needs more than one element
+
+The channel `taste_leg` has one `pheromone` element per leg. The cells are of several kinds with different effects (Tastekin et al. 2026, text read): the ppk23 cells (`LgLG1a`, `LgLG1b`, and `LgLG5` to `LgLG8` in the male's front legs), the Ir52a and Ir52b cells that promote courtship (`LgLG2`), and the Gr32a cells that inhibit it (`LgAG1`, which the harness already drives as bitter). Split the element when another fly's body is given a taste (see "The world: what the first version leaves out"), and add the entries then.

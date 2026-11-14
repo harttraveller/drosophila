@@ -1,0 +1,51 @@
+---
+id: Q026
+title: Why does sugar on the legs neither stop the model's fly nor bring its proboscis out?
+status: open
+opened: 2026-11-14
+kind: experiment
+raised-by: agent
+---
+
+# Q026: Why does sugar on the legs neither stop the model's fly nor bring its proboscis out?
+
+With the leg taste cells the literature names connected, the model's fly walks across sugar as if it were not there. A fly stops and feeds.
+
+## Why it matters
+
+It is what stands between the fly and feeding by itself, which is one third of the gate of plan phase 5. And it is a clean case for the project's aim: a published pathway, traced neuron by neuron, that the model does not carry.
+
+## What is known
+
+- Fly: on a floor of sugar, flies all but stop walking (Thoma et al. 2016, text read). Leg sugar cells that end in the cord suppress walking; those that ascend start feeding (the same, abstract).
+- Fly, traced in MaleCNS: from `LgLG4` through `AN01B004` to Bract I and II and on to `MN9`; to Foxglove, which suppresses forward walking; through `AN05B106` to the pump's `MN11D` (Tastekin et al. 2026, text read).
+- Model, the bare brain (`fidelity.md`, section 18; `uv run validate legs`): the first relays fire as traced. `LgLG4` drives `AN01B004` at 49 Hz, `AN05B106` at 80 Hz, Dandelion at 63 Hz and `DNg103` at 121 Hz; `LgLG3` drives Dandelion at 265 Hz; `LgAG2` drives `DNg103` at 92 Hz. Beyond them, nothing: `MN9` 2 Hz from `LgLG4` alone and 0 from the three together, `MN11D` 0. Sugar at the proboscis gives `MN9` 22 Hz in the same run.
+- Model, in a world (`fidelity.md`, section 18): on a floor of sugar the fly walks 198 mm in 10 s, against 194 mm on a plain floor. Its proboscis does not move. A fly that is not driven to walk starts walking when it stands on sugar.
+- The article's own simulation of MaleCNS uses the published sign rule and 0.275 mV per contact (Tastekin et al. 2026, text read). This project's `settled` preset gives neurons with no usable transmitter prediction no effect, and uses 0.2 mV.
+
+## Hypotheses
+
+- **H1. The path runs through neurons that `settled` has silenced**: ones with no usable transmitter prediction, or monoamine neurons. Then the preset removes a real pathway.
+- **H2. 0.2 mV per contact is too little for a path of this many steps.** The article counts 7 steps from `LgLG4` to its strongest effect on the motor neurons.
+- **H3. `DNg103` holds it back.** It is predicted GABAergic, fires at 121 to 148 Hz here, and feeds back on the taste cells and their partners.
+- **H4. The path needs a release from inhibition**, which a model with nothing firing at rest cannot give (Tastekin et al. 2026, text read). That is Q016.
+- **H5. The typing is not right**, or this project has matched the wrong cells: the driven cells were selected by type name only.
+
+## Tried
+
+- 2026-11-14: `uv run validate legs`, 12 flies; the `feed`, `floor-sugar` and `floor-plain` scenarios, 24 runs each; each of the three sugar types alone on a floor of sugar, 4 runs each. All under `settled`.
+
+## Next step
+
+1. Find Bract I and II, Roundup and the neurons the article calls Sink and Synch in MaleCNS (the article's Table S1, or the `synonyms` column), and read them in `legs`: where exactly does the signal stop?
+2. Run `legs` with each addition of `settled` switched off, and at 0.275 mV (H1, H2).
+3. Silence `DNg103` (H3).
+4. Hold a tonic rate on the premotor neurons, as the article does (H4).
+
+## When answered, update
+
+- `fidelity.md`, section 18, and the gate in section 17
+- `findings.md`, entries 20 and 26
+- `python/drosophila/preset.py`, if an addition of `settled` is the cause; `saturation.md`
+- `plan.md`, phase 5, stage 4
+- Q016, if H4
