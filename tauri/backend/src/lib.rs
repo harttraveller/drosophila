@@ -9,18 +9,28 @@
 //! Everything the backend makes is a file the bench already reads or writes:
 //! experiments and screens are read from their folders, and each finished run
 //! is saved as its report in the history folder.
+//!
+//! One simulation at a time can be run live ([`session`]): a scenario stepped
+//! on its own thread, which the frontend watches through snapshots
+//! ([`Backend::snapshot`]) and acts on through commands.
+
+pub mod session;
 
 use std::collections::{BTreeMap, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
+use std::sync::mpsc;
 use std::sync::{Arc, Condvar, Mutex};
-use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use drosophila_core::bench::{Bench, Experiment, Keep, Protocol, Report, Screen, Variant, Watch};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
+use drosophila_core::sim::{Act, Scenario, SimError, WorldRecording};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+
+use session::{Pace, Request, Session, TICK_MS, Watched};
 
 /// What a film is kept under: the experiment's file, the arm and the seed.
 type FilmKey = (String, String, u64);
@@ -34,6 +44,10 @@ pub struct Config {
     /// Folders of experiment files and of screen files.
     pub experiments: PathBuf,
     pub screens: PathBuf,
+    /// The scenarios that come with the core, and the folder the app saves
+    /// its own in.
+    pub scenarios: PathBuf,
+    pub saved_scenarios: PathBuf,
     /// Where finished runs are saved.
     pub history: PathBuf,
 }
@@ -43,7 +57,8 @@ impl Config {
     /// the harness, experiments and screens in the repository, found from the
     /// folder the app is started in. Each can be set by an environment
     /// variable: `DROSOPHILA_GRAPH`, `DROSOPHILA_HARNESS`,
-    /// `DROSOPHILA_EXPERIMENTS`, `DROSOPHILA_SCREENS`, `DROSOPHILA_HISTORY`.
+    /// `DROSOPHILA_EXPERIMENTS`, `DROSOPHILA_SCREENS`, `DROSOPHILA_SCENARIOS`,
+    /// `DROSOPHILA_SAVED_SCENARIOS`, `DROSOPHILA_HISTORY`.
     pub fn discover() -> Self {
         let home = std::env::var_os("HOME").map_or_else(|| PathBuf::from("."), PathBuf::from);
         let data = home.join(".drosophila");
@@ -66,6 +81,8 @@ impl Config {
             ),
             experiments: set("DROSOPHILA_EXPERIMENTS", core.join("experiments")),
             screens: set("DROSOPHILA_SCREENS", core.join("screens")),
+            scenarios: set("DROSOPHILA_SCENARIOS", core.join("scenarios")),
+            saved_scenarios: set("DROSOPHILA_SAVED_SCENARIOS", data.join("scenarios")),
             history: set("DROSOPHILA_HISTORY", data.join("history")),
         }
     }
@@ -110,6 +127,55 @@ pub enum Command {
     Report {
         run: String,
     },
+    /// The scenario files: the core's and the ones saved from the app.
+    Scenarios,
+    /// Stages a scenario as the live simulation, paused, in place of the one
+    /// there is. `base` is the presets it runs under; `settled` if not given.
+    OpenSession {
+        path: String,
+        #[serde(default)]
+        seed: u64,
+        #[serde(default)]
+        base: Option<Vec<String>>,
+        #[serde(default)]
+        watch: Vec<Watched>,
+    },
+    /// The live simulation's description, or `null` if there is none.
+    Session,
+    CloseSession,
+    /// `"paused"`, `"fast"` or `{"times": 0.5}`.
+    Pace {
+        pace: Pace,
+    },
+    /// Exactly this many ticks, whatever the pace.
+    Step {
+        #[serde(default = "one")]
+        ticks: u64,
+    },
+    /// Something done to the live simulation by hand, before its next tick.
+    Act {
+        act: Act,
+    },
+    /// One more group of neurons to watch.
+    Watch {
+        name: String,
+        selector: drosophila_core::data::Selector,
+    },
+    /// Saves the live simulation's recording up to here in the history.
+    SaveSession,
+    /// Saves the world as it stands as a scenario file of this name.
+    SaveScenario {
+        name: String,
+    },
+    /// Makes a saved recording again on a new brain and says whether every
+    /// hash of it was met.
+    CheckRecording {
+        run: String,
+    },
+}
+
+fn one() -> u64 {
+    1
 }
 
 /// How a job stands.
@@ -166,13 +232,21 @@ struct Meta {
     /// Wall seconds, and simulated seconds over all flies.
     took: f64,
     fly_seconds: f64,
+    /// For a recorded simulation: the presets it ran under, and what a check
+    /// of it found, once one has been made.
+    #[serde(default)]
+    base: Vec<String>,
+    #[serde(default)]
+    replays: Option<String>,
 }
 
 /// The backend. See the crate's documentation.
 pub struct Backend {
     config: Config,
-    file: GraphFile,
+    file: Arc<GraphFile>,
     harness: Harness,
+    /// The live simulation, if there is one.
+    session: Mutex<Option<Session>>,
     queue: Mutex<VecDeque<Arc<Job>>>,
     wake: Condvar,
     jobs: Mutex<Vec<Arc<Job>>>,
@@ -210,8 +284,9 @@ impl Backend {
             .map_err(|error| format!("{}: {error}", config.history.display()))?;
         let backend = Arc::new(Self {
             config,
-            file,
+            file: Arc::new(file),
             harness,
+            session: Mutex::new(None),
             queue: Mutex::new(VecDeque::new()),
             wake: Condvar::new(),
             jobs: Mutex::new(Vec::new()),
@@ -257,6 +332,40 @@ impl Backend {
             Command::Film { path, arm, seed } => self.film(&path, &arm, seed),
             Command::History => Ok(json!(self.history())),
             Command::Report { run } => self.report(&run),
+            Command::Scenarios => Ok(self.scenarios()),
+            Command::OpenSession {
+                path,
+                seed,
+                base,
+                watch,
+            } => self.open_session(&path, seed, base, &watch),
+            Command::Session => Ok(self
+                .live(|session| Ok((*session.description()).clone()))
+                .unwrap_or(Value::Null)),
+            Command::CloseSession => {
+                // Taken out under the lock and ended outside it.
+                let ended = self.session.lock().expect("no holder panics").take();
+                Ok(json!({ "closed": ended.is_some() }))
+            }
+            Command::Pace { pace } => self.live(|session| {
+                session.pace(pace)?;
+                Ok(json!({}))
+            }),
+            Command::Step { ticks } => self.live(|session| {
+                session.step(ticks.min(100_000));
+                Ok(json!({}))
+            }),
+            Command::Act { act } => self.live(|session| {
+                session.ask(Request::Act(act));
+                Ok(json!({}))
+            }),
+            Command::Watch { name, selector } => self.live(|session| {
+                session.ask(Request::Watch(Watched { name, selector }));
+                Ok(json!({}))
+            }),
+            Command::SaveSession => self.save_session(),
+            Command::SaveScenario { name } => self.save_scenario(&name),
+            Command::CheckRecording { run } => self.check_recording(&run),
         }
     }
 
@@ -507,6 +616,8 @@ impl Backend {
                 harness: self.harness.id(),
                 took: 0.0,
                 fly_seconds: flies as f64 * job.seconds,
+                base: Vec::new(),
+                replays: None,
             };
             (report.to_json(), meta)
         } else {
@@ -531,6 +642,8 @@ impl Backend {
                 harness: report.harness.clone(),
                 took: 0.0,
                 fly_seconds: flies as f64 * job.seconds,
+                base: Vec::new(),
+                replays: None,
             };
             (report.to_json(), meta)
         };
@@ -640,15 +753,210 @@ impl Backend {
         runs
     }
 
-    fn report(&self, run: &str) -> Result<Value, String> {
-        // A run is named by its folder, never by a path.
+    /// The folder of a saved run. A run is named by its folder, never by a
+    /// path.
+    fn run_folder(&self, run: &str) -> Result<PathBuf, String> {
         if run.is_empty() || run.contains(['/', '\\']) || run.contains("..") {
             return Err(format!("{run} is not the name of a run"));
         }
-        let path = self.config.history.join(run).join("report.json");
+        Ok(self.config.history.join(run))
+    }
+
+    fn report(&self, run: &str) -> Result<Value, String> {
+        let path = self.run_folder(run)?.join("report.json");
         let text = std::fs::read_to_string(&path)
             .map_err(|error| format!("{}: {error}", path.display()))?;
         serde_json::from_str(&text).map_err(failed)
+    }
+
+    /// Does something with the live simulation, if there is one.
+    fn live(&self, with: impl FnOnce(&Session) -> Result<Value, String>) -> Result<Value, String> {
+        let session = self.session.lock().expect("no holder panics");
+        with(
+            session
+                .as_ref()
+                .ok_or("no simulation is open: open a scenario first")?,
+        )
+    }
+
+    /// The live simulation's latest snapshot, as bytes
+    /// ([`session::encode`]). `None` if there is no simulation.
+    pub fn snapshot(&self) -> Option<Arc<Vec<u8>>> {
+        let session = self.session.lock().expect("no holder panics");
+        session.as_ref().and_then(Session::snapshot)
+    }
+
+    fn scenarios(&self) -> Value {
+        let mut listed = Vec::new();
+        for (folder, saved) in [
+            (&self.config.scenarios, false),
+            (&self.config.saved_scenarios, true),
+        ] {
+            for path in Self::files(folder) {
+                let read = std::fs::read_to_string(&path)
+                    .map_err(failed)
+                    .and_then(|text| Scenario::from_json(&text).map_err(failed));
+                listed.push(match read {
+                    Ok(scenario) => json!({
+                        "path": path,
+                        "saved": saved,
+                        "name": scenario.name,
+                        "about": scenario.about,
+                        "seconds": scenario.seconds,
+                        "primary": scenario.primary,
+                        "flies": scenario.flies.len(),
+                        "things": scenario.world.things.len() + scenario.events.len(),
+                    }),
+                    Err(error) => json!({ "path": path, "saved": saved, "error": error }),
+                });
+            }
+        }
+        json!(listed)
+    }
+
+    fn open_session(
+        &self,
+        path: &str,
+        seed: u64,
+        base: Option<Vec<String>>,
+        watch: &[Watched],
+    ) -> Result<Value, String> {
+        let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
+        // The one there is ends first: two brains of this size at once are
+        // more than is needed.
+        drop(self.session.lock().expect("no holder panics").take());
+        let session = Session::open(
+            &self.file,
+            &self.harness,
+            Path::new(path),
+            seed,
+            &base,
+            watch,
+        )?;
+        let description = (*session.description()).clone();
+        *self.session.lock().expect("no holder panics") = Some(session);
+        Ok(description)
+    }
+
+    fn when() -> u64 {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0, |since| since.as_millis() as u64)
+    }
+
+    fn save_session(&self) -> Result<Value, String> {
+        let (description, recording) = {
+            let session = self.session.lock().expect("no holder panics");
+            let session = session
+                .as_ref()
+                .ok_or("no simulation is open: open a scenario first")?;
+            let (send, receive) = mpsc::channel();
+            session.ask(Request::Recording(send));
+            let recording: WorldRecording = receive
+                .recv_timeout(Duration::from_secs(10))
+                .map_err(|_| "the simulation did not answer")?;
+            (session.description(), recording)
+        };
+        let when = Self::when();
+        let name = recording.scenario.name.clone();
+        let flies = recording.scenario.flies.len() as u64;
+        let base: Vec<String> =
+            serde_json::from_value(description["base"].clone()).map_err(failed)?;
+        let meta = Meta {
+            kind: "simulation".to_owned(),
+            name: name.clone(),
+            path: description["path"].as_str().unwrap_or_default().to_owned(),
+            when,
+            seeds: recording.seed,
+            flies,
+            met: 0,
+            expected: 0,
+            graph: self.file.id(),
+            harness: self.harness.id(),
+            took: 0.0,
+            fly_seconds: flies as f64 * recording.ticks as f64 * TICK_MS / 1000.0,
+            base,
+            replays: None,
+        };
+        let run = format!("{when}-{}", slug(&name));
+        let folder = self.config.history.join(&run);
+        std::fs::create_dir_all(&folder).map_err(failed)?;
+        std::fs::write(folder.join("recording.json"), recording.to_json()).map_err(failed)?;
+        let text = serde_json::to_string_pretty(&meta).map_err(failed)?;
+        std::fs::write(folder.join("meta.json"), text).map_err(failed)?;
+        Ok(json!({
+            "run": run,
+            "ticks": recording.ticks,
+            "hashes": recording.hashes.len(),
+            "edits": recording.edits.len(),
+            "acts": recording.acts.len(),
+        }))
+    }
+
+    fn save_scenario(&self, name: &str) -> Result<Value, String> {
+        let file = slug(name);
+        if file.is_empty() {
+            return Err("a scenario needs a name".to_owned());
+        }
+        let path = self.config.saved_scenarios.join(format!("{file}.json"));
+        if path.exists() {
+            return Err(format!(
+                "{} is there already: choose another name",
+                path.display()
+            ));
+        }
+        let scenario = {
+            let session = self.session.lock().expect("no holder panics");
+            let session = session
+                .as_ref()
+                .ok_or("no simulation is open: open a scenario first")?;
+            let (send, receive) = mpsc::channel();
+            session.ask(Request::Scenario(name.to_owned(), send));
+            receive
+                .recv_timeout(Duration::from_secs(10))
+                .map_err(|_| "the simulation did not answer")?
+        };
+        std::fs::create_dir_all(&self.config.saved_scenarios).map_err(failed)?;
+        std::fs::write(&path, scenario.to_json()).map_err(failed)?;
+        Ok(json!({ "path": path, "name": scenario.name }))
+    }
+
+    fn check_recording(&self, run: &str) -> Result<Value, String> {
+        let folder = self.run_folder(run)?;
+        let read = |name: &str| {
+            let path = folder.join(name);
+            std::fs::read_to_string(&path).map_err(|error| format!("{}: {error}", path.display()))
+        };
+        let recording = WorldRecording::from_json(&read("recording.json")?).map_err(failed)?;
+        let mut meta: Meta = serde_json::from_str(&read("meta.json")?).map_err(failed)?;
+        let variant = Variant {
+            extends: meta.base.clone(),
+            ..Variant::default()
+        }
+        .resolved(&[])
+        .map_err(failed)?;
+        let bench = self.bench();
+        let mut flies = Vec::with_capacity(recording.scenario.flies.len());
+        for index in 0..recording.scenario.flies.len() {
+            let fly = bench
+                .fly(&variant, TICK_MS, recording.seed + index as u64)
+                .map_err(failed)?;
+            flies.push(fly);
+        }
+        let found = match recording.replay(flies) {
+            Ok(_) => "exact".to_owned(),
+            Err(SimError::Diverged { tick, .. }) => format!("differs at tick {tick}"),
+            Err(error) => return Err(failed(error)),
+        };
+        meta.replays = Some(found.clone());
+        let text = serde_json::to_string_pretty(&meta).map_err(failed)?;
+        std::fs::write(folder.join("meta.json"), text).map_err(failed)?;
+        Ok(json!({
+            "run": run,
+            "replays": found,
+            "ticks": recording.ticks,
+            "hashes": recording.hashes.len(),
+        }))
     }
 }
 

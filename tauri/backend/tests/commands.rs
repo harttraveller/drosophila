@@ -9,10 +9,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
+use drosophila_app_backend::session::{HEADER, MAGIC, TICK_MS, VERSION};
 use drosophila_app_backend::{Backend, Config};
-use drosophila_core::bench::{Bench, Experiment, Keep};
+use drosophila_core::bench::{Bench, Experiment, Keep, Variant};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
+use drosophila_core::sim::{Act, Body, Live, Scenario, WorldRecording};
 use serde_json::{Value, json};
 
 fn repository() -> PathBuf {
@@ -34,6 +36,8 @@ fn backend(history: &Path) -> Option<(Arc<Backend>, Config)> {
         harness: repository.join("python/drosophila/harnesses/literature-malecns-v1.0.json"),
         experiments: core.join("experiments"),
         screens: core.join("screens"),
+        scenarios: core.join("scenarios"),
+        saved_scenarios: history.join("scenarios"),
         history: history.to_path_buf(),
     };
     if !config.graph.is_file() {
@@ -227,4 +231,270 @@ fn what_cannot_be_done_is_refused_with_a_reason() {
     backend.handle(&json!({"cmd": "cancel", "job": second}).to_string());
     assert_eq!(wait(&backend, first)["standing"], "done");
     assert_eq!(wait(&backend, second)["standing"], "cancelled");
+}
+
+/// The tick a snapshot was made at.
+fn tick_of(bytes: &[u8]) -> u64 {
+    u64::from_le_bytes(bytes[8..16].try_into().unwrap())
+}
+
+/// One section of a snapshot, by the description's layout.
+fn section(description: &Value, bytes: &[u8], name: &str) -> Vec<f32> {
+    let sections = description["snapshot"]["sections"].as_array().unwrap();
+    let found = sections.iter().find(|one| one["name"] == name).unwrap();
+    let offset = found["offset"].as_u64().unwrap() as usize;
+    let floats = (found["count"].as_u64().unwrap() * found["width"].as_u64().unwrap()) as usize;
+    bytes[offset..offset + floats * 4]
+        .chunks_exact(4)
+        .map(|four| f32::from_le_bytes(four.try_into().unwrap()))
+        .collect()
+}
+
+/// Waits until the live simulation has made this many ticks and stands still.
+fn at_tick(backend: &Backend, tick: u64) -> Arc<Vec<u8>> {
+    for _ in 0..6000 {
+        let bytes = backend.snapshot().expect("a simulation is open");
+        if tick_of(&bytes) >= tick {
+            return bytes;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    panic!("the simulation did not reach tick {tick}");
+}
+
+#[test]
+fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
+    let folder = tempfile::tempdir().unwrap();
+    let Some((backend, config)) = backend(folder.path()) else {
+        return;
+    };
+    assert!(backend.snapshot().is_none());
+    assert_eq!(ask(&backend, json!({"cmd": "session"})), Value::Null);
+    let listed = ask(&backend, json!({"cmd": "scenarios"}));
+    let escape = listed
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|one| one["name"] == "escape")
+        .expect("the escape scenario is listed")
+        .clone();
+    assert_eq!(escape["saved"], false);
+    let path = escape["path"].as_str().unwrap().to_owned();
+
+    // Opened, it stands at tick 0, described, with a first snapshot.
+    let opened = ask(
+        &backend,
+        json!({"cmd": "open_session", "path": path, "seed": 0, "watch": [
+            {"name": "giant fiber", "selector": {"type": ["DNp01"]}},
+            {"name": "nothing", "selector": {"type": ["no such type"]}},
+        ]}),
+    );
+    assert_eq!(opened["scenario"]["name"], "escape");
+    assert_eq!(
+        (opened["base"].clone(), opened["flies"].clone()),
+        (json!(["settled"]), json!(1))
+    );
+    assert_eq!(opened["length"], 300);
+    assert!(opened["log"][0]["kind"] == "refused", "{}", opened["log"]);
+    let gauges = opened["gauges"].as_array().unwrap();
+    let fiber = gauges
+        .iter()
+        .position(|one| one["name"] == "giant fiber")
+        .unwrap();
+    assert_eq!(gauges[fiber]["neurons"], json!([1, 1, 0]));
+    assert!(
+        gauges
+            .iter()
+            .any(|one| one["name"] == "walk_forward" && one["slot"].is_u64())
+    );
+    assert!(
+        opened["parts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|one| one["name"] == "gait" && one["on"] == true)
+    );
+    assert_eq!(opened["inputs"]["walk_drive"], 0.5);
+    assert_eq!(opened["names"]["eyes"][0].as_array().unwrap().len(), 880);
+
+    let first = backend.snapshot().unwrap();
+    let word = |at: usize| u32::from_le_bytes(first[at..at + 4].try_into().unwrap());
+    assert_eq!((word(0), word(4), tick_of(&first)), (MAGIC, VERSION, 0));
+    assert_eq!(opened["snapshot"]["header"], HEADER);
+    let last = opened["snapshot"]["sections"]
+        .as_array()
+        .unwrap()
+        .last()
+        .unwrap()
+        .clone();
+    let end = last["offset"].as_u64().unwrap() + 4 * last["count"].as_u64().unwrap();
+    assert_eq!(first.len() as u64, end);
+    assert_eq!(section(&opened, &first, "sensed").len(), 3064);
+
+    // The same run made without the app: the same things done at the same
+    // ticks.
+    let file = GraphFile::open(&config.graph).unwrap();
+    let harness = Harness::from_json(&std::fs::read_to_string(&config.harness).unwrap()).unwrap();
+    let bench = Bench {
+        file: &file,
+        harness: &harness,
+    };
+    let settled = Variant {
+        extends: vec!["settled".to_owned()],
+        ..Variant::default()
+    }
+    .resolved(&[])
+    .unwrap();
+    let scenario = Scenario::from_json(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let fly = bench.fly(&settled, TICK_MS, 0).unwrap();
+    let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
+    for _ in 0..10 {
+        alone.step().unwrap();
+    }
+
+    // Ten ticks exactly, whatever the pace; then things done by hand.
+    ask(&backend, json!({"cmd": "step", "ticks": 10}));
+    let tenth = at_tick(&backend, 10);
+    assert_eq!(tick_of(&tenth), 10);
+    let state = alone.simulation().creatures()[0].body().state().clone();
+    let drawn = section(&opened, &tenth, "flies");
+    assert_eq!(drawn[0..3], state.position.map(|value| value as f32));
+    assert_eq!(drawn[3], state.yaw as f32);
+    let acted = section(&opened, &tenth, "acted");
+    assert_eq!(
+        acted,
+        alone
+            .simulation()
+            .acted(0)
+            .iter()
+            .map(|&value| value as f32)
+            .collect::<Vec<_>>()
+    );
+
+    let acts = [
+        json!({"edit": {"add": {"name": "post", "form": {"cylinder": {"radius": 1.0, "height": 4.0}},
+            "position": [5.0, 5.0, 0.0], "solid": true}}}),
+        json!({"input": {"name": "walk_drive", "value": 0.8}}),
+        json!({"part": {"name": "hover", "on": true}}),
+    ];
+    for act in &acts {
+        ask(&backend, json!({"cmd": "act", "act": act}));
+        alone
+            .act(serde_json::from_value::<Act>(act.clone()).unwrap())
+            .unwrap();
+    }
+    // One that cannot be done is refused in the log and changes nothing.
+    ask(
+        &backend,
+        json!({"cmd": "act", "act": {"edit": {"remove": "no such thing"}}}),
+    );
+    ask(&backend, json!({"cmd": "step", "ticks": 40}));
+    at_tick(&backend, 50);
+    for _ in 0..40 {
+        alone.step().unwrap();
+    }
+    let described = ask(&backend, json!({"cmd": "session"}));
+    assert!(described["structure"].as_u64() > opened["structure"].as_u64());
+    assert_eq!(described["things"].as_array().unwrap().len(), 1);
+    assert_eq!(described["inputs"]["walk_drive"], 0.8);
+    let kinds: Vec<&str> = described["log"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|line| line["kind"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        kinds,
+        ["refused", "act", "act", "act", "refused"],
+        "{}",
+        described["log"]
+    );
+    assert!(described["engineered"].to_string().contains("hover"));
+
+    let saved = ask(&backend, json!({"cmd": "save_session"}));
+    assert_eq!(
+        (
+            saved["ticks"].clone(),
+            saved["acts"].clone(),
+            saved["hashes"].clone()
+        ),
+        (json!(50), json!(2), json!(1))
+    );
+    let run = saved["run"].as_str().unwrap();
+    let text = std::fs::read_to_string(config.history.join(run).join("recording.json")).unwrap();
+    assert_eq!(WorldRecording::from_json(&text).unwrap(), alone.recording());
+
+    // The saved recording, made again on a new brain, meets its hash.
+    let checked = ask(&backend, json!({"cmd": "check_recording", "run": run}));
+    assert_eq!(checked["replays"], "exact");
+    let history = ask(&backend, json!({"cmd": "history"}));
+    assert_eq!(
+        (
+            history[0][1]["kind"].clone(),
+            history[0][1]["replays"].clone()
+        ),
+        (json!("simulation"), json!("exact"))
+    );
+
+    // Running, then paused: it stands still.
+    ask(&backend, json!({"cmd": "pace", "pace": "fast"}));
+    at_tick(&backend, 60);
+    ask(&backend, json!({"cmd": "pace", "pace": "paused"}));
+    // The tick it was in the middle of is finished; then it says it stands.
+    let running = |bytes: &[u8]| u32::from_le_bytes(bytes[48..52].try_into().unwrap()) & 1 == 1;
+    let mut stood = backend.snapshot().unwrap();
+    for _ in 0..3000 {
+        if !running(&stood) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+        stood = backend.snapshot().unwrap();
+    }
+    assert!(!running(&stood), "it did not pause");
+    std::thread::sleep(Duration::from_millis(300));
+    let still = backend.snapshot().unwrap();
+    assert_eq!(tick_of(&still), tick_of(&stood));
+    assert!(!running(&still));
+
+    // The world as it stands, as a scenario file of the app's own.
+    let kept = ask(&backend, json!({"cmd": "save_scenario", "name": "A post"}));
+    let kept_path = PathBuf::from(kept["path"].as_str().unwrap());
+    assert!(kept_path.starts_with(&config.saved_scenarios));
+    let world = Scenario::from_json(&std::fs::read_to_string(&kept_path).unwrap()).unwrap();
+    assert_eq!(
+        (
+            world.name.as_str(),
+            world.world.things.len(),
+            world.events.len()
+        ),
+        ("A post", 1, 0)
+    );
+    assert_eq!(world.inputs["walk_drive"], 0.8);
+    let again: Value = serde_json::from_str(
+        &backend.handle(&json!({"cmd": "save_scenario", "name": "A post"}).to_string()),
+    )
+    .unwrap();
+    assert!(again["error"].as_str().unwrap().contains("there already"));
+    let listed = ask(&backend, json!({"cmd": "scenarios"}));
+    assert!(
+        listed
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|one| one["name"] == "A post" && one["saved"] == true)
+    );
+
+    assert_eq!(
+        ask(&backend, json!({"cmd": "close_session"}))["closed"],
+        true
+    );
+    assert!(backend.snapshot().is_none());
+    let none: Value =
+        serde_json::from_str(&backend.handle(&json!({"cmd": "step"}).to_string())).unwrap();
+    assert!(
+        none["error"]
+            .as_str()
+            .unwrap()
+            .contains("no simulation is open")
+    );
 }

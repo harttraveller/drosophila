@@ -50,7 +50,8 @@ export interface Report {
 }
 
 export interface Meta {
-  kind: "experiment" | "screen";
+  /** For a simulation, `seeds` is its seed and `path` its scenario file. */
+  kind: "experiment" | "screen" | "simulation";
   name: string;
   path: string;
   when: number;
@@ -62,6 +63,9 @@ export interface Meta {
   harness: string;
   took: number;
   fly_seconds: number;
+  /** For a recorded simulation: the presets it ran under, and what a check of it found. */
+  base?: string[];
+  replays?: string | null;
 }
 
 export interface Last {
@@ -235,3 +239,116 @@ export interface Film {
 }
 
 export type HistoryEntry = [string, Meta];
+
+// ---- Simulate: the live simulation ----------------------------------------
+
+export interface ScenarioEntry {
+  path: string;
+  /** Saved from the app, not one of the core's. */
+  saved: boolean;
+  name?: string;
+  about?: string;
+  seconds?: number;
+  primary?: string;
+  flies?: number;
+  things?: number;
+  error?: string;
+}
+
+export interface LiveThing extends Thing {
+  velocity: [number, number, number];
+  odour: Record<string, number>;
+  reach: number;
+}
+
+export interface Gauge {
+  name: string;
+  /** The actuator value read from these neurons, or null for a watched group. */
+  slot: number | null;
+  /** How many neurons on the left, on the right and on neither side. */
+  neurons: [number, number, number];
+}
+
+export interface SensorChannel {
+  name: string;
+  unit: string;
+  low: number;
+  high: number;
+  offset: number;
+  count: number;
+  elements: string[] | null;
+}
+
+export interface LogLine {
+  tick: number;
+  kind: "act" | "world" | "refused" | "leap" | "struck" | "intake" | "watch" | "end" | "error";
+  text: string;
+}
+
+export interface Part {
+  name: string;
+  stand_in: boolean;
+  on: boolean;
+  value: number | null;
+}
+
+/** The description of the live simulation: what changes rarely. */
+export interface SessionInfo {
+  structure: number;
+  path: string;
+  base: string[];
+  changes: string[];
+  scenario: {
+    name: string;
+    about: string;
+    seconds: number;
+    primary: string;
+    window: [number, number] | null;
+  };
+  seed: number;
+  tick_ms: number;
+  length: number;
+  arena: Scenario["world"]["arena"];
+  things: LiveThing[];
+  flies: number;
+  parts: Part[];
+  inputs: Record<string, number>;
+  tether: "free" | "pivot" | "fixed";
+  unheard: string[];
+  engineered: string[];
+  gauges: Gauge[];
+  window: number;
+  terms: Record<string, number>;
+  /** For each actuator value that is an event and has fired: the tick it last fired at. */
+  fired: Record<string, number>;
+  log: LogLine[];
+  error: string | null;
+  names: {
+    actuators: string[];
+    /** The lowest and highest value of each actuator, in the same order. */
+    actuator_ranges: [number, number][];
+    events: string[];
+    sensors: SensorChannel[];
+    /** For each eye, each ommatidium: its two hex coordinates and its sensor value's place. */
+    eyes: [number, number, number | null][][];
+    fly_fields: string[];
+    thing_fields: string[];
+  };
+  snapshot: { magic: number; version: number; header: number; sections: import("./snapshot").Section[] };
+}
+
+/** Something done to the live simulation by hand, as the core reads it. */
+export type Act =
+  | { edit: { add: Partial<LiveThing> & { name: string; form: Form; position: [number, number, number] } } }
+  | { edit: { remove: string } }
+  | { edit: { place: { name: string; position: [number, number, number]; velocity?: [number, number, number] } } }
+  | { input: { name: string; value?: number } }
+  | { part: { name: string; on: boolean; value?: number } }
+  | { tether: "free" | "pivot" | "fixed" };
+
+export type Pace = "paused" | "fast" | { times: number };
+
+export interface WatchSpec {
+  name: string;
+  selector: Record<string, string[]>;
+}

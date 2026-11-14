@@ -4,13 +4,18 @@
 // binary on this machine.
 
 import type {
+  Act,
   ExperimentDetail,
   Film,
   HistoryEntry,
   Job,
   Library,
+  Pace,
   Report,
+  ScenarioEntry,
+  SessionInfo,
   Status,
+  WatchSpec,
 } from "./types";
 
 interface Tauri {
@@ -24,6 +29,18 @@ declare global {
 }
 
 const HTTP = "http://127.0.0.1:7878/command";
+const HTTP_SNAPSHOT = "http://127.0.0.1:7878/snapshot";
+
+/** The live simulation's latest snapshot as bytes, or null if there is none. */
+async function snapshot(): Promise<ArrayBuffer | null> {
+  if (window.__TAURI__) {
+    const bytes = (await window.__TAURI__.core.invoke("snapshot", {})) as ArrayBuffer;
+    return bytes.byteLength > 0 ? bytes : null;
+  }
+  const response = await fetch(HTTP_SNAPSHOT, { cache: "no-store" });
+  if (response.status !== 200) return null;
+  return response.arrayBuffer();
+}
 
 async function send(command: Record<string, unknown>): Promise<unknown> {
   const request = JSON.stringify(command);
@@ -58,4 +75,21 @@ export const backend = {
     send({ cmd: "film", path, arm, seed }) as Promise<Film>,
   history: () => send({ cmd: "history" }) as Promise<HistoryEntry[]>,
   report: (run: string) => send({ cmd: "report", run }) as Promise<Report>,
+
+  scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
+  openSession: (path: string, seed: number, watch: WatchSpec[]) =>
+    send({ cmd: "open_session", path, seed, watch }) as Promise<SessionInfo>,
+  session: () => send({ cmd: "session" }) as Promise<SessionInfo | null>,
+  closeSession: () => send({ cmd: "close_session" }) as Promise<{ closed: boolean }>,
+  pace: (pace: Pace) => send({ cmd: "pace", pace }),
+  step: (ticks: number) => send({ cmd: "step", ticks }),
+  act: (act: Act) => send({ cmd: "act", act }),
+  watch: (spec: WatchSpec) => send({ cmd: "watch", ...spec }),
+  saveSession: () =>
+    send({ cmd: "save_session" }) as Promise<{ run: string; ticks: number; hashes: number }>,
+  saveScenario: (name: string) =>
+    send({ cmd: "save_scenario", name }) as Promise<{ path: string; name: string }>,
+  checkRecording: (run: string) =>
+    send({ cmd: "check_recording", run }) as Promise<{ run: string; replays: string; hashes: number }>,
+  snapshot,
 };

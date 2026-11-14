@@ -1,13 +1,15 @@
 //! The desktop app: one window, whose page talks to the backend.
 //!
 //! The page sends a command as JSON text and gets the backend's reply as JSON
-//! text. Nothing else crosses: the shell adds no behaviour of its own, so what
+//! text, and fetches the live simulation's snapshots as bytes. Nothing else
+//! crosses: the shell adds no behaviour of its own, so what
 //! the app does can be tested through the backend with no window.
 //!
 //! With `DROSOPHILA_SELFTEST=1` the app checks itself and closes: once the page
 //! has loaded it asks the backend for its status through the window's own
 //! channel, reads what the page is showing, prints both and exits with 0 if the
-//! page drew and the backend answered. This is the test that the window, its
+//! page drew, the backend answered, and a simulation opened through the window
+//! gave a snapshot of its second tick as bytes. This is the test that the window, its
 //! content security policy and the page's way to the backend all work together.
 
 use std::sync::Arc;
@@ -23,11 +25,22 @@ fn command(backend: State<'_, Arc<Backend>>, request: String) -> String {
     backend.handle(&request)
 }
 
+/// The live simulation's latest snapshot, as bytes; empty if there is no
+/// simulation. The one thing that does not cross as JSON, since it is asked
+/// for many times a second.
+#[tauri::command]
+fn snapshot(backend: State<'_, Arc<Backend>>) -> tauri::ipc::Response {
+    let bytes = backend.snapshot();
+    tauri::ipc::Response::new(bytes.map_or_else(Vec::new, |bytes| bytes.to_vec()))
+}
+
 /// Ends a self-test: prints what the page found and closes the app.
 #[tauri::command]
 fn selftest(app: AppHandle, report: String) {
     println!("{report}");
-    let passed = report.contains("\"answered\":true") && report.contains("\"drew\":true");
+    let passed = report.contains("\"answered\":true")
+        && report.contains("\"drew\":true")
+        && report.contains("\"snapshot\":2,");
     app.exit(i32::from(!passed));
 }
 
@@ -44,10 +57,25 @@ setTimeout(async () => {
   } catch (error) {
     dataset = String(error);
   }
+  // A simulation opened and one snapshot of it fetched, as bytes.
+  let snapshot = 0;
+  try {
+    const ask = async (command) => JSON.parse(await invoke("command", { request: JSON.stringify(command) }));
+    const scenarios = (await ask({ cmd: "scenarios" })).ok;
+    await ask({ cmd: "open_session", path: scenarios[0].path, seed: 0 });
+    await ask({ cmd: "step", ticks: 2 });
+    await new Promise((done) => setTimeout(done, 1500));
+    const bytes = await invoke("snapshot");
+    const view = new DataView(bytes);
+    snapshot = view.getUint32(0, true) === 0x594c4644 ? Number(view.getBigUint64(8, true)) : -1;
+    await ask({ cmd: "close_session" });
+  } catch (error) {
+    snapshot = String(error);
+  }
   const root = document.getElementById("root");
   const text = document.body.innerText.replace(/\s+/g, " ").slice(0, 160);
   const drew = root !== null && root.childElementCount > 0 && text.includes("drosophila");
-  await invoke("selftest", { report: JSON.stringify({ answered, drew, dataset, text }) });
+  await invoke("selftest", { report: JSON.stringify({ answered, drew, snapshot, dataset, text }) });
 }, 2000);
 "#;
 
@@ -59,7 +87,7 @@ fn main() {
     let testing = std::env::var_os("DROSOPHILA_SELFTEST").is_some();
     tauri::Builder::default()
         .manage(backend)
-        .invoke_handler(tauri::generate_handler![command, selftest])
+        .invoke_handler(tauri::generate_handler![command, snapshot, selftest])
         .on_page_load(move |webview, payload| {
             if testing && payload.event() == PageLoadEvent::Finished {
                 let _ = webview.eval(SELFTEST);

@@ -96,6 +96,7 @@ def steps() -> list[Step]:
         # The desktop app. Its Cargo workspace is apart from the repository's.
         Step("ui-install", "app", ["pnpm", "--dir", "tauri/ui", "install", "--frozen-lockfile"]),
         Step("ui", "app", ["pnpm", "--dir", "tauri/ui", "build"]),
+        Step("ui-test", "app", ["pnpm", "--dir", "tauri/ui", "test"]),
         Step(
             "app-fmt",
             "app",

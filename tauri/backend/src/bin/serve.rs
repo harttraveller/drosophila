@@ -6,7 +6,8 @@
 //! ```
 //!
 //! It listens on this machine only. `POST /command` takes a command as JSON
-//! and answers with the backend's reply.
+//! and answers with the backend's reply. `GET /snapshot` answers with the live
+//! simulation's latest snapshot as bytes, or with nothing if there is none.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -20,11 +21,26 @@ fn respond(stream: &mut TcpStream, status: &str, body: &str) {
     let head = format!(
         "HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\
          Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: content-type\r\n\
-         Access-Control-Allow-Methods: POST, OPTIONS\r\nConnection: close\r\n\r\n",
+         Access-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
         body.len()
     );
     let _ = stream.write_all(head.as_bytes());
     let _ = stream.write_all(body.as_bytes());
+}
+
+fn respond_bytes(stream: &mut TcpStream, body: &[u8]) {
+    let status = if body.is_empty() {
+        "204 No Content"
+    } else {
+        "200 OK"
+    };
+    let head = format!(
+        "HTTP/1.1 {status}\r\nContent-Type: application/octet-stream\r\nContent-Length: {}\r\n\
+         Access-Control-Allow-Origin: *\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+        body.len()
+    );
+    let _ = stream.write_all(head.as_bytes());
+    let _ = stream.write_all(body);
 }
 
 fn serve(backend: &Backend, mut stream: TcpStream) {
@@ -51,6 +67,10 @@ fn serve(backend: &Backend, mut stream: TcpStream) {
     let mut parts = first.split_whitespace();
     match (parts.next(), parts.next()) {
         (Some("OPTIONS"), _) => respond(&mut stream, "204 No Content", ""),
+        (Some("GET"), Some("/snapshot")) => {
+            let bytes = backend.snapshot();
+            respond_bytes(&mut stream, bytes.as_deref().map_or(&[], Vec::as_slice));
+        }
         (Some("POST"), Some("/command")) => {
             let mut body = vec![0; length.min(16 << 20)];
             if reader.read_exact(&mut body).is_err() {

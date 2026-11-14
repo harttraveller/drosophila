@@ -1,0 +1,124 @@
+{
+  "expect": {
+    "acted": [
+      0.5099999904632568,
+      -0.03999999910593033,
+      0.0
+    ],
+    "compute_ms": 2.380000114440918,
+    "dropped": 5,
+    "ended": false,
+    "factor": 0.41999998688697815,
+    "failed": false,
+    "fast": true,
+    "flies": [
+      [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ]
+    ],
+    "gauges": [
+      [
+        41.0,
+        38.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        12.25
+      ]
+    ],
+    "pace": -1.0,
+    "running": true,
+    "seconds": 148.24,
+    "sensed": [
+      0.6200000047683716,
+      0.5799999833106995,
+      0.0,
+      1.0
+    ],
+    "spikes": 676000.0,
+    "structure": 3,
+    "things": [
+      [
+        1.0,
+        2.0,
+        3.0,
+        0.9300000071525574
+      ],
+      [
+        -4.0,
+        5.5,
+        0.0,
+        null
+      ]
+    ],
+    "tick": 7412
+  },
+  "fly_fields": [
+    "x",
+    "y",
+    "z",
+    "yaw",
+    "pitch",
+    "roll",
+    "airborne",
+    "proboscis",
+    "leg_phase",
+    "speed",
+    "energy",
+    "crop"
+  ],
+  "header": 64,
+  "magic": 1498170948,
+  "sections": [
+    {
+      "count": 1,
+      "name": "flies",
+      "offset": 64,
+      "width": 12
+    },
+    {
+      "count": 2,
+      "name": "things",
+      "offset": 112,
+      "width": 4
+    },
+    {
+      "count": 3,
+      "name": "acted",
+      "offset": 144,
+      "width": 1
+    },
+    {
+      "count": 2,
+      "name": "gauges",
+      "offset": 156,
+      "width": 3
+    },
+    {
+      "count": 4,
+      "name": "sensed",
+      "offset": 180,
+      "width": 1
+    }
+  ],
+  "thing_fields": [
+    "x",
+    "y",
+    "z",
+    "amount"
+  ],
+  "version": 1
+}

@@ -1,0 +1,852 @@
+//! A simulation that runs now: one scenario, stepped on a thread of its own.
+//!
+//! The thread owns the simulation and its clock; nothing else steps it. What
+//! the frontend asks for (a pace, a number of ticks, something done to the
+//! world or to the fly) is put in a queue and taken up between two ticks, and
+//! each thing done is written to the session's log with the tick it came
+//! before. What the frontend draws comes back two ways:
+//!
+//! - a **snapshot**, small and binary, of what changes every tick: where every
+//!   body and thing is, what the brain commands, what the body senses, the
+//!   rates of the gauges. The thread keeps only the latest; one that is
+//!   replaced before it was fetched is counted as dropped, and the simulation
+//!   never waits for the view.
+//! - the **description**, as JSON, of what changes rarely: the scenario, the
+//!   things in the world, the switches, the log, the scores. Its `structure`
+//!   number goes up whenever the shape of the snapshot changes, and the
+//!   snapshot carries the number it was made under.
+//!
+//! The pace is a fraction of real time, or as fast as it runs. When the brain
+//! is slower than the pace asked for, the world slows down and the factor
+//! says so: a tick is never skipped.
+
+use std::collections::{BTreeMap, VecDeque};
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::Sender;
+use std::sync::{Arc, Condvar, Mutex};
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
+
+use drosophila_core::bench::{Bench, Variant};
+use drosophila_core::data::{GraphFile, Selector};
+use drosophila_core::harness::{Direction, Harness};
+use drosophila_core::sim::body::Body;
+use drosophila_core::sim::{Act, Edit, Fly, Gauges, Live, Scenario, Start, WorldRecording};
+use serde::Deserialize;
+use serde_json::{Value, json};
+
+/// The length of a tick, ms: the one the experiments use.
+pub const TICK_MS: f64 = 20.0;
+/// The seconds a gauge's rate is taken over.
+const WINDOW: f64 = 0.5;
+/// The hash of everything is kept after every so many ticks.
+const HASH_EVERY: u64 = 50;
+/// The most snapshots made in a second of wall time.
+const SNAPSHOTS: f64 = 60.0;
+
+/// The first four bytes of a snapshot, and the version of its layout.
+pub const MAGIC: u32 = 0x594C_4644;
+pub const VERSION: u32 = 1;
+/// The bytes before a snapshot's sections.
+pub const HEADER: usize = 64;
+/// The numbers kept for each fly and for each thing.
+pub const FLY: [&str; 12] = [
+    "x",
+    "y",
+    "z",
+    "yaw",
+    "pitch",
+    "roll",
+    "airborne",
+    "proboscis",
+    "leg_phase",
+    "speed",
+    "energy",
+    "crop",
+];
+pub const THING: [&str; 4] = ["x", "y", "z", "amount"];
+
+/// How fast a session runs.
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Pace {
+    Paused,
+    /// This many simulated seconds for each second of wall time, at most.
+    Times(f64),
+    /// As fast as it runs.
+    Fast,
+}
+
+/// A group of neurons to watch, as the frontend names it.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct Watched {
+    pub name: String,
+    pub selector: Selector,
+}
+
+/// What a session is asked to do between two ticks.
+pub enum Request {
+    Act(Act),
+    Watch(Watched),
+    /// The recording up to here.
+    Recording(Sender<WorldRecording>),
+    /// The world as it stands, as a scenario of this name.
+    Scenario(String, Sender<Scenario>),
+}
+
+struct Inbox {
+    pace: Pace,
+    /// Ticks still owed to requests for single ticks.
+    steps: u64,
+    requests: VecDeque<Request>,
+    stop: bool,
+}
+
+struct Latest {
+    bytes: Option<Arc<Vec<u8>>>,
+    taken: bool,
+    dropped: u32,
+}
+
+struct Shared {
+    inbox: Mutex<Inbox>,
+    wake: Condvar,
+    latest: Mutex<Latest>,
+    description: Mutex<Arc<Value>>,
+}
+
+/// A session: the handle the backend keeps. Dropping it ends the thread.
+pub struct Session {
+    shared: Arc<Shared>,
+    thread: Option<JoinHandle<()>>,
+}
+
+/// One section of a snapshot: `count` items of `width` 32-bit floats each,
+/// starting `offset` bytes in.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Section {
+    pub name: &'static str,
+    pub offset: usize,
+    pub count: usize,
+    pub width: usize,
+}
+
+/// Where each section of a snapshot is, for these numbers of flies, things,
+/// actuator values, gauges and sensor values.
+pub fn layout(
+    flies: usize,
+    things: usize,
+    acted: usize,
+    gauges: usize,
+    sensed: usize,
+) -> Vec<Section> {
+    let mut offset = HEADER;
+    [
+        ("flies", flies, FLY.len()),
+        ("things", things, THING.len()),
+        ("acted", acted, 1),
+        ("gauges", gauges, 3),
+        ("sensed", sensed, 1),
+    ]
+    .into_iter()
+    .map(|(name, count, width)| {
+        let section = Section {
+            name,
+            offset,
+            count,
+            width,
+        };
+        offset += count * width * 4;
+        section
+    })
+    .collect()
+}
+
+/// What goes in a snapshot's header.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Header {
+    pub tick: u64,
+    pub structure: u64,
+    pub seconds: f64,
+    /// Simulated seconds for each second of wall time, over the last second.
+    pub factor: f32,
+    /// Wall milliseconds one tick took to compute.
+    pub compute_ms: f32,
+    /// The whole network's spikes per second.
+    pub spikes: f32,
+    pub dropped: u32,
+    /// 1 running, 2 the scenario's time is up, 4 stopped by an error, 8 as
+    /// fast as it runs.
+    pub flags: u32,
+    /// The pace asked for: a fraction of real time, 0 paused, -1 as fast as
+    /// it runs.
+    pub pace: f32,
+}
+
+/// A snapshot's bytes: the header, then each section's numbers, all
+/// little-endian.
+pub fn encode(header: &Header, sections: [&[f32]; 5], flies: u32, things: u32) -> Vec<u8> {
+    let floats: usize = sections.iter().map(|section| section.len()).sum();
+    let mut out = Vec::with_capacity(HEADER + floats * 4);
+    out.extend(MAGIC.to_le_bytes());
+    out.extend(VERSION.to_le_bytes());
+    out.extend(header.tick.to_le_bytes());
+    out.extend(header.structure.to_le_bytes());
+    out.extend(header.seconds.to_le_bytes());
+    out.extend(header.factor.to_le_bytes());
+    out.extend(header.compute_ms.to_le_bytes());
+    out.extend(header.spikes.to_le_bytes());
+    out.extend(header.dropped.to_le_bytes());
+    out.extend(header.flags.to_le_bytes());
+    out.extend(header.pace.to_le_bytes());
+    out.extend(flies.to_le_bytes());
+    out.extend(things.to_le_bytes());
+    debug_assert_eq!(out.len(), HEADER);
+    for section in sections {
+        for value in section {
+            out.extend(value.to_le_bytes());
+        }
+    }
+    out
+}
+
+impl Session {
+    /// Stages a scenario under the presets named and starts its thread,
+    /// paused. Each fly of the scenario gets a brain of its own; the first
+    /// has the seed given and each next one the seed after.
+    pub fn open(
+        file: &Arc<GraphFile>,
+        harness: &Harness,
+        path: &Path,
+        seed: u64,
+        base: &[String],
+        watch: &[Watched],
+    ) -> Result<Self, String> {
+        let wrong = |error: &dyn std::fmt::Display| format!("{}: {error}", path.display());
+        let text = std::fs::read_to_string(path).map_err(|error| wrong(&error))?;
+        let scenario = Scenario::from_json(&text).map_err(|error| wrong(&error))?;
+        let variant = Variant {
+            extends: base.to_vec(),
+            ..Variant::default()
+        }
+        .resolved(&[])
+        .map_err(|error| wrong(&error))?;
+        let bench = Bench {
+            file: file.as_ref(),
+            harness,
+        };
+        let mut flies: Vec<Fly<f32>> = Vec::with_capacity(scenario.flies.len());
+        for index in 0..scenario.flies.len() {
+            let fly = bench
+                .fly(&variant, TICK_MS, seed + index as u64)
+                .map_err(|error| wrong(&error))?;
+            flies.push(fly);
+        }
+        let Some(first) = flies.first_mut() else {
+            return Err(wrong(&"the scenario has no fly"));
+        };
+        let mut gauges = Gauges::for_actions(first, file, WINDOW).map_err(|error| wrong(&error))?;
+        let mut log = Vec::new();
+        for watched in watch {
+            if let Err(error) = gauges.add(first, file, &watched.name, &watched.selector) {
+                log.push(json!({ "tick": 0, "kind": "refused", "text": error.to_string() }));
+            }
+        }
+        let scenario = variant.scenario(&scenario).map_err(|error| wrong(&error))?;
+        let live = Live::open(&scenario, flies, seed, HASH_EVERY).map_err(|error| wrong(&error))?;
+        let events = {
+            let layout = live.simulation().creatures()[0].fly().layout();
+            let mut slot = 0;
+            let mut events = Vec::new();
+            for channel in layout.channels() {
+                if channel.direction != Direction::Actuator {
+                    continue;
+                }
+                if channel.event {
+                    events.extend(slot..slot + channel.elements.len());
+                }
+                slot += channel.elements.len();
+            }
+            events
+        };
+        let shared = Arc::new(Shared {
+            inbox: Mutex::new(Inbox {
+                pace: Pace::Paused,
+                steps: 0,
+                requests: VecDeque::new(),
+                stop: false,
+            }),
+            wake: Condvar::new(),
+            latest: Mutex::new(Latest {
+                bytes: None,
+                taken: true,
+                dropped: 0,
+            }),
+            description: Mutex::new(Arc::new(Value::Null)),
+        });
+        let runner = Runner {
+            shared: Arc::clone(&shared),
+            file: Arc::clone(file),
+            names: names(&live),
+            live,
+            gauges,
+            path: path.to_path_buf(),
+            base: base.to_vec(),
+            changes: variant.changes(),
+            log,
+            structure: 1,
+            error: None,
+            pace: Pace::Paused,
+            compute_ms: 0.0,
+            recent: VecDeque::new(),
+            factor: 0.0,
+            seen: Seen::default(),
+            noted_end: false,
+            fired: BTreeMap::new(),
+            events,
+        };
+        // The first description and snapshot are there before this returns.
+        runner.describe();
+        runner.publish(true);
+        let thread = std::thread::Builder::new()
+            .name("simulation".to_owned())
+            .spawn(move || runner.run())
+            .map_err(|error| error.to_string())?;
+        Ok(Self {
+            shared,
+            thread: Some(thread),
+        })
+    }
+
+    fn with_inbox(&self, change: impl FnOnce(&mut Inbox)) {
+        change(&mut self.shared.inbox.lock().expect("no holder panics"));
+        self.shared.wake.notify_all();
+    }
+
+    pub fn pace(&self, pace: Pace) -> Result<(), String> {
+        if let Pace::Times(times) = pace
+            && !(times.is_finite() && times > 0.0)
+        {
+            return Err(format!("{times} is not a pace"));
+        }
+        self.with_inbox(|inbox| inbox.pace = pace);
+        Ok(())
+    }
+
+    /// Exactly this many ticks, whatever the pace, and then as before.
+    pub fn step(&self, ticks: u64) {
+        self.with_inbox(|inbox| inbox.steps += ticks);
+    }
+
+    pub fn ask(&self, request: Request) {
+        self.with_inbox(|inbox| inbox.requests.push_back(request));
+    }
+
+    /// The description, as it last was.
+    pub fn description(&self) -> Arc<Value> {
+        Arc::clone(&self.shared.description.lock().expect("no holder panics"))
+    }
+
+    /// The latest snapshot. Taking it marks it as seen.
+    pub fn snapshot(&self) -> Option<Arc<Vec<u8>>> {
+        let mut latest = self.shared.latest.lock().expect("no holder panics");
+        latest.taken = true;
+        latest.bytes.clone()
+    }
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        self.with_inbox(|inbox| inbox.stop = true);
+        if let Some(thread) = self.thread.take() {
+            let _ = thread.join();
+        }
+    }
+}
+
+/// What does not change while a session runs: the names of every value.
+fn names(live: &Live<Fly<f32>>) -> Value {
+    let simulation = live.simulation();
+    let layout = simulation.creatures()[0].fly().layout();
+    let mut offset = 0;
+    let mut sensors = Vec::new();
+    for channel in layout.channels() {
+        if channel.direction != Direction::Sensor {
+            continue;
+        }
+        let count = channel.elements.len();
+        // The ommatidia are named by the eyes below, not one by one here.
+        let elements = (count <= 64).then_some(&channel.elements);
+        sensors.push(json!({
+            "name": channel.name,
+            "unit": channel.unit,
+            "low": channel.low,
+            "high": channel.high,
+            "offset": offset,
+            "count": count,
+            "elements": elements,
+        }));
+        offset += count;
+    }
+    let eyes: Vec<Vec<(u8, u8, Option<usize>)>> = [(0, "left"), (1, "right")]
+        .iter()
+        .map(|(eye, side)| {
+            simulation
+                .eyes()
+                .hexes(*eye)
+                .iter()
+                .map(|&(hex1, hex2)| {
+                    let element = format!("{side}.{hex1:02}_{hex2:02}");
+                    (hex1, hex2, layout.slot("ommatidium", &element))
+                })
+                .collect()
+        })
+        .collect();
+    let events: Vec<&str> = layout
+        .channels()
+        .iter()
+        .filter(|channel| channel.direction == Direction::Actuator && channel.event)
+        .map(|channel| channel.name)
+        .collect();
+    // The range of each actuator value, in the order of the values.
+    let ranges: Vec<[f64; 2]> = layout
+        .channels()
+        .iter()
+        .filter(|channel| channel.direction == Direction::Actuator)
+        .flat_map(|channel| channel.elements.iter().map(|_| [channel.low, channel.high]))
+        .collect();
+    json!({
+        "actuators": layout.names(Direction::Actuator),
+        "actuator_ranges": ranges,
+        "events": events,
+        "sensors": sensors,
+        "eyes": eyes,
+        "fly_fields": FLY,
+        "thing_fields": THING,
+    })
+}
+
+/// What had happened by the last tick, to tell what the next one adds.
+#[derive(Default)]
+struct Seen {
+    edits: usize,
+    leaps: usize,
+    struck: usize,
+    fed: bool,
+}
+
+struct Runner {
+    shared: Arc<Shared>,
+    file: Arc<GraphFile>,
+    live: Live<Fly<f32>>,
+    gauges: Gauges,
+    names: Value,
+    path: PathBuf,
+    base: Vec<String>,
+    changes: Vec<String>,
+    log: Vec<Value>,
+    structure: u64,
+    error: Option<String>,
+    pace: Pace,
+    compute_ms: f64,
+    /// When each of the last ticks ended, to measure the real-time factor.
+    recent: VecDeque<Instant>,
+    factor: f64,
+    seen: Seen,
+    noted_end: bool,
+    /// For each actuator value that is an event: the last tick it fired at.
+    fired: BTreeMap<usize, u64>,
+    /// Which actuator values are events.
+    events: Vec<usize>,
+}
+
+/// A thing done by hand, in a few words.
+fn words(act: &Act) -> String {
+    match act {
+        Act::Edit(Edit::Add(thing)) => format!("{} put in", thing.name),
+        Act::Edit(Edit::Remove(name)) => format!("{name} taken out"),
+        Act::Edit(Edit::Place { name, .. }) => format!("{name} moved"),
+        Act::Input {
+            name,
+            value: Some(value),
+        } => format!("{name} held at {value}"),
+        Act::Input { name, value: None } => format!("{name} let go"),
+        Act::Part { name, on, value } => match (on, value) {
+            (true, Some(value)) => format!("{name} on, {value}"),
+            (true, None) => format!("{name} on"),
+            (false, _) => format!("{name} off"),
+        },
+        Act::Tether(tether) => format!("tether: {tether:?}").to_lowercase(),
+    }
+}
+
+impl Runner {
+    fn note(&mut self, kind: &str, text: impl Into<String>) {
+        let tick = self.live.simulation().ticks();
+        self.log
+            .push(json!({ "tick": tick, "kind": kind, "text": text.into() }));
+    }
+
+    fn answer(&mut self, request: Request) {
+        match request {
+            Request::Act(act) => {
+                let said = words(&act);
+                // Moving a thing again and again is one line in the log.
+                let moved = matches!(&act, Act::Edit(Edit::Place { .. }));
+                let again = moved
+                    && self.log.last().is_some_and(|last| {
+                        last["kind"] == "act" && last["text"].as_str() == Some(said.as_str())
+                    });
+                match self.live.act(act) {
+                    Ok(_) if again => {}
+                    Ok(_) => self.note("act", said),
+                    Err(error) => self.note("refused", format!("{said}: {error}")),
+                }
+                // A change to the world made by hand is not one the scenario
+                // made: it is not noted again at the next tick.
+                self.seen.edits = self.live.simulation().edits().len();
+                self.structure += 1;
+            }
+            Request::Watch(watched) => {
+                let fly = self.live.simulation_mut().creature_mut(0).fly_mut();
+                match self
+                    .gauges
+                    .add(fly, &self.file, &watched.name, &watched.selector)
+                {
+                    Ok(()) => self.note("watch", format!("watching {}", watched.name)),
+                    Err(error) => self.note("refused", error.to_string()),
+                }
+                self.structure += 1;
+            }
+            Request::Recording(reply) => {
+                let _ = reply.send(self.live.recording());
+            }
+            Request::Scenario(name, reply) => {
+                let simulation = self.live.simulation();
+                let mut scenario = self.live.scenario().clone();
+                scenario.name = name;
+                scenario.world = simulation.world.clone();
+                scenario.flies = simulation
+                    .creatures()
+                    .iter()
+                    .map(|creature| {
+                        let state = creature.body().state();
+                        Start {
+                            position: state.position,
+                            yaw: state.yaw,
+                            scatter: 0.0,
+                            swing: 0.0,
+                        }
+                    })
+                    .collect();
+                scenario.inputs = simulation
+                    .inputs()
+                    .map(|(name, value)| (name.to_owned(), value))
+                    .collect();
+                // What was to come is not part of how things stand.
+                scenario.events.clear();
+                scenario.tether = simulation.tethered();
+                let _ = reply.send(scenario);
+            }
+        }
+    }
+
+    /// One tick, and what it added to the log.
+    fn tick(&mut self) {
+        let started = Instant::now();
+        if let Err(error) = self.live.step() {
+            self.error = Some(error.to_string());
+            self.note("error", error.to_string());
+            self.structure += 1;
+            return;
+        }
+        self.gauges
+            .read(self.live.simulation().creatures()[0].fly());
+        let took = started.elapsed().as_secs_f64() * 1000.0;
+        self.compute_ms += 0.2 * (took - self.compute_ms);
+        let now = Instant::now();
+        self.recent.push_back(now);
+        while self
+            .recent
+            .front()
+            .is_some_and(|then| now.duration_since(*then) > Duration::from_secs(1))
+        {
+            self.recent.pop_front();
+        }
+        if let Some(first) = self.recent.front()
+            && self.recent.len() > 1
+        {
+            let wall = now.duration_since(*first).as_secs_f64();
+            self.factor = (self.recent.len() - 1) as f64 * TICK_MS / 1000.0 / wall.max(1e-9);
+        }
+
+        let simulation = self.live.simulation();
+        let acted = simulation.acted(0);
+        for &slot in &self.events {
+            if acted.get(slot).is_some_and(|&value| value >= 0.5) {
+                self.fired.insert(slot, simulation.ticks());
+            }
+        }
+        let tally = simulation.tally(0);
+        let (leaps, struck, fed) = (
+            tally.leaps.len(),
+            tally.struck.len(),
+            tally.first_intake.is_some(),
+        );
+        let fresh: Vec<String> = simulation.edits()[self.seen.edits..]
+            .iter()
+            .map(|(_, edit)| words(&Act::Edit(edit.clone())))
+            .collect();
+        let edits = simulation.edits().len();
+        // A change to the world made by the scenario, not by hand, since what
+        // is done by hand is noted when it is done.
+        for text in fresh {
+            self.note("world", text);
+            self.structure += 1;
+        }
+        self.seen.edits = edits;
+        if leaps > self.seen.leaps {
+            self.note("leap", "leaves the ground");
+        }
+        if struck > self.seen.struck {
+            self.note("struck", "struck");
+        }
+        if fed && !self.seen.fed {
+            self.note("intake", "first intake");
+        }
+        self.seen.leaps = leaps;
+        self.seen.struck = struck;
+        self.seen.fed = fed;
+    }
+
+    fn describe(&self) {
+        let simulation = self.live.simulation();
+        let scenario = self.live.scenario();
+        let world = &simulation.world;
+        let body = simulation.creatures()[0].body();
+        let parts: Vec<Value> = drosophila_core::sim::Parts::NAMES
+            .iter()
+            .filter_map(|name| {
+                let (stand_in, on, value) = body.parts.get(name)?;
+                Some(json!({ "name": name, "stand_in": stand_in, "on": on, "value": value }))
+            })
+            .collect();
+        let inputs: BTreeMap<&str, f64> = simulation.inputs().collect();
+        let gauges: Vec<Value> = self
+            .gauges
+            .gauges()
+            .iter()
+            .map(|gauge| json!({ "name": gauge.name, "slot": gauge.slot, "neurons": gauge.neurons() }))
+            .collect();
+        // By the channel list, since before the first tick nothing has been
+        // commanded or sensed yet.
+        let channels = simulation.creatures()[0].fly().layout();
+        let (acted, sensed) = (channels.actuator_count(), channels.sensor_count());
+        let sections: Vec<Value> = layout(
+            simulation.creatures().len(),
+            world.things.len(),
+            acted,
+            gauges.len(),
+            sensed,
+        )
+        .iter()
+        .map(|section| {
+            json!({
+                "name": section.name,
+                "offset": section.offset,
+                "count": section.count,
+                "width": section.width,
+            })
+        })
+        .collect();
+        let description = json!({
+            "structure": self.structure,
+            "path": self.path,
+            "base": self.base,
+            "changes": self.changes,
+            "scenario": {
+                "name": scenario.name,
+                "about": scenario.about,
+                "seconds": scenario.seconds,
+                "primary": scenario.primary,
+                "window": scenario.window,
+            },
+            "seed": self.live.seed(),
+            "tick_ms": TICK_MS,
+            "length": self.live.length(),
+            "arena": world.arena,
+            "things": world.things,
+            "flies": simulation.creatures().len(),
+            "parts": parts,
+            "inputs": inputs,
+            "tether": simulation.tethered(),
+            "unheard": simulation.creatures()[0].unheard(),
+            "engineered": simulation.engineered(),
+            "gauges": gauges,
+            "window": self.gauges.window(),
+            "terms": self.live.terms(),
+            "fired": self.fired,
+            "log": self.log,
+            "error": self.error,
+            "names": self.names,
+            "snapshot": { "magic": MAGIC, "version": VERSION, "header": HEADER, "sections": sections },
+        });
+        *self.shared.description.lock().expect("no holder panics") = Arc::new(description);
+    }
+
+    /// Makes a snapshot of things as they stand and leaves it for the view.
+    fn publish(&self, running: bool) {
+        let simulation = self.live.simulation();
+        let mut flies = Vec::with_capacity(simulation.creatures().len() * FLY.len());
+        for creature in simulation.creatures() {
+            let state = creature.body().state();
+            flies.extend(state.position.map(|value| value as f32));
+            flies.extend([
+                state.yaw as f32,
+                state.pitch as f32,
+                state.roll as f32,
+                f32::from(u8::from(state.airborne())),
+                state.proboscis as f32,
+                state.leg_phase as f32,
+                state.speed.hypot(state.side_speed) as f32,
+                state.energy as f32,
+                state.crop as f32,
+            ]);
+        }
+        let mut things = Vec::with_capacity(simulation.world.things.len() * THING.len());
+        for thing in &simulation.world.things {
+            things.extend(thing.position.map(|value| value as f32));
+            things.push(thing.amount.map_or(f32::NAN, |amount| amount as f32));
+        }
+        let narrow = |values: &[f64]| values.iter().map(|&value| value as f32).collect::<Vec<_>>();
+        // Before the first tick nothing has been commanded or sensed yet.
+        let layout = simulation.creatures()[0].fly().layout();
+        let mut acted = narrow(simulation.acted(0));
+        acted.resize(layout.actuator_count(), 0.0);
+        let mut sensed = narrow(simulation.sensed(0));
+        sensed.resize(layout.sensor_count(), 0.0);
+        let mut rates = Vec::with_capacity(self.gauges.gauges().len() * 3);
+        for index in 0..self.gauges.gauges().len() {
+            rates.extend(self.gauges.rates(index).map(|rate| rate as f32));
+        }
+        let mut latest = self.shared.latest.lock().expect("no holder panics");
+        if !latest.taken {
+            latest.dropped += 1;
+        }
+        let flags = u32::from(running)
+            | (u32::from(self.live.ended()) << 1)
+            | (u32::from(self.error.is_some()) << 2)
+            | (u32::from(self.pace == Pace::Fast) << 3);
+        let header = Header {
+            tick: simulation.ticks(),
+            structure: self.structure,
+            seconds: simulation.time(),
+            factor: if running { self.factor as f32 } else { 0.0 },
+            compute_ms: self.compute_ms as f32,
+            spikes: self.gauges.spikes() as f32,
+            dropped: latest.dropped,
+            flags,
+            pace: match self.pace {
+                Pace::Paused => 0.0,
+                Pace::Times(times) => times as f32,
+                Pace::Fast => -1.0,
+            },
+        };
+        let bytes = encode(
+            &header,
+            [&flies, &things, &acted, &rates, &sensed],
+            simulation.creatures().len() as u32,
+            simulation.world.things.len() as u32,
+        );
+        latest.bytes = Some(Arc::new(bytes));
+        latest.taken = false;
+    }
+
+    fn run(mut self) {
+        let tick = Duration::from_secs_f64(TICK_MS / 1000.0);
+        let gap = Duration::from_secs_f64(1.0 / SNAPSHOTS);
+        let mut due = Instant::now();
+        let mut published = Instant::now();
+        let mut described = Instant::now();
+        let mut told = self.structure;
+        let shared = Arc::clone(&self.shared);
+        loop {
+            // What has been asked for since the last tick.
+            let (requests, single) = {
+                let mut inbox = shared.inbox.lock().expect("no holder panics");
+                loop {
+                    if inbox.stop {
+                        return;
+                    }
+                    let idle = inbox.requests.is_empty()
+                        && inbox.steps == 0
+                        && (inbox.pace == Pace::Paused || self.error.is_some());
+                    if !idle {
+                        break;
+                    }
+                    if self.pace != inbox.pace {
+                        // Standing still, the pace asked for is still shown.
+                        self.pace = inbox.pace;
+                        self.publish(false);
+                    }
+                    inbox = shared
+                        .wake
+                        .wait_timeout(inbox, Duration::from_millis(200))
+                        .expect("no holder panics")
+                        .0;
+                }
+                if self.pace == Pace::Paused && inbox.pace != Pace::Paused {
+                    // Starting again: no catching up on the time spent paused.
+                    due = Instant::now();
+                    self.recent.clear();
+                }
+                self.pace = inbox.pace;
+                let single = inbox.steps > 0;
+                if single {
+                    inbox.steps -= 1;
+                }
+                (std::mem::take(&mut inbox.requests), single)
+            };
+            let asked = !requests.is_empty();
+            for request in requests {
+                self.answer(request);
+            }
+            let running = (single || self.pace != Pace::Paused) && self.error.is_none();
+            if running {
+                self.tick();
+                if self.live.ended() && !self.noted_end {
+                    // The scenario's time is up: stop there once. It can be
+                    // run on from here.
+                    self.noted_end = true;
+                    self.note("end", "the scenario's time is up");
+                    self.structure += 1;
+                    self.shared.inbox.lock().expect("no holder panics").pace = Pace::Paused;
+                    self.pace = Pace::Paused;
+                }
+            }
+            let now = Instant::now();
+            let changed = self.structure != told;
+            if changed || asked || now.duration_since(described) > Duration::from_millis(250) {
+                self.describe();
+                described = now;
+                told = self.structure;
+            }
+            let moving = running && !single && self.pace != Pace::Paused;
+            if changed || asked || single || !moving || now.duration_since(published) >= gap {
+                self.publish(moving);
+                published = now;
+            }
+            if let (true, Pace::Times(times)) = (moving, self.pace) {
+                due += tick.div_f64(times);
+                let now = Instant::now();
+                if due > now {
+                    std::thread::sleep(due - now);
+                } else {
+                    // Behind: the world slows down. No tick is skipped and
+                    // none is made up for.
+                    due = now;
+                }
+            }
+        }
+    }
+}

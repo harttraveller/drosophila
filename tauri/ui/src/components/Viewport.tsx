@@ -11,7 +11,7 @@ import type { Film, Pose, Thing } from "../types";
 
 export type CameraMode = "follow" | "top";
 
-const place = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y);
+export const place = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y);
 
 /** Where the feet rest, in the body's frame (x forwards, y left), as the core's
  * reduced body has them: front, middle, hind; left then right. */
@@ -26,7 +26,7 @@ const FEET: [number, number][] = [
 /** The legs step as two tripods, half a cycle apart. */
 const TRIPOD = [0, 0.5, 0, 0.5, 0, 0.5];
 
-interface FlyModel {
+export interface FlyModel {
   group: THREE.Group;
   legs: THREE.Line[];
   proboscis: THREE.Mesh;
@@ -34,7 +34,7 @@ interface FlyModel {
 }
 
 /** A plain drawn fly, about 2.5 mm long. It stands in for a proper model. */
-function makeFly(colour: string): FlyModel {
+export function makeFly(colour: string): FlyModel {
   const group = new THREE.Group();
   const body = new THREE.MeshLambertMaterial({ color: 0x9aa5ae });
   const part = (radius: number, scale: [number, number, number], at: [number, number, number]) => {
@@ -97,7 +97,7 @@ function makeFly(colour: string): FlyModel {
   return { group, legs, proboscis, wings };
 }
 
-function poseFly(fly: FlyModel, pose: Pose) {
+export function poseFly(fly: FlyModel, pose: Pose) {
   const [x, y, z] = pose.position;
   fly.group.position.copy(place(x, y, z));
   fly.group.rotation.order = "YZX";
@@ -135,7 +135,7 @@ function poseFly(fly: FlyModel, pose: Pose) {
   if (ring) ring.visible = !pose.airborne;
 }
 
-function makeThing(thing: Thing): THREE.Object3D {
+export function makeThing(thing: Thing): THREE.Object3D {
   const shade = new THREE.Color().setScalar(0.12 + 0.5 * thing.luminance);
   const tasty = Object.keys(thing.taste).length > 0;
   if ("patch" in thing.form) {
@@ -193,7 +193,7 @@ function makeThing(thing: Thing): THREE.Object3D {
 }
 
 /** The wall's stripes, as a strip of dark and bright bands. */
-function stripes(pairs: number, dark: number, bright: number): THREE.Texture {
+export function stripes(pairs: number, dark: number, bright: number): THREE.Texture {
   const canvas = document.createElement("canvas");
   canvas.width = pairs * 2 * 8;
   canvas.height = 4;

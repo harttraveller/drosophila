@@ -8,13 +8,13 @@ import { HistoryPanel } from "./components/History";
 import { short } from "./format";
 import { Playback } from "./screens/Playback";
 import { Results } from "./screens/Results";
-import { Simulate } from "./screens/Simulate";
-import type { ExperimentDetail, Job, Library, Status } from "./types";
+import { FIRST_WATCH, Simulate, type KeptSimulation } from "./screens/Simulate";
+import type { ExperimentDetail, Job, Library, SessionInfo, Status } from "./types";
 
 type Screen = "simulate" | "experiment";
 type View = "results" | "playback";
 
-interface Kept {
+interface Kept extends KeptSimulation {
   screen: Screen;
   view: View;
   path: string | null;
@@ -27,7 +27,17 @@ interface Kept {
 const KEY = "drosophila.app.v1";
 
 function kept(): Kept {
-  const first: Kept = { screen: "simulate", view: "results", path: null, seed: 0, arms: [] };
+  const first: Kept = {
+    screen: "simulate",
+    view: "results",
+    path: null,
+    seed: 0,
+    arms: [],
+    scenario: null,
+    simSeed: 0,
+    camera: "follow",
+    watch: FIRST_WATCH,
+  };
   let found = first;
   try {
     const text = localStorage.getItem(KEY);
@@ -54,13 +64,15 @@ export function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
   const [history, setHistory] = useState(false);
+  const [session, setSession] = useState<SessionInfo | null>(null);
   const finished = useRef(0);
 
   const change = useCallback((part: Partial<Kept>) => {
     setState((before) => {
       const after = { ...before, ...part };
       try {
-        localStorage.setItem(KEY, JSON.stringify(after));
+        // What the address asked for once is not kept.
+        localStorage.setItem(KEY, JSON.stringify({ ...after, at: undefined, steps: undefined }));
       } catch {
         // Nothing is lost but where the app reopens.
       }
@@ -217,7 +229,9 @@ export function App() {
             <span className="chip" title={status.graph}>
               graph {status.dataset} · {short(status.graph)}
             </span>
-            <span className="chip">model {experiment ? base : "–"}</span>
+            <span className="chip">
+              model {experiment ? base : session ? session.base.join(", ") || "published" : "–"}
+            </span>
             <span className="chip" title={status.harness}>
               harness {status.harness_name} · {short(status.harness)}
             </span>
@@ -232,7 +246,7 @@ export function App() {
         </div>
       )}
 
-      {!experiment && <Simulate />}
+      {!experiment && <Simulate kept={state} onKeep={change} onFail={fail} onInfo={setSession} />}
       {experiment && state.view === "results" && (
         <Results
           library={library}
@@ -261,8 +275,12 @@ export function App() {
       {history && (
         <HistoryPanel
           onClose={() => setHistory(false)}
-          onOpen={(path) => {
-            change({ screen: "experiment", view: "results", path });
+          onOpen={(meta) => {
+            if (meta.kind === "simulation") {
+              change({ screen: "simulate", scenario: meta.path, simSeed: meta.seeds });
+            } else {
+              change({ screen: "experiment", view: "results", path: meta.path });
+            }
             setHistory(false);
           }}
           onFail={fail}

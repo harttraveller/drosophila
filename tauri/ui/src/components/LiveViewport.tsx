@@ -1,0 +1,363 @@
+// The world of the live simulation, drawn from its latest snapshot. Nothing
+// here simulates or moves anything: a click or a drag is sent as a request, and
+// what is drawn is where the simulation then says things are.
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+import type { Snapshot } from "../snapshot";
+import type { SessionInfo } from "../types";
+import { makeFly, makeThing, place, poseFly, stripes, type FlyModel } from "./Viewport";
+
+export type LiveCamera = "follow" | "orbit" | "top";
+
+/** What the view draws from: the description and the latest snapshot. */
+export interface Feed {
+  info: SessionInfo | null;
+  snap: Snapshot | null;
+}
+
+const FLY_COLOURS = ["#c5f04a", "#5ccbe6", "#f4904a", "#b9a2ff"];
+/** The most points of a fly's path that are kept to draw. */
+const TRAIL = 30000;
+
+function radiusOf(thing: SessionInfo["things"][number]): number {
+  if ("patch" in thing.form) return thing.form.patch.radius;
+  if ("sphere" in thing.form) return thing.form.sphere.radius;
+  return thing.form.cylinder.radius;
+}
+
+export function LiveViewport(props: {
+  feed: { current: Feed };
+  /** Changes when another simulation is opened: the scene is built again. */
+  scene: string;
+  camera: LiveCamera;
+  selected: string | null;
+  /** A tool is armed: the next click on the floor places something. */
+  placing: boolean;
+  onFloor: (x: number, y: number) => void;
+  onPick: (name: string | null) => void;
+  onDrag: (name: string, x: number, y: number) => void;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const live = useRef(props);
+  live.current = props;
+
+  useEffect(() => {
+    const element = host.current;
+    const first = live.current.feed.current.info;
+    if (!element || !first) return;
+    const arena = first.arena;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x06080a);
+    element.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x06080a, 80, 600);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+    sun.position.set(30, 80, 40);
+    scene.add(sun);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 3000);
+
+    // The floor: 5 mm lines, and rings where the wall stands.
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(arena.radius, 96),
+      new THREE.MeshBasicMaterial({ color: 0x0b0e11 }),
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.01;
+    scene.add(floor);
+    const size = Math.ceil((2 * arena.radius) / 5) * 5;
+    // A line every millimetre, and a stronger one every five.
+    const fine = new THREE.GridHelper(size, size, 0x12161a, 0x12161a);
+    fine.position.y = -0.005;
+    scene.add(fine);
+    scene.add(new THREE.GridHelper(size, size / 5, 0x2e363e, 0x262d34));
+    for (const [height, opacity] of [
+      [0, 0.7],
+      [arena.wall_height, 0.3],
+    ]) {
+      const points = Array.from({ length: 128 }, (_, index) => {
+        const angle = (index / 128) * 2 * Math.PI;
+        return new THREE.Vector3(arena.radius * Math.cos(angle), height, arena.radius * Math.sin(angle));
+      });
+      scene.add(
+        new THREE.LineLoop(
+          new THREE.BufferGeometry().setFromPoints(points),
+          new THREE.LineBasicMaterial({ color: 0x808c96, transparent: true, opacity }),
+        ),
+      );
+    }
+    let drum: THREE.Mesh | null = null;
+    let turn = 0;
+    if ("stripes" in arena.wall) {
+      const { pairs, dark, bright, turn_rate } = arena.wall.stripes;
+      turn = turn_rate;
+      drum = new THREE.Mesh(
+        new THREE.CylinderGeometry(arena.radius, arena.radius, arena.wall_height, 96, 1, true),
+        new THREE.MeshBasicMaterial({
+          map: stripes(pairs, dark, bright),
+          side: THREE.BackSide,
+          transparent: true,
+          opacity: 0.55,
+        }),
+      );
+      drum.position.y = arena.wall_height / 2;
+      scene.add(drum);
+    }
+
+    const flies: FlyModel[] = [];
+    const trails: { line: THREE.Line; points: Float32Array; count: number }[] = [];
+    for (let index = 0; index < first.flies; index += 1) {
+      const colour = FLY_COLOURS[index % FLY_COLOURS.length];
+      const fly = makeFly(colour);
+      scene.add(fly.group);
+      flies.push(fly);
+      const points = new Float32Array(TRAIL * 3);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(points, 3));
+      geometry.setDrawRange(0, 0);
+      const line = new THREE.Line(
+        geometry,
+        new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.55 }),
+      );
+      line.frustumCulled = false;
+      scene.add(line);
+      trails.push({ line, points, count: 0 });
+    }
+
+    // The things of the world, made again whenever the description changes.
+    let things: { name: string; radius: number; object: THREE.Object3D }[] = [];
+    let built = -1;
+    const mark = new THREE.Mesh(
+      new THREE.RingGeometry(1, 1.06, 64),
+      new THREE.MeshBasicMaterial({ color: 0xc5f04a, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }),
+    );
+    mark.rotation.x = -Math.PI / 2;
+    mark.visible = false;
+    scene.add(mark);
+    const dispose = (object: THREE.Object3D) => {
+      object.traverse((one) => {
+        const mesh = one as THREE.Mesh;
+        mesh.geometry?.dispose();
+        const material = mesh.material as THREE.Material | THREE.Material[] | undefined;
+        if (Array.isArray(material)) material.forEach((each) => each.dispose());
+        else material?.dispose();
+      });
+    };
+    const rebuild = (info: SessionInfo) => {
+      for (const thing of things) {
+        scene.remove(thing.object);
+        dispose(thing.object);
+      }
+      things = info.things.map((thing) => {
+        const object = makeThing(thing);
+        object.position.copy(place(...thing.position));
+        scene.add(object);
+        return { name: thing.name, radius: radiusOf(thing), object };
+      });
+      built = info.structure;
+    };
+
+    const resize = () => {
+      const width = element.clientWidth;
+      const height = element.clientHeight;
+      if (width === 0 || height === 0) return;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
+    resize();
+
+    // The camera the user turns: a bearing, a height and a distance about the fly.
+    const orbit = { bearing: 0.95, lift: 0.5, reach: 20, top: arena.radius * 2.75 };
+    const target = new THREE.Vector3();
+    let settled = false;
+
+    // Where on the floor the pointer is, in the simulation's millimetres.
+    const caster = new THREE.Raycaster();
+    const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const onFloor = (event: PointerEvent): [number, number] | null => {
+      const box = renderer.domElement.getBoundingClientRect();
+      const pointer = new THREE.Vector2(
+        ((event.clientX - box.left) / box.width) * 2 - 1,
+        -((event.clientY - box.top) / box.height) * 2 + 1,
+      );
+      caster.setFromCamera(pointer, camera);
+      const hit = new THREE.Vector3();
+      return caster.ray.intersectPlane(ground, hit) ? [hit.x, -hit.z] : null;
+    };
+    const under = (x: number, y: number): string | null => {
+      let best: string | null = null;
+      let nearest = Infinity;
+      for (const thing of things) {
+        const distance = Math.hypot(thing.object.position.x - x, -thing.object.position.z - y);
+        if (distance <= thing.radius + 1 && distance < nearest) {
+          nearest = distance;
+          best = thing.name;
+        }
+      }
+      return best;
+    };
+    let press: { x: number; y: number; moved: boolean; thing: string | null; sent: number } | null = null;
+    const down = (event: PointerEvent) => {
+      const at = onFloor(event);
+      const thing = at ? under(at[0], at[1]) : null;
+      const grabbed = thing !== null && thing === live.current.selected && !live.current.placing;
+      press = { x: event.clientX, y: event.clientY, moved: false, thing: grabbed ? thing : null, sent: 0 };
+      renderer.domElement.setPointerCapture(event.pointerId);
+    };
+    const move = (event: PointerEvent) => {
+      if (!press) return;
+      const [dx, dy] = [event.clientX - press.x, event.clientY - press.y];
+      if (!press.moved && Math.hypot(dx, dy) < 4) return;
+      press.moved = true;
+      if (press.thing !== null) {
+        // The thing is asked to go where the pointer is; it is drawn where the
+        // simulation then puts it.
+        const at = onFloor(event);
+        const now = performance.now();
+        if (at && now - press.sent > 50) {
+          press.sent = now;
+          live.current.onDrag(press.thing, at[0], at[1]);
+        }
+        return;
+      }
+      if (live.current.camera === "orbit") {
+        orbit.bearing -= dx * 0.008;
+        orbit.lift = Math.min(Math.max(orbit.lift + dy * 0.006, 0.05), 1.5);
+      }
+      press.x = event.clientX;
+      press.y = event.clientY;
+    };
+    const up = (event: PointerEvent) => {
+      const was = press;
+      press = null;
+      if (!was || was.moved) return;
+      const at = onFloor(event);
+      if (!at) return;
+      if (live.current.placing) live.current.onFloor(at[0], at[1]);
+      else live.current.onPick(under(at[0], at[1]));
+    };
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const scale = Math.exp(event.deltaY * 0.0015);
+      if (live.current.camera === "top") {
+        orbit.top = Math.min(Math.max(orbit.top * scale, 10), arena.radius * 4);
+      } else {
+        orbit.reach = Math.min(Math.max(orbit.reach * scale, 4), arena.radius * 3);
+      }
+    };
+    const canvas = renderer.domElement;
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("wheel", wheel, { passive: false });
+
+    let lastTick = -1;
+    let handle = 0;
+    let before = performance.now();
+    const draw = () => {
+      handle = requestAnimationFrame(draw);
+      const present = performance.now();
+      // The camera closes on the fly over about a tenth of a second, however
+      // many frames that is.
+      const closing = 1 - Math.exp(-(present - before) / 120);
+      before = present;
+      const { info, snap } = live.current.feed.current;
+      if (!info) return;
+      if (info.structure !== built) rebuild(info);
+      canvas.style.cursor = live.current.placing ? "crosshair" : "default";
+
+      // A snapshot made under another description has other things in it: the
+      // flies are drawn from it and the things are left where they were.
+      const current = snap !== null && snap.structure === info.structure;
+      if (snap) {
+        const values = snap.values.flies;
+        const width = info.names.fly_fields.length;
+        if (snap.tick < lastTick) trails.forEach((trail) => (trail.count = 0));
+        flies.forEach((fly, index) => {
+          const at = index * width;
+          if (!values || at + width > values.length) return;
+          poseFly(fly, {
+            position: [values[at], values[at + 1], values[at + 2]],
+            yaw: values[at + 3],
+            pitch: values[at + 4],
+            roll: values[at + 5],
+            airborne: values[at + 6] > 0.5,
+            proboscis: values[at + 7],
+            leg_phase: values[at + 8],
+            speed: values[at + 9],
+          });
+          const trail = trails[index];
+          if (snap.tick !== lastTick && trail.count < TRAIL) {
+            trail.points.set([values[at], values[at + 2] + 0.03, -values[at + 1]], trail.count * 3);
+            trail.count += 1;
+            trail.line.geometry.setDrawRange(0, trail.count);
+            (trail.line.geometry.getAttribute("position") as THREE.BufferAttribute).needsUpdate = true;
+          }
+        });
+        lastTick = snap.tick;
+        if (current && snap.values.things) {
+          const placed = snap.values.things;
+          const each = info.names.thing_fields.length;
+          things.forEach((thing, index) => {
+            const at = index * each;
+            if (at + each > placed.length) return;
+            thing.object.position.copy(place(placed[at], placed[at + 1], placed[at + 2]));
+          });
+        }
+        if (drum) drum.rotation.y = turn * snap.seconds;
+      }
+      const chosen = things.find((thing) => thing.name === live.current.selected);
+      mark.visible = chosen !== undefined;
+      if (chosen) {
+        mark.position.set(chosen.object.position.x, 0.04, chosen.object.position.z);
+        mark.scale.setScalar(chosen.radius + 0.6);
+      }
+
+      const fly = flies[0].group.position;
+      const mode = live.current.camera;
+      if (mode === "top") {
+        camera.position.set(0, orbit.top, 0.001);
+        target.set(0, 0, 0);
+      } else {
+        const aim = new THREE.Vector3(fly.x, Math.max(fly.y, 0.4), fly.z);
+        if (settled) target.lerp(aim, closing);
+        else target.copy(aim);
+        settled = true;
+        // Follow keeps one bearing, so that turning shows as turning; orbit
+        // has the bearing the user gave it.
+        const bearing = mode === "orbit" ? orbit.bearing : 0.95;
+        const lift = mode === "orbit" ? orbit.lift : 0.4;
+        const reach = orbit.reach;
+        camera.position.set(
+          target.x + reach * Math.cos(lift) * Math.sin(bearing),
+          target.y + reach * Math.sin(lift),
+          target.z + reach * Math.cos(lift) * Math.cos(bearing),
+        );
+      }
+      camera.lookAt(target);
+      renderer.render(scene, camera);
+    };
+    draw();
+
+    return () => {
+      cancelAnimationFrame(handle);
+      observer.disconnect();
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("wheel", wheel);
+      renderer.dispose();
+      dispose(scene);
+      element.removeChild(canvas);
+    };
+  }, [props.scene]);
+
+  return <div ref={host} style={{ position: "absolute", inset: 0 }} />;
+}
