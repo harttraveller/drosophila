@@ -43,3 +43,13 @@
 - `findings.md`: the user's second hypothesis on leg contact and flight added to entry 13 with a test (load sensors against touch bristles); the "assume both are wrong" framing added to entry 1.
 - `plan.md`: phase 11, an experiment library (published experiments as tests, a runner, a score, ablation and activation screens); the reinforcement input placed in phase 9, decided to wait for the first learning rule.
 - `backlog.md`: the load-against-touch experiment for leg contact.
+
+## Literature check
+
+With PubMed and Consensus available after a reload of the session.
+
+- `references.md` (new): 28 articles with full citations, DOI links, what each is cited for and how far it was checked (abstracts only).
+- Every statement marked "from memory" in `findings.md`, `saturation.md` and `backlog.md` was checked and given a citation, corrected, or left marked. One remains: that loss of leg contact starts flight.
+- `findings.md`, entry 18 lists what the check changed. The main ones: the antennal lobe cell types `settled` makes inhibitory may really be excitatory; the decoder for turns in flight reads an inhibitory neuron as excitatory; leg contact does stop flight in the fly, through inhibitory ascending neurons, where the model does the opposite.
+- `deviations.md`: the basis for the walking drive is stated as what it is, an entry in the MaleCNS authors' table that the cited article's abstract does not confirm.
+- No code or harness file was changed.

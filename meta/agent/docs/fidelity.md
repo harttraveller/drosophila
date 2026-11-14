@@ -236,7 +236,7 @@ Each stimulus for 0.5 s, 12 flies. Thousands of spikes per second during the sec
 ## 12. Not done, and open
 
 - **The preset is a first working point.** Its weight was chosen from a sweep in steps of 0.05 mV on one seed set. Finer steps, more stimuli and a search over the sign choices together were not run.
-- **The two antennal lobe cell types** were made inhibitory because it works and one project did the same. The literature was not consulted. Plan phase 10's survey covers transmitter identity.
+- **The two antennal lobe cell types** were made inhibitory because it works and one project did the same. The literature was not consulted. (Consulted 2026-11-14: excitatory cholinergic local neurons exist there, so the override may be wrong. `findings.md`, entry 18.) Plan phase 10's survey covers transmitter identity.
 - **Per-type thresholds** (one project raises the Kenyon cells' threshold) cannot be expressed: the kernel has one threshold for all neurons.
 - **Nothing stops a loop of mutually exciting neurons** in this model. Adaptation or synaptic depression would be a change to the neuron model (plan rule 14).
 - **LC4 to the Giant Fiber on FlyWire v783** was compared with a figure taken from a reference project's description, not from the authors' own output.

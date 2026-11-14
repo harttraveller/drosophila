@@ -1,6 +1,7 @@
 - have claude implement rust backend, ui, get working fly simulation running in simulated environment
 - have claude implement all backlogged, idea features
 - have claude go through and identify locations where there is a lack of fidelity to bio fly
+    - also do comprehensive literature review, pull papers, convert to markdown, make them available
 - have claude write comprehensive docs (cover theory, practice, API, implementation, etc)
     - go through docs and ask questions about everything, create wiki with answers for terms, examples, etc
 - reimplement myself mostly as claude did, so I understand, and as a way to get better at rust, write docs, flesh out comprehensive and deep understanding

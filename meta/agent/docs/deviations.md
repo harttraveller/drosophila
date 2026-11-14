@@ -1,6 +1,6 @@
 # Departures from the published model
 
-Every place where this project does something the model of Shiu et al. (2024) does not. Each entry says what was added, why, whether it is on by default, and what it is expected to do to how closely the simulated fly matches a real one. "Expected" is a hypothesis unless a measurement is cited.
+Every place where this project does something the model of Shiu et al. (2024) does not. Articles are cited as (Author Year) and listed in full in `references.md`. Each entry says what was added, why, whether it is on by default, and what it is expected to do to how closely the simulated fly matches a real one. "Expected" is a hypothesis unless a measurement is cited.
 
 With every entry here left unused, the kernel is the published model: it matches Brian2 spike for spike and its state is bit for bit the plain model's (`fidelity.md`, section 2). Add an entry when a departure is added.
 
@@ -48,7 +48,7 @@ Decided 2026-11-13, during plan phase 4. Recorded here 2026-11-14.
 - **For one neuron: closer to the fly.** A sensory neuron in a fly is driven by a receptor current, which depolarises it by an amount that grows with the stimulus. A current is that. A forced spike train is further from it.
 - **For a group of neurons: further from the fly, and in a known direction.** Every neuron given the same current fires at the same instants. Real neurons differ and are noisy, so their spikes are spread in time. Spikes that arrive together add up to more than spikes that arrive apart, so a group under a common current should drive its targets harder than the same group firing at the same rate in a fly. I expect downstream responses to be overstated. The Giant Fiber's 274 Hz under a loom (`fidelity.md`, section 13) is a candidate.
 - **No variation between trials.** Flies given only currents are identical whatever their seed, so such results have no spread and cannot be given an error bar (`fidelity.md`, section 13).
-- **No adaptation.** A real receptor's response fades under a constant stimulus. A held current does not fade.
+- **No adaptation.** A real receptor's response decays under a constant stimulus: a fly's bristle neuron fires a burst and then slows while the bristle is held (Corfas and Dudai 1990). A held current does not decay.
 
 **How to test the group effect.** Drive the loom cells once by current and once by random events at the rate the current produces, and compare the Giant Fiber. If the current gives more, add a small spread to each neuron's current and see whether the two agree. Not done.
 
@@ -60,7 +60,7 @@ Added 2026-11-14.
 
 **Why.** The model is silent without input. Nothing in it fires by itself, so nothing starts a walk, and in a one-minute closed loop the fly stood still under both presets (`fidelity.md`, section 15). A real fly starts walking from inside: arousal, hunger, the time of day. The model has none of these. The drive stands in for them.
 
-**Why these neurons.** Activating either pair makes a fly walk (Sapkal et al. 2024, as listed in the MaleCNS authors' table of descending neurons, where they also carry the names BDN2 and oDN1). The drive is the same intervention as that experiment, held instead of pulsed.
+**Why these neurons.** The MaleCNS authors' table of descending neurons lists both pairs as walking neurons, citing Sapkal et al. (2024), and the neuron table gives them that article's names BDN2 and oDN1. The article's abstract describes halting neurons that inhibit "descending walking commands" and does not name them. That activating either pair alone makes a fly walk is therefore taken from the table and has not been read in the article itself. If it holds, the drive is the same intervention as that experiment, held instead of pulsed.
 
 **What is ours and not the literature's.** That the urge to walk arrives at these neurons at all (in a fly it arrives from neurons upstream of them), that it is a current, and its size.
 
@@ -80,7 +80,7 @@ The literature harness does not drive the photoreceptors. Image motion is measur
 
 Five changes to the published model, each of which can be left out on its own. They and their measurements are in `fidelity.md`, section 11, and the reasoning is in `saturation.md`.
 
-- **Expected effect: unknown.** The preset stops the network running away, which the published model on MaleCNS does not. But it also makes the network silent between stimuli, and a fly's brain is not silent. Two of the five changes (two cell types made inhibitory, and the weight of 0.2 mV) were chosen because they work and have no source in the literature. It is not the default.
+- **Expected effect: unknown.** The preset stops the network running away, which the published model on MaleCNS does not. But it also makes the network silent between stimuli, and a fly's brain is not silent. Two of the five changes (two cell types made inhibitory, and the weight of 0.2 mV) were chosen because they work and have no source in the literature. For the cell types the literature gives a reason for doubt: excitatory cholinergic local neurons do exist in the antennal lobe (Shang et al. 2007), so the prediction that `settled` overrides may be correct. It is not the default.
 
 ## 6. Parts that change nothing until used
 

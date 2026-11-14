@@ -2,7 +2,7 @@
 
 Things noticed about how the model behaves that are interesting or may be useful, with what each might mean and how to test it. This is the notebook; `fidelity.md` holds the measurements and their tables. Newest at the bottom. Add to it whenever a run shows something worth a second look, whether or not it was the point of the run.
 
-Each entry says what was **seen**, what it **might mean**, and a **test**. "From memory" marks a statement about the fly that was not checked at a source when the entry was written. Unless stated, results are for the `settled` preset on MaleCNS.
+Each entry says what was **seen**, what it **might mean**, and a **test**. Articles are cited as (Author Year) and listed in full, with what was checked, in `references.md`. "From memory" marks a statement about the fly that has not been checked at a source. Unless stated, results are for the `settled` preset on MaleCNS.
 
 ## Contents
 
@@ -23,6 +23,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 15. The fly's reward system is in the graph and does nothing
 16. Rest is not the absence of input
 17. Water does nothing
+18. What the literature check changed
 
 ---
 
@@ -33,7 +34,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 - **Seen:** each sensory cell type on one side was driven alone and the feeding motor neuron MN9 was read. The sweet cells (LB3c right) rank eleventh of 23 inputs that reach the left MN9, at 20 Hz. First is LB3d, which the typing calls the high-salt taste cells, at 90 Hz. In `fidelity.md`, section 16, high salt on the proboscis gives a stronger proboscis extension than sugar (0.94 against 0.76) and also stops a walking fly.
 - **Might mean:**
   - The label is an approximation. MaleCNS does not say what a taste cell detects. "High salt" for LB3d comes from matching cell types to FlyWire's annotation (`reference-review.md`, section 3.3). Entry 2 is evidence that the same cells counted as "sugar" in the published work.
-  - Or the model is missing what makes high salt aversive. In the fly, low salt is attractive and high salt is avoided, through different cells that compete (Zhang, Ni and Montell 2013). A model with one kind of fast connection and guessed signs may get that competition wrong.
+  - Or the model is missing what makes high salt aversive. In the fly, low salt is attractive and high salt is avoided, through different taste neurons (Zhang, Ni and Montell 2013). A model with one kind of fast connection and guessed signs may get that competition wrong.
 - **The user's framing (2026-11-14):** assume both are wrong. The project's aim is an environment in which typing and model can both be moved towards the fly, by designed experiments and by selection.
 - **What it does not mean:** that salt is a punishment signal in this model. The atlas measures how strongly an input moves an output, not whether the fly likes it. Here it moves the feeding output, which is the opposite of avoidance.
 - **Why it matters for the search:** a search rewarded for making MN9 fire would find these cells before the sweet ones.
@@ -76,8 +77,8 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** with the walking neurons held on, sugar on the proboscis takes the forward command from 0.52 to 0.01. The walking neurons themselves fall from about 22 and 12 Hz to under 2 Hz, although their current is still on. When the sugar is removed the fly walks again. On a rewired graph sugar changes nothing (0.78 before, 0.79 during).
-- **Might mean:** the connectome contains a path by which taste suppresses the walking command. That is a behaviour of the real fly: it stops to feed, and Sapkal et al. (2024) describe a "walk-off" mechanism used during feeding in which halting neurons inhibit the walking pathways. This is the first interaction between two behaviours seen in this model here, and it was not built in.
-- **Caution:** one preset, six flies, one control. The halting neuron the harness reads (DNg60) reaches only 0.11, so the suppression is mostly by some other route than the one read.
+- **Might mean:** the connectome contains a path by which taste suppresses the walking command. That is a behaviour of the real fly, and its mechanism is published: a "walk-OFF" mechanism, engaged during feeding, in which GABAergic neurons in the brain inhibit specific descending walking commands (Sapkal et al. 2024). What the model does has the same shape: the walking neurons are silenced while their drive is still on. This is the first interaction between two behaviours seen in this model here, and it was not built in.
+- **Caution:** one preset, six flies, one control. The halting neuron the harness reads (DNg60) reaches only 0.11, so the suppression is mostly by some other route than the one read. DNg60 is predicted GABAergic in MaleCNS, which agrees with the article's account of the walk-OFF neurons.
 - **Test:** find the path. Silence candidate neurons between the taste cells and DNg100 one type at a time and see which restores walking. Compare with the neurons Sapkal et al. name.
 
 ## 7. A loom stops the walk and turns the fly away
@@ -85,15 +86,15 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** a looming object on the left takes the forward command to 0.02, gives a walking turn of -0.84 (to the right) and a full turn in flight to the right, and fires both the Giant Fiber jump and the other take-off neurons. On a rewired graph none of it happens.
-- **Might mean:** the escape pathway in the model carries a direction, away from the threat, through the steering neurons. The plan had assumed the jump direction would have to be engineered.
-- **Test:** crossed sides; a loom from the front and from behind.
+- **Might mean:** the escape pathway in the model carries a direction, away from the threat, through the steering neurons. The plan had assumed the jump direction would have to be engineered. In the fly the direction of a take-off is known to be set in this pathway: two neurons downstream of a loom-detecting cell type promote opposite take-off directions (Dombrovski et al. 2023). The harness pools the take-off neurons into one event and so throws that away.
+- **Test:** crossed sides; a loom from the front and from behind, reading DNp02, DNp04 and DNp11 separately.
 
 ## 8. Image motion turns the fly with it and speeds it up
 
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** front-to-back motion on the left eye gives a full left turn, which is the direction that would hold the image still, and raises the forward command from 0.52 to 0.80. The landing neurons fire once.
-- **Might mean:** the turn is the known steadying response. The speeding up and the landing event may be an effect of injecting current into several thousand motion cells at once (340 thousand spikes per second).
+- **Might mean:** the turn is the known steadying response. The speeding up and the landing event may be an effect of injecting current into several thousand motion cells at once (340 thousand spikes per second). The landing event is also something the fly would not do here: the landing neurons' visual responses are strongly reduced when a fly is not flying (Ache et al. 2019). The model has no flight state to gate them with.
 - **Test:** a weaker injection; motion on both eyes at once (forward flight) against one eye.
 
 ## 9. Touch on a leg stops the walk and turns the fly towards it
@@ -101,7 +102,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** touch on the left front leg takes the forward command to 0.05 and gives a left turn of 0.95.
-- **Might mean:** a turn towards a touched leg, or a side effect of driving every tactile neuron of that leg at 150 Hz. Not compared with a control yet.
+- **Might mean:** a turn towards a touched leg, or a side effect of driving every tactile neuron of that leg at 150 Hz. Not compared with a control yet. It may be the opposite of the fly in one respect: activating the leg's touch bristles in a still fly is reported to start leg movement, not stop it (a 2022 preprint, listed by title in `references.md`).
 - **Test:** rewired graph and crossed sides; a hind leg.
 
 ## 10. The wiring holds one pair of walking neurons back
@@ -124,7 +125,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 2026-11-14 (`fidelity.md`, section 16, and a short run not in the experiment).
 
 - **Seen:** all six legs touching the ground, as the harness encodes touch, gives 513 thousand spikes per second and stops the walk. It also drives the flight power motor neurons to 86 Hz and the jump muscle's motor neuron to 71 Hz.
-- **Might mean:** the encoding is wrong for a steady state. The harness drives every tactile neuron of a leg at 150 Hz for as long as the leg touches. Touch receptors in an animal answer the start of a touch and then fade (from memory). The model has no such fading, so the harness would have to supply it. It is also the opposite of the fly, where contact with the ground holds flight off (entry 13).
+- **Might mean:** the encoding is wrong for a steady state. The harness drives every tactile neuron of a leg at 150 Hz for as long as the leg touches. A fly's bristle neuron answers a deflection with a burst and its firing then decays while the deflection is held, and falls further with repetition (Corfas and Dudai 1990, on a bristle of the thorax). The model has no such decay, so the harness would have to supply it. The result is also the opposite of the fly, where contact on the legs stops flight (entry 13).
 - **Why it matters:** the body of plan phase 5 will report leg contact on every tick. As it stands, a standing fly would be the most active state the `settled` brain has.
 - **Test:** encode contact as a brief input at the moment of touch, and load as a separate small steady signal. Then repeat this entry.
 
@@ -139,16 +140,21 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
   - The landing neurons never fire in any of these.
 - **The user's hypothesis (2026-11-14):** this is not unexpected, because flight is a continuous act. A population keeps a slowly fading record of recent threat, an "alarm". When it has faded the fly goes to land, and the flight motor circuit stops only once landing is confirmed.
 - **My reading of the hypothesis:**
-  - Reasonable for the fly. Flight does sustain itself once started. Contact of the legs with a surface ends it, and loss of contact starts it (from memory). A lasting, graded state of defensive arousal after repeated visual threats has been measured in flies (Gibson et al. 2015), though in walking flies, not as a timer for flight.
-  - The part I could not support from a source is the order of events: that fading alarm is what brings on landing. Landing is known to be triggered by the sight of an approaching surface, through the landing neurons (Ache et al. 2019).
+  - Reasonable for the fly, and better supported than I first wrote.
+  - **Contact ends flight: confirmed, in a preprint.** In tethered flying flies, mechanical contact on the ends of the legs reliably stops flight, and the more legs in contact the more likely a landing (Kuo et al. 2026, not peer reviewed). That loss of contact starts flight is still from memory.
+  - **An alarm that fades: confirmed in walking flies.** Repeated overhead shadows put flies into a lasting defensive state. Flies driven off food return after a delay that grows with the number of threats, and the authors fit it as a leaky integrator of threat (Gibson et al. 2015). That is the user's "population that tracks continued threat". It was measured in walking flies, not as a timer for flight.
+  - **Landing needs the fly to be flying.** The landing neurons answer visual expansion only weakly when the fly is not in flight; one type is switched by octopamine and the other probably by feedback from the flight motor circuits (Ache et al. 2019). So a state of "being in flight" exists in the fly and gates what vision can trigger.
+  - **The order of events is partly known and differs from the hypothesis.** Landing is started by vision, through the landing neurons, and finished by touch: a population of inhibitory ascending neurons gathers the legs' touch signals and helps the change from landing started by vision to flight ended by touch (Kuo et al. 2026). I found nothing saying that a fading alarm is what brings on landing.
 - **What the model shows:** it has the first part and none of the rest. The loop does not fade and contact does not end it. That is expected, and is not evidence against the hypothesis: the model's longest time constant is 20 ms, so it has nowhere to keep an alarm for seconds, and nothing in it ends a loop of mutually exciting neurons (`saturation.md`, H7). The lasting activity is more likely the model's general failure to stop than a model of flight. The same thing happens in abdominal circuits after sugar.
 - **The user's second hypothesis (2026-11-14):** plain leg contact raises the flight motor activity because it reads as something outside touching the fly, such as a hand, which a fly would try to escape faster. Contact may still end flight, but only together with some other circuit that signals an intended landing. It is too soon to conclude anything from so coarse a stimulus.
+- **What the literature says to it:** in the fly, contact alone does stop flight reliably (Kuo et al. 2026), so an intended landing is not required. But the same work describes touch as completing a landing that vision began, which is close to the second half of the hypothesis. The model does the opposite of the fly here, and the article names where to look: the inhibitory ascending neurons. If the model has them with the wrong sign, or cannot use them because they must fire to act, contact would excite where it should inhibit.
 - **What supports it:** the stimulus given was every touch bristle of the leg at 150 Hz, 1,665 neurons over the six legs. That is nearer to a leg being brushed all over than to standing. A fly's legs report at least three different things, and the neuron table separates them: touch (bristles), load (campaniform sensilla, only 12 labelled so) and joint position and movement (chordotonal organs and hair plates). Standing is mostly load.
 - **Tests:**
   - Drive the load sensors and the touch bristles separately, after a loom and without one, and read the flight motor neurons and the landing neurons.
+  - Find the ascending neurons that carry leg touch to the flight circuit in MaleCNS, and check their predicted transmitter and what silencing them does to this entry's result.
   - With contact encoded as in entry 12's test, does a touch end the loop?
   - Does visual expansion from below (`flow_lift`, not yet connected) fire the landing neurons, and does that end the loop?
-  - An alarm needs a slow variable. Plan phase 10's mechanism (a slow gain driven by modulatory connections) is where one would live; the octopamine neurons are the first candidates, since octopamine is tied to flight in the fly (from memory).
+  - An alarm needs a slow variable. Plan phase 10's mechanism (a slow gain driven by modulatory connections) is where one would live. The octopamine neurons are the first candidates: octopamine and tyramine regulate how flight is started and sustained (Brembs et al. 2007), and octopamine switches one landing neuron type into its flight state (Ache et al. 2019).
 
 ## 14. The turn command rebounds after a long turn
 
@@ -163,8 +169,13 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 2026-11-14, from the neuron table.
 
 - **Seen:** MaleCNS has the mushroom body, where a fly's learning by reward and punishment happens: 4,064 Kenyon cells, 97 output neurons (MBON), and the dopamine neurons that teach them, 316 in the PAM cluster and 16 in PPL1.
-- **What is known of the fly (from memory):** odours are represented by which Kenyon cells fire. PAM dopamine neurons signal reward (sugar reaches them) and PPL1 neurons signal punishment (shock, heat, bitter). Dopamine weakens the connections from the Kenyon cells active at that moment to particular output neurons, and the output neurons bias the fly towards approach or avoidance. Activating the dopamine neurons directly, with no real reward, is enough to teach a fly.
-- **In the model:** nothing learns, because no connection ever changes. Under `shiu` dopamine is treated as fast excitation; under `settled` the dopamine neurons' connections are kept aside and unused. In the runaway state the Kenyon cells fire at 76 Hz, where in a fly only a small fraction fire for any odour.
+- **What is known of the fly:**
+  - Odours are represented sparsely by about 2,000 Kenyon cells, which converge on 34 output neurons of 21 types (MaleCNS has 4,064 Kenyon cells over both sides); activating output neurons attracts or repels the fly, depending on the type (Aso et al. 2014).
+  - Dopamine neurons of the PAM cluster signal sugar reward (Liu et al. 2012). Dopamine neurons of the PPL1 cluster signal punishment (Claridge-Chang et al. 2009); shock, heat and the repellent DEET reach overlapping aversive dopamine neurons (Galili et al. 2014; Das et al. 2014).
+  - Pairing an odour with activation of dopamine neurons weakens the synapses for that odour onto the output neurons, and only if the odour and the dopamine come in the right order (Hige et al. 2015).
+  - Activating the dopamine neurons directly, with no real reward or punishment, is enough to write a memory (Claridge-Chang et al. 2009; Aso and Rubin 2016).
+  - The 20 types of dopamine neuron each serve their own compartment and write memories with different rules: how much training, how fast it fades, how easily it is overwritten (Aso and Rubin 2016).
+- **In the model:** nothing learns, because no connection ever changes. Under `shiu` dopamine is treated as fast excitation; under `settled` the dopamine neurons' connections are kept aside and unused. In the runaway state the Kenyon cells fire at 76 Hz, where in a fly their odour responses are kept sparse by inhibition from the neuron APL (Lin et al. 2014). MaleCNS has 16 neurons typed PPL1, where Claridge-Chang et al. count 12 cells in the cluster; the difference was not looked into.
 - **Might mean:** a reward signal can be given directly at the PAM and PPL1 neurons, bypassing taste and its ambiguities (entry 1), as experimenters do. It needs a learning rule first: plan phase 9 puts that at the mushroom body, through the per-fly weight overlay.
 - **Test (phase 9):** pair an odour with a current on PAM neurons under a rule that weakens active Kenyon cell to output neuron connections; then see whether the output neurons' response to that odour, and to no other, has changed. Compare with a shuffled graph.
 
@@ -183,4 +194,18 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. "From
 
 - **Seen:** water on the proboscis changes no action, walking or standing. It adds a few thousand spikes per second.
 - **Might mean:** in the fly, whether water is drunk depends on thirst, which the model has no state for. Or the cells typed as water (LB3a) are not the ones.
-- **Test:** the atlas row for LB3a; the same on FlyWire, where the published work reports a water response (from memory).
+- **Test:** the atlas row for LB3a; the same on FlyWire, where the published model's water-sensing neurons predict the neurons needed to start feeding (Shiu et al. 2024).
+
+## 18. What the literature check changed
+
+2026-11-14. The statements marked "from memory" were checked against PubMed and Consensus, abstracts only (`references.md`). Most stood. These did not, or turned up something new:
+
+- **The antennal lobe cell types made inhibitory in `settled` may really be excitatory.** `saturation.md` took `lLN1_bc`, predicted cholinergic, as a likely wrong prediction, since most local neurons there release GABA (Wilson and Laurent 2005). But a population of cholinergic, excitatory local neurons exists in the antennal lobe (Shang et al. 2007). So the prediction may be right, and the cause of the lasting activity after a smell may be elsewhere: these neurons' strength, or a missing brake. Whether `lLN1_bc` is that population is not known to me.
+- **The mushroom body's brake is non-spiking, and local.** APL does not fire spikes (Amin et al. 2020), which supports hypothesis H4 of `saturation.md`. But its inhibition is local within the neuron, not one global signal, so a single gain for all Kenyon cells would not be a faithful stand-in. MaleCNS has one APL per side, predicted GABAergic.
+- **The decoder for turns in flight reads an inhibitory neuron as if it were excitatory.** The fly's fast flight turns are commanded by an excitatory neuron (DNae014) and an inhibitory one (DNb01) on each side (Ros et al. 2024). The harness adds DNa15 and DNb01 of a side together. MaleCNS predicts DNb01 glutamatergic, which agrees with the article. Whether both neurons of one unit are on the same side, and whether DNa15 is the neuron the article calls DNae014, were not checked. The decoder's sign may be wrong.
+- **The landing neurons should be silent in a fly that is not flying** (Ache et al. 2019). In the model they fire for image motion and for wind while the fly stands (entries 5 and 8). The harness has no flight state.
+- **Touch receptors adapt slowly, not quickly** (Corfas and Dudai 1990). Entry 12 had said they answer the start of a touch and then fade; the decay is real but the receptor keeps firing.
+- **Octopamine is not what starts flight** (Brembs et al. 2007); it regulates how flight starts and is sustained.
+- **Three predicted signs agree with published identities**: APL (GABA), DNb01 (glutamate, inhibitory) and DNg60 (GABA, a halting neuron of Sapkal et al. 2024).
+- **Still from memory:** that loss of leg contact starts flight.
+- **Checked only as far as the abstract, and it matters:** that activating DNg100 or DNg97 alone makes a fly walk. The walking drive rests on it (`deviations.md`, section 3). It comes from the MaleCNS authors' table, which cites Sapkal et al. 2024; the abstract speaks of "descending walking commands" and does not name them.

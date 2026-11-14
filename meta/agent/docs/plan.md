@@ -670,7 +670,10 @@ Work:
    - bitter suppressing the sugar response;
    - the four pathways of phase 4;
    - feeding stops walking, and which neurons do it (Sapkal et al. 2024; `findings.md`, entry 6);
-   - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song).
+   - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song);
+   - leg contact stops flight, through inhibitory ascending neurons (Kuo et al. 2026, a preprint), where the model currently does the opposite (`findings.md`, entry 13).
+
+   Full citations for every article used are kept in `references.md`, with how far each was checked.
 
 Each discrepancy the library finds goes into `findings.md` with a test that could separate its four possible causes: the typing, the model, the way the harness encodes the stimulus, and the reconstruction of this one animal.
 
