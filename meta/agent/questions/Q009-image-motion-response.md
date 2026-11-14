@@ -24,6 +24,7 @@ The turn is one of the four pathways the plan relies on. The rest may be artefac
 ## Tried
 
 - 2026-11-14: the `turn` and `follow` scenarios, 24 runs each. One drum speed only.
+- 2026-11-14: whole-network activity of a walking fly in a world against a walking brain alone: 676 against 11.5 thousand spikes per second (`findings.md`, entry 28).
 
 ## Next step
 

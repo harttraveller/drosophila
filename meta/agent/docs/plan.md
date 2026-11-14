@@ -235,12 +235,12 @@ Sizes are relative effort, not time.
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | done 2026-11-13 |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 4 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding; stage 5 open |
-| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started |
+| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started; comes after the bench and the photoreceptor path (order agreed 2026-11-14) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
-| 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | not started |
+| 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | the tooling built 2026-11-14 (`bench.md`); four experiments; the library itself waits for the literature campaign |
 | 12 | Environments | A library of varied environments, and things a user can put into them while they run: fruit, predators, other flies | 5; 6 for the app's side | L, open-ended | not started |
 
 ### Phase 0: foundations
@@ -650,6 +650,8 @@ If it does not: the app still ships as a way to watch and probe the brain, and t
 
 ### Phase 6: desktop app
 
+Order and purpose, agreed with the user on 2026-11-14. The app comes after the experiment bench (phase 11, the tooling) and the photoreceptor path (phase 5, stage 5). Its first purpose is to let the user see a test of a hypothesis in a way that makes sense to them: the same scenario played back for two or more arms of an experiment, side by side, with what each arm changes and what was measured. So the app plays back what the bench writes (a report's recordings and traces, `bench.md`, section 6) before it does anything interactive. The agent does not need the app to do its work; the user needs it to follow and steer the work.
+
 Architecture (traced to evidence in `plan-research/R3-app-ui.md`, section 10):
 
 - The simulation runs on its own thread in the Rust side and owns the clock. The web view never steps it.
@@ -778,6 +780,14 @@ Work:
 Each discrepancy the library finds goes into `findings.md` with a test that could separate its four possible causes: the typing, the model, the way the harness encodes the stimulus, and the reconstruction of this one animal.
 
 For the search: this score is a fitness that a strong wrong path cannot satisfy, because the experiments say which neurons must matter and which must not. It does not replace behaviour in a world; it constrains it.
+
+**The tooling, built 2026-11-14** (`bench.md`; `crates/drosophila-core/src/bench/`), ahead of the literature work, so that a hypothesis can be tested as soon as it is stated:
+
+- A variant of the fly as data: model constants, signs, connections, a control condition, neurons silenced, muted, held or scaled, and sensor values held. Graph changes are made in memory in half a second. A preset is a variant, and `settled` made this way is the built graph file edge for edge.
+- An experiment as data (item 1), the runner (item 2), expectations with sources judged against the noise, a share met (item 3), a silencing and an activation screen with candidates found in the graph (item 4), a `held_out` mark (item 5), traces, and recordings to play back.
+- A command, `flybench`.
+- Four experiments written, 12 of 16 expectations met under `settled` (`fidelity.md`, section 19).
+- Not built: bindings in Python; the candidate paths of `drosophila.research` joined to the screen; expectations about a time course; the score recorded for `shiu`.
 
 There is no "done when". A first milestone: twenty experiments encoded with sources, the runner, and the score for both presets recorded in `fidelity.md`.
 

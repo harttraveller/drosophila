@@ -32,6 +32,9 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 24. Walking in a world is faster than walking in the dark
 25. A rewired brain leaps at random
 26. Sugar on the legs reaches its first relays and no further
+27. One addition of `settled` cuts the path from the legs to feeding
+28. In a world the brain is sixty times busier
+29. The fly leaves the ground as fast without the Giant Fiber
 
 ---
 
@@ -278,3 +281,29 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Might mean:** the `settled` preset has cut the path (it silences every neuron with no usable transmitter prediction), or the weight is too low for a long path, or `DNg103`'s inhibition is too strong, or the path works by releasing an inhibition that a silent model does not have. The agreement at the first step says the cells are probably the right ones.
 - **Why it matters:** it is a published pathway that the model does not carry, with every neuron on it named. It is the kind of case the project is for.
 - **Open question:** Q026.
+
+## 27. One addition of `settled` cuts the path from the legs to feeding
+
+2026-11-14 (`fidelity.md`, section 19).
+
+- **Seen:** with every other part of `settled` kept, letting the neurons with no usable transmitter prediction excite again takes `MN9` from 0 to 64 Hz and the pump from 0 to 127 Hz under sugar on the legs. Nothing else tried does.
+- **Might mean:** the relays between the leg cells' partners and the motor neurons are among the 3,177 neurons whose transmitter is not predicted. `settled` silences all of them because, taken together, they are the largest cause of the runaway (`fidelity.md`, section 6). So the runaway and this pathway are in the same set of neurons, and a cure for one that is cruder than the cause costs the other.
+- **Why it matters:** it is the first case where a choice made to stop the network running away is shown to remove a published pathway. It says the next model should treat those neurons one type at a time.
+- **Open question:** Q026, with Q014.
+
+## 28. In a world the brain is sixty times busier
+
+2026-11-14 (`fidelity.md`, section 19).
+
+- **Seen:** a walking brain alone fires 11.5 thousand spikes per second. The same fly in an arena fires 676 thousand, and its walking neuron BDN2 fires at 55 Hz where the drive alone gives 24.
+- **Why:** almost certainly the eyes. Image motion is injected as a current into every motion cell of both eyes, and the fly's own walking supplies the motion.
+- **Might mean:** results in a world are results of a brain near half its ceiling, dominated by one sense. That would explain why sugar on the legs holds walking back in the bare brain and not at all in a world.
+- **Open question:** Q009.
+
+## 29. The fly leaves the ground as fast without the Giant Fiber
+
+2026-11-14 (`fidelity.md`, section 19).
+
+- **Seen:** with the Giant Fiber silenced, a ball coming at the fly still launches it, at the same moment. The take-off neurons fire in the tick the Giant Fiber would have.
+- **Might mean:** the harness drives both from the same looming signal, strongly enough that the two cannot be told apart in time. In the fly the Giant Fiber's escape is the faster of two ways off the ground (Card et al. 2008).
+- **Open question:** Q008.

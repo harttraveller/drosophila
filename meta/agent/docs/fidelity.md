@@ -24,6 +24,7 @@ Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spik
 16. The walking drive and the fly's actions
 17. Phase 5: the fly in a world
 18. Sugar on the legs
+19. The experiment bench: first runs
 
 ---
 
@@ -595,3 +596,59 @@ Costs are in `benchmarks.md`.
 - **The signal goes no further.** `MN9` fires at 2 Hz from `LgLG4` alone and not at all from the three together. The pump does not fire. From the proboscis, the same model gives `MN9` 22 Hz.
 - **The walking neurons do not fire in the bare brain.** So the walking seen in the world is not driven through BDN2, oDN1 or P9 directly; a spike or two there, and then the fly's own image motion (`findings.md`, entry 24), is the likeliest route. Not tested.
 - Why the signal stops is Q026.
+
+## 19. The experiment bench: first runs
+
+2026-11-14. `cargo run --release -p drosophila-core --bin flybench -- run crates/drosophila-core/experiments/*.json`. The published MaleCNS graph (`48585d6ad8dfca74`) with `settled` as the base of every arm, the literature harness `4ae10c88e332ddfa`. Brain experiments 12 seeds, world experiments 6. How the bench works is in `bench.md`.
+
+**The preset made in memory is the built graph.** `flybench preset settled --against` the graph file built with that preset: 24,559,348 edges and 120,963,081 contacts in both, the same graph, in 0.5 s.
+
+**Sugar at the proboscis** (Shiu et al. 2024; Sapkal et al. 2024): 6 of 6 expectations met.
+
+| Measure | Walking | Walking, sugar | Sugar | Sugar, rewired |
+|---|---|---|---|---|
+| MN9, Hz | 0 | 23.0 ± 3.1 | 22.1 ± 3.7 | 0 |
+| BDN2, Hz | 23.5 | 0 | 0 | 0 |
+| oDN1, Hz | 13.5 | 0.8 ± 0.9 | 0 | 0 |
+| Forward command | 0.508 | 0.011 ± 0.011 | 0 | 0 |
+
+**Sugar on the legs** (Tastekin et al. 2026; Thoma et al. 2016): 4 of 6 met. The arms from the fourth on are the hypotheses of Q026, each with the leg sugar cells driven at 150 events per second.
+
+| Measure | Sugar | H1: unpredicted neurons excite | H1: monoamines excite | H2: 0.275 mV | H3: DNg103 silenced | H2 and H3 | The published model |
+|---|---|---|---|---|---|---|---|
+| AN01B004, Hz | 59.2 ± 1.3 | 58.9 ± 1.4 | 59.9 ± 1.2 | 64.1 ± 1.9 | 66.8 ± 1.3 | 75.2 ± 2.0 | 53.4 ± 2.5 |
+| MN9, Hz | 0 | 64.2 ± 5.1 | 0.1 ± 0.3 | 4.3 ± 2.5 | 0.2 ± 0.4 | 6.3 ± 2.7 | 63.7 ± 35.2 |
+| MN11D, Hz | 0 | 127 ± 15 | 0 | 0.1 ± 0.2 | 0 | 0.1 ± 0.4 | 130 ± 61 |
+| Proboscis command | 0 | 1.00 | 0.002 | 0.126 | 0.005 | 0.219 | 0.884 |
+| Whole network, thousand spikes/s | 64 | 101 ± 13 | 65 | 106 | 65 | 106 | 742 ± 464 |
+
+- **The path from leg sugar to the proboscis and the pump runs through neurons with no usable transmitter prediction.** Give those neurons back their excitation, with everything else of `settled` kept, and `MN9` fires at 64 Hz and the pump at 127 Hz. That one addition of `settled` is what cuts the path.
+- The weight explains a little (4 Hz at 0.275 mV). The monoamines and `DNg103` explain nothing.
+- With the whole published model the path carries too, and the network runs away in some flies (742 ± 464 thousand spikes per second), with song and grooming commanded.
+- **Sugar on the legs does hold walking back in the bare brain**: BDN2 falls from 24.0 to 2.3 ± 2.1 Hz and the forward command from 0.53 to 0.19. oDN1 barely moves (15.0 to 12.9).
+
+**Numb legs on sugar** (Thoma et al. 2016), in a world: 0 of 1 met.
+
+| Measure | Intact | Leg sugar cells silenced |
+|---|---|---|
+| Path in 10 s, mm | 199 ± 3 | 194 ± 10 |
+| BDN2, Hz | 55.4 ± 0.9 | 59.1 ± 1.2 |
+| Whole network, thousand spikes/s | 676 ± 4 | 642 ± 29 |
+
+- In a world the fly walks as far on sugar with its leg sugar cells as without them.
+- **In a world the brain fires 676 thousand spikes per second**, against 11.5 thousand for a walking brain alone. BDN2 fires at 55 Hz where the walking drive alone gives 24.
+
+**Escape without the Giant Fiber**, in a world: 3 of 3 met.
+
+| Measure | Intact | Giant Fiber silenced | Rewired |
+|---|---|---|---|
+| Giant Fiber, Hz | 5.3 ± 0.9 | 0 | 0.3 ± 0.2 |
+| Jumps per second | 0.167 | 0 | 0 |
+| Take-offs per second | 0.167 | 0.167 | 0.417 ± 0.091 |
+| `answered` | 1.00 | 1.00 | 0 |
+| Latency, s | 0.220 ± 0.022 | 0.220 ± 0.022 | 0.320 ± 0.307 |
+
+- **The fly leaves the ground as quickly without the Giant Fiber.** The take-off neurons fire in the same tick as the Giant Fiber does, so the body leaps either way.
+- This experiment first expected `answered` to fall, and that expectation was wrong, not the run. It also showed that the bench's first form of silencing left the silenced neuron firing; silencing now takes a neuron out both ways.
+
+**Speed.** Ten arms of twelve seeds of one simulated second of the bare brain: 6.5 s. A world experiment of three arms of six seeds of six seconds: 26 s. All four files: 59 s.

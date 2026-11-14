@@ -34,9 +34,11 @@ It is what stands between the fly and feeding by itself, which is one third of t
 ## Tried
 
 - 2026-11-14: `uv run validate legs`, 12 flies; the `feed`, `floor-sugar` and `floor-plain` scenarios, 24 runs each; each of the three sugar types alone on a floor of sugar, 4 runs each. All under `settled`.
+- 2026-11-14: the hypotheses as arms of one experiment, `crates/drosophila-core/experiments/sugar-on-the-legs.json` (`fidelity.md`, section 19). **H1 is supported, for the unpredicted neurons and not the monoamines**: with them excitatory `MN9` fires at 64 Hz and the pump at 127 Hz. H2 explains a little (4 Hz). H3 explains nothing. H4 and H5 were not tested. Not followed further: the questions are parked.
 
 ## Next step
 
+0. Which of the unpredicted neurons carry the path: a screen (`bench.md`, section 5) over the types between `AN01B004` and `MN9`, giving each its excitation back in turn. Then whether those types can be given a sign from the literature without the runaway coming back.
 1. Find Bract I and II, Roundup and the neurons the article calls Sink and Synch in MaleCNS (the article's Table S1, or the `synonyms` column), and read them in `legs`: where exactly does the signal stop?
 2. Run `legs` with each addition of `settled` switched off, and at 0.275 mV (H1, H2).
 3. Silence `DNg103` (H3).

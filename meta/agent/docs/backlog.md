@@ -135,3 +135,17 @@ Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are 
 5. **Then the tickets**: hypotheses drawn from the review, each tested on the simulation and kept or dropped.
 
 What must exist before step 5 is worth doing: a simulation general enough that testing a hypothesis is quick. That is the reason to move on with the plan first.
+
+## The bench: what the first version leaves out
+
+From 2026-11-14 (`bench.md`).
+
+- **Bindings in Python**, and the command under `uv run`. The bench is Rust only.
+- **One home for presets.** `settled` is now stated twice: as a variant in `crates/drosophila-core/presets/` and as a build policy in `python/drosophila/preset.py`. `flybench preset` checks that they agree. The Python one should be made from the Rust one.
+- **The world as an arm.** A variant changes the fly. Two worlds are two scenario files today (`floor-sugar`, `floor-plain`); an arm should be able to change a scenario.
+- **The harness as an arm**: an entry added, removed or re-aimed without a second harness file.
+- **Expectations about a time course**: a latency, an order of events, a rate that outlasts its input. Today an expectation is about a mean over a window.
+- **A screen over signs or connections**, not only over silencing and driving: "give each unpredicted type its excitation back in turn" is the screen Q026 wants next.
+- **The scenario runner under `flybench`**: `examples/scenarios.rs` does the same job as an experiment with control arms and should become one.
+- **A score across every experiment for a named model**, recorded for `shiu` and `settled`, with the held-out ones kept apart.
+- **Experiments on FlyWire.** Presets and selectors are written for MaleCNS's tables.

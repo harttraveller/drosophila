@@ -164,3 +164,16 @@ Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The pro
 | 100 | 6.3 to 7.2 |
 
 - **Several flies in one world scale poorly**: 12 flies give under three times one fly's throughput. Each tick starts a thread per fly (`backlog.md`, "Kernel speed", the persistent pool), and the flies see each other, which adds activity. Runs of one fly each on separate threads do better: the five scenarios of `fidelity.md`, section 17, 420 runs and 4,704 fly-seconds, took 5.5 minutes.
+
+## Phase 11: the experiment bench
+
+2026-11-14. `flybench`, MaleCNS, on this machine's cores.
+
+| | Wall time |
+|---|---|
+| The `settled` graph made from the published graph in memory (25.6 million edges read, 24.6 million kept) | 0.5 s, with opening both files |
+| Ten arms, twelve seeds each, one simulated second of the bare brain | 6.5 s |
+| Five arms, twelve seeds each, 1.5 simulated seconds of the bare brain, little activity | 1.6 s |
+| Three arms, six seeds each, six simulated seconds in a world | 26 s |
+
+The bare brain is fast because little of it is active. A world run is slow because the brain in a world fires sixty times as many spikes (`findings.md`, entry 28).
