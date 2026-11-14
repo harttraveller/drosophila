@@ -1,0 +1,61 @@
+{
+  "name": "feed",
+  "about": "A walking fly crosses a patch of sugar. To feed it must taste the sugar with its legs, stop, put out its proboscis and pump. The experimenter supplies the walking; the rest is the fly's.",
+  "seconds": 20.0,
+  "world": {
+    "arena": {
+      "radius": 40.0
+    },
+    "things": [
+      {
+        "name": "sugar",
+        "form": {
+          "patch": {
+            "radius": 6.0
+          }
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "luminance": 0.6,
+        "taste": {
+          "sugar": 1.0
+        },
+        "amount": 1.0
+      }
+    ]
+  },
+  "flies": [
+    {
+      "position": [
+        -15.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scatter": 2.0,
+      "swing": 0.3
+    }
+  ],
+  "inputs": {
+    "walk_drive": 0.5
+  },
+  "clock": {
+    "walk_forward": {
+      "value": 0.45
+    },
+    "proboscis_extend": {
+      "value": 1.0,
+      "period": 2.0,
+      "duty": 0.25
+    },
+    "ingest": {
+      "value": 1.0,
+      "period": 2.0,
+      "duty": 0.25
+    }
+  },
+  "primary": "ingested"
+}

@@ -23,6 +23,7 @@
 //! reference projects (`meta/agent/docs/plan-research/R2-body-world.md`,
 //! section 7). They were not checked at the cited papers (open question Q021).
 
+use super::eye::{Rotation, Vector, add, rotation, scale, to_world};
 use crate::harness::Layout;
 use crate::kernel::hash::StateHasher;
 
@@ -248,6 +249,46 @@ pub struct Shape {
     pub rest_cost: f64,
     pub walk_cost: f64,
     pub flight_cost: f64,
+    /// Where the parts that meet the world sit on the body.
+    pub frame: Frame,
+}
+
+/// Where the parts of the reduced body that meet the world sit, in the body's
+/// own frame: x forwards, y to the left, z up from the ground it stands on, mm.
+/// A point on the left is given; the right is its mirror image.
+///
+/// Hand-set for a fly about 2.5 mm long. No source was read (open question
+/// Q021).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Frame {
+    /// The height of the middle of the body, and the radius that encloses it.
+    pub height: f64,
+    pub radius: f64,
+    pub eye: Vector,
+    pub antenna: Vector,
+    pub front_foot: Vector,
+    pub middle_foot: Vector,
+    pub hind_foot: Vector,
+    /// The tip of the proboscis when it is folded away, and how far it moves
+    /// when fully out. It reaches the ground at three quarters of the way.
+    pub mouth: Vector,
+    pub proboscis: Vector,
+}
+
+impl Default for Frame {
+    fn default() -> Self {
+        Self {
+            height: 0.5,
+            radius: 1.25,
+            eye: [1.0, 0.2, 0.6],
+            antenna: [1.15, 0.15, 0.6],
+            front_foot: [1.0, 0.8, 0.0],
+            middle_foot: [0.0, 1.2, 0.0],
+            hind_foot: [-1.0, 0.9, 0.0],
+            mouth: [1.1, 0.0, 0.45],
+            proboscis: [0.2, 0.0, -0.6],
+        }
+    }
 }
 
 impl Default for Shape {
@@ -278,6 +319,7 @@ impl Default for Shape {
             rest_cost: 1.0e-5,
             walk_cost: 2.0e-5,
             flight_cost: 2.0e-4,
+            frame: Frame::default(),
         }
     }
 }
@@ -391,6 +433,29 @@ impl State {
     }
 }
 
+/// Where the parts of a body that meet the world are, in the world's frame, mm.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Anatomy {
+    /// The middle of the body, and the radius of a sphere that encloses it:
+    /// what the world uses to keep it out of walls and objects.
+    pub centre: Vector,
+    pub radius: f64,
+    /// Which way the head faces: its forward, left and up.
+    pub rotation: Rotation,
+    /// How the head moves, mm/s, and turns, rad/s.
+    pub velocity: Vector,
+    pub spin: Vector,
+    /// Left, then right.
+    pub eyes: [Vector; 2],
+    pub antennae: [Vector; 2],
+    /// The tips of the legs, in the order LF, LM, LH, RF, RM, RH, and the
+    /// fraction of the last tick each was on the ground.
+    pub feet: [Vector; 6],
+    pub feet_down: [f64; 6],
+    /// The tip of the proboscis, wherever it is.
+    pub mouth: Vector,
+}
+
 /// A body: actuator values in, movement, and sensor values about itself out.
 /// The simulation, the harness and the app talk to this and not to a particular
 /// body, so that a body with joints can take the reduced one's place.
@@ -406,6 +471,12 @@ pub trait Body {
     fn sense(&self, sensors: &mut [f64]);
 
     fn state(&self) -> &State;
+
+    /// The body's state, to change: for a world that moves it or feeds it.
+    fn state_mut(&mut self) -> &mut State;
+
+    /// Where the parts that meet the world are.
+    fn anatomy(&self) -> Anatomy;
 
     /// Back to rest where it was first put.
     fn reset(&mut self);
@@ -545,11 +616,6 @@ impl ReducedBody {
     pub fn with_parts(mut self, parts: Parts) -> Self {
         self.parts = parts;
         self
-    }
-
-    /// The body's state, to change: for a world that feeds it or moves it.
-    pub fn state_mut(&mut self) -> &mut State {
-        &mut self.state
     }
 
     /// The time a leg spends on the ground in each step at a walking speed, from
@@ -926,6 +992,50 @@ impl Body for ReducedBody {
 
     fn state(&self) -> &State {
         &self.state
+    }
+
+    fn state_mut(&mut self) -> &mut State {
+        &mut self.state
+    }
+
+    fn anatomy(&self) -> Anatomy {
+        let state = &self.state;
+        let frame = &self.shape.frame;
+        let rotation = rotation(state.yaw, state.pitch, state.roll);
+        let at = |point: Vector| add(state.position, to_world(&rotation, point));
+        let side = |point: Vector| [at(point), at([point[0], -point[1], point[2]])];
+        let [left_front, right_front] = side(frame.front_foot);
+        let [left_middle, right_middle] = side(frame.middle_foot);
+        let [left_hind, right_hind] = side(frame.hind_foot);
+        // The proboscis swings forwards and down as it comes out, and stops at
+        // whatever the body stands on.
+        let mut mouth = at(add(frame.mouth, scale(frame.proboscis, state.proboscis)));
+        if state.mode != Mode::Airborne {
+            mouth[2] = mouth[2].max(state.position[2]);
+        }
+        let [forward, left, up] = rotation;
+        Anatomy {
+            centre: at([0.0, 0.0, frame.height]),
+            radius: frame.radius,
+            rotation,
+            velocity: state.velocity,
+            spin: add(
+                add(scale(up, state.yaw_rate), scale(left, state.pitch_rate)),
+                scale(forward, -state.roll_rate),
+            ),
+            eyes: side(frame.eye),
+            antennae: side(frame.antenna),
+            feet: [
+                left_front,
+                left_middle,
+                left_hind,
+                right_front,
+                right_middle,
+                right_hind,
+            ],
+            feet_down: state.contact,
+            mouth,
+        }
     }
 
     fn reset(&mut self) {

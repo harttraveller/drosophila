@@ -1,0 +1,41 @@
+{
+  "name": "turn",
+  "about": "A striped drum turns round a tethered, walking fly at 1 rad/s, as in an optomotor experiment. The fly follows if its legs turn it the way the stripes go. The tether keeps it in the middle and facing one way, so its own turning does not change what it sees. On odd seeds the drum turns the other way.",
+  "seconds": 10.0,
+  "world": {
+    "arena": {
+      "radius": 30.0,
+      "wall_height": 40.0,
+      "wall": {
+        "stripes": {
+          "pairs": 12,
+          "dark": 0.1,
+          "bright": 0.9,
+          "turn_rate": 1.0
+        }
+      }
+    }
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "swing": 3.14159
+    }
+  ],
+  "tether": "fixed",
+  "inputs": {
+    "walk_drive": 0.5
+  },
+  "flip": true,
+  "clock": {
+    "walk_forward": {
+      "value": 0.45
+    }
+  },
+  "primary": "turn_gain"
+}

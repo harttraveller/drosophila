@@ -1,0 +1,67 @@
+{
+  "name": "escape",
+  "about": "A dark ball comes at a walking fly from its side at 100 mm/s, and would reach it 0.55 s after it appears. The fly answers if it leaves the ground while the ball is coming and at no other time. On odd seeds the ball comes from the other side.",
+  "seconds": 6.0,
+  "world": {
+    "arena": {
+      "radius": 150.0
+    }
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "swing": 3.14159
+    }
+  ],
+  "inputs": {
+    "walk_drive": 0.5
+  },
+  "flip": true,
+  "events": [
+    {
+      "at": 3.0,
+      "by_fly": true,
+      "edit": {
+        "add": {
+          "name": "ball",
+          "form": {
+            "sphere": {
+              "radius": 4.0
+            }
+          },
+          "position": [
+            0.0,
+            60.0,
+            2.0
+          ],
+          "velocity": [
+            0.0,
+            -100.0,
+            0.0
+          ],
+          "luminance": 0.05,
+          "solid": true
+        }
+      }
+    }
+  ],
+  "window": [
+    3.0,
+    3.6
+  ],
+  "clock": {
+    "walk_forward": {
+      "value": 0.45
+    },
+    "jump": {
+      "value": 1.0,
+      "period": 2.5
+    }
+  },
+  "primary": "answered"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "drink",
+  "about": "A drop of sugar water is held to the proboscis of a tethered fly for five seconds, as in a proboscis extension assay. The fly responds if its proboscis is out while the drop is there and not otherwise, and it drinks if it pumps.",
+  "seconds": 10.0,
+  "world": {
+    "arena": {
+      "radius": 40.0
+    }
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "swing": 3.14159
+    }
+  ],
+  "tether": "fixed",
+  "events": [
+    {
+      "at": 1.0,
+      "by_fly": true,
+      "edit": {
+        "add": {
+          "name": "drop",
+          "form": {
+            "sphere": {
+              "radius": 0.4
+            }
+          },
+          "position": [
+            1.2,
+            0.0,
+            0.3
+          ],
+          "luminance": 0.8,
+          "taste": {
+            "sugar": 1.0
+          },
+          "amount": 0.2
+        }
+      }
+    },
+    {
+      "at": 6.0,
+      "edit": {
+        "remove": "drop"
+      }
+    }
+  ],
+  "clock": {
+    "proboscis_extend": {
+      "value": 1.0,
+      "period": 2.0,
+      "duty": 0.25
+    },
+    "ingest": {
+      "value": 1.0,
+      "period": 2.0,
+      "duty": 0.25
+    }
+  },
+  "primary": "responds"
+}

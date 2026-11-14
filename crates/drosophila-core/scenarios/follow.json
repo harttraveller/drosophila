@@ -1,0 +1,34 @@
+{
+  "name": "follow",
+  "about": "A striped drum turns at 1 rad/s round a fly that is held in place, free to turn, and not driven to walk. If the fly follows the stripes, its own turning slows them on its eyes, as it does for a fly: a turn gain of 1 keeps the stripes still. On odd seeds the drum turns the other way.",
+  "seconds": 10.0,
+  "world": {
+    "arena": {
+      "radius": 30.0,
+      "wall_height": 40.0,
+      "wall": {
+        "stripes": {
+          "pairs": 12,
+          "dark": 0.1,
+          "bright": 0.9,
+          "turn_rate": 1.0
+        }
+      }
+    }
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "swing": 3.14159
+    }
+  ],
+  "tether": "pivot",
+  "flip": true,
+  "clock": {},
+  "primary": "turn_gain"
+}
