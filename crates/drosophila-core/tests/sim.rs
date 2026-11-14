@@ -1,0 +1,319 @@
+//! A whole fly: a brain, a harness and a clock, ticked, checkpointed, reset,
+//! recorded and replayed.
+
+mod common;
+
+use common::{HARNESS, harness_graph_file};
+use drosophila_core::data::GraphFile;
+use drosophila_core::harness::{Condition, Harness, HarnessError};
+use drosophila_core::sim::{Fly, Options, Recording, SimError, What};
+
+struct World {
+    file: GraphFile,
+    harness: Harness,
+    _directory: tempfile::TempDir,
+}
+
+fn world() -> World {
+    let directory = tempfile::tempdir().unwrap();
+    World {
+        file: harness_graph_file(directory.path()),
+        harness: Harness::from_json(HARNESS).unwrap(),
+        _directory: directory,
+    }
+}
+
+impl World {
+    fn fly(&self, options: Options) -> Fly<f32> {
+        Fly::new(&self.file, &self.harness, options).unwrap()
+    }
+
+    /// Sensor values with some channels set by name.
+    fn sensors(&self, fly: &Fly<f32>, values: &[(&str, &str, f64)]) -> Vec<f64> {
+        let mut sensors = vec![0.0; fly.layout().sensor_count()];
+        for (channel, element, value) in values {
+            sensors[fly.layout().slot(channel, element).unwrap()] = *value;
+        }
+        sensors
+    }
+}
+
+fn value(fly: &Fly<f32>, actuators: &[f64], channel: &str, element: &str) -> f64 {
+    actuators[fly.layout().slot(channel, element).unwrap()]
+}
+
+#[test]
+fn a_tick_turns_sensor_values_into_actuator_values() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    assert_eq!((fly.ticks(), fly.time_ms(), fly.tick_ms()), (0, 0.0, 20.0));
+    let blank = world.sensors(&fly, &[]);
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+
+    let mut actuators = Vec::new();
+    for _ in 0..10 {
+        actuators = fly.tick(&blank).unwrap();
+    }
+    assert_eq!(actuators.len(), fly.layout().actuator_count());
+    assert!(
+        actuators.iter().all(|&value| value == 0.0),
+        "silent at rest"
+    );
+
+    for _ in 0..25 {
+        actuators = fly.tick(&sugar).unwrap();
+    }
+    assert!(value(&fly, &actuators, "proboscis_extend", "") > 0.3);
+    assert_eq!((fly.ticks(), fly.time_ms()), (35, 700.0));
+
+    // The wrong number of values is refused and nothing happens.
+    assert!(matches!(
+        fly.tick(&[1.0, 2.0]),
+        Err(SimError::Harness(HarnessError::Sensors { found: 2, .. }))
+    ));
+    assert_eq!(fly.ticks(), 35);
+}
+
+#[test]
+fn a_tick_must_be_a_whole_number_of_steps() {
+    let world = world();
+    let odd = Options {
+        tick_ms: 20.05,
+        ..Options::default()
+    };
+    assert!(matches!(
+        Fly::<f32>::new(&world.file, &world.harness, odd),
+        Err(SimError::Tick(_))
+    ));
+    let short = Options {
+        tick_ms: 1.0,
+        ..Options::default()
+    };
+    let mut fly = world.fly(short);
+    fly.tick(&world.sensors(&fly, &[])).unwrap();
+    assert_eq!((fly.time_ms(), fly.brain().step()), (1.0, 10));
+}
+
+#[test]
+fn warm_up_discards_the_output_and_calibration_takes_rest() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    // A steady difference between the sides while the fly warms up.
+    let biased = world.sensors(&fly, &[("flow_yaw", "left", 4.0)]);
+    let turning = fly
+        .tick(&biased)
+        .and_then(|_| (0..40).try_fold(Vec::new(), |_, _| fly.tick(&biased)));
+    assert!(value(&fly, &turning.unwrap(), "walk_turn", "") > 0.5);
+
+    fly.reset(None).unwrap();
+    fly.warm_up(1.0, &biased, true).unwrap();
+    assert_eq!(fly.ticks(), 50);
+    let after = fly.tick(&biased).unwrap();
+    // The neuron fires regularly, so its count per tick alternates and the turn
+    // command ripples around zero.
+    assert!(
+        value(&fly, &after, "walk_turn", "").abs() < 0.3,
+        "the bias present at calibration is rest: {}",
+        value(&fly, &after, "walk_turn", "")
+    );
+}
+
+#[test]
+fn reset_returns_to_time_zero_and_the_same_future() {
+    let world = world();
+    let mut fly = world.fly(Options {
+        seed: 7,
+        ..Options::default()
+    });
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+    let run = |fly: &mut Fly<f32>| -> (Vec<Vec<f64>>, u64) {
+        let out = (0..30).map(|_| fly.tick(&sugar).unwrap()).collect();
+        (out, fly.state_hash())
+    };
+    let first = run(&mut fly);
+    fly.reset(None).unwrap();
+    assert_eq!((fly.ticks(), fly.time_ms(), fly.seed()), (0, 0.0, 7));
+    assert!(run(&mut fly) == first, "the same seed gives the same run");
+    fly.reset(Some(8)).unwrap();
+    assert_ne!(run(&mut fly).1, first.1, "another seed gives another");
+}
+
+#[test]
+fn a_checkpoint_restores_the_brain_the_decoders_and_the_clock() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+    for _ in 0..20 {
+        fly.tick(&sugar).unwrap();
+    }
+    let checkpoint = fly.checkpoint();
+    let onward: Vec<Vec<f64>> = (0..20).map(|_| fly.tick(&sugar).unwrap()).collect();
+    let hash = fly.state_hash();
+
+    fly.restore(&checkpoint).unwrap();
+    assert_eq!(fly.ticks(), 20);
+    let again: Vec<Vec<f64>> = (0..20).map(|_| fly.tick(&sugar).unwrap()).collect();
+    assert!(again == onward, "the decoders' filters came back too");
+    assert_eq!(fly.state_hash(), hash);
+
+    // A second fly of the same kind can take the checkpoint.
+    let mut twin = world.fly(Options::default());
+    twin.restore(&checkpoint).unwrap();
+    let twin_onward: Vec<Vec<f64>> = (0..20).map(|_| twin.tick(&sugar).unwrap()).collect();
+    assert!(twin_onward == onward, "a twin continues the same way");
+}
+
+#[test]
+fn a_recording_replays_to_the_same_states_and_outputs() {
+    let world = world();
+    let mut fly = world.fly(Options {
+        seed: 3,
+        ..Options::default()
+    });
+    let blank = world.sensors(&fly, &[]);
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+    let motion = world.sensors(
+        &fly,
+        &[("taste_labellum", "sugar", 0.5), ("flow_yaw", "left", 3.0)],
+    );
+
+    fly.record(10).unwrap();
+    let mut outputs = Vec::new();
+    fly.warm_up(0.2, &blank, true).unwrap();
+    for _ in 0..25 {
+        outputs.push(fly.tick(&sugar).unwrap());
+    }
+    fly.veto("jump", "", 400.0).unwrap();
+    for _ in 0..22 {
+        outputs.push(fly.tick(&motion).unwrap());
+    }
+    let recording = fly.finish_recording().unwrap();
+    assert!(fly.recording().is_none());
+
+    // The header says what it was made on, and the inputs are stored only where
+    // they change.
+    assert_eq!(
+        (recording.seed, recording.ticks, recording.tick_ms),
+        (3, 57, 20.0)
+    );
+    assert_eq!(
+        (recording.kernel.as_str(), recording.precision),
+        ("lazy", 32)
+    );
+    assert_eq!(recording.graph, world.file.id());
+    assert_eq!(recording.harness, world.harness.id());
+    assert_eq!(recording.model["weight"], 0.275);
+    let frames: Vec<u64> = recording.frames.iter().map(|frame| frame.tick).collect();
+    assert_eq!(frames, [0, 10, 35]);
+    let marks: Vec<(u64, bool)> = recording
+        .marks
+        .iter()
+        .map(|mark| (mark.tick, mark.what == What::Calibrate))
+        .collect();
+    assert_eq!(marks, [(10, true), (35, false)]);
+    let hashed: Vec<u64> = recording.hashes.iter().map(|(tick, _)| *tick).collect();
+    assert_eq!(hashed, [10, 20, 30, 40, 50, 57]);
+
+    // Through JSON and back, on a second fly: the same outputs, tick for tick.
+    let text = recording.to_json();
+    let read = Recording::from_json(&text).unwrap();
+    assert!(read == recording, "JSON keeps every value exactly");
+    let mut other = world.fly(Options::default());
+    let replayed = other.replay(&read).unwrap();
+    assert_eq!(replayed.len(), 57);
+    assert!(
+        replayed[10..] == outputs[..],
+        "the same outputs, tick for tick"
+    );
+    assert_eq!(other.state_hash(), fly.state_hash());
+    assert_eq!(other.seed(), 3, "the replay takes the recording's seed");
+}
+
+#[test]
+fn a_recording_starts_fresh_and_is_refused_on_anything_else() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+    fly.tick(&sugar).unwrap();
+    assert!(matches!(fly.record(10), Err(SimError::NotFresh)));
+    fly.reset(None).unwrap();
+    fly.record(10).unwrap();
+    for _ in 0..30 {
+        fly.tick(&sugar).unwrap();
+    }
+    let recording = fly.finish_recording().unwrap();
+
+    let refused = |options: Options, word: &str| {
+        let error = world.fly(options).replay(&recording).unwrap_err();
+        assert!(
+            matches!(&error, SimError::Recording(message) if message.contains(word)),
+            "{error}"
+        );
+    };
+    refused(
+        Options {
+            condition: Condition::BlankInput,
+            ..Options::default()
+        },
+        "condition",
+    );
+    refused(
+        Options {
+            tick_ms: 10.0,
+            ..Options::default()
+        },
+        "tick",
+    );
+    let mut model = Options::default();
+    model.model.weight = 0.2;
+    refused(model, "model");
+    let error = Fly::<f64>::new(&world.file, &world.harness, Options::default())
+        .unwrap()
+        .replay(&recording)
+        .unwrap_err();
+    assert!(matches!(&error, SimError::Recording(message) if message.contains("precision")));
+
+    // A recording that was tampered with is caught at the next state hash.
+    let mut tampered = recording.clone();
+    tampered.frames[0].sensors = world.sensors(&fly, &[("taste_labellum", "sugar", 0.2)]);
+    let error = world.fly(Options::default()).replay(&tampered).unwrap_err();
+    assert!(
+        matches!(error, SimError::Diverged { tick: 10, .. }),
+        "{error}"
+    );
+
+    // So is a run in which the brain was changed behind the recording's back.
+    let mut silenced = world.fly(Options::default());
+    silenced.brain_mut().set_silenced(2, true).unwrap();
+    silenced.brain_mut().set_silenced(3, true).unwrap();
+    assert!(matches!(
+        silenced.replay(&recording),
+        Err(SimError::Diverged { .. })
+    ));
+    assert!(Recording::from_json("{}").is_err());
+}
+
+#[test]
+fn a_control_condition_runs_on_a_control_graph() {
+    let world = world();
+    let sugar = |fly: &Fly<f32>| world.sensors(fly, &[("taste_labellum", "sugar", 1.0)]);
+    let feed = |options: Options| {
+        let mut fly = world.fly(options);
+        let given = sugar(&fly);
+        let mut out = Vec::new();
+        for _ in 0..30 {
+            out = fly.tick(&given).unwrap();
+        }
+        (value(&fly, &out, "proboscis_extend", ""), fly.condition())
+    };
+    let (intact, condition) = feed(Options::default());
+    assert!(intact > 0.3 && condition == Condition::Intact);
+    for condition in [Condition::BlankInput, Condition::EdgesRemoved] {
+        let (response, reported) = feed(Options {
+            condition,
+            ..Options::default()
+        });
+        assert_eq!(response, 0.0, "{}", condition.name());
+        assert_eq!(reported, condition);
+    }
+}

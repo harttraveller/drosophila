@@ -19,7 +19,7 @@ fn to_python(error: HarnessError) -> PyErr {
     }
 }
 
-fn condition_of(name: &str) -> PyResult<Condition> {
+pub(crate) fn condition_of(name: &str) -> PyResult<Condition> {
     Condition::parse(name).ok_or_else(|| {
         let known: Vec<&str> = Condition::ALL.iter().map(|c| c.name()).collect();
         PyValueError::new_err(format!(

@@ -11,7 +11,9 @@ use arrow_array::types::Int8Type;
 use arrow_array::{ArrayRef, DictionaryArray, Float64Array, Int64Array, RecordBatch, StringArray};
 use arrow_ipc::CompressionType;
 use arrow_ipc::writer::{FileWriter, IpcWriteOptions};
-use drosophila_core::data::{FlyWireSources, MaleCnsSources};
+use drosophila_core::data::{
+    FlyWireSources, GraphFile, GraphPolicy, MaleCnsSources, SignPolicy, build_malecns,
+};
 use parquet::arrow::ArrowWriter;
 use parquet::basic::{BrotliLevel, Compression};
 use parquet::file::properties::WriterProperties;
@@ -336,3 +338,54 @@ pub fn output(directory: &Path, name: &str) -> PathBuf {
     directory.join(name)
 }
 pub mod network;
+
+/// A graph file for harness tests: the hand-made MaleCNS-shaped tables with
+/// stronger weights, so that the two taste neurons (LB3c) drive the left
+/// descending neuron (DNa02) hard, and that drives the motor neuron (MN9) hard.
+pub fn harness_graph_file(directory: &Path) -> GraphFile {
+    let mut weights = weights();
+    for row in &mut weights {
+        if (row.0 == 40 || row.0 == 50) && row.1 == 10 {
+            row.2 = 400;
+        }
+    }
+    let sources = write_malecns(directory, &bodies(), &transmitters(), &weights);
+    let output = directory.join("out.graph");
+    let policy = GraphPolicy::malecns(SignPolicy::shiu());
+    build_malecns("test-v1", &sources, &policy, &output).unwrap();
+    GraphFile::open(&output).unwrap()
+}
+
+/// A small harness for that graph file: sugar and image motion in; proboscis,
+/// turn, a jump event and a plain rate out.
+pub const HARNESS: &str = r#"{
+  "format": 1,
+  "name": "test",
+  "dataset": "test-v1",
+  "channels": 1,
+  "senses": [
+    {"channel": "taste_labellum", "element": "sugar",
+     "target": {"where": {"type": ["LB3c"]}, "count": 2},
+     "input": "rate", "gain": 400.0, "provenance": "literature", "source": "a test"},
+    {"channel": "flow_yaw", "element": "left",
+     "target": {"unit": "DNa02@L"}, "input": "current", "gain": 2.0, "offset": 7.0,
+     "provenance": "hand_set"},
+    {"channel": "flow_yaw", "element": "right",
+     "target": {"unit": "DNa02@R"}, "input": "current", "gain": 2.0, "offset": 7.0,
+     "provenance": "hand_set"}
+  ],
+  "actions": [
+    {"channel": "proboscis_extend",
+     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
+     "provenance": "literature"},
+    {"channel": "walk_turn",
+     "decoder": {"difference": {"terms": [{"left": {"unit": "DNa02@L"}, "right": {"unit": "DNa02@R"}}], "full_scale": 50.0, "tau": 60.0}},
+     "provenance": "literature"},
+    {"channel": "jump",
+     "decoder": {"event": {"target": {"unit": "MN9@R"}, "spikes": 4, "window": 50.0, "refractory": 300.0}},
+     "provenance": "hand_set"},
+    {"channel": "groom", "element": "antenna",
+     "decoder": {"rate": {"target": {"where": {"type": ["DNa02"]}}, "tau": 60.0}},
+     "provenance": "hand_set"}
+  ]
+}"#;

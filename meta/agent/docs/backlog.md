@@ -49,8 +49,8 @@ The CPU kernel has no platform-specific code (standard library only), but it has
 
 After phase 4 there are two ways to connect senses and actions to neurons: the data harness run by the Rust rig (one call per tick, 21 microseconds), and `drosophila.fly.Fly` with Python encoders and decoders on `KernelBrain` (several calls, 0.4 to 0.8 ms). Decided 2026-11-14 (plan rule 17): everything is in the Rust crate and Python is bindings, so that a Rust user loses nothing. It is the first work of plan phase 5.
 
-- A `Fly` in `drosophila-core`: a graph, a model, a rig, warm-up, calibration, checkpoints, and recording and replay.
-- The Python `Fly` becomes bindings to it. Its built-in senses and actions are the literature harness; encoders and decoders written as Python functions are callbacks the Rust tick calls.
+- Done 2026-11-14: a `Fly` in `drosophila-core` (`sim::Fly`), with warm-up, calibration, checkpoints, and recording and replay, bound as `drosophila.rs.Fly`.
+- Still to do: the Python `Fly` becomes bindings to it. Its built-in senses and actions are the literature harness; encoders and decoders written as Python functions are callbacks the Rust tick calls.
 - Until then the two have drifted: the walking drive and the eight actions added on 2026-11-14 are in the Rust path only.
 - `vocabulary.py` and `fly.py` are near-copies of the prototype, with its uses of `typing.Any`. Most of both goes away with this; what stays is reviewed then.
 
@@ -65,10 +65,6 @@ Refused today by `KernelBrain` with a clear error, and by the presets for lack o
 ## A graph file for an edited graph
 
 `drosophila.research.from_rustworkx` gives a kernel graph and a hash. It does not write a graph file, so an edited graph has no neuron table, no units and no manifest, and a harness cannot be resolved against it.
-
-## Record and replay in the Rust runtime
-
-`Fly.record` and `Fly.replay` work in Python. The rig has no recording of its own, which the simulation loop of phase 5 will need. Part of "One path" above.
 
 ## Harness: what the first look at the actions showed
 

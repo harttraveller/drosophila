@@ -434,3 +434,122 @@ class Rig:
 
     def reset(self, flies: Population, fly: int) -> None:
         """Forgets the decoders' state and removes the input this rig applied to a fly."""
+
+class ReplayDiverged(ValueError):
+    """A replay did not pass through the states its recording did."""
+
+@final
+class FlyCheckpoint:
+    """A fly's whole state at one moment. Opaque: give it back to `Fly.restore`."""
+
+@final
+class Fly:
+    """A brain on a graph, connected to a body's channels by a harness, with a clock.
+
+    Each tick takes one value per element of every sensor channel and returns one
+    value per element of every actuator channel, in the order of `channel_values`.
+    """
+
+    def __init__(
+        self,
+        harness: str,
+        file: GraphFile,
+        *,
+        model: Mapping[str, float] | None = None,
+        kernel: KernelName = "lazy",
+        precision: Precision = "f32",
+        seed: int = 0,
+        condition: ConditionName = "intact",
+        control_seed: int = 0,
+        tick_ms: float = 20.0,
+    ) -> None:
+        """A fly at rest on a graph file, under a harness given as JSON. Under a
+        condition that changes the wiring, the fly runs on a control graph made
+        with `control_seed`. Raises `ValueError` if the harness does not fit the
+        graph or the tick is not a whole number of model steps."""
+
+    def tick(self, sensors: Sequence[float]) -> list[float]:
+        """One tick: the sensor values become input on neurons, the brain advances
+        by the tick, and the actuator values are read from its spikes."""
+
+    def warm_up(
+        self, seconds: float, sensors: Sequence[float] | None = None, *, calibrate: bool = True
+    ) -> None:
+        """Runs for `seconds` with these sensor values (all zero if omitted),
+        discarding what the fly does, then takes the present activity as rest
+        unless `calibrate` is false."""
+
+    def calibrate(self) -> None:
+        """Takes the decoders' present smoothed rates as rest."""
+
+    def veto(self, channel: str, ms: float, *, element: str = "") -> None:
+        """Suppresses an event actuator for `ms`."""
+
+    def reset(self, seed: int | None = None) -> None:
+        """Back to time zero and rest, with a new seed if one is given. Calibration
+        and a recording in progress are forgotten."""
+
+    def checkpoint(self) -> FlyCheckpoint:
+        """The fly's whole state: the brain's, the decoders' and the clock's."""
+
+    def restore(self, checkpoint: FlyCheckpoint) -> None:
+        """Returns to a checkpoint taken from this fly or from another of the same
+        graph, harness, model and precision. A recording in progress ends."""
+
+    def record(self, *, hash_every: int = 50) -> None:
+        """Starts recording everything that enters the fly, with a state hash every
+        `hash_every` ticks. Raises `RuntimeError` unless the fly is new or has
+        just been reset."""
+
+    @property
+    def recording(self) -> bool:
+        """Whether a recording is in progress."""
+
+    def finish_recording(self) -> str | None:
+        """Ends the recording and returns it as JSON, or `None` if there was none."""
+
+    def replay(self, recording: str) -> list[list[float]]:
+        """Resets the fly and runs a recording again, returning the actuator values
+        of every tick. Raises `ValueError` if the recording was made on another
+        graph, harness, model or condition, and `ReplayDiverged` if the brain does
+        not pass through the states the recording did."""
+
+    def set_silenced(self, neurons: Sequence[int], silenced: bool = True) -> None:
+        """Silences neurons (their spikes reach no one) or lets them speak again.
+        Kept through a reset, and not part of a recording."""
+
+    def driven_neurons(self) -> list[int]:
+        """The neurons the harness drives, by any sense, ascending."""
+
+    @property
+    def spike_count(self) -> int:
+        """The number of spikes the fly has fired since it was made, reset or
+        restored from a checkpoint."""
+
+    @property
+    def ticks(self) -> int:
+        """The number of ticks run since the fly was made or reset."""
+
+    @property
+    def tick_ms(self) -> float:
+        """The length of a tick in milliseconds."""
+
+    @property
+    def time_ms(self) -> float:
+        """Fly time in milliseconds since the fly was made or reset."""
+
+    @property
+    def condition(self) -> ConditionName:
+        """What this run is a control for."""
+
+    @property
+    def seed(self) -> int:
+        """The seed of the fly's random input."""
+
+    @property
+    def state_hash(self) -> int:
+        """A hash of the brain's state."""
+
+    @property
+    def precision(self) -> Precision:
+        """ "f32" or "f64": the width of the brain's state."""

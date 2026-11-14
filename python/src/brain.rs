@@ -72,7 +72,7 @@ fn model_to_map(model: &Model) -> BTreeMap<String, f64> {
 }
 
 /// The published model with any of its constants replaced.
-fn model_from_map(changes: Option<BTreeMap<String, f64>>) -> PyResult<Model> {
+pub(crate) fn model_from_map(changes: Option<BTreeMap<String, f64>>) -> PyResult<Model> {
     let mut model = Model::shiu();
     for (name, value) in changes.unwrap_or_default() {
         let field = match name.as_str() {

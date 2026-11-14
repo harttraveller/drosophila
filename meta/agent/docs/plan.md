@@ -499,6 +499,15 @@ The scenarios run on the `settled` preset with the walking drive. Under the publ
 
 First, one path (rule 17). Before the body: `Fly`, its built-in senses and actions, warm-up, checkpoints, and recording and replay move into `drosophila-core` on top of the rig, and the Python `Fly` becomes bindings to that. Encoders and decoders written as Python functions stay possible for robots, as callbacks the Rust tick calls. The prototype's 40 checks must pass on the result.
 
+Stage 1, first part, built 2026-11-14:
+
+- **`drosophila_core::sim::Fly`**: a brain, a harness and a clock in one object. One call per tick takes every sensor value and returns every actuator value. Warm-up, calibration, veto, reset with or without a new seed, and a checkpoint that holds the brain's state, the decoders' and the clock's, and can be given to another fly.
+- **Recording and replay in Rust.** A recording starts on a fresh fly and holds its seed, the ids of the graph and the harness, the model's constants, the condition, the sensor values at every tick where they changed, calibrations and vetoes, and the brain's state hash every so many ticks. It is JSON. A replay is refused on anything it was not made on, and stops with the tick number if the brain's state differs from the recording's.
+- **Bound in Python** as `drosophila.rs.Fly`, with the lock released while Rust runs.
+- Tests: 8 in Rust on a small graph, 3 in Python on MaleCNS.
+
+Stage 1, second part, not done: `drosophila.fly.Fly`, the typed senses and actions of `drosophila.vocabulary`, their options (periods, time-outs, limits, slew), function-valued encoders and decoders, and pacing still run in Python on `KernelBrain`. They move onto `rs.Fly` next, with what is a capability going into Rust and what is a convenience staying in Python.
+
 Body:
 
 - **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a published cycle law (stance time falls with speed; swing about 30 ms), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.

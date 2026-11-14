@@ -6,63 +6,13 @@
 
 mod common;
 
-use std::path::Path;
 use std::sync::Arc;
 
-use drosophila_core::data::{GraphFile, GraphPolicy, SignPolicy, build_malecns};
+use drosophila_core::data::GraphFile;
 use drosophila_core::harness::{Condition, Harness, HarnessError, Layout, Rig};
 use drosophila_core::kernel::{Fly, Kernel, Model, Network};
 
-fn graph_file(directory: &Path) -> GraphFile {
-    let mut weights = common::weights();
-    for row in &mut weights {
-        if (row.0 == 40 || row.0 == 50) && row.1 == 10 {
-            row.2 = 400;
-        }
-    }
-    let sources = common::write_malecns(
-        directory,
-        &common::bodies(),
-        &common::transmitters(),
-        &weights,
-    );
-    let output = directory.join("out.graph");
-    let policy = GraphPolicy::malecns(SignPolicy::shiu());
-    build_malecns("test-v1", &sources, &policy, &output).unwrap();
-    GraphFile::open(&output).unwrap()
-}
-
-const HARNESS: &str = r#"{
-  "format": 1,
-  "name": "test",
-  "dataset": "test-v1",
-  "channels": 1,
-  "senses": [
-    {"channel": "taste_labellum", "element": "sugar",
-     "target": {"where": {"type": ["LB3c"]}, "count": 2},
-     "input": "rate", "gain": 400.0, "provenance": "literature", "source": "a test"},
-    {"channel": "flow_yaw", "element": "left",
-     "target": {"unit": "DNa02@L"}, "input": "current", "gain": 2.0, "offset": 7.0,
-     "provenance": "hand_set"},
-    {"channel": "flow_yaw", "element": "right",
-     "target": {"unit": "DNa02@R"}, "input": "current", "gain": 2.0, "offset": 7.0,
-     "provenance": "hand_set"}
-  ],
-  "actions": [
-    {"channel": "proboscis_extend",
-     "decoder": {"level": {"terms": [{"target": {"where": {"type": ["MN9"]}, "count": 1}, "full_scale": 100.0}], "tau": 60.0}},
-     "provenance": "literature"},
-    {"channel": "walk_turn",
-     "decoder": {"difference": {"terms": [{"left": {"unit": "DNa02@L"}, "right": {"unit": "DNa02@R"}}], "full_scale": 50.0, "tau": 60.0}},
-     "provenance": "literature"},
-    {"channel": "jump",
-     "decoder": {"event": {"target": {"unit": "MN9@R"}, "spikes": 4, "window": 50.0, "refractory": 300.0}},
-     "provenance": "hand_set"},
-    {"channel": "groom", "element": "antenna",
-     "decoder": {"rate": {"target": {"where": {"type": ["DNa02"]}}, "tau": 60.0}},
-     "provenance": "hand_set"}
-  ]
-}"#;
+use common::{HARNESS, harness_graph_file as graph_file};
 
 struct Bench {
     rig: Rig,

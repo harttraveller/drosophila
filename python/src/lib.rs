@@ -8,6 +8,7 @@
 
 mod brain;
 mod harness;
+mod sim;
 
 use drosophila_core::data::{self, GraphPolicy};
 use pyo3::exceptions::{PyException, PyOSError, PyValueError};
@@ -59,6 +60,8 @@ mod rs {
     use super::harness::{
         Rig, channel_values, channels, channels_version, conditions, control_graph, harness_id,
     };
+    #[pymodule_export]
+    use super::sim::{Fly, FlyCheckpoint, ReplayDiverged};
 
     /// The version of the `drosophila-core` crate this module was built against.
     #[pyfunction]

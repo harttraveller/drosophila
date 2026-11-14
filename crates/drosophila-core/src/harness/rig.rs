@@ -541,6 +541,15 @@ impl Rig {
         Ok(())
     }
 
+    /// Starts the count of the fly's spikes again from zero. A fly's spike
+    /// counters are not part of its checkpoint, so after the fly's state has been
+    /// restored, or this rig has been moved to another fly, the counts this rig
+    /// last saw no longer match the fly's. Call it then, between ticks.
+    pub fn resync<R: Real>(&mut self, fly: &mut Fly<R>) {
+        fly.readout_mut().clear_counts();
+        self.seen.fill(0);
+    }
+
     /// The neurons the harness drives, by any sense: for reports.
     pub fn driven_neurons(&self) -> Vec<u32> {
         let mut neurons: Vec<u32> = self
