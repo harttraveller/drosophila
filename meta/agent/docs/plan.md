@@ -234,7 +234,7 @@ Sizes are relative effort, not time.
 | 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | done 2026-11-13 |
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | done 2026-11-13 |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
-| 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 4 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding; stage 5 open |
+| 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started; comes after the bench and the photoreceptor path (order agreed 2026-11-14) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
@@ -484,7 +484,7 @@ Gaps against the list above:
 
 Added 2026-11-14, after the review of this phase. Results are in `fidelity.md`, section 16.
 
-- **Channel list 2**: 67 channels, 256 sensor values and 96 actuator values. Seven channels were added at the end, so nothing earlier moved: the actuators `walk_sideways`, `flight_yaw`, `foreleg_reach`, `wing_threat`, `lunge` and `copulate`, and the sensor `walk_drive`. With them the actuator channels cover what a fly can be seen to do; the table is under phase 5.
+- **Channel list 2** (since stage 5 of phase 5 the list is at version 3, with one more sensor channel, `ommatidium`): 67 channels, 256 sensor values and 96 actuator values. Seven channels were added at the end, so nothing earlier moved: the actuators `walk_sideways`, `flight_yaw`, `foreleg_reach`, `wing_threat`, `lunge` and `copulate`, and the sensor `walk_drive`. With them the actuator channels cover what a fly can be seen to do; the table is under phase 5.
 - **A walking drive.** The literature harness turns `walk_drive` into a held current on the walking neurons DNg100 and DNg97. It stands in for the urge to walk that the model has no source for, and is declared as this project's (`deviations.md`, section 3).
 - **Eight more actions read** from the neurons the MaleCNS authors' table names for them: take-off, landing, turning in flight, head grooming, front leg rubbing, song, abdomen bending and ingestion. The literature harness now has 153 sense entries and 14 action entries.
 - **`uv run validate actions`**: the walking drive, every action under every stimulus, a minute of walking, and four stimuli against a rewired graph.
@@ -553,7 +553,7 @@ Stage 2, built 2026-11-14: the body, against scripted actuator values.
 
 Stage 3, built 2026-11-14: the world, scenarios and scores. All in `drosophila_core::sim`.
 
-- **`eye`**: two lattices of 881 ommatidia, each casting one ray. Both readings are always computed: the light on every ommatidium, and the measured features (six kinds of image motion per eye, the largest growing object, the largest small moving object).
+- **`eye`**: two lattices of ommatidia, each casting one ray (881 to an eye, regular, as first built; since stage 5 the animal's own, 880 and 892). Both readings are always computed: the light on every ommatidium, and the measured features (six kinds of image motion per eye, the largest growing object, the largest small moving object).
 - **`world`**: a round arena with a plain or striped wall that can turn, a floor, light, air, and things (balls, posts, patches on the floor) that can be solid, taste, smell, hold a finite amount of food, and move in straight lines. It fills every sensor channel it has something for: sight, smell at each antenna, taste at each foot and at the tip of the proboscis, touch by side and part of the body, wind, sound, temperature, humidity, time of day. It keeps bodies out of walls, solid things and each other, and moves food into the crop of a body that pumps.
 - **`Mind`**: what turns sensor values into actuator values. A `Fly` is one; a `Clock`, which follows a schedule and senses nothing, is another, for comparison.
 - **`Simulation`**: a world and several creatures, ticked in a fixed order, each creature on its own thread. A tally per creature of what it did. Inputs a run holds (the walking drive) and three ways to hold a fly (free, pivot, fixed) are stated conditions and are listed with the results.
@@ -572,7 +572,15 @@ Stage 4, run 2026-11-14: the gate (`fidelity.md`, section 17).
 - Nothing was engineered to meet it (rule 18).
 - Costs: the body and the world take under 1% of the brain's time (`benchmarks.md`).
 
-Stage 5, not started: the photoreceptor path. The body's side is done (the light on each ommatidium). The brain's side needs units that can name a column, and to know which photoreceptor sits in which (Q023).
+Stage 5, built 2026-11-14: the photoreceptor path. The eye now reaches the brain in two ways, and a run chooses.
+
+- **The eye is the animal's.** Its ommatidia are the columns of the MaleCNS medullas, 880 on the left and 892 on the right, from the dataset authors' table. Where each looks is laid out by a rule (`deviations.md`, section 4).
+- **`eye_column`**: a column the core adds to the neuron table of a MaleCNS graph file when it opens it, naming the column of the medulla of each L1, R7 and R8 neuron the authors assigned (`graph-file-format.md`, section 10). No graph file was rebuilt.
+- **Channel list 3**: one more sensor channel, `ommatidium`, with a value for each side and pair of hex coordinates (2,808 values; 3,064 sensor values in all).
+- **The literature harness** has 1,332 more entries, one for each ommatidium with an inner photoreceptor: light becomes random events on its R7 and R8 cells, 2,628 neurons.
+- **Off by default**: a creature's brain does not hear `ommatidium` unless a scenario switches it on (`"hear": {"ommatidium": true}`), as it does not hear leg contact.
+- **Measured** (`fidelity.md`, section 20): the photoreceptors fire, and nothing downstream of them does. The fly does not turn with a drum by this path.
+- **Not done**: the outer photoreceptors, R1 to R6, which the dataset does not assign to columns; where each ommatidium really looks; and a model in which a photoreceptor's signal gets through (Q023, phase 10).
 
 Body:
 
@@ -615,7 +623,7 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Antennal wind and gravity | Yes, as one population | Q007: what each kind of cell does |
 | Taste on the legs; water and low salt on the proboscis | Sugar and bitter on each leg; sugar, bitter, water, low salt and high salt on the proboscis | Q026: sugar on the legs does not reach the feeding or the halting neurons in the model. Pheromone on the legs needs more than one element (`backlog.md`). Q004 and Q017 for the proboscis |
 | Image motion other than yaw and pitch; loom direction; small targets | Yaw, pitch, loom size and growth, target size | Q008 for direction; a control experiment for each as it is added |
-| Vision from the photoreceptors | No. The body reports the light on each ommatidium; nothing carries it to the brain yet | Stage 5 and Q023: a unit per column, and which photoreceptor sits in which. Then a model in which the eye works (`fidelity.md`, section 6; phase 10) |
+| Vision from the photoreceptors | The inner photoreceptors, R7 and R8, by ommatidium; off unless a run switches it on | Q023: the outer photoreceptors R1 to R6, and where each ommatidium looks. Then a model in which the eye works (`fidelity.md`, sections 6 and 20; phase 10) |
 | Sound, temperature, humidity, harmful heat and damage, carbon dioxide | No | A source for which cells carry each; the experiment library of phase 11 |
 | Energy, water, crop, time of day | No | Slow modulation (phase 10): these act on state, not through fast connections |
 | The walking drive | Yes, as an input a run sets | A source of the urge inside the model (Q016), in place of a supplied one |

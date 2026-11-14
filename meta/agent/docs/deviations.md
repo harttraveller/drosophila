@@ -83,11 +83,11 @@ The literature harness does not drive the photoreceptors. Image motion is measur
 
 How the body measures them, since plan phase 5 (`crates/drosophila-core/src/sim/eye.rs`):
 
-- **The eye is a lattice of ommatidia**, 881 to an eye, 5 degrees apart, each casting one ray. The lattice and the field of view are regular and hand-set (Q023).
+- **The eye has the ommatidia of the MaleCNS animal**: 880 on the left and 892 on the right, each named by the column of the medulla it feeds, each casting one ray. Which ommatidia there are and how they neighbour each other is the dataset's. Where each one looks is this project's rule: the lattice wrapped on a sphere at 5 degrees between neighbours, about a middle that looks 70 degrees to the side, with the dorsal rim at the top (which the dataset shows) and one end taken to be the front (a guess). Q023.
 - **Image motion is computed from geometry**: from how far away each ommatidium's surface is and how the fly and the surface move. A fly's eye computes it from changes of light. So contrast, the width of the stripes and their speed do not shape the response as they do in a fly, and a surface gives motion if it is marked as having a pattern and none if not.
 - **A loom and a small target are measured for compact objects only** (balls, posts, other flies), from their size and speed. An approaching wall does not loom.
 - **The fly's own movement is left in** what the eyes report.
-- **The other path is kept open.** The same eye reports the light on each ommatidium, which is the input to the photoreceptors. Nothing carries it to the brain yet (plan phase 5, stage 5; Q023).
+- **The other path exists, and is off unless a run switches it on.** The same eye reports the light on each ommatidium, and the literature harness puts it on that ommatidium's R7 and R8 photoreceptors as random events at up to 100 a second. Three things about it are not the fly's. A photoreceptor does not spike: it holds a graded voltage and releases its transmitter steadily. The outer photoreceptors, R1 to R6, which carry motion vision in the fly (from memory), are not assigned to columns in the dataset and are not driven. And the rate is hand-set. As it stands the light goes no further than the photoreceptors (`fidelity.md`, section 20).
 
 ## 5. The `settled` preset
 

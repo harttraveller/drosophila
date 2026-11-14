@@ -25,6 +25,7 @@ Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spik
 17. Phase 5: the fly in a world
 18. Sugar on the legs
 19. The experiment bench: first runs
+20. Seeing by photoreceptors, and the eye of the animal
 
 ---
 
@@ -672,3 +673,43 @@ Costs are in `benchmarks.md`.
 *Which unpredicted neurons carry sugar from the legs.* `flybench screen crates/drosophila-core/screens/unpredicted-relays-of-leg-sugar.json`: from the `sugar` arm, each of 60 cell types with no transmitter prediction given its excitation back in turn; the types are those with the most neurons on paths of at most five connections of five contacts or more from the leg sugar cells to `MN9`. 2 seeds, 9 s.
 
 - **No single type restores the path.** The most any gives `MN9` is 0.5 Hz (`GNG141`, `GNG157`), against 64 Hz when all the unpredicted neurons excite. So the path needs several of these types at once, or types outside the 60.
+
+## 20. Seeing by photoreceptors, and the eye of the animal
+
+2026-11-14. Plan phase 5, stage 5. The simulated eye now has the ommatidia of the MaleCNS animal (880 left, 892 right), and the literature harness has a second path from the eye: the light on each ommatidium, as random events at up to 100 a second on its R7 and R8 photoreceptors (1,332 ommatidia, 2,628 neurons). The harness is 1,498 senses, 22,828 neurons driven, id `f80da04ea32fd174`. The brain does not hear the new channel unless a run switches it on.
+
+**The two paths compared.** `flybench run crates/drosophila-core/experiments/seeing-by-photoreceptors.json`: the `turn` scenario (a striped drum at 1 rad/s round a tethered, walking fly, 10 s), `settled`, 4 seeds. 3 of 4 expectations met.
+
+| Measure | Features (as before) | Photoreceptors only | Both | Blind | Photoreceptors only, histamine excites |
+|---|---|---|---|---|---|
+| Turn gain | 6.08 ± 0.23 | 0.004 ± 0.016 | 6.11 ± 0.28 | 0 ± 0.005 | -0.003 ± 0.042 |
+| R7 and R8, Hz | 0 | 46.4 | 46.4 | 0 | 46.4 |
+| T4a, Hz | 4.67 ± 0.54 | 0 | 4.70 ± 0.57 | 0 | 0 |
+| HS cells, Hz | 55.3 ± 8.0 | 0 | 55.3 ± 8.0 | 0 | 0 |
+| DNa02, Hz | 28.3 ± 1.7 | 0.21 ± 0.17 | 29.4 ± 2.0 | 0.05 | 0.14 ± 0.08 |
+| Whole network, thousand spikes/s | 60.5 ± 3.7 | 132 ± 2 | 183 ± 4 | 11.9 | 144 ± 2 |
+
+- **The photoreceptors fire and nothing after them does.** Light on R7 and R8 adds 120 thousand spikes per second, all of it theirs. No motion cell fires and the fly does not turn. It is no different from a blind fly.
+- **Their sign is not the reason.** With histamine excitatory, as in the published rule, the result is the same.
+- **The likely reasons**, none tested: R7 and R8 are the colour photoreceptors, and motion vision runs through R1 to R6 (from memory), which the dataset does not assign to ommatidia and the harness does not drive; and a spiking model has no way for a photoreceptor's steady signal to release its targets (Q023, Q016).
+- Adding the photoreceptors to the features changes nothing the features do.
+
+**Everything that depends on sight, run again.** The measured features are now taken over the animal's ommatidia in place of a regular lattice, so sections 17 to 19 were run again under the new harness with the commands given there. Nothing changed in kind. The figures that moved:
+
+| | Sections 17 to 19 | Now |
+|---|---|---|
+| `turn`: turn gain | 6.165 ± 0.230 | 6.083 ± 0.212 |
+| `turn`: turn gain, sides crossed | -6.165 ± 0.230 | -6.047 ± 0.368 |
+| `follow`: turn gain | 0.471 ± 0.028 | 0.455 ± 0.010 |
+| `follow`: turn gain, sides crossed | -5.516 ± 0.141 | -5.487 ± 0.147 |
+| `escape`: latency, s | 0.220 ± 0.021 | 0.230 ± 0.031 |
+| `escape`: `answered` | 1.000 | 1.000 |
+| `feed`: path in 20 s, mm | 388 ± 25 | 393 ± 9 |
+| `floor-sugar`: path in 10 s, mm | 198.3 ± 6.0 | 196.6 ± 3.8 |
+| Numb legs on sugar: path, intact and numb | 199 ± 3 and 194 ± 10 | 197 ± 4 and 199 ± 10 |
+| The same with faint eyes | 183 ± 2 and 199 ± 4 | 182 ± 7 and 202 ± 3 |
+| Whole network of a walking fly in a world, thousand spikes/s | 676 ± 4 | 735 ± 10 |
+
+- `drink` and the two experiments on the bare brain are unchanged to the last digit: nothing in them is seen.
+- With the two eyes no longer mirror images of each other, the sides-crossed runs are no longer the exact negative of the intact ones.
+- Expectations met, all four experiments of section 19: 13 of 18, as before (16 of them were counted there, before two were added to *numb legs on sugar*).

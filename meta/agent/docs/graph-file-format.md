@@ -17,7 +17,8 @@ Version 2 (2026-11-13) differs from version 1 in one respect: the connections of
 7. [Units](#7-units)
 8. [Manifest](#8-manifest)
 9. [File names](#9-file-names)
-10. [Changes from version 1](#10-changes-from-version-1)
+10. [What is added in memory when a file is opened](#10-what-is-added-in-memory-when-a-file-is-opened)
+11. [Changes from version 1](#11-changes-from-version-1)
 
 ---
 
@@ -328,7 +329,17 @@ The manifest is stored indented by two spaces with a final newline.
 
 The name is a convenience. The manifest's identity is what tells two graphs apart.
 
-## 10. Changes from version 1
+## 10. What is added in memory when a file is opened
+
+Not part of the file. The core carries small tables of what is known about a dataset's neurons beyond the dataset's own annotation table (`crates/drosophila-core/annotations/`, `src/data/annotations.rs`). When a graph file of that dataset is opened, each becomes one more text column of the neuron table in memory, so that a selector can use it. The file, its identity and everything `verify-graph` checks are unchanged.
+
+| Column | Dataset | What it is | Source |
+|---|---|---|---|
+| `eye_column` | `malecns-v1.0` | The column of the medulla a neuron belongs to, as its two hex coordinates (`12_07`), for the L1, R7 and R8 neurons assigned to columns: 892 columns on the right, 880 on the left. With `side` it names one ommatidium | Berg et al. 2025, supplementary table of optic column assignments; written by `uv run validate columns` |
+
+A table is written by a tool from a published source and never by hand. A neuron the build left out of the graph is skipped.
+
+## 11. Changes from version 1
 
 - The header has `M`, the number of modulatory edges, at offset 40. In version 1 those 8 bytes were zero.
 - Three sections are added after `counts`: `mod_row_ptr`, `mod_targets` and `mod_counts`. A file has ten sections.

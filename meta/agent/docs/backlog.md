@@ -148,3 +148,11 @@ From 2026-11-14 (`bench.md`).
 - **Experiments on FlyWire.** Presets and selectors are written for MaleCNS's tables.
 - **A screen over pairs or sets.** A screen changes one candidate at a time. The first sign screen found that no single type restores a path that all of them together do (`fidelity.md`, section 19).
 - **`floor-plain.json` is now redundant**: it is the `plain floor` arm of `numb-legs-on-sugar`. Remove it with the scenario runner.
+
+## Before a release: the licence of the eye column table
+
+`crates/drosophila-core/annotations/eye-columns-malecns-v1.0.csv` is made from a supplementary table of the MaleCNS release (`flyconnectome/2025malecns`). That repository states no licence. The table is carried in the crate, so before the crate is published (plan phase 7): find the licence of the release's supplementary data, add the notice it asks for, or have the table downloaded like the other source files instead of carried.
+
+## Desktop app: panels the user can rearrange
+
+The first build has fixed panels (`app-design.md`, section 6; decided 2026-11-14, to keep the first build small). Later: drag a panel to another place, hide one, and keep the layout between sessions.

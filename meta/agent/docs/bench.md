@@ -44,6 +44,7 @@ A variant says how one arm differs from the graph file and the published model. 
 - **Run the bench on the published graph**, the one with every connection in it (`malecns-v1.0.superclass-shiu-min1.graph`), and name the preset in the experiment's `base`. A variant can then undo any part of a preset by giving a later rule.
 - **Variants that share a base can be combined**: `"extends": ["H2", "H3"]` takes the base once.
 - **An arm can change the fly, the harness or the world**, and the three combine. "The same arena without the sugar" is `{"things": [{"remove": "sugar"}]}`; "image motion at a tenth of its strength" is `{"harness": [{"scale": {"channel": "flow_yaw", "by": 0.1}}]}`; "tethered" is `{"scenario": {"tether": "fixed"}}`. An edit that matches nothing, or a key the scenario does not have, is refused.
+- **Which senses the brain hears is part of the scenario**, so it can be an arm: `{"scenario": {"hear": {"ommatidium": true, "flow_yaw": false}}}` gives the brain the light on its photoreceptors and takes one measured feature away. Leg contact and the light on single ommatidia are off unless switched on.
 
 ## 3. An experiment
 

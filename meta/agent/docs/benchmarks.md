@@ -177,3 +177,23 @@ Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The pro
 | Three arms, six seeds each, six simulated seconds in a world | 26 s |
 
 The bare brain is fast because little of it is active. A world run is slow because the brain in a world fires sixty times as many spikes (`findings.md`, entry 28).
+
+**After phase 5, stage 5** (2026-11-14): the eyes have the animal's ommatidia (1,772 rays) and the sensor values number 3,064. Same command.
+
+| | Wall seconds per fly-second |
+|---|---|
+| Body, world and both eyes, with no brain | 0.0042 to 0.0049 |
+| With the brain, a tethered fly and a drum (`turn`, `follow`) | 0.39 to 0.43 |
+| With the brain, a fly walking free (`feed`, `escape`, `floor-sugar`) | 1.26 to 1.38 |
+| With the brain, a tethered fly and a drop (`drink`) | 0.032 |
+
+- The body and the world are 0.3% to 1.3% of the brain's cost wherever the brain is busy, and 16% in `drink`, where it is nearly silent.
+- **A fly walking free runs at 0.75 of real time.** Its own movement drives its motion cells, and the whole network fires over 700 thousand spikes a second (`findings.md`, entry 28). The earlier table was taken on the two scenarios with a tethered fly only.
+
+| Flies in one world | `drink` | `turn` | `feed` |
+|---|---|---|---|
+| 1 | 27 | 2.3 | 0.77 |
+| 12 | 83 | 7.7 | 4.1 |
+| 100 | 35 | 7.7 | 3.8 |
+
+Fly-seconds per wall second.

@@ -35,6 +35,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 27. One addition of `settled` cuts the path from the legs to feeding
 28. In a world the brain is sixty times busier
 29. The fly leaves the ground as fast without the Giant Fiber
+30. Light on the inner photoreceptors goes nowhere
 
 ---
 
@@ -295,7 +296,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 
 2026-11-14 (`fidelity.md`, section 19).
 
-- **Seen:** a walking brain alone fires 11.5 thousand spikes per second. The same fly in an arena fires 676 thousand, and its walking neuron BDN2 fires at 55 Hz where the drive alone gives 24.
+- **Seen:** a walking brain alone fires 11.5 thousand spikes per second. The same fly in an arena fires 676 thousand (735 thousand since the eyes became the animal's own), and its walking neuron BDN2 fires at 55 Hz where the drive alone gives 24.
 - **Why:** the eyes. Image motion is injected as a current into every motion cell of both eyes, and the fly's own walking supplies the motion. With that injection at a tenth of its gain the network fires 114 thousand spikes per second and the walking neurons return to about the rate the drive alone gives.
 - **Might mean:** results in a world are results of a brain near half its ceiling, dominated by one sense. That would explain why sugar on the legs holds walking back in the bare brain and not at all in a world.
 - **Open question:** Q009.
@@ -307,3 +308,12 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Seen:** with the Giant Fiber silenced, a ball coming at the fly still launches it, at the same moment. The take-off neurons fire in the tick the Giant Fiber would have.
 - **Might mean:** the harness drives both from the same looming signal, strongly enough that the two cannot be told apart in time. In the fly the Giant Fiber's escape is the faster of two ways off the ground (Card et al. 2008).
 - **Open question:** Q008.
+
+## 30. Light on the inner photoreceptors goes nowhere
+
+2026-11-14 (`fidelity.md`, section 20).
+
+- **Seen:** with the light on each ommatidium put on its R7 and R8 photoreceptors, they fire at the rate the light sets and no cell that carries motion fires at all. A drum turning round the fly turns it by nothing. Making histamine excitatory does not change that.
+- **Might mean:** these are the wrong photoreceptors for motion, which in the fly comes through R1 to R6 (from memory); the dataset ties only R7 and R8 to ommatidia. And the model cannot do what a photoreceptor does, which is to hold a graded signal and to act by releasing its targets from a standing inhibition.
+- **Why it matters:** the path is there and measured, so a better model of the eye has somewhere to be tested. It also shows the cost of the other path: everything the simulated fly does by sight today comes from measurements made for it.
+- **Open question:** Q023.
