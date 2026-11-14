@@ -1,15 +1,21 @@
-//! A screen: one experiment, many candidates, each silenced or driven in turn.
+//! A screen: one experiment, many candidates, the same change made to each in
+//! turn.
 //!
-//! A screen answers "which cell types does this result depend on?" without a
-//! guess being built in. The candidates are cell types, listed by hand or
-//! found in the graph as everything that lies on a short, strong path between
-//! two groups of neurons.
+//! A screen answers "which neurons does this result depend on?" without a
+//! guess being built in. A candidate is a group of neurons: by default one
+//! cell type. The candidates are listed by hand, picked by a selector, or
+//! found in the graph as everything on a short, strong path between two
+//! groups. The change is any variant, written with `"$candidate"` where the
+//! candidate's selector goes: silence it (the default), drive it, give it a
+//! sign, scale its connections to something.
+
+use std::path::Path;
 
 use arrow_array::Array;
 use serde::{Deserialize, Serialize};
 
 use super::experiment::{Bench, Experiment, Keep, Summary};
-use super::variant::{Hold, Variant};
+use super::variant::Variant;
 use crate::data::{GraphFile, Selector};
 use crate::kernel::Graph;
 use crate::sim::SimError;
@@ -18,14 +24,20 @@ fn wrong(message: String) -> SimError {
     SimError::World(message)
 }
 
-/// Which cell types a screen tries.
+/// Which groups of neurons a screen tries.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Candidates {
-    /// These types.
+    /// These cell types.
     Types(Vec<String>),
-    /// Every type with a neuron on a path from one group to another of at most
-    /// `hops` connections, each of at least `min_contacts` contacts. The types
+    /// The neurons a selector picks, one candidate for each value they have in
+    /// the column the screen groups by.
+    Where(Selector),
+    /// The neurons on a path from one group to another of at most `hops`
+    /// connections, each of at least `min_contacts` contacts; of those, only
+    /// the ones `among` picks, if it is given. The paths are looked for in the
+    /// graph file's own graph, with every connection in it, so that a neuron
+    /// the experiment's base has cut off can still be a candidate. The groups
     /// with the most neurons on such paths come first, and `limit` keeps that
     /// many.
     Between {
@@ -34,6 +46,8 @@ pub enum Candidates {
         hops: u32,
         #[serde(default = "five")]
         min_contacts: u32,
+        #[serde(default)]
+        among: Option<Selector>,
         #[serde(default)]
         limit: Option<usize>,
     },
@@ -47,6 +61,10 @@ fn two() -> u64 {
     2
 }
 
+fn by_type() -> String {
+    "type".to_owned()
+}
+
 /// A screen. See the module's documentation.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -54,14 +72,27 @@ pub struct Screen {
     pub name: String,
     #[serde(default)]
     pub about: String,
-    /// The experiment each candidate is tried in. Its own variants and
-    /// expectations are not used; its base, protocol and readings are.
+    /// The experiment each candidate is tried in. Its expectations are not
+    /// used; its base, protocol, readings and variants are.
     pub experiment: Experiment,
+    /// The arm of the experiment every candidate starts from and is compared
+    /// with. `intact` if not given.
+    #[serde(default)]
+    pub on: Option<String>,
     /// The measure the candidates are ranked by.
     pub measure: String,
     pub candidates: Candidates,
-    /// Drive each candidate at this many events per second. Without it each
-    /// candidate is silenced.
+    /// The column of the neuron table that makes a candidate: `type` unless
+    /// another is given (`supertype`, `class`, `transmitter`, ...).
+    #[serde(default = "by_type")]
+    pub by: String,
+    /// What is done to each candidate: a variant, as JSON, in which the text
+    /// `"$candidate"` stands wherever the candidate's selector goes. Without
+    /// one, each candidate is silenced.
+    #[serde(default)]
+    pub change: Option<serde_json::Value>,
+    /// Short for a change that drives each candidate at this many events per
+    /// second.
     #[serde(default)]
     pub activate: Option<f64>,
     #[serde(default = "two")]
@@ -71,11 +102,12 @@ pub struct Screen {
 /// One candidate's result.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ScreenRow {
-    /// The cell type, and how many neurons it has.
+    /// The candidate: its value in the column the screen groups by, and how
+    /// many neurons it has.
     pub kind: String,
     pub neurons: usize,
     pub measure: Summary,
-    /// The measure's mean less its mean with nothing done.
+    /// The measure's mean less its mean in the arm the screen starts from.
     pub change: f64,
 }
 
@@ -85,8 +117,9 @@ pub struct ScreenRow {
 pub struct ScreenReport {
     pub screen: String,
     pub measure: String,
-    /// The measure with nothing done.
-    pub intact: Summary,
+    /// The arm the candidates started from, and the measure in it.
+    pub on: String,
+    pub reference: Summary,
     pub rows: Vec<ScreenRow>,
 }
 
@@ -98,14 +131,15 @@ impl ScreenReport {
     /// The report as a Markdown table.
     pub fn markdown(&self) -> String {
         let mut out = format!(
-            "## {}\n\n`{}` with nothing done: {:.3} ± {:.3}. {} candidates.\n\n",
+            "## {}\n\n`{}` in **{}**: {:.3} ± {:.3}. {} candidates.\n\n",
             self.screen,
             self.measure,
-            self.intact.mean,
-            self.intact.spread,
+            self.on,
+            self.reference.mean,
+            self.reference.spread,
             self.rows.len()
         );
-        out += "| Cell type | Neurons | Measure | Change |\n|---|---|---|---|\n";
+        out += "| Candidate | Neurons | Measure | Change |\n|---|---|---|---|\n";
         for row in &self.rows {
             out += &format!(
                 "| `{}` | {} | {:.3} ± {:.3} | {:+.3} |\n",
@@ -176,6 +210,18 @@ pub fn between(graph: &Graph, from: &[u32], to: &[u32], hops: u32, min_contacts:
         .collect()
 }
 
+/// Puts a candidate's selector wherever the text `"$candidate"` stands.
+fn fill(value: &mut serde_json::Value, selector: &serde_json::Value) {
+    match value {
+        serde_json::Value::String(text) if text == "$candidate" => *value = selector.clone(),
+        serde_json::Value::Array(items) => items.iter_mut().for_each(|item| fill(item, selector)),
+        serde_json::Value::Object(fields) => {
+            fields.values_mut().for_each(|item| fill(item, selector));
+        }
+        _ => {}
+    }
+}
+
 impl Screen {
     pub fn from_json(json: &str) -> Result<Self, SimError> {
         serde_json::from_str(json).map_err(|error| wrong(format!("screen: {error}")))
@@ -183,7 +229,7 @@ impl Screen {
 
     /// Reads a screen file. In place of `experiment` it may give
     /// `experiment_file`, the path of an experiment file from its own folder.
-    pub fn from_file(path: &std::path::Path) -> Result<Self, SimError> {
+    pub fn from_file(path: &Path) -> Result<Self, SimError> {
         let text = std::fs::read_to_string(path)
             .map_err(|error| wrong(format!("{}: {error}", path.display())))?;
         let mut value: serde_json::Value =
@@ -194,7 +240,7 @@ impl Screen {
             let name = name
                 .as_str()
                 .ok_or_else(|| wrong("screen: `experiment_file` is a path".to_owned()))?;
-            let folder = path.parent().unwrap_or_else(|| std::path::Path::new("."));
+            let folder = path.parent().unwrap_or_else(|| Path::new("."));
             let experiment = Experiment::from_file(&folder.join(name))?;
             let experiment = serde_json::to_value(experiment)
                 .map_err(|error| wrong(format!("screen: {error}")))?;
@@ -203,33 +249,53 @@ impl Screen {
         serde_json::from_value(value).map_err(|error| wrong(format!("screen: {error}")))
     }
 
-    /// The cell types the screen tries, with the number of neurons of each.
-    pub fn kinds(&self, file: &GraphFile, graph: &Graph) -> Result<Vec<(String, usize)>, SimError> {
+    /// The candidates: for each, its value in the column the screen groups by,
+    /// the selector that picks it, and how many neurons that is.
+    pub fn kinds(&self, file: &GraphFile) -> Result<Vec<(String, Selector, usize)>, SimError> {
         let data = |error: crate::data::DataError| wrong(format!("{}: {error}", self.name));
         let table = file.neurons();
-        let types = table.strings("type").map_err(data)?;
-        let count = |kind: &str| -> Result<usize, SimError> {
-            Ok(table
-                .select(&Selector::new([("type", vec![kind])]))
-                .map_err(data)?
-                .len())
+        let column = table.strings(&self.by).map_err(data)?;
+        // The values a set of rows has in the column, with how many rows have
+        // each, the most first.
+        let grouped = |rows: &[u32]| {
+            let mut seen: Vec<(String, usize)> = Vec::new();
+            for &row in rows {
+                let row = row as usize;
+                if !column.is_valid(row) {
+                    continue;
+                }
+                let value = column.value(row);
+                match seen.iter_mut().find(|(known, _)| known == value) {
+                    Some((_, count)) => *count += 1,
+                    None => seen.push((value.to_owned(), 1)),
+                }
+            }
+            seen.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+            seen
         };
-        match &self.candidates {
-            Candidates::Types(kinds) => kinds
-                .iter()
-                .map(|kind| {
-                    let neurons = count(kind)?;
-                    if neurons == 0 {
-                        return Err(wrong(format!("{}: no neuron of type {kind}", self.name)));
-                    }
-                    Ok((kind.clone(), neurons))
-                })
-                .collect(),
+        // A candidate's selector: its value in the column, within `among`.
+        let pick = |value: &str, among: Option<&Selector>| {
+            let mut selector = among
+                .cloned()
+                .unwrap_or_else(|| Selector::new::<String, String>([]));
+            selector.0.insert(self.by.clone(), vec![value.to_owned()]);
+            selector
+        };
+        let (values, among): (Vec<String>, Option<&Selector>) = match &self.candidates {
+            Candidates::Types(kinds) => (kinds.clone(), None),
+            Candidates::Where(selector) => {
+                let rows = table.select(selector).map_err(data)?;
+                (
+                    grouped(&rows).into_iter().map(|(value, _)| value).collect(),
+                    Some(selector),
+                )
+            }
             Candidates::Between {
                 from,
                 to,
                 hops,
                 min_contacts,
+                among,
                 limit,
             } => {
                 let from = table.select(from).map_err(data)?;
@@ -240,78 +306,88 @@ impl Screen {
                         self.name
                     )));
                 }
-                let mut on_path: Vec<(String, usize)> = Vec::new();
-                for neuron in between(graph, &from, &to, *hops, *min_contacts) {
-                    let row = neuron as usize;
-                    if !types.is_valid(row) {
-                        continue;
-                    }
-                    let kind = types.value(row);
-                    match on_path.iter_mut().find(|(known, _)| known == kind) {
-                        Some((_, seen)) => *seen += 1,
-                        None => on_path.push((kind.to_owned(), 1)),
-                    }
+                let mut rows = between(file.graph(), &from, &to, *hops, *min_contacts);
+                if let Some(among) = among {
+                    let allowed = table.select(among).map_err(data)?;
+                    rows.retain(|row| allowed.binary_search(row).is_ok());
                 }
-                on_path.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-                on_path.truncate(limit.unwrap_or(usize::MAX));
-                on_path
-                    .into_iter()
-                    .map(|(kind, _)| Ok((kind.clone(), count(&kind)?)))
-                    .collect()
+                let mut values = grouped(&rows);
+                values.truncate(limit.unwrap_or(usize::MAX));
+                (
+                    values.into_iter().map(|(value, _)| value).collect(),
+                    among.as_ref(),
+                )
             }
-        }
+        };
+        values
+            .into_iter()
+            .map(|value| {
+                let selector = pick(&value, among);
+                let neurons = table.select(&selector).map_err(data)?.len();
+                if neurons == 0 {
+                    return Err(wrong(format!(
+                        "{}: no neuron with {} {value}",
+                        self.name, self.by
+                    )));
+                }
+                Ok((value, selector, neurons))
+            })
+            .collect()
     }
 
-    /// Runs the screen: the experiment with nothing done, and once for each
-    /// candidate.
+    /// Runs the screen: the arm it starts from, and that arm once more for
+    /// each candidate with the change made to it.
     pub fn run(&self, bench: &Bench<'_>) -> Result<ScreenReport, SimError> {
-        // The candidates are looked for in the graph the experiment runs on.
-        let base = Variant {
-            name: "intact".to_owned(),
-            extends: self.experiment.base.clone(),
-            ..Variant::default()
-        }
-        .resolved(&[])?;
-        let graph = base.graph(bench.file)?;
-        let kinds = self.kinds(bench.file, &graph)?;
+        let on = self.on.clone().unwrap_or_else(|| "intact".to_owned());
+        let change = match (&self.change, self.activate) {
+            (Some(change), None) => change.clone(),
+            (None, Some(rate)) => {
+                serde_json::json!({"hold": [{"where": "$candidate", "rate": rate}]})
+            }
+            (None, None) => serde_json::json!({"silence": ["$candidate"]}),
+            (Some(_), Some(_)) => {
+                return Err(wrong(format!(
+                    "{}: give `change` or `activate`, not both",
+                    self.name
+                )));
+            }
+        };
+        let kinds = self.kinds(bench.file)?;
         let mut experiment = self.experiment.clone();
         experiment.expect.clear();
         experiment.seeds = self.seeds;
-        experiment.variants = kinds
-            .iter()
-            .map(|(kind, _)| {
-                let neurons = Selector::new([("type", vec![kind.clone()])]);
-                let mut variant = Variant {
-                    name: kind.clone(),
-                    ..Variant::default()
-                };
-                match self.activate {
-                    Some(rate) => variant.hold.push(Hold {
-                        neurons,
-                        rate: Some(rate),
-                        current: None,
-                    }),
-                    None => variant.silence.push(neurons),
-                }
-                variant
-            })
-            .collect();
-        let report = bench.run(&experiment, Keep::default())?;
+        let mut run = vec![on.clone()];
+        for (kind, selector, _) in &kinds {
+            let mut value = change.clone();
+            let selector = serde_json::to_value(selector).expect("a selector is plain data");
+            fill(&mut value, &selector);
+            let mut variant: Variant = serde_json::from_value(value)
+                .map_err(|error| wrong(format!("{}: change: {error}", self.name)))?;
+            // A name no arm of the experiment has: the candidates are told
+            // apart from the arms.
+            variant.name = format!("candidate {kind}");
+            if on != "intact" {
+                variant.extends.insert(0, on.clone());
+            }
+            run.push(variant.name.clone());
+            experiment.variants.push(variant);
+        }
+        let report = bench.run_arms(&experiment, Keep::default(), Some(&run))?;
         let measure = |name: &str| -> Result<Summary, SimError> {
             report
                 .arm(name)
                 .and_then(|arm| arm.measures.get(&self.measure).copied())
                 .ok_or_else(|| wrong(format!("{}: no measure called {}", self.name, self.measure)))
         };
-        let intact = measure("intact")?;
+        let reference = measure(&on)?;
         let mut rows = Vec::with_capacity(kinds.len());
-        for (kind, neurons) in kinds {
-            let found = measure(&kind)?;
+        for (kind, _, neurons) in kinds {
+            let found = measure(&format!("candidate {kind}"))?;
             rows.push(ScreenRow {
                 kind,
                 neurons,
                 measure: found,
-                change: found.mean - intact.mean,
+                change: found.mean - reference.mean,
             });
         }
         rows.sort_by(|a, b| {
@@ -323,7 +399,8 @@ impl Screen {
         Ok(ScreenReport {
             screen: self.name.clone(),
             measure: self.measure.clone(),
-            intact,
+            on,
+            reference,
             rows,
         })
     }

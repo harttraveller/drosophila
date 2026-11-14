@@ -652,3 +652,23 @@ Costs are in `benchmarks.md`.
 - This experiment first expected `answered` to fall, and that expectation was wrong, not the run. It also showed that the bench's first form of silencing left the silenced neuron firing; silencing now takes a neuron out both ways.
 
 **Speed.** Ten arms of twelve seeds of one simulated second of the bare brain: 6.5 s. A world experiment of three arms of six seeds of six seconds: 26 s. All four files: 59 s.
+
+**Later on 2026-11-14: arms that change the world and the harness, and a screen over signs.**
+
+*Numb legs on sugar*, with three more arms. 6 seeds, 10 s in a world. 0 of 3 expectations met.
+
+| Measure | Intact | Leg sugar cells silenced | Plain floor | Faint eyes | Faint eyes, leg sugar cells silenced |
+|---|---|---|---|---|---|
+| Path in 10 s, mm | 199 ± 3 | 194 ± 10 | 194 ± 10 | 183 ± 2 | 199 ± 4 |
+| BDN2, Hz | 55.4 ± 0.9 | 59.1 ± 1.2 | 59.1 ± 1.2 | 27.1 ± 1.0 | 34.9 ± 1.0 |
+| oDN1, Hz | 82.8 ± 0.7 | 84.6 ± 1.7 | 84.6 ± 1.7 | 24.6 ± 0.3 | 24.5 ± 0.7 |
+| Whole network, thousand spikes/s | 676 ± 4 | 642 ± 29 | 623 ± 29 | 114 ± 1 | 108 ± 1 |
+
+- "Faint eyes" is the harness with image motion (`flow_yaw`, `flow_pitch`) at a tenth of its gain. "Plain floor" is the same world with the sugar taken out.
+- **The eyes are what makes the brain busy in a world**: at a tenth of the gain the whole network falls from 676 to 114 thousand spikes per second, and the walking neurons to about the rate the drive alone gives.
+- **With faint eyes the sugar does slow the fly, a little**: 183 mm against 199 mm, and BDN2 at 27 against 35 Hz. The direction is the fly's; the size is far from it.
+- Silencing the leg sugar cells and taking the sugar away give the same walk, as they should.
+
+*Which unpredicted neurons carry sugar from the legs.* `flybench screen crates/drosophila-core/screens/unpredicted-relays-of-leg-sugar.json`: from the `sugar` arm, each of 60 cell types with no transmitter prediction given its excitation back in turn; the types are those with the most neurons on paths of at most five connections of five contacts or more from the leg sugar cells to `MN9`. 2 seeds, 9 s.
+
+- **No single type restores the path.** The most any gives `MN9` is 0.5 Hz (`GNG141`, `GNG157`), against 64 Hz when all the unpredicted neurons excite. So the path needs several of these types at once, or types outside the 60.

@@ -469,7 +469,7 @@ fn a_screen_ranks_candidates_by_what_they_change() {
     // Silencing each in turn: the relay matters, the Kenyon cell does not.
     let silenced = screen(r#"{"types": ["KC", "DNa02"]}"#, "");
     let report = silenced.run(&lab.bench()).unwrap();
-    assert!(report.intact.mean > 50.0);
+    assert!(report.reference.mean > 50.0 && report.on == "intact");
     assert_eq!(report.rows[0].kind, "DNa02");
     assert_eq!(
         (report.rows[0].neurons, report.rows[0].measure.mean),
@@ -488,10 +488,9 @@ fn a_screen_ranks_candidates_by_what_they_change() {
         r#"{"between": {"from": {"type": ["LB3c"]}, "to": {"type": ["MN9"]}, "hops": 3, "min_contacts": 1}}"#,
         "",
     );
-    assert_eq!(
-        found.kinds(&lab.file, graph).unwrap(),
-        [("DNa02".to_owned(), 2)]
-    );
+    let kinds = found.kinds(&lab.file).unwrap();
+    assert_eq!(kinds.len(), 1);
+    assert_eq!((kinds[0].0.as_str(), kinds[0].2), ("DNa02", 2));
     assert_eq!(found.run(&lab.bench()).unwrap().rows.len(), 1);
 
     // Driving each candidate instead: the Kenyon cell reaches the motor neuron.
@@ -504,4 +503,189 @@ fn a_screen_ranks_candidates_by_what_they_change() {
             .run(&lab.bench())
             .is_err()
     );
+}
+
+#[test]
+fn a_screen_can_make_any_change_from_any_arm_and_group_by_any_column() {
+    let lab = lab();
+    let screen = |more: &str| {
+        Screen::from_json(&format!(
+            r#"{{"name": "screen", "experiment": {SUGAR}, "measure": "motor"{more}}}"#
+        ))
+        .unwrap()
+    };
+    // From the arm in which the relay inhibits, give each candidate its
+    // excitation back in turn: only the left relay brings the motor neuron back.
+    let signs = screen(
+        r#", "on": "reversed", "by": "side",
+            "candidates": {"where": {"type": ["DNa02"]}},
+            "change": {"signs": [{"where": "$candidate", "sign": 1}]}"#,
+    );
+    let kinds = signs.kinds(&lab.file).unwrap();
+    assert_eq!(kinds.len(), 2, "one candidate for each side");
+    assert_eq!(kinds[0].1.to_json(), r#"{"side":["L"],"type":["DNa02"]}"#);
+    let report = signs.run(&lab.bench()).unwrap();
+    assert_eq!(
+        (report.on.as_str(), report.reference.mean),
+        ("reversed", 0.0)
+    );
+    assert_eq!(report.rows[0].kind, "L");
+    assert!(report.rows[0].change > 50.0 && report.rows[1].change == 0.0);
+
+    // Scaling each candidate's connections to the motor neuron.
+    let edges = screen(
+        r#", "candidates": {"types": ["DNa02", "KC"]},
+            "change": {"edges": [{"from": "$candidate", "to": {"type": ["MN9"]}, "scale": 0.0}]}"#,
+    );
+    let report = edges.run(&lab.bench()).unwrap();
+    assert_eq!(
+        (report.rows[0].kind.as_str(), report.rows[0].measure.mean),
+        ("DNa02", 0.0)
+    );
+
+    // Candidates on paths, kept to those a selector picks.
+    let among = screen(
+        r#", "candidates": {"between": {"from": {"type": ["LB3c"]}, "to": {"type": ["MN9"]},
+              "hops": 3, "min_contacts": 1, "among": {"side": ["R"]}}}"#,
+    );
+    let kinds = among.kinds(&lab.file).unwrap();
+    assert_eq!(kinds.len(), 1);
+    assert_eq!((kinds[0].0.as_str(), kinds[0].2), ("DNa02", 1));
+
+    assert!(
+        screen(r#", "candidates": {"types": ["KC"]}, "activate": 5.0, "change": {}"#)
+            .run(&lab.bench())
+            .is_err()
+    );
+    assert!(
+        screen(r#", "candidates": {"types": ["KC"]}, "on": "nobody""#)
+            .run(&lab.bench())
+            .is_err()
+    );
+    assert!(
+        screen(r#", "candidates": {"types": ["KC"]}, "change": {"silense": []}"#)
+            .run(&lab.bench())
+            .is_err()
+    );
+}
+
+#[test]
+fn an_arm_can_change_the_harness() {
+    let lab = lab();
+    let experiment = Experiment::from_json(
+        &SUGAR
+            .replacen(
+                r#"{"name": "no relay","#,
+                r#"{"name": "numb", "harness": [{"remove": {"channel": "taste_labellum"}}]},
+    {"name": "faint", "harness": [{"scale": {"channel": "taste_labellum", "element": "sugar", "by": 0.02}}]},
+    {"name": "aimed", "harness": [{"aim": {"channel": "taste_labellum", "where": {"type": ["KC"]}}}]},
+    {"name": "no proboscis", "harness": [{"remove": {"channel": "proboscis_extend"}}]},
+    {"name": "second sense", "harness": [
+        {"remove": {"channel": "taste_labellum"}},
+        {"add_sense": {"channel": "taste_labellum", "element": "bitter",
+                       "target": {"where": {"type": ["LB3c"]}}, "input": "rate", "gain": 400.0,
+                       "provenance": "hand_set"}}],
+     "sensors": {"taste_labellum.bitter": 1.0}},
+    {"name": "no relay","#,
+                1,
+            )
+            .replacen(r#""expect": ["#, r#""expect_not": ["#, 1)
+            .replacen(r#""expect_not""#, r#""expect""#, 1),
+    )
+    .unwrap();
+    let mut experiment = experiment;
+    experiment.expect.clear();
+    experiment.seeds = 2;
+    let report = lab.bench().run(&experiment, Keep::default()).unwrap();
+    let mean = |arm: &str, measure: &str| report.arm(arm).unwrap().measures[measure].mean;
+    // With the sense removed nothing fires. With its gain cut the relay fires
+    // less. Aimed at a cell that reaches the motor neuron weakly, less again.
+    assert_eq!((mean("numb", "relay"), mean("numb", "spikes")), (0.0, 0.0));
+    assert!(mean("faint", "relay") < mean("intact", "relay") / 2.0);
+    assert!(mean("faint", "relay") > 0.0);
+    assert_eq!(mean("aimed", "relay"), 0.0);
+    assert!(mean("aimed", "spikes") > 100.0);
+    // With the action removed the motor neuron fires and nothing reads it.
+    assert!(mean("no proboscis", "motor") > 50.0);
+    assert_eq!(mean("no proboscis", "act:proboscis_extend"), 0.0);
+    // A sense written into the arm, on a channel the harness did not have.
+    assert!(mean("second sense", "motor") > 50.0);
+    let arm = report.arm("second sense").unwrap();
+    assert!(
+        arm.changes
+            .iter()
+            .any(|line| line == "harness: taste_labellum removed")
+    );
+    assert!(
+        arm.changes
+            .iter()
+            .any(|line| line.contains("sense added, taste_labellum.bitter"))
+    );
+
+    // An edit that matches nothing is refused.
+    let none =
+        variant(r#"{"name": "x", "harness": [{"scale": {"channel": "taste_leg", "by": 2.0}}]}"#);
+    assert!(lab.bench().fly(&none, 20.0, 0).is_err());
+}
+
+#[test]
+fn an_arm_can_change_the_world() {
+    let lab = lab();
+    let folder = tempfile::tempdir().unwrap();
+    std::fs::write(folder.path().join("drink.json"), DRINK).unwrap();
+    let path = folder.path().join("experiment.json");
+    std::fs::write(
+        &path,
+        r#"{
+          "name": "worlds",
+          "variants": [
+            {"name": "no drop", "scenario": {"events": []}},
+            {"name": "brief", "scenario": {"seconds": 2.0}},
+            {"name": "a patch", "scenario": {"events": []},
+             "things": [{"add": {"name": "sugar", "form": {"patch": {"radius": 3.0}},
+                                 "position": [0, 0, 0], "taste": {"sugar": 1.0}}}]},
+            {"name": "both", "extends": ["brief", "a patch"]}
+          ],
+          "protocol": {"world": {"scenario_file": "drink.json"}},
+          "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    let experiment = Experiment::from_file(&path).unwrap();
+    let report = lab.bench().run(&experiment, Keep::default()).unwrap();
+    let mean = |arm: &str, measure: &str| report.arm(arm).unwrap().measures[measure].mean;
+    assert!(mean("intact", "ingested") > 0.1);
+    // No drop: nothing to drink. A shorter run: less of it drunk.
+    assert_eq!(mean("no drop", "ingested"), 0.0);
+    assert!(mean("brief", "ingested") < mean("intact", "ingested"));
+    // A patch under its feet instead: the feet are on food for the whole run,
+    // and nothing in this harness carries that to the brain.
+    assert!((mean("a patch", "time_on_food") - 10.0).abs() < 1e-9);
+    assert_eq!(mean("a patch", "ingested"), 0.0);
+    assert!(
+        (mean("both", "time_on_food") - 2.0).abs() < 1e-9,
+        "patches are laid one over another"
+    );
+    let changes = &report.arm("a patch").unwrap().changes;
+    assert!(changes.iter().any(|line| line == "world: sugar put in"));
+    assert!(changes.iter().any(|line| line.starts_with("scenario: ")));
+
+    // A key the scenario does not have is refused, and so is a world for an
+    // experiment that has none.
+    let typo = variant(r#"{"name": "x", "scenario": {"tethered": true}}"#);
+    let Protocol::World {
+        scenario: Some(scenario),
+        ..
+    } = &experiment.protocol
+    else {
+        panic!("a world protocol");
+    };
+    assert!(typo.scenario(scenario).is_err());
+    let brain = Experiment::from_json(&SUGAR.replacen(
+        r#"{"name": "no relay","#,
+        r#"{"name": "elsewhere", "scenario": {"seconds": 2.0}}, {"name": "no relay","#,
+        1,
+    ))
+    .unwrap();
+    assert!(lab.bench().run(&brain, Keep::default()).is_err());
 }

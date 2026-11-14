@@ -1,6 +1,6 @@
 {
   "name": "numb legs on sugar",
-  "about": "A walking fly on a floor of sugar, with its leg sugar cells and with them silenced. In the fly, wild-type flies all but stop on sugar and flies with the leg sweet cells that end in the thoracic ganglia blocked stay restless.",
+  "about": "A walking fly on a floor of sugar: as it is, with its leg sugar cells silenced, and on a plain floor. In the fly, wild-type flies all but stop on sugar and flies with the leg sweet cells that end in the thoracic ganglia blocked stay restless. The last two arms ask whether the eyes drown the legs: image motion reaches the brain at a tenth of its strength.",
   "source": "Thoma et al. 2016",
   "base": [
     "settled"
@@ -16,6 +16,39 @@
             "LgAG2"
           ]
         }
+      ]
+    },
+    {
+      "name": "plain floor",
+      "about": "the same arena with the sugar taken away",
+      "things": [
+        {
+          "remove": "sugar"
+        }
+      ]
+    },
+    {
+      "name": "faint eyes",
+      "harness": [
+        {
+          "scale": {
+            "channel": "flow_yaw",
+            "by": 0.1
+          }
+        },
+        {
+          "scale": {
+            "channel": "flow_pitch",
+            "by": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "faint eyes, numb legs",
+      "extends": [
+        "faint eyes",
+        "numb legs"
       ]
     }
   ],
@@ -34,6 +67,11 @@
       "type": [
         "DNg100"
       ]
+    },
+    "oDN1": {
+      "type": [
+        "DNg97"
+      ]
     }
   },
   "expect": [
@@ -44,6 +82,24 @@
       "than": "numb legs",
       "by": 50.0,
       "in_fly": "locomotion of wild-type flies was greatly reduced on sucrose; with the cells blocked the flies tended to be restless even on sugar",
+      "source": "Thoma et al. 2016"
+    },
+    {
+      "measure": "path",
+      "variant": "intact",
+      "is": "lower",
+      "than": "plain floor",
+      "by": 50.0,
+      "in_fly": "on water the walking velocity was high; on sucrose it was greatly reduced",
+      "source": "Thoma et al. 2016"
+    },
+    {
+      "measure": "path",
+      "variant": "faint eyes",
+      "is": "lower",
+      "than": "faint eyes, numb legs",
+      "by": 50.0,
+      "in_fly": "the same, with this project's eyes turned down",
       "source": "Thoma et al. 2016"
     }
   ],

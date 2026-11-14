@@ -24,9 +24,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
-use crate::harness::{Condition, InputKind};
+use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
 use crate::kernel::{Graph, Model, Real};
-use crate::sim::{Fly, SimError};
+use crate::sim::{Edit, Fly, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
 /// graph and model.
@@ -78,6 +78,65 @@ pub struct Gain {
     pub gain: f64,
 }
 
+/// A change to the harness: to what a sense reaches, or to what an action is
+/// read from. An edit that matches no entry is refused.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum HarnessEdit {
+    /// Takes out every entry, sense or action, of a channel, or of one element
+    /// of it.
+    Remove {
+        channel: String,
+        #[serde(default)]
+        element: Option<String>,
+    },
+    /// Multiplies the gain of the sense entries of a channel, or of one element
+    /// of it. An entry's offset and limit are left as they are.
+    Scale {
+        channel: String,
+        #[serde(default)]
+        element: Option<String>,
+        by: f64,
+    },
+    /// Points the sense entries of a channel, or of one element of it, at other
+    /// neurons.
+    Aim {
+        channel: String,
+        #[serde(default)]
+        element: Option<String>,
+        #[serde(rename = "where")]
+        neurons: Selector,
+    },
+    /// Adds a sense entry, written as in a harness file.
+    AddSense(SenseEntry),
+    /// Adds an action entry, written as in a harness file.
+    AddAction(ActionEntry),
+}
+
+/// Lays a JSON merge patch over a value: an object in the patch is laid over
+/// the object it meets key by key, `null` removes a key, and anything else
+/// replaces what was there (a list is replaced whole).
+fn lay(target: &mut serde_json::Value, patch: &serde_json::Value) {
+    let serde_json::Value::Object(changes) = patch else {
+        *target = patch.clone();
+        return;
+    };
+    if !target.is_object() {
+        *target = serde_json::Value::Object(serde_json::Map::new());
+    }
+    let object = target.as_object_mut().expect("made an object above");
+    for (key, change) in changes {
+        if change.is_null() {
+            object.remove(key);
+        } else {
+            lay(
+                object.entry(key.clone()).or_insert(serde_json::Value::Null),
+                change,
+            );
+        }
+    }
+}
+
 /// One arm of an experiment. See the module's documentation. Everything is
 /// optional: an empty variant is the graph file and the published model.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -113,6 +172,15 @@ pub struct Variant {
     /// Sensor values held for the whole run, by name: `walk_drive`,
     /// `taste_labellum.sugar`. A stimulus as an arm of the experiment.
     pub sensors: BTreeMap<String, f64>,
+    /// Changes to the harness, made in order.
+    pub harness: Vec<HarnessEdit>,
+    /// For an experiment in a world: things put in, taken out or moved before
+    /// the run starts, in order.
+    pub things: Vec<Edit>,
+    /// For an experiment in a world: anything else about the scenario, as a
+    /// JSON merge patch laid over the scenario file. `{"tether": "fixed"}`,
+    /// `{"world": {"arena": {"radius": 80.0}}}`. A list is replaced whole.
+    pub scenario: Option<serde_json::Value>,
 }
 
 fn wrong(message: String) -> SimError {
@@ -218,6 +286,11 @@ impl Variant {
                 .iter()
                 .map(|(name, value)| (name.clone(), *value)),
         );
+        self.harness.extend(other.harness.iter().cloned());
+        self.things.extend(other.things.iter().cloned());
+        if let Some(patch) = &other.scenario {
+            lay(self.scenario.get_or_insert(serde_json::Value::Null), patch);
+        }
     }
 
     /// Whether the variant changes nothing.
@@ -231,6 +304,9 @@ impl Variant {
             && self.hold.is_empty()
             && self.gain.is_empty()
             && self.sensors.is_empty()
+            && self.harness.is_empty()
+            && self.things.is_empty()
+            && self.scenario.is_none()
     }
 
     /// A short name for what the variant changes: the same for two variants that
@@ -304,7 +380,164 @@ impl Variant {
         for (name, value) in &self.sensors {
             out.push(format!("sense held: {name} = {value}"));
         }
+        for edit in &self.harness {
+            let of = |channel: &str, element: &Option<String>| match element {
+                Some(element) => format!("{channel}.{element}"),
+                None => channel.to_owned(),
+            };
+            out.push(match edit {
+                HarnessEdit::Remove { channel, element } => {
+                    format!("harness: {} removed", of(channel, element))
+                }
+                HarnessEdit::Scale {
+                    channel,
+                    element,
+                    by,
+                } => format!("harness: gain of {} times {by}", of(channel, element)),
+                HarnessEdit::Aim {
+                    channel,
+                    element,
+                    neurons,
+                } => format!(
+                    "harness: {} aimed at {}",
+                    of(channel, element),
+                    neurons.to_json()
+                ),
+                HarnessEdit::AddSense(entry) => format!(
+                    "harness: sense added, {}",
+                    of(
+                        &entry.channel,
+                        &Some(entry.element.clone()).filter(|e| !e.is_empty())
+                    )
+                ),
+                HarnessEdit::AddAction(entry) => format!(
+                    "harness: action added, {}",
+                    of(
+                        &entry.channel,
+                        &Some(entry.element.clone()).filter(|e| !e.is_empty())
+                    )
+                ),
+            });
+        }
+        for edit in &self.things {
+            out.push(match edit {
+                Edit::Add(thing) => format!("world: {} put in", thing.name),
+                Edit::Remove(name) => format!("world: {name} taken out"),
+                Edit::Place { name, .. } => format!("world: {name} moved"),
+            });
+        }
+        if let Some(patch) = &self.scenario {
+            out.push(format!("scenario: {patch}"));
+        }
         out
+    }
+
+    /// The harness the variant runs under: `base` with the variant's changes
+    /// made.
+    pub fn harness(&self, base: &Harness) -> Result<Harness, SimError> {
+        let mut harness = base.clone();
+        for edit in &self.harness {
+            let hits = |channel: &str, element: &Option<String>, on: &str, of: &str| {
+                on == channel && element.as_deref().is_none_or(|element| element == of)
+            };
+            let none = |channel: &str, element: &Option<String>| {
+                wrong(format!(
+                    "variant {}: the harness has no entry for {channel}{}",
+                    self.name,
+                    element
+                        .as_deref()
+                        .map_or_else(String::new, |element| format!(".{element}"))
+                ))
+            };
+            match edit {
+                HarnessEdit::Remove { channel, element } => {
+                    let before = harness.senses.len() + harness.actions.len();
+                    harness
+                        .senses
+                        .retain(|entry| !hits(channel, element, &entry.channel, &entry.element));
+                    harness
+                        .actions
+                        .retain(|entry| !hits(channel, element, &entry.channel, &entry.element));
+                    if harness.senses.len() + harness.actions.len() == before {
+                        return Err(none(channel, element));
+                    }
+                }
+                HarnessEdit::Scale {
+                    channel,
+                    element,
+                    by,
+                } => {
+                    if !by.is_finite() {
+                        return Err(wrong(format!(
+                            "variant {}: a scale of {by} is not a number",
+                            self.name
+                        )));
+                    }
+                    let mut found = false;
+                    for entry in &mut harness.senses {
+                        if hits(channel, element, &entry.channel, &entry.element) {
+                            entry.gain *= by;
+                            found = true;
+                        }
+                    }
+                    if !found {
+                        return Err(none(channel, element));
+                    }
+                }
+                HarnessEdit::Aim {
+                    channel,
+                    element,
+                    neurons,
+                } => {
+                    let mut found = false;
+                    for entry in &mut harness.senses {
+                        if hits(channel, element, &entry.channel, &entry.element) {
+                            entry.target.unit = None;
+                            entry.target.selector = Some(neurons.clone());
+                            // The number of neurons the entry was written for
+                            // no longer applies.
+                            entry.target.count = None;
+                            found = true;
+                        }
+                    }
+                    if !found {
+                        return Err(none(channel, element));
+                    }
+                }
+                HarnessEdit::AddSense(entry) => harness.senses.push(entry.clone()),
+                HarnessEdit::AddAction(entry) => harness.actions.push(entry.clone()),
+            }
+        }
+        Ok(harness)
+    }
+
+    /// The scenario the variant runs in: `base` with the variant's patch laid
+    /// over it, its things put in, taken out or moved, and its held sensor
+    /// values added to the inputs the run holds.
+    pub fn scenario(&self, base: &Scenario) -> Result<Scenario, SimError> {
+        let mut scenario = base.clone();
+        if let Some(patch) = &self.scenario {
+            let broken = |error: serde_json::Error| {
+                wrong(format!("variant {}: scenario: {error}", self.name))
+            };
+            let mut value = serde_json::to_value(&scenario).map_err(broken)?;
+            lay(&mut value, patch);
+            scenario = serde_json::from_value(value).map_err(broken)?;
+        }
+        for edit in &self.things {
+            scenario.world.apply(edit)?;
+        }
+        scenario.inputs.extend(
+            self.sensors
+                .iter()
+                .map(|(name, value)| (name.clone(), *value)),
+        );
+        Ok(scenario)
+    }
+
+    /// Whether the variant changes anything that only a world has.
+    pub fn needs_a_world(&self) -> bool {
+        !self.things.is_empty() || self.scenario.is_some()
     }
 
     /// The model the variant runs: `base` with the variant's constants set.

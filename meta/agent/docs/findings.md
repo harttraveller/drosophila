@@ -296,7 +296,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 2026-11-14 (`fidelity.md`, section 19).
 
 - **Seen:** a walking brain alone fires 11.5 thousand spikes per second. The same fly in an arena fires 676 thousand, and its walking neuron BDN2 fires at 55 Hz where the drive alone gives 24.
-- **Why:** almost certainly the eyes. Image motion is injected as a current into every motion cell of both eyes, and the fly's own walking supplies the motion.
+- **Why:** the eyes. Image motion is injected as a current into every motion cell of both eyes, and the fly's own walking supplies the motion. With that injection at a tenth of its gain the network fires 114 thousand spikes per second and the walking neurons return to about the rate the drive alone gives.
 - **Might mean:** results in a world are results of a brain near half its ceiling, dominated by one sense. That would explain why sugar on the legs holds walking back in the bare brain and not at all in a world.
 - **Open question:** Q009.
 

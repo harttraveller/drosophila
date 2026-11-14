@@ -1,0 +1,41 @@
+{
+  "name": "which unpredicted neurons carry sugar from the legs",
+  "about": "Under settled, sugar on the legs does not reach the proboscis motor neuron, and giving every neuron with no transmitter prediction its excitation back restores it (fidelity.md, section 19). This gives it back to one cell type at a time, among those on a short strong path from the leg sugar cells to MN9.",
+  "experiment_file": "../experiments/sugar-on-the-legs.json",
+  "on": "sugar",
+  "measure": "MN9",
+  "candidates": {
+    "between": {
+      "from": {
+        "type": [
+          "LgLG3",
+          "LgLG4",
+          "LgAG2"
+        ]
+      },
+      "to": {
+        "type": [
+          "MN9"
+        ]
+      },
+      "hops": 5,
+      "min_contacts": 5,
+      "among": {
+        "transmitter": [
+          "unclear",
+          "absent"
+        ]
+      },
+      "limit": 60
+    }
+  },
+  "change": {
+    "signs": [
+      {
+        "where": "$candidate",
+        "sign": 1
+      }
+    ]
+  },
+  "seeds": 2
+}

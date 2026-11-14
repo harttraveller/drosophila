@@ -622,8 +622,8 @@ impl Bench<'_> {
             tick_ms,
         };
         let graph = variant.graph(self.file)?;
-        let mut fly =
-            Fly::<f32>::on_graph(self.file, graph, &variant.tag(), self.harness, options)?;
+        let harness = variant.harness(self.harness)?;
+        let mut fly = Fly::<f32>::on_graph(self.file, graph, &variant.tag(), &harness, options)?;
         variant.apply(&mut fly, self.file)?;
         Ok(fly)
     }
@@ -631,7 +631,38 @@ impl Bench<'_> {
     /// Runs an experiment: every arm over the same seeds, side by side on as
     /// many threads as the machine has.
     pub fn run(&self, experiment: &Experiment, keep: Keep) -> Result<Report, SimError> {
-        let arms = experiment.arms()?;
+        self.run_arms(experiment, keep, None)
+    }
+
+    /// As [`Bench::run`], for some of the arms only, by name. The others are
+    /// still what the named ones may extend.
+    pub fn run_arms(
+        &self,
+        experiment: &Experiment,
+        keep: Keep,
+        only: Option<&[String]>,
+    ) -> Result<Report, SimError> {
+        let mut arms = experiment.arms()?;
+        if let Some(only) = only {
+            if let Some(missing) = only
+                .iter()
+                .find(|name| !arms.iter().any(|arm| &arm.name == *name))
+            {
+                return Err(wrong(format!(
+                    "{}: no variant called {missing}",
+                    experiment.name
+                )));
+            }
+            arms.retain(|arm| only.contains(&arm.name));
+        }
+        if matches!(experiment.protocol, Protocol::Brain { .. })
+            && let Some(arm) = arms.iter().find(|arm| arm.needs_a_world())
+        {
+            return Err(wrong(format!(
+                "{}: variant {} changes a world, and the protocol has none",
+                experiment.name, arm.name
+            )));
+        }
         let layout = Layout::new();
         let groups: Vec<(String, Vec<u32>)> = experiment
             .read
@@ -652,57 +683,66 @@ impl Bench<'_> {
             })
             .collect::<Result<_, SimError>>()?;
 
-        // One fly per arm, made once and copied for each seed.
-        let mut templates = Vec::with_capacity(arms.len());
-        for arm in &arms {
-            let mut fly = self.fly(arm, experiment.tick_ms, 0)?;
-            let mut watched = Vec::with_capacity(groups.len());
-            for (name, rows) in &groups {
-                watched.push((name.clone(), fly.watch(rows)?, rows.len()));
+        // A few arms at a time, so that only a few graphs are held at once: an
+        // arm that changes signs or connections has a graph of its own. For
+        // each arm one fly is made and copied for every seed.
+        let threads = std::thread::available_parallelism().map_or(1, usize::from);
+        let together = (threads / (experiment.seeds.max(1) as usize)).clamp(1, 8);
+        let mut results = Vec::with_capacity(arms.len() * experiment.seeds as usize);
+        for (batch, chunk) in arms.chunks(together).enumerate() {
+            let first_arm = batch * together;
+            let mut templates = Vec::with_capacity(chunk.len());
+            for arm in chunk {
+                let mut fly = self.fly(arm, experiment.tick_ms, 0)?;
+                let mut watched = Vec::with_capacity(groups.len());
+                for (name, rows) in &groups {
+                    watched.push((name.clone(), fly.watch(rows)?, rows.len()));
+                }
+                templates.push((fly, watched));
             }
-            templates.push((fly, watched));
+            let jobs: Vec<(usize, u64)> = (first_arm..first_arm + chunk.len())
+                .flat_map(|arm| (0..experiment.seeds).map(move |seed| (arm, seed)))
+                .collect();
+            let ran = parallel(&jobs, |&(arm, seed)| -> Result<Run, SimError> {
+                let (template, watched) = &templates[arm - first_arm];
+                let mut fly = template.clone();
+                fly.reset(Some(seed))?;
+                arms[arm].apply(&mut fly, self.file)?;
+                let first = seed == 0;
+                let meter = Meter::new(&layout, watched, experiment.tick_ms, keep.traces && first);
+                match &experiment.protocol {
+                    Protocol::Brain {
+                        seconds,
+                        steps,
+                        window,
+                    } => {
+                        // What the arm holds on the senses is a step that lasts
+                        // the whole run.
+                        let mut all = vec![Step {
+                            from: 0.0,
+                            until: None,
+                            sensors: arms[arm].sensors.clone(),
+                            hold: Vec::new(),
+                        }];
+                        all.extend(steps.iter().cloned());
+                        self.brain(fly, meter, *seconds, &all, *window)
+                    }
+                    Protocol::World { scenario, .. } => {
+                        let scenario = scenario.as_deref().ok_or_else(|| {
+                            wrong(format!(
+                                "{}: the world protocol has no scenario",
+                                experiment.name
+                            ))
+                        })?;
+                        // The arm's own world: its patch, its things, and what
+                        // it holds on the senses, which a world lists as an input.
+                        let scenario = arms[arm].scenario(scenario)?;
+                        world(&scenario, fly, meter, seed, keep.recordings && first)
+                    }
+                }
+            });
+            results.extend(ran);
         }
-
-        let jobs: Vec<(usize, u64)> = (0..arms.len())
-            .flat_map(|arm| (0..experiment.seeds).map(move |seed| (arm, seed)))
-            .collect();
-        let results = parallel(&jobs, |&(arm, seed)| -> Result<Run, SimError> {
-            let (template, watched) = &templates[arm];
-            let mut fly = template.clone();
-            fly.reset(Some(seed))?;
-            arms[arm].apply(&mut fly, self.file)?;
-            let first = seed == 0;
-            let meter = Meter::new(&layout, watched, experiment.tick_ms, keep.traces && first);
-            match &experiment.protocol {
-                Protocol::Brain {
-                    seconds,
-                    steps,
-                    window,
-                } => {
-                    // What the arm holds on the senses is a step that lasts
-                    // the whole run.
-                    let mut all = vec![Step {
-                        from: 0.0,
-                        until: None,
-                        sensors: arms[arm].sensors.clone(),
-                        hold: Vec::new(),
-                    }];
-                    all.extend(steps.iter().cloned());
-                    self.brain(fly, meter, *seconds, &all, *window)
-                }
-                Protocol::World { scenario, .. } => {
-                    let mut scenario = scenario.as_deref().cloned().ok_or_else(|| {
-                        wrong(format!(
-                            "{}: the world protocol has no scenario",
-                            experiment.name
-                        ))
-                    })?;
-                    // In a world it is an input the run holds, and is listed.
-                    scenario.inputs.extend(arms[arm].sensors.clone());
-                    world(&scenario, fly, meter, seed, keep.recordings && first)
-                }
-            }
-        });
 
         let base_changes = Variant {
             extends: experiment.base.clone(),

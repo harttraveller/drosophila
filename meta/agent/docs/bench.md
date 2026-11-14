@@ -33,6 +33,9 @@ A variant says how one arm differs from the graph file and the published model. 
 | `hold` | A rate (events per second) or a current (mV) held on neurons for the whole run |
 | `gain` | Scales how strongly neurons respond to what reaches them |
 | `sensors` | A value held on a sense for the whole run, so that a stimulus can be an arm |
+| `harness` | Changes to the harness, in order: `remove` a channel's entries, `scale` the gain of a sense, `aim` a sense at other neurons, `add_sense`, `add_action` |
+| `things` | In a world: things put in, taken out or moved before the run starts |
+| `scenario` | In a world: anything else about the scenario, as a JSON merge patch over the scenario file. A list is replaced whole; `null` removes a key |
 | `extends` | Other variants, by name, to start from |
 
 - **Neurons are named by a selector** on the graph file's neuron table: `{"type": ["DNg103"]}`, `{"transmitter": ["unclear", "absent"]}`, `{"class": ["gustatory"], "entryNerve": ["ProLN"], "side": ["L"]}`. A selector that picks nothing is refused.
@@ -40,6 +43,7 @@ A variant says how one arm differs from the graph file and the published model. 
 - **A preset is a variant.** `settled` is four sign rules and a weight, stated as changes to the published graph (`crates/drosophila-core/presets/`). Made in memory it is the same graph, edge for edge, as the graph file built with that preset (`flybench preset settled --against <file>`).
 - **Run the bench on the published graph**, the one with every connection in it (`malecns-v1.0.superclass-shiu-min1.graph`), and name the preset in the experiment's `base`. A variant can then undo any part of a preset by giving a later rule.
 - **Variants that share a base can be combined**: `"extends": ["H2", "H3"]` takes the base once.
+- **An arm can change the fly, the harness or the world**, and the three combine. "The same arena without the sugar" is `{"things": [{"remove": "sugar"}]}`; "image motion at a tenth of its strength" is `{"harness": [{"scale": {"channel": "flow_yaw", "by": 0.1}}]}`; "tethered" is `{"scenario": {"tether": "fixed"}}`. An edit that matches nothing, or a key the scenario does not have, is refused.
 
 ## 3. An experiment
 
@@ -92,7 +96,7 @@ The experiments written so far are in `crates/drosophila-core/experiments/`.
 
 ## 5. A screen
 
-A screen takes one experiment and many cell types, silences each in turn (or drives each, with `activate`), and ranks them by how much one measure changes. `flybench screen <screen file>`.
+A screen takes one experiment and many candidates, makes the same change to each in turn, and ranks them by how much one measure moves. `flybench screen <screen file>`. The screens written so far are in `crates/drosophila-core/screens/`.
 
 ```json
 {
@@ -105,7 +109,15 @@ A screen takes one experiment and many cell types, silences each in turn (or dri
 }
 ```
 
-`candidates` is a list of types (`{"types": [...]}`) or everything on a short, strong path between two groups.
+| Field | |
+|---|---|
+| `candidates` | `{"types": [...]}`; or `{"where": <selector>}`, one candidate for each value the picked neurons have; or `{"between": ...}`, everything on a short, strong path between two groups, kept to `among` if given. Paths are looked for in the graph file's own graph, so a neuron the base has cut off can still be a candidate |
+| `by` | The column that makes a candidate. `type` unless given: `supertype`, `class`, `transmitter`, `side` |
+| `on` | The arm of the experiment each candidate starts from and is compared with. `intact` unless given |
+| `change` | What is done to each candidate: any variant, with `"$candidate"` where the candidate's selector goes. Silencing unless given. `{"signs": [{"where": "$candidate", "sign": 1}]}` gives each its excitation back |
+| `activate` | Short for a change that drives each candidate at a rate |
+
+Arms are run a few at a time, so a screen of hundreds of candidates that each need a graph of their own does not hold them all at once.
 
 ## 6. What a report holds
 

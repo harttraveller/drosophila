@@ -27,7 +27,7 @@ pub use experiment::{
     Trace,
 };
 pub use screen::{Candidates, Screen, ScreenReport, ScreenRow, between};
-pub use variant::{EdgeRule, Gain, Hold, SignRule, Variant};
+pub use variant::{EdgeRule, Gain, HarnessEdit, Hold, SignRule, Variant};
 
 /// Does a job for each item, on as many threads as the machine has, and returns
 /// the results in the order of the items.

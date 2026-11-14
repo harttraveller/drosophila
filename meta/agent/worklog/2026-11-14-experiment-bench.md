@@ -36,3 +36,13 @@
 ## Not done
 
 - `backlog.md`, "The bench: what the first version leaves out".
+
+## Later the same day: two gaps closed
+
+Asked for by the user before the photoreceptor path.
+
+- **An arm can change the harness** (`harness`: remove, scale, aim, add a sense, add an action) **and the world** (`things`, and `scenario` as a JSON merge patch).
+- **A screen makes any change** (`change`, with `"$candidate"`), from any arm (`on`), over candidates grouped by any column (`by`), listed, picked by a selector, or found on paths and kept to `among`.
+- **Arms run a few at a time**, so that a large screen does not hold a graph for every candidate.
+- Tests: three more in `tests/bench.rs` (9 in all).
+- Worked examples: `numb-legs-on-sugar` with a world arm and two harness arms; `screens/unpredicted-relays-of-leg-sugar.json`. Results in `fidelity.md`, section 19, last part.
