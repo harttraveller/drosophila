@@ -28,7 +28,7 @@ The first version has four deliverables:
 3. **A simulated fly in a simulated world**, written in Rust so it runs without Python or a window: a body that walks, flies, feeds and escapes; an environment with objects, food, odour, light and other flies; and replay that reproduces a run exactly.
 4. **A desktop app** (Tauri) that shows that simulation, lets you edit the world while it runs, and shows what the brain is doing.
 
-The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body), 9 (training), 10 (slow chemical modulation) and 11 (a library of published experiments to score the model against) are exploratory. Phases 8 to 10 follow the first version; phase 11 needs only phase 4 and can run beside the rest.
+The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body), 9 (training), 10 (slow chemical modulation) and 11 (a library of published experiments to score the model against) are exploratory. Phases 8 to 10 follow the first version; phase 11 needs only phase 4 and can run beside the rest. Phase 12 (a library of environments a user can change while they run) follows the world of phase 5 and the app of phase 6.
 
 Three things you should know before reading further:
 
@@ -235,6 +235,7 @@ Sizes are relative effort, not time.
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
 | 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | not started |
+| 12 | Environments | A library of varied environments, and things a user can put into them while they run: fruit, predators, other flies | 5; 6 for the app's side | L, open-ended | not started |
 
 ### Phase 0: foundations
 
@@ -487,6 +488,15 @@ Added 2026-11-14, after the review of this phase. Results are in `fidelity.md`, 
 
 All in Rust, with no window. The body and world parts can be built and tested against a scripted brain while phases 1 to 4 run.
 
+Order of work, agreed 2026-11-14. Four stages, each ending in something that runs:
+
+1. **One path** (rule 17), below.
+2. **The body**, against a scripted brain, with its physical checks.
+3. **The world**, scenarios and scores.
+4. **The gate**: the "done when" of this phase.
+
+The scenarios run on the `settled` preset with the walking drive. Under the published model the fly cannot walk and the brain runs away (`fidelity.md`, section 16), so nothing in a world could be shown with it. A better typing and model is later research (`meta/agent/questions/`, and phases 10 and 11). Two flaws of the harness were fixed before starting, because they would have shown as behaviour in the world: the turn command's rebound after a long turn, and the halting entry reading a neuron that does not stop walking.
+
 First, one path (rule 17). Before the body: `Fly`, its built-in senses and actions, warm-up, checkpoints, and recording and replay move into `drosophila-core` on top of the rig, and the Python `Fly` becomes bindings to that. Encoders and decoders written as Python functions stay possible for robots, as callbacks the Rust tick calls. The prototype's 40 checks must pass on the result.
 
 Body:
@@ -519,6 +529,21 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Look | `head` (yaw, pitch, roll), `antenna` (left, right) | - | Moves the gaze and the antennae |
 - **Internal state**: energy, spent by time, walking and flight, restored by feeding. Coupled to the brain only through a declared gain.
 - **Sensors, computed in Rust**: the eye by ray casting with motion, loom and small-target measurements; odour at two antenna points; taste at the legs and proboscis; touch; leg contact and load; airflow; rotation and gravity. Sensors that report the fly's own motion default to off or to a form with the self-generated part removed, because those loops ran away in several projects.
+- **Every sense is to be connected in the end.** The body computes and reports every sensor channel from the start, whether or not the harness uses it. A sense the harness leaves unconnected is not dropped: it is in the table below with what it waits on, and connecting it is planned work.
+
+| Sense the body reports | Connected in the literature harness | What full use waits on |
+|---|---|---|
+| Leg contact and load | Contact is connected and switched off in scenarios: as encoded it floods the brain | Q002: which leg sensors carry standing, and how to encode a steady state |
+| Leg joint angle and velocity, stepping phase | Femur velocity only | The same question for the joint sensors; then calibration against the walker. The loops through these ran away in reference projects |
+| Wing state (flying or not) | No | Q009: how a flight state should gate landing and the other flight commands |
+| Rotation, acceleration, gravity, airspeed | No | A gyroscope into the haltere cells produced a runaway spin in two reference projects; needs the self-generated part removed, and Q007 for the antennal cells |
+| Antennal wind and gravity | Yes, as one population | Q007: what each kind of cell does |
+| Taste on the legs; water and low salt on the proboscis | Sugar, bitter, water and high salt on the proboscis only | Q004 and Q017 on what the typed taste cells are |
+| Image motion other than yaw and pitch; loom direction; small targets | Yaw, pitch, loom size and growth, target size | Q008 for direction; a control experiment for each as it is added |
+| Vision from the photoreceptors | No: motion and loom are measured by the body | A model in which the eye works (`fidelity.md`, section 6; phase 10) |
+| Sound, temperature, humidity, harmful heat and damage, carbon dioxide | No | A source for which cells carry each; the experiment library of phase 11 |
+| Energy, water, crop, time of day | No | Slow modulation (phase 10): these act on state, not through fast connections |
+| The walking drive | Yes | A source of the urge inside the model, in place of a supplied one |
 
 World:
 
@@ -682,6 +707,32 @@ For the search: this score is a fitness that a strong wrong path cannot satisfy,
 There is no "done when". A first milestone: twenty experiments encoded with sources, the runner, and the score for both presets recorded in `fidelity.md`.
 
 What is not known yet: how many published experiments are stated precisely enough to encode. The literature work is shared with phase 10's survey.
+
+### Phase 12: environments
+
+Added 2026-11-14 at the user's request. Out of scope for phase 5, which builds one arena and the machinery; this phase is what makes the world varied. It matters for two reasons: people will want to play with it, and, more important, varied environments are varied experiments.
+
+Phase 5 already gives the pieces this needs: scenario files, objects that can be added, moved and removed at tick boundaries with every change recorded, food with taste and odour, a looming threat, other flies. Phase 6 gives the app's tools for placing things.
+
+Work:
+
+1. **An environment as data.** The scenario format of phase 5, extended to describe a whole place: surfaces and their orientation (floor, wall, ceiling, a leaf), light and its daily cycle, wind, temperature and humidity, and what is in it at the start.
+2. **A library of environments**, each a file:
+   - an empty arena, as the control for all the others;
+   - places a fly lives: a fruit bowl, a kitchen surface, a plant;
+   - places built for experiments, modelled on the apparatus real fly experiments use, so that a result in one can be set beside a published one: a choice chamber for two odours, an open field, a flight arena with a moving surround, a wind tunnel with an odour plume, a chamber for two flies.
+3. **Things to drop in while it runs**, each described as data: its shape, what it gives each sense (how it looks, its odour as a profile over glomeruli, its taste on contact, its heat), and how it behaves.
+   - Food: fruit at stages of ripeness, a drop of water, food that is bitter or harmful.
+   - Predators: something that stalks and strikes, something that swats. A predator is a scripted, seeded policy; what the fly sees of it is a small moving target and then a loom, which the body already measures.
+   - Other flies, of either sex.
+   - Sources: a light, a heat source, a fan, an odour.
+   - Obstacles and surfaces.
+4. **The same interaction everywhere.** Adding, moving and removing an object is one command with one meaning in the Rust crate, in Python and in the app, applied at a tick boundary and written to the recording, so that a session someone played with can be replayed exactly and used as an experiment.
+5. **Environments as assays.** Where an environment copies a published experiment, it carries that experiment's expected outcome and citation, and becomes an entry of the experiment library (phase 11). This is how a whole-animal result, and not only a firing rate, gets compared with the fly.
+
+What has to be looked up, not invented: which odours a ripe fruit gives off and which receptor neurons they excite; how real predators of flies approach; the dimensions and protocols of the apparatus copied. Each goes in `references.md`.
+
+There is no "done when". A first milestone: five environments, six things to drop in including one predator, each usable from the Rust crate and Python, and two assay environments with a published outcome to compare against.
 
 ---
 
