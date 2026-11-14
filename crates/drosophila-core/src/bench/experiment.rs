@@ -25,6 +25,7 @@
 
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use serde::{Deserialize, Serialize};
 
@@ -470,6 +471,18 @@ pub struct Keep {
     pub recordings: bool,
 }
 
+/// How far a run has got, read from another thread while it runs, and a way
+/// to stop it.
+#[derive(Debug, Default)]
+pub struct Watch {
+    /// The flies in the run (arms times seeds), and how many are done.
+    pub total: AtomicUsize,
+    pub done: AtomicUsize,
+    /// Set to stop: flies that have not started are not run, and the run ends
+    /// with an error.
+    pub cancel: AtomicBool,
+}
+
 /// A graph file and a harness to run experiments on.
 #[derive(Debug, Clone, Copy)]
 pub struct Bench<'a> {
@@ -478,15 +491,15 @@ pub struct Bench<'a> {
 }
 
 /// One run's results.
-struct Run {
-    measures: BTreeMap<String, f64>,
-    trace: Option<Trace>,
-    recording: Option<WorldRecording>,
-    engineered: Vec<String>,
+pub(super) struct Run {
+    pub(super) measures: BTreeMap<String, f64>,
+    pub(super) trace: Option<Trace>,
+    pub(super) recording: Option<WorldRecording>,
+    pub(super) engineered: Vec<String>,
 }
 
 /// The readings taken each tick, added up.
-struct Meter {
+pub(super) struct Meter {
     layout: Layout,
     /// Per group read: its name, the number to ask the fly with, how many
     /// neurons it has.
@@ -503,7 +516,12 @@ struct Meter {
 }
 
 impl Meter {
-    fn new(layout: &Layout, groups: &[(String, usize, usize)], tick_ms: f64, trace: bool) -> Self {
+    pub(super) fn new(
+        layout: &Layout,
+        groups: &[(String, usize, usize)],
+        tick_ms: f64,
+        trace: bool,
+    ) -> Self {
         let actions: Vec<(String, bool)> = layout
             .channels()
             .iter()
@@ -536,7 +554,7 @@ impl Meter {
     /// Takes the readings of the tick a fly has just made. `counted` says
     /// whether the tick is inside the window the measures are taken over; the
     /// trace has every tick.
-    fn read(&mut self, fly: &Fly<f32>, acted: &[f64], counted: bool) {
+    pub(super) fn read(&mut self, fly: &Fly<f32>, acted: &[f64], counted: bool) {
         debug_assert_eq!(acted.len(), self.layout.actuator_count());
         let total = fly.brain().readout().total();
         // The count runs on from tick to tick unless something cleared it.
@@ -578,7 +596,7 @@ impl Meter {
         }
     }
 
-    fn finish(self) -> (BTreeMap<String, f64>, Option<Trace>) {
+    pub(super) fn finish(self) -> (BTreeMap<String, f64>, Option<Trace>) {
         let seconds = (self.ticks as f64 * self.tick_ms / 1000.0).max(f64::MIN_POSITIVE);
         let ticks = (self.ticks as f64).max(1.0);
         let mut measures = BTreeMap::new();
@@ -642,6 +660,18 @@ impl Bench<'_> {
         keep: Keep,
         only: Option<&[String]>,
     ) -> Result<Report, SimError> {
+        self.run_watched(experiment, keep, only, &Watch::default())
+    }
+
+    /// As [`Bench::run_arms`], telling `watch` how many flies there are and how
+    /// many are done, and stopping early if it is asked to.
+    pub fn run_watched(
+        &self,
+        experiment: &Experiment,
+        keep: Keep,
+        only: Option<&[String]>,
+        watch: &Watch,
+    ) -> Result<Report, SimError> {
         let mut arms = experiment.arms()?;
         if let Some(only) = only {
             if let Some(missing) = only
@@ -688,6 +718,10 @@ impl Bench<'_> {
         // each arm one fly is made and copied for every seed.
         let threads = std::thread::available_parallelism().map_or(1, usize::from);
         let together = (threads / (experiment.seeds.max(1) as usize)).clamp(1, 8);
+        watch
+            .total
+            .store(arms.len() * experiment.seeds as usize, Ordering::Relaxed);
+        watch.done.store(0, Ordering::Relaxed);
         let mut results = Vec::with_capacity(arms.len() * experiment.seeds as usize);
         for (batch, chunk) in arms.chunks(together).enumerate() {
             let first_arm = batch * together;
@@ -704,42 +738,50 @@ impl Bench<'_> {
                 .flat_map(|arm| (0..experiment.seeds).map(move |seed| (arm, seed)))
                 .collect();
             let ran = parallel(&jobs, |&(arm, seed)| -> Result<Run, SimError> {
-                let (template, watched) = &templates[arm - first_arm];
-                let mut fly = template.clone();
-                fly.reset(Some(seed))?;
-                arms[arm].apply(&mut fly, self.file)?;
-                let first = seed == 0;
-                let meter = Meter::new(&layout, watched, experiment.tick_ms, keep.traces && first);
-                match &experiment.protocol {
-                    Protocol::Brain {
-                        seconds,
-                        steps,
-                        window,
-                    } => {
-                        // What the arm holds on the senses is a step that lasts
-                        // the whole run.
-                        let mut all = vec![Step {
-                            from: 0.0,
-                            until: None,
-                            sensors: arms[arm].sensors.clone(),
-                            hold: Vec::new(),
-                        }];
-                        all.extend(steps.iter().cloned());
-                        self.brain(fly, meter, *seconds, &all, *window)
-                    }
-                    Protocol::World { scenario, .. } => {
-                        let scenario = scenario.as_deref().ok_or_else(|| {
-                            wrong(format!(
-                                "{}: the world protocol has no scenario",
-                                experiment.name
-                            ))
-                        })?;
-                        // The arm's own world: its patch, its things, and what
-                        // it holds on the senses, which a world lists as an input.
-                        let scenario = arms[arm].scenario(scenario)?;
-                        world(&scenario, fly, meter, seed, keep.recordings && first)
-                    }
+                if watch.cancel.load(Ordering::Relaxed) {
+                    return Err(wrong(format!("{}: cancelled", experiment.name)));
                 }
+                let result = (|| -> Result<Run, SimError> {
+                    let (template, watched) = &templates[arm - first_arm];
+                    let mut fly = template.clone();
+                    fly.reset(Some(seed))?;
+                    arms[arm].apply(&mut fly, self.file)?;
+                    let first = seed == 0;
+                    let meter =
+                        Meter::new(&layout, watched, experiment.tick_ms, keep.traces && first);
+                    match &experiment.protocol {
+                        Protocol::Brain {
+                            seconds,
+                            steps,
+                            window,
+                        } => {
+                            // What the arm holds on the senses is a step that lasts
+                            // the whole run.
+                            let mut all = vec![Step {
+                                from: 0.0,
+                                until: None,
+                                sensors: arms[arm].sensors.clone(),
+                                hold: Vec::new(),
+                            }];
+                            all.extend(steps.iter().cloned());
+                            self.brain(fly, meter, *seconds, &all, *window)
+                        }
+                        Protocol::World { scenario, .. } => {
+                            let scenario = scenario.as_deref().ok_or_else(|| {
+                                wrong(format!(
+                                    "{}: the world protocol has no scenario",
+                                    experiment.name
+                                ))
+                            })?;
+                            // The arm's own world: its patch, its things, and what
+                            // it holds on the senses, which a world lists as an input.
+                            let scenario = arms[arm].scenario(scenario)?;
+                            world(&scenario, fly, meter, seed, keep.recordings && first)
+                        }
+                    }
+                })();
+                watch.done.fetch_add(1, Ordering::Relaxed);
+                result
             });
             results.extend(ran);
         }
@@ -811,7 +853,7 @@ impl Bench<'_> {
     }
 
     /// One run of a `brain` protocol.
-    fn brain(
+    pub(super) fn brain(
         &self,
         mut fly: Fly<f32>,
         mut meter: Meter,

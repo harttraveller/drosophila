@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use common::{WORLD_HARNESS, harness_graph_file};
 use drosophila_core::bench::{
-    Bench, Experiment, Keep, Protocol, Relation, Screen, Variant, between,
+    Bench, Experiment, Keep, Protocol, Relation, Screen, Variant, Watch, between,
 };
 use drosophila_core::data::{GraphFile, Selector};
 use drosophila_core::harness::Harness;
@@ -688,4 +688,95 @@ fn an_arm_can_change_the_world() {
     ))
     .unwrap();
     assert!(lab.bench().run(&brain, Keep::default()).is_err());
+}
+
+#[test]
+fn one_fly_can_be_simulated_again_as_a_film_and_a_run_can_be_watched() {
+    let lab = lab();
+    let folder = tempfile::tempdir().unwrap();
+    std::fs::write(folder.path().join("drink.json"), DRINK).unwrap();
+    let path = folder.path().join("experiment.json");
+    std::fs::write(
+        &path,
+        r#"{
+          "name": "drink",
+          "variants": [{"name": "no relay", "silence": [{"type": ["DNa02"], "side": ["L"]}]}],
+          "protocol": {"world": {"scenario_file": "drink.json"}},
+          "read": {"motor": {"type": ["MN9"]}},
+          "seeds": 2
+        }"#,
+    )
+    .unwrap();
+    let experiment = Experiment::from_file(&path).unwrap();
+    let bench = lab.bench();
+
+    // Watched: every fly counted, and the same report.
+    let watch = Watch::default();
+    let report = bench
+        .run_watched(&experiment, Keep::default(), None, &watch)
+        .unwrap();
+    let count =
+        |value: &std::sync::atomic::AtomicUsize| value.load(std::sync::atomic::Ordering::Relaxed);
+    assert_eq!((count(&watch.total), count(&watch.done)), (4, 4));
+    // Asked to stop before it starts: no fly runs.
+    let stopped = Watch::default();
+    stopped
+        .cancel
+        .store(true, std::sync::atomic::Ordering::Relaxed);
+    assert!(
+        bench
+            .run_watched(&experiment, Keep::default(), None, &stopped)
+            .is_err()
+    );
+    assert_eq!(count(&stopped.done), 0);
+
+    // The film of a fly is the run the report counted, tick for tick.
+    for seed in 0..2 {
+        let film = bench.film(&experiment, "intact", seed).unwrap();
+        let run = &report.arm("intact").unwrap().runs[seed as usize];
+        assert_eq!(film.measures["ingested"], run["ingested"]);
+        assert_eq!(film.measures["motor"], run["motor"]);
+        assert_eq!(
+            (film.frames.len(), film.tick_ms, film.seconds),
+            (500, 20.0, 10.0)
+        );
+        assert_eq!(film.trace.series["motor"].len(), 500);
+        // The drop is in the world from the tick it appears to the tick it is
+        // taken away, and the film says when.
+        assert_eq!(film.things.len(), 1);
+        assert_eq!(film.things[0].name, "drop");
+        assert!(film.frames[10].things.is_empty() && film.frames[100].things.len() == 1);
+        assert!(film.frames[400].things.is_empty());
+        let marks: Vec<(u64, &str)> = film
+            .marks
+            .iter()
+            .map(|mark| (mark.tick, mark.label.as_str()))
+            .collect();
+        assert!(
+            marks.contains(&(50, "drop appears")) && marks.contains(&(300, "drop is taken away"))
+        );
+        assert!(marks.iter().any(|&(_, label)| label == "first intake"));
+        // The body is where the tether holds it, with its proboscis out while
+        // it drinks.
+        assert_eq!(film.frames[0].flies.len(), 1);
+        assert!(film.frames[120].flies[0].proboscis > 0.5 && !film.frames[120].flies[0].airborne);
+        assert!(film.scenario.is_some() && film.changes.is_empty());
+        assert!(film.engineered.iter().any(|line| line.contains("tethered")));
+        assert!(film.to_json().contains("\"arm\":\"intact\""));
+    }
+    let cut = bench.film(&experiment, "no relay", 0).unwrap();
+    assert_eq!(cut.measures["ingested"], 0.0);
+    assert_eq!(cut.changes.len(), 1);
+    assert!(bench.film(&experiment, "nobody", 0).is_err());
+
+    // The brain alone has no world to film: the readings, and no frames.
+    let brain = Experiment::from_json(SUGAR).unwrap();
+    let film = bench.film(&brain, "weak", 1).unwrap();
+    assert!(film.frames.is_empty() && film.scenario.is_none());
+    assert_eq!(film.trace.series["motor"].len(), 50);
+    let report = bench.run(&brain, Keep::default()).unwrap();
+    assert_eq!(
+        film.measures["motor"],
+        report.arm("weak").unwrap().runs[1]["motor"]
+    );
 }

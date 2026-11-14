@@ -17,6 +17,7 @@
 //! a recording, so that the arms can be played back side by side.
 
 mod experiment;
+mod film;
 mod screen;
 mod variant;
 
@@ -24,8 +25,9 @@ use std::sync::Mutex;
 
 pub use experiment::{
     Arm, Bench, Expectation, Experiment, Keep, Outcome, Protocol, Relation, Report, Step, Summary,
-    Trace,
+    Trace, Watch,
 };
+pub use film::{Film, Frame, Mark, Pose};
 pub use screen::{Candidates, Screen, ScreenReport, ScreenRow, between};
 pub use variant::{EdgeRule, Gain, HarnessEdit, Hold, SignRule, Variant};
 
