@@ -4,7 +4,10 @@ The MaleCNS set has, among others: a neuron without superclass, edges to and
 from dropped neurons, a self-connection, a neuron with no transmitter row, a
 transmitter row with a missing value, an `unclear` transmitter, sides taken
 from `somaSide` and from `rootSide`, a typed sensory unit of two neurons and an
-untyped sensory neuron. Neither set is stored in identifier order.
+untyped sensory neuron, and two dopamine neurons of different cell types, so
+that a `by_type` entry can give one transmitter two effects. Neuron 70 has an
+edge for each of the first three edge rules to remove. Neither set is stored
+in identifier order.
 """
 
 import hashlib
@@ -110,6 +113,7 @@ def _annotations() -> list[Row]:
         _annotation(31, type="AN1", superclass="ascending_neuron", fruDsx="fru"),
         _annotation(40, type="KC", superclass="cb_intrinsic", somaSide="R", status="Unimportant"),
         _annotation(60, type="OA1", superclass="cb_intrinsic", somaSide="L", statusLabel=None),
+        _annotation(70, type="PPL1", superclass="cb_intrinsic", somaSide="R"),
         # Neurons without superclass.
         _annotation(50, type="X1", somaSide="R"),
         _annotation(51, status=None, statusLabel=None),
@@ -130,6 +134,7 @@ def _transmitters() -> list[tuple[int, str | None]]:
         (41, None),
         (50, "serotonin"),
         (60, "octopamine"),
+        (70, "dopamine"),
         (7, "gaba"),
     ]
 
@@ -154,6 +159,11 @@ def _weights() -> list[tuple[int, int, int]]:
         (20, 60, 1),
         (30, 10, 1),
         (10, 30, 300),
+        (40, 70, 6),
+        (70, 10, 4),
+        (70, 70, 2),  # A self-connection.
+        (70, 50, 3),  # To a neuron without superclass.
+        (70, 30, 1),
     ]
 
 

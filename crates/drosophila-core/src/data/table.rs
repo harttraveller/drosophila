@@ -6,7 +6,7 @@ use std::io::Cursor;
 use std::path::Path;
 use std::sync::OnceLock;
 
-use arrow_array::{Array, RecordBatch, StringArray};
+use arrow_array::{Array, Int64Array, ListArray, RecordBatch, StringArray};
 use arrow_ipc::reader::StreamReader;
 use arrow_ipc::writer::StreamWriter;
 use arrow_schema::DataType;
@@ -131,6 +131,57 @@ impl Table {
     /// A text column by name. Fails if there is no such column or it is not text.
     pub fn strings(&self, name: &str) -> Result<&StringArray, DataError> {
         self.text_column(name).map(|(_, column)| column)
+    }
+
+    /// A column of points in space by name: three whole numbers per row, or `None`
+    /// where the row has no value. MaleCNS stores positions this way, as voxel
+    /// coordinates (`somaLocation` is where a neuron's cell body is).
+    ///
+    /// Fails if there is no such column, if it is not a list of 64-bit integers, or
+    /// if a row that has a value does not have exactly three numbers.
+    pub fn points(&self, name: &str) -> Result<Vec<Option<[i64; 3]>>, DataError> {
+        let index = self.batch.schema().index_of(name).map_err(|_| {
+            DataError::Selector(format!(
+                "no column '{name}'; the table has: {}",
+                self.column_names().join(", ")
+            ))
+        })?;
+        let column = self.batch.column(index);
+        let not_points = || {
+            DataError::Selector(format!(
+                "column '{name}' holds {}, not lists of 64-bit integers",
+                column.data_type()
+            ))
+        };
+        let lists = column
+            .as_any()
+            .downcast_ref::<ListArray>()
+            .ok_or_else(not_points)?;
+        let values = lists
+            .values()
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .ok_or_else(not_points)?;
+        let offsets = lists.value_offsets();
+        (0..lists.len())
+            .map(|row| {
+                if lists.is_null(row) {
+                    return Ok(None);
+                }
+                let (start, end) = (offsets[row] as usize, offsets[row + 1] as usize);
+                let complete = end - start == 3 && (start..end).all(|at| values.is_valid(at));
+                if !complete {
+                    return Err(DataError::Selector(format!(
+                        "column '{name}', row {row}: a point needs exactly three numbers"
+                    )));
+                }
+                Ok(Some([
+                    values.value(start),
+                    values.value(start + 1),
+                    values.value(start + 2),
+                ]))
+            })
+            .collect()
     }
 
     fn text_column(&self, name: &str) -> Result<(usize, &StringArray), DataError> {
@@ -276,6 +327,36 @@ mod tests {
                 .map(|&(column, values)| (column, values.to_vec())),
         );
         table.select(&selector)
+    }
+
+    #[test]
+    fn reads_a_column_of_points() {
+        use arrow_array::types::Int64Type;
+        let lists = |rows: Vec<Option<Vec<Option<i64>>>>| -> ArrayRef {
+            Arc::new(ListArray::from_iter_primitive::<Int64Type, _, _>(rows))
+        };
+        let table = |column: ArrayRef| {
+            let id: ArrayRef = Arc::new(Int64Array::from(vec![1, 2, 3]));
+            Table::new(RecordBatch::try_from_iter([("id", id), ("at", column)]).unwrap())
+        };
+        let good = table(lists(vec![
+            Some(vec![Some(10), Some(-20), Some(30)]),
+            None,
+            Some(vec![Some(1), Some(2), Some(3)]),
+        ]));
+        assert_eq!(
+            good.points("at").unwrap(),
+            [Some([10, -20, 30]), None, Some([1, 2, 3])]
+        );
+
+        let message =
+            |result: Result<Vec<Option<[i64; 3]>>, DataError>| result.unwrap_err().to_string();
+        assert!(message(good.points("nowhere")).contains("no column 'nowhere'"));
+        assert!(message(good.points("id")).contains("not lists of 64-bit integers"));
+        let short = table(lists(vec![Some(vec![Some(1), Some(2)]), None, None]));
+        assert!(message(short.points("at")).contains("row 0: a point needs exactly three"));
+        let holed = table(lists(vec![None, Some(vec![Some(1), None, Some(3)]), None]));
+        assert!(message(holed.points("at")).contains("row 1"));
     }
 
     #[test]

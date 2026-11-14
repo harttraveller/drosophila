@@ -16,3 +16,13 @@ type ConnectomeName = Literal["malecns-v1.0", "flywire-v783", "flywire-v630"]
 
 type SignPolicyName = Literal["shiu", "cautious"]
 """A built-in rule for the sign of each neuron's outgoing connections."""
+
+type KernelName = Literal["lazy", "dense"]
+"""An implementation of the simulation step: `lazy` skips neurons that cannot fire, `dense`
+updates every neuron every step and is the reference."""
+
+type Precision = Literal["f32", "f64"]
+"""The floating-point width a fly's state is held in."""
+
+type StimulusName = Literal["random", "sugar", "bitter", "water", "light", "smell", "loom"]
+"""What `drosophila test` drives: random sensory neurons, or a named group of them."""

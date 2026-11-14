@@ -113,7 +113,9 @@ def derive_neurons(policy: Policy, annotations: Path, transmitters: Path) -> Neu
 
     soma = carried.text("somaSide")
     root = carried.text("rootSide")
-    effect = [signs.of(name, nt) for name, nt in zip(cell_type, transmitter, strict=True)]
+    effect: list[Effect] = [
+        signs.of(name, nt) for name, nt in zip(cell_type, transmitter, strict=True)
+    ]
     return Neurons(
         body_ids=body_ids,
         source_rows=table.rows,

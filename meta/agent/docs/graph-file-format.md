@@ -88,7 +88,7 @@ Graph rules:
 
 - Neurons are in ascending order of identifier, so `body_ids` is strictly ascending. Row `i` of the graph, of `body_ids` and of the neuron table is the same neuron.
 - In each edge set, edges are grouped by source neuron. Within a source neuron the targets are strictly ascending, so an ordered pair of neurons has at most one edge.
-- No count is zero. A modulatory count is between 1 and 32,767.
+- No count is zero, and none exceeds 32,767 in magnitude: a fast count is between -32,767 and 32,767, a modulatory count between 1 and 32,767.
 - `row_ptr[0]` is 0 and `row_ptr[N]` is `E`. `mod_row_ptr[0]` is 0 and `mod_row_ptr[N]` is `M`.
 
 The two tables are in the Arrow IPC streaming format, uncompressed: a schema message, one record batch, then the end-of-stream marker. Text columns are Arrow `string` (32-bit offsets). Two things are not part of the format, and a reader must not depend on them: whether a field is marked as allowing missing values, and schema metadata.
@@ -113,7 +113,7 @@ A loader must refuse the file unless all of these hold:
 6. The neuron table has `N` rows and its `bodyId` column equals `body_ids`.
 7. For every neuron, `effect` is one of the four names and agrees with `sign` as in the table of section 2. Its fast edges, if it has any, all have the sign of `sign`, so a neuron with sign 0 has none. It has modulatory edges only if its `effect` is `modulatory`.
 8. Every unit's selector, resolved against the neuron table, matches exactly the unit's `count` (section 7).
-9. The manifest parses and its edge account balances (section 8). Its kept neuron, edge and contact totals equal those of the fast edges, and its modulatory edge and contact totals equal those of the modulatory edges.
+9. The manifest parses and its edge account balances (section 8). `neurons.kept` equals `N`. `edges.kept` equals the number of fast edges (`E`) and the contacts they carry (the sum of the magnitudes of `counts`). `edges.modulatory` equals the number of modulatory edges (`M`) and the sum of `mod_counts`.
 
 ## 4. Build policy
 
@@ -165,7 +165,7 @@ Edge rules are applied in this order, and an edge is counted under the first rul
 1. `endpoint_not_kept`: the source or the target is not a kept neuron.
 2. `self_connection`: source equals target and `self_connections` is false.
 3. `below_min_contacts`: the contact count is below `min_contacts`.
-4. `zero_sign`: the source neuron's effect is `none`.
+4. `zero_sign`: the source neuron's effect is `none`. (The rule keeps its version 1 name, from when it tested for a sign of 0.)
 
 An edge that passes all four rules is a fast edge if its source neuron's effect is `excitatory` or `inhibitory`, and a modulatory edge if it is `modulatory`. Rules 1 to 3 apply to both sets in the same way.
 
@@ -190,7 +190,7 @@ Steps:
 
 1. Keep the annotation rows the neuron rule selects, in ascending `bodyId` order.
 2. A neuron's transmitter is the `consensus_nt` of the row of the transmitter table whose `body` equals its `bodyId`. If there is no such row or the value is missing, the transmitter is `absent`. The build fails if any row of the table, for a kept neuron or not, has a value other than the seven transmitter names and `unclear`, or if a kept neuron has two rows.
-3. Compute each neuron's sign from the policy. A `by_type` entry that matches no kept neuron fails the build.
+3. Compute each neuron's effect from the policy (section 4). A `by_type` entry that matches no kept neuron fails the build.
 4. Read the weights. Each row is one ordered pair with `weight` contacts. Apply the edge rules.
 
 The build also fails if `bodyId` or `body` has a missing value, or if two kept annotation rows have the same `bodyId`.
@@ -259,11 +259,13 @@ Rows are sorted by (`role`, `type`, `side`), comparing text by byte value.
 
 A **selector** is a JSON object from column name to a list of values, with the column names in alphabetical order: `{"role":["sensory"],"side":["L"],"type":["LB3c"]}`. A row of the neuron table matches when, for every column named, its value is one of those listed. A missing value never matches. Only text columns can be named.
 
+The neuron column `effect` is not summarised: it follows from the policy and the transmitter, and a selector can name it directly.
+
 A unit table for a dataset without a `role` column has no rows and only the first six columns.
 
 ## 8. Manifest
 
-The manifest is a JSON object. Fields, in order:
+The manifest is a JSON object. The order of fields is part of the format, at the top level and inside every nested object: it is the order in which this section and section 4 list them, and the order of the examples. Fields, in order:
 
 | Field | Value |
 |---|---|

@@ -231,6 +231,12 @@ fn refuses_valid_hashes_over_an_invalid_graph() {
     let message = refused(&good, "counts", |bytes| bytes[..2].fill(0));
     assert!(message.contains("contact count of zero"), "{message}");
 
+    // -32,768 fits the file's type but is one more than a count may be.
+    let message = refused(&good, "counts", |bytes| {
+        bytes[..2].copy_from_slice(&i16::MIN.to_le_bytes());
+    });
+    assert!(message.contains("more than 32,767 contacts"), "{message}");
+
     let message = refused(&good, "row_ptr", |bytes| bytes[4] = 9);
     assert!(message.contains("row pointer"), "{message}");
 

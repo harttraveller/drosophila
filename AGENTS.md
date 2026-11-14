@@ -40,3 +40,7 @@ When you want to write docs, markdown write ups, etc, add them to meta/agent/doc
 `uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust` or `uv run check python` runs one half. The tool lives in `tools/check/`.
 
 `uv run verify-graph <graph file> --sources ~/.drosophila` re-derives a built graph file from its source tables through code that shares nothing with the builder (`tools/verify/`, written from `meta/agent/docs/graph-file-format.md` alone). Run it after any change to the builder in `crates/drosophila-core/src/data/`, and keep it independent: do not copy builder logic into it.
+
+`uv run generate-golden --check` re-runs the kernel's golden files through Brian2 and compares them with the stored ones in `crates/drosophila-core/tests/golden/` (`tools/golden/`). Run it after changing a case there. The golden files are evidence from another simulator: never edit one by hand, and never change one to make a kernel test pass.
+
+`cargo run --release -p drosophila-core --example bench_kernel -- <graph file>` prints the kernel benchmark tables recorded in `meta/agent/docs/benchmarks.md`. Run it after any change to the step in `crates/drosophila-core/src/kernel/`, and compare result hashes as well as times.

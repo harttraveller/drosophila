@@ -1,6 +1,6 @@
 # The brain graph and its sign policy, explained
 
-Date: 2026-11-13. A question-and-answer introduction for someone who knows roughly how an artificial neural network works and is new to this project. It follows a conversation in which these questions were asked in this order. The exact rules are in `graph-file-format.md`.
+Date: 2026-11-13, updated the same day for version 2 of the graph file, which keeps the connections of modulatory neurons. A question-and-answer introduction for someone who knows roughly how an artificial neural network works and is new to this project. It follows a conversation in which these questions were asked in this order. The exact rules are in `graph-file-format.md`.
 
 ## What does `drosophila data build` produce?
 
@@ -42,11 +42,12 @@ Changing the policy means building again, which takes about 4 seconds. The two g
 
 ## What is a sign policy, exactly? Is it a set of weights per transmitter?
 
-No, only signs. A policy is a table with one entry per transmitter, and each entry is one of three values:
+No, only effects. A policy is a table with one entry per transmitter, and each entry is one of four values:
 
 - **+1**: connections from these neurons excite their targets.
 - **-1**: they inhibit their targets.
-- **0**: they have no fast effect. Their connections are left out of the graph.
+- **modulatory**: they act slowly on how strongly the target responds. Their connections are kept in the file as a second set of edges, apart from the graph the model runs on. The file records where they go and with how many contacts, not what they do.
+- **0**: nothing is claimed. Their connections are left out of the file.
 
 The strength of a connection still comes from its contact count. One constant in the neuron model turns a contact into a change in voltage (0.275 millivolts per contact in the published model).
 
@@ -60,29 +61,29 @@ The strength of a connection still comes from its contact count. One constant in
 | GABA | -1 | -1 | 22,069 | 4,925,557 |
 | Glutamate | -1 | -1 | 29,302 | 4,798,718 |
 | Histamine | +1 | -1 | 7,891 | 89,723 |
-| Dopamine | +1 | 0 | 392 | 241,694 |
-| Serotonin | +1 | 0 | 48 | 45,328 |
-| Octopamine | +1 | 0 | 101 | 148,519 |
+| Dopamine | +1 | modulatory | 392 | 241,694 |
+| Serotonin | +1 | modulatory | 48 | 45,328 |
+| Octopamine | +1 | modulatory | 101 | 148,519 |
 | No usable prediction | +1 | 0 | 3,177 | 588,262 |
 
 The two agree on 93% of neurons. They differ on three groups:
 
 - **Histamine.** The FlyWire data the paper used had no histamine class, so "every other neuron excites" makes it excitatory by default. In the fly it is inhibitory, and it is mainly the transmitter of the photoreceptors. `cautious` makes those 89,723 connections inhibitory.
-- **Dopamine, serotonin and octopamine.** These are modulators (next question). `shiu` treats them as fast excitation. `cautious` gives them no effect.
+- **Dopamine, serotonin and octopamine.** These are modulators (next question). `shiu` treats them as fast excitation. `cautious` gives them no fast effect and keeps their connections as modulatory edges.
 - **Neurons with no usable prediction.** `shiu` assumes they excite. `cautious` makes no claim and leaves their outputs out.
 
-Under `cautious` the zeros remove about 1.02 million connections, 4% of the graph.
+Under `cautious` about 1.02 million connections, 4% of the total, are not in the graph the model runs on: 435,541 are kept as modulatory edges and 588,262 are left out.
 
-## Why does `cautious` use 0 for dopamine and the other modulators?
+## Why does `cautious` give dopamine and the other modulators no fast effect?
 
-Because the model has no way to represent what they do, and 0 is the less harmful of two wrong answers.
+Because the model has no way yet to represent what they do, and no fast effect is the less harmful of two wrong answers.
 
 In this model a connection can do one thing: push the target neuron's voltage up or down within a few milliseconds. Dopamine, serotonin and octopamine mostly do something else. They change how strongly other neurons respond, over seconds, through slower receptors.
 
 So there are two approximations to choose from:
 
 - **+1** treats a dopamine neuron as an ordinary fast excitatory neuron. That adds drive the fly does not have.
-- **0** leaves the effect out. The neuron still receives input and fires, but its output goes nowhere.
+- **No fast effect** leaves it out. The neuron still receives input and fires, but its output moves no voltage. The connections stay on record as modulatory edges for a later mechanism to use.
 
 Other projects that run this model on the same connectome report that the choice matters:
 
@@ -91,6 +92,8 @@ Other projects that run this model on the same connectome report that the choice
 - Setting the modulators to zero changed the resting rate of a steering neuron sixfold (`closed-loop-fly`).
 
 These are those projects' own figures, collected in `reference-review.md` section 3.5. We have not reproduced them.
+
+Our own first measurement points the same way. Driving the 34 sugar neurons of MaleCNS at 150 events per second gives 1.2 million spikes per second across the brain under `shiu` and 53 thousand under `cautious` (`benchmarks.md`, phase 2). Which of the two is closer to a fly is for phase 3 to establish.
 
 ## Are the signs for the other transmitters certain?
 
@@ -134,10 +137,10 @@ The neurons with no usable transmitter prediction are a different case. There th
 
 Not as fast connections. The project's aim is the most accurate simulation the data and the published literature allow, so the plan handles this in two steps.
 
-**Now (plan rule 16, built with the kernel in phase 2).** Two places are kept ready before any mechanism exists:
+**Now (plan rule 16, built 2026-11-13).** Two places are ready before any mechanism exists:
 
-- The graph file keeps the connections of modulatory neurons as a separate set, instead of discarding them when their fast sign is 0.
-- Every neuron has a gain that something outside the fast network can drive. With nothing driving it, results are identical to the published model.
+- The graph file keeps the connections of modulatory neurons as a separate set, instead of discarding them.
+- Every neuron of every fly has a gain: a factor on the input it receives from other neurons, which something outside the fast network can set. With every gain at 1, results are identical to the published model, bit for bit.
 
 **Later (plan phase 10).** A survey of the published literature comes first: for each modulatory system, which receptors its targets carry, the direction, strength and time course of the effect, and the behaviour it changes. Mechanisms are then added one system at a time, starting where the evidence is strongest.
 

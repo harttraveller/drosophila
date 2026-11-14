@@ -16,9 +16,11 @@ from .arrow_out import ArrowKind, Cell, Col, Compression, stream_bytes
 from .fly_sources import FlyData, MaleData, SourceFile
 
 type J = bool | int | float | str | list[J] | dict[str, J] | None
+# An effect as a sign policy writes it: 1, -1, 0 or the text `modulatory`.
+type EffectValue = int | str
 
 MAGIC = b"DROSGRPH"
-TAGS = ("row_ptr", "targets", "counts", "body_ids", "neurons", "units", "manifest")
+VERSION = 2
 
 TRANSMITTERS = (
     "acetylcholine",
@@ -29,8 +31,19 @@ TRANSMITTERS = (
     "serotonin",
     "octopamine",
 )
-SHIU = (1, -1, -1, 1, 1, 1, 1, 1)
-CAUTIOUS = (1, -1, -1, -1, 0, 0, 0, 0)
+SHIU: tuple[EffectValue, ...] = (1, -1, -1, 1, 1, 1, 1, 1)
+CAUTIOUS: tuple[EffectValue, ...] = (1, -1, -1, -1, "modulatory", "modulatory", "modulatory", 0)
+
+# The name of each effect, and the sign a neuron with that effect has.
+EFFECT_NAMES: dict[EffectValue, str] = {
+    1: "excitatory",
+    -1: "inhibitory",
+    "modulatory": "modulatory",
+    0: "none",
+}
+SIGNS = {"excitatory": 1, "inhibitory": -1, "modulatory": 0, "none": 0}
+# The order of the sign groups of one transmitter.
+GROUP_EFFECTS = ("inhibitory", "none", "modulatory", "excitatory")
 
 ROLES = {
     "cb_sensory": "sensory",
@@ -71,9 +84,9 @@ class Policy:
     self_connections: bool = True
     sign_name: str = "shiu"
     """`published`, or the name of a transmitter sign policy."""
-    signs: tuple[int, ...] = SHIU
-    """Signs of the seven transmitters and of `unknown`."""
-    by_type: tuple[tuple[str, int], ...] = ()
+    signs: tuple[EffectValue, ...] = SHIU
+    """Effects of the seven transmitters and of `unknown`."""
+    by_type: tuple[tuple[str, EffectValue], ...] = ()
 
     def json(self) -> dict[str, J]:
         sign: J = "published"
@@ -90,13 +103,14 @@ class Policy:
             "sign": sign,
         }
 
-    def sign_of(self, cell_type: str | None, transmitter: str) -> int:
-        for name, sign in self.by_type:
+    def effect_of(self, cell_type: str | None, transmitter: str) -> str:
+        """The name of the effect of a neuron with this cell type and transmitter."""
+        for name, effect in self.by_type:
             if name == cell_type:
-                return sign
+                return EFFECT_NAMES[effect]
         if transmitter in {"unclear", "absent"}:
-            return self.signs[7]
-        return self.signs[TRANSMITTERS.index(transmitter)]
+            return EFFECT_NAMES[self.signs[7]]
+        return EFFECT_NAMES[self.signs[TRANSMITTERS.index(transmitter)]]
 
 
 @dataclass
@@ -106,6 +120,9 @@ class Built:
     row_ptr: list[int]
     targets: list[int]
     counts: list[int]
+    mod_row_ptr: list[int]
+    mod_targets: list[int]
+    mod_counts: list[int]
     body_ids: list[int]
     neuron_table: list[Col]
     unit_table: list[Col]
@@ -119,6 +136,9 @@ class Built:
             ("row_ptr", struct.pack(f"<{len(self.row_ptr)}I", *self.row_ptr)),
             ("targets", struct.pack(f"<{len(self.targets)}I", *self.targets)),
             ("counts", struct.pack(f"<{len(self.counts)}h", *self.counts)),
+            ("mod_row_ptr", struct.pack(f"<{len(self.mod_row_ptr)}I", *self.mod_row_ptr)),
+            ("mod_targets", struct.pack(f"<{len(self.mod_targets)}I", *self.mod_targets)),
+            ("mod_counts", struct.pack(f"<{len(self.mod_counts)}H", *self.mod_counts)),
             ("body_ids", struct.pack(f"<{len(self.body_ids)}Q", *self.body_ids)),
             ("neurons", stream_bytes(self.neuron_table, self.compression, self.neuron_batches)),
             ("units", stream_bytes(self.unit_table)),
@@ -126,7 +146,11 @@ class Built:
         ]
 
     def to_bytes(self) -> bytes:
-        return assemble(self.sections(), len(self.body_ids), len(self.targets))
+        return self.pack(self.sections())
+
+    def pack(self, sections: list[tuple[str, bytes]]) -> bytes:
+        """A file of the given sections under a header with this graph's `N`, `E` and `M`."""
+        return assemble(sections, len(self.body_ids), len(self.targets), len(self.mod_targets))
 
     def column(self, table: str, name: str) -> list[Cell]:
         """A column of the neuron or unit table as a list that the caller may change."""
@@ -143,7 +167,13 @@ class Built:
         self.manifest["identity"] = identity(self.manifest)
 
 
-def assemble(sections: list[tuple[str, bytes]], neurons: int, edges: int) -> bytes:
+def assemble(
+    sections: list[tuple[str, bytes]],
+    neurons: int,
+    edges: int,
+    modulatory: int,
+    version: int = VERSION,
+) -> bytes:
     """Lay out a container: header, section table, header hash, aligned sections."""
     table_end = 64 + 64 * len(sections)
     position = table_end + 32
@@ -155,8 +185,8 @@ def assemble(sections: list[tuple[str, bytes]], neurons: int, edges: int) -> byt
         table += tag.encode("ascii").ljust(16, b"\0")
         table += struct.pack("<QQ", start, len(content)) + hashlib.sha256(content).digest()
         position = start + len(content)
-    header = MAGIC + struct.pack("<IIQQQ", 1, len(sections), neurons, edges, position)
-    header += b"\0" * 24 + table
+    header = MAGIC + struct.pack("<IIQQQ", version, len(sections), neurons, edges, position)
+    header += struct.pack("<Q", modulatory) + b"\0" * 16 + table
     return header + hashlib.sha256(header).digest() + body
 
 
@@ -178,7 +208,7 @@ def identity(manifest: dict[str, J], ascii_only: bool = False) -> str:
     assert isinstance(sources, list)
     pairs: list[J] = [[entry["role"], entry["sha256"]] for entry in map(node, sources)]
     described: dict[str, J] = {
-        "format_version": 1,
+        "format_version": VERSION,
         "dataset": manifest["dataset"],
         "sources": pairs,
         "policy": manifest["policy"],
@@ -221,7 +251,7 @@ def _manifest(
         for file in files
     ]
     manifest: dict[str, J] = {
-        "format_version": 1,
+        "format_version": VERSION,
         "dataset": dataset,
         "builder": "test writer 0",
         "identity": "",
@@ -250,28 +280,61 @@ class _Tally:
 
 
 @dataclass
+class _EdgeSet:
+    """The edges of one set by ordered pair, and the arrays the file stores them as."""
+
+    by_pair: dict[tuple[int, int], int]
+    neurons: int
+
+    @property
+    def pairs(self) -> list[tuple[int, int]]:
+        return sorted(self.by_pair)
+
+    @property
+    def row_ptr(self) -> list[int]:
+        row_ptr = [0] * (self.neurons + 1)
+        for start, _ in self.by_pair:
+            row_ptr[start + 1] += 1
+        for index in range(self.neurons):
+            row_ptr[index + 1] += row_ptr[index]
+        return row_ptr
+
+    @property
+    def targets(self) -> list[int]:
+        return [end for _, end in self.pairs]
+
+    @property
+    def counts(self) -> list[int]:
+        return [self.by_pair[pair] for pair in self.pairs]
+
+
+@dataclass
 class _EdgeResult:
-    row_ptr: list[int]
-    targets: list[int]
-    counts: list[int]
+    fast: _EdgeSet
+    modulatory: _EdgeSet
     account: dict[str, J]
     passing: list[_Tally]
-    """Per neuron: the edges leaving it that pass every rule except `zero_sign`."""
+    """Per neuron: the edges leaving it that pass rules 1 to 3, whatever set they go to."""
 
 
 def _apply_edge_rules(
-    rows: Sequence[tuple[int | None, int | None, int, int]],
+    rows: Sequence[tuple[int | None, int | None, int, str]],
     neurons: int,
     policy: Policy,
     rules: tuple[str, ...],
     strict: bool,
 ) -> _EdgeResult:
-    """Run rows of (source row, target row, contacts, sign) through the edge rules in order."""
+    """Run rows of (source row, target row, contacts, effect) through the edge rules in order.
+
+    The effect is that of the row's source neuron. What passes all four rules is
+    a fast edge with a signed count, or a modulatory edge with a plain one.
+    """
     source = _Tally()
     removed = {rule: _Tally() for rule in rules}
     passing = [_Tally() for _ in range(neurons)]
-    kept: dict[tuple[int, int], int] = {}
-    for start, end, contacts, sign in rows:
+    fast: dict[tuple[int, int], int] = {}
+    slow: dict[tuple[int, int], int] = {}
+    for start, end, contacts, effect in rows:
         assert not strict or contacts >= 1, "a row has fewer than 1 contact"
         source.add(contacts)
         if start is None or end is None:
@@ -283,30 +346,49 @@ def _apply_edge_rules(
         else:
             assert not strict or contacts <= 32767, "too many contacts"
             passing[start].add(contacts)
-            if sign == 0:
+            if effect == "none":
                 removed["zero_sign"].add(contacts)
+                continue
+            listed = (start, end) in fast or (start, end) in slow
+            assert not strict or not listed, "an ordered pair is listed twice"
+            if effect == "modulatory":
+                slow[start, end] = contacts
             else:
-                assert not strict or (start, end) not in kept, "an ordered pair is listed twice"
-                kept[start, end] = sign * contacts
-    pairs = sorted(kept)
-    row_ptr = [0] * (neurons + 1)
-    for start, _ in pairs:
-        row_ptr[start + 1] += 1
-    for index in range(neurons):
-        row_ptr[index + 1] += row_ptr[index]
-    counts = [kept[pair] for pair in pairs]
-    positive = [count for count in counts if count > 0]
-    negative = [-count for count in counts if count < 0]
-    listed: list[J] = [{"rule": rule, **removed[rule].json()} for rule in rules]
+                fast[start, end] = SIGNS[effect] * contacts
+    positive = [count for count in fast.values() if count > 0]
+    negative = [-count for count in fast.values() if count < 0]
+    listed_rules: list[J] = [{"rule": rule, **removed[rule].json()} for rule in rules]
     account: dict[str, J] = {
         "source": source.json(),
-        "removed": listed,
-        "kept": {"edges": len(counts), "contacts": sum(positive) + sum(negative)},
+        "removed": listed_rules,
+        "kept": {"edges": len(fast), "contacts": sum(positive) + sum(negative)},
         "excitatory": {"edges": len(positive), "contacts": sum(positive)},
         "inhibitory": {"edges": len(negative), "contacts": sum(negative)},
         "max_contacts": max([*positive, *negative], default=0),
+        "modulatory": {"edges": len(slow), "contacts": sum(slow.values())},
     }
-    return _EdgeResult(row_ptr, [end for _, end in pairs], counts, account, passing)
+    return _EdgeResult(_EdgeSet(fast, neurons), _EdgeSet(slow, neurons), account, passing)
+
+
+def _built(
+    edges: _EdgeResult,
+    ids: list[int],
+    neuron_table: list[Col],
+    unit_table: list[Col],
+    manifest: dict[str, J],
+) -> Built:
+    return Built(
+        row_ptr=edges.fast.row_ptr,
+        targets=edges.fast.targets,
+        counts=edges.fast.counts,
+        mod_row_ptr=edges.modulatory.row_ptr,
+        mod_targets=edges.modulatory.targets,
+        mod_counts=edges.modulatory.counts,
+        body_ids=ids,
+        neuron_table=neuron_table,
+        unit_table=unit_table,
+        manifest=manifest,
+    )
 
 
 def _side(soma: Cell, root: Cell) -> str:
@@ -340,12 +422,18 @@ def build_malecns(
     listed = dict(data.transmitters)
     transmitter = [listed.get(body) or "absent" for body in ids]
     types = [name if isinstance(name := row["type"], str) else None for row in kept]
-    sign = [policy.sign_of(name, nt) for name, nt in zip(types, transmitter, strict=True)]
+    effect = [policy.effect_of(name, nt) for name, nt in zip(types, transmitter, strict=True)]
+    sign = [SIGNS[name] for name in effect]
     side = [_side(row["somaSide"], row["rootSide"]) for row in kept]
     role = [ROLES.get(name) if isinstance(name := row["superclass"], str) else None for row in kept]
 
     rows = [
-        (row_of.get(pre), row_of.get(post), contacts, sign[row_of[pre]] if pre in row_of else 0)
+        (
+            row_of.get(pre),
+            row_of.get(post),
+            contacts,
+            effect[row_of[pre]] if pre in row_of else "none",
+        )
         for pre, post, contacts in data.weights
     ]
     rules = ("endpoint_not_kept", "self_connection", "below_min_contacts", "zero_sign")
@@ -361,6 +449,7 @@ def build_malecns(
         Col("role", "string", role),
         Col("transmitter", "string", transmitter),
         Col("sign", "int8", sign),
+        Col("effect", "string", effect),
     ]
 
     members: dict[tuple[bytes, bytes, bytes], list[int]] = {}
@@ -400,16 +489,17 @@ def build_malecns(
 
     sign_groups: list[J] = []
     for label in (*TRANSMITTERS, "unclear", "absent"):
-        for value in (-1, 0, 1):
+        for value in GROUP_EFFECTS:
             group = [
                 index
                 for index in range(len(ids))
-                if transmitter[index] == label and sign[index] == value
+                if transmitter[index] == label and effect[index] == value
             ]
             if group:
                 sign_groups.append({
                     "label": label,
-                    "sign": value,
+                    "sign": SIGNS[value],
+                    "effect": value,
                     "neurons": len(group),
                     "edges": sum(edges.passing[index].edges for index in group),
                     "contacts": sum(edges.passing[index].contacts for index in group),
@@ -434,9 +524,7 @@ def build_malecns(
         "kept": len(ids),
     }
     manifest = _manifest("malecns-test", files, policy, neurons, edges.account, sign_groups, roles)
-    return Built(
-        edges.row_ptr, edges.targets, edges.counts, ids, neuron_table, unit_table, manifest
-    )
+    return _built(edges, ids, neuron_table, unit_table, manifest)
 
 
 def build_flywire(
@@ -455,7 +543,7 @@ def build_flywire(
     sign = [sum(outgoing.get(row, set())) for row in range(len(ids))]
 
     rows = [
-        (row_of_index[pre], row_of_index[post], contacts, edge_sign)
+        (row_of_index[pre], row_of_index[post], contacts, EFFECT_NAMES[edge_sign])
         for pre, post, contacts, edge_sign in data.connectivity
     ]
     rules = ("self_connection", "below_min_contacts", "zero_sign")
@@ -465,6 +553,7 @@ def build_flywire(
         Col("bodyId", "int64", ids),
         Col("Completed", "bool", [completed[body] for body in ids]),
         Col("sign", "int8", sign),
+        Col("effect", "string", [EFFECT_NAMES[value] for value in sign]),
     ]
     unit_table = [
         Col(name, "uint32" if name == "count" else "string", [])
@@ -476,12 +565,11 @@ def build_flywire(
         sign_groups.append({
             "label": label,
             "sign": value,
+            "effect": EFFECT_NAMES[value],
             "neurons": len(group),
             "edges": sum(edges.passing[row].edges for row in group),
             "contacts": sum(edges.passing[row].contacts for row in group),
         })
     neurons: dict[str, J] = {"source_rows": len(ids), "removed": [], "kept": len(ids)}
     manifest = _manifest("flywire-test", files, policy, neurons, edges.account, sign_groups, [])
-    return Built(
-        edges.row_ptr, edges.targets, edges.counts, ids, neuron_table, unit_table, manifest
-    )
+    return _built(edges, ids, neuron_table, unit_table, manifest)

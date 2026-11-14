@@ -33,7 +33,7 @@ The first version is phases 0 to 7 (section 6). Each ends with something that ru
 Three things you should know before reading further:
 
 - **The spiking model produces reflexes, not a whole animal.** Across 48 reference projects, the real wiring beats a control only on short pathways: sugar to proboscis extension, a looming object to the escape neuron, visual rotation to turning, leg touch. Nothing in the model generates a walking rhythm, and wing motor neurons fire the same on the ground as in flight. So the simulated fly's gait and flight stabilisation have to be supplied by the body and labelled as engineered. Section 2 says which behaviours come from where.
-- **Speed is unproven.** No CPU kernel in the references runs MaleCNS in real time at the model's 0.1 ms step; the nearest reaches 0.2 to 0.66 times real time. A kernel at real time on your M2 Max looks plausible by arithmetic but has not been shown. The app is designed to run in slow motion if it has to. Phase 2 measures this before anything is built on top.
+- **Speed depends on how active the model is, and that is not settled.** Measured in phase 2 on your M2 Max at the model's 0.1 ms step: under the published sign rule MaleCNS runs away to over a million spikes per second from 34 driven neurons, and one fly then runs at 0.3 to 0.4 times real time. Under the `cautious` sign rule the same input gives 53 thousand spikes per second and one fly runs at 11 times real time, 12 flies at 71 fly-seconds per second. Phase 3 decides which activity is right. The app is designed to run in slow motion if it has to.
 - **The evolutionary search shapes the architecture now.** It needs hundreds of flies running at once with no Python and no window in the loop, and it needs the mapping from body to neurons to be a data file. That is why the simulation loop is in Rust and both Python and the app sit on top of it (section 4). The research also found direct evidence against the search's premise as stated; section 8 covers it and proposes cheap experiments that test the premise before much is spent on it.
 
 ---
@@ -156,7 +156,7 @@ Modules inside `drosophila-core`, lowest first. Each uses only the ones above it
 
 | File | Contents | Identified by |
 |---|---|---|
-| Graph file | Neurons, edges as signed contact counts, body IDs, the neuron table, the unit table and the build manifest, in one file (`graph-file-format.md`) | Identity: a hash of the source files and the build policy. The file also has a content hash |
+| Graph file | Neurons, fast edges as signed contact counts, modulatory edges as unsigned ones, body IDs, the neuron table, the unit table and the build manifest, in one file (`graph-file-format.md`) | Identity: a hash of the source files and the build policy. The file also has a content hash |
 | Unit table | Units with selectors, enforced counts, side, class, cross-dataset type links, dimorphism flags. Stored inside the graph file | The graph file it is in |
 | Channel list | Every sensor and actuator channel with shape, unit and range | Version number |
 | Harness | Sense and action entries, each with its provenance (literature, hand-set, evolved) | Content hash |
@@ -218,7 +218,7 @@ Sizes are relative effort, not time.
 |---|---|---|---|---|---|
 | 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | done 2026-11-13 |
 | 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | done 2026-11-13 |
-| 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | not started |
+| 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | done 2026-11-13 |
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | not started |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | not started |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | not started |
@@ -309,7 +309,7 @@ What was built (2026-11-13). The format and every build rule are specified in `g
 - **The loader reads the file into memory** and checks every hash and rule on each open (0.19 s for MaleCNS). The layout allows memory-mapping; nothing needs it yet.
 - **FlyWire v783 and v630** are built from Shiu's files as published. The FlyWire downloads are now opt-in (`drosophila data download --flywire`).
 - **The verifier** (`tools/verify/`, `uv run verify-graph`) was written by a separate agent from the specification alone. It re-derives the neurons, the graph arrays, every account and the unit table from the raw tables, and agrees exactly with the builder on nine graphs built from the real data: the three defaults, and six with other neuron rules, sign policies, thresholds and type overrides. On synthetic data the two also produce byte-identical graph arrays, in every run of `uv run check`.
-- To change in phase 2 (rule 16): a sign of 0 currently removes a neuron's outgoing connections from the file. For modulatory neurons they will be kept as a second edge set, so that phase 10 has them. The format specification and the verifier change with it.
+- Changed the same day, ahead of phase 2 (rule 16): the file format is now version 2. A policy gives each transmitter one of four effects: fast excitation, fast inhibition, modulatory, or none. The connections of modulatory neurons are kept as a second edge set with unsigned counts, and `cautious` uses it for dopamine, serotonin and octopamine (541 neurons, 435,541 connections). The verifier was updated from the specification alone by a separate agent and passes on nine graphs built from the real data, four of them with modulatory edges.
 - Not done: annotations for FlyWire neurons (the published files have none; phase 3 uses Shiu's identifier lists), and graph positions for drawing (the annotation table's `somaLocation` is carried through for phase 6).
 
 ### Phase 2: kernel
@@ -356,6 +356,38 @@ Targets on the M2 Max, one fly: at least 1.0 times real time under sparse drive,
 Done when: all tests pass and the benchmark table is in `meta/agent/docs/benchmarks.md`.
 
 If the targets are missed: the options, in order, are the lazy kernel's tuning, the 0.5 ms step if phase 3 allows it, a minimum-contact threshold on the graph, and a GPU backend brought into scope. The app works in slow motion in the meantime.
+
+What was built (2026-11-13). Speeds and memory are in `benchmarks.md`.
+
+- **The oracle** is `python/drosophila/oracle.py`: the model in NumPy, 64-bit, written to be read.
+- **Golden files** are in `crates/drosophila-core/tests/golden/`: eleven networks run in Brian2 2.11 by `tools/golden` (`uv run generate-golden`; `--check` regenerates and compares). The largest is 900 neurons of MaleCNS around the sugar neurons with all 55,455 edges between them.
+- **What Brian2 settled**, each read off a golden file by a test:
+  - Input to a frozen neuron is dropped, not held, for spikes and for external input alike.
+  - A spike reaches its targets 18 steps later. A neuron is frozen for 21 steps after it fires and is updated again on the 22nd.
+  - Input that reaches a neuron in the step it fires is erased by the reset.
+  - With input at every step, a neuron without a refractory period fires every 2nd step and one with it every 23rd.
+- **Agreement with Brian2**:
+  - The oracle and both 64-bit Rust kernels give Brian2's spikes at Brian2's steps on all eleven files, with voltages within a billionth of a millivolt.
+  - The dense 64-bit kernel equals the oracle bit for bit, on the golden files and on 60 random networks.
+  - The 32-bit kernels give the same number of spikes for every neuron on all of them. On the 900-neuron piece one spike of 3,368 lands on a neighbouring step; on every other file the spikes are identical.
+- **Two kernels behind one type** (`Fly`): `dense` updates every neuron every step and is the reference; `lazy` steps only neurons that could reach threshold and brings the rest up to date in closed form when input reaches them. Both are generic over 32-bit and 64-bit state, so phase 3 can compare the two widths directly.
+- **Determinism**: a fly's result depends on its seed and input only. Tests cover 1, 2 and 12 threads, any companions, any split into calls, checkpoint and restore, and readout on or off. Random numbers are a function of (seed, stream, neuron, step). `exp` is computed without the platform's library, so coefficients have the same bits everywhere. One run has its state hash written into a test.
+- **Per fly, without copying the graph**: silenced neurons, a weight overlay (rule 15), and a gain per neuron (rule 16). A fly whose overlay is empty or whose gains are all 1 has the same state hash as one that never used them.
+- **Readout**: counts per group, counts per neuron, and a spike log that stops the fly at a step boundary when full and loses nothing.
+- **`drosophila test <seconds>`** runs the real brain with a live terminal display, writes the spikes of the motor and descending neurons with the seed, and exits non-zero if the graph fails its checks or nothing fires. The display includes a 42 by 18 picture of activity by cell-body position (brain above, nerve cord below), from the positions MaleCNS records for 84% of the neurons.
+- **Rule 14** is the `Brain` trait in `kernel/brain.rs`: set a rate, set a gain, advance, read out, checkpoint.
+
+Findings for phase 3:
+
+- **The published sign rule runs away on MaleCNS.** Driving the 34 sugar neurons at 150 events per second gives 1.2 million spikes per second across the brain within 200 ms, and it was still there at 1.5 s, where the runs ended. Under `cautious` the same input gives 53 thousand. The difference between the two policies is 11,609 neurons. This is the model, not the kernel: Brian2 gives the same spikes on a piece of the same graph. Phase 3's question about self-sustaining activity now has a concrete starting point.
+- **Speed follows from that.** Targets: heavy visual drive at 0.25 times real time was met (0.30). Sparse drive at 1.0 was not met under the published signs (0.37), because that condition is not sparse there; it is 11.2 under `cautious`. The time goes to spike delivery, about 6 ns per edge, so the first two fallbacks listed above (kernel tuning, then anything that lowers activity) are the ones that matter.
+- MN9 fired at about 90 spikes per second over 0.3 s of the sugar drive with the published signs. That is one run with one seed, not a validation.
+
+Not done:
+
+- Benchmarks on an idle machine, or on any other machine. The machine was busy with other work during the runs.
+- The golden state hash on Linux; phase 7 puts it in CI.
+- The dense kernel is not vectorised. It takes 1.3 s per simulated second with no activity at all.
 
 ### Phase 3: model validation
 

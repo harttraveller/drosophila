@@ -1,4 +1,6 @@
-from drosophila.literal import ConnectomeName, SignPolicyName
+from pathlib import Path
+
+from drosophila.literal import ConnectomeName, KernelName, SignPolicyName, StimulusName
 from drosophila.util import cli
 
 
@@ -37,8 +39,10 @@ class drosophila:
                     every connectome whose datasets are downloaded.
                 sign (SignPolicyName): The rule for connection signs in MaleCNS.
                     "shiu" is the published rule; "cautious" makes histamine
-                    inhibitory and gives modulators and unpredicted neurons no
-                    fast effect. FlyWire's signs come with its data.
+                    inhibitory, keeps the connections of modulators apart from
+                    the graph the model runs on, and leaves out those of neurons
+                    with no transmitter prediction. FlyWire's signs come with
+                    its data.
                 min_contacts (int): Leave out connections with fewer synaptic
                     contacts than this. 1 keeps every connection.
             """
@@ -79,6 +83,108 @@ class drosophila:
             from drosophila import data
 
             data.delete(verbose=True)
+
+    @staticmethod
+    def test(
+        seconds: float = 1.0,
+        *,
+        stimulus: StimulusName = "random",
+        connectome: ConnectomeName = "malecns-v1.0",
+        sign: SignPolicyName = "shiu",
+        rate: float = 150.0,
+        neurons: int = 100,
+        seed: int = 0,
+        kernel: KernelName = "lazy",
+        display: bool = True,
+        output: Path | None = None,
+    ) -> None:
+        """
+        Check that the downloaded data runs as a brain: give input to sensory
+        neurons, simulate, and show the activity live. Exits with an error if the
+        graph file fails its checks or the brain produces no spikes.
+
+        Args:
+            seconds (float): How much simulated time to run.
+            stimulus (StimulusName): What to drive. "random" picks sensory neurons
+                at random; the others drive a named group: "sugar", "bitter" and
+                "water" taste neurons, "light" (photoreceptors), "smell"
+                (olfactory receptors) and "loom" (LC4 and LPLC2).
+            connectome (ConnectomeName): Which connectome to run. Its graph file is
+                built first if it is not there yet.
+            sign (SignPolicyName): The rule for connection signs in MaleCNS.
+            rate (float): Input events per second to each driven neuron.
+            neurons (int): How many neurons "random" drives.
+            seed (int): The same seed gives the same run.
+            kernel (KernelName): "lazy" skips neurons that cannot fire; "dense"
+                updates every neuron every step and is the reference.
+            display (bool): Whether to show the live display. Without it, or when
+                the output is not a terminal, one line is printed per 100 ms.
+            output (Path | None): Where to write the spikes of the motor and
+                descending neurons. `~/.drosophila/runs/` if not given.
+        """
+        import sys
+
+        from drosophila import rs, trial, user
+        from drosophila.connectome import MissingSourceError, connectomes
+
+        source = connectomes[connectome]
+        policy = source.policy(sign)
+        path = source.graph_path(policy)
+        try:
+            if not path.is_file():
+                print(f"Building {path.name} ...")
+                source.build(policy)
+            # Opening runs every check on the file.
+            file = rs.GraphFile.open(path)
+            plan = trial.plan(
+                file,
+                dataset=f"{connectome} ({rs.policy_label(policy)})",
+                stimulus=stimulus,
+                rate=rate,
+                neurons=neurons,
+                seed=seed,
+                kernel=kernel,
+            )
+            run = trial.Trial(plan)
+        except (MissingSourceError, rs.DataError, trial.TrialError, OSError, ValueError) as error:
+            raise SystemExit(f"drosophila test: {error}") from error
+
+        if display and sys.stdout.isatty():
+            from drosophila.trial_view import TrialView
+
+            TrialView(run, seconds).run()
+        else:
+            print(f"{plan.dataset}, graph file id {plan.graph_id[:16]}")
+            print(
+                f"stimulus {stimulus}: {len(plan.driven):,} neurons at {rate:g} Hz; "
+                f"seed {seed}; kernel {kernel}"
+            )
+            spikes = 0
+            for frame in run.frames(seconds):
+                spikes += frame.spikes
+                if round(frame.time) % 100 == 0:
+                    print(
+                        f"  {frame.time / 1000.0:7.3f} s  {spikes:>9,} spikes in the last 100 ms  "
+                        f"{frame.awake:>7,} neurons awake"
+                    )
+                    spikes = 0
+
+        if output is None:
+            output = user.cache / "runs" / f"test-{connectome}-{stimulus}-seed{seed}.npz"
+        run.save(output)
+        steps, _ = run.recorded_spikes()
+        print(
+            f"{run.time / 1000.0:g} s simulated at {run.speed:.2f} x real time: "
+            f"{run.spikes:,} spikes, {len(steps):,} of them from the "
+            f"{len(plan.recorded):,} motor and descending neurons"
+        )
+        rates = run.mean_rates()
+        for name in trial.POPULATIONS:
+            if name in rates:
+                print(f"  {name:<22} {rates[name]:8.2f} spikes per second per neuron")
+        print(f"spikes written to {output}")
+        if run.spikes == 0:
+            raise SystemExit("drosophila test: the brain produced no spikes under drive")
 
 
 app = cli.build(drosophila)

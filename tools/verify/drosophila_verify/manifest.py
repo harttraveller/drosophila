@@ -25,6 +25,9 @@ FIELDS = (
     "roles",
 )
 
+# The fields of one entry of `sources`, in order.
+SOURCE_FIELDS = ("role", "name", "bytes", "sha256")
+
 # The role of each source file, in the order the manifest lists them.
 SOURCE_ROLES: dict[DatasetKind, tuple[str, ...]] = {
     "malecns": ("weights", "annotations", "transmitters"),
@@ -125,6 +128,10 @@ def manifest_problems(data: bytes, manifest: Manifest, graph: GraphTotals) -> li
             "the manifest is not stored as section 8 says: indented by two spaces, "
             "a final newline, and no escapes beyond those JSON requires"
         )
+    for index, entry in enumerate(jsonshape.items(raw["sources"], "sources")):
+        fields = jsonshape.obj(entry, f"sources[{index}]")
+        if tuple(fields) != SOURCE_FIELDS:
+            problems.append(f"sources[{index}] has its fields in the order {list(fields)}")
     problems += order_problems(raw["policy"])
     problems += built_in_problems(manifest.policy)
 
@@ -171,7 +178,7 @@ def _kind(dataset: str) -> DatasetKind:
 
 def _source(value: Json, where: str) -> Source:
     fields = jsonshape.obj(value, where)
-    jsonshape.require_keys(fields, ("role", "name", "bytes", "sha256"), where)
+    jsonshape.require_keys(fields, SOURCE_FIELDS, where)
     return Source(
         role=jsonshape.text(fields["role"], f"{where}.role"),
         name=jsonshape.text(fields["name"], f"{where}.name"),

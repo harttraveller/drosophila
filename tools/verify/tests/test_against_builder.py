@@ -21,7 +21,15 @@ from .fly_sources import FlyData, MaleData, SourceFile
 from .fly_writer import Built, J, Policy, build_flywire, build_malecns
 from .test_verify_graph import FLY_POLICIES, MALE_POLICIES, fly_case, male_case
 
-ARRAYS = ("row_ptr", "targets", "counts", "body_ids")
+ARRAYS = (
+    "row_ptr",
+    "targets",
+    "counts",
+    "mod_row_ptr",
+    "mod_targets",
+    "mod_counts",
+    "body_ids",
+)
 
 
 def policy_json(policy: Policy) -> str:
@@ -89,6 +97,8 @@ def test_malecns_builder_and_verifier_agree(tmp_path: Path, policy: Policy) -> N
     assert loaded.unit_text("name") == written.column("units", "name")
     assert loaded.neuron_text("side") == written.column("neurons", "side")
     assert loaded.neuron_text("transmitter") == written.column("neurons", "transmitter")
+    assert loaded.neuron_text("effect") == written.column("neurons", "effect")
+    assert loaded.modulatory_edge_count == len(written.mod_targets)
 
 
 @pytest.mark.parametrize("policy", FLY_POLICIES, ids=lambda policy: f"min{policy.min_contacts}")
@@ -114,6 +124,7 @@ def test_flywire_builder_and_verifier_agree(tmp_path: Path, policy: Policy) -> N
     assert loaded.body_ids() == written.body_ids
     assert loaded.edge_count == len(written.targets)
     assert loaded.unit_count == 0
+    assert loaded.modulatory_edge_count == 0
 
 
 def test_a_cell_type_outside_ascii_survives_both_implementations(tmp_path: Path) -> None:
@@ -124,7 +135,7 @@ def test_a_cell_type_outside_ascii_survives_both_implementations(tmp_path: Path)
     for row in data.annotations:
         if row["type"] == "DNa02":
             row["type"] = name
-    policy = Policy(sign_name="odd", by_type=((name, -1),))
+    policy = Policy(sign_name="odd", by_type=((name, "modulatory"),))
     case = male_case(tmp_path, data)
     written = build_malecns(data, policy, case.files)
 
@@ -142,4 +153,6 @@ def test_a_cell_type_outside_ascii_survives_both_implementations(tmp_path: Path)
     assert_same_graph(built, written)
     loaded = rs.GraphFile.open(built)
     assert f"{name}@L" in loaded.unit_text("name")
-    assert loaded.select({"type": [name]}, count=2)
+    rows = loaded.select({"type": [name]}, count=2)
+    assert loaded.select({"effect": ["modulatory"]}) == rows
+    assert loaded.modulatory_edge_count == len(written.mod_targets) > 0

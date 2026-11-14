@@ -15,6 +15,8 @@ pub struct Graph {
     row_ptr: Vec<u32>,
     targets: Vec<u32>,
     counts: Vec<i16>,
+    /// The sum of the magnitudes of `counts`, which follows from them.
+    contacts: u64,
 }
 
 /// Why a set of arrays is not a valid [`Graph`].
@@ -136,10 +138,15 @@ impl Graph {
         if let Some(edge) = counts.iter().position(|&count| count == 0) {
             return Err(GraphError::ZeroCount { edge });
         }
+        let contacts = counts
+            .iter()
+            .map(|&count| u64::from(count.unsigned_abs()))
+            .sum();
         Ok(Self {
             row_ptr,
             targets,
             counts,
+            contacts,
         })
     }
 
@@ -155,10 +162,7 @@ impl Graph {
 
     /// The number of synaptic contacts: the sum of the magnitudes of all counts.
     pub fn contact_count(&self) -> u64 {
-        self.counts
-            .iter()
-            .map(|&count| u64::from(count.unsigned_abs()))
-            .sum()
+        self.contacts
     }
 
     /// Offsets into `targets` and `counts`, one per neuron plus a final entry.
@@ -185,6 +189,19 @@ impl Graph {
         let start = self.row_ptr[source as usize] as usize;
         let end = self.row_ptr[source as usize + 1] as usize;
         (&self.targets[start..end], &self.counts[start..end])
+    }
+
+    /// The signed contact count of the edge from `source` to `target`, or 0 if the
+    /// graph has no such edge.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `source` is not a neuron of this graph.
+    pub fn count(&self, source: u32, target: u32) -> i16 {
+        let (targets, counts) = self.out_edges(source);
+        targets
+            .binary_search(&target)
+            .map_or(0, |index| counts[index])
     }
 }
 

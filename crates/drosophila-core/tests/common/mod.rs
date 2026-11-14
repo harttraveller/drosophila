@@ -335,3 +335,4 @@ pub fn connectivity(ids: &[i64], connections: &[Connection]) -> RecordBatch {
 pub fn output(directory: &Path, name: &str) -> PathBuf {
     directory.join(name)
 }
+pub mod network;

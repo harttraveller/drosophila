@@ -195,6 +195,9 @@ impl GraphFile {
             decode(array(COUNTS, edge_count, 2)?, i16::from_le_bytes),
         )
         .map_err(|error| corrupt(error.to_string()))?;
+        if graph.counts().contains(&i16::MIN) {
+            return Err(corrupt("an edge has more than 32,767 contacts".to_owned()));
+        }
         let modulatory_counts = decode(array(MOD_COUNTS, modulatory_count, 2)?, |bytes| {
             i16::try_from(u16::from_le_bytes(bytes))
         })

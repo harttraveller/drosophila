@@ -10,9 +10,11 @@ How to repeat: `cargo run --release -p drosophila-core --example build_graph -- 
 
 | Dataset and policy | Neurons | Edges | Build | Open and verify | File size | File id (first 16 digits) |
 |---|---|---|---|---|---|---|
-| `malecns-v1.0`, `superclass-shiu-min1` | 166,700 | 25,582,938 | 3.7 to 4.5 s | 0.19 s | 205.8 MB | `65fcc7859e8023fd` |
-| `flywire-v783`, `listed-published-min1` | 138,639 | 15,091,983 | 0.8 s | 0.08 s | 93.5 MB | `4c2b9711b6d57517` |
-| `flywire-v630`, `listed-published-min1` | 127,400 | 14,687,178 | 0.7 s | 0.08 s | 90.8 MB | `6500a8433f365f1b` |
+| `malecns-v1.0`, `superclass-shiu-min1` | 166,700 | 25,582,938 | 3.6 to 4.5 s | 0.21 s | 208.8 MB | `48585d6ad8dfca74` |
+| `flywire-v783`, `listed-published-min1` | 138,639 | 15,091,983 | 0.8 s | 0.09 s | 96.0 MB | `8a5358d3d9048621` |
+| `flywire-v630`, `listed-published-min1` | 127,400 | 14,687,178 | 0.7 s | 0.08 s | 93.1 MB | `622b6ed91e7c04b1` |
+
+The sizes and ids are those of file format version 2, which replaced version 1 the same day (the second edge set and the `effect` column). Version 1 files were 2 to 3 MB smaller and had other ids; the times did not change measurably.
 
 - **Build** reads and hashes the sources, builds the graph and tables, and writes the file. For MaleCNS that is 151.9 million rows of a 1.05 GB compressed table.
 - **Open and verify** reads the file, checks every hash and every structural rule, and resolves every unit's selector. It is what `GraphFile.open` does on every load.
@@ -20,3 +22,100 @@ How to repeat: `cargo run --release -p drosophila-core --example build_graph -- 
 - Of the MaleCNS file, 154.2 MB is the graph (32-bit targets, 16-bit counts, row offsets), 1.3 MB the neuron identifiers, 49.7 MB the neuron table and 0.6 MB the unit table.
 
 Not measured: a cold page cache, other platforms, a machine with less memory.
+
+## Phase 2: the kernel
+
+Measured 2026-11-13 on an Apple M2 Max (8 performance and 4 efficiency cores, 96 GB) under macOS, release build (rustc 1.93.1), 32-bit state, step 0.1 ms, seed 2026. Other work was running on the machine (load average 6 to 8), as in phase 1, so these figures are on the slow side, and the rows with 8 and 12 flies most of all.
+
+How to repeat: `cargo run --release -p drosophila-core --example bench_kernel -- <graph file>`. It prints these tables.
+
+Method: a fly is given its input, settles for 0.5 simulated seconds, and then 1 simulated second is timed three times from the same settled state. The best and worst of the three are given. The result hash is the fly's state hash at the end; the same condition and kernel must give the same hash on every run and every machine.
+
+Conditions, each with random input at 150 events per second per driven neuron (the published model's default):
+
+- `silent`: no input.
+- `sugar`: the 34 labellar sugar neurons.
+- `hubs`: the 100 neurons with the most outgoing edges.
+- `visual`: all 6,098 photoreceptors.
+
+### One fly on MaleCNS under the published signs
+
+Graph `malecns-v1.0`, `superclass-shiu-min1`, file id `48585d6ad8dfca74`.
+
+| Condition | Kernel | Spikes per simulated second | Edges delivered per simulated second | Neurons stepped per step | Wall seconds per simulated second (best, worst) | Times real time | Result hash |
+|---|---|---|---|---|---|---|---|
+| silent | dense | 0 | 0 | 166,700 | 1.325, 1.376 | 0.75 | `0e8e65a1369443c8` |
+| silent | lazy | 0 | 0 | 0 | 0.000, 0.000 | over 10,000 | `924029502370a05e` |
+| sugar | dense | 1,225,630 | 438,792,152 | 166,700 | 3.125, 3.144 | 0.32 | `b0c5a3bece0342f1` |
+| sugar | lazy | 1,226,319 | 438,619,127 | 9,732 | 2.724, 2.743 | 0.37 | `211d418be175a412` |
+| hubs | dense | 1,395,185 | 571,907,498 | 166,700 | 3.644, 3.660 | 0.27 | `40c4f081b469e8cb` |
+| hubs | lazy | 1,399,703 | 573,538,151 | 12,131 | 3.538, 3.564 | 0.28 | `201dbebd7430c757` |
+| visual | dense | 2,344,273 | 478,660,331 | 166,700 | 3.515, 3.542 | 0.28 | `0ea6e2046b930400` |
+| visual | lazy | 2,345,094 | 478,754,146 | 13,440 | 3.360, 3.402 | 0.30 | `042867f8965ac91f` |
+
+What this shows:
+
+- **Under the published signs the network does not stay sparse on MaleCNS.** Input to 34 neurons becomes 1.2 million spikes per second across the brain (a mean of 7 per neuron) within about 200 ms. The "sparse" condition is therefore not sparse, and its cost is that of a heavy one. Whether that activity is right is a question for phase 3; the kernel reproduces Brian2 on a 900-neuron piece of this same graph spike for spike.
+- **The cost is spike delivery, not neuron updates.** In the busy conditions the lazy kernel steps under 10% of the neurons and is only 3% to 13% faster than the dense one, because both deliver the same 440 to 570 million edges per second. That is about 6 ns per delivered edge, all told.
+- **Targets.** At least 0.25 times real time under heavy visual drive: met (0.30). At least 1.0 under sparse drive: not met under these signs (0.37), and met many times over when the network stays sparse (next table).
+
+### The same conditions where the network stays sparse
+
+Lazy kernel, one fly. Two repeats.
+
+| Graph | Condition | Spikes per simulated second | Edges delivered per simulated second | Neurons stepped per step | Wall seconds per simulated second | Times real time | Result hash |
+|---|---|---|---|---|---|---|---|
+| MaleCNS, `superclass-cautious-min1` (`9962e6459954e5b1`) | sugar | 52,832 | 13,717,510 | 628 | 0.089 | 11.2 | `e1774e42efc0c03c` |
+| | hubs | 45,635 | 76,372,324 | 693 | 0.374 | 2.7 | `2b19d36b025dc6fa` |
+| | visual | 900,568 | 11,060,767 | 90 | 0.134 | 7.5 | `e8ba44101d2f55fe` |
+| MaleCNS, `superclass-cautious-min5-noself` (`7b2987d3e48e7b82`) | sugar | 64,013 | 5,205,019 | 749 | 0.053 | 18.8 | `2bf349446506e5b2` |
+| | hubs | 341,011 | 60,392,238 | 4,458 | 0.506 | 2.0 | `381c124457f9ad66` |
+| | visual | 900,568 | 5,109,661 | 90 | 0.104 | 9.7 | `5205d453f2321dc1` |
+| FlyWire v783, as published (`8a5358d3d9048621`) | hubs | 50,957 | 72,057,522 | 809 | 0.382 | 2.6 | `ffffbf301d2c6076` |
+
+- The `cautious` policy differs from the published one in 11,609 neurons: histamine inhibits, and dopamine, serotonin, octopamine and unpredicted neurons do not act as fast excitation. With it the sugar condition gives 53 thousand spikes per second instead of 1.2 million.
+- Under `cautious` the visual condition is the 6,098 photoreceptors firing and nothing else, since histamine then inhibits their targets.
+- The dense kernel takes 1.3 to 1.6 s per simulated second on all of these: its cost is the 1.67 billion neuron updates, whatever the activity.
+- FlyWire has no annotations in the published files, so only `hubs` can be run on it.
+
+### Many flies
+
+Lazy kernel, one thread per fly, each fly with its own seed. Fly-seconds per wall second is the number to plan a search by.
+
+| Graph | Condition | Flies | Wall seconds per simulated second | Fly-seconds per wall second | Against one fly |
+|---|---|---|---|---|---|
+| MaleCNS, published signs | sugar | 1 | 2.706 | 0.37 | 1.00 |
+| | | 2 | 2.776 | 0.72 | 1.95 |
+| | | 4 | 2.630 | 1.52 | 4.12 |
+| | | 8 | 3.587 | 2.23 | 6.03 |
+| | | 12 | 4.784 | 2.51 | 6.79 |
+| | visual | 1 | 3.180 | 0.31 | 1.00 |
+| | | 2 | 3.071 | 0.65 | 2.07 |
+| | | 4 | 3.197 | 1.25 | 3.98 |
+| | | 8 | 4.202 | 1.90 | 6.05 |
+| | | 12 | 5.043 | 2.38 | 7.57 |
+| MaleCNS, `cautious` | sugar | 1 | 0.092 | 10.9 | 1.00 |
+| | | 12 | 0.169 | 71.1 | 6.54 |
+| | visual | 1 | 0.144 | 6.95 | 1.00 |
+| | | 12 | 0.237 | 50.7 | 7.29 |
+
+Scaling is linear to 4 flies and reaches 6 to 7.6 times at 12. Three things hold it back and were not separated: four of the 12 cores are efficiency cores, the machine was busy with other work, and every fly reads the same 147 MiB graph.
+
+### Memory
+
+| What | MiB |
+|---|---|
+| The graph, shared by every fly | 147.0 |
+| One fly, either kernel, after a busy run | 4.6 |
+
+A fly holds 24 bytes per neuron (voltage, synaptic variable, the step it is frozen until, the step its state was stored at, the contacts arriving, flags), a 4-byte slot per neuron for the list of neurons reached at a step, and its lists of spikes in transit. The plan expected 2 to 3 MB; the extra buys one trip to memory per neuron visited instead of six.
+
+### What was tried
+
+- **One record per neuron instead of one array per field**: the lazy kernel went from 5.4 to 3.1 s per simulated second on `sugar`. Before it, 60% of the time went to the neurons reached by spikes, at 13 ns each across six arrays.
+- **A branch-free accumulation loop and counters kept in registers**: 3.1 to 2.7 s.
+- Not tried yet, in the backlog: edges packed into one 32-bit word, delivery split across threads, a persistent thread pool for many short calls.
+
+### Not measured
+
+Other machines and operating systems; a run longer than 1.5 simulated seconds; more flies than cores; the 64-bit kernel's speed; the cost of the Python boundary (phase 4).

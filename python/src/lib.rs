@@ -3,6 +3,10 @@
 //! The bindings are thin: every function converts its arguments, releases the
 //! interpreter lock, calls the core and converts the result. Policies and manifests
 //! cross the boundary as JSON text, so Python sees exactly what a graph file stores.
+//!
+//! This file binds the data module. The kernel's bindings are in `brain.rs`.
+
+mod brain;
 
 use drosophila_core::data::{self, GraphPolicy};
 use pyo3::exceptions::{PyException, PyOSError, PyValueError};
@@ -37,15 +41,19 @@ fn to_json(policy: &GraphPolicy) -> String {
 mod rs {
     use std::collections::BTreeMap;
     use std::path::PathBuf;
+    use std::sync::Arc;
 
     use drosophila_core::data::{self, FlyWireSources, GraphPolicy, MaleCnsSources, Selector};
     use pyo3::exceptions::{PyIndexError, PyValueError};
     use pyo3::prelude::*;
+    use pyo3::types::PyBytes;
 
     use super::{parse_policy, to_json, to_python};
 
     #[pymodule_export]
     use super::DataError;
+    #[pymodule_export]
+    use super::brain::{Graph, Population, SpikeLogFull, input_events, shiu_model};
 
     /// The version of the `drosophila-core` crate this module was built against.
     #[pyfunction]
@@ -189,6 +197,22 @@ mod rs {
             self.inner.graph().contact_count()
         }
 
+        /// The graph of fast edges, which the spiking model runs on. It is shared
+        /// with the file, not copied.
+        fn graph(&self) -> Graph {
+            Graph {
+                inner: Arc::clone(self.inner.graph()),
+            }
+        }
+
+        /// The modulatory edges as a graph over the same neurons. Every count is
+        /// positive: the file records where they go, not what they do.
+        fn modulatory_graph(&self) -> Graph {
+            Graph {
+                inner: Arc::clone(self.inner.modulatory()),
+            }
+        }
+
         /// The number of modulatory edges: the connections of neurons whose effect
         /// is slow, which the file keeps apart from the graph.
         #[getter]
@@ -221,6 +245,25 @@ mod rs {
         /// A text column of the neuron table, one value per neuron.
         fn neuron_text(&self, column: &str) -> PyResult<Vec<Option<String>>> {
             text_column(self.inner.neurons(), column)
+        }
+
+        /// A column of points of the neuron table (MaleCNS: `somaLocation`, where a
+        /// neuron's cell body is, in voxels) as three little-endian `f64` per neuron:
+        /// x, y, z. A neuron without a value has three NaN.
+        fn neuron_points<'py>(
+            &self,
+            py: Python<'py>,
+            column: &str,
+        ) -> PyResult<Bound<'py, PyBytes>> {
+            let points = self.inner.neurons().points(column).map_err(to_python)?;
+            let mut bytes = Vec::with_capacity(points.len() * 24);
+            for point in points {
+                for axis in 0..3 {
+                    let value = point.map_or(f64::NAN, |point| point[axis] as f64);
+                    bytes.extend_from_slice(&value.to_le_bytes());
+                }
+            }
+            Ok(PyBytes::new(py, &bytes))
         }
 
         /// The number of units.

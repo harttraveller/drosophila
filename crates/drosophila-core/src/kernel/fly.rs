@@ -1,0 +1,767 @@
+//! One fly's brain: its state, what can be set on it and what can be read from it.
+//!
+//! Many flies share one [`Network`], which is the read-only graph together with the
+//! model. Everything else is private to a fly: voltages, spikes in transit, input,
+//! random seed, and the per-fly changes (silenced neurons, gains, weight overlay).
+//!
+//! The step itself is in [`super::dense`] and [`super::lazy`].
+
+use std::sync::Arc;
+
+use super::KernelError;
+use super::graph::Graph;
+use super::hash::StateHasher;
+use super::input::Input;
+use super::model::{Coefficients, Model};
+use super::overlay::Overlay;
+use super::readout::Readout;
+use super::real::Real;
+use super::wire::{Reader, Writer};
+
+/// A graph with a neuron model: everything flies share. Read-only once built.
+#[derive(Debug)]
+pub struct Network<R: Real> {
+    pub(super) graph: Arc<Graph>,
+    pub(super) model: Model,
+    pub(super) k: Coefficients<R>,
+}
+
+impl<R: Real> Network<R> {
+    /// Joins a graph and a model. Fails if the model's constants cannot be
+    /// simulated.
+    pub fn new(graph: Arc<Graph>, model: Model) -> Result<Arc<Self>, KernelError> {
+        let k = Coefficients::new(&model)?;
+        Ok(Arc::new(Self { graph, model, k }))
+    }
+
+    pub fn graph(&self) -> &Arc<Graph> {
+        &self.graph
+    }
+
+    pub fn model(&self) -> &Model {
+        &self.model
+    }
+
+    pub fn neuron_count(&self) -> usize {
+        self.graph.neuron_count()
+    }
+}
+
+/// Which implementation of the step a fly runs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kernel {
+    /// Every neuron is updated at every step. The reference.
+    Dense,
+    /// A neuron that cannot reach threshold is skipped until input reaches it.
+    Lazy,
+}
+
+impl Kernel {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Dense => "dense",
+            Self::Lazy => "lazy",
+        }
+    }
+}
+
+/// How much work a fly has done since it was made or last reset.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Stats {
+    /// Neuron updates: one per neuron per step in the dense kernel, one per awake
+    /// neuron per step in the lazy one.
+    pub updates: u64,
+    /// Edges over which a spike was delivered.
+    pub delivered: u64,
+    /// Times a neuron received inhibition: arriving contacts that summed below zero.
+    pub inhibited: u64,
+    /// Inputs dropped because they reached a frozen neuron: arrivals and external
+    /// input events.
+    pub dropped: u64,
+    /// Times the lazy kernel woke a sleeping neuron. Always 0 for the dense kernel.
+    pub woken: u64,
+}
+
+/// A set of neurons, empty until one is added.
+#[derive(Debug, Clone, Default)]
+pub(super) struct Flags(Vec<bool>);
+
+impl Flags {
+    pub(super) fn get(&self, neuron: usize) -> bool {
+        self.0.get(neuron).copied().unwrap_or(false)
+    }
+
+    fn set(&mut self, neuron: usize, neurons: usize, value: bool) {
+        if self.0.is_empty() {
+            if !value {
+                return;
+            }
+            self.0 = vec![false; neurons];
+        }
+        self.0[neuron] = value;
+    }
+
+    /// The neurons in the set, ascending.
+    fn list(&self) -> Vec<u32> {
+        (0u32..)
+            .zip(&self.0)
+            .filter_map(|(neuron, &set)| set.then_some(neuron))
+            .collect()
+    }
+}
+
+/// One neuron's state. Everything the step reads or writes for a neuron is here,
+/// side by side, because spike delivery visits neurons in no particular order and
+/// each visit should cost one trip to memory, not six.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Cell<R> {
+    /// Voltage above rest, in millivolts.
+    pub(super) u: R,
+    /// Synaptic variable, in millivolts.
+    pub(super) g: R,
+    /// The neuron is frozen at every step below this.
+    pub(super) frozen_until: u32,
+    /// Lazy kernel: the number of steps `u` and `g` account for.
+    pub(super) at: u32,
+    /// The contacts arriving at the current step, summed. Meaningful only while
+    /// [`TOUCHED`] is set.
+    pub(super) contacts: i32,
+    /// [`AWAKE`], [`FIRED`] and [`TOUCHED`].
+    pub(super) flags: u8,
+}
+
+/// Lazy kernel: the neuron is being stepped. Without this flag it is asleep.
+pub(super) const AWAKE: u8 = 1;
+/// Lazy kernel: the neuron fired at the current step and has not been reset yet.
+pub(super) const FIRED: u8 = 2;
+/// The neuron has a sum of arriving contacts for the current step.
+pub(super) const TOUCHED: u8 = 4;
+
+impl<R: Real> Cell<R> {
+    const REST: Self = Self {
+        u: R::ZERO,
+        g: R::ZERO,
+        frozen_until: 0,
+        at: 0,
+        contacts: 0,
+        flags: 0,
+    };
+}
+
+/// Sums, per target, what the spikes of `sources` deliver at this step, over the
+/// graph's edges and the fly's weight changes. Each target reached is listed once
+/// in `touched`; the number of them is returned with the number of graph edges
+/// delivered over.
+///
+/// Contacts are added as whole numbers and turned into millivolts once per target,
+/// so the result does not depend on the order in which the spikes are delivered.
+///
+/// `touched` must have room for every neuron plus one. The loop has no branch that
+/// depends on the data: a target's place in the list is written every time and
+/// kept only the first time.
+pub(super) fn gather<R: Real>(
+    cells: &mut [Cell<R>],
+    touched: &mut [u32],
+    graph: &Graph,
+    overlay: &Overlay,
+    sources: &[u32],
+) -> (usize, u64) {
+    let mut count = 0;
+    let mut delivered = 0;
+    let mut add = |target: u32, contacts: i32| {
+        let cell = &mut cells[target as usize];
+        // 1 if the neuron already has a sum for this step, else 0: the old sum is
+        // kept or discarded by multiplying, not by branching.
+        let again = i32::from(cell.flags & TOUCHED != 0);
+        cell.contacts = cell.contacts * again + contacts;
+        cell.flags |= TOUCHED;
+        touched[count] = target;
+        count += 1 - again as usize;
+    };
+    for &source in sources {
+        let (targets, counts) = graph.out_edges(source);
+        delivered += targets.len() as u64;
+        for (&target, &contacts) in targets.iter().zip(counts) {
+            add(target, i32::from(contacts));
+        }
+        if let Some(changes) = overlay.row(source) {
+            for &(target, change) in changes {
+                add(target, change);
+            }
+        }
+    }
+    (count, delivered)
+}
+
+/// The last step a fly may reach. Leaves room for the longest refractory period.
+const LAST_STEP: u32 = 4_290_000_000;
+
+/// One fly's brain.
+#[derive(Debug, Clone)]
+pub struct Fly<R: Real> {
+    pub(super) net: Arc<Network<R>>,
+    pub(super) kernel: Kernel,
+    pub(super) seed: u64,
+    /// The number of steps completed.
+    pub(super) step: u32,
+
+    /// The state of every neuron.
+    pub(super) cells: Vec<Cell<R>>,
+    /// Spikes in transit: `ring[s % delay]` holds the neurons that fired at the
+    /// most recent step congruent to `s`, ascending.
+    pub(super) ring: Vec<Vec<u32>>,
+
+    /// Lazy kernel: the neurons that are awake. Empty in the dense kernel.
+    pub(super) awake: Vec<u32>,
+
+    pub(super) input: Input,
+    /// Neurons with no refractory period.
+    pub(super) exempt: Flags,
+    /// Neurons whose spikes are not delivered.
+    pub(super) silenced: Flags,
+    /// Per neuron, a factor on its synaptic input. Empty means 1 everywhere.
+    pub(super) gain: Vec<R>,
+    pub(super) overlay: Overlay,
+
+    pub(super) readout: Readout,
+    pub(super) stats: Stats,
+
+    // Working storage, with no meaning between steps.
+    /// The neurons spikes arrive at in the current step. One longer than the number
+    /// of neurons; see [`gather`].
+    pub(super) touched: Vec<u32>,
+    pub(super) fired: Vec<u32>,
+    pub(super) kicked: Vec<u32>,
+}
+
+impl<R: Real> Fly<R> {
+    /// A fly at rest at step 0, with no input.
+    ///
+    /// The seed decides every random event of this fly and nothing else does: not
+    /// the number of threads, and not which other flies run beside it.
+    pub fn new(net: Arc<Network<R>>, kernel: Kernel, seed: u64) -> Self {
+        let neurons = net.neuron_count();
+        Self {
+            kernel,
+            seed,
+            step: 0,
+            cells: vec![Cell::REST; neurons],
+            ring: vec![Vec::new(); net.k.delay as usize],
+            awake: Vec::new(),
+            input: Input::default(),
+            exempt: Flags::default(),
+            silenced: Flags::default(),
+            gain: Vec::new(),
+            overlay: Overlay::default(),
+            readout: Readout::default(),
+            stats: Stats::default(),
+            touched: vec![0; neurons + 1],
+            fired: Vec::new(),
+            kicked: Vec::new(),
+            net,
+        }
+    }
+
+    pub fn network(&self) -> &Arc<Network<R>> {
+        &self.net
+    }
+
+    pub fn kernel(&self) -> Kernel {
+        self.kernel
+    }
+
+    pub fn neuron_count(&self) -> usize {
+        self.cells.len()
+    }
+
+    /// The number of steps completed.
+    pub fn step(&self) -> u64 {
+        u64::from(self.step)
+    }
+
+    /// Simulated time in milliseconds.
+    pub fn time(&self) -> f64 {
+        f64::from(self.step) * self.net.model.dt
+    }
+
+    pub fn seed(&self) -> u64 {
+        self.seed
+    }
+
+    /// Changes the seed. Random input from the next step on follows the new seed;
+    /// the state is untouched. This is how copies of one warmed-up fly diverge.
+    pub fn set_seed(&mut self, seed: u64) {
+        self.seed = seed;
+        self.input.reseed(seed);
+    }
+
+    fn check(&self, neuron: u32) -> Result<usize, KernelError> {
+        let neurons = self.neuron_count();
+        if (neuron as usize) < neurons {
+            Ok(neuron as usize)
+        } else {
+            Err(KernelError::NeuronOutOfRange { neuron, neurons })
+        }
+    }
+
+    // ---- input ----------------------------------------------------------------
+
+    /// Sets the rate of random input events to a neuron, in events per second. At
+    /// each step the neuron receives an event with probability `rate * dt`. Zero
+    /// stops them.
+    ///
+    /// The neuron keeps its refractory period unless [`Fly::set_exempt`] says
+    /// otherwise; [`Fly::drive`] does both, as the published model does.
+    pub fn set_rate(&mut self, neuron: u32, hz: f64) -> Result<(), KernelError> {
+        self.check(neuron)?;
+        self.input.set_rate(&self.net.model, self.seed, neuron, hz)
+    }
+
+    /// The rate of random input events to a neuron.
+    pub fn rate(&self, neuron: u32) -> f64 {
+        self.input.rate(neuron)
+    }
+
+    /// Stops all random input.
+    pub fn clear_rates(&mut self) {
+        self.input.clear_rates();
+    }
+
+    /// Gives a neuron no refractory period, or gives it back. The published model
+    /// does this for every neuron it drives, so that the neuron follows its input
+    /// rate.
+    pub fn set_exempt(&mut self, neuron: u32, exempt: bool) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        self.exempt.set(index, self.neuron_count(), exempt);
+        Ok(())
+    }
+
+    /// Whether a neuron has no refractory period.
+    pub fn is_exempt(&self, neuron: u32) -> bool {
+        self.exempt.get(neuron as usize)
+    }
+
+    /// Drives a neuron as the published model does: random input at `hz`, and no
+    /// refractory period. A rate of zero stops the input; the neuron stays exempt
+    /// until [`Fly::set_exempt`] says otherwise.
+    pub fn drive(&mut self, neuron: u32, hz: f64) -> Result<(), KernelError> {
+        self.set_rate(neuron, hz)?;
+        self.set_exempt(neuron, true)
+    }
+
+    /// Schedules input events at given steps: `(step, neuron)` pairs in ascending
+    /// order without repeats, none before the current step or before an event
+    /// already scheduled.
+    pub fn add_events(&mut self, events: &[(u64, u32)]) -> Result<(), KernelError> {
+        self.input
+            .add_events(self.step, self.neuron_count(), events)
+    }
+
+    /// The number of scheduled input events not yet delivered.
+    pub fn pending_events(&self) -> usize {
+        self.input.events().count()
+    }
+
+    // ---- per-fly changes -------------------------------------------------------
+
+    /// Silences a neuron or lets it speak again. A silenced neuron receives input
+    /// and fires as before; its spikes are counted and delivered to no one.
+    /// Spikes already in transit when it is silenced still arrive.
+    pub fn set_silenced(&mut self, neuron: u32, silenced: bool) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        self.silenced.set(index, self.neuron_count(), silenced);
+        Ok(())
+    }
+
+    pub fn is_silenced(&self, neuron: u32) -> bool {
+        self.silenced.get(neuron as usize)
+    }
+
+    /// Sets a neuron's gain: a factor on the synaptic input it receives. 1 is
+    /// neutral, 0 makes it deaf to other neurons, 2 doubles their effect. External
+    /// input events are not scaled.
+    ///
+    /// Nothing in the kernel changes a gain by itself. It is the place where a slow
+    /// influence from outside the fast network (hunger, a modulator) acts on how
+    /// strongly a neuron responds. A fly whose gains are all 1 runs exactly as if
+    /// gains did not exist.
+    pub fn set_gain(&mut self, neuron: u32, gain: f64) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if !gain.is_finite() || gain < 0.0 {
+            return Err(KernelError::Gain { neuron, gain });
+        }
+        if self.gain.is_empty() {
+            if gain == 1.0 {
+                return Ok(());
+            }
+            self.gain = vec![R::ONE; self.neuron_count()];
+        }
+        self.gain[index] = R::from_f64(gain);
+        Ok(())
+    }
+
+    /// A neuron's gain.
+    pub fn gain(&self, neuron: u32) -> f64 {
+        self.gain
+            .get(neuron as usize)
+            .map_or(1.0, |gain| gain.to_f64())
+    }
+
+    /// Sets the signed contact count from one neuron to another for this fly only.
+    /// The pair need not be connected in the graph. Spikes already in transit are
+    /// delivered with the weight in force when they arrive.
+    pub fn set_weight(
+        &mut self,
+        source: u32,
+        target: u32,
+        contacts: i32,
+    ) -> Result<(), KernelError> {
+        self.overlay
+            .set_weight(&self.net.graph, source, target, contacts)
+    }
+
+    /// The signed contact count from one neuron to another as this fly sees it.
+    pub fn weight(&self, source: u32, target: u32) -> Result<i32, KernelError> {
+        self.check(source)?;
+        self.check(target)?;
+        Ok(self.overlay.weight(&self.net.graph, source, target))
+    }
+
+    /// This fly's weight changes.
+    pub fn overlay(&self) -> &Overlay {
+        &self.overlay
+    }
+
+    /// Removes this fly's weight changes.
+    pub fn clear_overlay(&mut self) {
+        self.overlay.clear();
+    }
+
+    // ---- running ---------------------------------------------------------------
+
+    /// Advances the fly by a number of steps.
+    ///
+    /// The result does not depend on how a run is split into calls. If the spike
+    /// log is full the fly stops at a step boundary and says so; nothing is lost,
+    /// and the same call can be repeated for the steps that remain.
+    pub fn advance(&mut self, steps: u64) -> Result<(), KernelError> {
+        for _ in 0..steps {
+            if self.step >= LAST_STEP {
+                return Err(KernelError::StepLimit);
+            }
+            if let Some(limit) = self.readout.full() {
+                return Err(KernelError::EventLogFull {
+                    step: self.step(),
+                    limit,
+                });
+            }
+            match self.kernel {
+                Kernel::Dense => self.step_dense(),
+                Kernel::Lazy => self.step_lazy(),
+            }
+        }
+        Ok(())
+    }
+
+    /// Returns the fly to rest at step 0 and forgets scheduled input events. Rates,
+    /// the seed, silencing, gains, weight changes and the readout are kept.
+    pub fn reset(&mut self) {
+        self.step = 0;
+        self.cells.fill(Cell::REST);
+        self.ring.iter_mut().for_each(Vec::clear);
+        self.awake.clear();
+        self.input.clear_events();
+        self.stats = Stats::default();
+    }
+
+    // ---- reading ---------------------------------------------------------------
+
+    /// A neuron's voltage in millivolts. Reading never changes the fly.
+    pub fn voltage(&self, neuron: u32) -> f64 {
+        self.net.model.v_rest + self.state(neuron as usize).0.to_f64()
+    }
+
+    /// A neuron's synaptic variable in millivolts. Reading never changes the fly.
+    pub fn synaptic(&self, neuron: u32) -> f64 {
+        self.state(neuron as usize).1.to_f64()
+    }
+
+    /// Every neuron's voltage above rest and synaptic variable, as the kernel holds
+    /// them.
+    pub fn states(&self) -> (Vec<R>, Vec<R>) {
+        (0..self.neuron_count())
+            .map(|neuron| self.state(neuron))
+            .unzip()
+    }
+
+    /// Whether a neuron is frozen at the next step.
+    pub fn is_frozen(&self, neuron: u32) -> bool {
+        self.step < self.cells[neuron as usize].frozen_until
+    }
+
+    /// The spike counters and the spike log.
+    pub fn readout(&self) -> &Readout {
+        &self.readout
+    }
+
+    pub fn readout_mut(&mut self) -> &mut Readout {
+        &mut self.readout
+    }
+
+    /// The work done so far.
+    pub fn stats(&self) -> Stats {
+        self.stats
+    }
+
+    /// How many neurons the lazy kernel is stepping right now. For the dense
+    /// kernel, every neuron.
+    pub fn awake_count(&self) -> usize {
+        match self.kernel {
+            Kernel::Dense => self.neuron_count(),
+            Kernel::Lazy => self.awake.len(),
+        }
+    }
+
+    /// The memory this fly holds, in bytes, not counting the shared network.
+    pub fn memory(&self) -> usize {
+        use std::mem::size_of;
+        let ring: usize = self.ring.iter().map(|list| list.capacity() * 4).sum();
+        self.cells.capacity() * size_of::<Cell<R>>()
+            + self.gain.capacity() * size_of::<R>()
+            + (self.awake.capacity()
+                + self.touched.capacity()
+                + self.fired.capacity()
+                + self.kicked.capacity())
+                * 4
+            + ring
+            + self.exempt.0.capacity()
+            + self.silenced.0.capacity()
+            + self
+                .readout
+                .neuron_counts()
+                .map_or(0, |counts| counts.len() * 4)
+    }
+
+    // ---- checkpoints -----------------------------------------------------------
+
+    /// Everything that decides what this fly does next, as bytes: its state, its
+    /// seed and step, its input, and its silenced neurons, gains and weight
+    /// changes. The readout is not part of it.
+    ///
+    /// Two flies with equal checkpoints behave identically from here on. A setting
+    /// at its neutral value takes no space, so a fly that never used gains or the
+    /// overlay has the same checkpoint as one that set them and set them back.
+    pub fn checkpoint(&self) -> Vec<u8> {
+        let mut out = Writer::default();
+        out.bytes(MAGIC);
+        out.u32(self.kernel as u32);
+        out.u32(R::BYTES as u32);
+        out.u64(self.neuron_count() as u64);
+        out.u64(self.net.graph.edge_count() as u64);
+        for value in model_values(&self.net.model) {
+            out.f64(value);
+        }
+        out.u64(self.seed);
+        out.u32(self.step);
+
+        let column = |pick: fn(&Cell<R>) -> u32| self.cells.iter().map(pick).collect::<Vec<u32>>();
+        out.reals(&self.cells.iter().map(|cell| cell.u).collect::<Vec<R>>());
+        out.reals(&self.cells.iter().map(|cell| cell.g).collect::<Vec<R>>());
+        out.u32s(&column(|cell| cell.frozen_until));
+        for list in &self.ring {
+            out.u32s(list);
+        }
+        // Between steps a neuron is awake or asleep and nothing else, so the list
+        // of awake neurons says all there is to say about the flags.
+        out.u32s(&column(|cell| cell.at));
+        out.u32s(&self.awake);
+
+        let rates: Vec<(u32, f64)> = self.input.rates().collect();
+        out.u64(rates.len() as u64);
+        for (neuron, hz) in rates {
+            out.u32(neuron);
+            out.f64(hz);
+        }
+        let events: Vec<u32> = self
+            .input
+            .events()
+            .flat_map(|(step, neuron)| [step, neuron])
+            .collect();
+        out.u32s(&events);
+        out.u32s(&self.exempt.list());
+        out.u32s(&self.silenced.list());
+        let changed: Vec<u32> = (0u32..)
+            .zip(&self.gain)
+            .filter_map(|(neuron, gain)| (gain.bits() != R::ONE.bits()).then_some(neuron))
+            .collect();
+        let gains: Vec<R> = changed
+            .iter()
+            .map(|&neuron| self.gain[neuron as usize])
+            .collect();
+        out.u32s(&changed);
+        out.reals(&gains);
+        let overlay: Vec<u32> = self
+            .overlay
+            .entries()
+            .flat_map(|(source, target, change)| [source, target, change as u32])
+            .collect();
+        out.u32s(&overlay);
+        out.0
+    }
+
+    /// Puts the fly in the state a checkpoint describes.
+    ///
+    /// The checkpoint must come from a fly on the same graph and model, with the
+    /// same kernel and number type. On failure the fly is unchanged. The readout
+    /// is not touched.
+    pub fn restore(&mut self, checkpoint: &[u8]) -> Result<(), KernelError> {
+        let fail = |message: &str| Err(KernelError::Checkpoint(message.to_owned()));
+        let neurons = self.neuron_count();
+        let mut read = Reader::new(checkpoint);
+        if read.take(MAGIC.len())? != MAGIC {
+            return fail("it does not start with the checkpoint magic");
+        }
+        if read.u32()? != self.kernel as u32 {
+            return fail("it was taken from the other kernel");
+        }
+        if read.u32()? != R::BYTES as u32 {
+            return fail("it was taken at another floating-point width");
+        }
+        if read.u64()? != neurons as u64 || read.u64()? != self.net.graph.edge_count() as u64 {
+            return fail("it was taken on another graph");
+        }
+        for value in model_values(&self.net.model) {
+            if read.f64()?.to_bits() != value.to_bits() {
+                return fail("it was taken with other model constants");
+            }
+        }
+        let seed = read.u64()?;
+        let step = read.u32()?;
+
+        let u: Vec<R> = read.reals()?;
+        let g: Vec<R> = read.reals()?;
+        let frozen_until = read.u32s()?;
+        let ring = (0..self.ring.len())
+            .map(|_| read.u32s())
+            .collect::<Result<Vec<_>, _>>()?;
+        let at = read.u32s()?;
+        let awake = read.u32s()?;
+        let in_range = |list: &[u32]| list.iter().all(|&neuron| (neuron as usize) < neurons);
+        if [u.len(), g.len(), frozen_until.len(), at.len()] != [neurons; 4]
+            || !ring.iter().all(|list| in_range(list))
+            || !in_range(&awake)
+            || (self.kernel == Kernel::Dense && !awake.is_empty())
+        {
+            return fail("its arrays do not fit the network");
+        }
+        let mut cells: Vec<Cell<R>> = (0..neurons)
+            .map(|neuron| Cell {
+                u: u[neuron],
+                g: g[neuron],
+                frozen_until: frozen_until[neuron],
+                at: at[neuron],
+                contacts: 0,
+                flags: 0,
+            })
+            .collect();
+        for &neuron in &awake {
+            if std::mem::replace(&mut cells[neuron as usize].flags, AWAKE) == AWAKE {
+                return fail("it lists a neuron as awake twice");
+            }
+        }
+
+        let mut input = Input::default();
+        for _ in 0..read.u64()? {
+            let neuron = read.u32()?;
+            let hz = read.f64()?;
+            self.check(neuron)?;
+            input.set_rate(&self.net.model, seed, neuron, hz)?;
+        }
+        let events = read.u32s()?;
+        if events.len() % 2 != 0 {
+            return fail("its event list is cut short");
+        }
+        let events: Vec<(u64, u32)> = events
+            .chunks_exact(2)
+            .map(|pair| (u64::from(pair[0]), pair[1]))
+            .collect();
+        input.add_events(step, neurons, &events)?;
+
+        let mut exempt = Flags::default();
+        let mut silenced = Flags::default();
+        for (flags, list) in [(&mut exempt, read.u32s()?), (&mut silenced, read.u32s()?)] {
+            if !in_range(&list) {
+                return fail("it names a neuron the network does not have");
+            }
+            for neuron in list {
+                flags.set(neuron as usize, neurons, true);
+            }
+        }
+        let changed = read.u32s()?;
+        let gains: Vec<R> = read.reals()?;
+        if changed.len() != gains.len() || !in_range(&changed) {
+            return fail("its gains do not fit the network");
+        }
+        let mut gain = Vec::new();
+        if !changed.is_empty() {
+            gain = vec![R::ONE; neurons];
+            for (&neuron, &value) in changed.iter().zip(&gains) {
+                gain[neuron as usize] = value;
+            }
+        }
+        let overlay = read.u32s()?;
+        if overlay.len() % 3 != 0 {
+            return fail("its weight changes are cut short");
+        }
+        let overlay = Overlay::from_entries(
+            &self.net.graph,
+            overlay
+                .chunks_exact(3)
+                .map(|entry| (entry[0], entry[1], entry[2] as i32)),
+        )?;
+        read.finish()?;
+
+        self.seed = seed;
+        self.step = step;
+        self.cells = cells;
+        self.ring = ring;
+        self.awake = awake;
+        self.input = input;
+        self.exempt = exempt;
+        self.silenced = silenced;
+        self.gain = gain;
+        self.overlay = overlay;
+        Ok(())
+    }
+
+    /// A 64-bit fingerprint of [`Fly::checkpoint`]: equal for two flies exactly
+    /// when everything that decides their future is equal, bit for bit.
+    pub fn state_hash(&self) -> u64 {
+        let bytes = self.checkpoint();
+        let mut hasher = StateHasher::new();
+        hasher.word(bytes.len() as u64);
+        for chunk in bytes.chunks(8) {
+            let mut word = [0u8; 8];
+            word[..chunk.len()].copy_from_slice(chunk);
+            hasher.word(u64::from_le_bytes(word));
+        }
+        hasher.finish()
+    }
+}
+
+const MAGIC: &[u8] = b"DROSFLY\x01";
+
+fn model_values(model: &Model) -> [f64; 10] {
+    [
+        model.dt,
+        model.v_rest,
+        model.v_reset,
+        model.v_threshold,
+        model.tau_membrane,
+        model.tau_synapse,
+        model.refractory,
+        model.delay,
+        model.weight,
+        model.input_weight,
+    ]
+}

@@ -1,0 +1,118 @@
+//! The step, with every neuron updated every time. This is the reference: it is
+//! written to be read and checked against Brian2, not to be fast.
+//!
+//! One step has five parts, in this order. The order is the one Brian2 runs the
+//! published model in, and three projects that tested against Brian2 agree on it.
+//!
+//! 1. **Update.** Every neuron that is not frozen moves one step forward by the
+//!    exact solution of its equations.
+//! 2. **Threshold.** A neuron whose voltage is now strictly above threshold fires.
+//! 3. **Arrivals.** The spikes fired `delay` steps ago reach their targets. A
+//!    frozen target drops what arrives.
+//! 4. **External input.** Input events add to the voltage, again unless the neuron
+//!    is frozen.
+//! 5. **Reset.** Each neuron that fired returns to the reset voltage with its
+//!    synaptic variable at zero, is frozen for the refractory period, and has its
+//!    spike put in transit.
+//!
+//! Two consequences worth knowing. A spike fired at step `t` changes its targets'
+//! synaptic variable at step `t + delay` and their voltage one step later. And
+//! because the reset comes last, anything that reaches a neuron in the step it
+//! fires is erased.
+
+use super::fly::{Fly, gather};
+use super::real::Real;
+
+impl<R: Real> Fly<R> {
+    pub(super) fn step_dense(&mut self) {
+        let Self {
+            net,
+            step,
+            cells,
+            ring,
+            input,
+            exempt,
+            silenced,
+            gain,
+            overlay,
+            readout,
+            stats,
+            touched,
+            fired,
+            kicked,
+            ..
+        } = self;
+        let k = &net.k;
+        let now = *step;
+
+        // 1. Update, and 2. threshold.
+        fired.clear();
+        for (neuron, cell) in cells.iter_mut().enumerate() {
+            if now < cell.frozen_until {
+                continue;
+            }
+            (cell.u, cell.g) = k.step.apply(cell.u, cell.g);
+            if cell.u > k.threshold {
+                fired.push(neuron as u32);
+            }
+        }
+        stats.updates += cells.len() as u64;
+
+        // 3. Arrivals. Contacts are summed per target as integers, then turned into
+        // millivolts once, so the order of the spikes cannot change the result.
+        let slot = (now % k.delay) as usize;
+        let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
+        stats.delivered += delivered;
+        for &target in &touched[..reached] {
+            let cell = &mut cells[target as usize];
+            cell.flags = 0;
+            if cell.contacts == 0 {
+                continue;
+            }
+            if now < cell.frozen_until {
+                stats.dropped += 1;
+                continue;
+            }
+            stats.inhibited += u64::from(cell.contacts < 0);
+            let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+            if !gain.is_empty() {
+                millivolts = millivolts * gain[target as usize];
+            }
+            cell.g += millivolts;
+        }
+
+        // 4. External input.
+        kicked.clear();
+        input.collect(now, kicked);
+        for &neuron in kicked.iter() {
+            let cell = &mut cells[neuron as usize];
+            if now < cell.frozen_until {
+                stats.dropped += 1;
+            } else {
+                cell.u += k.input_weight;
+            }
+        }
+
+        // 5. Reset. A neuron that fired at step `now` is next updated at step
+        // `now + refractory`; one without a refractory period, at the next step.
+        let in_transit = &mut ring[slot];
+        in_transit.clear();
+        for &neuron in fired.iter() {
+            let cell = &mut cells[neuron as usize];
+            cell.u = k.reset;
+            cell.g = R::ZERO;
+            let refractory = if exempt.get(neuron as usize) {
+                0
+            } else {
+                k.refractory
+            };
+            cell.frozen_until = now + refractory;
+            readout.record(now, neuron);
+            if !silenced.get(neuron as usize) {
+                in_transit.push(neuron);
+            }
+        }
+
+        *step = now + 1;
+    }
+}

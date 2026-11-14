@@ -1,0 +1,203 @@
+//! The step, skipping every neuron that provably cannot fire. This is what runs.
+//!
+//! Most neurons, most of the time, sit below threshold with too little synaptic
+//! drive to get there. Their equations have an exact solution over any number of
+//! steps, so such a neuron need not be stepped at all: its state is left as it was
+//! and brought up to date in one go when something reaches it.
+//!
+//! **When a neuron may sleep.** With `u` the voltage above rest and `g` the
+//! synaptic variable, `u` always moves towards `g`, and `g` towards zero. So if
+//! both are at or below the threshold, `u` can never rise above it without new
+//! input. That test costs two comparisons. Only neurons that fail it are stepped.
+//!
+//! **What wakes one.** Input: a spike arriving or an external event. The neuron is
+//! first brought up to date in closed form (a table lookup and three
+//! multiplications, whatever the gap), then the input is added, then the test is
+//! made again.
+//!
+//! **How it differs from the dense kernel.** In exact arithmetic, not at all. In
+//! floating point, carrying a state over `n` steps at once rounds differently from
+//! `n` single steps, so the two kernels agree spike for spike for a while and then
+//! only in their statistics. Each is fully reproducible on its own.
+//!
+//! Nothing here depends on where a call to `advance` begins or ends: a sleeping
+//! neuron is brought up to date only when input reaches it, never because a call
+//! finished. Reading a voltage computes the present value without storing it.
+
+use super::fly::{AWAKE, Cell, FIRED, Fly, Kernel, TOUCHED, gather};
+use super::model::Coefficients;
+use super::real::Real;
+
+impl<R: Real> Cell<R> {
+    /// Whether the neuron can never fire without new input.
+    #[inline]
+    fn can_sleep(&self, k: &Coefficients<R>) -> bool {
+        self.u <= k.threshold && self.g <= k.threshold
+    }
+
+    /// The state `(u, g)` as it is once `to` steps are accounted for. Steps at
+    /// which the neuron is frozen change nothing.
+    #[inline]
+    fn carried(&self, k: &Coefficients<R>, to: u32) -> (R, R) {
+        let from = self.at.max(self.frozen_until);
+        // A neuron exactly at rest stays there, which is the common case.
+        if to <= from || (self.u == R::ZERO && self.g == R::ZERO) {
+            (self.u, self.g)
+        } else {
+            k.decay(self.u, self.g, to - from)
+        }
+    }
+
+    /// Brings a sleeping neuron up to date, so that input can be added to it.
+    #[inline]
+    fn catch_up(&mut self, k: &Coefficients<R>, to: u32) {
+        (self.u, self.g) = self.carried(k, to);
+        self.at = to;
+    }
+}
+
+impl<R: Real> Fly<R> {
+    pub(super) fn step_lazy(&mut self) {
+        let Self {
+            net,
+            step,
+            cells,
+            ring,
+            awake,
+            input,
+            exempt,
+            silenced,
+            gain,
+            overlay,
+            readout,
+            stats,
+            touched,
+            fired,
+            kicked,
+            ..
+        } = self;
+        let k = &net.k;
+        let now = *step;
+        // Once this step's update is done, a neuron's state accounts for this many.
+        let next = now + 1;
+
+        // 1. Update and 2. threshold, for the neurons that are awake. Each then
+        // stays awake, goes to sleep, or fires.
+        fired.clear();
+        stats.updates += awake.len() as u64;
+        let mut staying = 0;
+        for index in 0..awake.len() {
+            let neuron = awake[index];
+            let cell = &mut cells[neuron as usize];
+            if now >= cell.frozen_until {
+                (cell.u, cell.g) = k.step.apply(cell.u, cell.g);
+            }
+            cell.at = next;
+            if cell.u > k.threshold {
+                cell.flags = FIRED;
+                fired.push(neuron);
+            } else if cell.can_sleep(k) {
+                cell.flags = 0;
+            } else {
+                awake[staying] = neuron;
+                staying += 1;
+            }
+        }
+        awake.truncate(staying);
+        // Ascending, as the dense kernel finds them, so the spike log and the
+        // spikes in transit do not depend on the order neurons woke in.
+        fired.sort_unstable();
+
+        // In parts 3 and 4, input reaches a neuron like this: it is brought up to
+        // date, the input is added, and it wakes if it could now fire. A frozen
+        // neuron drops the input. So does one that fired at this step, since the
+        // reset in part 5 would erase it anyway.
+
+        // 3. Arrivals.
+        let slot = (now % k.delay) as usize;
+        let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
+        stats.delivered += delivered;
+        let (mut dropped, mut woken, mut inhibited) = (0u64, 0u64, 0u64);
+        for &target in &touched[..reached] {
+            let cell = &mut cells[target as usize];
+            cell.flags &= !TOUCHED;
+            if cell.contacts == 0 || cell.flags & FIRED != 0 {
+                continue;
+            }
+            if now < cell.frozen_until {
+                dropped += 1;
+                continue;
+            }
+            let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+            if !gain.is_empty() {
+                millivolts = millivolts * gain[target as usize];
+            }
+            cell.catch_up(k, next);
+            cell.g += millivolts;
+            if cell.flags & AWAKE == 0 && !cell.can_sleep(k) {
+                cell.flags |= AWAKE;
+                awake.push(target);
+                woken += 1;
+            } else {
+                inhibited += u64::from(cell.contacts < 0);
+            }
+        }
+
+        // 4. External input.
+        kicked.clear();
+        input.collect(now, kicked);
+        for &neuron in kicked.iter() {
+            let cell = &mut cells[neuron as usize];
+            if cell.flags & FIRED != 0 {
+                continue;
+            }
+            if now < cell.frozen_until {
+                dropped += 1;
+                continue;
+            }
+            cell.catch_up(k, next);
+            cell.u += k.input_weight;
+            if cell.flags & AWAKE == 0 && !cell.can_sleep(k) {
+                cell.flags |= AWAKE;
+                awake.push(neuron);
+                woken += 1;
+            }
+        }
+        stats.dropped += dropped;
+        stats.woken += woken;
+        stats.inhibited += inhibited;
+
+        // 5. Reset. A neuron that has just been reset can always sleep.
+        let in_transit = &mut ring[slot];
+        in_transit.clear();
+        for &neuron in fired.iter() {
+            let cell = &mut cells[neuron as usize];
+            cell.u = k.reset;
+            cell.g = R::ZERO;
+            let refractory = if exempt.get(neuron as usize) {
+                0
+            } else {
+                k.refractory
+            };
+            cell.frozen_until = now + refractory;
+            cell.flags = 0;
+            readout.record(now, neuron);
+            if !silenced.get(neuron as usize) {
+                in_transit.push(neuron);
+            }
+        }
+
+        *step = next;
+    }
+
+    /// A neuron's voltage above rest and synaptic variable as they are now. In the
+    /// lazy kernel a sleeping neuron's present state is worked out here and not
+    /// stored, so that reading never changes a result.
+    pub(super) fn state(&self, neuron: usize) -> (R, R) {
+        let cell = &self.cells[neuron];
+        match self.kernel {
+            Kernel::Dense => (cell.u, cell.g),
+            Kernel::Lazy => cell.carried(&self.net.k, self.step),
+        }
+    }
+}
