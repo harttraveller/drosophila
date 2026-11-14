@@ -72,6 +72,41 @@ impl Table {
 
     /// Decodes a table from the Arrow IPC stream format. `path` and `what` are only
     /// used in error messages.
+    /// The same table with one more text column, or with the column of that
+    /// name replaced. One value per row; `None` is a missing value.
+    pub fn with_text_column(
+        &self,
+        name: &str,
+        values: Vec<Option<String>>,
+    ) -> Result<Self, DataError> {
+        if values.len() != self.batch.num_rows() {
+            return Err(DataError::Selector(format!(
+                "column '{name}' has {} values for a table of {} rows",
+                values.len(),
+                self.batch.num_rows()
+            )));
+        }
+        let column: arrow_array::ArrayRef = std::sync::Arc::new(StringArray::from(values));
+        let field = arrow_schema::Field::new(name, DataType::Utf8, true);
+        let mut fields: Vec<arrow_schema::FieldRef> =
+            self.batch.schema().fields().iter().cloned().collect();
+        let mut columns = self.batch.columns().to_vec();
+        match fields.iter().position(|known| known.name() == name) {
+            Some(position) => {
+                fields[position] = std::sync::Arc::new(field);
+                columns[position] = column;
+            }
+            None => {
+                fields.push(std::sync::Arc::new(field));
+                columns.push(column);
+            }
+        }
+        let schema = std::sync::Arc::new(arrow_schema::Schema::new(fields));
+        let batch = RecordBatch::try_new(schema, columns)
+            .map_err(|error| DataError::Selector(format!("column '{name}': {error}")))?;
+        Ok(Self::new(batch))
+    }
+
     pub fn from_ipc(path: &Path, what: &str, bytes: &[u8]) -> Result<Self, DataError> {
         let corrupt =
             |message: String| DataError::corrupt(path, format!("the {what} table: {message}"));

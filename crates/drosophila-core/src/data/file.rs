@@ -275,6 +275,13 @@ impl GraphFile {
             ));
         }
 
+        // What the crate knows of this dataset's neurons beyond its file: more
+        // columns of the neuron table, in memory only.
+        let mut neurons = neurons;
+        for (name, values) in super::annotations::columns(&manifest.dataset, &body_ids) {
+            neurons = neurons.with_text_column(name, values)?;
+        }
+
         Ok(Self {
             id: *container.id(),
             graph: Arc::new(graph),

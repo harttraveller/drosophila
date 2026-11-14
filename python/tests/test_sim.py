@@ -24,7 +24,7 @@ def test_a_fly_walks_under_its_drive_and_stops_for_sugar(settled: rs.GraphFile) 
     one = fly(settled, seed=1)
     assert (one.ticks, one.time_ms, one.tick_ms) == (0, 0.0, 20.0)
     assert (one.condition, one.precision, one.seed) == ("intact", "f32", 1)
-    assert len(one.driven_neurons()) == 20_200
+    assert len(one.driven_neurons()) == 22_828
 
     walking = harness.sensors({"walk_drive": 0.5})
     feeding = harness.sensors({"walk_drive": 0.5, "taste_labellum.sugar": 1.0})

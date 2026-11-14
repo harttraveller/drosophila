@@ -1,0 +1,149 @@
+{
+  "name": "seeing by photoreceptors",
+  "about": "A striped drum turns round a tethered, walking fly, as in the `turn` scenario. The eye reaches the brain in two ways: by image motion measured by the body and put into the motion cells, and by the light on each ommatidium put into its R7 and R8 photoreceptors. The arms switch each way on and off. The last asks whether the photoreceptors' sign is what stops their signal.",
+  "source": "this project; the fly's turning with a drum is from memory, no source read",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "photoreceptors",
+      "about": "light on the photoreceptors, no measured features",
+      "scenario": {
+        "hear": {
+          "flow_pitch": false,
+          "flow_yaw": false,
+          "loom_expansion": false,
+          "loom_size": false,
+          "target_size": false,
+          "ommatidium": true
+        }
+      }
+    },
+    {
+      "name": "both",
+      "scenario": {
+        "hear": {
+          "ommatidium": true
+        }
+      }
+    },
+    {
+      "name": "blind",
+      "scenario": {
+        "hear": {
+          "flow_pitch": false,
+          "flow_yaw": false,
+          "loom_expansion": false,
+          "loom_size": false,
+          "target_size": false
+        }
+      }
+    },
+    {
+      "name": "photoreceptors, histamine excites",
+      "extends": [
+        "photoreceptors"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "histamine"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "R7 and R8": {
+      "superclass": [
+        "ol_sensory"
+      ],
+      "type": [
+        "R7y",
+        "R7p",
+        "R7d",
+        "R7_unclear",
+        "R8y",
+        "R8p",
+        "R8d",
+        "R8_unclear"
+      ]
+    },
+    "R1 to R6": {
+      "type": [
+        "R1-R6"
+      ]
+    },
+    "L1": {
+      "type": [
+        "L1"
+      ]
+    },
+    "Mi1": {
+      "type": [
+        "Mi1"
+      ]
+    },
+    "T4a": {
+      "type": [
+        "T4a"
+      ]
+    },
+    "HS": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ]
+    },
+    "DNa02": {
+      "type": [
+        "DNa02"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "turn_gain",
+      "variant": "intact",
+      "is": "above",
+      "value": 0.2,
+      "in_fly": "a walking fly turns with a rotating drum (from memory)",
+      "source": "none read"
+    },
+    {
+      "measure": "R7 and R8",
+      "variant": "photoreceptors",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "by construction: the light is put on these cells",
+      "source": "this project's harness"
+    },
+    {
+      "measure": "turn_gain",
+      "variant": "photoreceptors",
+      "is": "above",
+      "value": 0.2,
+      "in_fly": "a fly sees with its photoreceptors; its turning with a drum needs the outer ones, which are not driven here (from memory)",
+      "source": "none read"
+    },
+    {
+      "measure": "turn_gain",
+      "variant": "blind",
+      "is": "same",
+      "than": "photoreceptors",
+      "in_fly": "not a statement about the fly: whether the photoreceptor path does anything at all",
+      "source": "this project"
+    }
+  ],
+  "seeds": 4
+}

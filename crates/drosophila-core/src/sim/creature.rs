@@ -14,13 +14,18 @@ use crate::harness::{Direction, HarnessError, Layout};
 use crate::kernel::Real;
 use crate::kernel::hash::StateHasher;
 
-/// The sensor channels a creature's brain does not hear unless asked to.
+/// The sensor channels a creature's brain does not hear unless asked to. Both
+/// are reported by the body or the world whether or not the brain hears them.
 ///
-/// The body reports every one of its senses. This one floods the brain as the
-/// literature harness encodes it: six legs on the ground give half a million
-/// spikes a second (`meta/agent/docs/findings.md`, entry 12; open question
-/// Q002). It stays reported, and stays off, until that is settled.
-pub const QUIET: [&str; 1] = ["leg_contact"];
+/// - `leg_contact` floods the brain as the literature harness encodes it: six
+///   legs on the ground give half a million spikes a second
+///   (`meta/agent/docs/findings.md`, entry 12; open question Q002). It stays
+///   off until that is settled.
+/// - `ommatidium` is the light on single ommatidia, for the photoreceptors. The
+///   eye reaches the brain in two ways, by measured features and by this, and
+///   the features are the default. A run that wants the photoreceptors
+///   switches this on, and usually the features off.
+pub const QUIET: [&str; 2] = ["leg_contact", "ommatidium"];
 
 /// What turns a body's sensor values into actuator values, tick by tick.
 pub trait Mind {

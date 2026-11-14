@@ -264,6 +264,48 @@ def senses() -> list[Json]:
                         provenance="hand_set",
                     )
                 )
+    out.extend(photoreceptors())
+    return out
+
+
+EYE_COLUMNS = "crates/drosophila-core/annotations/eye-columns-malecns-v1.0.csv"
+LIGHT = 100.0  # events per second in a photoreceptor at full radiance; hand-set
+
+
+def photoreceptors() -> list[Json]:
+    """Light on single ommatidia: one entry for each ommatidium the dataset's authors
+    found an inner photoreceptor for. This is the eye's other path to the brain,
+    beside the measured features; a creature's brain does not hear it unless a run
+    switches it on."""
+    source = (
+        "the R7 and R8 photoreceptors the dataset's authors assigned to this column of the "
+        "medulla (Berg et al. 2025, supplementary table of optic columns), which is the "
+        "ommatidium they sit behind. The outer photoreceptors, R1 to R6, are not assigned "
+        "to columns and are not driven. That light becomes random events, and their rate, "
+        "are this project's"
+    )
+    out: list[Json] = []
+    for line in (repository() / EYE_COLUMNS).read_text().splitlines():
+        if line.startswith(("#", "side,")) or not line:
+            continue
+        side, hex1, hex2, _, _, r7, r8 = line.split(",")
+        if not r7 and not r8:
+            continue
+        column = f"{int(hex1):02}_{int(hex2):02}"
+        name = "left" if side == "L" else "right"
+        where = {"eye_column": [column], "side": [side], "superclass": ["ol_sensory"]}
+        out.append(
+            sense(
+                "ommatidium",
+                f"{name}.{column}",
+                where,
+                "rate",
+                LIGHT,
+                source,
+                limit=LIGHT,
+                provenance="hand_set",
+            )
+        )
     return out
 
 

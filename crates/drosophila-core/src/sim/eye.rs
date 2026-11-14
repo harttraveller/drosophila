@@ -16,9 +16,10 @@
 //! z is up. Azimuth is measured from straight ahead, positive to the left;
 //! elevation from the horizon, positive upwards.
 //!
-//! The lattice is regular and hand-set: the spacing and the field of view are
-//! round figures of the kind the reference projects quote, not a fly's own
-//! (open question Q023).
+//! Which ommatidia an eye has is the connectome dataset's: by default the eyes
+//! are those of the MaleCNS animal. Where each ommatidium looks is laid out by a
+//! rule of this project's, since the dataset does not give it (open question
+//! Q023).
 
 /// A vector in millimetres, or a direction.
 pub type Vector = [f64; 3];
@@ -141,15 +142,19 @@ pub struct Pose {
     pub spin: Vector,
 }
 
-/// The numbers of the lattice. Hand-set (open question Q023).
+/// The numbers of the lattice. Hand-set (open question Q023): the dataset says
+/// which ommatidia an eye has and how they neighbour each other, not where
+/// each one looks.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EyeShape {
     /// The angle between neighbouring ommatidia.
     pub spacing: f64,
-    /// The field of view of the left eye in azimuth: from a little across the
-    /// midline to well behind. The right eye is its mirror image.
-    pub azimuth: (f64, f64),
-    pub elevation: (f64, f64),
+    /// The hex coordinates of the ommatidium at the middle of the eye. The
+    /// dataset's authors take 18, 19.
+    pub middle: (f64, f64),
+    /// Where that ommatidium of the left eye looks: its azimuth and elevation.
+    /// The right eye is the mirror image.
+    pub centre: (f64, f64),
     /// An object below this angular size is a small target.
     pub small_target: f64,
 }
@@ -158,8 +163,8 @@ impl Default for EyeShape {
     fn default() -> Self {
         Self {
             spacing: 5.0_f64.to_radians(),
-            azimuth: ((-10.0_f64).to_radians(), 160.0_f64.to_radians()),
-            elevation: ((-70.0_f64).to_radians(), 80.0_f64.to_radians()),
+            middle: (18.0, 19.0),
+            centre: (70.0_f64.to_radians(), 0.0),
             small_target: 20.0_f64.to_radians(),
         }
     }
@@ -217,70 +222,106 @@ pub struct View {
 }
 
 /// The two eyes of a fly.
+///
+/// An ommatidium is named by the two hex coordinates of the column of the
+/// medulla it feeds, as the connectome dataset names it. By default the eyes
+/// have the ommatidia of the MaleCNS animal: 880 on the left and 892 on the
+/// right ([`crate::data::eye_columns`]).
+///
+/// Where each looks is laid out by a rule, since the dataset does not give it.
+/// The two hex axes run up and forwards and up and backwards, so that the sum
+/// of the coordinates rises towards the top of the eye (which is where the
+/// dataset puts the dorsal rim) and their difference runs from back to front
+/// (which end is the front is a guess). The lattice is wrapped on the sphere
+/// about the direction the middle of the eye looks in, at one spacing between
+/// neighbours.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Eyes {
     pub shape: EyeShape,
     /// The direction each ommatidium looks in, in the head's frame, with its
     /// azimuth and elevation. Left eye, then right.
     directions: [Vec<(Vector, f64, f64)>; 2],
+    /// The hex coordinates of each, in the same order.
+    hexes: [Vec<(u8, u8)>; 2],
 }
 
 impl Default for Eyes {
     fn default() -> Self {
-        Self::new(EyeShape::default())
+        let columns = crate::data::eye_columns("malecns-v1.0").expect("the crate carries them");
+        let side = |left: bool| -> Vec<(u8, u8)> {
+            columns
+                .iter()
+                .filter(|column| column.left == left)
+                .map(|column| (column.hex1, column.hex2))
+                .collect()
+        };
+        Self::new(EyeShape::default(), &side(true), &side(false))
     }
 }
 
 impl Eyes {
-    /// Eyes with a lattice of these numbers: rows of ommatidia a fixed angle
-    /// apart, every other row shifted by half a step.
-    pub fn new(shape: EyeShape) -> Self {
-        let mut left = Vec::new();
-        let row_step = shape.spacing * 3.0_f64.sqrt() / 2.0;
-        let rows = ((shape.elevation.1 - shape.elevation.0) / row_step).floor() as usize;
-        for row in 0..=rows {
-            let elevation = shape.elevation.0 + row as f64 * row_step;
-            // Rows near the poles are shorter, so the step in azimuth widens.
-            let step = shape.spacing / elevation.cos().max(0.05);
-            let shift = if row % 2 == 1 { step / 2.0 } else { 0.0 };
-            let mut azimuth = shape.azimuth.0 + shift;
-            while azimuth <= shape.azimuth.1 {
-                left.push((direction(azimuth, elevation), azimuth, elevation));
-                azimuth += step;
+    /// Eyes with these ommatidia, each named by its hex coordinates.
+    pub fn new(shape: EyeShape, left: &[(u8, u8)], right: &[(u8, u8)]) -> Self {
+        let (azimuth, elevation) = shape.centre;
+        let middle = direction(azimuth, elevation);
+        // At the middle of the left eye: towards the front, and up.
+        let front = [azimuth.sin(), -azimuth.cos(), 0.0];
+        let up = cross(front, middle);
+        let look = |&(hex1, hex2): &(u8, u8), mirror: bool| {
+            let p = f64::from(hex1) - shape.middle.0;
+            let q = f64::from(hex2) - shape.middle.1;
+            let forwards = shape.spacing * 3.0_f64.sqrt() / 2.0 * (p - q);
+            let upwards = shape.spacing / 2.0 * (p + q);
+            let away = forwards.hypot(upwards);
+            let mut ray = if away == 0.0 {
+                middle
+            } else {
+                let along = add(scale(front, forwards / away), scale(up, upwards / away));
+                add(scale(middle, away.cos()), scale(along, away.sin()))
+            };
+            if mirror {
+                ray[1] = -ray[1];
             }
-        }
-        let right = left
-            .iter()
-            .map(|&(_, azimuth, elevation)| (direction(-azimuth, elevation), -azimuth, elevation))
-            .collect();
+            (ray, ray[1].atan2(ray[0]), ray[2].clamp(-1.0, 1.0).asin())
+        };
         Self {
             shape,
-            directions: [left, right],
+            directions: [
+                left.iter().map(|hex| look(hex, false)).collect(),
+                right.iter().map(|hex| look(hex, true)).collect(),
+            ],
+            hexes: [left.to_vec(), right.to_vec()],
         }
     }
 
-    /// The number of ommatidia in one eye.
-    pub fn count(&self) -> usize {
-        self.directions[0].len()
+    /// The number of ommatidia in an eye. 0 is the left eye.
+    pub fn count(&self, eye: usize) -> usize {
+        self.directions[eye].len()
     }
 
     /// The direction each ommatidium of an eye looks in, in the head's frame.
-    /// 0 is the left eye.
     pub fn directions(&self, eye: usize) -> impl Iterator<Item = Vector> + '_ {
         self.directions[eye]
             .iter()
             .map(|&(direction, _, _)| direction)
     }
 
+    /// The hex coordinates of each ommatidium of an eye, in the order of
+    /// [`Eyes::directions`] and of a [`View`]'s `light`.
+    pub fn hexes(&self, eye: usize) -> &[(u8, u8)] {
+        &self.hexes[eye]
+    }
+
     /// Whether a direction in the head's frame, with something of angular
-    /// radius `half` around it, falls in an eye's field of view.
-    fn in_field(&self, eye: usize, azimuth: f64, elevation: f64, half: f64) -> bool {
-        let azimuth = if eye == 0 { azimuth } else { -azimuth };
-        let margin = half + self.shape.spacing / 2.0;
-        azimuth >= self.shape.azimuth.0 - margin
-            && azimuth <= self.shape.azimuth.1 + margin
-            && elevation >= self.shape.elevation.0 - margin
-            && elevation <= self.shape.elevation.1 + margin
+    /// radius `half` around it, falls in an eye's field of view: within that,
+    /// and three quarters of a spacing, of where some ommatidium looks.
+    fn in_field(&self, eye: usize, towards: Vector, half: f64) -> bool {
+        let reach = (half + 0.75 * self.shape.spacing).min(std::f64::consts::PI);
+        let nearest = self.directions[eye]
+            .iter()
+            .map(|&(ray, _, _)| dot(ray, towards))
+            .fold(-1.0, f64::max);
+        nearest >= reach.cos()
     }
 
     /// What the eyes see of a scene from a pose.
@@ -398,7 +439,7 @@ impl Eyes {
         let head = to_head(&pose.rotation, towards);
         let azimuth = head[1].atan2(head[0]);
         let elevation = head[2].clamp(-1.0, 1.0).asin();
-        if !self.in_field(eye, azimuth, elevation, size / 2.0) {
+        if !self.in_field(eye, head, size / 2.0) {
             return None;
         }
         // Hidden if something else is met first on the way to its centre.
@@ -503,20 +544,51 @@ mod tests {
     }
 
     #[test]
-    fn the_lattice_has_about_as_many_ommatidia_as_an_eye() {
+    fn the_eyes_have_the_ommatidia_of_the_animal() {
         let eyes = Eyes::default();
-        assert!((700..1000).contains(&eyes.count()), "{}", eyes.count());
-        // The right eye is the mirror image of the left.
-        let left: Vec<Vector> = eyes.directions(0).collect();
-        let right: Vec<Vector> = eyes.directions(1).collect();
-        assert_eq!(left.len(), right.len());
-        for (a, b) in left.iter().zip(&right) {
-            assert!(close(a[0], b[0], 1e-12) && close(a[1], -b[1], 1e-12) && a[2] == b[2]);
-            assert!(close(length(*a), 1.0, 1e-12));
+        assert_eq!((eyes.count(0), eyes.count(1)), (880, 892));
+        assert_eq!(eyes.hexes(1)[0], (1, 7));
+        // The same ommatidium of the two eyes looks in mirror-image directions.
+        let at = |eye: usize, hex: (u8, u8)| {
+            let index = eyes
+                .hexes(eye)
+                .iter()
+                .position(|&found| found == hex)
+                .unwrap();
+            eyes.directions(eye).nth(index).unwrap()
+        };
+        let (left, right) = (at(0, (18, 19)), at(1, (18, 19)));
+        assert!(close(left[0], right[0], 1e-12) && close(left[1], -right[1], 1e-12));
+        // The middle of the left eye looks 70 degrees to the left, level.
+        let middle = [
+            70.0_f64.to_radians().cos(),
+            70.0_f64.to_radians().sin(),
+            0.0,
+        ];
+        assert!(close(dot(left, middle), 1.0, 1e-12));
+        // Neighbours along each of the three hex axes are one spacing apart,
+        // near the middle.
+        for neighbour in [(19, 19), (18, 20), (19, 20)] {
+            let apart = dot(left, at(0, neighbour)).clamp(-1.0, 1.0).acos();
+            assert!(
+                close(apart, eyes.shape.spacing, 1e-3),
+                "{neighbour:?} {apart}"
+            );
         }
-        // Neighbours in a row are one spacing apart.
-        let apart = dot(left[0], left[1]).acos();
-        assert!(close(apart, eyes.shape.spacing, 0.01), "{apart}");
+        // Both coordinates larger is higher (the dorsal rim is there); the first
+        // larger and the second smaller is further forwards.
+        assert!(at(0, (25, 26))[2] > left[2] + 0.3);
+        let forwards = at(0, (22, 15));
+        assert!(forwards[0] > left[0] + 0.3 && close(forwards[2], 0.0, 1e-9));
+        for eye in 0..2 {
+            assert!(
+                eyes.directions(eye)
+                    .all(|ray| close(length(ray), 1.0, 1e-12))
+            );
+        }
+        // Eyes of another animal: any ommatidia can be given.
+        let small = Eyes::new(EyeShape::default(), &[(18, 19)], &[(18, 19), (19, 19)]);
+        assert_eq!((small.count(0), small.count(1)), (1, 2));
     }
 
     #[test]
@@ -536,10 +608,11 @@ mod tests {
         // back motion. The two eyes together can, since a turn gives them
         // opposite signs.
         assert!(view.flow[0].forward > 0.1);
-        assert!(close(view.flow[0].forward, -view.flow[1].forward, 1e-9));
+        // (Nearly opposite: the two eyes do not have quite the same ommatidia.)
+        assert!(close(view.flow[0].forward, -view.flow[1].forward, 0.03));
         assert!(view.flow[0].lift.abs() < 1e-9);
         assert!(close(view.mean[0], 0.5, 1e-12));
-        assert_eq!(view.light[0].len(), eyes.count());
+        assert_eq!(view.light[0].len(), eyes.count(0));
 
         // A head that turns left at the same rate in a still drum sees the
         // reverse, and a head that turns with the drum sees no motion.
@@ -571,7 +644,7 @@ mod tests {
         assert!(close(view.flow[0].forward, 0.5, 1e-9), "{:?}", view.flow[0]);
         assert!(close(view.flow[1].forward, 0.5, 1e-9));
         // Front to back on both sides.
-        assert!(view.flow[0].yaw > 0.1 && close(view.flow[0].yaw, view.flow[1].yaw, 1e-9));
+        assert!(view.flow[0].yaw > 0.1 && close(view.flow[0].yaw, view.flow[1].yaw, 0.03));
         // Rising gives lift, and the image moves down.
         pose.velocity = [0.0, 0.0, 25.0];
         let view = eyes.look(&fixed, &pose);

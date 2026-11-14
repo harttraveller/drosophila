@@ -24,6 +24,7 @@ use super::body::{Anatomy, Body, Ground, Mode};
 use super::eye::{
     Blob, Eyes, Hit, Pose, Scene, Vector, View, add, dot, length, scale, sub, to_head,
 };
+use crate::harness::channels::{HEX, ommatidium};
 use crate::harness::{Direction, Layout};
 use crate::kernel::hash::StateHasher;
 
@@ -338,6 +339,9 @@ pub struct Slots {
     temperature: [usize; 2],
     humidity: usize,
     time_of_day: usize,
+    /// Per side: where its first ommatidium is. The others follow in the order
+    /// of their hex coordinates, the first varying slowest.
+    ommatidium: [usize; 2],
 }
 
 impl Slots {
@@ -401,6 +405,8 @@ impl Slots {
             temperature: pair("temperature"),
             humidity: slot("humidity", ""),
             time_of_day: slot("time_of_day", ""),
+            ommatidium: SIDES
+                .map(|side| slot("ommatidium", &format!("{side}.{}", ommatidium(1, 1)))),
         }
     }
 }
@@ -761,6 +767,11 @@ impl World {
         );
         for side in 0..2 {
             out[slots.luminance[side]] = view.mean[side];
+            // The light on each ommatidium, for the photoreceptors.
+            for (&(hex1, hex2), &light) in eyes.hexes(side).iter().zip(&view.light[side]) {
+                let within = (usize::from(hex1) - 1) * usize::from(HEX.1) + usize::from(hex2) - 1;
+                out[slots.ommatidium[side] + within] = light;
+            }
             let flow = view.flow[side];
             for (kind, value) in [
                 flow.yaw,
@@ -1229,10 +1240,35 @@ mod tests {
             bench.value(&body, "flow_yaw", "left"),
             bench.value(&body, "flow_yaw", "right"),
         );
-        assert!(left > 0.05 && (left + right).abs() < 1e-9, "{left} {right}");
+        // (Not exactly opposite: the two eyes do not have quite the same
+        // ommatidia.)
+        assert!(left > 0.05 && (left + right).abs() < 0.01, "{left} {right}");
         assert!(left < 1.0);
         let light = bench.value(&body, "eye_mean_luminance", "left");
         assert!((0.3..0.9).contains(&light), "{light}");
+        // The light on single ommatidia: the middle of the left eye looks level
+        // at the striped wall and sees a dark stripe or a bright one, in the
+        // ambient light; one near the top of the eye sees the sky. Where the eye
+        // has no ommatidium the value stays zero.
+        let values = bench.sense(&body);
+        let one = |element: &str| sensed(&bench.layout, &values, "ommatidium", element);
+        assert!(
+            [0.0, 0.5].contains(&one("left.18_19")),
+            "{}",
+            one("left.18_19")
+        );
+        assert_eq!(one("left.30_30"), 1.0);
+        assert_eq!(one("left.01_01"), 0.0);
+        let lit = (0..2)
+            .map(|side| {
+                let base = bench.slots.ommatidium[side];
+                values[base..base + 1404]
+                    .iter()
+                    .filter(|&&value| value > 0.0)
+                    .count()
+            })
+            .collect::<Vec<_>>();
+        assert!(lit[0] > 600 && lit[1] > 600, "{lit:?}");
         assert_eq!(bench.value(&body, "loom_size", "left"), 0.0);
 
         // A ball coming from the left looms on the left eye only, and darkens it.

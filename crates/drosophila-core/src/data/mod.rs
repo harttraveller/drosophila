@@ -3,8 +3,11 @@
 //! A build reads a dataset's published tables, applies a [`GraphPolicy`], and writes
 //! one file holding the graph, a table of its neurons, a table of units and a
 //! manifest that records every choice and what it removed. [`GraphFile::open`]
-//! reads such a file and refuses it if anything in it does not check out.
+//! reads such a file and refuses it if anything in it does not check out, and
+//! then adds to its neuron table what the crate itself knows about the dataset's
+//! neurons ([`annotations`](eye_columns)).
 
+mod annotations;
 pub mod container;
 mod edges;
 mod error;
@@ -17,6 +20,7 @@ mod sources;
 mod table;
 mod units;
 
+pub use annotations::{EyeColumn, eye_columns};
 pub use error::DataError;
 pub use file::GraphFile;
 pub use flywire::{FlyWireSources, build_flywire};

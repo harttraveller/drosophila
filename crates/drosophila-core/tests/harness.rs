@@ -365,7 +365,7 @@ fn refuses_a_harness_that_does_not_fit() {
     assert!(matches!(
         rig.tick(&mut fly, &[0.0; 3], 200),
         Err(HarnessError::Sensors {
-            expected: 256,
+            expected: 3064,
             found: 3
         })
     ));

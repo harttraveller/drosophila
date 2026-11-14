@@ -13,8 +13,8 @@ from drosophila.literal import ConditionName
 
 def test_the_channel_list_is_the_published_vocabulary() -> None:
     channels = rs.channels()
-    assert rs.channels_version() == 2
-    assert len(channels) == 67
+    assert rs.channels_version() == 3
+    assert len(channels) == 68
     names = [channel[0] for channel in channels]
     assert len(set(names)) == len(names)
     by_name = {channel[0]: channel for channel in channels}
@@ -25,8 +25,12 @@ def test_the_channel_list_is_the_published_vocabulary() -> None:
     assert len(by_name["leg_muscle"][2]) == 36
 
     sensor_names, actuator_names = rs.channel_values()
-    assert (len(sensor_names), len(actuator_names)) == (256, 96)
-    # Version 2 added to the end, so nothing that was there has moved.
+    assert (len(sensor_names), len(actuator_names)) == (3064, 96)
+    # Versions 2 and 3 added to the end, so nothing that was there has moved.
+    assert (sensor_names[256], sensor_names[3063]) == (
+        "ommatidium.left.01_01",
+        "ommatidium.right.36_39",
+    )
     assert (sensor_names[254], sensor_names[255]) == ("time_of_day", "walk_drive")
     assert actuator_names[88:91] == [
         "wing_steering_muscle.right.hg4",
@@ -41,7 +45,7 @@ def test_the_channel_list_is_the_published_vocabulary() -> None:
     assert actuator_names[:3] == ["walk_forward", "walk_turn", "walk_halt"]
 
     values = harness.sensors({"flow_yaw.right": 2.5, "airspeed": 1.0})
-    assert len(values) == 256 and sum(values) == pytest.approx(3.5)
+    assert len(values) == 3064 and sum(values) == pytest.approx(3.5)
     assert values[sensor_names.index("flow_yaw.right")] == pytest.approx(2.5)
     with pytest.raises(KeyError, match="no sensor value 'flow_yaw'"):
         harness.sensors({"flow_yaw": 1.0})
@@ -80,8 +84,16 @@ def test_there_are_ten_conditions_and_five_make_another_graph() -> None:
 def test_the_literature_harness_is_valid_data_with_a_source_for_every_entry() -> None:
     text = harness.literature()
     parsed = json.loads(text)
-    assert (parsed["format"], parsed["dataset"], parsed["channels"]) == (1, "malecns-v1.0", 2)
-    assert len(parsed["senses"]) == 166 and len(parsed["actions"]) == 14
+    assert (parsed["format"], parsed["dataset"], parsed["channels"]) == (1, "malecns-v1.0", 3)
+    assert len(parsed["senses"]) == 1498 and len(parsed["actions"]) == 14
+    # Light on single ommatidia: one entry for each that has an inner photoreceptor,
+    # picked by the column the dataset's authors assigned it to.
+    eyes = [entry for entry in parsed["senses"] if entry["channel"] == "ommatidium"]
+    assert len(eyes) == 1332
+    assert all(
+        set(entry["target"]["where"]) == {"eye_column", "side", "superclass"} for entry in eyes
+    )
+    assert all(1 <= entry["target"]["count"] <= 2 for entry in eyes)
     # Taste on each leg is connected for sugar and for bitter, each to that leg's cells.
     legs = [entry for entry in parsed["senses"] if entry["channel"] == "taste_leg"]
     assert len(legs) == 12
@@ -121,7 +133,7 @@ def test_a_rig_runs_the_literature_harness_on_the_real_graph(settled: rs.GraphFi
     flies = rs.Population(settled.graph(), [1, 1, 2], model=preset.SETTLED.model)
     rigs = [rs.Rig(text, settled), rs.Rig(text, settled, condition="blank_input")]
     assert (rigs[0].condition, rigs[1].condition) == ("intact", "blank_input")
-    assert len(rigs[0].driven_neurons()) == 20_200
+    assert len(rigs[0].driven_neurons()) == 22_828
     for fly, rig in enumerate(rigs):
         rig.attach(flies, fly)
 

@@ -142,10 +142,11 @@ fn a_tethered_fly_turns_with_the_drum_whichever_way_it_goes() {
         );
         // What its eyes saw: the light on every ommatidium, and the motion.
         let view = simulation.view(0);
-        assert_eq!(view.light[0].len(), simulation.eyes().count());
+        assert_eq!(view.light[0].len(), simulation.eyes().count(0));
         assert!(view.light[0].iter().any(|&light| light < 0.2));
         assert!(view.light[0].iter().any(|&light| light > 0.8));
-        assert!(view.flow[0].yaw.abs() > 0.2 && view.flow[0].yaw == -view.flow[1].yaw);
+        assert!(view.flow[0].yaw.abs() > 0.2);
+        assert!((view.flow[0].yaw + view.flow[1].yaw).abs() < 0.01);
         turned.push(outcome.terms["turned"]);
         // The recording is of the scenario that was played.
         assert!(!outcome.recording.scenario.flip);

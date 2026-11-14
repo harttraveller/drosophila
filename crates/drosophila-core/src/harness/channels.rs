@@ -18,7 +18,7 @@
 //! there as well, for a body with joints.
 
 /// The version of the list. It goes up when channels are added.
-pub const VERSION: u32 = 2;
+pub const VERSION: u32 = 3;
 
 /// Which way a channel carries its signal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -65,6 +65,21 @@ fn grid(outer: &[&str], inner: &[&str]) -> Vec<String> {
     outer
         .iter()
         .flat_map(|a| inner.iter().map(move |b| format!("{a}.{b}")))
+        .collect()
+}
+
+/// The largest value of each hex coordinate of an eye column.
+pub const HEX: (u8, u8) = (36, 39);
+
+/// The name of the ommatidium at a pair of hex coordinates: `12_07`.
+pub fn ommatidium(hex1: u8, hex2: u8) -> String {
+    format!("{hex1:02}_{hex2:02}")
+}
+
+/// Every ommatidium name, the first coordinate varying slowest.
+fn ommatidia() -> Vec<String> {
+    (1..=HEX.0)
+        .flat_map(|hex1| (1..=HEX.1).map(move |hex2| ommatidium(hex1, hex2)))
         .collect()
 }
 
@@ -400,6 +415,20 @@ pub fn channels() -> Vec<Channel> {
             "the urge to walk; 0 is none, 1 is full",
             unit,
         ),
+        // Version 3. The light on single ommatidia, for a harness that drives
+        // the photoreceptors. An ommatidium is named by its side and by the two
+        // hex coordinates of the column of the medulla it feeds (`left.12_07`),
+        // over the whole range those coordinates take; an eye has an ommatidium
+        // at fewer than two thirds of them, and the rest stay at zero.
+        sensor(
+            "ommatidium",
+            grid(
+                &SIDES,
+                &ommatidia().iter().map(String::as_str).collect::<Vec<_>>(),
+            ),
+            "relative radiance at one ommatidium",
+            unit,
+        ),
     ];
     list
 }
@@ -546,9 +575,6 @@ mod tests {
     #[test]
     fn the_second_version_is_pinned() {
         let layout = Layout::new();
-        assert_eq!(VERSION, 2);
-        assert_eq!(layout.channels().len(), 67);
-        assert_eq!((layout.sensor_count(), layout.actuator_count()), (256, 96));
         assert_eq!(layout.channel("walk_sideways").unwrap().0, 60);
         assert_eq!(layout.channel("walk_drive").unwrap().0, 66);
         assert_eq!(layout.slot("walk_sideways", ""), Some(89));
@@ -563,6 +589,29 @@ mod tests {
             layout.channel("walk_drive").unwrap().1.direction,
             Direction::Sensor
         );
+    }
+
+    /// Version 3 added one sensor channel to the end: the light on each
+    /// ommatidium, 1,404 names for each eye.
+    #[test]
+    fn the_third_version_is_pinned() {
+        let layout = Layout::new();
+        assert_eq!(VERSION, 3);
+        assert_eq!(layout.channels().len(), 68);
+        assert_eq!((layout.sensor_count(), layout.actuator_count()), (3064, 96));
+        let (index, channel) = layout.channel("ommatidium").unwrap();
+        assert_eq!((index, channel.elements.len()), (67, 2808));
+        assert_eq!(layout.slot("ommatidium", "left.01_01"), Some(256));
+        assert_eq!(layout.slot("ommatidium", "left.01_02"), Some(257));
+        assert_eq!(layout.slot("ommatidium", "left.36_39"), Some(1659));
+        assert_eq!(layout.slot("ommatidium", "right.01_01"), Some(1660));
+        assert_eq!(layout.slot("ommatidium", "right.36_39"), Some(3063));
+        assert_eq!(layout.slot("ommatidium", "left.37_01"), None);
+        assert_eq!(
+            layout.mirrored_slot("ommatidium", "left.12_07"),
+            layout.slot("ommatidium", "right.12_07")
+        );
+        assert_eq!(ommatidium(12, 7), "12_07");
     }
 
     #[test]

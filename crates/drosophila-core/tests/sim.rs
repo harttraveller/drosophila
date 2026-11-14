@@ -427,7 +427,7 @@ fn a_creature_feeds_and_jumps_and_lands() {
     let fly = world.fly(Options::default());
     let body = ReducedBody::new(fly.layout(), [0.0, 0.0, 0.0], 0.0);
     let mut creature = Creature::new(fly, body);
-    assert_eq!(creature.unheard(), ["leg_contact"]);
+    assert_eq!(creature.unheard(), ["leg_contact", "ommatidium"]);
     assert!(
         creature
             .engineered()
@@ -487,7 +487,7 @@ fn a_creature_feeds_and_jumps_and_lands() {
 
     // Switched on, the quiet channel reaches the brain.
     creature.hear("leg_contact", true).unwrap();
-    assert!(creature.unheard().is_empty());
+    assert_eq!(creature.unheard(), ["ommatidium"]);
     assert_ne!(creature.state_hash(), start);
     creature.reset(None).unwrap();
     assert_eq!(creature.state_hash(), start);
