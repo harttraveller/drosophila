@@ -157,6 +157,15 @@ Made when building started, 2026-11-14:
 - **The app is a workspace of its own in `tauri/`**: a backend with no window, the Tauri shell, and the frontend (section 8).
 - **A fly is played back by simulating it again**, as section 2 says, and what comes back is a film: where every body and thing was at every tick. It is JSON for now. The binary snapshots of `plan.md` are for the live stream of Simulate.
 
+Made when Simulate was built, 2026-11-14:
+
+- **One live simulation at a time.** Opening a scenario ends the one that was open. Leaving the Simulate screen, or hiding the window, pauses it and does not end it.
+- **Snapshots are fetched, not pushed.** The simulation thread keeps its latest snapshot and the page asks for it every frame. The simulation never waits for the page, and a snapshot that is replaced before it was fetched is counted as dropped. `plan.md` says pushed; fetching does the same job through one command and works the same in a browser.
+- **A scenario saved from the app goes to `~/.drosophila/scenarios/`**, not into the repository, and never over a file that is there.
+- **The pace is 0.1, 0.25 or 1 times real time, or as fast as it runs.** On this machine the fly's brain in a world runs at about 0.7 times real time, so 1 times is shown as slow motion.
+- **A live simulation stops once at the end of its scenario's time and can be run on.**
+- **"Another fly" is not a place tool yet.** A brain cannot be added to a running world (section 2 lists several flies for the second build, and the place tool with them).
+
 Open:
 
 - How Simulate's World view is laid out when a recording is being played back in it. It can wait for scrubbing back, which is in the second build.
@@ -173,9 +182,9 @@ Kept up to date as the app is built. First part, 2026-11-14.
 
 | Part | What it is |
 |---|---|
-| `backend/` | Everything the app does, with no window: a command as JSON in, a reply as JSON out. The library of experiments and screens, a queue that runs them with progress and cancelling, the history on disk, and films. It has its own tests, on the real brain |
-| `backend/src/bin/serve.rs` | The backend over HTTP on this machine, so that the frontend can be worked on and photographed in a browser |
-| `shell/` | The Tauri window. It passes commands to the backend and adds nothing |
+| `backend/` | Everything the app does, with no window: a command as JSON in, a reply as JSON out. The library of experiments and screens, a queue that runs them with progress and cancelling, the history on disk, films, and the live simulation (`session.rs`: its thread, its queue of requests, its snapshots). It has its own tests, on the real brain |
+| `backend/src/bin/serve.rs` | The backend over HTTP on this machine, so that the frontend can be worked on, photographed and driven with real clicks in a browser |
+| `shell/` | The Tauri window. Two Tauri commands, called from the page with `invoke`: `command` passes a request to the backend as JSON, and `snapshot` returns the live simulation's latest snapshot as bytes. It adds nothing of its own |
 | `ui/` | The frontend |
 
 To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `cargo run --release --manifest-path tauri/Cargo.toml -p drosophila-app` from the repository's root. Runs are saved under `~/.drosophila/history/`.
@@ -186,14 +195,33 @@ To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `car
 - **Experiment, Results**: the library with expectations met per experiment and overall; an experiment's description, arms and what each changes; run, with a queue, progress, speed, time left and cancel; "run all"; the results table with mean, standard deviation and one dot for each fly; picking a fly by its dot; expectations with what was found, met or not, what the fly does and the source; screens listed and run.
 - **Experiment, Playback**: one view for each arm on one clock (up to four), the same camera (follow or top), the world drawn from the film (arena, striped wall turning, things, the fly, its path); per arm its name, its change and its measures beside the arm's mean; traces of every reading and of the commands that act, overlaid, with the scoring window; expectations and the measures table; the fly chosen by seed; a check that each fly simulated again is the one the report counted.
 - **Transport**: play, pause, one tick, back to the start, speed, a timeline with what happened marked and the window shaded, simulated time and tick.
-- **History**: every saved run, newest first, with what it ran on and how fast; opening one goes to its experiment.
+- **History**: every saved run, newest first, with what it ran on and how fast; opening one goes to its experiment. A recorded simulation is listed with whether it replays exactly, or a button that checks; opening one opens its scenario and seed in Simulate.
+- **Simulate, World** (second part, the same day):
+  - the scenario picker (the core's files and the ones saved from the app), seed, restart, "save as scenario";
+  - the world in 3D with follow, orbit and top cameras; the fly, its path, the things, a striped wall turning;
+  - the things in the world with their fields; place tools for food, a drop, a post and a ball that looms at the fly; a click on the floor places, a drag moves, and what is drawn is where the simulation then says the thing is;
+  - what the brain commands: every value the harness reads, with its range, beside the rates of the neurons it is read from, left and right; "no signal" where none of them fired; for an event, the tick it last fired at;
+  - what the body senses: every sensor channel with a value that is not zero, with what is held by the experimenter and what is not sent to the brain marked;
+  - "Not the fly": the stand-ins, the supplied behaviours, the experimenter's inputs (held, changed, let go) and the tether as switches, and the line over the view that says what is moving the body;
+  - the two eyes, ommatidium by ommatidium; watched groups of neurons with their rates over the last seconds, added by a selector;
+  - the session log: everything done by hand and everything that happened, with its tick;
+  - the transport: run, pause, one tick, restart, pace; simulated time, tick, real-time factor, compute time per tick, whole-brain spikes, snapshots dropped; the timeline with every act and event;
+  - "save recording", and a check that makes the recording again on a new brain and says whether every hash was met.
 
 **Not built yet**, of what section 2 marks for the first build:
 
-- All of Simulate (World and Brain). The screen says so.
+- Simulate's Brain view and the small soma cloud on the World view. The tab says so.
+- On Simulate's World view: the camera through the eyes; "save as an experiment"; a second fly; odour, light and wind as place tools (the world has them, the tools do not); labels in the view at the legs that taste; taking a watched group away.
 - Experiment's Brain view; an experiment as an editable form; the arm editor and the expectation editor; export; the results of a screen (a screen can be run and its report is saved, and nothing shows its ranking).
 - History's detail of one item (every hash, the model constants), and reopening an old run in place of the latest.
-- Real-time factor, compute time per tick, whole-brain spikes and snapshots dropped in the transport: they belong to a live simulation.
 - The fly is a plain drawn model. The mesh is asset work of its own (`plan.md`, phase 6).
 
-**How it is checked:** the backend's tests run a real experiment through the commands and compare the report with the bench's own, bit for bit; `DROSOPHILA_SELFTEST=1` opens the real window, asks the backend for its status through the window's own channel, checks the page drew, and closes; the screens were photographed in a headless browser against the mock.
+**The live simulation, in short.** The core's `Live` (`sim/live.rs`) is a scenario taken a tick at a time; `Scenario::play` is a `Live` run that nothing is done to. Everything done by hand is an `Act` (a change to the world, an input held or let go, a part of the body switched, the tether), kept with the tick it came before; the recording carries them and makes the run again. The backend's thread steps the `Live` run at the pace asked for, takes requests between ticks, and leaves a snapshot: a 64-byte header and five sections of 32-bit floats (flies, things, actuator values, gauge rates, sensor values), whose places the session's description gives. The description also carries everything that changes rarely, with a `structure` number that goes up when the snapshot's shape does.
+
+**How it is checked:**
+
+- The backend's tests run a real experiment through the commands and compare the report with the bench's own, bit for bit.
+- They run a live simulation through the commands (ticks, things done by hand, a refusal, a pace, saving) beside the same run made with the core alone, and compare positions, commands and the recordings, which must be equal; the saved recording made again on a new brain meets its hash.
+- The snapshot's layout is pinned by a file (`backend/tests/fixtures/snapshot-v1.bin` with its description) that the backend's test writes and compares, and that the page's own decoder reads in its test (`ui/src/snapshot.test.ts`).
+- `DROSOPHILA_SELFTEST=1` opens the real window, asks the backend for its status through the window's own channel, opens a simulation and fetches a snapshot of its second tick as bytes, checks the page drew, and closes.
+- The screens were photographed in a headless browser against the mock, and Simulate was driven there with real clicks (a post placed and dragged, a switch, a ball sent at the fly, run, save, check), each compared with what the backend then reported.

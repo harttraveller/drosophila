@@ -179,12 +179,15 @@ Raised by the user on 2026-11-14, as a deferred task. Not started.
 
 From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
 
-- **Simulate, World**: a live simulation on its own thread with the binary snapshot stream, the command queue applied at tick boundaries, the panels of the mock. This is the largest piece left.
+- **Simulate, World, what is left**: the camera through the eyes; "save as an experiment" (the scenario as the protocol, what was done by hand as an arm); playing a recorded simulation back in the view, and scrubbing back; a second fly while it runs, which needs the core to add a creature to a running simulation; odour, light and wind tools; taking a watched group away; labels in the view.
+- **A session's parts are not in a scenario file.** "Save as scenario" keeps the world, the flies, the inputs and the tether; a stand-in or supplied behaviour that was switched is not something a scenario file can say.
+- **Snapshots only of what is shown.** Every snapshot carries all 3,064 sensor values (12 kB). `plan.md` asks for heavy data only while its panel is open.
+- **A check of a long recording blocks its command** for as long as the run took. It should be a job in the queue.
 - **Simulate, Brain**: the soma cloud needs the soma positions as a small binary from MaleCNS `somaLocation`.
 - **Experiment**: the arm editor and the expectation editor (the form that writes an experiment file), the results of a screen, export, past runs of one experiment side by side.
 - **History**: the detail of one run, and opening an old run in place of the latest.
 - **The fly's mesh**, decimated from the flybody meshes with a notice (`plan.md`, phase 6).
 - **A film as binary.** A film of a long run is large as JSON: 300 frames are a few hundred kilobytes, an hour would not be workable.
 - **A second fly in a film's view.** A film holds every fly; the view draws the first.
-- **A self-test in the checks.** `DROSOPHILA_SELFTEST=1` opens a real window, so it is run by hand and not by `uv run check`.
+- **A self-test in the checks.** `DROSOPHILA_SELFTEST=1` opens a real window, so it is run by hand and not by `uv run check`. The same goes for driving Simulate with real clicks in a headless browser, which was done by a script that is not in the repository.
 - **Packaging**: icons in every size, a bundle, signing (plan phase 7).

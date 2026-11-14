@@ -235,7 +235,7 @@ Sizes are relative effort, not time.
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | done 2026-11-13 |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
-| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend and the Experiment screen with playback are built; Simulate is not (`app-design.md`, section 8) |
+| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend, the Experiment screen with playback and Simulate's World view are built; the Brain views and the editors are not (`app-design.md`, section 8) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
@@ -558,7 +558,8 @@ Stage 3, built 2026-11-14: the world, scenarios and scores. All in `drosophila_c
 - **`Mind`**: what turns sensor values into actuator values. A `Fly` is one; a `Clock`, which follows a schedule and senses nothing, is another, for comparison.
 - **`Simulation`**: a world and several creatures, ticked in a fixed order, each creature on its own thread. A tally per creature of what it did. Inputs a run holds (the walking drive) and three ways to hold a fly (free, pivot, fixed) are stated conditions and are listed with the results.
 - **`Scenario`**: a simulation as a JSON file, seeded, with the mirror image run on odd seeds where the file says so, events that change the world at set times, the clock it is compared with, and score terms reported one by one.
-- **`WorldRecording`**: the scenario, the seed, every change to the world with its tick, and the hash of everything every so many ticks. A replay stops at the first hash that differs.
+- **`WorldRecording`**: the scenario, the seed, every change to the world with its tick, and the hash of everything every so many ticks. A replay stops at the first hash that differs. Since phase 6 it also carries what else was done by hand in a live run (`acts`: inputs held or let go, parts of the body switched, the tether), each with its tick; a recording with none is written as before.
+- **`Live`** (added in phase 6): a scenario taken a tick at a time, to be watched and acted on between ticks. `Scenario::play` is a live run that nothing is done to.
 - **Seven scenario files** in `crates/drosophila-core/scenarios/`: `drink`, `feed`, `escape`, `turn`, `follow`, and `floor-sugar` with its comparison `floor-plain`, after a published experiment.
 - **The runner**: `cargo run --release -p drosophila-core --example scenarios`, which prints each term for the fly beside the comparisons, over seeds.
 - Tests: 5 for the eye, 5 for the world, 1 for the clock, 8 for scenarios with a small brain (drinking, turning, the ball, replay and its refusals, flies that see, hear and touch each other, several brains giving the same run twice).

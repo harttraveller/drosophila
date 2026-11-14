@@ -65,7 +65,7 @@ When you learn something about the fly or the model from a source, or find that 
 
 ## Checks
 
-`uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest, then the desktop app: its frontend's type check and build, and rustfmt, clippy and tests for `tauri/`) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust`, `uv run check python` or `uv run check app` runs one part. The app's steps need `pnpm`. The tool lives in `tools/check/`.
+`uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest, then the desktop app: its frontend's type check, build and tests, and rustfmt, clippy and tests for `tauri/`) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust`, `uv run check python` or `uv run check app` runs one part. The app's steps need `pnpm`. The tool lives in `tools/check/`.
 
 `uv run verify-graph <graph file> --sources ~/.drosophila` re-derives a built graph file from its source tables through code that shares nothing with the builder (`tools/verify/`, written from `meta/agent/docs/graph-file-format.md` alone). Run it after any change to the builder in `crates/drosophila-core/src/data/`, and keep it independent: do not copy builder logic into it.
 
@@ -83,4 +83,5 @@ Follow `meta/agent/docs/app-design.md`: its rules (section 3), its colours (sect
 
 - The frontend never simulates and never draws what the core did not compute. Everything it shows comes from a command to the backend.
 - The backend has no window. Anything the app can do must be testable through a command, and a run through the app must equal the same run without it.
+- What is done to a live simulation by hand goes through the core's `Live::act`, so that it is in the recording. After a change to the snapshot's layout (`tauri/backend/src/session.rs`), raise its version and write the fixture again: `DROSOPHILA_WRITE_FIXTURES=1 cargo test --manifest-path tauri/Cargo.toml -p drosophila-app-backend --test snapshot`.
 - Look at what you build. `tauri/backend` has a `serve` binary so that a screen can be opened in a browser and photographed; a table can be right and the picture it describes still be misread.
