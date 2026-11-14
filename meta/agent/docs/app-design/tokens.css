@@ -1,0 +1,37 @@
+/* Colours and type of the desktop app mock. Meanings are in ../app-design.md, section 4. */
+:root {
+  --ground: #090B0D;
+  --panel: #0F1215;
+  --raised: #161A1E;
+  --selected: #1E2329;
+  --line: #232930;
+  --line-strong: #2E363E;
+  --text: #E7EBEE;
+  --text-2: #A7B1BA;
+  --text-3: #808C96;
+
+  --accent: #C5F04A;        /* selection, primary action, expectation met */
+  --accent-ink: #0B0D0A;    /* text on the accent */
+  --not-met: #FF7D9C;       /* expectation not met: a finding */
+  --not-the-fly: #E9C544;   /* stand-in or supplied behaviour; always with the hatch */
+  --experimenter: #B9A2FF;  /* an input the experimenter applies */
+  --left: #5CCBE6;
+  --right: #F4904A;
+  --spike: #FFE08A;         /* spikes and active senses */
+  --eye: #C4513B;           /* the fly's eyes only */
+
+  --hatch: repeating-linear-gradient(135deg, rgba(233,197,68,0.16) 0 4px, rgba(233,197,68,0) 4px 8px);
+
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius-panel: 6px;
+  --radius-control: 5px;
+  --radius-chip: 4px;
+  --gap: 8px;
+  --panel-header: 30px;
+  --top-bar: 44px;
+  --control: 28px;
+  --text-size: 12px;
+  --label-size: 10.5px;     /* uppercase, 0.08em tracking, weight 600 */
+}
