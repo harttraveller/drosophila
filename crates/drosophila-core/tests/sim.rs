@@ -6,7 +6,8 @@ mod common;
 use common::{HARNESS, harness_graph_file};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::{Condition, Harness, HarnessError, InputKind};
-use drosophila_core::sim::{Fly, Options, Recording, SimError, What};
+use drosophila_core::sim::body::{Body, Flat, Mode, ReducedBody};
+use drosophila_core::sim::{Creature, Fly, Options, Recording, SimError, What};
 
 struct World {
     file: GraphFile,
@@ -415,4 +416,78 @@ fn a_watched_group_reports_its_spikes_each_tick() {
     assert_eq!(twin.watched(feeding), count);
     assert!(fly.watch(&[1_000_000]).is_err());
     assert_eq!(fly.watched(2), None, "a refused group is not added");
+}
+
+/// A fly with a body: the body's senses reach the brain, and the body does what
+/// the brain asks. In the small test harness the motor neuron that extends the
+/// proboscis also fires the jump.
+#[test]
+fn a_creature_feeds_and_jumps_and_lands() {
+    let world = world();
+    let fly = world.fly(Options::default());
+    let body = ReducedBody::new(fly.layout(), [0.0, 0.0, 0.0], 0.0);
+    let mut creature = Creature::new(fly, body);
+    assert_eq!(creature.unheard(), ["leg_contact"]);
+    assert!(
+        creature
+            .engineered()
+            .iter()
+            .any(|part| part.contains("leg_contact"))
+    );
+    assert!(creature.hear("no_such_channel", false).is_err());
+    assert!(
+        creature.hear("walk_forward", false).is_err(),
+        "an actuator is not a sense"
+    );
+
+    let ground = Flat(0.0);
+    let blank = world.sensors(creature.fly(), &[]);
+    let sugar = world.sensors(creature.fly(), &[("taste_labellum", "sugar", 1.0)]);
+    let start = creature.state_hash();
+    creature.fly_mut().record(10).unwrap();
+    for _ in 0..5 {
+        creature.tick(&blank, &ground).unwrap();
+    }
+    assert_eq!(creature.body().state().mode, Mode::Ground);
+
+    // What the brain was given: the body's own senses laid over the world's, with
+    // the quiet channel at zero although the body reports every leg down.
+    let layout = creature.fly().layout().clone();
+    let given = creature.fly().recording().unwrap().frames[0]
+        .sensors
+        .clone();
+    assert_eq!(given[layout.slot("leg_contact", "LF").unwrap()], 0.0);
+    assert_eq!(given[layout.slot("energy", "").unwrap()], 1.0);
+    assert_eq!(given[layout.slot("walk_drive", "").unwrap()], 0.5);
+    assert!((given[layout.slot("leg_load", "LF").unwrap()] - 1.0 / 6.0).abs() < 1e-12);
+
+    let mut airborne = false;
+    for _ in 0..40 {
+        creature.tick(&sugar, &ground).unwrap();
+        airborne |= creature.body().state().airborne();
+    }
+    let state = creature.body().state();
+    assert!(state.proboscis > 0.3, "{}", state.proboscis);
+    assert!(
+        airborne && state.jumps >= 1,
+        "the jump the brain asked for happened"
+    );
+
+    // Without sugar it comes down when the flight limit is reached, and stays.
+    for _ in 0..150 {
+        creature.tick(&blank, &ground).unwrap();
+    }
+    let state = creature.body().state();
+    assert!(state.mode == Mode::Ground && state.landings >= 1 && state.proboscis < 0.01);
+
+    // Switched on, the quiet channel reaches the brain.
+    creature.hear("leg_contact", true).unwrap();
+    assert!(creature.unheard().is_empty());
+    assert_ne!(creature.state_hash(), start);
+    creature.reset(None).unwrap();
+    assert_eq!(creature.state_hash(), start);
+    assert!(matches!(
+        creature.tick(&[0.0; 3], &ground),
+        Err(SimError::Harness(_))
+    ));
 }

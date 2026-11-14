@@ -469,8 +469,8 @@ What was built (2026-11-13). Results are in `fidelity.md`, sections 13 to 15, an
 
 Gaps against the list above:
 
-- **Two paths, not one.** The data harness runs in Rust in one call per tick. `Fly` runs Python encoders and decoders on the kernel, with several calls per tick, and does not go through the rig. They agree on what the literature mapping is only because both were written from the prototype. Decided 2026-11-14 (rule 17): the Rust path is the one that stays, and `Fly` becomes bindings to it. It is the first work of phase 5.
-- **Record and replay** exist in `Fly` (Python) and not in the Rust runtime. Same decision.
+- **Two paths, not one** (closed 2026-11-14, see phase 5, stage 1). The data harness runs in Rust in one call per tick. `Fly` runs Python encoders and decoders on the kernel, with several calls per tick, and does not go through the rig. They agree on what the literature mapping is only because both were written from the prototype. Decided 2026-11-14 (rule 17): the Rust path is the one that stays, and `Fly` becomes bindings to it. It is the first work of phase 5.
+- **Record and replay** exist in `Fly` (Python) and not in the Rust runtime. Same decision. (Closed 2026-11-14.)
 - **An edited graph** goes back to the kernel as a graph in memory, not as a graph file. It can be simulated, and a harness resolved against the original file still fits it as long as no neuron was added or removed. What is missing: it cannot be saved and opened again, it carries no record of what it was derived from, and a graph with neurons added or removed has no neuron table for a harness to be resolved against.
 - **`KernelBrain` refuses** the parts of a model the kernel cannot do: separate excitatory and inhibitory gains, gains by class, thresholds by cell type, and held refractory input. The prototype's `Model.strandbeest()` therefore does not run.
 - **`rustworkx` is a hard dependency** of the package, as it was before this phase, not the optional extra the plan asks for.
@@ -506,7 +506,35 @@ Stage 1, first part, built 2026-11-14:
 - **Bound in Python** as `drosophila.rs.Fly`, with the lock released while Rust runs.
 - Tests: 8 in Rust on a small graph, 3 in Python on MaleCNS.
 
-Stage 1, second part, not done: `drosophila.fly.Fly`, the typed senses and actions of `drosophila.vocabulary`, their options (periods, time-outs, limits, slew), function-valued encoders and decoders, and pacing still run in Python on `KernelBrain`. They move onto `rs.Fly` next, with what is a capability going into Rust and what is a convenience staying in Python.
+Stage 1, second part, built 2026-11-14. There is now one path from a sense to a neuron:
+
+- **`drosophila.fly.Fly` runs on the Rust fly.** `KernelBrain`, the neuron-level handle, holds an `rs.Fly` under the literature harness in place of a bare population.
+- **The built-in senses write channel values and the built-in actions read actuator channels.** Their Python encoders, and the Python walking decoder, are gone: which neurons a sense reaches is said once, in the harness file.
+- **Senses and actions written as functions still work**, beside the harness. For them the Rust fly gained three things: input set on neurons directly, which adds to the harness's and is recorded; spike counts for any group of neurons each tick; and replay one tick at a time, so that a Python decoder can read between ticks.
+- **Recording and replay of a `Fly` are the kernel's.** A replay reproduces the run exactly, including what a sense written as a function put in.
+- **The user's API is unchanged**: the decorators, `step`, `run`, `attach`, `wire`, the typed values. One sense was added, `walk_drive`.
+- Tests: 41 for the loop and slots without a kernel, 9 on MaleCNS. Two of the prototype's 40 checks were retired with the Python walking decoder, whose behaviour is tested in the core.
+
+Still in Python, and why it stays for now:
+
+- **Slot options** (a sense's period, time-out and averaging; an action's limit, dead band and slew) and **pacing**. They are conveniences around the one call per tick and add no capability a Rust caller lacks, but a Rust robot would want them too.
+- **The decoder classes** (`Level`, `Difference`, `Event`, `Switch`), kept as helpers for actions written as functions. The harness has the same decoders in Rust; these are a second implementation, used only when a user writes their own action over neurons.
+- **The body map**, a display of motor pool rates, which is such an action.
+- **What a model can ask for and the kernel refuses**: thresholds by cell type, separate gains, a class-majority sign. `Model.strandbeest()` still does not run.
+
+Stage 2, built 2026-11-14: the body, against scripted actuator values.
+
+- **`drosophila_core::sim::body`**: the `Body` interface (rule 12) and `ReducedBody`.
+  - On the ground: forward, backward and sideways speed and turning follow their commands through short lags; the brake scales them down; the legs step as two tripods at the rate the cycle law gives; each leg reports contact, load and phase.
+  - Leaving the ground: an escape jump (50 ms push, 0.6 m/s at 45 degrees, towards the side the fly is turning to) and a gentler take-off.
+  - In the air: stroke-averaged lift from the two wing amplitudes, yaw from the turn command and from unequal amplitudes, pitch and roll as attitude targets, linear drag. Landing on contact.
+  - Postures that follow their commands: proboscis, ingestion, five grooming programs, wing extension, song, front leg reach, abdomen bend, mounting, wing threat, head and antennae; and counts of jumps, lunges and kicks.
+  - Its own senses: leg contact, load and phase, wing state, rotation, felt acceleration, the direction of gravity, airspeed, energy, and the walking urge.
+- **Six engineered parts**, each declared and with an off switch (rule 4): the gait, the flight stabiliser, hover when no amplitude is commanded, a limit on the length of a flight, the walking urge, and the energy reserve.
+- **`sim::Creature`** joins a fly and a body: the body's senses are laid over the world's, the brain ticks, the body acts. Leg contact is reported and switched off for the brain by default (question Q002).
+- **Physical checks** (`crates/drosophila-core/tests/body.rs`): it hovers at amplitude 1 and holds its height; it walks at 30 mm/s and cruises in flight at 0.38 m/s at half pitch and 0.84 m/s at full; at 17.5 mm/s a leg steps 12.6 times a second and is down 62% of the time; a jump becomes a flight that ends; a run split into ticks of 5 ms ends where the same run in ticks of 20 ms does.
+- **Not checked at a source**: the body's constants are the ones the reference projects quote (question Q021). The energy costs, drag and several lags are hand-set.
+- **Not in this stage**: the eye, smell, taste and touch need a world to sense, which is stage 3. Pitch and roll in flight have no command from the brain, so a flying fly hovers and turns but does not travel, unless something sets `flight_pitch`.
 
 Body:
 

@@ -18,7 +18,7 @@ pub mod dense;
 pub mod exact;
 pub mod fly;
 pub mod graph;
-mod hash;
+pub(crate) mod hash;
 mod input;
 pub mod lazy;
 pub mod model;

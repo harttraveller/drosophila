@@ -1,0 +1,46 @@
+---
+id: Q021
+title: Are the reduced body's physical constants right at their sources?
+status: open
+opened: 2026-11-14
+kind: literature
+raised-by: agent
+---
+
+# Q021: Are the reduced body's physical constants right at their sources?
+
+The reduced body's numbers (mass, walking speed, the stepping law, turning rates, jump speed, flight speed) are the ones the reference projects quote, with the citations they give. None was read at its source.
+
+## Why it matters
+
+The plan's physical checks compare the body with "the real range". If a quoted number is wrong, the check passes on a wrong body, and every scenario built on it inherits that.
+
+## What is known
+
+- The values and who quotes them are in `plan-research/R2-body-world.md`, section 7, each marked as quoted and unchecked.
+- In the body (`crates/drosophila-core/src/sim/body.rs`, `Shape`):
+  - mass 0.98 mg, from the flybody model;
+  - top walking speed 30 mm/s and the stance law `0.9328 s * (v / 1 mm/s)^-1.025`, cited to DeAngelis 2019;
+  - swing 30 ms, constant with speed, cited to Mendes 2013;
+  - walking turn rate 400 degrees per second, from one project; the real range is quoted as plus or minus 800;
+  - jump speed 0.6 m/s (quoted range 0.5 to 1, no citation), at 45 degrees;
+  - flight turn rate 500 degrees per second and free-flight speed 0.3 to 1 m/s, both quoted without a citation.
+- Hand-set, with no source at all: sideways speed, the lags, air drag (chosen so that cruise speed falls in the quoted range), the take-off numbers, and the energy costs.
+- The flybody model is published (Vaxenburg et al. 2025, *Nature*, "Whole-body physics simulation of fruit fly locomotion"), found in a search on 2026-11-14 and not read.
+
+## Tried
+
+- Nothing yet.
+
+## Next step
+
+- Read the cited articles (PubMed, full text where it is open) for each number, and the flybody article for mass and flight.
+- Find sources for the uncited ones: jump speed, flight speed, flight turning.
+- Replace the hand-set energy costs if a starvation time and a meal size can be found; the research report found neither.
+
+## When answered, update
+
+- `crates/drosophila-core/src/sim/body.rs`: `Shape::default` and its comments
+- `crates/drosophila-core/tests/body.rs`: the ranges the checks use
+- `references.md`
+- `plan.md`, phase 5, the body
