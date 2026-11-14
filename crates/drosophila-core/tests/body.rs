@@ -182,9 +182,10 @@ fn it_hovers_and_cruises_at_a_real_speed() {
     // Put it in the air, still, 50 mm up.
     body.state_mut().mode = Mode::Airborne;
     body.state_mut().position[2] = 50.0;
-    body.parts.flight_seconds = None;
 
-    // With nothing commanded the hover part carries it: the height holds.
+    // With nothing commanded and the hover part switched on, that part carries
+    // it: the height holds.
+    body.parts.hover = true;
     script.run(&mut body, 3.0);
     assert!(
         close(body.state().position[2], 50.0, 1e-6),
@@ -212,7 +213,7 @@ fn it_hovers_and_cruises_at_a_real_speed() {
     let mut body = script.body();
     body.state_mut().mode = Mode::Airborne;
     body.state_mut().position[2] = 500.0;
-    body.parts.flight_seconds = None;
+    body.parts.hover = true;
     script
         .set("wing_amplitude", "left", 0.0)
         .set("wing_amplitude", "right", 0.0);
@@ -259,9 +260,63 @@ fn it_hovers_and_cruises_at_a_real_speed() {
 }
 
 #[test]
-fn a_jump_becomes_a_flight_that_ends() {
+fn a_jump_is_a_hop_unless_the_wings_are_commanded() {
+    // By default the body supplies no behaviour: nothing keeps the wings
+    // beating, so a jump goes up, straight ahead, and comes down.
     let mut script = Script::new();
     let mut body = script.body();
+    assert!(body.parts.supplied().is_empty());
+    script.set("jump", "", 1.0);
+    body.act(&script.actuators, 20.0, &GROUND);
+    script.set("jump", "", 0.0);
+    script.run(&mut body, 0.08);
+    let state = body.state();
+    assert!(state.airborne() && state.position[2] > 5.0 && state.jumps == 1);
+    script.run(&mut body, 0.5);
+    let state = body.state();
+    assert!(state.mode == Mode::Ground && state.landings == 1);
+    assert!(
+        state.position[0] > 10.0 && state.position[1].abs() < 1e-9,
+        "{:?}",
+        state.position
+    );
+    // Turning does not steer a jump unless that part is switched on.
+    let mut body = script.body();
+    script.set("jump", "", 1.0).set("walk_turn", "", -1.0);
+    body.act(&script.actuators, 20.0, &GROUND);
+    script.set("jump", "", 0.0).set("walk_turn", "", 0.0);
+    script.run(&mut body, 0.6);
+    assert!(
+        body.state().position[1].abs() < 1.0,
+        "{:?}",
+        body.state().position
+    );
+    // Wings commanded by the brain keep it up for as long as they are.
+    let mut body = script.body();
+    script.set("jump", "", 1.0);
+    script
+        .set("wing_amplitude", "left", 1.0)
+        .set("wing_amplitude", "right", 1.0);
+    script.run(&mut body, 2.0);
+    assert!(body.state().airborne());
+    script
+        .set("wing_amplitude", "left", 0.0)
+        .set("wing_amplitude", "right", 0.0);
+    script.set("jump", "", 0.0);
+    script.run(&mut body, 1.0);
+    assert_eq!(body.state().mode, Mode::Ground);
+}
+
+/// The supplied behaviours, each switched on by hand: hover, the flight limit
+/// and the steering of a jump. None is on by default.
+#[test]
+fn the_supplied_behaviours_do_what_they_say_when_switched_on() {
+    let mut script = Script::new();
+    let mut body = script.body();
+    body.parts.hover = true;
+    body.parts.flight_seconds = Some(2.0);
+    body.parts.jump_steering = true;
+    assert_eq!(body.parts.supplied().len(), 3);
     script.set("jump", "", 1.0);
     body.act(&script.actuators, 20.0, &GROUND);
     assert!(
@@ -290,6 +345,8 @@ fn a_jump_becomes_a_flight_that_ends() {
 
     // A fly that is turning right when it jumps goes off to its right.
     let mut body = script.body();
+    body.parts.hover = true;
+    body.parts.jump_steering = true;
     script.set("jump", "", 1.0).set("walk_turn", "", -1.0);
     script.run(&mut body, 0.3);
     assert!(
@@ -300,7 +357,7 @@ fn a_jump_becomes_a_flight_that_ends() {
 
     // The brain can land sooner, and without the limit only it can.
     let mut body = script.body();
-    body.parts.flight_seconds = None;
+    body.parts.hover = true;
     script.set("walk_turn", "", 0.0).set("jump", "", 1.0);
     script.run(&mut body, 5.0);
     assert!(body.state().airborne(), "nothing ends this flight");
@@ -310,6 +367,8 @@ fn a_jump_becomes_a_flight_that_ends() {
 
     // A take-off is gentler than a jump, and without the hover part a fly falls.
     let mut gentle = script.body();
+    gentle.parts.hover = true;
+    script.set("land", "", 0.0).set("jump", "", 0.0);
     script.set("takeoff", "", 1.0);
     script.run(&mut gentle, 0.3);
     assert!(gentle.state().airborne() && gentle.state().takeoffs == 1);
@@ -347,7 +406,11 @@ fn postures_follow_their_commands_and_the_body_reports_itself() {
         1e-9
     ));
     assert_eq!(script.sensed(&body, "angular_velocity", "z"), 0.0);
-    assert_eq!(script.sensed(&body, "walk_drive", ""), 0.5);
+    // The body reports no urge to walk unless that part is switched on.
+    assert!(script.sensed(&body, "walk_drive", "").is_nan());
+    let mut urged = script.body();
+    urged.parts.walk_urge = Some(0.5);
+    assert_eq!(script.sensed(&urged, "walk_drive", ""), 0.5);
     // Energy falls at rest, and faster when the body walks.
     let mut still = Script::new();
     let mut rester = still.body();
@@ -365,7 +428,10 @@ fn postures_follow_their_commands_and_the_body_reports_itself() {
     assert!(script.sensed(&bare, "walk_drive", "").is_nan());
     assert!(script.sensed(&bare, "taste_labellum", "sugar").is_nan());
     assert!(bare.engineered().is_empty());
-    assert_eq!(script.body().engineered().len(), 6);
+    // By default: the three stand-ins, and no supplied behaviour.
+    let declared = script.body().engineered();
+    assert_eq!(declared.len(), 3);
+    assert!(declared.iter().all(|part| part.starts_with("stand-in")));
 }
 
 #[test]

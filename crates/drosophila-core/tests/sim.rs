@@ -458,7 +458,11 @@ fn a_creature_feeds_and_jumps_and_lands() {
         .clone();
     assert_eq!(given[layout.slot("leg_contact", "LF").unwrap()], 0.0);
     assert_eq!(given[layout.slot("energy", "").unwrap()], 1.0);
-    assert_eq!(given[layout.slot("walk_drive", "").unwrap()], 0.5);
+    assert_eq!(
+        given[layout.slot("walk_drive", "").unwrap()],
+        0.0,
+        "the body supplies no urge to walk"
+    );
     assert!((given[layout.slot("leg_load", "LF").unwrap()] - 1.0 / 6.0).abs() < 1e-12);
 
     let mut airborne = false;
@@ -473,7 +477,8 @@ fn a_creature_feeds_and_jumps_and_lands() {
         "the jump the brain asked for happened"
     );
 
-    // Without sugar it comes down when the flight limit is reached, and stays.
+    // Nothing commands the wings, so the jump is a hop: it comes down, and
+    // without sugar it stays.
     for _ in 0..150 {
         creature.tick(&blank, &ground).unwrap();
     }

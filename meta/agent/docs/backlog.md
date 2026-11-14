@@ -94,3 +94,13 @@ Asked for 2026-11-14. An interface in the Rust crate, bound in Python, for givin
 - **It does nothing until something can learn.** No connection in the model changes, so today the input would only make those neurons fire: fast excitation under `shiu`, nothing downstream under `settled`. It needs the learning rule of plan phase 9 (dopamine weakening the connections from active Kenyon cells to output neurons, through the per-fly weight overlay).
 - **One number is an abstraction.** The dopamine neurons are of 20 types that each teach their own compartment of the mushroom body, and the memories they write differ in how much training they need, how fast they fade and how easily they are overwritten (Aso and Rubin 2016). Timing matters too: the same neuron can write or weaken a memory depending on whether it fires before or after the odour. Keep the per-type level reachable under the two-channel surface.
 - **Test when built:** pair one odour with reward and another with nothing; the response of the output neurons, and the fly's approach in the world, should change for the first odour only, and not on a shuffled graph.
+
+## Dynamics of pushed objects
+
+Deferred 2026-11-14, with the user. The world of plan phase 5 is plain shapes in Rust: a fly cannot walk through an obstacle, and nothing is pushed.
+
+- A fly weighs a milligram and moves at centimetres a second. It has too little momentum to move anything a scenario would hold, so a physics library would buy nothing for the fly.
+- It becomes important when the simulation is extended to a robot, which can push things, and for the articulated body of phase 8.
+- Phase 0 measured Rapier 0.36.1 for this (`plan.md`, phase 0): exact replay is possible with conditions, and a kinematic body pushes with unlimited strength, so how a small body pushes needs a rule of its own.
+- This is about momentum and collisions only. Light, sight and ray casting are part of the world now.
+

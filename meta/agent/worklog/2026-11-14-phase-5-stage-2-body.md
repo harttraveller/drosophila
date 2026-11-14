@@ -24,3 +24,8 @@
 - Not bound in Python yet.
 - No benchmark of the body's cost per fly-second.
 - The body uses the platform's sine and cosine, so two machines may differ in the last bit; the plan asks for software versions if replays are to match across machines.
+
+## Note, 2026-11-14, later the same day
+
+Three of the decisions above were reversed after the user's review: the hover, the flight limit and the steered jump are engineered behaviour, as is the walking urge reported by the body. All four are now off by default (`2026-11-14-no-engineered-behaviour.md`; `deviations.md`, section 7). The body's stand-ins are the gait, the flight stabiliser and the energy account.
+

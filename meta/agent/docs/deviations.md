@@ -12,6 +12,7 @@ With every entry here left unused, the kernel is the published model: it matches
 4. Visual input at motion and loom cells
 5. The `settled` preset
 6. Parts that change nothing until used
+7. The reduced body: stand-ins and supplied behaviours
 
 ---
 
@@ -20,7 +21,9 @@ With every entry here left unused, the kernel is the published model: it matches
 | Departure | Where | On by default | Expected effect on fidelity to the fly |
 |---|---|---|---|
 | A held current per neuron | Kernel | No. Used by harness entries of kind `current` | Mixed: closer for one neuron, further for a group. Section 2 |
-| The walking drive | Literature harness, channel `walk_drive` | No. The body or the user sets it; 0 is off | Closer in behaviour, by a stand-in for something the model lacks. Section 3 |
+| The walking drive | Literature harness, channel `walk_drive` | No. A run sets it as a stated condition; 0 is off | A condition of an experiment, not part of the fly. Section 3 |
+| Stand-ins of the reduced body: gait, flight stabiliser, energy account | Body | Yes | Each carries out what the brain asks at a grain the body does not resolve. Section 7 |
+| Supplied behaviours of the reduced body: hover, a flight limit, a walking urge, a steered jump | Body | No | Further: each takes a decision for the fly. Section 7 |
 | Visual input at motion and loom cells | Literature harness | Yes, in that harness | Further at the eye, closer downstream. Section 4 |
 | The `settled` preset: five changes to signs and weight | Model preset | No. The default is the published model | Unknown. Section 5 |
 | Per-fly gain, weight overlay, silencing; modulatory edges kept in the graph file | Kernel and graph file | Neutral until used | None until used. Section 6 |
@@ -64,6 +67,8 @@ Added 2026-11-14.
 
 **What is ours and not the literature's.** That the urge to walk arrives at these neurons at all (in a fly it arrives from neurons upstream of them), that it is a current, and its size.
 
+**What kind of thing it is.** An input an experimenter applies, like the activation experiment it copies, and not a part of the fly (`AGENTS.md`, "Fidelity before expected behaviour"). It was added because the fly stood still, which is the situation that rule is about: the fly standing still is the result, and the question it raises is Q016. So the drive is never on by default. Until 2026-11-14 the body reported an urge of 0.5 by itself; it no longer does. A run that sets the drive says so, and what it shows is "what the connectome does to a walk that was started for it", not that the fly walks.
+
 **Expected effect on fidelity.**
 
 - **Closer in what the fly does:** it walks, and the connectome then decides what interrupts the walk. Measured: sugar stops it and a loom turns it (`fidelity.md`, section 16).
@@ -88,3 +93,28 @@ Five changes to the published model, each of which can be left out on its own. T
 - **A weight overlay per fly**: a sparse list of edge changes on top of the shared graph. Empty by default. It is where learning will act (plan rule 15).
 - **Silencing**: a neuron whose spikes reach no one. The published model has this too, for its silencing experiments.
 - **Modulatory edges** are stored in the graph file as their own set under sign rules that say a transmitter is not fast. The kernel does not read them yet.
+
+## 7. The reduced body: stand-ins and supplied behaviours
+
+Sorted 2026-11-14, after the user's rule that nothing outside the nervous system may start, stop, choose or time a behaviour (`AGENTS.md`, "Fidelity before expected behaviour"). The body's parts are declared in `crates/drosophila-core/src/sim/body.rs` (`Parts`), and a run can list the ones in use.
+
+**Stand-ins, on by default.** Each carries out something the brain asked for, at a grain the reduced body does not resolve. None decides anything.
+
+| Part | What it stands for | What would replace it |
+|---|---|---|
+| Gait: the legs step as two tripods at the rate a fly's would at the body's speed | The stepping circuits of the nerve cord and the mechanics of the legs. The brain's command is read as a speed, and the steps follow from it | A body with joints, driven from the leg motor neurons (plan phase 8) |
+| Flight stabiliser: pitch and roll are held at the commanded angles | The reflexes that hold a flying fly's attitude, and the mechanics of the wings | The same, with the haltere and wing sensors connected (plan phase 5, the table of senses) |
+| Energy account: a reserve that falls with time, walking and flight | Metabolism | Measured costs (Q021); it reaches the brain only through slow modulation (plan phase 10) |
+
+**Supplied behaviours, off by default.** Each decides something a fly's nervous system decides. They are kept as switches for demonstrations. A run with one on is not a run of the fly alone and says so.
+
+| Part | What it decides for the fly | Why it existed | What to do instead |
+|---|---|---|---|
+| Hover: the wings carry the body whenever no wing amplitude is commanded | That the wings go on beating | No harness entry reads wing power, so a jump could not become a flight | Read wing power from the brain (Q024). Until then a jump is a hop |
+| Flight limit: a flight ends after a set time | When a flight ends | With hover on, nothing ended a flight. It was on by default for one day, 2026-11-14, at 2 s, and the user had it switched off | Find what ends a flight in the fly and whether the model has it (Q002, Q020) |
+| Walking urge: the body reports a value on `walk_drive` | That the fly wants to walk | The model's fly stands still | A run sets the walking drive itself, as a stated condition (section 3). The cause is Q016 |
+| Steered jump: a jump goes to the side the fly is turning to | Which way an escape goes | Nothing read from the brain gives a jump a direction | Read the direction from the take-off neurons, if it is there (Q008). Until then a jump goes the way the body faces |
+
+- **Expected effect of the defaults on fidelity:** closer. The simulated fly now does less: it does not fly, and it does not walk unless a run drives it. Each of those is a true statement about the model and the harness as they are.
+- **One sense is switched off for the brain by default**: leg contact, because as encoded it floods the brain (Q002). That hides a runaway, and is listed here for that reason. It is reported by the body, shown in every run's list of what is engineered, and can be switched on.
+

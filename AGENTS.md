@@ -40,6 +40,17 @@ When you complete a task, add a log of it to meta/agent/worklog/.
 
 When you want to write docs, markdown write ups, etc, add them to meta/agent/docs/ instead of elsewhere in the repository. This is because your text throughput is orders of magnitude higher than human throughput, so if you just scatter them around the project the developer(s) won't have the time to read them, and so they'll become noise.
 
+## Fidelity before expected behaviour
+
+The aim is a simulation that is true to the fly, not a fly that looks right. When the simulated fly does something a real fly would not (it stands still, it never stops flying, its brain runs away), that is a result. It says that the typing, the model, the harness or the body is wrong somewhere, and it is resolved by research and by making that part more faithful to the fly.
+
+- **Do not add a mechanism whose purpose is to make the fly's visible behaviour match what is expected of a fly.** A timer that ends a behaviour, a rule that starts one, a threshold tuned until the fly looks right, a clamp that hides a runaway: none of these. Nothing outside the simulated nervous system may start, stop, choose or time a behaviour.
+- **Record the unexpected behaviour instead**, as an entry in `meta/agent/docs/findings.md` and a ticket in `meta/agent/questions/`, and leave it visible in runs and results.
+- **A stand-in is a different thing.** It supplies a part of the fly that the simulation does not yet resolve (the mechanics of a step, a muscle, a receptor), so that what the brain asks for can be carried out and what the world offers can be sensed. A stand-in is allowed only if it takes no decision for the fly, is declared in code, is listed in `meta/agent/docs/deviations.md` with what it stands for and what would replace it, is the same for every fly, and can be switched off.
+- **If it is not clear which of the two something is, it is off by default**, and the user is asked.
+- **An input an experimenter applies** (a held current on named neurons, as in an activation experiment) is a condition of an experiment and not part of the fly. It is off by default, the run that uses it says so, and every result obtained with it is labelled.
+- **If a goal in the plan can only be met by engineering a behaviour, the goal is not met.** Say so, and report what was shown.
+
 ## Research and claims
 
 When you learn something about the fly or the model from a source, or find that an earlier statement is wrong, follow `meta/agent/directives/research.md`. In short:

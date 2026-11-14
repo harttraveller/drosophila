@@ -15,7 +15,9 @@
 //! x and a positive yaw turns to the left, as a positive turn command does.
 //!
 //! What the body adds that neither the connectome nor the published model
-//! supplies is declared in [`Parts`], and each part can be switched off.
+//! supplies is declared in [`Parts`], and each part can be switched off. By
+//! default the body only carries out what it is asked: nothing in it starts,
+//! stops, chooses or times a behaviour.
 //!
 //! The physical constants are those quoted, with their citations, by the
 //! reference projects (`meta/agent/docs/plan-research/R2-body-world.md`,
@@ -71,39 +73,65 @@ pub enum Mode {
     Airborne,
 }
 
-/// What the body supplies that the brain does not ask for. Each is engineered,
-/// is the same for every fly, and can be switched off.
+/// What the body supplies that the brain does not ask for. Every part is the
+/// same for every fly, is declared, and can be switched off.
+///
+/// There are two kinds, and the difference is the project's rule on fidelity
+/// (`AGENTS.md`, "Fidelity before expected behaviour").
+///
+/// A **stand-in** carries out something the fly does below the level this body
+/// resolves: the stepping of the legs once a speed is asked for, the holding of
+/// an attitude that is asked for, the keeping of an energy account. It takes no
+/// decision for the fly. Stand-ins are on by default.
+///
+/// A **supplied behaviour** decides something a fly's nervous system decides:
+/// that the wings go on beating, when a flight ends, that the fly wants to walk,
+/// which way a jump goes. These are off by default. A run that switches one on
+/// must say so beside its results, and nothing shown with one on is a result
+/// about the fly.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Parts {
-    /// The legs step in a tripod at the rate a fly's would at the body's speed.
-    /// Off: the legs are always on the ground and report no phase.
+    /// Stand-in. The legs step in a tripod at the rate a fly's would at the
+    /// body's speed. Off: the legs are always on the ground and report no phase.
     pub gait: bool,
-    /// Pitch and roll in flight are held at their commanded angles. Off: the
-    /// commands set the rate of pitch and roll, and nothing rights the body.
+    /// Stand-in. Pitch and roll in flight are held at their commanded angles.
+    /// Off: the commands set the rate of pitch and roll, and nothing rights the
+    /// body.
     pub stabiliser: bool,
-    /// The wings beat at the amplitude that holds the body up, at whatever tilt
-    /// it is, whenever the brain commands no amplitude. Off: an uncommanded fly
-    /// falls.
-    pub hover: bool,
-    /// A flight ends after this many seconds if the brain has not asked to land.
-    /// `None`: only the brain ends a flight.
-    pub flight_seconds: Option<f64>,
-    /// The urge to walk reported on `walk_drive`. `None`: the body reports none,
-    /// and a fly on the plain model stands still.
-    pub walk_urge: Option<f64>,
-    /// The energy reserve falls with time, walking and flight.
+    /// Stand-in. The energy reserve falls with time, walking and flight.
     pub energy: bool,
+    /// Supplied behaviour. The wings beat at the amplitude that holds the body
+    /// up, at whatever tilt it is, whenever the brain commands no amplitude.
+    /// Off, the default: a fly whose brain commands no wing amplitude comes
+    /// down, so a jump is a hop. No harness reads wing power yet (open question
+    /// Q024).
+    pub hover: bool,
+    /// Supplied behaviour. A flight ends after this many seconds if the brain
+    /// has not asked to land. `None`, the default: only the brain ends a flight.
+    pub flight_seconds: Option<f64>,
+    /// Supplied behaviour. The urge to walk the body reports on `walk_drive`.
+    /// `None`, the default: the body reports none. A run that wants the walking
+    /// drive sets it as an input of its own and says so (`deviations.md`,
+    /// section 3).
+    pub walk_urge: Option<f64>,
+    /// Supplied behaviour. A jump goes to the side the fly is turning to, up to
+    /// a right angle from where it faces. Off, the default: a jump goes the way
+    /// the body faces, since nothing read from the brain gives a direction
+    /// (open question Q008).
+    pub jump_steering: bool,
 }
 
 impl Default for Parts {
+    /// The stand-ins on, every supplied behaviour off.
     fn default() -> Self {
         Self {
             gait: true,
             stabiliser: true,
-            hover: true,
-            flight_seconds: Some(2.0),
-            walk_urge: Some(0.5),
             energy: true,
+            hover: false,
+            flight_seconds: None,
+            walk_urge: None,
+            jump_steering: false,
         }
     }
 }
@@ -114,38 +142,61 @@ impl Parts {
         Self {
             gait: false,
             stabiliser: false,
-            hover: false,
-            flight_seconds: None,
-            walk_urge: None,
             energy: false,
+            ..Self::default()
         }
     }
 
-    /// The parts that are on, in words, for a list of what is engineered.
-    pub fn declared(&self) -> Vec<String> {
+    /// The supplied behaviours that are on, in words. Empty by default. A run
+    /// for which this is not empty is not a run of the fly alone.
+    pub fn supplied(&self) -> Vec<String> {
         let mut out = Vec::new();
-        if self.gait {
-            out.push("gait: tripod stepping at the rate set by the body's speed".to_owned());
-        }
-        if self.stabiliser {
-            out.push("flight stabiliser: pitch and roll held at their commanded angles".to_owned());
-        }
         if self.hover {
             out.push(
-                "hover: wing amplitude that carries the body when none is commanded".to_owned(),
+                "supplied behaviour: hover, a wing amplitude that carries the body when none is \
+                 commanded"
+                    .to_owned(),
             );
         }
         if let Some(seconds) = self.flight_seconds {
             out.push(format!(
-                "flight limit: a flight ends after {seconds} s unless the brain lands sooner"
+                "supplied behaviour: a flight ends after {seconds} s unless the brain lands sooner"
             ));
         }
         if let Some(urge) = self.walk_urge {
-            out.push(format!("walking urge: `walk_drive` reported as {urge}"));
+            out.push(format!(
+                "supplied behaviour: the body reports a walking urge of {urge} on `walk_drive`"
+            ));
+        }
+        if self.jump_steering {
+            out.push(
+                "supplied behaviour: a jump goes to the side the fly is turning to".to_owned(),
+            );
+        }
+        out
+    }
+
+    /// Every part that is on, in words: the stand-ins, then the supplied
+    /// behaviours.
+    pub fn declared(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        if self.gait {
+            out.push(
+                "stand-in: gait, tripod stepping at the rate set by the body's speed".to_owned(),
+            );
+        }
+        if self.stabiliser {
+            out.push(
+                "stand-in: flight stabiliser, pitch and roll held at their commanded angles"
+                    .to_owned(),
+            );
         }
         if self.energy {
-            out.push("energy: a reserve that falls with time, walking and flight".to_owned());
+            out.push(
+                "stand-in: energy, a reserve that falls with time, walking and flight".to_owned(),
+            );
         }
+        out.extend(self.supplied());
         out
     }
 }
@@ -522,10 +573,15 @@ impl ReducedBody {
         let shape = &self.shape;
         if state.mode == Mode::Ground {
             if fired(self.slots.jump) {
-                // The jump goes to the side the fly is turning to, up to a
-                // right angle from where it faces: the turn commands are the
-                // only direction the brain gives (`findings.md`, entry 7).
-                let turn = actuators[self.slots.walk_turn].clamp(-1.0, 1.0);
+                // Nothing read from the brain gives a jump its direction
+                // (`findings.md`, entry 7; open question Q008), so it goes the
+                // way the body faces. The supplied behaviour, when switched
+                // on, sends it to the side the fly is turning to.
+                let turn = if self.parts.jump_steering {
+                    actuators[self.slots.walk_turn].clamp(-1.0, 1.0)
+                } else {
+                    0.0
+                };
                 state.mode = Mode::Launching {
                     remaining: shape.jump_push,
                     speed: shape.jump_speed,

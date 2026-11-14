@@ -183,7 +183,7 @@ Each rule is checked in the phase named.
 | 1 | The loop runs with no Python and no window in it | 4, 5 |
 | 2 | The harness is data; the literature mapping and a random one share a schema; entries name units, never body IDs | 4 |
 | 3 | The body has a fixed, enumerated channel list with stable indices, and offers more channels than the literature uses | 4, 5 |
-| 4 | Supplied machinery (gait, flight stabiliser, hunger) is identical for every fly, declared, and can be switched off | 5 |
+| 4 | Supplied machinery (gait, flight stabiliser, hunger) is identical for every fly, declared, and can be switched off. Rule 18 says what may be supplied at all | 5 |
 | 5 | Many flies share one read-only graph; each has private state and its own thread | 2 |
 | 6 | A fly's random numbers depend on its own seed only, not on thread count or on which other flies are running | 2 |
 | 7 | Results are bit-identical on a CPU for a seed; a warmed-up brain can be checkpointed and copied into many flies | 2 |
@@ -212,6 +212,12 @@ One rule keeps the Rust crate complete (asked for 2026-11-14):
 | # | Rule | Phase |
 |---|---|---|
 | 17 | Everything the toolkit can do is in the Rust crate. The Python package is bindings to it and may add conveniences but not capabilities, so someone who uses Rust and not Python loses nothing. Phase 4 broke this: `Fly`, its senses and actions, and recording and replay exist only in Python. Phase 5 starts by repairing it | 5 onward |
+
+One rule keeps the simulation honest (asked for 2026-11-14; in full in `AGENTS.md`, "Fidelity before expected behaviour"):
+
+| # | Rule | Phase |
+|---|---|---|
+| 18 | Nothing outside the simulated nervous system starts, stops, chooses or times a behaviour. When the fly does something a real fly would not, that is a finding and a ticket, resolved by research, and not something to correct with an added mechanism. The body and the world may hold stand-ins, which carry out what the brain asks at a grain they do not resolve; each is declared, listed in `deviations.md` and can be switched off. An input an experimenter applies is a stated condition of a run. A goal that could only be met by engineering a behaviour is reported as not met | 5 onward |
 
 Why rule 16 is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a dopamine neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
 
@@ -488,14 +494,22 @@ Added 2026-11-14, after the review of this phase. Results are in `fidelity.md`, 
 
 All in Rust, with no window. The body and world parts can be built and tested against a scripted brain while phases 1 to 4 run.
 
-Order of work, agreed 2026-11-14. Four stages, each ending in something that runs:
+Order of work, agreed 2026-11-14. Five stages, each ending in something that runs:
 
 1. **One path** (rule 17), below.
 2. **The body**, against a scripted brain, with its physical checks.
 3. **The world**, scenarios and scores.
 4. **The gate**: the "done when" of this phase.
+5. **The photoreceptor path**: light on single photoreceptors, beside the measured features (asked for 2026-11-14; question Q023).
 
-The scenarios run on the `settled` preset with the walking drive. Under the published model the fly cannot walk and the brain runs away (`fidelity.md`, section 16), so nothing in a world could be shown with it. A better typing and model is later research (`meta/agent/questions/`, and phases 10 and 11). Two flaws of the harness were fixed before starting, because they would have shown as behaviour in the world: the turn command's rebound after a long turn, and the halting entry reading a neuron that does not stop walking.
+Decided with the user on 2026-11-14, after stage 2:
+
+- **Nothing engineered into behaviour** (rule 18). The body's hover, flight limit, walking urge and steered jump are off by default (`deviations.md`, section 7).
+- **Plain Rust shapes for the world.** No physics library yet. A fly has too little momentum to push anything that matters, so the dynamics of pushed objects are in the backlog and come back when the simulation is extended to robots. This covers momentum and collisions only: light, sight and ray casting are in scope now.
+- **The eye has two paths.** Features measured by the body go to the cells that carry them, and light goes to single photoreceptors. The second is expected to work poorly at first and must not be foreclosed.
+- **Python bindings for the body and the world come later.** The functionality is in Rust; Python binds it, adds a command line, and is where scientific computing libraries are used.
+
+The scenarios run on the `settled` preset with the walking drive, which each scenario states as a condition of the experiment. Under the published model the fly cannot walk and the brain runs away (`fidelity.md`, section 16), so nothing in a world could be shown with it. A better typing and model is later research (`meta/agent/questions/`, and phases 10 and 11). Two flaws of the harness were fixed before starting, because they would have shown as behaviour in the world: the turn command's rebound after a long turn, and the halting entry reading a neuron that does not stop walking.
 
 First, one path (rule 17). Before the body: `Fly`, its built-in senses and actions, warm-up, checkpoints, and recording and replay move into `drosophila-core` on top of the rig, and the Python `Fly` becomes bindings to that. Encoders and decoders written as Python functions stay possible for robots, as callbacks the Rust tick calls. The prototype's 40 checks must pass on the result.
 
@@ -526,22 +540,23 @@ Stage 2, built 2026-11-14: the body, against scripted actuator values.
 
 - **`drosophila_core::sim::body`**: the `Body` interface (rule 12) and `ReducedBody`.
   - On the ground: forward, backward and sideways speed and turning follow their commands through short lags; the brake scales them down; the legs step as two tripods at the rate the cycle law gives; each leg reports contact, load and phase.
-  - Leaving the ground: an escape jump (50 ms push, 0.6 m/s at 45 degrees, towards the side the fly is turning to) and a gentler take-off.
+  - Leaving the ground: an escape jump (50 ms push, 0.6 m/s at 45 degrees, the way the body faces) and a gentler take-off.
   - In the air: stroke-averaged lift from the two wing amplitudes, yaw from the turn command and from unequal amplitudes, pitch and roll as attitude targets, linear drag. Landing on contact.
   - Postures that follow their commands: proboscis, ingestion, five grooming programs, wing extension, song, front leg reach, abdomen bend, mounting, wing threat, head and antennae; and counts of jumps, lunges and kicks.
-  - Its own senses: leg contact, load and phase, wing state, rotation, felt acceleration, the direction of gravity, airspeed, energy, and the walking urge.
-- **Six engineered parts**, each declared and with an off switch (rule 4): the gait, the flight stabiliser, hover when no amplitude is commanded, a limit on the length of a flight, the walking urge, and the energy reserve.
+  - Its own senses: leg contact, load and phase, wing state, rotation, felt acceleration, the direction of gravity, airspeed and energy.
+- **Three stand-ins**, each declared and with an off switch (rules 4 and 18): the gait, the flight stabiliser and the energy reserve.
+- **Four supplied behaviours, off by default** since 2026-11-14 (rule 18; `deviations.md`, section 7): hover when no wing amplitude is commanded, a limit on the length of a flight, a walking urge reported by the body, and a jump steered by the turn command. As first built on 2026-11-14 the first three were on, with the flight limit at 2 s. With them off a jump is a hop, because nothing reads wing power from the brain (Q024).
 - **`sim::Creature`** joins a fly and a body: the body's senses are laid over the world's, the brain ticks, the body acts. Leg contact is reported and switched off for the brain by default (question Q002).
-- **Physical checks** (`crates/drosophila-core/tests/body.rs`): it hovers at amplitude 1 and holds its height; it walks at 30 mm/s and cruises in flight at 0.38 m/s at half pitch and 0.84 m/s at full; at 17.5 mm/s a leg steps 12.6 times a second and is down 62% of the time; a jump becomes a flight that ends; a run split into ticks of 5 ms ends where the same run in ticks of 20 ms does.
+- **Physical checks** (`crates/drosophila-core/tests/body.rs`): it hovers at amplitude 1 and holds its height; it walks at 30 mm/s and cruises in flight at 0.38 m/s at half pitch and 0.84 m/s at full; at 17.5 mm/s a leg steps 12.6 times a second and is down 62% of the time; a jump is a hop unless the wings are commanded; a run split into ticks of 5 ms ends where the same run in ticks of 20 ms does.
 - **Not checked at a source**: the body's constants are the ones the reference projects quote (question Q021). The energy costs, drag and several lags are hand-set.
-- **Not in this stage**: the eye, smell, taste and touch need a world to sense, which is stage 3. Pitch and roll in flight have no command from the brain, so a flying fly hovers and turns but does not travel, unless something sets `flight_pitch`.
+- **Not in this stage**: the eye, smell, taste and touch need a world to sense, which is stage 3. Wing power, pitch and roll in flight have no command from the brain (Q024), so the fly does not fly: a jump is a hop.
 
 Body:
 
 - **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a published cycle law (stance time falls with speed; swing about 30 ms), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.
 - **In the air**: a rigid body of about 1 mg with stroke-averaged wing force (hover at amplitude 1, capped near 2.2 body weights), yaw torque from the left-right amplitude difference, linear drag, and an engineered roll and pitch stabiliser. Take-off as an impulse; landing on contact.
 - **Other actions**: proboscis extension and ingestion, grooming as scripted programs with a strength, wing extension. The body carries out every behaviour-level actuator channel in the table below, so that whatever the brain or a user commands can be seen.
-- **The urge to walk** (`walk_drive`) is set by the body from its internal state: a declared part with an off switch, like hunger.
+- **The urge to walk** (`walk_drive`) is not the body's to set (rule 18). A scenario sets it, as a condition of the experiment.
 
 The actions of the reduced body, which are the behaviour-level actuator channels of channel list 2. "Read from" is what the literature harness reads today; a dash means the channel exists and nothing is connected to it yet.
 
@@ -551,10 +566,10 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Turn while walking | `walk_turn` | DNa02, DNa01, left against right | Sets yaw rate |
 | Sidestep | `walk_sideways` | - | Sets sideways speed |
 | Stop | `walk_halt` | The Brake neurons (AN19A018) | Brakes the walk |
-| Escape jump | `jump` | The Giant Fiber | An impulse away from the threat, then flight |
+| Escape jump | `jump` | The Giant Fiber | An impulse the way the body faces: a hop, unless the wings are commanded. The direction is Q008 |
 | Take off | `takeoff` | DNp02, DNp04, DNp11 | Wings raised, then a jump into flight |
 | Land | `land` | DNp07, DNp10 | Legs extended; flight ends on contact |
-| Flight power | `wing_amplitude` (left, right), `wing_frequency` | - (candidates: the DNg02 types) | Lift and thrust; a difference between sides turns |
+| Flight power | `wing_amplitude` (left, right), `wing_frequency` | - (Q024) | Lift and thrust; a difference between sides turns. With nothing read, the body does not fly |
 | Turn in flight | `flight_yaw` | DNa15, DNb01, left against right | Yaw torque |
 | Pitch and roll in flight | `flight_pitch`, `flight_roll` | - | Attitude targets for the stabiliser |
 | Feed | `proboscis_extend`, `ingest` | MN9; the pump motor neurons of muscles 11 and 12 | Extends the proboscis; takes in food at the pump rate |
@@ -565,7 +580,7 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Threaten and fight | `wing_threat`, `lunge`, `leg_kick` | - | Raises both wings; a strike; a kick |
 | Look | `head` (yaw, pitch, roll), `antenna` (left, right) | - | Moves the gaze and the antennae |
 - **Internal state**: energy, spent by time, walking and flight, restored by feeding. Coupled to the brain only through a declared gain.
-- **Sensors, computed in Rust**: the eye by ray casting with motion, loom and small-target measurements; odour at two antenna points; taste at the legs and proboscis; touch; leg contact and load; airflow; rotation and gravity. Sensors that report the fly's own motion default to off or to a form with the self-generated part removed, because those loops ran away in several projects.
+- **Sensors, computed in Rust**: the eye as a lattice of ommatidia that sample the world by ray casting, read in two ways (the light on each ommatidium, for the photoreceptors; and motion, loom and small-target measurements, for the cells that carry those features); odour at two antenna points; taste at the legs and proboscis; touch; leg contact and load; airflow; rotation and gravity. Sensors that report the fly's own motion default to off or to a form with the self-generated part removed, because those loops ran away in several projects.
 - **Every sense is to be connected in the end.** The body computes and reports every sensor channel from the start, whether or not the harness uses it. A sense the harness leaves unconnected is not dropped: it is in the table below with what it waits on, and connecting it is planned work.
 
 | Sense the body reports | Connected in the literature harness | What full use waits on |
@@ -575,12 +590,12 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Wing state (flying or not) | No | Q009: how a flight state should gate landing and the other flight commands |
 | Rotation, acceleration, gravity, airspeed | No | A gyroscope into the haltere cells produced a runaway spin in two reference projects; needs the self-generated part removed, and Q007 for the antennal cells |
 | Antennal wind and gravity | Yes, as one population | Q007: what each kind of cell does |
-| Taste on the legs; water and low salt on the proboscis | Sugar, bitter, water and high salt on the proboscis only | Q004 and Q017 on what the typed taste cells are |
+| Taste on the legs; water and low salt on the proboscis | Sugar, bitter, water and high salt on the proboscis only | Q022 for the legs: which typed leg cells taste what. Without it a walking fly cannot find food. Q004 and Q017 for the proboscis |
 | Image motion other than yaw and pitch; loom direction; small targets | Yaw, pitch, loom size and growth, target size | Q008 for direction; a control experiment for each as it is added |
-| Vision from the photoreceptors | No: motion and loom are measured by the body | A model in which the eye works (`fidelity.md`, section 6; phase 10) |
+| Vision from the photoreceptors | No. The body reports the light on each ommatidium; nothing carries it to the brain yet | Stage 5 and Q023: a unit per column, and which photoreceptor sits in which. Then a model in which the eye works (`fidelity.md`, section 6; phase 10) |
 | Sound, temperature, humidity, harmful heat and damage, carbon dioxide | No | A source for which cells carry each; the experiment library of phase 11 |
 | Energy, water, crop, time of day | No | Slow modulation (phase 10): these act on state, not through fast connections |
-| The walking drive | Yes | A source of the urge inside the model, in place of a supplied one |
+| The walking drive | Yes, as an input a run sets | A source of the urge inside the model (Q016), in place of a supplied one |
 
 World:
 
@@ -590,7 +605,7 @@ World:
 - A looming threat on a trajectory in simulated time, never wall-clock time.
 - Light: a directional source plus an ambient level.
 - Other flies, each a full body, sensed by sight, smell, contact taste and touch.
-- Objects that can be added, moved and removed at tick boundaries, in a fixed order that the recording stores. Pushable objects use Rapier's dynamics.
+- Objects that can be added, moved and removed at tick boundaries, in a fixed order that the recording stores. Objects are plain shapes and do not push or get pushed: a physics library is deferred (`backlog.md`, "Dynamics of pushed objects").
 - Units: millimetres, milligrams, seconds (from phase 0's collision test).
 - Scenario files, and scores reported per term (time to feed, escape distance, energy at the end) beside baselines: standing still, an open-loop clock, a random harness, the crossed harness, blank input.
 
