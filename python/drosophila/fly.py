@@ -41,7 +41,8 @@ Ways to drive the loop:
 Also here:
     Fly(model, condition=...)             run as a named control (blank input, crossed sides, ...)
     Fly(brain=ScriptedBrain())            test decoders and plumbing without a kernel
-    fly.sense.add(channel)                user-defined channels, with their own encoder or decoder
+    fly.sense.add(sense)                  a user-defined sense: channel values, or a function over neurons
+    fly.act.add(action)                   a user-defined action: from actuator channels, or a decoder over neurons
     fly.attach(body)                      register an object's methods by channel name
     fly.wire(config, devices)             register from a YAML-shaped mapping
     fly.reset(seed)                       back to time zero; registrations are kept
@@ -53,6 +54,12 @@ Also here:
 
 Threading: `push` and `stop` are safe from any thread. Polled functions and
 action callbacks always run on the thread that calls `step` or `run`.
+
+Where the work is done: a `Fly` made from a model runs on the Rust core's fly
+(`drosophila.rs.Fly`) under the literature harness. The built-in senses hand it
+channel values and the built-in actions read its actuator channels, so which
+neurons they touch is the harness's data and not this module's code. The slots,
+options, callbacks and pacing here are conveniences around that one call per tick.
 """
 
 from __future__ import annotations
@@ -66,6 +73,7 @@ from dataclasses import dataclass, field
 from typing import Any, overload
 
 from drosophila import vocabulary as core
+from drosophila.brain import KernelBrain
 from drosophila.literal import Aggregate
 from drosophila.vocabulary import (
     Condition,
@@ -198,11 +206,24 @@ class _Sink:
 
 
 class ActionSlot[T]:
-    def __init__(self, action: core.Action[T]) -> None:
+    def __init__(self, action: core.Action[T], brain: core.Brain) -> None:
+        if (action.read is None) == (action.decoder is None):
+            raise ValueError(f"action {action.name!r} needs either `read` or `decoder`, not both")
         self.action = action
-        self.decoder = action.decoder()  # this fly's own readout state
+        self._brain = brain
+        # This fly's own readout state, for an action written as a decoder over
+        # populations. An action read from actuator channels has none here: the
+        # harness keeps it.
+        self.decoder = action.decoder() if action.decoder is not None else None
         self.value: T = action.rest
         self._sinks: list[_Sink] = []
+
+    def read(self) -> T:
+        """The action's value after the tick the brain has just run."""
+        if self.action.read is not None:
+            return self.action.read(self._brain.actuators)
+        assert self.decoder is not None
+        return self.decoder.step(self._brain, core.TICK_MS)
 
     @overload
     def __call__(self, sink: Sink) -> Sink: ...
@@ -239,9 +260,12 @@ class ActionSlot[T]:
 
     def veto(self, ms: float) -> None:
         """Suppress an event action for `ms` of fly time."""
-        if not isinstance(self.decoder, core.Event):
+        if isinstance(self.decoder, core.Event):
+            self.decoder.veto(ms)
+        elif self.action.event and self.action.channel:
+            self._brain.veto(self.action.channel, ms)
+        else:
             raise TypeError(f"{self.action.name} is not an event action")
-        self.decoder.veto(ms)
 
     def emit(self, value: T, now_ms: float) -> None:
         self.value = value
@@ -300,6 +324,7 @@ class Senses:
         self.touch: SenseSlot[Touch] = self.add(core.TOUCH)
         self.taste: SenseSlot[Taste] = self.add(core.TASTE)
         self.smell: SenseSlot[Smell] = self.add(core.SMELL)
+        self.walk_drive: SenseSlot[float] = self.add(core.WALK_DRIVE)
 
     def add[T](self, sense: core.Sense[T]) -> SenseSlot[T]:
         """Add a channel and return its slot. Keep the return value: it is typed,
@@ -319,7 +344,8 @@ class Senses:
 class Acts:
     """Built-in actions as typed attributes; `add` for user-defined ones."""
 
-    def __init__(self) -> None:
+    def __init__(self, brain: core.Brain) -> None:
+        self._brain = brain
         self._slots: dict[str, ActionSlot[Any]] = {}
         self.walk: ActionSlot[Walk] = self.add(core.WALK)
         self.steer: ActionSlot[float] = self.add(core.STEER)
@@ -331,7 +357,7 @@ class Acts:
     def add[T](self, action: core.Action[T]) -> ActionSlot[T]:
         if action.name in self._slots:
             raise ValueError(f"action {action.name!r} already exists")
-        slot = self._slots[action.name] = ActionSlot(action)
+        slot = self._slots[action.name] = ActionSlot(action, self._brain)
         return slot
 
     def __getitem__(self, name: str) -> ActionSlot[Any]:
@@ -367,6 +393,10 @@ class Recording:
     ticks: int = 0
     # (tick, sense name, value, gain); the name "!calibrate" marks a rest calibration
     events: list[tuple[int, str, Any, float]] = field(default_factory=list)
+    kernel: str | None = None
+    """On a brain with a kernel: the kernel's own recording, as JSON. It holds
+    exactly what entered the brain at every tick and the brain's state hash every
+    second, and it is what a replay runs. None while the recording is open."""
 
 
 _CALIBRATE = "!calibrate"
@@ -389,12 +419,10 @@ class Fly:
         if model is not None and brain is not None:
             raise ValueError("pass model or brain, not both")
         if brain is None:
-            from drosophila.brain import KernelBrain
-
             brain = KernelBrain(model, seed=seed, condition=condition)
         self.brain = brain
         self.sense = Senses()
-        self.act = Acts()
+        self.act = Acts(brain)
         self.realtime_factor: float | None = None  # fly time over wall time, last real-time run
         self._stop = threading.Event()
         self._tick = 0
@@ -418,6 +446,7 @@ class Fly:
         touch: Touch | None = None,
         taste: Taste | None = None,
         smell: Smell | None = None,
+        walk_drive: float | None = None,
         **custom: Any,
     ) -> Actions:
         """One tick: take samples, advance 20 ms of fly time, emit and return actions."""
@@ -431,6 +460,7 @@ class Fly:
             touch=touch,
             taste=taste,
             smell=smell,
+            walk_drive=walk_drive,
             **custom,
         )
         for name, value in given.items():
@@ -443,8 +473,12 @@ class Fly:
         for slot in self.sense:
             self._deliver(slot, slot.take(now, poll=poll), now)
         self.brain.advance()
+        return self._after_tick(emit=emit)
+
+    def _after_tick(self, *, emit: bool) -> Actions:
+        """Reads every action from the tick the brain has just run."""
         for slot in self.act:
-            value = slot.decoder.step(self.brain, core.TICK_MS)
+            value = slot.read()
             if emit:
                 slot.emit(value, self.brain.time_ms)
             else:
@@ -477,7 +511,11 @@ class Fly:
             slot._held_gain = slot.gain
 
     def _conditioned(self, slot: SenseSlot[Any], value: Any) -> Any:
-        """Apply the input controls. Graph controls and crossed sides are the brain's job."""
+        """Apply the input controls. Graph controls and crossed sides are the brain's
+        job, and a brain with a kernel applies all of them to channel values."""
+        sense = slot.sense
+        if self.brain.applies_conditions and sense.encoder is None:
+            return value
         if self.condition is Condition.NO_INPUT:
             return _SKIP
         if self.condition is Condition.BLANK_INPUT:
@@ -502,8 +540,10 @@ class Fly:
         """Take the present smoothed rates as every decoder's rest level."""
         if self._recording is not None:
             self._recording.events.append((self._tick, _CALIBRATE, None, 1.0))
+        self.brain.calibrate()
         for slot in self.act:
-            slot.decoder.calibrate()
+            if slot.decoder is not None:
+                slot.decoder.calibrate()
 
     def run(self, seconds: float, *, realtime: bool = False) -> Actions:
         """Step until the time is up or `stop()` is called, then put every action at rest.
@@ -552,7 +592,8 @@ class Fly:
         for sense in self.sense:
             sense.clear()
         for action in self.act:
-            action.decoder.reset()
+            if action.decoder is not None:
+                action.decoder.reset()
             action.value = action.action.rest
             for sink in action._sinks:
                 sink.due_ms, sink.last = 0.0, None
@@ -563,25 +604,78 @@ class Fly:
         """The brain's state plus every decoder's (filters, baselines, refractory timers)."""
         return {
             "brain": self.brain.checkpoint(),
-            "decoders": {s.action.name: copy.deepcopy(s.decoder) for s in self.act},
+            "decoders": {
+                s.action.name: copy.deepcopy(s.decoder) for s in self.act if s.decoder is not None
+            },
             "tick": self._tick,
         }
 
     def restore(self, checkpoint: Mapping[str, Any]) -> None:
         self.brain.restore(checkpoint["brain"])
         for slot in self.act:
-            slot.decoder = copy.deepcopy(checkpoint["decoders"][slot.action.name])
+            if slot.decoder is not None:
+                slot.decoder = copy.deepcopy(checkpoint["decoders"][slot.action.name])
         self._tick = checkpoint["tick"]
+        # A recording in progress would no longer describe one run.
+        self._recording = None
 
     def record(self) -> Recording:
-        """Start recording every sample from here. Call straight after `reset`
-        (or on a new fly) if the recording is to be replayed."""
+        """Start recording everything that enters the fly from here. On a brain
+        with a kernel the fly must be new or just reset, and the recording is the
+        kernel's own.
+
+        Raises:
+            RuntimeError: Raised on a brain with a kernel if the fly has already run.
+        """
+        if isinstance(self.brain, KernelBrain):
+            self.brain.record()
         self._recording = Recording(self.brain.seed, self.condition, self._tick)
         return self._recording
 
+    def _closed(self, recording: Recording) -> Recording:
+        """Ends a recording that is still open, taking the kernel's text."""
+        if recording is self._recording:
+            if isinstance(self.brain, KernelBrain):
+                recording.kernel = self.brain.finish_recording()
+            self._recording = None
+        return recording
+
     def replay(self, recording: Recording) -> list[Actions]:
         """Reset and run a recording again. Registered functions are not
-        polled and actuators are not driven; the decoded actions are returned."""
+        polled and actuators are not driven; the decoded actions are returned.
+
+        On a brain with a kernel the kernel replays its own recording: every
+        input exactly as it arrived, checked against the recorded state hashes.
+
+        Raises:
+            ValueError: Raised if the recording was made on another graph, harness,
+                model or condition.
+            rs.ReplayDiverged: Raised if the brain does not pass through the states
+                the recording did.
+        """
+        recording = self._closed(recording)
+        calibrations = {tick for tick, name, _, _ in recording.events if name == _CALIBRATE}
+
+        def calibrate_decoders(tick: int) -> None:
+            # The kernel replays its own calibrations; decoders written in Python
+            # are calibrated here at the same ticks.
+            if tick in calibrations:
+                for slot in self.act:
+                    if slot.decoder is not None:
+                        slot.decoder.calibrate()
+
+        if isinstance(self.brain, KernelBrain):
+            if recording.kernel is None:
+                raise ValueError("the recording was not made on a brain with a kernel")
+            self.reset(recording.seed)
+            self.brain.start_replay(recording.kernel)
+            out: list[Actions] = []
+            calibrate_decoders(0)
+            while self.brain.step_replay():
+                out.append(self._after_tick(emit=False))
+                calibrate_decoders(self._tick)
+            return out
+
         self.reset(recording.seed)
         by_tick: dict[int, list[tuple[str, Any, float]]] = {}
         for tick, name, value, gain in recording.events:
@@ -682,11 +776,11 @@ class Fly:
 
 
 class RangeAsLoom:
-    """A range sensor, routed to the looming cells. Assumes a sample every tick.
+    """A range sensor, reported as a looming object. Assumes a sample every tick.
 
     Only the rate of approach counts. A range sensor always sees something, so
-    encoding the range itself would be a standing escape drive whenever the
-    robot faces a wall. The first sample sets the starting point and drives
+    reporting the range itself would be a standing escape drive whenever the
+    robot faces a wall. The first sample sets the starting point and reports
     nothing, so an obstacle already there at start-up is not an event.
     """
 
@@ -694,36 +788,42 @@ class RangeAsLoom:
         self.width = object_width_m
         self._size: float | None = None
 
-    def __call__(self, port: core.Port, metres: float) -> None:
+    def __call__(self, metres: float) -> Mapping[str, float]:
         size = math.degrees(2 * math.atan(self.width / (2 * max(metres, 0.01))))
         growth = 0.0 if self._size is None else (size - self._size) / (core.TICK_MS / 1000)
         self._size = size
         loom = core.Loom(size, max(growth, 0.0))
-        # Written through this sense's own port, so it adds to the camera's
-        # looming drive instead of replacing it.
-        core.LOOMING.encoder(port, Looming(loom, loom))
+        # The same channel values the looming sense writes, under this sense's
+        # own name, so they add to the camera's instead of replacing them.
+        channels = core.LOOMING.channels
+        assert channels is not None
+        return channels(Looming(loom, loom))
 
 
-# A user-defined sense: a sensor the fly does not have, routed to real cells.
+# A user-defined sense: a sensor the fly does not have, reported on channels the
+# fly does have.
 RANGE = core.Sense(
     "range",
     float,
     (core.LPLC2, core.LC4),
     core.Evidence.PROPOSED,
     "Ultrasonic or lidar range, as looming.",
-    RangeAsLoom(),
+    None,
+    channels=RangeAsLoom(),
     blank=math.inf,
     engineered=("range rate converted to angular expansion; flies have no ranging sense",),
 )
 
 # A user-defined action: a decoder over any population, declared as data.
-DNG60 = core.of_type("DNg60", source="halting")
+# DNg60 is the "Bluebell" halting neuron of Sapkal et al. 2024, recruited when the
+# fly stops to feed. It mainly suppresses turning.
+DNG60 = core.of_type("DNg60", source="halting during feeding (Sapkal et al. 2024)")
 HALT = core.Action(
     "halt",
     bool,
     (DNG60,),
     core.Evidence.PROPOSED,
-    "The halting descending neurons are active.",
+    "The feeding halt neurons are active.",
     rest=False,
     decoder=lambda: core.Switch(core.Level(core.Term(DNG60, 1.0, 30.0))),
 )

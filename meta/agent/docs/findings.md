@@ -24,6 +24,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 16. Rest is not the absence of input
 17. Water does nothing
 18. What the literature check changed
+19. The fly's own leg speed slows its walk
 
 ---
 
@@ -199,3 +200,12 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Still from memory:** that loss of leg contact starts flight (Q003).
 - **The basis of the walking drive: settled the same day by reading the full text.** Activating oDN1 or BDN2 starts forward walking, BDN2 much more strongly; flies with the head removed still walk when either is activated; only silencing BDN2 slows a walking fly; and BDN2's activity follows forward speed and not turning (Sapkal et al. 2024). That BDN2 is DNg100 and oDN1 is DNg97 rests on the MaleCNS neuron table's `synonyms` column; the article's own identifier table was not available (Q019).
 - **The harness's halting entry read the wrong neuron for a full stop.** It read DNg60, which is Bluebell. In the article Bluebell mainly suppresses turning, Foxglove suppresses forward walking, and the neurons that stop all walking are the Brake neurons. Fixed the same day: `walk_halt` now reads the Brake neurons (`fidelity.md`, section 16, last part).
+
+## 19. The fly's own leg speed slows its walk
+
+2026-11-14 (`fidelity.md`, section 15, last part, and a short run).
+
+- **Seen:** with the walking drive at 0.5 the forward command is 0.45. Reporting the fly's own leg speed back to it, as the rover does with its wheel speed, lowers it: 0.43 at a leg speed of 0.2, 0.34 at 0.4, 0.15 at 1.0. It comes back when the report stops. In the rover loop the two settle at a forward command of about 0.37.
+- **Might mean:** a negative feedback from the legs' movement sensors onto the walking command, which would steady walking speed. Or only that the encoding is too strong: every chordotonal neuron of every leg is driven alike, at up to 150 Hz, and position, movement and vibration cells are not told apart. One reference project saw proprioceptive drive shift unrelated pathways by 37 to 81% (`reference-review.md`).
+- **Why it matters:** the body of plan phase 5 will report joint movement. Whether that should reach the brain, and how strongly, is the same question as for leg contact.
+- **Open question:** Q002.

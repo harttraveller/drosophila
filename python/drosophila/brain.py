@@ -1,13 +1,14 @@
 """The neuron-level handle on the real kernel.
 
-`KernelBrain` is `vocabulary.Brain` with a simulation behind it: one fly on the
-MaleCNS graph built for a `Model`. Everything written against the handle (senses,
-decoders, `Fly`) runs on it unchanged.
+`KernelBrain` is `vocabulary.Brain` with a simulation behind it: one fly of the Rust
+core on the MaleCNS graph built for a `Model`, under the literature harness.
+Everything written against the handle (senses, decoders, `Fly`) runs on it unchanged.
 
 What the kernel cannot do yet is refused with a `NotImplementedError` that names
 the part, instead of being silently ignored: separate gains for excitation and
 inhibition, gains by class, thresholds by cell type, holding input that reaches a
-refractory neuron, and a sign for unpredicted neurons by class majority.
+refractory neuron, a sign for unpredicted neurons by class majority, and any rule
+for the refractory period of driven neurons but the default.
 """
 
 import copy
@@ -23,6 +24,7 @@ import numpy as np
 import numpy.typing as npt
 
 from drosophila import connectome, preset, rs, shiu
+from drosophila.harness import literature
 from drosophila.literal import ConditionName, KernelName, Side
 from drosophila.vocabulary import (
     STEP_MS,
@@ -112,10 +114,17 @@ def graph_file(policy: str) -> rs.GraphFile:
 class KernelBrain(Brain):
     """One fly's nervous system on the kernel.
 
+    The fly is the Rust core's (`rs.Fly`): a brain, a harness and a clock. Channel
+    values held with `sense` go to the harness each tick, and `actuators` holds
+    what the harness read back. Inputs held on populations with `drive` and `fire`
+    reach the same neurons beside the harness's and add to them.
+
     Attributes:
         file (rs.GraphFile): The graph file the brain runs on.
-        flies (rs.Population): The kernel's population, holding this one fly.
+        engine (rs.Fly): The fly of the Rust core.
     """
+
+    applies_conditions = True
 
     def __init__(
         self,
@@ -126,6 +135,7 @@ class KernelBrain(Brain):
         condition: Condition = Condition.INTACT,
         kernel: KernelName = "lazy",
         file: rs.GraphFile | None = None,
+        harness: str | None = None,
     ) -> None:
         """
         Args:
@@ -136,34 +146,43 @@ class KernelBrain(Brain):
             kernel (KernelName): Which kernel runs.
             file (rs.GraphFile | None): A graph file to run on instead of the one
                 built for the model, for tests.
+            harness (str | None): A harness as JSON; the literature harness if None.
 
         Raises:
             NotImplementedError: Raised if the model or dataset is not supported.
+            ValueError: Raised if the harness does not fit the graph.
             connectome.MissingSourceError: Raised if the graph has to be built and
                 the datasets are not downloaded.
         """
         super().__init__(model, dataset, seed=seed, condition=condition)
         if dataset != "malecns-1.0":
             raise NotImplementedError(f"only malecns-1.0 runs on the kernel, not {dataset}")
-        if self.model.driven_refractory not in {"while_driven", "registered", "keep"}:
-            raise NotImplementedError(self.model.driven_refractory)
+        if self.model.driven_refractory != "while_driven":
+            raise NotImplementedError(
+                f"driven_refractory={self.model.driven_refractory!r}: the kernel's harness "
+                "removes a neuron's refractory period only while it is driven"
+            )
         self.file = file or graph_file(policy_of(self.model))
         name = cast("ConditionName", condition.name.lower())
-        graph = rs.control_graph(self.file.graph(), name, seed)
-        self.flies = rs.Population(
-            graph, [seed], kernel=kernel, model={"weight": self.model.weight_mv}
+        self.engine = rs.Fly(
+            literature() if harness is None else harness,
+            self.file,
+            model={"weight": self.model.weight_mv},
+            kernel=kernel,
+            seed=seed,
+            condition=name,
+            control_seed=seed,
+            tick_ms=TICK_MS,
         )
-        self.flies.count_neurons(True)
+        self.engine.count_neurons(True)
+        sensor_names, self._actuator_names = rs.channel_values()
+        self._sensor_slot = {name: slot for slot, name in enumerate(sensor_names)}
         neurons = self.file.neuron_count
-        if condition is Condition.RECURRENCE_OFF:
-            self.flies.set_silenced(0, list(range(neurons)))
-        self._dt = self.flies.model["dt"]
         self._columns: dict[str, list[str | None]] = {}
         self._rows: dict[tuple[str, Side | None], Rows] = {}
         self._populations: dict[str, Population] = {}
         self._mv = np.zeros(neurons)
         self._hz = np.zeros(neurons)
-        self._registered = np.zeros(neurons, dtype=np.bool_)
         self._base = np.zeros(neurons, dtype=np.int64)
         self._counts: npt.NDArray[np.int64] | None = None
         self.kernel_seconds = 0.0
@@ -250,8 +269,9 @@ class KernelBrain(Brain):
         super().pulse(population, ms, mv=mv, hz=hz, side=side)
 
     def _apply(self) -> None:
-        """Gives the kernel what is being held: currents add, forced rates combine
-        by maximum, and a muted population is held far below threshold."""
+        """Gives the kernel what is being held on populations: currents add, forced
+        rates combine by maximum, and a muted population is held far below
+        threshold. The kernel adds all of it to the harness's own input."""
         mv = np.zeros_like(self._mv)
         hz = np.zeros_like(self._hz)
         for (_, name, side), value in self._held.items():
@@ -262,24 +282,29 @@ class KernelBrain(Brain):
             rows = self.rows(self._populations[name])
             mv[rows] = MUTE_MV
             hz[rows] = 0.0
-        hz = np.clip(hz, 0.0, 1000.0 / self._dt)
+        hz = np.clip(hz, 0.0, None)
 
         for value in np.unique(mv[mv != self._mv]).tolist():
-            self.flies.set_current(
-                0, np.flatnonzero((mv == value) & (mv != self._mv)).tolist(), value
-            )
-        mode = self.model.driven_refractory
+            neurons = np.flatnonzero((mv == value) & (mv != self._mv)).tolist()
+            self.engine.drive_current(neurons, value)
         for value in np.unique(hz[hz != self._hz]).tolist():
             neurons = np.flatnonzero((hz == value) & (hz != self._hz)).tolist()
-            self.flies.drive(0, neurons, value, exempt=False)
-            if mode == "while_driven":
-                self.flies.set_exempt(0, neurons, value > 0.0)
-        if mode == "registered":
-            # The published rule: once an input neuron, never refractory again.
-            fresh = np.flatnonzero((hz > 0.0) & ~self._registered)
-            self.flies.set_exempt(0, fresh.tolist(), True)
-            self._registered[fresh] = True
+            self.engine.drive_rate(neurons, value)
         self._mv, self._hz = mv, hz
+
+    def _sensors(self) -> list[float]:
+        """The channel values now held, as the kernel takes them: one per element
+        of every sensor channel.
+
+        Raises:
+            KeyError: Raised if a held value names a channel the list does not have.
+        """
+        sensors = [0.0] * len(self._sensor_slot)
+        for name, value in self.sensed().items():
+            if name not in self._sensor_slot:
+                raise KeyError(f"no sensor value {name!r} in the channel list")
+            sensors[self._sensor_slot[name]] = value
+        return sensors
 
     # ---- changes to the network -------------------------------------------
 
@@ -293,7 +318,7 @@ class KernelBrain(Brain):
             )
         self._populations[population.name] = population
         super().scale(population, factor)
-        self.flies.set_silenced(0, self.rows(population).tolist(), factor < 0.5)
+        self.engine.set_silenced(self.rows(population).tolist(), factor < 0.5)
 
     @override
     def silence(self, population: Population) -> None:
@@ -313,28 +338,46 @@ class KernelBrain(Brain):
         """Scales the synaptic input a population receives. 1 is neutral. This is
         the hook for slow influences such as hunger: engineered, not in the
         published model."""
-        self.flies.set_gain(0, self.rows(population, side).tolist(), factor)
+        self.engine.set_gain(self.rows(population, side).tolist(), factor)
 
     # ---- time -------------------------------------------------------------
 
-    @override
-    def advance(self, ms: float = TICK_MS) -> None:
-        self._apply()
-        started = time.perf_counter()
-        self.flies.advance(max(1, round(ms / self._dt)))
-        self.kernel_seconds += time.perf_counter() - started
+    def _ticked(self, actuators: list[float], ms: float) -> None:
+        """Takes in what one tick of the kernel returned."""
+        self.actuators = dict(zip(self._actuator_names, actuators, strict=True))
         self._counts = None
         super().advance(ms)
 
     @override
+    def advance(self, ms: float = TICK_MS) -> None:
+        """Runs the kernel for `ms` of fly time, in whole ticks of 20 ms."""
+        self._apply()
+        sensors = self._sensors()
+        for _ in range(max(1, round(ms / TICK_MS))):
+            started = time.perf_counter()
+            actuators = self.engine.tick(sensors)
+            self.kernel_seconds += time.perf_counter() - started
+            self._ticked(actuators, TICK_MS)
+
+    @override
     def reset(self, seed: int | None = None) -> None:
         super().reset(seed)
-        self.flies.reset(0)
-        self.flies.set_seed(0, self.seed)
-        self.flies.clear_counts(0)
+        # The kernel's reset removes every input, the harness's and those held on
+        # populations; anything still held here is given again at the next tick.
+        self.engine.reset(self.seed)
+        self._mv[:] = 0.0
+        self._hz[:] = 0.0
         self._base[:] = 0
         self._counts = None
-        self._apply()
+
+    @override
+    def calibrate(self) -> None:
+        self.engine.calibrate()
+
+    @override
+    def veto(self, channel: str, ms: float) -> None:
+        name, _, element = channel.partition(".")
+        self.engine.veto(name, ms, element=element)
 
     # ---- readout ----------------------------------------------------------
 
@@ -342,7 +385,7 @@ class KernelBrain(Brain):
         """Spikes per neuron since `reset`."""
         if self._counts is not None:
             return self._counts
-        fresh = np.frombuffer(self.flies.neuron_counts(0), dtype="<u4").astype(np.int64)
+        fresh = np.frombuffer(self.engine.neuron_counts(), dtype="<u4").astype(np.int64)
         totals = self._base + fresh
         self._counts = totals
         return totals
@@ -359,15 +402,16 @@ class KernelBrain(Brain):
             "time_ms": self.time_ms,
             "seed": self.seed,
             "held": copy.deepcopy(self._held),
+            "sensed": copy.deepcopy(self._sensed),
+            "actuators": dict(self.actuators),
             "pulses": list(self._pulses),
             "pulse_id": self._pulse_id,
             "gain": dict(self._gain),
             "muted": set(self._muted),
-            "kernel": self.flies.checkpoint(0),
+            "engine": self.engine.checkpoint(),
             "totals": self._totals().copy(),
             "mv": self._mv.copy(),
             "hz": self._hz.copy(),
-            "registered": self._registered.copy(),
         }
         return {"identity": (self.model, self.dataset, self.condition), "state": state}
 
@@ -378,17 +422,65 @@ class KernelBrain(Brain):
         state = checkpoint["state"]
         self.time_ms, self.seed = state["time_ms"], state["seed"]
         self._held = copy.deepcopy(state["held"])
+        self._sensed = copy.deepcopy(state["sensed"])
+        self.actuators = dict(state["actuators"])
         self._pulses = list(state["pulses"])
         self._pulse_id = state["pulse_id"]
         self._gain, self._muted = dict(state["gain"]), set(state["muted"])
-        self.flies.restore(0, state["kernel"])
+        self.engine.restore(state["engine"])
         # The kernel's counters are not part of its checkpoint, so they start again
         # from zero on top of the totals saved here.
-        self.flies.clear_counts(0)
         self._base = state["totals"].copy()
         self._counts = None
         self._mv, self._hz = state["mv"].copy(), state["hz"].copy()
-        self._registered = state["registered"].copy()
+
+    # ---- recording and replay ---------------------------------------------
+
+    def record(self) -> None:
+        """
+        Starts recording everything that enters the brain, with a state hash every
+        second.
+
+        Raises:
+            RuntimeError: Raised unless the brain is new or has just been reset.
+        """
+        self.engine.record(hash_every=round(1000.0 / TICK_MS))
+
+    def finish_recording(self) -> str | None:
+        """Ends the recording and returns it as JSON, or None if there was none."""
+        return self.engine.finish_recording()
+
+    def start_replay(self, recording: str) -> None:
+        """
+        Resets the brain and prepares to run a recording again, one tick per
+        `step_replay`.
+
+        Raises:
+            ValueError: Raised if the recording was made on another graph, harness,
+                model or condition.
+        """
+        seed = json.loads(recording)["seed"]
+        Brain.reset(self, seed)
+        self._mv[:] = 0.0
+        self._hz[:] = 0.0
+        self._base[:] = 0
+        self._counts = None
+        self.engine.start_replay(recording)
+
+    def step_replay(self) -> bool:
+        """
+        Runs the next tick of the replay, giving the kernel exactly what it was
+        given then. Returns False when the recording has been run to its end.
+
+        Raises:
+            rs.ReplayDiverged: Raised if the brain does not reach the state the
+                recording did.
+        """
+        actuators = self.engine.step_replay()
+        if actuators is None:
+            return False
+        self._ticked(actuators, TICK_MS)
+        return True
 
     @override
     def run_exp(

@@ -23,6 +23,8 @@ The body of plan phase 5 will report leg contact on every tick. As encoded now, 
 - Fly: a bristle neuron fires a burst and then slows while the bristle is held (Corfas and Dudai 1990). The harness holds 150 Hz for as long as the leg touches.
 - The user's hypothesis: plain contact reads as something outside touching the fly, which it would try to escape; contact ends flight only together with a circuit that signals an intended landing. The preprint speaks against the first half (contact alone suffices) and for something like the second (touch completes a landing that vision began).
 
+- The same question arises for the legs' movement sensors: reporting the fly's own leg speed lowers its forward command from 0.45 to 0.34 at a leg speed of 0.4 and to 0.15 at 1.0 (`findings.md`, entry 19).
+
 ## Tried
 
 - 2026-11-14: the short runs above. No controls.
@@ -36,7 +38,7 @@ The body of plan phase 5 will report leg contact on every tick. As encoded now, 
 
 ## When answered, update
 
-- `findings.md`, entries 12, 13 and 16
+- `findings.md`, entries 12, 13, 16 and 19
 - the `leg_contact` entries in `tools/validate/drosophila_validate/literature.py`
 - `plan.md`, phase 5 sensors
 - `backlog.md`, the leg contact bullet under "Harness"

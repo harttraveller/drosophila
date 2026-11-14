@@ -1,5 +1,9 @@
 """The kernel-backed brain, and a `Fly` running on it.
 
+The brain is the Rust core's fly under the literature harness: the built-in senses
+and actions go through the harness, and what is held on populations reaches the
+same neurons beside it.
+
 These need the MaleCNS datasets and are skipped without them. The graph files are
 built into a directory of the test session, not into `~/.drosophila`.
 """
@@ -18,15 +22,21 @@ from drosophila.vocabulary import (
     LC4,
     MN9,
     SUGAR,
+    Action,
     Condition,
+    Evidence,
     Graph,
+    Level,
     Loom,
     Looming,
     Model,
     Population,
+    Port,
     SelectorError,
+    Sense,
     Signs,
     Taste,
+    Term,
 )
 
 
@@ -188,3 +198,67 @@ def test_the_published_model_runs_too() -> None:
     assert fly.brain.model == Model.shiu()
     levels = [fly.step(taste=Taste(sugar=150.0)).feed for _ in range(20)]
     assert levels[-1] > 0.5
+
+
+def test_a_fly_walks_under_its_drive_and_stops_to_feed() -> None:
+    fly = Fly(Model.settled(), seed=1)
+    walking = [fly.step(walk_drive=0.5) for _ in range(30)]
+    assert walking[-1].walk.forward > 0.3
+    assert walking[-1].feed == pytest.approx(0.0)
+    # The drive is held from the last sample, like every sense.
+    feeding = [fly.step(taste=Taste(sugar=150.0)) for _ in range(30)]
+    assert feeding[-1].walk.forward < 0.1 and feeding[-1].feed > 0.3
+
+    with pytest.raises(RuntimeError, match="straight after a reset"):
+        fly.record()
+    fly.brain.sense("typo", {"taste_labellum.suger": 1.0})
+    with pytest.raises(KeyError, match="no sensor value"):
+        fly.step()
+
+
+def test_senses_and_actions_written_as_functions_run_beside_the_harness() -> None:
+    # A sense that drives neurons through a port, and an action decoded in Python
+    # from a population's spikes: neither is in the channel list.
+    def drive_left(port: Port, millivolts: float) -> None:
+        port.drive(HS, millivolts, side="left")
+
+    injected = Sense(
+        "injected", float, (HS,), Evidence.PROPOSED, "A test current.", drive_left, 0.0
+    )
+    steering = Action(
+        "steering",
+        float,
+        (DNA02,),
+        Evidence.PROPOSED,
+        "The steering neurons' rate.",
+        rest=0.0,
+        decoder=lambda: Level(Term(DNA02, 1.0, 30.0)),
+    )
+    fly = Fly(Model.settled(), seed=1)
+    fly.sense.add(injected)
+    fly.act.add(steering)
+
+    recording = fly.record()
+    quiet = [fly.step() for _ in range(10)]
+    assert max(out.custom["steering"] for out in quiet) == pytest.approx(0.0)
+    turning = [fly.step(injected=25.0) for _ in range(20)]
+    assert turning[-1].custom["steering"] > 0.2, "the Python decoder sees the spikes"
+    assert turning[-1].steer > 0.2, "and so does the harness's own turn"
+
+    # The kernel recorded the current as it reached the neurons, so the replay
+    # reproduces the run, the Python decoder's output included.
+    assert fly.replay(recording) == [*quiet, *turning]
+
+    # The same current on top of the harness's own input adds to it.
+    def spikes(flow: bool, current: float) -> float:
+        brain = KernelBrain(Model.settled())
+        if flow:
+            brain.sense("eye", {"flow_yaw.left": 1.0})
+        if current:
+            brain.drive(HS, current, side="left")
+        for _ in range(15):
+            brain.advance()
+        return brain.spikes(HS, side="left")
+
+    alone, both = spikes(flow=True, current=0.0), spikes(flow=True, current=10.0)
+    assert both > alone > 0

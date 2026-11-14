@@ -45,14 +45,15 @@ The CPU kernel has no platform-specific code (standard library only), but it has
 
 `drosophila data delete` removes the downloaded tables and leaves `~/.drosophila/graphs/` and `~/.drosophila/runs/`. Version 1 graph files are refused by the loader with a clear message, but nothing removes them.
 
-## One path from `Fly` to the kernel, in Rust
+## What is left of the Python path
 
-After phase 4 there are two ways to connect senses and actions to neurons: the data harness run by the Rust rig (one call per tick, 21 microseconds), and `drosophila.fly.Fly` with Python encoders and decoders on `KernelBrain` (several calls, 0.4 to 0.8 ms). Decided 2026-11-14 (plan rule 17): everything is in the Rust crate and Python is bindings, so that a Rust user loses nothing. It is the first work of plan phase 5.
+Since 2026-11-14 `drosophila.fly.Fly` runs on the Rust fly and the built-in senses and actions go through the harness (plan phase 5, stage 1). What remains in Python, for plan rule 17:
 
-- Done 2026-11-14: a `Fly` in `drosophila-core` (`sim::Fly`), with warm-up, calibration, checkpoints, and recording and replay, bound as `drosophila.rs.Fly`.
-- Still to do: the Python `Fly` becomes bindings to it. Its built-in senses and actions are the literature harness; encoders and decoders written as Python functions are callbacks the Rust tick calls.
-- Until then the two have drifted: the walking drive and the eight actions added on 2026-11-14 are in the Rust path only.
-- `vocabulary.py` and `fly.py` are near-copies of the prototype, with its uses of `typing.Any`. Most of both goes away with this; what stays is reviewed then.
+- **Slot options and pacing** (a sense's period, time-out and averaging; an action's limit, dead band and slew; real-time pacing). A robot written in Rust has to write its own. Move them into `drosophila-core` beside `sim::Fly`.
+- **Decoder classes in Python** (`Level`, `Difference`, `Event`, `Switch`), a second implementation of what the harness has in Rust, used for actions written as functions. Bind the Rust decoders over watched groups and drop the Python ones.
+- **The body map** (`BODY_MAP`): motor pool rates for display, decoded in Python. The `leg_muscle` channels are where it belongs, once something is connected to them.
+- **`vocabulary.py` and `fly.py` keep the prototype's uses of `typing.Any`.** Not a blocker; for the code quality pass.
+- **Gains set on the brain directly are not recorded** (`KernelBrain.gain`, silencing): a replay of a run that used them stops with "diverged". Record them as marks.
 
 ## What the kernel cannot express
 

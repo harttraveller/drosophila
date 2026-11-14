@@ -1,5 +1,8 @@
 """A closed loop: the prototype's two-wheel rover driven by a fly on the kernel.
 
+The fly is the Python `Fly` on the Rust core's fly, so this also measures what the
+Python layer costs per tick.
+
 The rover reports the speed of its own wheels (the fly's leg speed) and its tilt,
 which stays level; it takes the fly's walking command for its wheels. Nothing else
 is sensed, so whatever the fly does comes from the brain's own state and from the
@@ -20,8 +23,9 @@ SECONDS = 60.0
 TICK = 0.02
 
 
-def drive(model: Model, name: str, *, kick: bool) -> list[object]:
-    """Runs the loop for a minute and summarises it in 10 s stretches."""
+def drive(model: Model, name: str, *, kick: bool, urge: float = 0.0) -> list[object]:
+    """Runs the loop for a minute and summarises it in 10 s stretches. `urge` is the
+    walking drive, held throughout."""
     fly = Fly(model, seed=1)
     brain = fly.brain
     assert isinstance(brain, KernelBrain)
@@ -35,8 +39,10 @@ def drive(model: Model, name: str, *, kick: bool) -> list[object]:
     ticks = round(SECONDS / TICK)
     for tick in range(ticks):
         # With `kick`, one second of sugar at the start: something to set it going.
-        taste = Taste(sugar=150.0) if kick and tick < 50 else None
-        walks.append(fly.step(taste=taste).walk)
+        # A sense holds its last sample until it is given another, so the sugar
+        # has to be taken away again, not just no longer given.
+        taste = Taste(sugar=150.0) if kick and tick < 50 else Taste()
+        walks.append(fly.step(taste=taste, walk_drive=urge).walk)
     wall = time.perf_counter() - started
     forward = np.asarray([walk.forward for walk in walks])
     turn = np.asarray([walk.turn for walk in walks])
@@ -48,7 +54,9 @@ def drive(model: Model, name: str, *, kick: bool) -> list[object]:
     spikes = sum(brain.spikes(cells) for cells in (DNG100, DNG97, DNA02, MDN))
     overhead = 1.0 - brain.kernel_seconds / wall
     return [
-        name + (", sugar for the first second" if kick else ""),
+        name
+        + (", sugar for the first second" if kick else "")
+        + (f", walking drive {urge:g}" if urge else ""),
         *means,
         f"{spikes:,.0f}",
         f"{SECONDS / wall:.1f}",
@@ -69,6 +77,7 @@ def run() -> None:
     body = [
         drive(Model.settled(), "settled", kick=False),
         drive(Model.settled(), "settled", kick=True),
+        drive(Model.settled(), "settled", kick=True, urge=0.5),
         drive(Model.shiu(), "shiu", kick=True),
     ]
     print(

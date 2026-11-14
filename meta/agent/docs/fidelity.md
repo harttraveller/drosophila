@@ -305,6 +305,7 @@ The five strongest single inputs to the left MN9 are LB3d right (the high-salt t
 | `settled`, sugar for the first second | 0 | 0 | 6 |
 | `shiu`, sugar for the first second | 0 | between -0.05 and +0.12 | 663 |
 
+- **Correction, 2026-11-14.** In the two rows called "sugar for the first second" the sugar was on for the whole minute: a sense holds its last sample until it is given another, and the experiment stopped giving one instead of taking the sugar away. The conclusion below stands, since a fly with no urge to walk stands still with or without sugar; the corrected run is at the end of this section.
 - **The fly stands still.** Under `settled` nothing starts it, and a second of sugar does not. Under `shiu` the brain is saturated at over a million spikes per second for the whole minute and the walking neurons (DNg100, DNg97, DNp09) still do not fire; only a small turn signal wanders.
 - This is the plan's expectation for the plain model (section 2: "Deciding to walk forward: unknown"), now measured on our kernel under both presets.
 
@@ -320,6 +321,19 @@ The five strongest single inputs to the left MN9 are LB3d right (the high-salt t
 It produces the antennal grooming command strongly, as the published model reports, and under `settled` also the backwards-walking neurons (MDN) above the 20 Hz the walking decoder takes as "reverse". Nothing that would correct a tilt.
 
 **Is the left-right bias of DNa02 explained by unequal cell counts?** No. With the same current on the motion-sensitive cells of both sides, DNa02 fires at 100 Hz on the left and 82 on the right under `settled` (90 and 56 under `shiu`). The driven cells are almost equal in number and, where they differ, more numerous on the right (T4a/T5a 1,661 left and 1,687 right; LLPC1 143 and 142; HS 3 and 3). The bias is in the wiring. The turn decoder's baseline exists for this.
+
+**The same loop, corrected and with a walking drive**, 2026-11-14 (`uv run validate rover`). The sugar is now taken away after the first second. The fly is the Python `Fly` on the Rust core's fly, with the harness of section 16's last part. The rover still reports its wheel speed as the fly's leg speed.
+
+| Model | Forward command by 10 s | Turn command by 10 s | Spikes of the walking and steering neurons in 60 s |
+|---|---|---|---|
+| `settled` | 0.00, 0.00, 0.00, 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00, 0.00, 0.00, 0.00 | 0 |
+| `settled`, sugar for the first second | 0.00, 0.00, 0.00, 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00, 0.00, 0.00, 0.00 | 1 |
+| `settled`, sugar for the first second, walking drive 0.5 | 0.33, 0.38, 0.36, 0.37, 0.36, 0.37 | 0.01, 0.01, -0.02, 0.01, 0.00, 0.01 | 4,028 |
+| `shiu`, sugar for the first second | 0.00, 0.00, 0.00, 0.00, 0.00, 0.00 | 0.12, 0.04, -0.01, 0.03, -0.03, -0.02 | 506 |
+
+- **With the walking drive the fly drives the rover for the whole minute**, at a forward command of about 0.37 and almost no turn.
+- **Its own leg speed slows it.** The same drive with no leg speed reported gives 0.45 (`findings.md`, entry 19).
+- Under `shiu` the brain is saturated as before and the rover does not move.
 
 ## 16. The walking drive and the fly's actions
 

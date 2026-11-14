@@ -1,23 +1,29 @@
 """The vocabulary of the Python API: populations, signals, senses, decoders, actions.
 
-Which neuron populations exist, which fly features are built on them, what value
-each feature carries, how a feature turns that value into neural input or reads it
-back out, and the neuron-level handle on a brain.
+Which fly features exist, what value each carries, and the neuron-level handle on a
+brain.
 
-`Brain` here is that handle with no kernel behind it: it records what it is told
-and reports no spikes. `ScriptedBrain` reports whatever rates a test sets, so
-encoders, decoders and the loop can be exercised without a simulation.
-`drosophila.brain.KernelBrain` is the same handle on the real kernel.
+The built-in senses and actions are not connected to neurons here. A built-in
+sense turns its value into values on the channel list of the Rust core
+(`drosophila.rs.channels()`), and a built-in action reads actuator channels. Which
+neurons a channel drives or is read from is the harness, a data file
+(`drosophila.harness`), run by the core. So there is one statement of that mapping,
+and it is data.
+
+A sense or an action can still be written as a function over neurons, for a robot
+or an experiment: an encoder that drives populations through a `Port`, a decoder
+built from `Level`, `Difference`, `Event` and `Switch` that reads their spikes.
+Those run in Python between ticks.
+
+`Brain` here is the handle with no kernel behind it: it records what it is told
+and reports no spikes. `ScriptedBrain` reports whatever a test sets, so the loop
+can be exercised without a simulation. `drosophila.brain.KernelBrain` is the same
+handle on the real kernel.
 
 This module began as `drosophila.prototype.core`, which is kept as the written-down
-expectation. Function-valued encoders and decoders like the ones here are for robots
-and experiments; the searchable, data-only form of the same mapping is the harness
-(`drosophila.harness`, `crates/drosophila-core/src/harness/`).
-
-Revised after the review of the reference repositories. Section numbers in
-comments ("review 3.6") point into meta/agent/docs/reference-review.md, which
-gives the evidence. Selectors and cell counts are for MaleCNS v1.0 and were
-checked against the annotation file. Gains marked UNCALIBRATED are placeholders.
+expectation. Section numbers in comments ("review 3.6") point into
+meta/agent/docs/reference-review.md. Selectors and cell counts are for MaleCNS v1.0.
+Gains marked UNCALIBRATED are placeholders.
 """
 
 from __future__ import annotations
@@ -358,6 +364,22 @@ class Condition(Enum):
 # --------------------------------------------------------------------------
 
 
+_LEG = re.compile(r"[LR][FMH]")
+
+
+def mirrored(channel: str) -> str:
+    """The name of the same channel value on the other side of the body:
+    `flow_yaw.left` and `flow_yaw.right` exchange, and so do `leg_contact.LF` and
+    `leg_contact.RF`. A value with no side is itself."""
+    parts = channel.split(".")
+    for index, part in enumerate(parts):
+        if part in SIDES:
+            parts[index] = "right" if part == "left" else "left"
+        elif _LEG.fullmatch(part):
+            parts[index] = ("R" if part[0] == "L" else "L") + part[1]
+    return ".".join(parts)
+
+
 @dataclass(frozen=True)
 class Input:
     """What is being applied to a population right now."""
@@ -395,8 +417,46 @@ class Brain:
         self._pulse_id = 0
         self._gain: dict[str, float] = {}
         self._muted: set[str] = set()
+        self._sensed: dict[str, dict[str, float]] = {}
+        self.actuators: dict[str, float] = {}
+        """The value of every actuator channel after the last tick, by name
+        (`walk_forward`, `groom.antenna`). A brain with no kernel has none."""
+
+    applies_conditions = False
+    """Whether this brain applies the input conditions (blank, frozen, none,
+    crossed sides) to channel values itself. The kernel does; without one the
+    `Fly` applies them."""
 
     # ---- input -----------------------------------------------------------
+
+    def sense(self, source: str, values: Mapping[str, float]) -> None:
+        """Hold values on sensor channels, by name (`flow_yaw.left`), for the
+        harness to turn into input on neurons. Owned by `source`, as with
+        `drive`: what several sources hold on one channel adds."""
+        crossed = self.condition is Condition.SIDES_CROSSED and not self.applies_conditions
+        self._sensed[source] = {
+            (mirrored(name) if crossed else name): value for name, value in values.items()
+        }
+
+    def sensed(self) -> dict[str, float]:
+        """The value now held on each sensor channel, summed over sources."""
+        total: dict[str, float] = {}
+        for values in self._sensed.values():
+            for name, value in values.items():
+                total[name] = total.get(name, 0.0) + value
+        return total
+
+    def actuator(self, name: str) -> float:
+        """The value of one actuator channel after the last tick; 0 if it has none."""
+        return self.actuators.get(name, 0.0)
+
+    def calibrate(self) -> None:
+        """Take the present activity as rest for the harness's decoders. Nothing
+        to do without a kernel."""
+
+    def veto(self, channel: str, ms: float) -> None:
+        """Suppress an event actuator channel for `ms` of fly time. Nothing to do
+        without a kernel."""
 
     def drive(
         self,
@@ -440,8 +500,9 @@ class Brain:
         self._pulses.append((self.time_ms + ms, key))
 
     def clear(self, source: str) -> None:
-        """Drop everything `source` is holding."""
+        """Drop everything `source` is holding, on populations and on channels."""
         self._held = {k: v for k, v in self._held.items() if k[0] != source}
+        self._sensed.pop(source, None)
 
     def applied(self, population: Population, side: Side | None = None) -> Input:
         """The combined input on one side of a population (or on all of it)."""
@@ -497,6 +558,8 @@ class Brain:
         self.time_ms = 0.0
         self._held.clear()
         self._pulses.clear()
+        self._sensed.clear()
+        self.actuators = {}
 
     # ---- readout ---------------------------------------------------------
 
@@ -551,6 +614,11 @@ class ScriptedBrain(Brain):
         super().__init__(model, **kwargs)
         self._rates: dict[tuple[str, Side], float] = {}
         self._counts: dict[tuple[str, Side], float] = {}
+        self._acts: dict[str, float] = {}
+
+    def act(self, channel: str, value: float) -> None:
+        """Make an actuator channel read `value` from the next tick on."""
+        self._acts[channel] = value
 
     def script(self, population: Population, hz: float, *, side: Side | None = None) -> None:
         """Make each cell of a population fire at `hz` from now on."""
@@ -559,6 +627,7 @@ class ScriptedBrain(Brain):
 
     def advance(self, ms: float = TICK_MS) -> None:
         super().advance(ms)
+        self.actuators = dict(self._acts)
         for (name, side), hz in self._rates.items():
             if name not in self._muted:
                 self._counts[name, side] = self._counts.get((name, side), 0.0) + (hz * ms / 1000.0)
@@ -698,24 +767,37 @@ class Port:
 
 @dataclass(frozen=True)
 class Sense[T]:
-    """An input channel: a value of type T becomes drive on populations."""
+    """An input: a value of type T becomes input to the brain.
+
+    A sense says how in one of two ways, or both. `channels` turns the value into
+    values on the core's sensor channels, and the harness connects those to
+    neurons: every built-in sense works this way. `encoder` is a function that
+    drives populations directly, for a sense the channel list has no place for.
+    `populations` names the neurons a sense reaches, for `Fly.describe`.
+    """
 
     name: str
     signal: Any  # the type T, for documentation and validation
     populations: tuple[Population, ...]
     evidence: Evidence
     doc: str
-    encoder: Callable[[Port, T], None]
+    encoder: Callable[[Port, T], None] | None
     blank: T  # the value that means "nothing there"; used by Condition.BLANK_INPUT
     reafferent: bool = False  # the fly's own movement shows up in this sense
     warning: str = ""
     engineered: tuple[str, ...] = ()  # hand-set parts of the encoder
+    channels: Callable[[T], Mapping[str, float]] | None = None
 
     def encode(self, brain: Brain, value: T, gain: float = 1.0) -> None:
         """Replace this sense's contribution. `gain` scales it: lower it while
         the fly is causing the sensation itself (review 3.7)."""
         brain.clear(self.name)
-        self.encoder(Port(brain, self.name, gain), value)
+        if self.channels is not None:
+            brain.sense(
+                self.name, {name: gain * level for name, level in self.channels(value).items()}
+            )
+        if self.encoder is not None:
+            self.encoder(Port(brain, self.name, gain), value)
 
 
 def level_mv(level: float) -> float:
@@ -726,75 +808,91 @@ def level_mv(level: float) -> float:
     return GAP_MV + min(1.0, level) * (MAX_DRIVE_MV - GAP_MV)
 
 
-FLOW_FULL_SCALE_DEG_S = 300.0  # UNCALIBRATED
 LOOM_GATE_DEG_S = 4.6  # growth below this fades the size term (xhoxe2--fly-brain: 0.08 rad/s)
-RECEPTOR_FULL_SCALE_HZ = 150.0  # UNCALIBRATED rate of a body receptor at full stimulus
+RECEPTOR_FULL_SCALE_HZ = 150.0  # the rate the harness gives a body receptor at a channel value of 1
+TARGET_FULL_SCALE_RAD = 0.2  # the angular size the harness takes as a full small target
+LEG_FULL_SCALE_RAD_S = 20.0  # the joint speed the harness takes as a leg at full speed
+_DEG = math.pi / 180.0
+_LEGS = ("F", "M", "H")
+_SIDE_LETTER: dict[Side, str] = {"left": "L", "right": "R"}
+
+# What each built-in sense puts on the core's sensor channels. Channel units are
+# those of the channel list (radians, radians per second, 0 to 1); which neurons a
+# channel drives, and how hard, is the harness.
 
 
-def _encode_optic_flow(port: Port, v: OpticFlow) -> None:
+def _optic_flow_channels(v: OpticFlow) -> dict[str, float]:
+    out: dict[str, float] = {}
     for side, eye in zip(SIDES, (v.left, v.right)):
-        for direction, population in T4T5.items():
-            port.drive(
-                population,
-                level_mv(getattr(eye, direction) / FLOW_FULL_SCALE_DEG_S),
-                side=side,
-            )
-        yaw = level_mv(eye.front_to_back / FLOW_FULL_SCALE_DEG_S)
-        port.drive(LLPC1, yaw, side=side)
-        port.drive(HS, yaw, side=side)
+        # A channel carries net motion: front to back and upward are positive.
+        out[f"flow_yaw.{side}"] = (eye.front_to_back - eye.back_to_front) * _DEG
+        out[f"flow_pitch.{side}"] = (eye.upward - eye.downward) * _DEG
+    return out
 
 
-def _encode_looming(port: Port, v: Looming) -> None:
+def _looming_channels(v: Looming) -> dict[str, float]:
+    out: dict[str, float] = {}
     for side, eye in zip(SIDES, (v.left, v.right)):
         # Size counts only while the patch grows, so a wall the robot is parked
         # in front of is not a standing escape drive.
         growing = max(0.0, min(1.0, eye.growth_deg_s / LOOM_GATE_DEG_S))
-        port.drive(LPLC2, min(0.2 * eye.size_deg, MAX_DRIVE_MV) * growing, side=side)
-        port.drive(LC4, min(0.35 * max(eye.growth_deg_s, 0.0), MAX_DRIVE_MV), side=side)
+        out[f"loom_size.{side}"] = eye.size_deg * _DEG * growing
+        out[f"loom_expansion.{side}"] = max(eye.growth_deg_s, 0.0) * _DEG
+    return out
 
 
-def _encode_small_target(port: Port, v: SmallTarget) -> None:
-    for side, strength in zip(SIDES, (v.left, v.right)):
-        port.drive(LC9, level_mv(strength), side=side)
-        port.drive(LC10, level_mv(strength), side=side)
+def _small_target_channels(v: SmallTarget) -> dict[str, float]:
+    return {
+        f"target_size.{side}": TARGET_FULL_SCALE_RAD * max(0.0, min(strength, 1.0))
+        for side, strength in zip(SIDES, (v.left, v.right))
+    }
 
 
-def _encode_tilt(port: Port, v: Tilt) -> None:
+def _tilt_channels(v: Tilt) -> dict[str, float]:
     # Roll is split between the antennae, pitch goes to both. The sign of pitch
-    # is lost: JO-C and JO-E prefer opposite deflections and are merged here.
-    for side, roll in zip(SIDES, (max(v.roll_rad, 0.0), max(-v.roll_rad, 0.0))):
-        port.drive(
-            JO_WIND_GRAVITY,
-            level_mv((abs(v.pitch_rad) + roll) / (math.pi / 2)),
-            side=side,
+    # is lost: the cells that prefer opposite deflections are driven alike.
+    return {
+        f"antenna_deflection.{side}": min(1.0, (abs(v.pitch_rad) + roll) / (math.pi / 2))
+        for side, roll in zip(SIDES, (max(v.roll_rad, 0.0), max(-v.roll_rad, 0.0)))
+    }
+
+
+def _leg_speed_channels(v: LegSpeed) -> dict[str, float]:
+    return {
+        f"leg_joint_velocity.{_SIDE_LETTER[side]}{leg}.femur": LEG_FULL_SCALE_RAD_S
+        * min(abs(speed), 1.0)
+        for side, speed in zip(SIDES, (v.left, v.right))
+        for leg in _LEGS
+    }
+
+
+def _touch_channels(v: Touch) -> dict[str, float]:
+    return {
+        f"leg_contact.{_SIDE_LETTER[side]}{leg}": max(0.0, min(contact, 1.0))
+        for side, contact in zip(SIDES, (v.left, v.right))
+        for leg in _LEGS
+    }
+
+
+def _taste_channels(v: Taste) -> dict[str, float]:
+    return {
+        f"taste_labellum.{element}": hz / RECEPTOR_FULL_SCALE_HZ
+        for element, hz in (
+            ("sugar", v.sugar),
+            ("water", v.water),
+            ("high_salt", v.salt),
+            ("bitter", v.bitter),
         )
+    }
 
 
-def _encode_leg_speed(port: Port, v: LegSpeed) -> None:
-    for side, speed in zip(SIDES, (v.left, v.right)):
-        port.fire(LEG_CHORDOTONAL, RECEPTOR_FULL_SCALE_HZ * min(abs(speed), 1.0), side=side)
-
-
-def _encode_touch(port: Port, v: Touch) -> None:
-    for side, contact in zip(SIDES, (v.left, v.right)):
-        port.fire(LEG_TOUCH, RECEPTOR_FULL_SCALE_HZ * max(0.0, min(contact, 1.0)), side=side)
-
-
-def _encode_taste(port: Port, v: Taste) -> None:
-    for population, hz in (
-        (SUGAR, v.sugar),
-        (WATER, v.water),
-        (SALT, v.salt),
-        (BITTER, v.bitter),
-    ):
-        port.fire(population, hz)
-
-
-def _encode_smell(port: Port, v: Smell) -> None:
-    for side, antenna in zip(SIDES, (v.left, v.right)):
-        for glomerulus, c in antenna.items():
-            receptors = Population(f"ORN_{glomerulus}", {"type": f"ORN_{glomerulus}"})
-            port.fire(receptors, 150.0 * c / (c + 0.5), side=side)  # flyverse-core
+def _smell_channels(v: Smell) -> dict[str, float]:
+    # The receptors' rate saturates with concentration: c / (c + 0.5) (flyverse-core).
+    return {
+        f"odor.{side}.{glomerulus}": c / (c + 0.5)
+        for side, antenna in zip(SIDES, (v.left, v.right))
+        for glomerulus, c in antenna.items()
+    }
 
 
 def see(image: Image) -> tuple[OpticFlow, Looming, SmallTarget]:
@@ -803,13 +901,11 @@ def see(image: Image) -> tuple[OpticFlow, Looming, SmallTarget]:
     return OpticFlow(), Looming(), SmallTarget()
 
 
-def _encode_camera(port: Port, image: Image) -> None:
+def _camera_channels(image: Image) -> dict[str, float]:
     if image is None:  # the blank value: nothing in view
-        return
+        return {}
     flow, looming, target = see(image)
-    _encode_optic_flow(port, flow)
-    _encode_looming(port, looming)
-    _encode_small_target(port, target)
+    return _optic_flow_channels(flow) | _looming_channels(looming) | _small_target_channels(target)
 
 
 _FLOW_CELLS = (*T4T5.values(), LLPC1, HS)
@@ -821,7 +917,8 @@ OPTIC_FLOW = Sense(
     _FLOW_CELLS,
     Evidence.REPORTED,
     "Directional image motion per eye.",
-    _encode_optic_flow,
+    None,
+    channels=_optic_flow_channels,
     blank=OpticFlow(),
     reafferent=True,
     warning="the fly's own forward motion and a rolled camera both read as flow",
@@ -833,7 +930,8 @@ LOOMING = Sense(
     (LPLC2, LC4),
     Evidence.REPORTED,
     "An approaching object: angular size and growth rate per eye.",
-    _encode_looming,
+    None,
+    channels=_looming_channels,
     blank=Looming(),
     reafferent=True,
     warning="self-motion leaks in through LC4; LPLC2 is the cleaner port",
@@ -849,7 +947,8 @@ SMALL_TARGET = Sense(
     (LC9, LC10),
     Evidence.REPORTED,
     "A small dark moving object.",
-    _encode_small_target,
+    None,
+    channels=_small_target_channels,
     blank=SmallTarget(),
     warning="one project measures an onset burst downstream, another no response",
     engineered=("drive level", _PER_SIDE),
@@ -860,7 +959,8 @@ CAMERA = Sense(
     (*_FLOW_CELLS, LPLC2, LC4, LC9, LC10),
     Evidence.REPORTED,
     "A raw frame. Shorthand for optic_flow + looming + small_target.",
-    _encode_camera,
+    None,
+    channels=_camera_channels,
     blank=None,
     reafferent=True,
     warning="feature detectors are computed in ordinary code; the connectome's early visual wiring is bypassed",
@@ -872,7 +972,8 @@ TILT = Sense(
     (JO_WIND_GRAVITY,),
     Evidence.PROPOSED,
     "Body tilt from an IMU's accelerometer.",
-    _encode_tilt,
+    None,
+    channels=_tilt_channels,
     blank=Tilt(),
     warning="these cells drive antennal grooming (Shiu) and are also the wind sense; no reviewed project feeds tilt into them successfully",
     engineered=("drive level", "pitch sign discarded"),
@@ -883,7 +984,8 @@ LEG_SPEED = Sense(
     (LEG_CHORDOTONAL,),
     Evidence.REPORTED,
     "How fast each side is actually moving.",
-    _encode_leg_speed,
+    None,
+    channels=_leg_speed_channels,
     blank=LegSpeed(),
     reafferent=True,
     warning="proprioceptive drive shifted unrelated pathways by 37 to 81% in flyverse-core",
@@ -898,7 +1000,8 @@ TOUCH = Sense(
     (LEG_TOUCH,),
     Evidence.REPORTED,
     "Contact on each side's legs: a bump switch or a short-range sensor.",
-    _encode_touch,
+    None,
+    channels=_touch_channels,
     blank=Touch(),
     reafferent=True,
     warning="footfalls are touch too; lower the gain while walking",
@@ -910,9 +1013,23 @@ TASTE = Sense(
     (SUGAR, WATER, SALT, BITTER),
     Evidence.VALIDATED,
     "Taste receptor rates. Any scalar 'food' sensor can be mapped to sugar.",
-    _encode_taste,
+    None,
+    channels=_taste_channels,
     blank=Taste(),
     engineered=("tastant assigned by cell type, which is approximate",),
+)
+WALK_DRIVE = Sense(
+    "walk_drive",
+    float,
+    (DNG100, DNG97),
+    Evidence.REPORTED,
+    "The urge to walk, 0 to 1. The model is silent without input, so nothing in "
+    "it starts a walk; a body sets this to make the fly walk.",
+    None,
+    channels=lambda urge: {"walk_drive": max(0.0, min(urge, 1.0))},
+    blank=0.0,
+    warning="closer to a switch than a dial: a tenth of it gives a third of top speed",
+    engineered=("the urge is supplied: a held current on the walking neurons",),
 )
 SMELL = Sense(
     "smell",
@@ -920,7 +1037,8 @@ SMELL = Sense(
     (ORN,),
     Evidence.PROPOSED,
     "Odour per antenna, by glomerulus.",
-    _encode_smell,
+    None,
+    channels=_smell_channels,
     blank=Smell(),
     engineered=("rate law 150 c / (c + 0.5) Hz", "the odour-to-glomerulus table"),
 )
@@ -1127,45 +1245,6 @@ class Switch(Decoder[bool]):
         self.state, self._age = False, 0.0
 
 
-def _turn() -> Difference:
-    return Difference(Term(DNA02, 1.0), Term(DNA01, 0.6))
-
-
-REVERSE_ABOVE_HZ = 20.0  # MDN idles at about 13 Hz under strong sensory input
-REVERSE_AFTER_MS = 200.0  # and bursts for a tick or two during looming
-
-
-class WalkDecoder(Decoder[Walk]):
-    """Forward from the walking descending neurons, turn from the steering
-    pair, reverse when MDN stays above its idle for a whole window."""
-
-    def __init__(self) -> None:
-        self.forward = Level(
-            Term(DNG100, 0.4, 30.0), Term(DNG97, 0.4, 30.0), Term(DNP09, 0.2, 30.0)
-        )
-        self.turn = _turn()
-        self.mdn = Meter(MDN, tau_ms=150.0)
-        self._reversing_ms = 0.0
-
-    def step(self, brain: Brain, dt_ms: float) -> Walk:
-        forward, turn = self.forward.step(brain, dt_ms), self.turn.step(brain, dt_ms)
-        mdn = self.mdn.update(brain, dt_ms)
-        self._reversing_ms = self._reversing_ms + dt_ms if mdn > REVERSE_ABOVE_HZ else 0.0
-        if self._reversing_ms >= REVERSE_AFTER_MS:
-            forward = -0.5 * min(1.0, mdn / (2 * REVERSE_ABOVE_HZ))
-        return Walk(forward, turn)
-
-    def calibrate(self) -> None:
-        self.forward.calibrate()
-        self.turn.calibrate()
-
-    def reset(self) -> None:
-        self.forward.reset()
-        self.turn.reset()
-        self.mdn.reset()
-        self._reversing_ms = 0.0
-
-
 BODY_MAP_ORDER: tuple[tuple[str, Side], ...] = tuple(
     (part, side) for part in MOTOR_DOMAINS.values() for side in SIDES
 )
@@ -1197,10 +1276,17 @@ class BodyMapDecoder(Decoder[tuple[float, ...]]):
 
 @dataclass(frozen=True)
 class Action[T]:
-    """An output channel. `decoder` builds the stateful readout for one fly.
+    """An output: the brain's activity becomes a value of type T.
 
-    `event=True` channels are discrete: a callback is called with no arguments
-    when the event fires, instead of once per tick with a level.
+    An action says how in one of two ways. `read` takes the values of the core's
+    actuator channels, which the harness has read from neurons: every built-in
+    action but the body map works this way. `decoder` builds a stateful readout
+    over populations' spikes, for an action the channel list has no place for.
+    `populations` names the neurons an action is read from, for `Fly.describe`.
+
+    `event=True` actions are discrete: a callback is called with no arguments
+    when the event fires, instead of once per tick with a level. `channel` is the
+    actuator channel a built-in event is read from, so that it can be vetoed.
     """
 
     name: str
@@ -1209,10 +1295,12 @@ class Action[T]:
     evidence: Evidence
     doc: str
     rest: T
-    decoder: Callable[[], Decoder[T]]
+    decoder: Callable[[], Decoder[T]] | None
     event: bool = False
     warning: str = ""
     engineered: tuple[str, ...] = ()  # hand-set parts of the decoder
+    read: Callable[[Mapping[str, float]], T] | None = None
+    channel: str = ""
 
     def deliver(self, sink: Callable[..., None], value: T) -> None:
         if not self.event:
@@ -1222,11 +1310,18 @@ class Action[T]:
 
 
 _TURN_PARTS = (
-    "8 s baseline on left minus right",
+    "8 s baseline on left minus right, held still while the turn is at full scale",
     "evidence gate",
     "full-scale 25 Hz",
     "DNa01 weighted 0.6",
 )
+
+
+def _walk(actuators: Mapping[str, float]) -> Walk:
+    # The brake scales the walk down: a halted fly's forward command is not obeyed.
+    brake = 1.0 - max(0.0, min(actuators.get("walk_halt", 0.0), 1.0))
+    return Walk(actuators.get("walk_forward", 0.0) * brake, actuators.get("walk_turn", 0.0))
+
 
 WALK = Action(
     "walk",
@@ -1234,14 +1329,17 @@ WALK = Action(
     (DNG100, DNG97, DNP09, DNA02, DNA01, MDN),
     Evidence.REPORTED,
     "Forward from DNg100 and DNg97 (DNp09 at a fifth), turn from DNa02 and "
-    "DNa01 left minus right, reverse when MDN stays above 20 Hz for 200 ms.",
+    "DNa01 left minus right, reverse when MDN stays above 20 Hz for 200 ms; "
+    "the forward command is scaled down by the brake neurons.",
     rest=Walk(),
-    decoder=WalkDecoder,
-    warning="no reviewed MaleCNS project obtained a reliable forward signal; legged robots must supply their own gait",
+    decoder=None,
+    read=_walk,
+    warning="nothing in the model starts a walk: set the `walk_drive` sense, or the fly stands still",
     engineered=(
         *_TURN_PARTS,
         "forward weights and 30 Hz full scale",
         "reverse threshold and persistence",
+        "brake full scale 30 Hz",
     ),
 )
 STEER = Action(
@@ -1252,7 +1350,8 @@ STEER = Action(
     "Turn only, -1 (right) to 1 (left). For vehicles whose speed and altitude "
     "come from their own controller: no flight pathway has been identified.",
     rest=0.0,
-    decoder=_turn,
+    decoder=None,
+    read=lambda actuators: actuators.get("walk_turn", 0.0),
     engineered=_TURN_PARTS,
 )
 ESCAPE = Action(
@@ -1262,7 +1361,9 @@ ESCAPE = Action(
     Evidence.REPORTED,
     "The Giant Fiber pair fired 4 times within 50 ms. Then quiet for 1 s.",
     rest=False,
-    decoder=lambda: Event(GIANT_FIBER),
+    decoder=None,
+    read=lambda actuators: actuators.get("jump", 0.0) > 0.5,
+    channel="jump",
     event=True,
     warning="carries no direction; the clean response depends on injecting LC4/LPLC2 directly",
     engineered=("spike count, window and refractory period",),
@@ -1274,7 +1375,8 @@ FEED = Action(
     Evidence.VALIDATED,
     "Proboscis extension drive, 0 to 1.",
     rest=0.0,
-    decoder=lambda: Level(Term(MN9, 1.0, 30.0), tau_ms=120.0),
+    decoder=None,
+    read=lambda actuators: actuators.get("proboscis_extend", 0.0),
     warning="one-sided on MaleCNS; the scale depends on the model preset",
     engineered=("30 Hz full scale",),
 )
@@ -1285,7 +1387,8 @@ GROOM = Action(
     Evidence.VALIDATED,
     "Antennal grooming is commanded.",
     rest=False,
-    decoder=lambda: Switch(Level(Term(DNG62, 0.5, 40.0), Term(DNGE078, 0.5, 40.0))),
+    decoder=None,
+    read=lambda actuators: actuators.get("groom.antenna", 0.0) > 0.5,
     engineered=("40 Hz full scale", "on 0.5, off 0.3, 400 ms dwell"),
 )
 BODY_MAP = Action(
@@ -1311,6 +1414,7 @@ SENSES: dict[str, Sense[Any]] = {
         TOUCH,
         TASTE,
         SMELL,
+        WALK_DRIVE,
     )
 }
 ACTIONS: dict[str, Action[Any]] = {a.name: a for a in (WALK, STEER, ESCAPE, FEED, GROOM, BODY_MAP)}

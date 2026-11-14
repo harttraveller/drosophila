@@ -134,6 +134,7 @@ Measured 2026-11-13 on the same machine, under the same load.
 - The plan's target was under 5% of the tick with one call per tick. The rig meets both. The `Fly` path meets the 5% and not the one call.
 - When the brain is quiet the kernel needs about a microsecond per tick, so on the `Fly` path nearly all the time is Python: 49 times real time with nothing happening, 13 with a second of sugar. Under `shiu` the kernel dominates and the loop runs at 0.4 times real time.
 - How to repeat: `uv run validate rover` prints the `Fly` path's figures.
+- **After the `Fly` path was moved onto the Rust fly, 2026-11-14** (plan phase 5, stage 1): 0.38 ms per tick with the brain quiet, 0.45 ms while walking under the drive, 0.59 ms under `shiu`. The built-in senses and actions now cross the boundary in the one call of the tick. What remains outside it is Python's own bookkeeping and one read of every neuron's spike count per tick, which the body map (an action decoded in Python) asks for. The machine was under other load for part of this run, so these are upper figures.
 
 **The graph as a `rustworkx` graph** (`drosophila.research.to_rustworkx`), MaleCNS under the published signs:
 

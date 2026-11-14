@@ -1,12 +1,21 @@
-"""The prototype's behaviour checks, run against the real package.
+"""The behaviour of the Python API's loop, slots and brain handle, without a kernel.
 
-`python/tests/test_prototype.py` pins down what the prototype is meant to do. This
-is the same file with the imports changed to `drosophila.vocabulary` and
-`drosophila.fly`, and with every fly given a brain without a kernel explicitly,
-because a `Fly` of the real package runs on the kernel unless told otherwise. The
-kernel-backed brain has its own tests in `test_brain.py`.
+These began as the prototype's checks (`python/tests/test_prototype.py`, which still
+pins down the prototype itself). Since the built-in senses and actions moved onto
+the harness of the Rust core, they differ in two ways:
+
+- A built-in sense is checked by the channel values it writes, and a built-in action
+  by the actuator channels it reads, not by neurons. The neurons are the harness's
+  business and are tested there (`crates/drosophila-core/tests/harness.rs`,
+  `test_harness.py`).
+- The walking decoder is gone from Python, with its two checks: the harness's own
+  decoder is tested in the core.
+
+Every fly here is given a brain without a kernel. The kernel-backed brain has its
+own tests in `test_brain.py`.
 """
 
+import math
 import time
 from itertools import pairwise
 
@@ -24,13 +33,9 @@ from drosophila.vocabulary import (
     ACTIONS,
     DNA02,
     DNG62,
-    DNG97,
-    DNG100,
     GAP_MV,
     GIANT_FIBER,
     LC4,
-    LEG_CHORDOTONAL,
-    LEG_TOUCH,
     LPLC2,
     MAX_DRIVE_MV,
     MDN,
@@ -58,8 +63,8 @@ from drosophila.vocabulary import (
     Tilt,
     Touch,
     Walk,
-    WalkDecoder,
     level_mv,
+    mirrored,
 )
 
 type Row = dict[str, str | int | None]
@@ -159,6 +164,26 @@ def test_crossed_sides_condition_swaps_inputs() -> None:
     assert brain.applied(LC4, "left").mv == 0
 
 
+def test_channel_values_add_by_source_and_cross_with_the_sides() -> None:
+    brain = Brain()
+    brain.sense("a", {"flow_yaw.left": 1.0, "taste_labellum.sugar": 0.5})
+    brain.sense("b", {"flow_yaw.left": 0.5})
+    assert brain.sensed() == {"flow_yaw.left": 1.5, "taste_labellum.sugar": 0.5}
+    brain.clear("a")
+    assert brain.sensed() == {"flow_yaw.left": 0.5}
+
+    crossed = Brain(condition=Condition.SIDES_CROSSED)
+    crossed.sense("a", {"flow_yaw.left": 1.0, "leg_contact.LF": 1.0, "taste_labellum.sugar": 1.0})
+    assert crossed.sensed() == {
+        "flow_yaw.right": 1.0,
+        "leg_contact.RF": 1.0,
+        "taste_labellum.sugar": 1.0,
+    }
+    assert mirrored("odor.right.DM1") == "odor.left.DM1"
+    assert mirrored("leg_joint_velocity.RH.femur") == "leg_joint_velocity.LH.femur"
+    assert mirrored("walk_drive") == "walk_drive"
+
+
 def test_brain_checkpoint_restores_time_and_refuses_another_model() -> None:
     brain = Brain()
     brain.advance()
@@ -184,23 +209,64 @@ def test_looming_is_gated_by_growth_and_adds_to_a_range_sense() -> None:
     fly = Fly(brain=Brain())
     fly.sense.add(RANGE)
 
+    def size(side: str) -> float:
+        return fly.brain.sensed()[f"loom_size.{side}"]
+
     fly.step(looming=Looming(Loom(60, 0), Loom(60, 0)))
-    assert fly.brain.applied(LPLC2, "left").mv == 0  # a large object that is not growing
+    assert size("left") == 0  # a large object that is not growing
 
     fly.step(looming=Looming(Loom(60, 50), Loom()))
-    looming_mv = fly.brain.applied(LPLC2, "left").mv
-    assert looming_mv == 12
-    assert fly.brain.applied(LC4, "left").mv == pytest.approx(17.5)
+    looming = size("left")
+    assert looming == pytest.approx(math.radians(60))
+    assert fly.brain.sensed()["loom_expansion.left"] == pytest.approx(math.radians(50))
 
     fly.step(range=2.0)
-    assert fly.brain.applied(LPLC2, "left").mv == looming_mv  # one range sample has no rate yet
+    assert size("left") == looming  # one range sample has no rate yet
 
     fly.step(range=1.0)
-    assert fly.brain.applied(LPLC2, "left").mv > looming_mv  # added, not replaced
-    assert fly.brain.applied(LPLC2, "right").mv > 0
+    assert size("left") > looming  # added, not replaced
+    assert size("right") > 0
 
     fly.step(range=1.0)
-    assert fly.brain.applied(LPLC2, "right").mv == 0  # a steady range is not an approach
+    assert size("right") == 0  # a steady range is not an approach
+
+
+def test_each_built_in_sense_writes_its_channels() -> None:
+    fly = Fly(brain=Brain())
+    fly.step(
+        taste=Taste(sugar=150.0, salt=75.0),
+        touch=Touch(1.0, 0.25),
+        leg_speed=LegSpeed(-0.5, 2.0),
+        tilt=Tilt(roll_rad=math.pi / 4),
+        walk_drive=0.5,
+    )
+    sensed = fly.brain.sensed()
+    assert sensed["taste_labellum.sugar"] == pytest.approx(1.0)
+    assert sensed["taste_labellum.high_salt"] == pytest.approx(0.5)
+    assert (sensed["leg_contact.LH"], sensed["leg_contact.RF"]) == (1.0, 0.25)
+    # Speed has no sign for the leg's sensors, and stops at full speed.
+    assert sensed["leg_joint_velocity.LM.femur"] == pytest.approx(10.0)
+    assert sensed["leg_joint_velocity.RM.femur"] == pytest.approx(20.0)
+    # Rolling left deflects the left antenna only.
+    assert sensed["antenna_deflection.left"] == pytest.approx(0.5)
+    assert sensed["antenna_deflection.right"] == 0
+    assert sensed["walk_drive"] == pytest.approx(0.5)
+
+
+def test_the_built_in_actions_read_the_actuator_channels() -> None:
+    brain = ScriptedBrain()
+    fly = Fly(brain=brain)
+    assert fly.step().walk == Walk()
+    brain.act("walk_forward", 0.8)
+    brain.act("walk_halt", 0.5)
+    brain.act("walk_turn", -0.3)
+    brain.act("proboscis_extend", 0.7)
+    brain.act("jump", 1.0)
+    brain.act("groom.antenna", 1.0)
+    out = fly.step()
+    assert out.walk.forward == pytest.approx(0.4)  # the brake halves the walk
+    assert out.walk.turn == pytest.approx(-0.3)
+    assert (out.steer, out.feed, out.escape, out.groom) == (-0.3, 0.7, True, True)
 
 
 # ---- decoders ----------------------------------------------------------------
@@ -277,26 +343,6 @@ def test_switch_has_hysteresis() -> None:
     assert not states[59]
 
 
-def test_walk_reverses_only_when_mdn_persists() -> None:
-    brain = ScriptedBrain()
-    brain.script(MDN, 40)
-    brain.script(DNG100, 30)
-    forward = [walk.forward for walk in run_decoder(brain, WalkDecoder(), 40)]
-    assert forward[3] > 0
-    assert forward[-1] < 0
-
-
-def test_walk_ignores_a_two_tick_mdn_burst() -> None:
-    brain = ScriptedBrain()
-    decoder = WalkDecoder()
-    forward: list[float] = []
-    for tick in range(40):
-        brain.script(MDN, 80 if tick in {10, 11} else 0)
-        brain.script(DNG100, 30)
-        forward.extend(walk.forward for walk in run_decoder(brain, decoder, 1))
-    assert min(forward) >= 0
-
-
 # ---- sense slots -------------------------------------------------------------
 
 
@@ -325,7 +371,7 @@ def test_sense_slot_times_out_and_clears_its_drive() -> None:
     outputs = [fly.step() for _ in range(12)]
     assert outputs[2].lost == ()
     assert outputs[-1].lost == ("touch",)
-    assert fly.brain.applied(LEG_TOUCH, "left").hz == 0
+    assert fly.brain.sensed().get("leg_contact.LF", 0.0) == 0
 
 
 def test_sense_slot_polls_at_its_own_period_and_reencodes_on_gain_change() -> None:
@@ -343,7 +389,7 @@ def test_sense_slot_polls_at_its_own_period_and_reencodes_on_gain_change() -> No
 
     fly.sense.leg_speed.gain = 0.5
     fly.step()
-    assert fly.brain.applied(LEG_CHORDOTONAL, "left").hz == 75
+    assert fly.brain.sensed()["leg_joint_velocity.LF.femur"] == pytest.approx(10.0)
 
 
 # ---- action sinks ------------------------------------------------------------
@@ -358,14 +404,12 @@ def test_action_sinks_apply_limit_slew_and_period_and_end_at_rest() -> None:
     fly.act.walk(limit=0.6, deadband=0.05)(limited.append)
     fly.act.walk(slew=1.0)(slewed.append)
     fly.act.feed(every_ms=100)(feeds.append)
-    brain.script(DNG100, 30)
-    brain.script(DNG97, 30)
-    brain.script(MN9, 30)
+    brain.act("walk_forward", 1.0)
+    brain.act("proboscis_extend", 1.0)
 
     last = fly.run(2)
 
     assert max(walk.forward for walk in limited[:-1]) == pytest.approx(0.6)
-    assert 0.1 < limited[0].forward < 0.2  # the first tick is smoothed, not full scale
     steps = pairwise(slewed[:-1])
     assert all(after.forward - before.forward <= 0.02 + 1e-9 for before, after in steps)
     assert slewed[60].forward > 0.5
@@ -407,8 +451,8 @@ def test_veto_is_only_for_event_actions() -> None:
 def test_blank_input_condition_drives_nothing_and_labels_the_output() -> None:
     fly = Fly(brain=Brain(condition=Condition.BLANK_INPUT))
     output = fly.step(touch=Touch(1, 1), taste=Taste(sugar=100))
-    assert fly.brain.applied(LEG_TOUCH, "left").hz == 0
-    assert fly.brain.applied(SUGAR).hz == 0
+    assert fly.brain.sensed().get("leg_contact.LF", 0.0) == 0
+    assert fly.brain.sensed().get("taste_labellum.sugar", 0.0) == 0
     assert output.condition is Condition.BLANK_INPUT
 
 
@@ -416,13 +460,13 @@ def test_frozen_input_condition_keeps_the_first_sample() -> None:
     fly = Fly(brain=Brain(condition=Condition.FROZEN_INPUT))
     fly.step(taste=Taste(sugar=100))
     fly.step(taste=Taste(sugar=5))
-    assert fly.brain.applied(SUGAR).hz == 100
+    assert fly.brain.sensed()["taste_labellum.sugar"] == pytest.approx(100 / 150)
 
 
 def test_no_input_condition_disconnects_the_senses() -> None:
     fly = Fly(brain=Brain(condition=Condition.NO_INPUT))
     fly.step(taste=Taste(sugar=100))
-    assert fly.brain.applied(SUGAR).hz == 0
+    assert fly.brain.sensed().get("taste_labellum.sugar", 0.0) == 0
 
 
 # ---- lifecycle ---------------------------------------------------------------
@@ -430,9 +474,8 @@ def test_no_input_condition_disconnects_the_senses() -> None:
 
 def scripted_fly() -> Fly:
     brain = ScriptedBrain()
-    brain.script(DNA02, 13, side="left")
-    brain.script(DNA02, 9, side="right")
-    brain.script(MN9, 12)
+    brain.act("walk_turn", 0.16)
+    brain.act("proboscis_extend", 0.4)
     return Fly(brain=brain)
 
 
@@ -460,13 +503,11 @@ def test_reset_returns_the_fly_to_its_initial_state() -> None:
 
     fly.reset()
 
-    decoder = fly.act.walk.decoder
-    assert isinstance(decoder, WalkDecoder)
     assert fly.brain.time_ms == 0
     assert fly._tick == 0
-    assert decoder.turn.rest_sum == 0
     assert fly.sense.taste._held is None
-    assert fly.step().feed < 0.1
+    assert fly.brain.sensed() == {}
+    assert fly.act.feed.value == 0
 
 
 # ---- real time ---------------------------------------------------------------
