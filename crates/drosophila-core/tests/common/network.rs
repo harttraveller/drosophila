@@ -87,6 +87,12 @@ pub struct Golden {
     pub every_step: Vec<u32>,
     pub exempt: Vec<u32>,
     pub silenced: Vec<u32>,
+    /// Neurons holding a current, and the current of each in millivolts. Absent
+    /// from the files of the published model, which has no such term.
+    #[serde(default)]
+    pub current_neurons: Vec<u32>,
+    #[serde(default)]
+    pub current_mv: Vec<f64>,
     pub spike_steps: Vec<u32>,
     pub spike_neurons: Vec<u32>,
     pub v: Vec<f64>,
@@ -162,6 +168,9 @@ impl Golden {
         }
         for &neuron in &self.silenced {
             fly.set_silenced(neuron, true).unwrap();
+        }
+        for (&neuron, &millivolts) in self.current_neurons.iter().zip(&self.current_mv) {
+            fly.set_current(neuron, millivolts).unwrap();
         }
         let events: Vec<(u64, u32)> = self
             .event_steps

@@ -19,7 +19,7 @@ def small_plan(rate: float = 2000.0, seed: int = 3, grid: trial.Grid | None = No
         graph_id="0" * 64,
         dataset="six neurons",
         stimulus="random",
-        driven=[0, 1],
+        stages=[trial.Stage(name="random", driven=[0, 1])],
         rate=rate,
         seed=seed,
         groups={"all neurons": list(range(6)), "driven": [0, 1], "silent": [5], "output": [4]},
@@ -79,12 +79,88 @@ def test_the_same_plan_gives_the_same_file(tmp_path: Path) -> None:
     assert described == json.loads(str(two["run"]))
     assert described["seed"] == 3
     assert described["steps"] == 2000
-    assert described["driven"] == [0, 1]
+    assert described["stages"] == [{"name": "random", "first_step": 0, "driven": [0, 1]}]
     assert described["model"] == rs.shiu_model()
     assert len(described["state_hash"]) == 16
     # Each spike carries the dataset's identifier of its neuron.
     assert set(one["body_id"].tolist()) <= {13, 14}
     assert one["body_id"].tolist() == [10 + neuron for neuron in one["neuron"].tolist()]
+
+
+def ringing_plan(rest_between: bool) -> trial.Plan:
+    """Neurons 0 and 1 excite each other hard enough to keep going once started.
+    The first stage starts them; the second drives neuron 2, which touches nothing."""
+    graph = rs.Graph.from_edges(3, [0, 1], [1, 0], [900, 900])
+    return trial.Plan(
+        graph=graph,
+        graph_id="0" * 64,
+        dataset="three neurons",
+        stimulus="all",
+        stages=[
+            trial.Stage(name="start", driven=[0]),
+            trial.Stage(name="elsewhere", driven=[2]),
+        ],
+        rate=500.0,
+        seed=1,
+        rest_between=rest_between,
+        groups={"pair": [0, 1], "bystander": [2]},
+        recorded=[0, 1, 2],
+    )
+
+
+def test_stages_share_a_trial_equally_and_in_order() -> None:
+    run = trial.Trial(ringing_plan(rest_between=True))
+    assert run.stage is None
+    frames = list(run.frames(0.3))
+    assert [frame.stage for frame in frames] == [0] * 15 + [1] * 15
+    assert [round(frame.time) for frame in frames] == list(range(10, 310, 10))
+    assert run.entered == [(0, 0), (1500, 1)]
+    assert run.stage == 1
+
+    # In the first half the pair is started and rings; the bystander is not driven.
+    first, second = frames[:15], frames[15:]
+    assert all(frame.rates["bystander"] == 0 for frame in first)
+    assert sum(frame.rates["pair"] for frame in first[5:]) > 0
+    # In the second half only the bystander has input. The brain was put to rest
+    # at the change, so the pair is silent from the first stretch on.
+    assert sum(frame.rates["bystander"] for frame in second) > 0
+    assert all(frame.rates["pair"] == 0 for frame in second)
+
+    # An uneven length: every step is given to some stage, the shares differ by one.
+    uneven = trial.Trial(ringing_plan(rest_between=True), stretch_ms=1.0)
+    stages = [frame.stage for frame in uneven.frames(0.0101)]
+    assert uneven.time == pytest.approx(10.1)
+    assert uneven.entered == [(0, 0), (50, 1)]
+    assert stages == [0] * 5 + [1] * 6
+    # A trial too short to give every stage a step skips the ones without.
+    brief = trial.Trial(ringing_plan(rest_between=True))
+    assert [frame.stage for frame in brief.frames(0.0001)] == [1]
+    assert brief.entered == [(0, 1)]
+
+
+def test_without_rest_a_stimulus_acts_on_what_the_last_one_left(tmp_path: Path) -> None:
+    rested = trial.Trial(ringing_plan(rest_between=True))
+    carried = trial.Trial(ringing_plan(rest_between=False))
+    rested_frames = list(rested.frames(0.3))
+    carried_frames = list(carried.frames(0.3))
+    # Identical until the change of stimulus.
+    assert [f.rates for f in rested_frames[:15]] == [f.rates for f in carried_frames[:15]]
+    # After it the pair goes on ringing where it was not put to rest.
+    assert all(frame.rates["pair"] > 0 for frame in carried_frames[15:])
+    assert all(frame.rates["pair"] == 0 for frame in rested_frames[15:])
+    # The bystander's own input is the same either way.
+    assert [f.rates["bystander"] for f in rested_frames] == [
+        f.rates["bystander"] for f in carried_frames
+    ]
+
+    rested.save(tmp_path / "rested.npz")
+    described = json.loads(str(np.load(tmp_path / "rested.npz")["run"]))
+    assert described["stimulus"] == "all"
+    assert described["rest_between"] is True
+    assert described["stages"] == [
+        {"name": "start", "first_step": 0, "driven": [0]},
+        {"name": "elsewhere", "first_step": 1500, "driven": [2]},
+    ]
 
 
 def test_a_brain_without_input_is_silent() -> None:
@@ -176,6 +252,22 @@ def test_the_display_follows_a_trial_to_its_end() -> None:
         assert name in rates
 
 
+def test_the_display_names_the_stimulus_being_given() -> None:
+    async def watch(rest_between: bool) -> str:
+        view = TrialView(trial.Trial(ringing_plan(rest_between)), 0.1)
+        async with view.run_test() as pilot:
+            await view.workers.wait_for_complete()
+            await pilot.pause()
+            summary = str(view.query_one("#summary").render())
+            await pilot.press("q")
+        return summary
+
+    summary = asyncio.run(watch(rest_between=True))
+    assert "stimulus 2 of 2, elsewhere: 1 neurons at 500 Hz" in summary
+    assert "before each stimulus the brain is put to rest" in summary
+    assert "the brain is left as it is" in asyncio.run(watch(rest_between=False))
+
+
 type Box = tuple[int, int, int, int]
 """A widget's place on screen: x, y, width, height."""
 
@@ -232,23 +324,65 @@ def test_the_command_runs_the_real_brain(
     commands.test(0.06, stimulus="sugar", display=False, seed=5, output=output)
     printed = capsys.readouterr().out
     assert "Building malecns-v1.0.superclass-shiu-min1.graph" in printed
-    assert "stimulus sugar: 34 neurons at 150 Hz; seed 5; kernel lazy" in printed
+    assert "seed 5; kernel lazy; 150 input events per second per neuron" in printed
+    assert "stimulus sugar: 34 neurons" in printed
     assert "MN9 (proboscis)" in printed
     assert f"spikes written to {output}" in printed
 
     saved = np.load(output)
     described = json.loads(str(saved["run"]))
     assert described["dataset"] == "malecns-v1.0 (superclass-shiu-min1)"
-    assert (described["steps"], described["seed"], len(described["driven"])) == (600, 5, 34)
+    assert (described["steps"], described["seed"]) == (600, 5)
+    assert [(stage["name"], len(stage["driven"])) for stage in described["stages"]] == [
+        ("sugar", 34)
+    ]
     assert described["spikes"] > 300
     assert len(saved["step"]) == len(saved["body_id"])
+
+    # Without a stimulus named, the command gives each in turn.
+    commands.test(0.07, display=False, neurons=20, output=tmp_path / "all.npz")
+    printed = capsys.readouterr().out
+    assert "7 stimuli in turn; the brain is put to rest before each" in printed
+    for line in ("stimulus sugar: 34 neurons", "stimulus light: 6,098 neurons"):
+        assert line in printed
+    assert "stimulus random: 20 neurons" in printed
+    described = json.loads(str(np.load(tmp_path / "all.npz")["run"]))
+    assert [(stage["name"], stage["first_step"]) for stage in described["stages"]] == [
+        ("sugar", 0),
+        ("bitter", 100),
+        ("water", 200),
+        ("light", 300),
+        ("smell", 400),
+        ("loom", 500),
+        ("random", 600),
+    ]
+    commands.test(0.014, display=False, rest=False, output=tmp_path / "carried.npz")
+    assert "the brain is left as it is before each" in capsys.readouterr().out
 
     # The plan names the parts of the nervous system and the known populations.
     file = rs.GraphFile.open(connectome.malecns.graph_path())
     plan = trial.plan(file, dataset="malecns", stimulus="random", neurons=50, seed=1)
     assert len(plan.driven) == 50
     assert set(plan.driven) <= set(file.select({"role": ["sensory"]}))
-    assert plan.driven != trial.plan(file, dataset="malecns", neurons=50, seed=2).driven
+    other = trial.plan(file, dataset="malecns", stimulus="random", neurons=50, seed=2)
+    assert plan.driven != other.driven
+    assert plan.groups["driven"] == plan.driven
+
+    # With no stimulus named, every one in turn. Each then has a bar of its own
+    # among the populations, so there is no separate bar for "driven".
+    every = trial.plan(file, dataset="malecns", neurons=50, seed=1)
+    assert every.stimulus == "all" and every.rest_between
+    assert [(stage.name, len(stage.driven)) for stage in every.stages] == [
+        ("sugar", 34),
+        ("bitter", 38),
+        ("water", 17),
+        ("light", 6098),
+        ("smell", 2639),
+        ("loom", 311),
+        ("random", 50),
+    ]
+    assert every.stages[-1].driven == plan.driven
+    assert "driven" not in every.groups and len(every.groups["water neurons"]) == 17
     for name in ("optic lobe", "nerve cord", "motor", "MN9 (proboscis)", "sugar neurons"):
         assert plan.groups[name], name
     assert len(plan.recorded) == 815 + 1316

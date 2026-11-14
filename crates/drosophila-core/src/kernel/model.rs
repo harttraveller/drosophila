@@ -25,6 +25,10 @@
 //!
 //! and over `n` steps without input it has the same form with `a` and `b` raised to
 //! the power `n`.
+//!
+//! A neuron may also be given a held current `i`, in the millivolts it would settle
+//! at: `dv/dt = (v_rest - v + g + i) / tau_membrane`. It is constant over a step,
+//! so the exact step only gains a term: `u' = u a + g c + i (1 - a)`.
 
 use super::KernelError;
 use super::exact::exp;
@@ -195,6 +199,8 @@ pub(crate) struct Coefficients<R> {
     pub(crate) reset: R,
     pub(crate) weight: R,
     pub(crate) input_weight: R,
+    /// What one step adds to the voltage per millivolt of held current: `1 - a`.
+    pub(crate) charge: R,
     pub(crate) delay: u32,
     pub(crate) refractory: u32,
     /// `short[n]` carries a state over `n` steps, for `n` below [`SHORT`].
@@ -211,6 +217,7 @@ impl<R: Real> Coefficients<R> {
             threshold: R::from_f64(model.v_threshold - model.v_rest),
             reset: R::from_f64(model.v_reset - model.v_rest),
             weight: R::from_f64(model.weight),
+            charge: R::from_f64(1.0 - exp(-(model.dt / model.tau_membrane))),
             input_weight: R::from_f64(model.input_weight),
             delay: model.delay_steps(),
             refractory: model.refractory_steps(),

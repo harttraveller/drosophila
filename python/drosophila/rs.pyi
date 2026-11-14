@@ -4,7 +4,7 @@ from collections.abc import Mapping, Sequence
 from os import PathLike
 from typing import final
 
-from drosophila.literal import KernelName, Precision
+from drosophila.literal import ConditionName, KernelName, Precision
 
 type _Path = str | PathLike[str]
 
@@ -243,6 +243,18 @@ class Population:
     def set_exempt(self, fly: int, neurons: Sequence[int], exempt: bool = True) -> None:
         """Gives neurons no refractory period, or gives it back."""
 
+    def set_current(self, fly: int, neurons: Sequence[int], millivolts: float) -> None:
+        """Holds a current on neurons, given as the depolarisation in millivolts each
+        would settle at with no other input. More than the distance from rest to
+        threshold (7 mV in the published model) makes a neuron fire by itself:
+        15 mV is 68 spikes per second, 30 mV is 133. Zero removes the current."""
+
+    def current(self, fly: int, neuron: int) -> float:
+        """The current held on a neuron, in millivolts."""
+
+    def clear_currents(self, fly: int) -> None:
+        """Removes every current a fly holds."""
+
     def add_events(self, fly: int, steps: Sequence[int], neurons: Sequence[int]) -> None:
         """Schedules input events: event `i` reaches `neurons[i]` at step `steps[i]`.
         They must be in ascending order of (step, neuron), without repeats, and not
@@ -277,6 +289,11 @@ class Population:
     def reset(self, fly: int) -> None:
         """Returns a fly to rest at step 0 and forgets its scheduled input events.
         Rates, the seed, silencing, gains, weight changes and counters are kept."""
+
+    def rest(self, fly: int) -> None:
+        """Puts every neuron of a fly at rest and discards its spikes in transit,
+        without turning the clock back. The step count, scheduled input events,
+        rates, the seed and every per-fly change are kept."""
 
     def checkpoint(self, fly: int) -> bytes:
         """Everything that decides what a fly does next, as bytes. Counters and the
@@ -341,3 +358,79 @@ class Population:
 
     def memory(self, fly: int) -> int:
         """The memory a fly holds, in bytes, not counting the shared graph."""
+
+def conditions() -> list[ConditionName]:
+    """The names of the run conditions: what a run can be a control for."""
+
+def channels() -> list[tuple[str, str, list[str], str, float, float, bool]]:
+    """The channel list: for every channel its name, direction (`sensor` or
+    `actuator`), element labels, unit, lowest and highest value, and whether it is
+    an event. A channel's position in the list is its index."""
+
+def channels_version() -> int:
+    """The version of the channel list."""
+
+def channel_values() -> tuple[list[str], list[str]]:
+    """The name of every sensor value a body supplies each tick, in order
+    (`flow_yaw.left`), then of every actuator value a brain returns."""
+
+def control_graph(graph: Graph, condition: ConditionName, seed: int) -> Graph:
+    """The graph a run under a condition uses: a control made from `graph` with
+    `seed`, or `graph` itself for a condition that leaves the network alone."""
+
+def harness_id(harness: str) -> str:
+    """The content hash of a harness given as JSON: the same for two texts that say
+    the same thing. Raises `ValueError` if the text is not a valid harness."""
+
+@final
+class Rig:
+    """A harness resolved against a graph file, for running one fly.
+
+    A tick is `apply` (sensor values become input on neurons), an advance of the
+    population, and `read` (spikes become actuator values). `tick` does all three
+    for one fly.
+    """
+
+    def __init__(
+        self, harness: str, file: GraphFile, *, condition: ConditionName = "intact"
+    ) -> None:
+        """Resolves a harness, given as JSON, against a graph file. Raises
+        `ValueError` if a channel does not exist or a target does not match the
+        neurons it says."""
+
+    @property
+    def condition(self) -> ConditionName:
+        """What this run is a control for."""
+
+    def driven_neurons(self) -> list[int]:
+        """The neurons the harness drives, by any sense, ascending."""
+
+    def copy(self) -> Rig:
+        """A second rig in the same state, for another fly or as a checkpoint."""
+
+    def attach(self, flies: Population, fly: int) -> None:
+        """Prepares a fly for this rig: its spike counters count the groups the
+        harness reads."""
+
+    def apply(self, flies: Population, fly: int, sensors: Sequence[float]) -> None:
+        """Turns sensor values into input on a fly's neurons. One value per element of
+        every sensor channel, in the order of `channel_values`."""
+
+    def read(self, flies: Population, fly: int, ms: float) -> list[float]:
+        """Reads the actuator values from the spikes a fly has fired since the last
+        read, which took `ms` milliseconds. One value per element of every actuator
+        channel; channels the harness does not read are zero."""
+
+    def tick(
+        self, flies: Population, fly: int, sensors: Sequence[float], steps: int
+    ) -> list[float]:
+        """One tick for one fly: apply, advance by `steps`, read."""
+
+    def calibrate(self) -> None:
+        """Takes the decoders' present smoothed rates as rest. Call after warming up."""
+
+    def veto(self, channel: str, ms: float, *, element: str = "") -> None:
+        """Suppresses an event actuator for `ms`."""
+
+    def reset(self, flies: Population, fly: int) -> None:
+        """Forgets the decoders' state and removes the input this rig applied to a fly."""

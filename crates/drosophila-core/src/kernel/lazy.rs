@@ -20,6 +20,9 @@
 //! `n` single steps, so the two kernels agree spike for spike for a while and then
 //! only in their statistics. Each is fully reproducible on its own.
 //!
+//! **A held current** keeps its neuron awake for as long as it is held, since it
+//! can carry the neuron to threshold with no input arriving.
+//!
 //! Nothing here depends on where a call to `advance` begins or ends: a sleeping
 //! neuron is brought up to date only when input reaches it, never because a call
 //! finished. Reading a voltage computes the present value without storing it.
@@ -68,6 +71,7 @@ impl<R: Real> Fly<R> {
             exempt,
             silenced,
             gain,
+            current,
             overlay,
             readout,
             stats,
@@ -89,14 +93,20 @@ impl<R: Real> Fly<R> {
         for index in 0..awake.len() {
             let neuron = awake[index];
             let cell = &mut cells[neuron as usize];
+            // A neuron holding a current is never put to sleep: the current can
+            // carry it to threshold without any input arriving.
+            let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
             if now >= cell.frozen_until {
                 (cell.u, cell.g) = k.step.apply(cell.u, cell.g);
+                if held {
+                    cell.u += current[neuron as usize] * k.charge;
+                }
             }
             cell.at = next;
             if cell.u > k.threshold {
                 cell.flags = FIRED;
                 fired.push(neuron);
-            } else if cell.can_sleep(k) {
+            } else if cell.can_sleep(k) && !held {
                 cell.flags = 0;
             } else {
                 awake[staying] = neuron;
@@ -181,6 +191,10 @@ impl<R: Real> Fly<R> {
             };
             cell.frozen_until = now + refractory;
             cell.flags = 0;
+            if !current.is_empty() && current[neuron as usize] != R::ZERO {
+                cell.flags = AWAKE;
+                awake.push(neuron);
+            }
             readout.record(now, neuron);
             if !silenced.get(neuron as usize) {
                 in_transit.push(neuron);

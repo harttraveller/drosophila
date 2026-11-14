@@ -30,6 +30,9 @@ class Case:
     """Neurons with no refractory period."""
     silenced: Sequence[int] = ()
     """Neurons whose outgoing weights are set to zero, as the published model does."""
+    currents: Sequence[tuple[int, float]] = ()
+    """Held currents as (neuron, millivolts): a constant term in the neuron's voltage
+    equation, which the published model does not have."""
     trace: bool = False
     """Whether to store every neuron's voltage and synaptic variable at every step."""
     provenance: str = ""
@@ -141,6 +144,27 @@ def small_cases() -> list[Case]:
             min_spikes=800,
         ),
     ]
+
+
+def current_case() -> Case:
+    """Three neurons under held currents, which the published model does not use."""
+    return Case(
+        name="held-current",
+        description=(
+            "Held currents, a term this project adds to the voltage equation. Neuron 0 holds "
+            "15 mV and fires every 147 steps: 126 to climb the 7 mV to threshold, 21 frozen. "
+            "Neuron 1 holds exactly the threshold's 7 mV and never fires alone, but fires "
+            "when neuron 0's spikes arrive. Neuron 2 holds a negative current that neuron 1's "
+            "spikes must first overcome."
+        ),
+        neurons=3,
+        edges=[(0, 1, 30), (1, 2, 400)],
+        steps=3000,
+        events=train(2, [1500]),
+        currents=[(0, 15.0), (1, 7.0), (2, -20.0)],
+        trace=True,
+        min_spikes=25,
+    )
 
 
 def autapse_case() -> Case:

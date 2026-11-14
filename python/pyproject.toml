@@ -17,6 +17,10 @@ dependencies = [
     "tqdm>=4.70.1",
 ]
 
+[project.optional-dependencies]
+# `drosophila.shiu.run_exp` writes its results in the paper's Parquet format.
+shiu = ["pyarrow>=20"]
+
 [project.scripts]
 drosophila = "drosophila.__main__:app"
 

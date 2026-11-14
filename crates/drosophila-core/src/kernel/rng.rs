@@ -15,6 +15,8 @@
 pub enum Stream {
     /// Whether a neuron with an input rate receives an input event at a step.
     Input = 1,
+    /// Shuffles that make a control graph out of a real one.
+    Control = 2,
 }
 
 const GOLDEN: u64 = 0x9E37_79B9_7F4A_7C15;

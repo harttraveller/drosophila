@@ -4,10 +4,12 @@
 //!
 //! - [`kernel`]: the spiking network. Standard library only.
 //! - [`data`]: source tables to a graph file, and loading one.
+//! - [`harness`]: a body's channels connected to a brain's neurons, as data.
 //!
-//! The harness and the simulation follow in later phases of the plan.
+//! The simulation follows in a later phase of the plan.
 
 pub mod data;
+pub mod harness;
 pub mod kernel;
 
 /// The version of this crate, as set in the workspace manifest.

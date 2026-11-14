@@ -135,10 +135,16 @@ class TrialView(App[bool]):
 
     def show_summary(self, frame: Frame | None, done: bool = False) -> None:
         trial, plan = self.trial, self.trial.plan
+        index = trial.stage or 0
+        stage = plan.stages[index]
         text = Text()
         text.append(f"{plan.dataset}", style="bold")
+        text.append("  stimulus ")
+        if len(plan.stages) > 1:
+            text.append(f"{index + 1} of {len(plan.stages)}, ")
+        text.append(stage.name, style="bold")
         text.append(
-            f"  stimulus {plan.stimulus}: {len(plan.driven):,} neurons at {plan.rate:g} Hz"
+            f": {len(stage.driven):,} neurons at {plan.rate:g} Hz"
             f"  seed {plan.seed}  kernel {plan.kernel}\n"
         )
         text.append(
@@ -148,6 +154,9 @@ class TrialView(App[bool]):
         if frame is not None:
             rate = frame.spikes / (trial.stretch * trial.dt / 1000.0)
             text.append(f"   now {rate:,.0f} spikes/s, {frame.awake:,} neurons awake")
+        if len(plan.stages) > 1:
+            between = "put to rest" if plan.rest_between else "left as it is"
+            text.append(f"\nbefore each stimulus the brain is {between}", style="dim")
         if done:
             verdict = "the brain runs" if trial.spikes > 0 else "NO SPIKES: the brain is silent"
             text.append(f"\ndone: {verdict}. Press q to leave.", style="bold")

@@ -1,0 +1,131 @@
+# Runaway activity on MaleCNS
+
+On the MaleCNS connectome the published model (Shiu et al. 2024) has two states: silent, and firing everywhere without end. Any input tested moves it from the first to the second, and it stays there after the input is removed. This page says what was measured, what is known about the cause, and what is still a hypothesis. Written 2026-11-14 from the measurements of 2026-11-13.
+
+The measurements are in `fidelity.md`, sections 5 to 8 and 11, and each can be re-run with `uv run validate <experiment>`. The experiment's name is given in brackets.
+
+## Contents
+
+1. What happens
+2. What it is not
+3. What is known about the cause
+4. Hypotheses
+5. What neither state tells us
+6. Next tests, in order of cost
+
+---
+
+## 1. What happens
+
+Sugar is given to 34 taste neurons at 150 Hz for 300 ms, on a brain at rest (`onset`, 12 flies, published signs, weight 0.275 mV).
+
+| Time | Spikes per second, whole network | Central brain, Hz per neuron | Optic lobe, Hz per neuron |
+|---|---|---|---|
+| 0 to 50 ms | 100 thousand | 2.4 | 0.0 |
+| 50 to 100 ms | 1.08 million | 29.3 | 0.2 |
+| 100 to 150 ms | 1.22 million | 33.1 | 0.2 |
+| 300 to 350 ms, input removed | 1.21 million | 32.9 | 0.2 |
+| 450 to 500 ms | 1.21 million | 32.9 | 0.2 |
+
+- **It takes about 100 ms** to go from 34 driven neurons to 1.2 million spikes per second, in all 12 flies.
+- **It does not stop.** The rate is the same 200 ms after the input ended. Runs longer than 1 s after the input were not made.
+- **It does not depend on the input.** Bitter, light, smell and a looming object all end in the same state, at 1.0 to 1.2 million spikes per second (`presets`).
+- **It is the central brain.** Neurons there fire at 33 Hz on average. The nerve cord is at 3 Hz and the optic lobe is almost silent.
+- **It is not every neuron at its limit.** The network has 166,700 neurons, so 1.2 million spikes per second is 7 Hz per neuron on average. A neuron of this model can fire at up to about 450 Hz. "Saturated" here means the state has a ceiling that no further input raises, not that neurons fire as fast as they can.
+- **At rest it is silent.** With no input no neuron fires, under every sign rule tested. The model has nothing that fires by itself.
+
+Why this matters: a brain in this state carries no information about what it senses. Sugar and bitter give the same activity. And one fly then runs at 0.3 to 0.4 times real time, against 11 times when the network stays quiet (`benchmarks.md`).
+
+## 2. What it is not
+
+- **Not an error in our kernel.** The kernel matches Brian2 spike for spike on twelve small networks, and reproduces the authors' published results on FlyWire inside their own spread on all five experiments (`fidelity.md`, sections 2 and 3).
+- **Not a property of the published model on the connectome it was built for.** On FlyWire v630 sugar at 100 Hz gives about 9,700 spikes per second and around 400 active neurons.
+- **Not the build of our graph file.** An independent project's MaleCNS figures are reproduced on a graph built the same way as theirs (`fidelity.md`, section 4). Other projects report the same runaway on MaleCNS and each works around it in its own way (`reference-review.md`, section 3.8).
+
+So it is the published model's rules applied to this connectome.
+
+## 3. What is known about the cause
+
+Three changes each reduce it, and all three together remove it for sugar, bitter, light and smell. These are measured, not guessed.
+
+| Change | What it does to the activity that remains after sugar | Experiment |
+|---|---|---|
+| Neurons with no usable transmitter prediction (3,177 neurons, 588,262 connections) have no effect, where the published rule makes them excitatory | From 1,214 thousand spikes per second to 187 thousand on average; some flies still run away and some do not | `signs` |
+| The monoamine neurons (541 neurons, 435,541 connections) have no fast effect, where the published rule makes them excitatory | To 858 thousand alone; to 35 thousand together with the change above | `signs` |
+| Weight per contact 0.2 mV in place of 0.275 mV, with the two changes above | To 0 | `weights` |
+| The antennal lobe cell types `lLN1_bc` and `GLNO` made inhibitory, where the transmitter prediction says excitatory | Removes what remains after a smell, which no other change does | `sustainers`, `presets` |
+
+Two more facts frame these:
+
+- **Under the published signs no weight works.** At 0.125 mV the sugar pathway barely reaches the motor neuron (4.5 Hz) and nothing lasts. At 0.15 mV the pathway works (30 Hz) and the network runs away in every fly. There is no value between at which one happens without the other (`weights`).
+- **A loop of mutually exciting neurons, once started, has nothing to stop it.** The model has no adaptation, no synaptic depression and no graded neurons. Where activity lasts, it is in identifiable loops: abdominal motor circuits after sugar, the flight motor circuit after a loom, Kenyon cells and antennal lobe local neurons after a smell (`sustainers`).
+
+## 4. Hypotheses
+
+Ordered by how much of the effect I expect each to explain. "Status" says whether anything has been measured.
+
+### H1. The published sign rule fails towards excitation
+
+The rule makes a neuron inhibitory if it is predicted to release GABA or glutamate, and excitatory otherwise. "Otherwise" covers acetylcholine, but also every neuron the prediction could not classify and every neuron that releases a modulator. Each of those is treated as fast excitation. An inhibitory neuron whose prediction failed therefore becomes an excitatory one.
+
+- **Why it could matter more on MaleCNS:** MaleCNS has 588 thousand connections from unclassified neurons and 436 thousand from neurons that release a modulator. How that compares with FlyWire has not been counted.
+- **Status: measured, and it is the largest single factor.** Section 3, first two rows.
+- **Not yet done:** what share of connections the same categories make up on FlyWire v630, which would say whether this is the difference between the two connectomes.
+
+### H2. The weight was fitted to a different graph
+
+The weight of 0.275 mV per contact is the model's one free parameter, and the authors set it on FlyWire. MaleCNS records 1.9 times as many input contacts per neuron (`plan.md`, section 8). The same weight then gives every neuron about twice the input, and a recurrent network has a sharp boundary between activity that dies out and activity that grows.
+
+- **Status: measured in part.** The boundary on MaleCNS under the published signs lies between 0.125 and 0.15 mV, about half the published value, which is what a doubling of contacts predicts. But lowering the weight alone gives no working point (section 3), so this is not the whole cause.
+
+### H3. Single neurons with a wrong sign
+
+A transmitter prediction is made per neuron. When it is wrong for a neuron with many strong outputs, a whole inhibitory circuit turns excitatory. `lLN1_bc` is the measured example: 30 local neurons of the antennal lobe, predicted cholinergic, firing at 323 Hz in the loop that follows a smell. In the fly most local neurons of the antennal lobe release GABA and inhibit, though some excitatory ones exist.
+
+- **Status: measured for two cell types, by trial and not from the literature.** Making all twenty local-neuron types that are predicted cholinergic inhibitory does no better than the two.
+- **Not yet done:** a list of large neurons whose predicted transmitter contradicts a published identification. Plan phase 10's survey covers it.
+
+### H4. The fly's brakes are neurons this model cannot represent
+
+Several of the fly's main sources of inhibition do not fire spikes. They release transmitter in proportion to their voltage. The clearest case is the mushroom body: one neuron per side (APL) inhibits all the Kenyon cells and keeps only a small fraction of them active for any odour. (This is from memory of the literature and was not checked at a source for this page.) In this model a neuron has no effect until it crosses threshold, and then has its full effect. A graded brake becomes either absent or all-or-nothing.
+
+- **What points to it:** in the runaway state the Kenyon cells fire at 76 Hz each. In a fly most Kenyon cells are silent most of the time.
+- **Status: not tested.** A test needs either a graded neuron in the kernel (plan rule 14 allows a different neuron model) or a stand-in, such as a per-type gain.
+
+### H5. The loop through the nerve cord
+
+FlyWire is a brain. MaleCNS is a brain and a nerve cord, with the ascending neurons that carry signals back up. That closes loops (brain, descending neurons, cord, ascending neurons, brain) that do not exist in the graph the model was tuned on.
+
+- **Against it:** the runaway state sits in the central brain at 33 Hz while the cord is at 3 Hz.
+- **Status: not tested.** The test is cheap: silence the 1,846 ascending neurons and repeat `onset`.
+
+### H6. A connection's strength grows without limit with its contact count
+
+The model's connection strength is the contact count times the weight. A connection of 100 contacts delivers 27.5 mV, four times the 7 mV between rest and threshold, so one spike in the first neuron guarantees one in the second. Real synapses do not add up this way: release is unreliable and weakens with use.
+
+- **Status: not tested.** The test is a graph policy that compresses counts (a cap, or a square root) and a repeat of `weights`.
+
+### H7. Nothing in the model ends activity once it starts
+
+This is less a cause than the reason the other causes are fatal. With adaptation or synaptic depression a burst of activity would tire and stop, and the network could sit near the boundary of H2 without crossing it for good.
+
+- **Status: not tested.** It is a change to the neuron model (plan rule 14) and would have to be checked against Brian2 like the rest of the kernel.
+
+## 5. What neither state tells us
+
+- **Silence is not the fly's resting state either.** A real brain is active without stimulation: many neurons fire at a few spikes per second, some are pacemakers, and a fly that is awake is always sensing something. Its legs touch the ground, gravity pulls on its antennae, light reaches its eyes. A fly held in a void would not be quiet; losing contact with the ground is itself the signal that starts flight.
+- **So the `settled` preset is a working point, not a claim of realism.** It shows that the published pathways still function when the network does not run away, and it runs fast. That it falls silent between stimuli says the model has no source of resting activity, which was already known.
+- **The right target is in between:** low firing rates that depend on the input. No measurement from a fly has been compared with either preset on this connectome. Candidates are recorded firing rates of identified neurons (olfactory projection neurons, descending neurons during walking), and the fraction of Kenyon cells that answer an odour.
+- **Resting input from the body is untested.** Whether the standing fly's own senses (leg contact, load, gravity) give the model a resting state other than silence is a question for the body of plan phase 5. `findings.md` records what a first look showed.
+
+## 6. Next tests, in order of cost
+
+| Test | Hypothesis | Cost |
+|---|---|---|
+| Silence the ascending neurons and repeat `onset` | H5 | Minutes |
+| Count the share of connections from unclassified and modulatory neurons on FlyWire v630 | H1 | Minutes |
+| Record which cell classes fire in the first 100 ms, in order, to find where growth starts | H1, H3, H4 | An hour |
+| A graph policy that compresses contact counts; repeat `weights` | H6 | Hours |
+| Sign overrides from published transmitter identities | H3 | The literature survey of plan phase 10 |
+| A graded neuron for APL and the local neurons | H4 | A change to the neuron model |
+| Adaptation or synaptic depression | H7 | A change to the neuron model |

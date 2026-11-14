@@ -1,0 +1,3777 @@
+{
+  "format": 1,
+  "name": "literature",
+  "dataset": "malecns-v1.0",
+  "channels": 2,
+  "about": "Senses and actions connected to the neurons the literature and the reference projects name for them. Which neurons is from the source given with each entry; the gains are hand-set and not calibrated.",
+  "senses": [
+    {
+      "channel": "walk_drive",
+      "element": "",
+      "target": {
+        "where": {
+          "type": [
+            "DNg100",
+            "DNg97"
+          ]
+        },
+        "count": 4
+      },
+      "input": "current",
+      "gain": 4.0,
+      "offset": 7.0,
+      "limit": 11.0,
+      "provenance": "hand_set",
+      "source": "DNg100 (BDN2) and DNg97 (oDN1): activating either makes a fly walk (Sapkal et al. 2024, as listed in the MaleCNS authors' table of descending neurons). That the urge is a current on these cells, and its size, are this project's: the model has no internal state to start a walk"
+    },
+    {
+      "channel": "taste_labellum",
+      "element": "sugar",
+      "target": {
+        "where": {
+          "subclass": [
+            "labellar bristle"
+          ],
+          "type": [
+            "LB3b",
+            "LB3c"
+          ]
+        },
+        "count": 34
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "cell types of the labellar bristles; Shiu et al. 2024 drive the sugar neurons"
+    },
+    {
+      "channel": "taste_labellum",
+      "element": "bitter",
+      "target": {
+        "where": {
+          "subclass": [
+            "labellar bristle"
+          ],
+          "type": [
+            "LB1a",
+            "LB1b",
+            "LB1c",
+            "LB1d"
+          ]
+        },
+        "count": 38
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "cell types of the labellar bristles; Shiu et al. 2024 drive the sugar neurons"
+    },
+    {
+      "channel": "taste_labellum",
+      "element": "water",
+      "target": {
+        "where": {
+          "subclass": [
+            "labellar bristle"
+          ],
+          "type": [
+            "LB3a"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "cell types of the labellar bristles; Shiu et al. 2024 drive the sugar neurons"
+    },
+    {
+      "channel": "taste_labellum",
+      "element": "high_salt",
+      "target": {
+        "where": {
+          "subclass": [
+            "labellar bristle"
+          ],
+          "type": [
+            "LB3d"
+          ]
+        },
+        "count": 26
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "cell types of the labellar bristles; Shiu et al. 2024 drive the sugar neurons"
+    },
+    {
+      "channel": "loom_expansion",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "LC4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 71
+      },
+      "input": "current",
+      "gain": 20.0535,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "LC4 reaches the Giant Fiber; gain 0.35 mV per deg/s (Strandbeest)"
+    },
+    {
+      "channel": "loom_size",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "LPLC2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 94
+      },
+      "input": "current",
+      "gain": 11.4592,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "LPLC2 reaches the Giant Fiber; gain 0.2 mV per degree (Strandbeest). The body should report a size only while the patch grows"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "T4a",
+            "T5a"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 1661
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "LLPC1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 143
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "HSE",
+            "HSN",
+            "HSS"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 3
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set; HS reaches DNa02 (closed-loop-fly)"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "T4b",
+            "T5b"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 1707
+      },
+      "input": "current",
+      "gain": -4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_pitch",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "T4c",
+            "T5c"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 1757
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_pitch",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "T4d",
+            "T5d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 1662
+      },
+      "input": "current",
+      "gain": -4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "target_size",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "LC9"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 104
+      },
+      "input": "current",
+      "gain": 115.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "small-object cells; one project measures an onset burst downstream, another no response. Full scale 0.2 rad is hand-set"
+    },
+    {
+      "channel": "target_size",
+      "element": "left",
+      "target": {
+        "where": {
+          "type": [
+            "LC10c-1",
+            "LC10c-2",
+            "LC10d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 231
+      },
+      "input": "current",
+      "gain": 115.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "small-object cells; one project measures an onset burst downstream, another no response. Full scale 0.2 rad is hand-set"
+    },
+    {
+      "channel": "antenna_deflection",
+      "element": "left",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory"
+          ],
+          "subclass": [
+            "wind_gravity"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 228
+      },
+      "input": "current",
+      "gain": 23.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "Johnston's organ wind and gravity cells, by annotation subclass. Untested: these cells also drive antennal grooming"
+    },
+    {
+      "channel": "antenna_deflection",
+      "element": "left",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory"
+          ],
+          "subclass": [
+            "wind_gravity"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 228
+      },
+      "input": "current",
+      "gain": -23.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "Johnston's organ wind and gravity cells, by annotation subclass. Untested: these cells also drive antennal grooming"
+    },
+    {
+      "channel": "odor",
+      "element": "left.D",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_D"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DA1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 51
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DA2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 21
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DA3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 9
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DA4l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA4l"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DA4m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA4m"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DC1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DC2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DC3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DC4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 36
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL2d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL2d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 7
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL2v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL2v"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DL5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL5"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 35
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 24
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM5"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 10
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DM6",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM6"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 22
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DP1l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DP1l"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.DP1m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DP1m"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.V",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_V"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA1d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA1d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA1v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA1v"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 33
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 7
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA5"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 3
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA6",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA6"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 29
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA7l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA7l"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VA7m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA7m"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 7
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VC1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 13
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VC2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VC3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VC4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VC5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC5"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VL1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 21
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VL2a",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL2a"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VL2p",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL2p"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM1"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM2"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM3"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM4"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM5d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM5d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 30
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM5v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM5v"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM6l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6l"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 2
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM6m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6m"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 10
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM6v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6v"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 9
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM7d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM7d"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "left.VM7v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM7v"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "LF",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 151
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LF.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LF.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 23
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "LM",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 378
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LM.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 80
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LM.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 80
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "LH",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 394
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LH.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 93
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "LH.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 93
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "loom_expansion",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "LC4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 55
+      },
+      "input": "current",
+      "gain": 20.0535,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "LC4 reaches the Giant Fiber; gain 0.35 mV per deg/s (Strandbeest)"
+    },
+    {
+      "channel": "loom_size",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "LPLC2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 91
+      },
+      "input": "current",
+      "gain": 11.4592,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "LPLC2 reaches the Giant Fiber; gain 0.2 mV per degree (Strandbeest). The body should report a size only while the patch grows"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "T4a",
+            "T5a"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 1687
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "LLPC1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 142
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "HSE",
+            "HSN",
+            "HSS"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 3
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set; HS reaches DNa02 (closed-loop-fly)"
+    },
+    {
+      "channel": "flow_yaw",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "T4b",
+            "T5b"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 1698
+      },
+      "input": "current",
+      "gain": -4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_pitch",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "T4c",
+            "T5c"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 1741
+      },
+      "input": "current",
+      "gain": 4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "flow_pitch",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "T4d",
+            "T5d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 1667
+      },
+      "input": "current",
+      "gain": -4.3927,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "literature",
+      "source": "injection at motion-sensitive cells; full scale 300 deg/s is hand-set"
+    },
+    {
+      "channel": "target_size",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "LC9"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 115
+      },
+      "input": "current",
+      "gain": 115.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "small-object cells; one project measures an onset burst downstream, another no response. Full scale 0.2 rad is hand-set"
+    },
+    {
+      "channel": "target_size",
+      "element": "right",
+      "target": {
+        "where": {
+          "type": [
+            "LC10c-1",
+            "LC10c-2",
+            "LC10d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 238
+      },
+      "input": "current",
+      "gain": 115.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "small-object cells; one project measures an onset burst downstream, another no response. Full scale 0.2 rad is hand-set"
+    },
+    {
+      "channel": "antenna_deflection",
+      "element": "right",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory"
+          ],
+          "subclass": [
+            "wind_gravity"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 247
+      },
+      "input": "current",
+      "gain": 23.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "Johnston's organ wind and gravity cells, by annotation subclass. Untested: these cells also drive antennal grooming"
+    },
+    {
+      "channel": "antenna_deflection",
+      "element": "right",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory"
+          ],
+          "subclass": [
+            "wind_gravity"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 247
+      },
+      "input": "current",
+      "gain": -23.0,
+      "offset": 7.0,
+      "limit": 30.0,
+      "provenance": "hand_set",
+      "source": "Johnston's organ wind and gravity cells, by annotation subclass. Untested: these cells also drive antennal grooming"
+    },
+    {
+      "channel": "odor",
+      "element": "right.D",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_D"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DA1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 105
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DA2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 20
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DA3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DA4l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA4l"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DA4m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DA4m"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DC1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DC2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DC3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DC4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DC4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 40
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL2d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL2d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 8
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL2v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL2v"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 31
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 21
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DL5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DL5"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 19
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 39
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 29
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 32
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM5"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DM6",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DM6"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 29
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DP1l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DP1l"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.DP1m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_DP1m"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.V",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_V"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 39
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA1d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA1d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 76
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA1v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA1v"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 73
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 41
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 13
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA5"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 7
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA6",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA6"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 28
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA7l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA7l"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 16
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VA7m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VA7m"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VC1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 15
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VC2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VC3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VC4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VC5",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VC5"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 17
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VL1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 61
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VL2a",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL2a"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 50
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VL2p",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VL2p"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 22
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM1",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM1"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM2",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM2"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 20
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM3",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM3"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 22
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM4",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM4"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 47
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM5d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM5d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 36
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM5v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM5v"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 19
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM6l",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6l"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 12
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM6m",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6m"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM6v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM6v"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 20
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM7d",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM7d"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 18
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "odor",
+      "element": "right.VM7v",
+      "target": {
+        "where": {
+          "type": [
+            "ORN_VM7v"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 14
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "receptor neurons of one glomerulus on one side, by cell type. Which odour excites which glomerulus is the body's table"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "RF",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 115
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RF.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 13
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RF.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 13
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "RM",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 428
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RM.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 83
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RM.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 83
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_contact",
+      "element": "RH",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_tactile"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 411
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "tactile neurons entering by this leg's nerve; a touch pathway survived a crossed-wiring control in one project (Jhongdlp--FlyBrain)"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RH.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 100
+      },
+      "input": "rate",
+      "gain": 7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    },
+    {
+      "channel": "leg_joint_velocity",
+      "element": "RH.femur",
+      "target": {
+        "where": {
+          "class": [
+            "mechanosensory_proprioceptive"
+          ],
+          "subclass": [
+            "chordotonal organ"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 100
+      },
+      "input": "rate",
+      "gain": -7.5,
+      "limit": 150.0,
+      "provenance": "hand_set",
+      "source": "chordotonal neurons of this leg; position, movement and vibration cells are driven alike. 20 rad/s for full rate is hand-set"
+    }
+  ],
+  "actions": [
+    {
+      "channel": "walk_forward",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg100"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.4,
+              "full_scale": 30.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg97"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.4,
+              "full_scale": 30.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNp09"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.2,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 100.0,
+          "reverse": {
+            "target": {
+              "where": {
+                "type": [
+                  "MDN"
+                ]
+              },
+              "count": 4
+            },
+            "above": 20.0,
+            "after": 200.0,
+            "scale": 0.5
+          }
+        }
+      },
+      "provenance": "literature",
+      "source": "DNg100, DNg97 (walking), DNp09, MDN (backwards walking): function from the MaleCNS authors' table of descending neurons. Weights, 30 Hz full scale and the reverse rule are hand-set. No reviewed project obtained a reliable forward signal on MaleCNS"
+    },
+    {
+      "channel": "walk_turn",
+      "decoder": {
+        "difference": {
+          "terms": [
+            {
+              "left": {
+                "where": {
+                  "type": [
+                    "DNa02"
+                  ],
+                  "side": [
+                    "L"
+                  ]
+                },
+                "count": 1
+              },
+              "right": {
+                "where": {
+                  "type": [
+                    "DNa02"
+                  ],
+                  "side": [
+                    "R"
+                  ]
+                },
+                "count": 1
+              },
+              "weight": 1.0
+            },
+            {
+              "left": {
+                "where": {
+                  "type": [
+                    "DNa01"
+                  ],
+                  "side": [
+                    "L"
+                  ]
+                },
+                "count": 1
+              },
+              "right": {
+                "where": {
+                  "type": [
+                    "DNa01"
+                  ],
+                  "side": [
+                    "R"
+                  ]
+                },
+                "count": 1
+              },
+              "weight": 0.6
+            }
+          ],
+          "full_scale": 25.0,
+          "tau": 150.0,
+          "recenter": 8.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNa02 and DNa01, turning during forwards walking: function from the MaleCNS authors' table of descending neurons. The 8 s baseline, the 25 Hz full scale and DNa01's weight are hand-set"
+    },
+    {
+      "channel": "walk_halt",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg60"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 1.0,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 100.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNg60, halting: function from the MaleCNS authors' table of descending neurons. Full scale hand-set"
+    },
+    {
+      "channel": "jump",
+      "decoder": {
+        "event": {
+          "target": {
+            "where": {
+              "type": [
+                "DNp01"
+              ]
+            },
+            "count": 2
+          },
+          "spikes": 4.0,
+          "window": 50.0,
+          "refractory": 1000.0
+        }
+      },
+      "provenance": "literature",
+      "source": "the Giant Fiber pair, escape takeoff. Spike count, window and refractory period are hand-set. Carries no direction"
+    },
+    {
+      "channel": "proboscis_extend",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "MN9"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 1.0,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 120.0
+        }
+      },
+      "provenance": "literature",
+      "source": "MN9, proboscis extension (Shiu et al. 2024). 30 Hz full scale is hand-set"
+    },
+    {
+      "channel": "groom",
+      "element": "antenna",
+      "decoder": {
+        "switch": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg62"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.5,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNge078"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.5,
+              "full_scale": 40.0
+            }
+          ],
+          "tau": 100.0,
+          "on": 0.5,
+          "off": 0.3,
+          "dwell": 400.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNg62 and DNge078, antennal grooming: function from the MaleCNS authors' table of descending neurons. Thresholds and dwell hand-set"
+    },
+    {
+      "channel": "takeoff",
+      "decoder": {
+        "event": {
+          "target": {
+            "where": {
+              "type": [
+                "DNp02",
+                "DNp04",
+                "DNp11"
+              ]
+            },
+            "count": 6
+          },
+          "spikes": 4.0,
+          "window": 50.0,
+          "refractory": 1000.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNp02, DNp04 and DNp11, escape takeoff by routes other than the Giant Fiber: function from the MaleCNS authors' table of descending neurons (Dombrovski et al. 2023). Spike count, window and refractory period are hand-set"
+    },
+    {
+      "channel": "land",
+      "decoder": {
+        "event": {
+          "target": {
+            "where": {
+              "type": [
+                "DNp07",
+                "DNp10"
+              ]
+            },
+            "count": 4
+          },
+          "spikes": 4.0,
+          "window": 50.0,
+          "refractory": 1000.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNp07 and DNp10, landing: function from the MaleCNS authors' table of descending neurons (Ache et al. 2019). Spike count, window and refractory period are hand-set"
+    },
+    {
+      "channel": "flight_yaw",
+      "decoder": {
+        "difference": {
+          "terms": [
+            {
+              "left": {
+                "where": {
+                  "type": [
+                    "DNa15"
+                  ],
+                  "side": [
+                    "L"
+                  ]
+                },
+                "count": 1
+              },
+              "right": {
+                "where": {
+                  "type": [
+                    "DNa15"
+                  ],
+                  "side": [
+                    "R"
+                  ]
+                },
+                "count": 1
+              },
+              "weight": 1.0
+            },
+            {
+              "left": {
+                "where": {
+                  "type": [
+                    "DNb01"
+                  ],
+                  "side": [
+                    "L"
+                  ]
+                },
+                "count": 1
+              },
+              "right": {
+                "where": {
+                  "type": [
+                    "DNb01"
+                  ],
+                  "side": [
+                    "R"
+                  ]
+                },
+                "count": 1
+              },
+              "weight": 1.0
+            }
+          ],
+          "full_scale": 25.0,
+          "tau": 100.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNa15 and DNb01, turns in flight: function from the MaleCNS authors' table of descending neurons (Ros et al. 2024). Which side turns which way is assumed, not checked; the 25 Hz full scale is hand-set"
+    },
+    {
+      "channel": "groom",
+      "element": "head",
+      "decoder": {
+        "switch": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_a"
+                  ]
+                },
+                "count": 8
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_b"
+                  ]
+                },
+                "count": 10
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_c"
+                  ]
+                },
+                "count": 8
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_d"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_e"
+                  ]
+                },
+                "count": 6
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_f"
+                  ]
+                },
+                "count": 4
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_g"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg12_h"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 0.125,
+              "full_scale": 40.0
+            }
+          ],
+          "tau": 100.0,
+          "on": 0.5,
+          "off": 0.3,
+          "dwell": 400.0
+        }
+      },
+      "provenance": "literature",
+      "source": "the DNg12 types, ventral head grooming and front leg rubbing: function from the MaleCNS authors' table of descending neurons (Guo et al. 2022). Thresholds and dwell hand-set"
+    },
+    {
+      "channel": "groom",
+      "element": "front_legs",
+      "decoder": {
+        "switch": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "DNg11"
+                  ]
+                },
+                "count": 6
+              },
+              "weight": 1.0,
+              "full_scale": 40.0
+            }
+          ],
+          "tau": 100.0,
+          "on": 0.5,
+          "off": 0.3,
+          "dwell": 400.0
+        }
+      },
+      "provenance": "literature",
+      "source": "DNg11, front leg rubbing: function from the MaleCNS authors' table of descending neurons (Guo et al. 2022). Thresholds and dwell hand-set"
+    },
+    {
+      "channel": "song",
+      "element": "pulse",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "pIP10"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 1.0,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 100.0
+        }
+      },
+      "provenance": "literature",
+      "source": "pIP10, song: function from the MaleCNS authors' table of descending neurons (Lillvis et al. 2024). 30 Hz full scale is hand-set. dMS9, which the table gives for pulse song, is left out: in this model it fires whenever the walking neurons do"
+    },
+    {
+      "channel": "abdomen_bend",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "aSP22"
+                  ]
+                },
+                "count": 2
+              },
+              "weight": 1.0,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 100.0
+        }
+      },
+      "provenance": "literature",
+      "source": "aSP22, courtship (proboscis extension, front leg reaching, abdomen bending): function from the MaleCNS authors' table of descending neurons (McKellar et al. 2019). 30 Hz full scale is hand-set"
+    },
+    {
+      "channel": "ingest",
+      "decoder": {
+        "level": {
+          "terms": [
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "MN11D",
+                    "MN11V"
+                  ]
+                },
+                "count": 5
+              },
+              "weight": 0.5,
+              "full_scale": 30.0
+            },
+            {
+              "target": {
+                "where": {
+                  "type": [
+                    "MN12D"
+                  ]
+                },
+                "count": 4
+              },
+              "weight": 0.5,
+              "full_scale": 30.0
+            }
+          ],
+          "tau": 120.0
+        }
+      },
+      "provenance": "literature",
+      "source": "the motor neurons of proboscis muscles 11 and 12, the pump that draws fluid in (Manzo et al. 2012). 30 Hz full scale is hand-set"
+    }
+  ]
+}

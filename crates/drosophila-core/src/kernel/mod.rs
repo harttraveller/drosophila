@@ -13,6 +13,7 @@
 //! arithmetic that keeps results the same on every machine ([`exact`], [`real`]).
 
 pub mod brain;
+pub mod controls;
 pub mod dense;
 pub mod exact;
 pub mod fly;
@@ -50,6 +51,8 @@ pub enum KernelError {
     Rate { neuron: u32, hz: f64, max: f64 },
     /// A gain is negative or not a finite number.
     Gain { neuron: u32, gain: f64 },
+    /// A held current is not a finite number.
+    Current { neuron: u32, millivolts: f64 },
     /// A list of input events is out of order, repeated or in the past.
     Event(String),
     /// A weight cannot be held.
@@ -78,6 +81,10 @@ impl fmt::Display for KernelError {
             Self::Gain { neuron, gain } => write!(
                 f,
                 "a gain of {gain} for neuron {neuron} is not a finite number of 0 or more"
+            ),
+            Self::Current { neuron, millivolts } => write!(
+                f,
+                "a current of {millivolts} mV for neuron {neuron} is not a finite number"
             ),
             Self::Event(message) => write!(f, "invalid input events: {message}"),
             Self::Weight(message) => write!(f, "invalid weight: {message}"),

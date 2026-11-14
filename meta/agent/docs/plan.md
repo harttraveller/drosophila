@@ -53,7 +53,7 @@ What to expect from the fly in the app:
 | Leg rhythm and coordination | Engineered gait generator, driven by forward and turn commands read from descending neurons | Engineered |
 | Staying airborne and upright | Engineered flight model and stabiliser | Engineered |
 | Hunger | A number kept by the body, coupled to the brain through a declared gain | Engineered |
-| Deciding to walk forward | Unknown. No project found a dependable forward signal in the unmodified model | Low |
+| Deciding to walk forward | Supplied. The model has no forward signal (measured in phase 4), so the body gives an urge to walk, `walk_drive`, as a declared input. What interrupts the walk comes from the connectome: sugar stops it, a loom turns it (`fidelity.md`, section 16) | Engineered start; the interruptions are measured |
 | Steering in flight | Unknown. No project has it from the connectome | Low |
 | Finding food by smell, courtship, reacting to other flies | Unknown. The world supplies the signals; whether behaviour follows is an open result | Low |
 
@@ -91,6 +91,7 @@ Decided so far:
 - **2, decided 2026-11-13:** both bodies are supported. The first version ships the reduced-order body. An articulated body, with the fine motor control a real fly has, is where the project is heading, and nothing in the first version may foreclose it. It is expected to fail at first; the point is to have something to refine. It may need a different brain model or interface. What this requires now is in section 5 (rules 12 to 14) and the work is phase 8.
 - **7, decided 2026-11-13:** the prototype stays. It was never meant as working code; it is the expected system written down as code. Phase 4 ports its behaviour checks to the real package and leaves `python/drosophila/prototype/` in place.
 - **4, decided 2026-11-13:** the layout in the table above, which is the one now in the repository. See "Repository layout" in section 4.
+- **5, answered by phase 3, 2026-11-13:** 0.1 ms stays the reference and the default. At 0.5 ms the FlyWire figures are reproduced, but on MaleCNS the readouts move by 2% to 18%, so it is offered only as a declared approximation (the model constant `dt`). See `fidelity.md`, section 9.
 - **3, decided 2026-11-13:** the added parts are parameters. The app offers the plain Shiu model and the preset with declared additions, and each addition can be switched on its own.
 
 ---
@@ -206,7 +207,13 @@ One rule keeps slow chemical signalling possible (asked for 2026-11-13; the goal
 |---|---|---|
 | 16 | A connection can be of more than one kind. The fast, signed connection of the Shiu model is one kind. A second kind acts slowly on how strongly its target responds, which is what dopamine, serotonin and octopamine do. Two things follow now, before any such mechanism exists. The graph file keeps the connections of modulatory neurons as a separate set instead of discarding them when their fast sign is 0. The kernel gives every neuron of every fly a gain that something outside the fast network can drive. With nothing driving it the gain is neutral and results are bit-identical to the plain model | 2, 10 |
 
-Why this is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a dopamine neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
+One rule keeps the Rust crate complete (asked for 2026-11-14):
+
+| # | Rule | Phase |
+|---|---|---|
+| 17 | Everything the toolkit can do is in the Rust crate. The Python package is bindings to it and may add conveniences but not capabilities, so someone who uses Rust and not Python loses nothing. Phase 4 broke this: `Fly`, its senses and actions, and recording and replay exist only in Python. Phase 5 starts by repairing it | 5 onward |
+
+Why rule 16 is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a dopamine neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
 
 ---
 
@@ -219,8 +226,8 @@ Sizes are relative effort, not time.
 | 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | done 2026-11-13 |
 | 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | done 2026-11-13 |
 | 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | done 2026-11-13 |
-| 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | not started |
-| 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | not started |
+| 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | done 2026-11-13 |
+| 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | not started |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
@@ -374,12 +381,13 @@ What was built (2026-11-13). Speeds and memory are in `benchmarks.md`.
 - **Determinism**: a fly's result depends on its seed and input only. Tests cover 1, 2 and 12 threads, any companions, any split into calls, checkpoint and restore, and readout on or off. Random numbers are a function of (seed, stream, neuron, step). `exp` is computed without the platform's library, so coefficients have the same bits everywhere. One run has its state hash written into a test.
 - **Per fly, without copying the graph**: silenced neurons, a weight overlay (rule 15), and a gain per neuron (rule 16). A fly whose overlay is empty or whose gains are all 1 has the same state hash as one that never used them.
 - **Readout**: counts per group, counts per neuron, and a spike log that stops the fly at a step boundary when full and loses nothing.
-- **`drosophila test <seconds>`** runs the real brain with a live terminal display, writes the spikes of the motor and descending neurons with the seed, and exits non-zero if the graph fails its checks or nothing fires. The display includes a 42 by 18 picture of activity by cell-body position (brain above, nerve cord below), from the positions MaleCNS records for 84% of the neurons.
+- **`drosophila test <seconds>`** runs the real brain with a live terminal display, writes the spikes of the motor and descending neurons with the seed, and exits non-zero if the graph fails its checks or nothing fires. The display includes a 42 by 18 picture of activity by cell-body position (brain above, nerve cord below), from the positions MaleCNS records for 84% of the neurons. With no stimulus named it gives every stimulus in turn for equal shares of the run, putting the brain to rest before each, because of the next finding; `--no-rest` leaves it as it is.
 - **Rule 14** is the `Brain` trait in `kernel/brain.rs`: set a rate, set a gain, advance, read out, checkpoint.
 
 Findings for phase 3:
 
 - **The published sign rule runs away on MaleCNS.** Driving the 34 sugar neurons at 150 events per second gives 1.2 million spikes per second across the brain within 200 ms, and it was still there at 1.5 s, where the runs ended. Under `cautious` the same input gives 53 thousand. The difference between the two policies is 11,609 neurons. This is the model, not the kernel: Brian2 gives the same spikes on a piece of the same graph. Phase 3's question about self-sustaining activity now has a concrete starting point.
+- **Once started, that activity sustains itself.** With the sugar input switched off after 200 ms, the brain went on at 1.2 million spikes per second for the 300 ms that were watched, with no input at all. So under the published signs MaleCNS has two states, silent and saturated, and a brief input moves it from the first to the second for good. This answers the first half of phase 3's question about self-sustaining activity for one stimulus and one seed; per region and per stimulus is still to do.
 - **Speed follows from that.** Targets: heavy visual drive at 0.25 times real time was met (0.30). Sparse drive at 1.0 was not met under the published signs (0.37), because that condition is not sparse there; it is 11.2 under `cautious`. The time goes to spike delivery, about 6 ns per edge, so the first two fallbacks listed above (kernel tuning, then anything that lowers activity) are the ones that matter.
 - MN9 fired at about 90 spikes per second over 0.3 s of the sugar drive with the published signs. That is one run with one seed, not a validation.
 
@@ -407,6 +415,19 @@ Done when: the FlyWire numbers fall inside Shiu's reported spread, and `meta/age
 
 If the network runs away at rest on MaleCNS: pick a fix, declare it as an addition with an off switch, and record what it changes. Do not start phase 4 on an unstable resting state.
 
+What was found (2026-11-13). Everything is in `fidelity.md`; the experiments are `uv run validate <name>` (`tools/validate/`).
+
+- **FlyWire**: all five experiments the authors ship results for are reproduced inside their own spread (MN9 at 67.6 ± 5.3 Hz against 67.0 ± 6.6, and so on), with the mean rates of all neurons correlating at 0.9995 or better. LC4 to the Giant Fiber on v783 gives 133 Hz.
+- **MaleCNS, independent figure**: MN9 left 50.6 ± 9.6 Hz against a reported 53.0, right 0.2 against 0.2, and total spikes within 0.3%.
+- **Self-sustaining activity**: at rest the network is silent. Under the published signs any input tested takes it to over a million spikes per second within 100 to 200 ms, and it stays there without input.
+- **Signs**: treating unpredicted neurons as excitatory is the largest single cause. Histamine decides whether light reaches anything beyond the photoreceptors. No sign choice alone removes the activity left after a smell.
+- **Weight and threshold**: under the published signs no weight gives a sugar response without runaway. Under `cautious`, 0.2 mV is a working point between a dead pathway (0.15) and lasting activity (0.275). It is not a plateau. A contact threshold changes little.
+- **Step**: see decision 5. **Width**: 32-bit and 64-bit state agree in every statistic over 10 s.
+- **`run_exp`**: `drosophila.shiu.run_exp` has the authors' signature and result file.
+- **Presets** (`python/drosophila/preset.py`): `shiu`, the published model, stays the library default as decided. `settled` adds five declared changes, each with an off switch, under which the sugar and looming pathways respond and the network falls silent after sugar, bitter, light and smell. It is a first working point, not a fit.
+- **Not resolved**: after a loom the flight motor circuit keeps firing under every change tried. The resting state itself is stable, so phase 4 can start; its experiments run under both presets.
+- **Added to the kernel for phase 4**: a held current per neuron, checked against Brian2 on its own golden file.
+
 ### Phase 4: harness and Python
 
 Work:
@@ -431,15 +452,70 @@ Done when: the ported checks pass, and at least three of the four short pathways
 
 If fewer than three do: stop and find out why before building the world. Everything after this phase assumes those pathways work.
 
+What was built (2026-11-13). Results are in `fidelity.md`, sections 13 to 15, and `benchmarks.md`.
+
+- **The channel list** (`crates/drosophila-core/src/harness/channels.rs`): 60 channels, 255 sensor values and 89 actuator values, version 1, with stable indices and the fine-grained channels of rule 13 (36 leg muscle commands, 24 wing steering muscles, joint angle, load and contact).
+- **The harness format** (`harness/format.rs`): JSON. A sense entry is a channel element, a group of neurons named by unit or by selector with an enforced count, an input kind (rate or held current), a gain, an offset, a limit, a provenance and a source. An action entry is a channel element and a decoder.
+- **The runtime** (`harness/rig.rs`, `harness/decoder.rs`): one call per tick. Inputs from several senses add. Five decoders: level (with a reverse rule), left-right difference with baseline and silence gate, event with refractory period and veto, switch with hysteresis, and plain rate. The ten run conditions: five on the input, five that make a control graph (`kernel/controls.rs`).
+- **The literature harness** for MaleCNS (`python/drosophila/harnesses/literature-malecns-v1.0.json`): 152 sense entries and 6 action entries, each with its source. Assembled and counted against the graph by `uv run validate literature`.
+- **The Python package**: `drosophila.vocabulary` and `drosophila.fly` are the prototype's vocabulary and `Fly`, and `drosophila.brain.KernelBrain` is its neuron-level handle on the kernel. `Fly(Model.settled())` runs on the real brain: it feeds on sugar, escapes a loom, and replays a recording exactly. `ScriptedBrain` and function-valued encoders and decoders are kept.
+- **The prototype's checks**: all 40 test functions run against the real package (`python/tests/test_fly.py`) and pass. The prototype stays, with its own copy of them.
+- **Graph research** (`drosophila.research`): the brain as a `rustworkx` graph, an edited copy back as a kernel graph, and a hash that identifies it.
+- **The gate**: all four short pathways beat every control that applies, under both presets. Three beat all three; sugar has no side to cross and beats the other two.
+- **The input-output atlas**: 751 sensory units by 1,318 output units. The literature's sweet input ranks eleventh among single inputs to MN9.
+- **The closed loop**: the fly stands still for a minute under both presets. No forward signal was found.
+
+Gaps against the list above:
+
+- **Two paths, not one.** The data harness runs in Rust in one call per tick. `Fly` runs Python encoders and decoders on the kernel, with several calls per tick, and does not go through the rig. They agree on what the literature mapping is only because both were written from the prototype. Decided 2026-11-14 (rule 17): the Rust path is the one that stays, and `Fly` becomes bindings to it. It is the first work of phase 5.
+- **Record and replay** exist in `Fly` (Python) and not in the Rust runtime. Same decision.
+- **An edited graph** goes back to the kernel as a graph in memory, not as a graph file. It can be simulated, and a harness resolved against the original file still fits it as long as no neuron was added or removed. What is missing: it cannot be saved and opened again, it carries no record of what it was derived from, and a graph with neurons added or removed has no neuron table for a harness to be resolved against.
+- **`KernelBrain` refuses** the parts of a model the kernel cannot do: separate excitatory and inhibitory gains, gains by class, thresholds by cell type, and held refractory input. The prototype's `Model.strandbeest()` therefore does not run.
+- **`rustworkx` is a hard dependency** of the package, as it was before this phase, not the optional extra the plan asks for.
+- **Calibration**: every gain in the literature harness is hand-set. Nothing was fitted.
+
+Added 2026-11-14, after the review of this phase. Results are in `fidelity.md`, section 16.
+
+- **Channel list 2**: 67 channels, 256 sensor values and 96 actuator values. Seven channels were added at the end, so nothing earlier moved: the actuators `walk_sideways`, `flight_yaw`, `foreleg_reach`, `wing_threat`, `lunge` and `copulate`, and the sensor `walk_drive`. With them the actuator channels cover what a fly can be seen to do; the table is under phase 5.
+- **A walking drive.** The literature harness turns `walk_drive` into a held current on the walking neurons DNg100 and DNg97. It stands in for the urge to walk that the model has no source for, and is declared as this project's (`deviations.md`, section 3).
+- **Eight more actions read** from the neurons the MaleCNS authors' table names for them: take-off, landing, turning in flight, head grooming, front leg rubbing, song, abdomen bending and ingestion. The literature harness now has 153 sense entries and 14 action entries.
+- **`uv run validate actions`**: the walking drive, every action under every stimulus, a minute of walking, and four stimuli against a rewired graph.
+- Not done: `Fly` in Python does not have the walking drive or the new actions. They are in the Rust path only, which is the one that stays (rule 17).
+
 ### Phase 5: body and world
 
 All in Rust, with no window. The body and world parts can be built and tested against a scripted brain while phases 1 to 4 run.
+
+First, one path (rule 17). Before the body: `Fly`, its built-in senses and actions, warm-up, checkpoints, and recording and replay move into `drosophila-core` on top of the rig, and the Python `Fly` becomes bindings to that. Encoders and decoders written as Python functions stay possible for robots, as callbacks the Rust tick calls. The prototype's 40 checks must pass on the result.
 
 Body:
 
 - **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a published cycle law (stance time falls with speed; swing about 30 ms), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.
 - **In the air**: a rigid body of about 1 mg with stroke-averaged wing force (hover at amplitude 1, capped near 2.2 body weights), yaw torque from the left-right amplitude difference, linear drag, and an engineered roll and pitch stabiliser. Take-off as an impulse; landing on contact.
-- **Other actions**: proboscis extension and ingestion, grooming as scripted programs with a strength, wing extension.
+- **Other actions**: proboscis extension and ingestion, grooming as scripted programs with a strength, wing extension. The body carries out every behaviour-level actuator channel in the table below, so that whatever the brain or a user commands can be seen.
+- **The urge to walk** (`walk_drive`) is set by the body from its internal state: a declared part with an off switch, like hunger.
+
+The actions of the reduced body, which are the behaviour-level actuator channels of channel list 2. "Read from" is what the literature harness reads today; a dash means the channel exists and nothing is connected to it yet.
+
+| Behaviour | Channels | Read from | What the reduced body does |
+|---|---|---|---|
+| Walk forwards and backwards | `walk_forward` | DNg100, DNg97, DNp09; MDN for backwards | Sets speed; legs step at the rate a fly's would |
+| Turn while walking | `walk_turn` | DNa02, DNa01, left against right | Sets yaw rate |
+| Sidestep | `walk_sideways` | - | Sets sideways speed |
+| Stop | `walk_halt` | DNg60 | Brakes the walk |
+| Escape jump | `jump` | The Giant Fiber | An impulse away from the threat, then flight |
+| Take off | `takeoff` | DNp02, DNp04, DNp11 | Wings raised, then a jump into flight |
+| Land | `land` | DNp07, DNp10 | Legs extended; flight ends on contact |
+| Flight power | `wing_amplitude` (left, right), `wing_frequency` | - (candidates: the DNg02 types) | Lift and thrust; a difference between sides turns |
+| Turn in flight | `flight_yaw` | DNa15, DNb01, left against right | Yaw torque |
+| Pitch and roll in flight | `flight_pitch`, `flight_roll` | - | Attitude targets for the stabiliser |
+| Feed | `proboscis_extend`, `ingest` | MN9; the pump motor neurons of muscles 11 and 12 | Extends the proboscis; takes in food at the pump rate |
+| Groom | `groom` (antenna, head, front legs, abdomen, wings) | DNg62 and DNge078; the DNg12 types; DNg11; -; - | Scripted program for each part |
+| Court: sing | `wing_extend` (left, right), `song` (pulse, sine) | -; pIP10 for pulse | Extends a wing and emits the sound other flies hear |
+| Court: tap and reach | `foreleg_reach` (left, right) | - | Raises a front leg; taste on contact |
+| Court: mount | `abdomen_bend`, `copulate` | aSP22; - | Bends the abdomen; mounts |
+| Threaten and fight | `wing_threat`, `lunge`, `leg_kick` | - | Raises both wings; a strike; a kick |
+| Look | `head` (yaw, pitch, roll), `antenna` (left, right) | - | Moves the gaze and the antennae |
 - **Internal state**: energy, spent by time, walking and flight, restored by feeding. Coupled to the brain only through a declared gain.
 - **Sensors, computed in Rust**: the eye by ray casting with motion, loom and small-target measurements; odour at two antenna points; taste at the legs and proboscis; touch; leg contact and load; airflow; rotation and gravity. Sensors that report the fly's own motion default to off or to a form with the self-generated part removed, because those loops ran away in several projects.
 

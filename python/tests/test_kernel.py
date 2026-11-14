@@ -13,7 +13,7 @@ weight changes, gains) are tested in Rust, in `crates/drosophila-core/tests/kern
 """
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import cast
 
@@ -52,13 +52,22 @@ class Case:
     every_step: list[int]
     exempt: list[int]
     silenced: list[int]
+    currents: dict[int, float] = field(default_factory=dict[int, float])
+    """Held current per neuron, in millivolts."""
 
     def graph(self) -> rs.Graph:
         return rs.Graph.from_edges(self.neurons, self.sources, self.targets, self.counts)
 
     def oracle(self) -> Oracle:
         offsets, targets, counts = arrays(self.graph())
-        oracle = Oracle(offsets, targets, counts, exempt=self.exempt, silenced=self.silenced)
+        oracle = Oracle(
+            offsets,
+            targets,
+            counts,
+            exempt=self.exempt,
+            silenced=self.silenced,
+            currents=self.currents,
+        )
         oracle.add_events(self.event_steps, self.event_neurons)
         for neuron in self.every_step:
             oracle.add_events(range(self.steps), [neuron] * self.steps)
@@ -69,6 +78,8 @@ class Case:
         flies = rs.Population(self.graph(), [0], kernel=kernel, precision=precision)
         flies.set_exempt(0, self.exempt)
         flies.set_silenced(0, self.silenced)
+        for neuron, millivolts in self.currents.items():
+            flies.set_current(0, [neuron], millivolts)
         flies.add_events(0, self.event_steps, self.event_neurons)
         # One event per step is the highest rate there is, so nothing is random.
         flies.drive(0, self.every_step, 10_000.0, exempt=False)
@@ -122,6 +133,7 @@ def load(name: str) -> tuple[Case, dict[str, list[int]], dict[str, list[list[flo
         every_step=raw["every_step"],
         exempt=raw["exempt"],
         silenced=raw["silenced"],
+        currents=dict(zip(raw.get("current_neurons", []), raw.get("current_mv", []), strict=True)),
     )
     assert raw["model"] == rs.shiu_model(), "the file was made with the published constants"
     result = {key: raw[key] for key in ("spike_steps", "spike_neurons", "v", "g")}
@@ -157,6 +169,8 @@ def random_case(seed: int) -> Case:
         every_step=[],
         exempt=pick(0.2),
         silenced=pick(0.1),
+        # Held currents on some neurons, from inhibiting to strongly driving.
+        currents={neuron: float(rng.uniform(-15.0, 30.0)) for neuron in pick(0.15)},
     )
 
 
@@ -166,7 +180,7 @@ def random_case(seed: int) -> Case:
 
 
 def test_the_golden_files_are_all_here() -> None:
-    assert len(FILES) == 11
+    assert len(FILES) == 12
     assert "real-piece-sugar" in FILES
 
 

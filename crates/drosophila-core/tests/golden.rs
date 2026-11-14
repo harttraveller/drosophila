@@ -19,9 +19,10 @@ use common::network::{Golden, golden_directory, logged};
 use drosophila_core::kernel::{Fly, Kernel};
 
 /// Every golden file. A new file must be added here to be tested.
-const FILES: [&str; 11] = [
+const FILES: [&str; 12] = [
     "delay-and-refractory",
     "four-neurons-with-self-connection",
+    "held-current",
     "input-erased-by-reset",
     "input-every-step",
     "mixed-sign-convergence",
@@ -193,6 +194,14 @@ fn the_files_show_the_rules_the_kernel_follows() {
     // Input in the step a neuron fires is erased: one spike each, never a second.
     let golden = Golden::load("input-erased-by-reset");
     assert_eq!(golden.spikes(), [(1, 0), (1, 1), (19, 2)]);
+
+    // A held current of 15 mV carries a neuron from reset to threshold in 126 steps;
+    // with the 21 frozen steps it fires every 147th. A current of exactly the
+    // threshold's 7 mV never fires a neuron by itself.
+    let golden = Golden::load("held-current");
+    let fired = spikes_of(&golden, 0);
+    assert!(fired.len() == 20 && fired.windows(2).all(|pair| pair[1] - pair[0] == 147));
+    assert_eq!(golden.current_mv, [15.0, 7.0, -20.0]);
 
     // A silenced neuron fires and its target hears nothing.
     let golden = Golden::load("silencing");

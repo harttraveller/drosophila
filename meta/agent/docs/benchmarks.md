@@ -119,3 +119,28 @@ A fly holds 24 bytes per neuron (voltage, synaptic variable, the step it is froz
 ### Not measured
 
 Other machines and operating systems; a run longer than 1.5 simulated seconds; more flies than cores; the 64-bit kernel's speed; the cost of the Python boundary (phase 4).
+
+## Phase 4: the Python boundary, and the graph export
+
+Measured 2026-11-13 on the same machine, under the same load.
+
+**One tick across the boundary.** A tick is 20 ms of fly time (200 steps). Model `settled`, one fly.
+
+| Path | What crosses the boundary per tick | Cost outside the kernel per tick | Share of a real-time tick |
+|---|---|---|---|
+| `rs.Rig.tick` (the data harness) | One call: 255 sensor values in, 89 actuator values out; the interpreter lock is released | 21 microseconds | 0.1% |
+| `Fly.step` on `KernelBrain` (Python encoders and decoders) | Several calls: changed inputs, the advance, one read of every neuron's spike count | 0.41 to 0.76 ms | 2% to 4% |
+
+- The plan's target was under 5% of the tick with one call per tick. The rig meets both. The `Fly` path meets the 5% and not the one call.
+- When the brain is quiet the kernel needs about a microsecond per tick, so on the `Fly` path nearly all the time is Python: 49 times real time with nothing happening, 13 with a second of sugar. Under `shiu` the kernel dominates and the loop runs at 0.4 times real time.
+- How to repeat: `uv run validate rover` prints the `Fly` path's figures.
+
+**The graph as a `rustworkx` graph** (`drosophila.research.to_rustworkx`), MaleCNS under the published signs:
+
+| Edges kept | Edges | Export | Peak memory of the process |
+|---|---|---|---|
+| 5 contacts or more | 6,242,118 | 2.0 s | 1.1 GiB |
+| All | 25,582,938 | 16.0 s | 1.9 GiB |
+
+Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The process held 0.4 GiB before the export.
+

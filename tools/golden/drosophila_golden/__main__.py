@@ -9,7 +9,7 @@ from drosophila import connectome
 from drosophila.oracle import Model
 
 from . import brian
-from .cases import Case, autapse_case, random_case, real_piece, small_cases
+from .cases import Case, autapse_case, current_case, random_case, real_piece, small_cases
 
 type Json = dict[str, object]
 
@@ -29,7 +29,7 @@ def golden_directory() -> Path:
 def makers() -> dict[str, Callable[[], Case]]:
     """Every case by name, each built only when asked for."""
     cases: dict[str, Callable[[], Case]] = {}
-    for case in (*small_cases(), autapse_case()):
+    for case in (*small_cases(), autapse_case(), current_case()):
         cases[case.name] = lambda case=case: case
     for seed in (1, 2, 3):
         cases[f"random-20-seed-{seed}"] = lambda seed=seed: random_case(seed)
@@ -71,6 +71,11 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
         "v": result.v.tolist(),
         "g": result.g.tolist(),
     }
+    if case.currents:
+        # Only where there are any, so that the files of the published model stay
+        # byte for byte what they were before currents existed.
+        out["current_neurons"] = [neuron for neuron, _ in case.currents]
+        out["current_mv"] = [millivolts for _, millivolts in case.currents]
     if result.v_trace is not None and result.g_trace is not None:
         out["v_trace"] = result.v_trace.tolist()
         out["g_trace"] = result.g_trace.tolist()

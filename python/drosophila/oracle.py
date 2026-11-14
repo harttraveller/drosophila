@@ -15,10 +15,13 @@ The oracle holds `u = v - v_rest`. Over one step the exact solution is
     u' = u a + g c        a = exp(-dt / tau_membrane)
     g' = g b              b = exp(-dt / tau_synapse)
                           c = (a - b) tau_synapse / (tau_membrane - tau_synapse)
+
+A neuron may also hold a current `i`, given as the millivolts it would settle at:
+`dv/dt = (v_rest - v + g + i) / tau_membrane`, which adds `i (1 - a)` to `u'`.
 """
 
 import math
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -75,6 +78,7 @@ class Oracle:
         *,
         exempt: Iterable[int] = (),
         silenced: Iterable[int] = (),
+        currents: Mapping[int, float] | None = None,
     ) -> None:
         """
         Args:
@@ -85,6 +89,8 @@ class Oracle:
             model (Model | None): The constants; the published ones if omitted.
             exempt (Iterable[int]): Neurons with no refractory period.
             silenced (Iterable[int]): Neurons whose spikes are delivered to no one.
+            currents (Mapping[int, float] | None): Held current per neuron, in the
+                millivolts it would settle at.
         """
         self.model = model or Model()
         self.offsets: Ints = np.asarray(offsets, dtype=np.int64)
@@ -103,6 +109,10 @@ class Oracle:
         self.refractory[np.asarray(list(exempt), dtype=np.int64)] = 0
         self.speaks = np.ones(neurons, dtype=np.bool_)
         self.speaks[np.asarray(list(silenced), dtype=np.int64)] = False
+        self.current: Floats = np.zeros(neurons)
+        for neuron, millivolts in (currents or {}).items():
+            self.current[neuron] = millivolts
+        self.charge = 1.0 - self.a
 
         self.u: Floats = np.zeros(neurons)
         self.g: Floats = np.zeros(neurons)
@@ -132,7 +142,10 @@ class Oracle:
 
             # 1. Update: every neuron that is not frozen moves one step forward.
             awake = now >= self.frozen_until
-            self.u = np.where(awake, self.u * self.a + self.g * self.c, self.u)
+            stepped = self.u * self.a + self.g * self.c
+            if self.current.any():
+                stepped = stepped + self.current * self.charge
+            self.u = np.where(awake, stepped, self.u)
             self.g = np.where(awake, self.g * self.b, self.g)
 
             # 2. Threshold: strictly above.

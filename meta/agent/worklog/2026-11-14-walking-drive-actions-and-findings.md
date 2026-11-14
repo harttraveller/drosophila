@@ -1,0 +1,43 @@
+# A walking drive, a full action set, and three records
+
+2026-11-14. Follow-up to the review of phases 3 and 4.
+
+## Asked for
+
+- A page on the runaway activity on MaleCNS, with hypotheses for its cause.
+- A forward signal, and an abstract action set that covers what a fly can be seen to do.
+- A note on the finding that sweet taste is not the strongest input to feeding, and from now on a record of anything interesting about the model.
+- The flight hypothesis recorded if reasonable.
+- The held current recorded as a departure from the published model, with why and what it should do to fidelity.
+
+## Done
+
+- **`meta/agent/docs/saturation.md`** (new): what the runaway is, what is measured about its cause, seven hypotheses with their status, and the next tests by cost.
+- **`meta/agent/docs/findings.md`** (new): seventeen entries, each with what was seen, what it might mean and a test. Includes the user's flight hypothesis and a first test of it in the model.
+- **`meta/agent/docs/deviations.md`** (new): every departure from the published model, with the held current and the walking drive in detail.
+- **Channel list 2** (`crates/drosophila-core/src/harness/channels.rs`): seven channels added at the end, so no earlier index or slot moves. Actuators `walk_sideways`, `flight_yaw`, `foreleg_reach`, `wing_threat`, `lunge`, `copulate`; sensor `walk_drive`. 67 channels, 256 sensor values, 96 actuator values.
+- **The literature harness** (`tools/validate/drosophila_validate/literature.py`, regenerated file): `walk_drive` as a held current on DNg100 and DNg97; eight more actions (take-off, landing, turn in flight, head grooming, front leg rubbing, song, abdomen bending, ingestion). 153 senses, 14 actions, id `bb5c4a477c1f3897`.
+- **`uv run validate actions`** (new, `tools/validate/drosophila_validate/actions.py`): the drive, every action under eleven stimuli walking and standing, a minute of walking, and four stimuli against a rewired graph. Results in `fidelity.md`, section 16.
+- **`plan.md`**: rule 17 (everything in the Rust crate, Python is bindings); what was added to phase 4; "one path" as the first work of phase 5; the reduced body's action table; the "deciding to walk" row of section 2.
+- **`backlog.md`**: "One path" rewritten for rule 17; a new entry for the harness flaws the first look showed.
+- Tests: the channel list's second version is pinned in Rust and Python; the rig test now checks that the fly walks under the drive and stops for sugar. `uv run check` passes all eight steps (360 Python tests).
+
+## Found
+
+- With the drive on, the fly walks at about 15 mm/s, stops to feed on sugar and sets off again, and turns away from a loom. All four effects tested are absent on a rewired graph.
+- Under `shiu` the drive on four neurons starts the runaway and the fly does not walk.
+- All six legs touching, as encoded, is half a million spikes per second.
+- The flight motor loop after a loom does not fade in 5 s and is not ended by leg contact.
+- The turn decoder gives a 25 s rebound after a 5 s turn. Not fixed; in the backlog.
+
+## Not done
+
+- `Fly` in Python has none of the additions. They are in the Rust path only (rule 17).
+- The four pathways of `fidelity.md`, section 13 were not re-run on the new harness; its old entries are unchanged.
+- No literature connectors (PubMed, bioRxiv, alphaXiv, Consensus) were available in the session. Sources were checked by web search where the docs say so, and statements from memory are marked.
+- The quick runs behind `findings.md` entries 12 and 13 (rates of individual neuron types) were scratch scripts and are not in `tools/validate`.
+
+## Later the same day
+
+- `backlog.md`: an entry for reward and punishment as a direct input.
+- `findings.md`: the user's second hypothesis on leg contact and flight added to entry 13 with a test (load sensors against touch bristles); the "assume both are wrong" framing added to entry 1.

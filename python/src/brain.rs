@@ -232,12 +232,13 @@ impl Graph {
 }
 
 /// The flies, at one of the two floating-point widths.
-enum Width {
+pub(crate) enum Width {
     F32(Flies<f32>),
     F64(Flies<f64>),
 }
 
 /// Runs an expression on the population whatever its width.
+#[macro_export]
 macro_rules! each {
     ($width:expr, $flies:ident => $body:expr) => {
         match $width {
@@ -247,11 +248,11 @@ macro_rules! each {
     };
 }
 
-fn fly_of<R: Real>(flies: &Flies<R>, index: usize) -> PyResult<&Fly<R>> {
+pub(crate) fn fly_of<R: Real>(flies: &Flies<R>, index: usize) -> PyResult<&Fly<R>> {
     flies.fly(index).ok_or_else(|| missing(index, flies.len()))
 }
 
-fn fly_mut_of<R: Real>(flies: &mut Flies<R>, index: usize) -> PyResult<&mut Fly<R>> {
+pub(crate) fn fly_mut_of<R: Real>(flies: &mut Flies<R>, index: usize) -> PyResult<&mut Fly<R>> {
     let count = flies.len();
     flies.fly_mut(index).ok_or_else(|| missing(index, count))
 }
@@ -267,7 +268,7 @@ fn missing(index: usize, count: usize) -> PyErr {
 /// threads, and not on how a run is split into calls.
 #[pyclass(module = "drosophila.rs")]
 pub struct Population {
-    width: Width,
+    pub(crate) width: Width,
     model: Model,
 }
 
@@ -426,6 +427,33 @@ impl Population {
         })
     }
 
+    /// Holds a current on neurons, given as the depolarisation in millivolts each
+    /// would settle at with no other input. More than the distance from rest to
+    /// threshold (7 mV in the published model) makes a neuron fire by itself:
+    /// 15 mV is 68 spikes per second, 30 mV is 133. Zero removes the current.
+    fn set_current(&mut self, fly: usize, neurons: Vec<u32>, millivolts: f64) -> PyResult<()> {
+        each!(&mut self.width, flies => {
+            let fly = fly_mut_of(flies, fly)?;
+            for neuron in neurons {
+                fly.set_current(neuron, millivolts).map_err(to_python)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// The current held on a neuron, in millivolts.
+    fn current(&self, fly: usize, neuron: u32) -> PyResult<f64> {
+        each!(&self.width, flies => Ok(fly_of(flies, fly)?.current(neuron)))
+    }
+
+    /// Removes every current a fly holds.
+    fn clear_currents(&mut self, fly: usize) -> PyResult<()> {
+        each!(&mut self.width, flies => {
+            fly_mut_of(flies, fly)?.clear_currents();
+            Ok(())
+        })
+    }
+
     /// Schedules input events: event `i` reaches `neurons[i]` at step `steps[i]`.
     /// They must be in ascending order of (step, neuron), without repeats, and not
     /// before the fly's current step.
@@ -519,6 +547,16 @@ impl Population {
     fn reset(&mut self, fly: usize) -> PyResult<()> {
         each!(&mut self.width, flies => {
             fly_mut_of(flies, fly)?.reset();
+            Ok(())
+        })
+    }
+
+    /// Puts every neuron of a fly at rest and discards its spikes in transit,
+    /// without turning the clock back. The step count, scheduled input events,
+    /// rates, the seed and every per-fly change are kept.
+    fn rest(&mut self, fly: usize) -> PyResult<()> {
+        each!(&mut self.width, flies => {
+            fly_mut_of(flies, fly)?.rest();
             Ok(())
         })
     }

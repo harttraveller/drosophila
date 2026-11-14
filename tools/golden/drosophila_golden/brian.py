@@ -38,6 +38,16 @@ rfc                            : second
 """
 
 
+EQUATIONS_WITH_CURRENT = """
+dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
+dg/dt = -g / tau                        : volt (unless refractory)
+rfc                                     : second
+i_held                                  : volt
+"""
+"""Used only by a case that holds a current, so that every other case runs the
+published equations exactly as published."""
+
+
 @dataclass(frozen=True, kw_only=True)
 class Result:
     """What Brian2 made of a case. Voltages are in millivolts."""
@@ -70,7 +80,7 @@ def run(case: Case, model: Model) -> Result:
     }
     neurons = NeuronGroup(
         case.neurons,
-        EQUATIONS,
+        EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS,
         method="exact",
         threshold="v > v_th",
         reset="v = v_rst; g = 0 * mV",
@@ -85,6 +95,8 @@ def run(case: Case, model: Model) -> Result:
     neurons.rfc = model.refractory * ms
     for neuron in case.exempt:
         neurons[neuron].rfc = 0 * ms
+    for neuron, millivolts in case.currents:
+        neurons[neuron].i_held = millivolts * mV
     objects: list[object] = [neurons]
 
     if case.edges:

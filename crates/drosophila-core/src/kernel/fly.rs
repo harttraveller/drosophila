@@ -221,6 +221,8 @@ pub struct Fly<R: Real> {
     pub(super) silenced: Flags,
     /// Per neuron, a factor on its synaptic input. Empty means 1 everywhere.
     pub(super) gain: Vec<R>,
+    /// Per neuron, a held current in millivolts. Empty means none anywhere.
+    pub(super) current: Vec<R>,
     pub(super) overlay: Overlay,
 
     pub(super) readout: Readout,
@@ -252,6 +254,7 @@ impl<R: Real> Fly<R> {
             exempt: Flags::default(),
             silenced: Flags::default(),
             gain: Vec::new(),
+            current: Vec::new(),
             overlay: Overlay::default(),
             readout: Readout::default(),
             stats: Stats::default(),
@@ -347,6 +350,69 @@ impl<R: Real> Fly<R> {
     pub fn drive(&mut self, neuron: u32, hz: f64) -> Result<(), KernelError> {
         self.set_rate(neuron, hz)?;
         self.set_exempt(neuron, true)
+    }
+
+    /// Holds a current on a neuron, given as the depolarisation in millivolts the
+    /// neuron would settle at with no other input. Zero removes it.
+    ///
+    /// A neuron at rest needs more than the threshold's distance from rest (7 mV in
+    /// the published model) to fire from a current alone. Unlike an input event, a
+    /// current leaves the neuron free to respond to the network as well. A frozen
+    /// neuron ignores it, as it ignores everything.
+    pub fn set_current(&mut self, neuron: u32, millivolts: f64) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if !millivolts.is_finite() {
+            return Err(KernelError::Current { neuron, millivolts });
+        }
+        if self.current.is_empty() {
+            if millivolts == 0.0 {
+                return Ok(());
+            }
+            self.current = vec![R::ZERO; self.neuron_count()];
+        }
+        self.current[index] = R::from_f64(millivolts);
+        if self.kernel == Kernel::Lazy && millivolts != 0.0 {
+            self.keep_awake(index);
+        }
+        Ok(())
+    }
+
+    /// The current held on a neuron, in millivolts.
+    pub fn current(&self, neuron: u32) -> f64 {
+        self.current
+            .get(neuron as usize)
+            .map_or(0.0, |current| current.to_f64())
+    }
+
+    /// Removes every held current.
+    pub fn clear_currents(&mut self) {
+        self.current.clear();
+    }
+
+    /// Lazy kernel: a neuron with a held current is stepped at every step, because
+    /// the current can carry it to threshold with no input arriving. This brings
+    /// its stored state up to date and puts it on the list of awake neurons.
+    fn keep_awake(&mut self, neuron: usize) {
+        let step = self.step;
+        let (u, g) = self.state(neuron);
+        let cell = &mut self.cells[neuron];
+        (cell.u, cell.g, cell.at) = (u, g, step);
+        if cell.flags & AWAKE == 0 {
+            cell.flags |= AWAKE;
+            self.awake.push(neuron as u32);
+        }
+    }
+
+    /// Lazy kernel: wakes every neuron that holds a current, after the cells were
+    /// put to rest.
+    fn wake_driven(&mut self) {
+        if self.kernel == Kernel::Lazy {
+            for neuron in 0..self.current.len() {
+                if self.current[neuron] != R::ZERO {
+                    self.keep_awake(neuron);
+                }
+            }
+        }
     }
 
     /// Schedules input events at given steps: `(step, neuron)` pairs in ascending
@@ -464,7 +530,8 @@ impl<R: Real> Fly<R> {
     }
 
     /// Returns the fly to rest at step 0 and forgets scheduled input events. Rates,
-    /// the seed, silencing, gains, weight changes and the readout are kept.
+    /// held currents, the seed, silencing, gains, weight changes and the readout
+    /// are kept.
     pub fn reset(&mut self) {
         self.step = 0;
         self.cells.fill(Cell::REST);
@@ -472,6 +539,20 @@ impl<R: Real> Fly<R> {
         self.awake.clear();
         self.input.clear_events();
         self.stats = Stats::default();
+        self.wake_driven();
+    }
+
+    /// Puts every neuron at rest and discards the spikes in transit, without
+    /// turning the clock back: the step count, scheduled input events, rates, held
+    /// currents, the seed and every per-fly change are kept.
+    ///
+    /// From here the fly behaves as a new fly would, except that its random input
+    /// is the realisation for the steps it is now at.
+    pub fn rest(&mut self) {
+        self.cells.fill(Cell::REST);
+        self.ring.iter_mut().for_each(Vec::clear);
+        self.awake.clear();
+        self.wake_driven();
     }
 
     // ---- reading ---------------------------------------------------------------
@@ -527,7 +608,7 @@ impl<R: Real> Fly<R> {
         use std::mem::size_of;
         let ring: usize = self.ring.iter().map(|list| list.capacity() * 4).sum();
         self.cells.capacity() * size_of::<Cell<R>>()
-            + self.gain.capacity() * size_of::<R>()
+            + (self.gain.capacity() + self.current.capacity()) * size_of::<R>()
             + (self.awake.capacity()
                 + self.touched.capacity()
                 + self.fired.capacity()
@@ -600,6 +681,16 @@ impl<R: Real> Fly<R> {
             .collect();
         out.u32s(&changed);
         out.reals(&gains);
+        let held: Vec<u32> = (0u32..)
+            .zip(&self.current)
+            .filter_map(|(neuron, current)| (*current != R::ZERO).then_some(neuron))
+            .collect();
+        let currents: Vec<R> = held
+            .iter()
+            .map(|&neuron| self.current[neuron as usize])
+            .collect();
+        out.u32s(&held);
+        out.reals(&currents);
         let overlay: Vec<u32> = self
             .overlay
             .entries()
@@ -709,6 +800,18 @@ impl<R: Real> Fly<R> {
                 gain[neuron as usize] = value;
             }
         }
+        let held = read.u32s()?;
+        let currents: Vec<R> = read.reals()?;
+        if held.len() != currents.len() || !in_range(&held) {
+            return fail("its currents do not fit the network");
+        }
+        let mut current = Vec::new();
+        if !held.is_empty() {
+            current = vec![R::ZERO; neurons];
+            for (&neuron, &value) in held.iter().zip(&currents) {
+                current[neuron as usize] = value;
+            }
+        }
         let overlay = read.u32s()?;
         if overlay.len() % 3 != 0 {
             return fail("its weight changes are cut short");
@@ -730,6 +833,7 @@ impl<R: Real> Fly<R> {
         self.exempt = exempt;
         self.silenced = silenced;
         self.gain = gain;
+        self.current = current;
         self.overlay = overlay;
         Ok(())
     }

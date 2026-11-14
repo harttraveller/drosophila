@@ -1,0 +1,419 @@
+# Fidelity
+
+A living record of how the simulation compares with published results and with the fly, and of what was decided from it. Newest section at the bottom. Every table can be regenerated with `uv run validate <experiment>` (`tools/validate/`); the experiment's name is given with each.
+
+Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spikes per second per neuron; a value such as 67.6 ± 5.3 is a mean and standard deviation over flies with different seeds. Input is the published model's: random events at a given rate to each driven neuron.
+
+## Contents
+
+1. Summary
+2. The kernel against Brian2
+3. The published results on FlyWire
+4. An independent result on MaleCNS
+5. MaleCNS under the published signs does not come back to rest
+6. Sign choices
+7. Activity that outlasts its input
+8. Weight per contact and contact threshold
+9. Step size
+10. 32-bit against 64-bit state
+11. The model presets
+12. Not done, and open
+13. Phase 4: the literature harness against controls
+14. Phase 4: the input-output atlas
+15. Phase 4: a closed loop, and three questions from the review
+16. The walking drive and the fly's actions
+
+---
+
+## 1. Summary
+
+Phase 3 of the plan, 2026-11-13.
+
+- **The kernel reproduces the published model.** Brian2 spike for spike on twelve small networks; the published FlyWire results inside their own trial-to-trial spread on all five experiments the authors ship; an independent MaleCNS result to within its noise.
+- **On MaleCNS the published model has two states, silent and saturated.** Under the published sign rule any input tested moves it from the first to the second, and it stays there without input. This is the model on this connectome, not an error in the kernel.
+- **Three causes were found**, each removable on its own: neurons with no transmitter prediction treated as excitatory (the largest), two cell types of the antennal lobe predicted to be excitatory, and a weight per contact fitted to a smaller graph.
+- **A preset, `settled`, is defined**: the published model with five declared additions. Under it the sugar and looming pathways respond and the network falls silent after sugar, bitter, light and smell. It is a first working point, not a fit.
+- **32-bit state is safe. A 0.5 ms step is not a drop-in replacement** for 0.1 ms.
+- **Decision for you**: the library default remains the published model, as you decided (plan decision 3). Phase 4's experiments run under both presets. Whether `settled` should become the default is yours to say.
+
+## 2. The kernel against Brian2
+
+Test suite, not an experiment: `crates/drosophila-core/tests/golden.rs`, `python/tests/test_kernel.py`. The networks and Brian2's results are in `crates/drosophila-core/tests/golden/`, made by `tools/golden` with Brian2 2.11.
+
+| Kernel | Requirement | Result on the 12 files |
+|---|---|---|
+| Python oracle, 64-bit | Brian2's spikes at Brian2's steps; voltages within 1e-9 mV | Met. Largest voltage difference 1e-12 mV |
+| Rust dense, 64-bit | The same, and the oracle's state bit for bit | Met |
+| Rust lazy, 64-bit | Brian2's spikes at Brian2's steps | Met |
+| Rust dense and lazy, 32-bit | The same number of spikes for every neuron | Met. On the 900-neuron piece of MaleCNS one spike of 3,368 lands on a neighbouring step |
+
+What the files settle about the model, each read off a file by a test:
+
+- Input to a neuron in its refractory period is dropped, not held.
+- A spike reaches its targets 18 steps later. A neuron is frozen for 21 steps after firing.
+- Input in the step a neuron fires is erased by the reset.
+- A held current (a term this project adds, section 12) fires a neuron at the rate the equations give: every 147 steps at 15 mV.
+
+## 3. The published results on FlyWire
+
+`uv run validate flywire`. Graph: `flywire-v630`, file id `622b6ed91e7c04b1`. The authors' repository ships the spikes of five experiments, 30 trials of 1 s each: the 21 sugar neurons driven at 100 or 200 Hz, and three with one sugar neuron silenced. Ours: the same neurons, rates and silencing, 30 flies with seeds 0 to 29.
+
+| Experiment | MN9, Hz (theirs) | MN9, Hz (ours) | Within their spread | Neurons active in any trial (theirs, ours) | Correlation of mean rates over all neurons | Neurons more than 3 standard errors apart |
+|---|---|---|---|---|---|---|
+| Sugar at 100 Hz | 67.0 ± 6.6 | 67.6 ± 5.3 | yes | 404, 395 | 0.99970 | 1 of 409 |
+| Sugar at 200 Hz | 93.3 ± 3.2 | 92.8 ± 5.3 | yes | 448, 451 | 0.99983 | 2 of 455 |
+| 100 Hz, neuron ...37543 silenced | 63.3 ± 4.7 | 64.9 ± 5.5 | yes | 414, 412 | 0.99953 | 2 of 420 |
+| 100 Hz, neuron ...54367 silenced | 66.9 ± 6.1 | 67.5 ± 4.3 | yes | 402, 412 | 0.99960 | 1 of 415 |
+| 100 Hz, neuron ...95448 silenced | 71.2 ± 4.4 | 71.9 ± 4.2 | yes | 413, 407 | 0.99967 | 1 of 417 |
+
+- The plan's criterion (our MN9 rate within one standard deviation of theirs) holds for all five.
+- About 1 neuron in 400 is expected beyond 3 standard errors by chance; 1 or 2 are.
+- The published file `sugarR.parquet` was made at 200 Hz, not at the model's default of 150: its driven neurons fire at 197 Hz.
+- Sugar at 100 Hz with the 21 bitter neurons at a second rate (no published file to compare with; 12 flies): MN9 is 67.0 ± 4.7 Hz without bitter, 41.2 ± 5.4 at 50 Hz, 2.3 ± 2.1 at 100 Hz and 0 at 200 Hz. The paper reports that bitter suppresses the sugar response.
+- FlyWire v783 (`8a5358d3d9048621`), the 104 LC4 neurons at 200 Hz, 12 flies: the Giant Fiber fires at 133.2 ± 1.8 Hz. One reference project reports about 130 Hz from the authors' code; that figure was not checked at its source. Cell types are from the annotation table of Schlegel et al.
+
+`drosophila.shiu.run_exp` has the signature and the result file of the authors' function, so their notebooks run on this kernel with the import changed.
+
+## 4. An independent result on MaleCNS
+
+`uv run validate reference`. The project `drosophila-brain-mlx` drives the 17 sweet neurons of the right labellum (LB3b and LB3c) at 100 Hz for 30 trials of 1 s, on a MaleCNS graph in which only acetylcholine, GABA and glutamate have an effect. Its figures are its own; we built the same graph (24,469,412 edges) and ran 30 flies.
+
+| | Reported | Ours |
+|---|---|---|
+| MN9 left, Hz | 52.97 | 50.6 ± 9.6 |
+| MN9 right, Hz | 0.20 | 0.2 ± 0.4 |
+| Spikes over the 30 trials | 1,036,265 | 1,038,828 |
+| Neurons active in any trial | 5,021 | 4,937 |
+
+The standard error of our mean MN9 rate is 1.8 Hz, so the difference of 2.4 Hz is within noise. The response is one-sided: right-side input drives the left motor neuron.
+
+## 5. MaleCNS under the published signs does not come back to rest
+
+`uv run validate onset`. Graph `malecns-v1.0`, `superclass-shiu-min1`, weight 0.275 mV. 12 flies. Firing rate per neuron in each part of the nervous system, in 50 ms windows; the input is removed at 300 ms.
+
+Sugar: 34 neurons at 150 Hz.
+
+| Window, ms | All spikes/s, thousands | Central brain | Nerve cord | Descending | Motor | Optic lobe |
+|---|---|---|---|---|---|---|
+| 0 to 50 | 100 | 2.4 | 0.5 | 3.8 | 3.5 | 0.0 |
+| 50 to 100 | 1,081 | 29.3 | 3.0 | 12.8 | 17.6 | 0.2 |
+| 100 to 150 | 1,223 | 33.1 | 3.2 | 11.9 | 18.3 | 0.2 |
+| 250 to 300 | 1,227 | 33.2 | 3.3 | 11.7 | 18.4 | 0.2 |
+| 300 to 350, no input | 1,208 | 32.9 | 3.2 | 10.6 | 17.8 | 0.2 |
+| 450 to 500, no input | 1,214 | 32.9 | 3.4 | 9.6 | 15.9 | 0.2 |
+
+- The brain goes from silent to 1.2 million spikes per second in about 100 ms and stays there after the input is removed, in all 12 flies.
+- The saturated state is mostly the central brain, at 33 Hz per neuron. The optic lobe stays almost silent.
+- Light (all 6,098 photoreceptors) does the same through the central brain within 200 ms, and 1.0 million spikes per second remain after the input ends.
+- At rest, with no input at all, the network is silent under every policy tested: there is nothing to start it.
+
+## 6. Sign choices
+
+`uv run validate signs`. The published rule names three transmitters. MaleCNS has three groups it says nothing useful about: histamine (7,891 neurons, 89,723 connections), the monoamines dopamine, serotonin and octopamine (541 neurons, 435,541 connections), and neurons with no usable prediction (3,177 neurons, 588,262 connections). Every combination was built and driven for 0.5 s, then left for 0.5 s. Weight 0.275 mV, 12 flies. "During" is the second half of the input; "after" is from 0.25 s to 0.5 s after it ended. Thousands of spikes per second.
+
+| Histamine | Monoamines | Unpredicted | Sugar: during | Sugar: after | Light: during | Light: after | Smell: during | Smell: after | Sugar: MN9, Hz |
+|---|---|---|---|---|---|---|---|---|---|
+| excites | excite | excite (the published rule) | 1,228 ± 4 | 1,214 ± 5 | 2,164 ± 367 | 1,034 ± 373 | 1,808 ± 4 | 1,197 ± 3 | 88.3 ± 5.5 |
+| excites | excite | none | 207 ± 299 | 187 ± 312 | 1,651 ± 387 | 526 ± 413 | 1,589 ± 3 | 886 ± 4 | 38.8 ± 6.6 |
+| excites | none | excite | 881 ± 6 | 858 ± 7 | 1,293 ± 210 | 196 ± 263 | 1,526 ± 4 | 859 ± 4 | 82.7 ± 8.1 |
+| excites | none | none | 58 ± 3 | 35 ± 4 | 1,161 ± 3 | 8 ± 0 | 1,305 ± 2 | 489 ± 6 | 37.8 ± 6.5 |
+| inhibits | excite | excite | 1,220 ± 8 | 1,210 ± 8 | 901 ± 2 | 0 | 1,808 ± 5 | 1,196 ± 5 | 77.3 ± 8.8 |
+| inhibits | excite | none | 60 ± 9 | 39 ± 8 | 901 ± 2 | 0 | 1,589 ± 3 | 886 ± 4 | 25.7 ± 7.7 |
+| inhibits | none | excite | 875 ± 7 | 853 ± 8 | 901 ± 2 | 0 | 1,524 ± 2 | 859 ± 4 | 62.5 ± 9.1 |
+| inhibits | none | none (`cautious`) | 53 ± 4 | 35 ± 3 | 901 ± 2 | 0 | 1,305 ± 2 | 489 ± 6 | 20.7 ± 7.3 |
+| none | none | none (section 4's graph) | 57 ± 3 | 34 ± 4 | 901 ± 2 | 0 | 1,305 ± 2 | 489 ± 6 | 33.7 ± 6.8 |
+
+- **Unpredicted neurons are the largest single factor for sugar.** Treating them as excitatory takes the sugar response from about 55 thousand to about 900 thousand or more.
+- **Histamine decides what light does.** Inhibitory or without effect, driving the photoreceptors produces their own 901 thousand spikes per second and nothing downstream. This matches the earlier report that vision from photoreceptors does not work in this model.
+- **No sign choice removes the activity after a smell**, and none removes the smaller activity after sugar. Sections 7 and 8 take those up.
+- Where a cell shows a large spread (207 ± 299), some flies saturated and others did not.
+
+## 7. Activity that outlasts its input
+
+`uv run validate sustainers`. Under `cautious` at 0.275 mV, from 0.25 s to 0.5 s after 0.5 s of input, 12 flies.
+
+| After | Spikes/s | Neurons above 1 Hz | Where it is |
+|---|---|---|---|
+| Sugar | 34,563 | 986 | The nerve cord: abdominal motor neurons (`MNad`) and interneurons (`INXXX`) at 60 to 150 Hz each |
+| Loom | 8,737 | 172 | The flight motor circuit: `DLMn` and `DVMn` motor neurons with `AN09A005`, `AN27X013`, `IN09A005`, at 75 to 190 Hz. 12 cell types carry 77% |
+| Smell | 489,117 | 8,441 | The mushroom body (Kenyon cells: `KCg-m` at 76 Hz) and the antennal lobe (`lLN1_bc` at 323 Hz) |
+
+- These are loops of neurons that excite each other strongly enough to keep going. The model has nothing that would stop them: no adaptation, no synaptic depression, no graded neurons.
+- **The smell loop has a known handle.** `lLN1_bc` (30 local neurons of the antennal lobe) is predicted to be cholinergic. Making it and `GLNO` inhibitory, as one reference project (Strandbeest) did, removes the activity after smell at 0.2 mV and leaves 31 ± 31 thousand at 0.275 mV. Making all twenty cholinergic-predicted local-neuron types inhibitory does no better. Whether these cells are in fact inhibitory was not checked against the literature.
+- **The loop after a loom is the flight motor circuit**, and it survives every change tried, at about 4 thousand spikes per second in every fly. A real fly's flight, once started, also sustains itself; that is an observation, not a claim that the model is right about it.
+
+## 8. Weight per contact and contact threshold
+
+`uv run validate weights`. Two pathways are read at once, sugar to MN9 and looming (LC4 and LPLC2) to the Giant Fiber, and smell is added as the input that most easily starts lasting activity. "After" gives the lasting activity in thousands of spikes per second, with the number of flies of 12 still firing.
+
+Published signs, every edge:
+
+| Weight, mV | Sugar: MN9, Hz | Sugar: after | Loom: Giant Fiber, Hz | Loom: after | Smell: after |
+|---|---|---|---|---|---|
+| 0.05 | 0 | 0 (0) | 201 | 0 (0) | 53 (12) |
+| 0.1 | 0 | 0 (0) | 247 | 1 (12) | 146 (12) |
+| 0.125 | 4.5 ± 3.1 | 0 (0) | 262 | 2 (12) | 212 (12) |
+| 0.15 | 29.7 ± 8.2 | 410 (12) | 275 | 31 (12) | 419 (12) |
+| 0.2 | 49.3 ± 8.4 | 727 (12) | 294 | 77 (12) | 780 (12) |
+| 0.275 | 88.3 ± 5.5 | 1,214 (12) | 311 | 1,114 (12) | 1,197 (12) |
+
+`cautious`, every edge:
+
+| Weight, mV | Sugar: MN9, Hz | Sugar: after | Loom: Giant Fiber, Hz | Loom: after | Smell: after |
+|---|---|---|---|---|---|
+| 0.1 | 0 | 0 (0) | 247 | 1 (12) | 99 (12) |
+| 0.15 | 3.0 ± 2.6 | 0 (0) | 276 | 3 (12) | 174 (12) |
+| 0.2 | 22.0 ± 4.2 | 0 (0) | 294 | 4 (12) | 255 (12) |
+| 0.275 | 20.7 ± 7.3 | 35 (12) | 318 | 9 (12) | 489 (12) |
+| 0.32 | 32.2 ± 7.7 | 51 (12) | 328 | 23 (12) | 646 (12) |
+
+- **Under the published signs no weight works.** The sugar pathway reaches MN9 from 0.15 mV, and from the same 0.15 mV the network runs away. There is no value at which one happens without the other.
+- **Under `cautious`, 0.2 mV is a working point**: MN9 responds at 22 Hz and the network is silent after sugar. At 0.15 mV the pathway is nearly dead, at 0.275 mV the nerve cord keeps firing.
+- **It is not a plateau.** The plan asked for one. The window between "no response" and "lasting activity" is from about 0.15 to about 0.25 mV, and MN9's rate changes across it. Finer steps were not run.
+- **The Giant Fiber responds at every weight**, at 200 to 330 Hz. LC4 and LPLC2 connect to it strongly and directly.
+- **A contact threshold changes little.** Keeping only edges of 3 or 5 contacts (10.2 and 6.1 million edges of 24.6) moves these figures by a few percent, and under `cautious` the MN9 response at 0.275 mV rises from 21 to 32 and 42 Hz. It does not remove any lasting activity.
+- The activity after a smell is there at every weight down to 0.05 mV under both sign rules. Weight alone does not remove it; section 7's change does.
+
+## 9. Step size
+
+`uv run validate step`. 2 s of input, 12 flies per step size. Plan decision 5 asked whether 0.5 ms can stand in for 0.1 ms.
+
+| Graph and stimulus | Readout, Hz at 0.1 ms | At 0.5 ms | All spikes/s (0.1, 0.5) | Correlation of mean rates |
+|---|---|---|---|---|
+| FlyWire v630, sugar at 100 Hz, MN9 | 68.5 ± 2.1 | 69.8 ± 3.9 | 9,722, 9,690 | 0.99868 |
+| MaleCNS `cautious`, sugar at 150 Hz, MN9 | 23.5 ± 2.0 | 19.2 ± 2.7 | 52,354, 53,300 | 0.99564 |
+| MaleCNS `cautious`, loom at 150 Hz, Giant Fiber | 317.5 ± 0.6 | 324.5 ± 0.6 | 317,111, 289,889 | 0.98908 |
+
+- On FlyWire the published figure is reproduced at either step.
+- On MaleCNS the readouts move by 2% to 18% and the total activity by up to 9%, well outside the spread between flies. At 0.5 ms the delay rounds from 1.8 to 2.0 ms and the refractory period from 2.2 to 2.0 ms, so it is a slightly different model.
+- **Answer to decision 5**: 0.1 ms stays the reference and the default. 0.5 ms is available as a model constant (`dt`) and is a declared approximation with these differences, not a faster way to the same result.
+
+## 10. 32-bit against 64-bit state
+
+`uv run validate width`. 10 s of input, 12 flies each, the same seeds.
+
+| Graph and stimulus | Readout, Hz (32-bit) | (64-bit) | All spikes/s (32, 64) | Correlation of mean rates |
+|---|---|---|---|---|
+| FlyWire v630, sugar at 100 Hz, MN9 | 68.8 ± 0.7 | 68.6 ± 1.8 | 9,803, 9,800 | 0.99998 |
+| MaleCNS `cautious`, sugar at 150 Hz, MN9 | 22.6 ± 1.1 | 22.9 ± 0.9 | 53,536, 53,483 | 0.99998 |
+| MaleCNS `cautious`, loom at 150 Hz, Giant Fiber | 317.6 ± 0.3 | 317.7 ± 0.3 | 318,878, 319,097 | 0.99994 |
+
+The two agree in every statistic to within the spread between flies. 32-bit state stays the default.
+
+## 11. The model presets
+
+`uv run validate presets`. Defined in `python/drosophila/preset.py`.
+
+- **`shiu`**: the published model, unchanged. The library's default, by plan decision 3.
+- **`settled`**: the published model with five additions. Each records what it changes, what goes wrong without it and where that was measured, and each can be left out on its own (`preset.SETTLED.without(name)`).
+
+| Addition | What it changes |
+|---|---|
+| Histamine inhibits | 7,891 neurons, mostly photoreceptors, from exciting to inhibiting |
+| Monoamines are not fast | 541 dopamine, serotonin and octopamine neurons: no fast effect; their connections are kept as modulatory edges |
+| Unpredicted neurons have no effect | 3,177 neurons: their connections are left out |
+| Antennal lobe local neurons inhibit | The cell types `lLN1_bc` and `GLNO`, predicted cholinergic, made inhibitory |
+| Weight 0.2 mV | The weight per contact, from 0.275 mV |
+
+Each stimulus for 0.5 s, 12 flies. Thousands of spikes per second during the second half of the input, and from 0.25 s to 0.5 s after it, with the number of flies still firing then.
+
+| Model | Sugar: during | Sugar: after | Bitter: after | Light: after | Smell: during | Smell: after | Loom: after | Sugar: MN9, Hz | Sugar with bitter: MN9, Hz | Loom: Giant Fiber, Hz |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `shiu` | 1,228 | 1,214 (12) | 1,198 (12) | 1,034 (12) | 1,808 | 1,197 (12) | 1,114 (12) | 88.3 ± 5.5 | 0 | 311 |
+| `settled` | 19 | 0 (0) | 0 (1) | 0 (0) | 862 | 0 (2) | 4 (12) | 22.0 ± 4.2 | 0 | 296 |
+| without: histamine inhibits | 23 | 0 (0) | 0 (1) | 0 (0) | 862 | 0 (2) | 4 (12) | 31.3 ± 3.5 | 0 | 294 |
+| without: monoamines are not fast | 19 | 0 (0) | 1 (3) | 0 (0) | 1,059 | 8 (12) | 9 (12) | 20.2 ± 5.3 | 0 | 294 |
+| without: unpredicted neurons have no effect | 164 | 141 (12) | 21 (12) | 0 (0) | 1,019 | 141 (12) | 9 (12) | 55.5 ± 6.3 | 0 | 294 |
+| without: antennal lobe local neurons inhibit | 19 | 0 (0) | 0 (1) | 0 (0) | 1,039 | 255 (12) | 4 (12) | 22.0 ± 4.2 | 0 | 294 |
+| without: weight 0.2 mV | 53 | 35 (12) | 16 (12) | 0 (0) | 1,120 | 31 (12) | 9 (12) | 20.7 ± 7.3 | 0 | 317 |
+
+- Under `settled` the sugar and looming pathways respond, bitter abolishes the sugar response at MN9 as the paper reports for FlyWire, and the network is silent after sugar, bitter, light and smell.
+- Three additions are needed for that: without any one of "unpredicted neurons", "antennal lobe local neurons" or "weight 0.2 mV", activity outlasts some input in every fly.
+- Two are not needed for it and are there for other reasons. "Histamine inhibits" is what histamine does in the fly's eye; without it light adds 174 thousand spikes per second downstream but nothing lasts. "Monoamines are not fast" avoids treating modulators as fast excitation; without it a little activity lasts after smell.
+- **What `settled` does not fix**: after a loom the flight motor circuit keeps firing at about 4 thousand spikes per second in every fly. In 1 or 2 flies of 12 a few neurons keep firing after bitter or smell.
+- **What it costs**: MN9's response to sugar is 22 Hz where the published signs give 88 Hz. No measurement from a fly on this connectome says which is nearer.
+
+## 12. Not done, and open
+
+- **The preset is a first working point.** Its weight was chosen from a sweep in steps of 0.05 mV on one seed set. Finer steps, more stimuli and a search over the sign choices together were not run.
+- **The two antennal lobe cell types** were made inhibitory because it works and one project did the same. The literature was not consulted. Plan phase 10's survey covers transmitter identity.
+- **Per-type thresholds** (one project raises the Kenyon cells' threshold) cannot be expressed: the kernel has one threshold for all neurons.
+- **Nothing stops a loop of mutually exciting neurons** in this model. Adaptation or synaptic depression would be a change to the neuron model (plan rule 14).
+- **LC4 to the Giant Fiber on FlyWire v783** was compared with a figure taken from a reference project's description, not from the authors' own output.
+- **A held current** is a term this project adds to the published equations, for phase 4's encoders. It is checked against Brian2 on its own golden file and is off unless used.
+- **Longer runs** than 1 s after the input ended were not made, so "silent" means silent for that long.
+- All runs were on one machine (Apple M2 Max, macOS).
+
+---
+
+## 13. Phase 4: the literature harness against controls
+
+`uv run validate pathways`. The harness is `python/drosophila/harnesses/literature-malecns-v1.0.json` (152 sense entries, 6 action entries, id `14e30e73faf97a19`), run through the Rust rig. Each pathway gets its stimulus for 0.5 s, on the left where the stimulus has a side, and is read at the neurons its action reads. 12 flies per condition; the rewired control is three rewirings with four flies each.
+
+Model `settled` (graph file `acf7c1df3ff7b8c7`). Hz per neuron; in brackets, the difference from the intact run in standard errors.
+
+| Pathway | Readout, left | Readout, right | Blank input, both sides | Left minus right, intact | Left minus right, sides crossed | Rewired graph, both sides |
+|---|---|---|---|---|---|---|
+| Sugar to MN9 | 43.3 ± 6.6 | 0 | 0 (22) | 43.3 ± 6.6 | no side to cross | 0 (22) |
+| Looming to the Giant Fiber | 274 | 80 | 0 | 194 | -160 | 0 |
+| Image motion to DNa02 | 158 | 0 | 0 | 158 | -184 | 0 |
+| Leg touch to front leg motor neurons | 7.6 ± 0.3 | 1.2 ± 0.1 | 0 (85) | 6.3 ± 0.3 | -2.5 ± 0.1 (91) | 0 (85) |
+
+Model `shiu` (graph file `48585d6ad8dfca74`):
+
+| Pathway | Readout, left | Readout, right | Blank input, both sides | Left minus right, intact | Left minus right, sides crossed | Rewired graph, both sides |
+|---|---|---|---|---|---|---|
+| Sugar to MN9 | 139.3 ± 9.7 | 28.2 ± 3.1 | 0 (63) | 111.2 ± 11.4 | no side to cross | 0 (63) |
+| Looming to the Giant Fiber | 266 | 4 | 0 | 262 | -224 | 0 |
+| Image motion to DNa02 | 180 | 0 | 0 | 180 | -178 | 5.7 ± 4.2 (67) |
+| Leg touch to front leg motor neurons | 10.2 ± 0.6 | 2.4 ± 0.7 | 0 (37) | 7.8 ± 0.7 | -3.6 ± 0.2 (52) | 0 (37) |
+
+- **All four pathways beat every control that applies, under both models.** With nothing sensed the readout is silent; with the sides of the input exchanged the response moves to the other side; on a graph with the same degrees, weights and signs but random connections there is no response.
+- **The plan's gate** was at least three of four pathways beating all three controls. Three do. The fourth, sugar, has no side in the channel list (`taste_labellum.sugar` is one value), so crossing changes nothing by construction; it beats the two controls that mean something for it.
+- **Two rows have no spread.** Looming and image motion are injected as held currents, which are not random, so every fly is identical and the standard error is zero. Their result is a yes or no, not a statistic.
+- **The sugar response is one-sided.** Sweet neurons on both sides drive the left MN9 and not the right, as in section 4.
+- The response of DNa02 to image motion is on the side of the stimulated eye. Whether that is the direction a fly would turn was not checked.
+
+## 14. Phase 4: the input-output atlas
+
+`uv run validate atlas`. Model `settled`. Each of the 751 sensory units (one cell type on one side) is driven alone at 150 Hz for 100 ms from rest, and each of the 1,318 motor and descending units is read. The table is saved to `~/.drosophila/atlas/`.
+
+- 448 of the 751 sensory units make at least one output unit fire; 112 reach more than 50.
+- 989 of the 1,318 output units fire for at least one sensory unit.
+- 1.8% of all input-output pairs show any response.
+
+The pair the literature is surest of, sweet taste to MN9:
+
+| Output | Sweet unit | Response, Hz | Rank among the sensory units that reach it |
+|---|---|---|---|
+| MN9 left | LB3c right | 20 | 11 of 23 |
+| MN9 left | LB3c left, LB3b left, LB3b right | 0 | no response alone |
+| MN9 right | any | 0 | nothing reaches it from one unit |
+
+The five strongest single inputs to the left MN9 are LB3d right (the high-salt taste neurons, 90 Hz), LN-DN1 left (70), BM right (60), ORN_DA1 right (60) and JO-FV right (50).
+
+- **The literature's input is not the strongest input to its own output.** One sweet unit alone reaches MN9 and ranks eleventh. All 34 sweet neurons together give 43 Hz (section 13); a unit alone is a part of them.
+- This bears on the search the plan is built to allow (plan section 8): a search rewarded for making MN9 fire would find the high-salt unit before the sweet ones. It is one output and one preset, and 100 ms from rest.
+
+## 15. Phase 4: a closed loop, and three questions from the review
+
+**A fly driving a rover for a minute** (`uv run validate rover`). The prototype's two-wheel rover reports its wheel speed and a level tilt and takes the fly's walking command. Ticks of 20 ms, seed 1.
+
+| Model | Forward command, any 10 s | Turn command, by 10 s | Spikes of the walking and steering neurons in 60 s |
+|---|---|---|---|
+| `settled` | 0 | 0 | 0 |
+| `settled`, sugar for the first second | 0 | 0 | 6 |
+| `shiu`, sugar for the first second | 0 | between -0.05 and +0.12 | 663 |
+
+- **The fly stands still.** Under `settled` nothing starts it, and a second of sugar does not. Under `shiu` the brain is saturated at over a million spikes per second for the whole minute and the walking neurons (DNg100, DNg97, DNp09) still do not fire; only a small turn signal wanders.
+- This is the plan's expectation for the plain model (section 2: "Deciding to walk forward: unknown"), now measured on our kernel under both presets.
+
+**Does any forward signal exist in DNg100, DNg97 or DNp09?** Not in anything run here (section 16 supplies one): none of the three fires in the closed loop, under tilt, or (with the others) in the pathway runs.
+
+**Does tilt on the gravity cells produce anything except grooming?** The 475 wind and gravity cells of both antennae at 25 mV for 0.5 s:
+
+| Model | DNg62 | DNge078 | MDN | DNa02 left, right | Giant Fiber | DNg100, DNg97, DNp09 |
+|---|---|---|---|---|---|---|
+| `settled` | 127 Hz | 105 Hz | 28.5 Hz | 0, 0 | 0 | 0 |
+| `shiu` | 120 Hz | 97 Hz | 3 Hz | 0, 10 | 0 | 0 |
+
+It produces the antennal grooming command strongly, as the published model reports, and under `settled` also the backwards-walking neurons (MDN) above the 20 Hz the walking decoder takes as "reverse". Nothing that would correct a tilt.
+
+**Is the left-right bias of DNa02 explained by unequal cell counts?** No. With the same current on the motion-sensitive cells of both sides, DNa02 fires at 100 Hz on the left and 82 on the right under `settled` (90 and 56 under `shiu`). The driven cells are almost equal in number and, where they differ, more numerous on the right (T4a/T5a 1,661 left and 1,687 right; LLPC1 143 and 142; HS 3 and 3). The bias is in the wiring. The turn decoder's baseline exists for this.
+
+## 16. The walking drive and the fly's actions
+
+`uv run validate actions`, 2026-11-14. The literature harness after channel list 2: 153 sense entries, 14 action entries, id `bb5c4a477c1f3897`. 6 flies, ticks of 20 ms. Level actions are from 0 to 1 (turns from -1 to 1, positive to the left) and are means over the last 0.3 s of a 0.5 s stimulus; the three events are counts per fly.
+
+**The walking drive.** Section 15 found that nothing in the model starts a walk. The harness now has a sensor value, `walk_drive`, which holds a current on the walking neurons DNg100 and DNg97 (`deviations.md`, section 3). Model `settled`, the drive held for 1 s:
+
+| `walk_drive` | Forward command | Turn command | All spikes/s | Forward command, the second after | All spikes/s, the second after |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0.1 | 0.34 | 0 | 5,774 | 0 | 0 |
+| 0.25 | 0.42 | 0 | 7,069 | 0 | 758 |
+| 0.5 | 0.52 | 0.04 | 9,452 | 0 | 0 |
+| 0.75 | 0.56 | 0 | 8,677 | 0 | 40 |
+| 1 | 0.63 | 0 | 9,213 | 0 | 303 |
+
+- **The fly walks.** The forward command follows the drive, and falls to zero within a second of the drive ending.
+- **The drive is closer to a switch than a dial.** A tenth of the drive already gives a third of top speed. A neuron of this model held by a steady current cannot fire slowly: just above threshold it already fires at about 16 Hz.
+- **The network holds the walking neurons back.** Alone, the four neurons would give a forward command of 0.78 at a drive of 0.5 (the rewired graph below). On the real wiring it is 0.52. Under a current of 8 mV each, DNg100 fired at 22 Hz, which is what the current alone gives, and DNg97 at 12 to 14 Hz.
+- **Four driven neurons recruit several thousand spikes per second** elsewhere, and almost none of it lasts.
+
+**Every action under every stimulus**, the fly walking (`walk_drive` 0.5), model `settled`:
+
+| Stimulus | walk_forward | walk_turn | walk_halt | flight_yaw | proboscis_extend | ingest | groom.antenna | groom.head | groom.front_legs | song.pulse | abdomen_bend | jump | takeoff | land | All spikes/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| nothing | 0.51 | 0.03 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11,506 |
+| sugar | 0.03 | 0 | 0.11 | 0 | 0.76 | 0.02 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 19,726 |
+| bitter | 0.24 | -0.08 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25,991 |
+| high salt | 0.07 | 0 | 0.42 | 0 | 0.94 | 0.02 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15,703 |
+| water | 0.49 | 0.02 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14,495 |
+| loom, left eye | 0.05 | -0.72 | 0 | -1.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.00 | 1.00 | 0 | 97,038 |
+| image motion, left eye | 0.80 | 1.00 | 0 | 0.62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.00 | 341,662 |
+| touch, left front leg | 0.05 | 0.95 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 38,365 |
+| all six legs touching | 0.02 | 0.02 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 513,575 |
+| wind on both antennae | -0.15 | 0 | 0 | 0 | 0.02 | 0 | 1.00 | 1.00 | 0 | 0 | 0 | 0 | 0 | 1.00 | 166,440 |
+| smell, every glomerulus | 0.02 | -0.01 | 0 | 0 | 0.98 | 0 | 0 | 0 | 0 | 0.53 | 0.06 | 0 | 0 | 0.83 | 768,338 |
+
+- **Sugar stops the walk and extends the proboscis.** So does high salt, more strongly.
+- **Bitter halves the walk** and extends nothing. The backwards-walking neurons (MDN) fire at 12 to 15 Hz under it.
+- **Water does nothing**, walking or standing.
+- **A loom on the left stops the walk, turns the fly to the right and fires both escape actions.** The turn in flight goes the same way.
+- **Image motion from front to back on the left eye turns the fly left and speeds it up.** That is the direction that would hold the image still.
+- **Touch on the left front leg stops the walk and turns the fly left.**
+- **All six legs touching, held, is half a million spikes per second** and the walk stops. A steady touch on every leg is not a usable signal for "standing" as the harness has it.
+- **Wind on the antennae starts antennal and head grooming and backs the fly up.**
+- **Every glomerulus at once** extends the proboscis and drives the song neuron. It is not a natural stimulus.
+- **Standing**, the same stimuli give the same actions without the walk; the table is printed by the experiment.
+- **Three of the fourteen actions never appear** under any of these: front leg rubbing, abdomen bending (0.06 at most) and ingestion (0.08 at most).
+
+**Against a rewired graph.** A second of walking, then a second of the stimulus, on the real graph and on two graphs in which every neuron keeps its numbers of inputs and outputs, its weights and its sign but is connected at random. Model `settled`:
+
+| Stimulus | Forward before, real graph | Forward during, real graph | Turn during, real graph | Forward before, rewired graph | Forward during, rewired graph | Turn during, rewired graph |
+|---|---|---|---|---|---|---|
+| sugar | 0.52 ± 0.00 | 0.01 ± 0.01 | -0.01 ± 0.01 | 0.78 ± 0.00 | 0.79 ± 0.00 | 0.00 ± 0.00 |
+| bitter | 0.52 ± 0.00 | 0.20 ± 0.04 | -0.05 ± 0.06 | 0.78 ± 0.00 | 0.79 ± 0.00 | 0.03 ± 0.03 |
+| loom, left eye | 0.52 ± 0.00 | 0.02 ± 0.00 | -0.84 ± 0.00 | 0.78 ± 0.00 | 0.77 ± 0.01 | 0.00 ± 0.00 |
+| image motion, left eye | 0.52 ± 0.00 | 0.80 ± 0.00 | 1.00 ± 0.00 | 0.78 ± 0.00 | 0.79 ± 0.01 | 0.00 ± 0.00 |
+
+- **All four effects are in the wiring.** On the rewired graphs the walking neurons fire at the rate their current sets and no stimulus changes it.
+- The flies on the real graph before the stimulus are identical, because a current is not random, so "0.52 ± 0.00" is one result and not six.
+- Only the rewired graph was used. Blank input and crossed sides (section 13) were not run for these.
+
+**A minute.** `walk_drive` 0.5 throughout, and a body that takes a forward command of 1 as 30 mm/s and a turn command of 1 as 300 degrees per second. Model `settled`:
+
+| Seconds | Given | Forward command | Turn command | Proboscis | Jumps | Distance from the start, mm | Heading, degrees to the left | All spikes/s |
+|---|---|---|---|---|---|---|---|---|
+| 0 to 5 |  | 0.50 | 0 | 0 | 0 | 75 | +4 | 11,175 |
+| 5 to 10 |  | 0.49 | 0 | 0 | 0 | 148 | +2 | 12,584 |
+| 10 to 15 |  | 0.49 | 0.01 | 0 | 0 | 221 | +13 | 12,911 |
+| 15 to 20 | sugar | 0.02 | -0.01 | 0.76 | 0 | 223 | +1 | 23,193 |
+| 20 to 25 |  | 0.49 | 0 | 0.02 | 0 | 296 | +1 | 12,631 |
+| 25 to 30 |  | 0.49 | 0 | 0 | 0 | 369 | +3 | 12,612 |
+| 30 to 35 | image motion, left eye | 0.79 | 0.99 | 0 | 0 | 373 | +1495 | 344,748 |
+| 35 to 40 |  | 0.50 | -0.95 | 0 | 0 | 374 | +64 | 12,801 |
+| 40 to 45 |  | 0.49 | -0.76 | 0 | 0 | 377 | -1084 | 12,645 |
+| 45 to 50 | loom, left eye | 0.44 | -0.44 | 0 | 1.00 | 374 | -1743 | 54,529 |
+| 50 to 55 |  | 0.49 | -0.20 | 0 | 0 | 363 | -2039 | 12,732 |
+| 55 to 60 |  | 0.49 | -0.11 | 0 | 0 | 407 | -2199 | 12,677 |
+
+- **It walks at about 15 mm/s in a straight line, stops for sugar and sets off again when the sugar is gone.**
+- **After 5 s of image motion the turn command swings the other way for 25 s.** This is the decoder and not the brain: the turn decoder subtracts a baseline that follows the left-right difference over 8 s, the baseline follows the unclipped rate (DNa02 fires at six times the decoder's full scale), and it takes that long to come back. See `findings.md`.
+- The loom at 45 s fires the jump in every fly.
+
+**Under `shiu`** the drive starts the runaway and the fly does not walk:
+
+| `walk_drive` | Forward command | Turn command | All spikes/s | Forward command, the second after | All spikes/s, the second after |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0.1 | 0 | 0.06 | 1,005,284 | 0 | 1,196,882 |
+| 0.25 | 0 | 0.32 | 1,023,898 | 0 | 1,196,077 |
+| 0.5 | 0 | 0.14 | 1,037,789 | 0 | 1,191,726 |
+| 0.75 | 0 | 0.13 | 1,006,093 | 0 | 1,194,795 |
+| 1 | 0 | 0.12 | 1,065,173 | 0 | 1,198,968 |
+
+- A tenth of the drive, on four neurons, takes the network to a million spikes per second, and it stays there.
+- The forward command is zero throughout: in that state the walking neurons are held silent although their current is still on.
+- In that state front leg rubbing and song read as on whatever is sensed. The tables are printed by the experiment.

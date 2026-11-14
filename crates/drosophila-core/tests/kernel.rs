@@ -121,6 +121,7 @@ fn checkpoint_perturb_restore_replay_gives_the_same_run() {
         fly.add_events(&[(900, 40), (901, 41)]).unwrap();
         fly.set_silenced(12, true).unwrap();
         fly.set_gain(50, 1.5).unwrap();
+        fly.set_current(70, 12.5).unwrap();
         fly.set_weight(3, 60, -250).unwrap();
         let saved = fly.checkpoint();
         let hash_at_save = fly.state_hash();
@@ -131,6 +132,8 @@ fn checkpoint_perturb_restore_replay_gives_the_same_run() {
         fly.set_seed(77);
         fly.clear_rates();
         fly.set_gain(51, 0.0).unwrap();
+        fly.clear_currents();
+        fly.set_current(71, 30.0).unwrap();
         fly.set_silenced(12, false).unwrap();
         fly.clear_overlay();
         fly.advance(100).unwrap();
@@ -142,6 +145,7 @@ fn checkpoint_perturb_restore_replay_gives_the_same_run() {
             (fly.seed(), fly.gain(50), fly.is_silenced(12)),
             (9, 1.5, true)
         );
+        assert_eq!((fly.current(70), fly.current(71)), (12.5, 0.0));
         assert_eq!(fly.weight(3, 60).unwrap(), -250);
         assert_eq!(fly.pending_events(), 2);
         assert_eq!(advanced(fly, 800).state_hash(), reference, "{kernel:?}");
@@ -313,6 +317,12 @@ fn lazy_agrees_with_dense_while_the_input_keeps_changing() {
                 }
                 fly.set_gain(dice.below(neurons), f64::from(dice.below(300)) / 100.0)
                     .unwrap();
+                // A held current between -10 and 25 mV, or none.
+                let millivolts = match dice.chance(0.3) {
+                    true => 0.0,
+                    false => f64::from(dice.below(350)) / 10.0 - 10.0,
+                };
+                fly.set_current(dice.below(neurons), millivolts).unwrap();
                 fly.add_events(&[(block * 50 + 10, dice.below(neurons))])
                     .unwrap();
                 fly.advance(50).unwrap();
@@ -507,6 +517,104 @@ fn a_gain_scales_what_a_neuron_receives_and_one_is_neutral() {
 }
 
 #[test]
+fn a_held_current_fires_a_neuron_at_the_rate_the_equations_give() {
+    // One neuron, no connections. From reset the voltage climbs as i (1 - a^n), so
+    // it first exceeds the 7 mV to threshold at the smallest n with a^n < 1 - 7 / i,
+    // and with the 21 frozen steps the neuron fires every 21 + n steps.
+    let alone = Arc::new(Graph::from_parts(vec![0, 0], vec![], vec![]).unwrap());
+    let period = |millivolts: f64| -> u32 {
+        let climb = ((1.0 - 7.0 / millivolts).ln() / -0.005).floor() as u32 + 1;
+        21 + climb
+    };
+    // 15 mV is 68 spikes per second and 30 mV is 133, as the prototype says.
+    assert_eq!((period(15.0), period(30.0)), (147, 75));
+    for kernel in KERNELS {
+        for millivolts in [8.0, 15.0, 30.0] {
+            let mut fly: Fly<f64> = Fly::new(network(&alone), kernel, 0);
+            fly.set_current(0, millivolts).unwrap();
+            fly.readout_mut().log_events(Some(usize::MAX));
+            fly.advance(20_000).unwrap();
+            let steps: Vec<u32> = logged(&fly).into_iter().map(|(step, _)| step).collect();
+            assert!(steps.len() > 20, "{kernel:?}, {millivolts} mV");
+            assert!(
+                steps
+                    .windows(2)
+                    .all(|pair| pair[1] - pair[0] == period(millivolts)),
+                "{kernel:?}, {millivolts} mV: expected a spike every {} steps",
+                period(millivolts)
+            );
+        }
+        // At or below the distance to threshold, or negative: never.
+        for millivolts in [7.0, 3.0, -40.0] {
+            let mut fly: Fly<f64> = Fly::new(network(&alone), kernel, 0);
+            fly.set_current(0, millivolts).unwrap();
+            fly.advance(20_000).unwrap();
+            assert_eq!(fly.readout().total(), 0, "{kernel:?}, {millivolts} mV");
+            // It settles at the current, which is what the current is defined as.
+            assert!((fly.voltage(0) - (-52.0 + millivolts)).abs() < 1e-9);
+        }
+    }
+}
+
+#[test]
+fn a_current_of_zero_is_no_current_and_a_held_one_survives_rest() {
+    for kernel in KERNELS {
+        let plain: Fly<f32> = advanced(busy_fly(kernel, 17), 1500);
+        // Set to zero, and set and removed before anything ran: the same fly.
+        let mut zeroed: Fly<f32> = busy_fly(kernel, 17);
+        for neuron in 0..300 {
+            zeroed.set_current(neuron, 0.0).unwrap();
+        }
+        zeroed.set_current(5, 20.0).unwrap();
+        zeroed.set_current(5, 0.0).unwrap();
+        assert_eq!(
+            advanced(zeroed, 1500).state_hash(),
+            plain.state_hash(),
+            "{kernel:?}"
+        );
+
+        // A current drives its neuron, and through it the network, with no other
+        // input; it is kept when the fly is put to rest or reset.
+        let mut fly: Fly<f32> = Fly::new(network(&busy_graph()), kernel, 1);
+        for neuron in 100..110 {
+            fly.set_current(neuron, 25.0).unwrap();
+        }
+        fly.readout_mut().count_neurons(Some(300));
+        fly.advance(3000).unwrap();
+        let counts = fly.readout().neuron_counts().unwrap().to_vec();
+        // The network inhibits some of the ten, so the test is on all of them together.
+        let driven = |counts: &[u32]| counts[100..110].iter().sum::<u32>();
+        assert!(driven(&counts) > 100, "{kernel:?}: {}", driven(&counts));
+        assert!(
+            counts.iter().filter(|&&count| count > 0).count() > 50,
+            "{kernel:?}"
+        );
+        for put_to_rest in [Fly::rest, Fly::reset] {
+            put_to_rest(&mut fly);
+            fly.readout_mut().clear_counts();
+            fly.advance(3000).unwrap();
+            let again = fly.readout().neuron_counts().unwrap();
+            assert!(driven(again) > 100, "{kernel:?}: {}", driven(again));
+        }
+        fly.clear_currents();
+        fly.rest();
+        fly.readout_mut().clear_counts();
+        fly.advance(3000).unwrap();
+        assert_eq!(
+            fly.readout().total(),
+            0,
+            "{kernel:?}: nothing drives it now"
+        );
+    }
+    let mut fly: Fly<f32> = busy_fly(Kernel::Lazy, 1);
+    assert!(matches!(
+        fly.set_current(0, f64::NAN),
+        Err(KernelError::Current { neuron: 0, .. })
+    ));
+    assert!(fly.set_current(300, 1.0).is_err());
+}
+
+#[test]
 fn one_warmed_up_fly_can_be_copied_into_many() {
     for kernel in KERNELS {
         let net = network::<f32>(&busy_graph());
@@ -568,6 +676,63 @@ fn reset_returns_a_fly_to_where_it_started() {
 }
 
 #[test]
+fn a_fly_put_to_rest_behaves_as_a_new_fly_from_that_step() {
+    // The same listed input events, 1,234 steps later, to a fly that has been busy
+    // and was then put to rest: the same spikes, 1,234 steps later.
+    const SHIFT: u64 = 1234;
+    let events: Vec<(u64, u32)> = (0..40u32)
+        .flat_map(|round| (0..6u32).map(move |n| (u64::from(round) * 23 + u64::from(n), n * 7)))
+        .collect();
+    for kernel in KERNELS {
+        let mut fresh: Fly<f32> = Fly::new(network(&busy_graph()), kernel, 8);
+        fresh.readout_mut().log_events(Some(usize::MAX));
+        fresh.add_events(&events).unwrap();
+        fresh.advance(1500).unwrap();
+        assert!(
+            fresh.readout().total() > 2_000,
+            "{kernel:?}: too quiet to be a test"
+        );
+
+        let mut rested: Fly<f32> = advanced(busy_fly(kernel, 8), SHIFT);
+        rested.clear_rates();
+        for neuron in 0..30 {
+            rested.set_exempt(neuron, false).unwrap();
+        }
+        let later: Vec<(u64, u32)> = events.iter().map(|&(step, n)| (step + SHIFT, n)).collect();
+        rested.add_events(&later).unwrap();
+        rested.rest();
+        assert_eq!(rested.step(), SHIFT, "the clock is not turned back");
+        assert_eq!(
+            rested.pending_events(),
+            events.len(),
+            "scheduled input is kept"
+        );
+        assert_eq!(
+            rested.awake_count() * usize::from(kernel == Kernel::Lazy),
+            0
+        );
+        let (u, g) = rested.states();
+        assert!(u.iter().chain(&g).all(|&value| value == 0.0));
+
+        rested.readout_mut().log_events(Some(usize::MAX));
+        rested.advance(1500).unwrap();
+        let shifted: Vec<(u32, u32)> = logged(&fresh)
+            .into_iter()
+            .map(|(step, neuron)| (step + SHIFT as u32, neuron))
+            .collect();
+        assert_eq!(logged(&rested), shifted, "{kernel:?}");
+        assert_eq!(rested.states(), fresh.states(), "{kernel:?}");
+    }
+    // Without input a rested fly stays silent, whatever it was doing before.
+    let mut fly: Fly<f32> = advanced(busy_fly(Kernel::Lazy, 3), 800);
+    fly.clear_rates();
+    fly.rest();
+    fly.readout_mut().clear_counts();
+    fly.advance(2000).unwrap();
+    assert_eq!(fly.readout().total(), 0);
+}
+
+#[test]
 fn a_new_seed_changes_random_input_from_that_step_on() {
     let reference: Fly<f32> = advanced(busy_fly(Kernel::Lazy, 1), 500);
     let mut reseeded = reference.clone();
@@ -597,13 +762,14 @@ fn a_new_seed_changes_random_input_from_that_step_on() {
 #[test]
 fn golden_state_hash() {
     const EXPECTED: [(Kernel, u64, u64); 2] = [
-        (Kernel::Dense, 60_621, 6_824_060_232_021_015_512),
-        (Kernel::Lazy, 60_621, 13_072_791_670_790_702_716),
+        (Kernel::Dense, 60_431, 9_619_750_668_736_491_899),
+        (Kernel::Lazy, 60_431, 12_737_899_108_481_958_288),
     ];
     for (kernel, spikes, hash) in EXPECTED {
         let mut fly: Fly<f32> = busy_fly(kernel, 2024);
         fly.set_silenced(40, true).unwrap();
         fly.set_gain(41, 1.5).unwrap();
+        fly.set_current(47, 14.0).unwrap();
         fly.set_weight(42, 43, 300).unwrap();
         fly.add_events(&[(100, 44), (100, 45), (2500, 46)]).unwrap();
         fly.advance(5000).unwrap();

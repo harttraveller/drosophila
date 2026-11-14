@@ -34,6 +34,7 @@ impl<R: Real> Fly<R> {
             exempt,
             silenced,
             gain,
+            current,
             overlay,
             readout,
             stats,
@@ -52,6 +53,9 @@ impl<R: Real> Fly<R> {
                 continue;
             }
             (cell.u, cell.g) = k.step.apply(cell.u, cell.g);
+            if !current.is_empty() {
+                cell.u += current[neuron] * k.charge;
+            }
             if cell.u > k.threshold {
                 fired.push(neuron as u32);
             }

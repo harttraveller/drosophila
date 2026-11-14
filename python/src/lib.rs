@@ -7,6 +7,7 @@
 //! This file binds the data module. The kernel's bindings are in `brain.rs`.
 
 mod brain;
+mod harness;
 
 use drosophila_core::data::{self, GraphPolicy};
 use pyo3::exceptions::{PyException, PyOSError, PyValueError};
@@ -54,6 +55,10 @@ mod rs {
     use super::DataError;
     #[pymodule_export]
     use super::brain::{Graph, Population, SpikeLogFull, input_events, shiu_model};
+    #[pymodule_export]
+    use super::harness::{
+        Rig, channel_values, channels, channels_version, conditions, control_graph, harness_id,
+    };
 
     /// The version of the `drosophila-core` crate this module was built against.
     #[pyfunction]
@@ -153,8 +158,15 @@ mod rs {
 
     /// A graph file loaded into memory with every check passed.
     #[pyclass(frozen, module = "drosophila.rs")]
-    struct GraphFile {
+    pub struct GraphFile {
         inner: data::GraphFile,
+    }
+
+    impl GraphFile {
+        /// The loaded file, for the other bindings.
+        pub(crate) fn core(&self) -> &data::GraphFile {
+            &self.inner
+        }
     }
 
     fn text_column(table: &data::Table, column: &str) -> PyResult<Vec<Option<String>>> {

@@ -1,6 +1,12 @@
 from pathlib import Path
 
-from drosophila.literal import ConnectomeName, KernelName, SignPolicyName, StimulusName
+from drosophila.literal import (
+    ConnectomeName,
+    KernelName,
+    PresetName,
+    SignPolicyName,
+    StimulusName,
+)
 from drosophila.util import cli
 
 
@@ -88,13 +94,14 @@ class drosophila:
     def test(
         seconds: float = 1.0,
         *,
-        stimulus: StimulusName = "random",
+        stimulus: StimulusName = "all",
         connectome: ConnectomeName = "malecns-v1.0",
-        sign: SignPolicyName = "shiu",
+        preset: PresetName = "shiu",
         rate: float = 150.0,
         neurons: int = 100,
         seed: int = 0,
         kernel: KernelName = "lazy",
+        rest: bool = True,
         display: bool = True,
         output: Path | None = None,
     ) -> None:
@@ -105,18 +112,25 @@ class drosophila:
 
         Args:
             seconds (float): How much simulated time to run.
-            stimulus (StimulusName): What to drive. "random" picks sensory neurons
-                at random; the others drive a named group: "sugar", "bitter" and
-                "water" taste neurons, "light" (photoreceptors), "smell"
-                (olfactory receptors) and "loom" (LC4 and LPLC2).
+            stimulus (StimulusName): What to drive. "all" gives each of the others
+                in turn, for equal shares of the run. A named group: "sugar",
+                "bitter" and "water" taste neurons, "light" (photoreceptors),
+                "smell" (olfactory receptors) and "loom" (LC4 and LPLC2). "random"
+                picks sensory neurons at random.
             connectome (ConnectomeName): Which connectome to run. Its graph file is
                 built first if it is not there yet.
-            sign (SignPolicyName): The rule for connection signs in MaleCNS.
+            preset (PresetName): Which model runs. "shiu" is the published model
+                unchanged; on MaleCNS it does not come back to rest after an
+                input. "settled" adds five declared changes under which it does
+                (`drosophila.preset`). FlyWire always runs as published.
             rate (float): Input events per second to each driven neuron.
             neurons (int): How many neurons "random" drives.
             seed (int): The same seed gives the same run.
             kernel (KernelName): "lazy" skips neurons that cannot fire; "dense"
                 updates every neuron every step and is the reference.
+            rest (bool): With "all", whether the brain is put to rest before each
+                stimulus after the first, so that each is seen on its own. Without
+                it, a stimulus acts on whatever the one before left behind.
             display (bool): Whether to show the live display. Without it, or when
                 the output is not a terminal, one line is printed per 100 ms.
             output (Path | None): Where to write the spikes of the motor and
@@ -125,10 +139,12 @@ class drosophila:
         import sys
 
         from drosophila import rs, trial, user
-        from drosophila.connectome import MissingSourceError, connectomes
+        from drosophila.connectome import MaleCNS, MissingSourceError, connectomes
+        from drosophila.preset import PRESETS
 
         source = connectomes[connectome]
-        policy = source.policy(sign)
+        model = PRESETS[preset] if isinstance(source, MaleCNS) else PRESETS["shiu"]
+        policy = model.policy() if isinstance(source, MaleCNS) else source.policy()
         path = source.graph_path(policy)
         try:
             if not path.is_file():
@@ -144,6 +160,8 @@ class drosophila:
                 neurons=neurons,
                 seed=seed,
                 kernel=kernel,
+                rest_between=rest,
+                model=model.model,
             )
             run = trial.Trial(plan)
         except (MissingSourceError, rs.DataError, trial.TrialError, OSError, ValueError) as error:
@@ -155,16 +173,22 @@ class drosophila:
             TrialView(run, seconds).run()
         else:
             print(f"{plan.dataset}, graph file id {plan.graph_id[:16]}")
-            print(
-                f"stimulus {stimulus}: {len(plan.driven):,} neurons at {rate:g} Hz; "
-                f"seed {seed}; kernel {kernel}"
-            )
+            print(f"seed {seed}; kernel {kernel}; {rate:g} input events per second per neuron")
+            if len(plan.stages) > 1:
+                between = "put to rest" if rest else "left as it is"
+                print(f"{len(plan.stages)} stimuli in turn; the brain is {between} before each")
             spikes = 0
+            stage = None
             for frame in run.frames(seconds):
+                if frame.stage != stage:
+                    stage = frame.stage
+                    spikes = 0
+                    now = plan.stages[stage]
+                    print(f"stimulus {now.name}: {len(now.driven):,} neurons")
                 spikes += frame.spikes
                 if round(frame.time) % 100 == 0:
                     print(
-                        f"  {frame.time / 1000.0:7.3f} s  {spikes:>9,} spikes in the last 100 ms  "
+                        f"  {frame.time / 1000.0:7.3f} s  {spikes:>9,} spikes since the last line  "
                         f"{frame.awake:>7,} neurons awake"
                     )
                     spikes = 0
