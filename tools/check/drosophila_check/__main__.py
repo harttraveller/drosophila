@@ -1,12 +1,18 @@
 """Run every check in the repository: `uv run --all-extras check`.
 
 Steps, in order: rustfmt, clippy, Rust tests, rebuild of the Python extension,
-ruff lint, ruff format, pyright, pytest. Every step runs even if an earlier one
+ruff lint, ruff format, pyright, pytest; then the desktop app: its frontend's
+packages, the frontend's type check and build, and rustfmt, clippy and tests for
+the app's own Cargo workspace in `tauri/`. Every step runs even if an earlier one
 fails, unless `--fail-fast` is given, and the exit code is non-zero if any failed.
+
+The app's steps need `pnpm`. Its Rust steps come after the frontend is built,
+because the window embeds the built frontend.
 
     check                 run everything
     check rust            only the Rust steps
     check python          only the Python steps (rebuilds the extension first)
+    check app             only the desktop app's steps
     check clippy pytest   only the named steps
     check --fix           let rustfmt and ruff rewrite files instead of reporting
     check --list          print the steps and exit
@@ -22,10 +28,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-type Group = Literal["rust", "python"]
+type Group = Literal["rust", "python", "app"]
 
 # Every directory that may hold Python. All of it is linted, formatted and type-checked.
 PYTHON_PATHS = ["python", "tools", "scripts"]
+
+# The desktop app's Cargo workspace.
+APP = "tauri/Cargo.toml"
 
 # Every directory of Python tests: the package's own, then each tool's.
 TEST_PATHS = ["python/tests", "tools/verify/tests"]
@@ -84,6 +93,22 @@ def steps() -> list[Step]:
         ),
         Step("pyright", "python", [*py, "pyright", *PYTHON_PATHS]),
         Step("pytest", "python", [*py, "pytest", *TEST_PATHS, "-q"]),
+        # The desktop app. Its Cargo workspace is apart from the repository's.
+        Step("ui-install", "app", ["pnpm", "--dir", "tauri/ui", "install", "--frozen-lockfile"]),
+        Step("ui", "app", ["pnpm", "--dir", "tauri/ui", "build"]),
+        Step(
+            "app-fmt",
+            "app",
+            ["cargo", "fmt", "--manifest-path", APP, "--all", "--check"],
+            fix=["cargo", "fmt", "--manifest-path", APP, "--all"],
+        ),
+        Step(
+            "app-clippy",
+            "app",
+            ["cargo", "clippy", "--manifest-path", APP, "--workspace", "--all-targets", "--"]
+            + ["-D", "warnings"],
+        ),
+        Step("app-test", "app", ["cargo", "test", "--manifest-path", APP, "--workspace"]),
     ]
 
 

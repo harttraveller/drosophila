@@ -1,0 +1,25 @@
+# The desktop app. A workspace of its own, apart from the repository's: the
+# shell pulls in several hundred crates that nothing else needs, and it embeds
+# the built frontend, so it cannot be compiled until `ui/` has been built.
+#
+# - `backend`: everything the app does, with no window: the library of
+#   experiments, the run queue, films, history. Commands in, replies out, as
+#   JSON. It can be served over HTTP for work on the frontend in a browser.
+# - `shell`: the Tauri window, which passes commands to the backend.
+# - `ui`: the frontend (not a crate).
+[workspace]
+resolver = "3"
+members = ["backend", "shell"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+strip = "none" # as in the repository's workspace: a LINKEDIT error on macOS otherwise
+
+# The backend's tests run on the real brain. Without this the kernel is built
+# unoptimised for them and a two-second test takes minutes.
+[profile.dev.package.drosophila-core]
+opt-level = 3

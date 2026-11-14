@@ -1,0 +1,14 @@
+[package]
+name = "drosophila-app"
+description = "The desktop app: a Tauri window on the backend."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+drosophila-app-backend = { path = "../backend" }
+# custom-protocol: the frontend is embedded from `../ui/dist`, as a release is.
+tauri = { version = "2", features = ["custom-protocol"] }

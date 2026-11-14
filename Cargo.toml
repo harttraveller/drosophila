@@ -1,8 +1,9 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "python"]
-# Throwaway experiments keep their own dependencies and lock files.
-exclude = ["scripts"]
+# Throwaway experiments keep their own dependencies and lock files. So does the
+# desktop app, which is a workspace of its own (see `tauri/Cargo.toml`).
+exclude = ["scripts", "tauri"]
 
 [workspace.package]
 version = "0.1.0"

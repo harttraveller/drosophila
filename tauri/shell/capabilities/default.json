@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "The one window may use the core plugins.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
