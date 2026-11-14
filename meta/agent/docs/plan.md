@@ -28,7 +28,7 @@ The first version has four deliverables:
 3. **A simulated fly in a simulated world**, written in Rust so it runs without Python or a window: a body that walks, flies, feeds and escapes; an environment with objects, food, odour, light and other flies; and replay that reproduces a run exactly.
 4. **A desktop app** (Tauri) that shows that simulation, lets you edit the world while it runs, and shows what the brain is doing.
 
-The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body), 9 (training) and 10 (slow chemical modulation) are exploratory and follow it.
+The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body), 9 (training), 10 (slow chemical modulation) and 11 (a library of published experiments to score the model against) are exploratory. Phases 8 to 10 follow the first version; phase 11 needs only phase 4 and can run beside the rest.
 
 Three things you should know before reading further:
 
@@ -234,6 +234,7 @@ Sizes are relative effort, not time.
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
+| 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | not started |
 
 ### Phase 0: foundations
 
@@ -608,6 +609,8 @@ After the first version. A pipeline that modifies connections, in two forms:
 - **Offline**: produce a changed graph file and simulate it. This reuses the derived-graph mechanism from the controls and the round trip in phase 4.
 - **Online**: weights change while the fly runs, through the per-fly overlay (rule 15) and a learning rule in the kernel.
 
+**Reward and punishment as a direct input** (decided 2026-11-14 to wait for this phase). Two sensor channels, `reward` and `punishment`, connected by the harness to the dopamine neurons of the mushroom body (316 in the PAM cluster, 16 in PPL1), with a one-line call in the Rust crate and in Python. It is built together with the first learning rule and not before: until a connection can change, the input has no effect that could be measured, and so nothing to check it against. Design notes are in `backlog.md`.
+
 Start with the mushroom body, where a real fly's associative learning happens and the synapses involved can be identified in MaleCNS. Every result is compared with the same training on a shuffled graph. Six reference projects tried plasticity and none showed behaviour improving through it, so this is exploratory and has no "done when".
 
 ### Phase 10: modulation
@@ -637,6 +640,45 @@ Tests: each mechanism must reproduce a published effect that the plain model doe
 There is no "done when". After each system, `fidelity.md` records what was added, what it reproduces, and which of its numbers are measured, fitted or guessed.
 
 What is not known yet: whether published data is detailed enough to set these parameters for more than a few well-studied circuits. The survey answers that before any mechanism is built.
+
+### Phase 11: experiment library
+
+Added 2026-11-14. The aim of the project is to move both the typing of neurons and the model towards the real fly, by designed experiment and by selection. Selection on behaviour alone cannot do that: with typing and model both free, many wrong combinations give the same behaviour, and a search finds the model's strongest paths, not the fly's (section 8). What tells a right combination from a wrong one is what told real neurons apart: silence one, activate one, record one, and compare with what the fly does. This phase makes that a tool and a score.
+
+It needs only the kernel and the harness, so it can start after phase 4 and run beside phase 5.
+
+Work:
+
+1. **An experiment as data.** One file per published experiment:
+   - the stimulus (channel values, or neurons driven directly);
+   - the intervention (neurons, named by type and side, silenced or activated; or none);
+   - the observation (neurons or actions read, and over what time);
+   - the expected outcome and how sure the source is of it: a direction ("silencing X abolishes Y"), a size where the paper gives one;
+   - the citation.
+
+   An outcome a paper reports only in words is encoded as a direction with a threshold, and marked so.
+2. **A runner in Rust**, bound in Python (rule 17). It runs an experiment over at least 12 seeds, with the intervention and without, and on a rewired graph; it returns the effect, its spread and whether the expectation is met. The kernel already has the interventions (silencing, a held current, driven input, per-fly weights) and the readouts (counts by group, a spike log).
+3. **A score.** The share of experiments a given typing, sign rule, model preset and harness reproduces, reported per experiment and never only as one number. It is reported for `shiu` and for `settled` first.
+4. **Tools for finding out, not only for checking:**
+   - an ablation screen: silence each cell type between an input and an output in turn, and rank them by how much the output changes;
+   - an activation screen: the input-output atlas of phase 4, for any set of neurons;
+   - candidate paths from the graph (`drosophila.research`), to choose what to screen;
+   - recordings of chosen neurons over time, for comparison with published traces.
+5. **Two sets.** Experiments used while changing the typing or the model, and experiments held back to test the result. A model tuned on every experiment it is scored on shows nothing.
+6. **The first entries**, where the outcome in the fly is published and the neurons are named in MaleCNS:
+   - the three silencing experiments the model's authors ship with their sugar result (reproduced on FlyWire in phase 3);
+   - bitter suppressing the sugar response;
+   - the four pathways of phase 4;
+   - feeding stops walking, and which neurons do it (Sapkal et al. 2024; `findings.md`, entry 6);
+   - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song).
+
+Each discrepancy the library finds goes into `findings.md` with a test that could separate its four possible causes: the typing, the model, the way the harness encodes the stimulus, and the reconstruction of this one animal.
+
+For the search: this score is a fitness that a strong wrong path cannot satisfy, because the experiments say which neurons must matter and which must not. It does not replace behaviour in a world; it constrains it.
+
+There is no "done when". A first milestone: twenty experiments encoded with sources, the runner, and the score for both presets recorded in `fidelity.md`.
+
+What is not known yet: how many published experiments are stated precisely enough to encode. The literature work is shared with phase 10's survey.
 
 ---
 
@@ -675,7 +717,7 @@ You asked for design compatibility, not an assessment, but the research turned u
 - **Throughput.** A modest search is about 1.5 million fly-seconds. That is 43 hours at 10 fly-seconds per wall-second and 89 days at 0.2. On one 12-core machine at the model's full step we should expect the low end.
 - **Mating.** Almost no sensory or motor neuron is annotated as dimorphic. The male data has 1,258 male-specific neurons that could be removed, but no female receptivity circuit to add. A female brain-and-cord dataset (BANC) exists; it is a sparser reconstruction and would need its own calibration.
 
-None of this rules the idea out. It says the search should begin on the short pathways where the right mapping is known to win, with the answer hidden, before it is tried on survival in a world. Three experiments do that with only the kernel and the harness format: the atlas (in phase 4), planted-mapping recovery (hide which units carry sugar and see whether a search returns them, then repeat on a shuffled graph), and a noise floor. If recovery fails there, it will not succeed in the world. Details are in `plan-research/R4-search-multifly.md`, section 9.7.
+None of this rules the idea out. It says a search needs a fitness that a strong wrong path cannot satisfy, which is what phase 11's library of published experiments is for. It also says the search should begin on the short pathways where the right mapping is known to win, with the answer hidden, before it is tried on survival in a world. Three experiments do that with only the kernel and the harness format: the atlas (in phase 4), planted-mapping recovery (hide which units carry sugar and see whether a search returns them, then repeat on a shuffled graph), and a noise floor. If recovery fails there, it will not succeed in the world. Details are in `plan-research/R4-search-multifly.md`, section 9.7.
 
 A practical point for the mapping's grain: a gene per neuron is about 20,000 genes. A gene per unit, with left and right tied, is a few hundred, and the MaleCNS authors themselves analyse sensorimotor flow at 9 modalities by 11 motor domains.
 

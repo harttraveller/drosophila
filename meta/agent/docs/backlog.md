@@ -89,6 +89,21 @@ Asked for 2026-11-14. An interface in the Rust crate, bound in Python, for givin
 
 - **What it connects to.** The dopamine neurons of the mushroom body, which are in MaleCNS: 316 in the PAM cluster (reward) and 16 in PPL1 (punishment) (`findings.md`, entry 15). In the fly, activating them directly teaches as a real reward or punishment does (from memory; to be checked at a source).
 - **Shape.** Two sensor channels, `reward` and `punishment`, added to the end of the channel list, and two sense entries in the literature harness, as the walking drive was done. A call such as `fly.reward(0.5)` is then a convenience over setting a channel. Being harness data, which neurons count as "reward" stays open to experiment and to the search.
+- **Decided 2026-11-14: wait.** It is built with the first learning rule, in plan phase 9, where it is now listed.
 - **It does nothing until something can learn.** No connection in the model changes, so today the input would only make those neurons fire: fast excitation under `shiu`, nothing downstream under `settled`. It needs the learning rule of plan phase 9 (dopamine weakening the connections from active Kenyon cells to output neurons, through the per-fly weight overlay).
 - **One number is an abstraction.** The dopamine neurons are of many types that teach different compartments of the mushroom body, and they differ in what they signal and for how long the memory lasts (from memory). Keep the per-type level reachable under the two-channel surface.
 - **Test when built:** pair one odour with reward and another with nothing; the response of the output neurons, and the fly's approach in the world, should change for the first odour only, and not on a shuffled graph.
+
+## Leg contact: load against touch
+
+From `findings.md`, entries 12 and 13. All six legs "touching" gave half a million spikes per second and raised the flight motor neurons' firing instead of ending it. The stimulus was every touch bristle of the legs at 150 Hz, which is nearer to a hand brushing the legs than to standing. The user's hypothesis: plain contact reads as something outside touching the fly, which it would try to escape; contact may end flight only together with a circuit that signals an intended landing.
+
+The experiment:
+
+- Drive separately the touch bristles (1,665 neurons by the leg nerves), the load sensors (campaniform sensilla; only 12 are labelled so, so check the 180 unspecified proprioceptive leg neurons) and the joint sensors (chordotonal organs, hair plates).
+- Each at several strengths, with and without a loom half a second before.
+- Read the flight power motor neurons, the jump motor neuron, the landing neurons and the walking neurons.
+- Against a rewired graph and crossed sides.
+- Then the same with the landing neurons (DNp07, DNp10) activated at the moment of contact, to see whether contact and a landing command together end the loop where neither does alone.
+
+It is a natural first entry for the experiment library of plan phase 11, and it decides how the body of phase 5 should report standing.

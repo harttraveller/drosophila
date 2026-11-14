@@ -41,3 +41,5 @@
 
 - `backlog.md`: an entry for reward and punishment as a direct input.
 - `findings.md`: the user's second hypothesis on leg contact and flight added to entry 13 with a test (load sensors against touch bristles); the "assume both are wrong" framing added to entry 1.
+- `plan.md`: phase 11, an experiment library (published experiments as tests, a runner, a score, ablation and activation screens); the reinforcement input placed in phase 9, decided to wait for the first learning rule.
+- `backlog.md`: the load-against-touch experiment for leg contact.
