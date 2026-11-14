@@ -235,7 +235,7 @@ Sizes are relative effort, not time.
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | done 2026-11-13 |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
-| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | not started; comes after the bench and the photoreceptor path (order agreed 2026-11-14) |
+| 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend and the Experiment screen with playback are built; Simulate is not (`app-design.md`, section 8) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
@@ -567,7 +567,7 @@ Stage 3, built 2026-11-14: the world, scenarios and scores. All in `drosophila_c
 Stage 4, run 2026-11-14: the gate (`fidelity.md`, section 17).
 
 - **Turning with image motion: met.** Above every comparison; reversed with the eyes crossed.
-- **Escape: met in part.** The fly leaps when a ball comes, every time and at no other time, and is not struck. It ties with the crossed harness, since neither the score nor the leap has a side (Q008).
+- **Escape: met in part.** The fly leaves the ground when a ball comes, every time and at no other time. It ties with the crossed harness, since neither the score nor the leap has a side (Q008). Seen in playback on 2026-11-14: the leap is the gentle take-off, half a millimetre for 20 ms, because the take-off neurons fire 40 ms before the Giant Fiber; and the fly is not struck because it walks on, not because it leaps (`fidelity.md`, section 21).
 - **Feeding: not met.** A walking fly crosses sugar and does not feed. At first taste on the legs was not connected (Q022, answered the same day from an article the user supplied). With it connected the fly still does not stop or feed: the signal reaches the first relays the literature traces and no further (Q026; `fidelity.md`, section 18). Given sugar at the proboscis it puts the proboscis out and drinks, slowly (Q025).
 - Nothing was engineered to meet it (rule 18).
 - Costs: the body and the world take under 1% of the brain's time (`benchmarks.md`).

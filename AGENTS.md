@@ -19,7 +19,7 @@ The repository root is a development environment, not a package. It holds severa
 |---|---|
 | `crates/drosophila-core/` | The Rust core: everything computationally intensive. It must not depend on Python. |
 | `python/` | The published `drosophila` Python package: Python source in `python/drosophila/`, the PyO3 bindings crate (`Cargo.toml`, `src/`) built by maturin as `drosophila.rs`, and tests in `python/tests/`. Depends on the core. |
-| `tauri/` | The desktop app, with its own tests. Depends on the core, not on the Python package. |
+| `tauri/` | The desktop app, a Cargo workspace of its own: `backend/` (everything the app does, with no window, and its tests), `shell/` (the Tauri window) and `ui/` (the frontend: React, TypeScript, three.js). Depends on the core, not on the Python package. What is built and how to run it: `meta/agent/docs/app-design.md`, section 8. |
 | `tools/` | Extra Python packages, each a uv workspace member: maintenance tools and small standalone research packages. |
 | `scripts/` | Throwaway scripts in any language. |
 | `docs/` | The public documentation site. |
@@ -65,7 +65,7 @@ When you learn something about the fly or the model from a source, or find that 
 
 ## Checks
 
-`uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust` or `uv run check python` runs one half. The tool lives in `tools/check/`.
+`uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest, then the desktop app: its frontend's type check and build, and rustfmt, clippy and tests for `tauri/`) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust`, `uv run check python` or `uv run check app` runs one part. The app's steps need `pnpm`. The tool lives in `tools/check/`.
 
 `uv run verify-graph <graph file> --sources ~/.drosophila` re-derives a built graph file from its source tables through code that shares nothing with the builder (`tools/verify/`, written from `meta/agent/docs/graph-file-format.md` alone). Run it after any change to the builder in `crates/drosophila-core/src/data/`, and keep it independent: do not copy builder logic into it.
 
@@ -76,3 +76,11 @@ When you learn something about the fly or the model from a source, or find that 
 `cargo run --release -p drosophila-core --bin flybench -- run crates/drosophila-core/experiments/*.json` runs every experiment written down as data and prints, for each, every measure for every arm and whether each expectation was met. An expectation that is not met is a result about the model, not a failed check: record it, do not make it pass. To test a hypothesis, write an experiment file with the hypothesis as an arm (a variant) before writing any code; `meta/agent/docs/bench.md` says how.
 
 `uv run validate columns` rewrites `crates/drosophila-core/annotations/eye-columns-malecns-v1.0.csv`, the table of eye columns the core adds to a MaleCNS neuron table on opening, from the dataset authors' spreadsheet in `.local/reference/2025malecns/`. Never edit that table by hand. `uv run validate literature` rewrites the literature harness; run it after the table or the generator changes, then the tests.
+
+## The desktop app
+
+Follow `meta/agent/docs/app-design.md`: its rules (section 3), its colours (section 4), and section 8 for what is built. Three things to keep:
+
+- The frontend never simulates and never draws what the core did not compute. Everything it shows comes from a command to the backend.
+- The backend has no window. Anything the app can do must be testable through a command, and a run through the app must equal the same run without it.
+- Look at what you build. `tauri/backend` has a `serve` binary so that a screen can be opened in a browser and photographed; a table can be right and the picture it describes still be misread.

@@ -1,0 +1,41 @@
+---
+id: Q027
+title: Why does the model's fly put its proboscis out when a ball looms?
+status: open
+opened: 2026-11-14
+kind: experiment
+raised-by: agent
+---
+
+# Q027: Why does the model's fly put its proboscis out when a ball looms?
+
+In the escape scenario the proboscis comes a fifth of the way out for about 0.4 s, starting 80 ms after the ball appears. Nothing is tasted. Whether a fly does this is not known to this project.
+
+## Why it matters
+
+It is a motor output with no stimulus of its kind. Either the looming input reaches the proboscis motor neurons through the model's brain, which says something about the typing or the signs, or the harness's looming senses drive cells they should not.
+
+## What is known
+
+- Model (`fidelity.md`, section 21): the `proboscis_extend` command rises from tick 154, peaks at 0.37 at tick 160, and the proboscis reaches 0.22 of full extension. Seen in one fly, seed 0, with and without the Giant Fiber. The measure `proboscis_out` stays 0, so no score has shown it.
+- Fly: nothing checked at a source.
+
+## Hypotheses
+
+- **H1. Spill from the looming input.** The harness injects current into every looming-sensitive cell at once, as it does for image motion (Q009), and some of it reaches `MN9`.
+- **H2. A real path** from looming-sensitive descending or visual projection neurons to the proboscis motor neurons, which in the fly is held down by something the model lacks.
+
+## Tried
+
+- 2026-11-14: seen in playback only.
+
+## Next step
+
+1. Count it: the peak of `act:proboscis_extend` in the window after the ball, over the seeds of `escape-without-the-giant-fiber`, as a measure.
+2. An arm with the looming gain at a tenth (H1).
+3. Trace the shortest paths from the harness's looming cells to `MN9` with a screen.
+
+## When answered, update
+
+- `fidelity.md`, section 21
+- `findings.md`, entry 29

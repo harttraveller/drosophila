@@ -34,7 +34,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 26. Sugar on the legs reaches its first relays and no further
 27. One addition of `settled` cuts the path from the legs to feeding
 28. In a world the brain is sixty times busier
-29. The fly leaves the ground as fast without the Giant Fiber
+29. The take-off neurons beat the Giant Fiber, and the escape is a half-millimetre hop
 30. Light on the inner photoreceptors goes nowhere
 
 ---
@@ -301,13 +301,16 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Might mean:** results in a world are results of a brain near half its ceiling, dominated by one sense. That would explain why sugar on the legs holds walking back in the bare brain and not at all in a world.
 - **Open question:** Q009.
 
-## 29. The fly leaves the ground as fast without the Giant Fiber
+## 29. The take-off neurons beat the Giant Fiber, and the escape is a half-millimetre hop
 
-2026-11-14 (`fidelity.md`, section 19).
+2026-11-14 (`fidelity.md`, sections 19 and 21). Rewritten the same day after the run was played back tick by tick.
 
-- **Seen:** with the Giant Fiber silenced, a ball coming at the fly still launches it, at the same moment. The take-off neurons fire in the tick the Giant Fiber would have.
-- **Might mean:** the harness drives both from the same looming signal, strongly enough that the two cannot be told apart in time. In the fly the Giant Fiber's escape is the faster of two ways off the ground (Card et al. 2008).
-- **Open question:** Q008.
+- **Seen:** when a ball comes at the fly, the take-off command fires 0.20 s after the ball appears and the Giant Fiber's jump command 40 ms after that. The body is already pushing off for the gentle take-off and ignores the jump. With nothing reading wing power the take-off is a hop of half a millimetre lasting 20 ms. Silencing the Giant Fiber changes nothing but the jump command.
+- **Also seen:** the fly is clear of the ball because it keeps walking, not because it leaves the ground. And its proboscis comes a fifth of the way out for about 0.4 s as the ball looms (Q027).
+- **Might mean:** the harness drives the take-off neurons and the Giant Fiber from the same looming signal with gains that put the slow path first. In the fly the Giant Fiber's escape is the faster of the two ways off the ground (Card et al. 2008), so the order here is the reverse of the fly's.
+- **Why it matters:** the escape "works" by the score and does very little in the world. The score counts leaving the ground; it does not ask how far or which way.
+- **How it was found:** by looking. The tables of sections 17 and 19 had been read as a 27 mm jump.
+- **Open questions:** Q008, Q027.
 
 ## 30. Light on the inner photoreceptors goes nowhere
 

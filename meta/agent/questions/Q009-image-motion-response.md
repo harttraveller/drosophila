@@ -26,6 +26,7 @@ The turn is one of the four pathways the plan relies on. The rest may be artefac
 - 2026-11-14: the `turn` and `follow` scenarios, 24 runs each. One drum speed only.
 - 2026-11-14: whole-network activity of a walking fly in a world against a walking brain alone: 676 against 11.5 thousand spikes per second (`findings.md`, entry 28).
 - 2026-11-14: image motion at a tenth of its gain, as an arm: 114 thousand spikes per second, and the walking neurons back near the rate the drive alone gives (`fidelity.md`, section 19, last part). So the gain is the cause.
+- 2026-11-14: seen in playback of a walking fly: the landing command fires once a second, at ticks 6, 56, 106 and so on, on the ground (`fidelity.md`, section 21).
 
 ## Next step
 

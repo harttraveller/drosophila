@@ -11,6 +11,7 @@ Written 2026-11-14 with the user, before the UI is built (plan phase 6). The moc
 5. What in the mock is real
 6. Decisions
 7. A robot
+8. What is built
 
 ## 1. Structure
 
@@ -149,12 +150,50 @@ Made with the user on 2026-11-14:
 - Panels are fixed as drawn. Panels the user can rearrange are in `backlog.md`.
 - No robot screen for now (section 7).
 
+Made when building started, 2026-11-14:
+
+- **The frontend is React with TypeScript, built by Vite; the 3D views are three.js.** Chosen as the most widely known. What changes every frame (the 3D views, the traces, the playhead) is drawn straight to a canvas from one shared clock and does not pass through React's rendering.
+- **Hidden means paused for a live simulation**, and not for a batch of an experiment, which has no clock.
+- **The app is a workspace of its own in `tauri/`**: a backend with no window, the Tauri shell, and the frontend (section 8).
+- **A fly is played back by simulating it again**, as section 2 says, and what comes back is a film: where every body and thing was at every tick. It is JSON for now. The binary snapshots of `plan.md` are for the live stream of Simulate.
+
 Open:
 
-- Whether hidden means paused.
-- The frontend framework for the panels (the 3D layer needs none).
-- How Simulate's World view is laid out when a recording is being played back in it.
+- How Simulate's World view is laid out when a recording is being played back in it. It can wait for scrubbing back, which is in the second build.
 
 ## 7. A robot
 
 Not designed. The fly has to be in a better state before the way a robot connects, and so its interface, can be settled. What is known: a robot takes the place of the body and the world, supplying sensor channels and receiving actuator channels (`plan.md`, section 4), and the first version ships no transport. The earlier draft drew a screen with a table of each channel, where it comes from or goes to on the device, what to do when the brain is slower than the device, and a stop button.
+
+## 8. What is built
+
+Kept up to date as the app is built. First part, 2026-11-14.
+
+**How it is put together** (`tauri/`):
+
+| Part | What it is |
+|---|---|
+| `backend/` | Everything the app does, with no window: a command as JSON in, a reply as JSON out. The library of experiments and screens, a queue that runs them with progress and cancelling, the history on disk, and films. It has its own tests, on the real brain |
+| `backend/src/bin/serve.rs` | The backend over HTTP on this machine, so that the frontend can be worked on and photographed in a browser |
+| `shell/` | The Tauri window. It passes commands to the backend and adds nothing |
+| `ui/` | The frontend |
+
+To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `cargo run --release --manifest-path tauri/Cargo.toml -p drosophila-app` from the repository's root. Runs are saved under `~/.drosophila/history/`.
+
+**Built**, against section 2:
+
+- The window: top bar with what the run is on, the two screens, the main-area switch, History. It reopens where it was closed.
+- **Experiment, Results**: the library with expectations met per experiment and overall; an experiment's description, arms and what each changes; run, with a queue, progress, speed, time left and cancel; "run all"; the results table with mean, standard deviation and one dot for each fly; picking a fly by its dot; expectations with what was found, met or not, what the fly does and the source; screens listed and run.
+- **Experiment, Playback**: one view for each arm on one clock (up to four), the same camera (follow or top), the world drawn from the film (arena, striped wall turning, things, the fly, its path); per arm its name, its change and its measures beside the arm's mean; traces of every reading and of the commands that act, overlaid, with the scoring window; expectations and the measures table; the fly chosen by seed; a check that each fly simulated again is the one the report counted.
+- **Transport**: play, pause, one tick, back to the start, speed, a timeline with what happened marked and the window shaded, simulated time and tick.
+- **History**: every saved run, newest first, with what it ran on and how fast; opening one goes to its experiment.
+
+**Not built yet**, of what section 2 marks for the first build:
+
+- All of Simulate (World and Brain). The screen says so.
+- Experiment's Brain view; an experiment as an editable form; the arm editor and the expectation editor; export; the results of a screen (a screen can be run and its report is saved, and nothing shows its ranking).
+- History's detail of one item (every hash, the model constants), and reopening an old run in place of the latest.
+- Real-time factor, compute time per tick, whole-brain spikes and snapshots dropped in the transport: they belong to a live simulation.
+- The fly is a plain drawn model. The mesh is asset work of its own (`plan.md`, phase 6).
+
+**How it is checked:** the backend's tests run a real experiment through the commands and compare the report with the bench's own, bit for bit; `DROSOPHILA_SELFTEST=1` opens the real window, asks the backend for its status through the window's own channel, checks the page drew, and closes; the screens were photographed in a headless browser against the mock.

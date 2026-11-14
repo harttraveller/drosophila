@@ -26,6 +26,7 @@ Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spik
 18. Sugar on the legs
 19. The experiment bench: first runs
 20. Seeing by photoreceptors, and the eye of the animal
+21. What playback showed about the escape
 
 ---
 
@@ -536,7 +537,7 @@ The primary term of each scenario, mean ± standard deviation:
 **Escape works, without a direction.**
 
 - The fly leaps 0.220 ± 0.021 s after the ball appears, 0.33 s before it would arrive, on all 24 runs, and at no other time. It is never struck. A fly that stands, and one with blank input, is struck every time.
-- The leap is a hop the way the body faces (`deviations.md`, section 7), about 27 mm, which here takes it out of the ball's path because the ball comes from the side.
+- The leap is a hop the way the body faces (`deviations.md`, section 7), about 27 mm, which here takes it out of the ball's path because the ball comes from the side. (Wrong: see section 21. The leap is the gentle take-off, half a millimetre, and the fly is clear of the ball by walking. Note of 2026-11-14.)
 - With the sides crossed it leaps as well (1.5 ± 0.5 leaps, none outside the window): nothing in the score has a side. Whether the escape has a direction is Q008.
 - The rewired graph leaps six times in six seconds, one of them in the window: at random.
 
@@ -649,7 +650,7 @@ Costs are in `benchmarks.md`.
 | `answered` | 1.00 | 1.00 | 0 |
 | Latency, s | 0.220 ± 0.022 | 0.220 ± 0.022 | 0.320 ± 0.307 |
 
-- **The fly leaves the ground as quickly without the Giant Fiber.** The take-off neurons fire in the same tick as the Giant Fiber does, so the body leaps either way.
+- **The fly leaves the ground as quickly without the Giant Fiber.** The take-off neurons fire in the same tick as the Giant Fiber does, so the body leaps either way. (Not quite: they fire two ticks before it; section 21. Note of 2026-11-14.)
 - This experiment first expected `answered` to fall, and that expectation was wrong, not the run. It also showed that the bench's first form of silencing left the silenced neuron firing; silencing now takes a neuron out both ways.
 
 **Speed.** Ten arms of twelve seeds of one simulated second of the bare brain: 6.5 s. A world experiment of three arms of six seeds of six seconds: 26 s. All four files: 59 s.
@@ -713,3 +714,24 @@ Costs are in `benchmarks.md`.
 - `drink` and the two experiments on the bare brain are unchanged to the last digit: nothing in them is seen.
 - With the two eyes no longer mirror images of each other, the sides-crossed runs are no longer the exact negative of the intact ones.
 - Expectations met, all four experiments of section 19: 13 of 18, as before (16 of them were counted there, before two were added to *numb legs on sugar*).
+
+## 21. What playback showed about the escape
+
+2026-11-14. The first time a fly of the escape experiment was played back in the app, tick by tick (`escape-without-the-giant-fiber`, seed 0; the film is the backend's `film` command). It corrects two statements made from tables alone.
+
+| Tick | Time, s | What happens |
+|---|---|---|
+| 150 | 3.00 | The ball appears, 58 mm from the fly |
+| 154 | 3.08 | The proboscis starts to come out. It reaches 0.22 of full extension at tick 160 and is back by about tick 175 |
+| 160 | 3.20 | The take-off command fires. The body starts the gentle take-off: a push of 100 ms |
+| 162 | 3.24 | The jump command fires (the Giant Fiber). The body is already pushing off and ignores it |
+| 164 | 3.28 | The body is off the ground at this tick and no other. By the body's constants the hop is about half a millimetre and 20 ms; the film, which has one frame a tick, shows no height at all |
+| 178 | 3.56 | The ball passes where the fly was at tick 150. The fly is 13 mm away, having walked there |
+
+- **The leap the score counts is the gentle take-off, not the jump.** The take-off neurons fire two ticks before the Giant Fiber, and the body carries out whichever comes first. With hover off a take-off is a hop of half a millimetre.
+- **The fly is not struck because it walks on**, at 25 mm/s, not because it leaves the ground. The clock that walks and never leaps in time is not struck either.
+- **The landing command fires once a second throughout**, at ticks 6, 56, 106 and so on, on the ground. That is the landing neurons answering image motion while the fly walks (Q009).
+- **The proboscis comes part of the way out when the ball looms**, for about 0.4 s, with nothing to taste (Q027).
+- With the Giant Fiber silenced the run is the same but for the jump command, which never fires.
+
+**Corrections to dated statements.** Section 17 said that the leap is a hop of about 27 mm that takes the fly out of the ball's path: that is the length of a jump, which is not what the fly does here, and the fly is clear of the ball by walking. Section 19 said that the take-off neurons fire in the same tick as the Giant Fiber: they fire two ticks, 40 ms, before it. The figures of both sections stand.

@@ -174,3 +174,17 @@ Raised by the user on 2026-11-14, as a deferred task. Not started.
 **How it would be accepted.** As a second model behind the brain interface (plan rule 14), run through the bench on the same experiment files as the spiking kernel. Where the two agree it can stand in; where they differ is itself a finding. The likely use is the search of plan phase 9 onward: screen hundreds of flies with the rate model, confirm the survivors with the spiking one.
 
 **Before building it:** measure a sparse product of this graph on the GPUs we have, for 1, 32 and 256 flies, against the kernel's figures in `benchmarks.md`. The reference projects' batched spiking kernels scaled poorly (see "A GPU kernel, portable from the start"); a rate model avoids their scatter of spikes, so it may do better, and that is the thing to find out first.
+
+## The app: what comes next
+
+From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
+
+- **Simulate, World**: a live simulation on its own thread with the binary snapshot stream, the command queue applied at tick boundaries, the panels of the mock. This is the largest piece left.
+- **Simulate, Brain**: the soma cloud needs the soma positions as a small binary from MaleCNS `somaLocation`.
+- **Experiment**: the arm editor and the expectation editor (the form that writes an experiment file), the results of a screen, export, past runs of one experiment side by side.
+- **History**: the detail of one run, and opening an old run in place of the latest.
+- **The fly's mesh**, decimated from the flybody meshes with a notice (`plan.md`, phase 6).
+- **A film as binary.** A film of a long run is large as JSON: 300 frames are a few hundred kilobytes, an hour would not be workable.
+- **A second fly in a film's view.** A film holds every fly; the view draws the first.
+- **A self-test in the checks.** `DROSOPHILA_SELFTEST=1` opens a real window, so it is run by hand and not by `uv run check`.
+- **Packaging**: icons in every size, a bundle, signing (plan phase 7).
