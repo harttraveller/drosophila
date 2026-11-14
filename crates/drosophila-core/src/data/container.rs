@@ -10,7 +10,8 @@
 //! | 16 | 8 | number of neurons, `u64` |
 //! | 24 | 8 | number of edges, `u64` |
 //! | 32 | 8 | length of the whole file in bytes, `u64` |
-//! | 40 | 24 | zero |
+//! | 40 | 8 | number of modulatory edges, `u64` |
+//! | 48 | 16 | zero |
 //! | 64 | 64 × k | section table |
 //! | 64 + 64k | 32 | SHA-256 of every byte before this field |
 //!
@@ -40,7 +41,7 @@ use super::error::DataError;
 /// The first eight bytes of every graph file.
 pub const MAGIC: [u8; 8] = *b"DROSGRPH";
 /// The format version this code writes and reads.
-pub const FORMAT_VERSION: u32 = 1;
+pub const FORMAT_VERSION: u32 = 2;
 /// Every section starts on a multiple of this many bytes, so it can be memory-mapped
 /// and read in place as an array of any primitive type.
 pub const ALIGNMENT: usize = 64;
@@ -83,7 +84,12 @@ pub struct Section<'a> {
 ///
 /// Panics if a tag is empty, longer than 16 bytes, not printable ASCII, or repeated.
 /// Tags are constants of this crate, so that is a programming error.
-pub fn encode(neuron_count: u64, edge_count: u64, sections: &[Section<'_>]) -> Vec<u8> {
+pub fn encode(
+    neuron_count: u64,
+    edge_count: u64,
+    modulatory_count: u64,
+    sections: &[Section<'_>],
+) -> Vec<u8> {
     for (index, section) in sections.iter().enumerate() {
         assert!(valid_tag(section.tag.as_bytes()), "invalid section tag");
         assert!(
@@ -110,6 +116,7 @@ pub fn encode(neuron_count: u64, edge_count: u64, sections: &[Section<'_>]) -> V
     out.extend_from_slice(&neuron_count.to_le_bytes());
     out.extend_from_slice(&edge_count.to_le_bytes());
     out.extend_from_slice(&(end as u64).to_le_bytes());
+    out.extend_from_slice(&modulatory_count.to_le_bytes());
     out.resize(FIXED_HEADER, 0);
     for (section, &offset) in sections.iter().zip(&offsets) {
         let mut tag = [0u8; TAG];
@@ -138,6 +145,7 @@ fn valid_tag(tag: &[u8]) -> bool {
 pub struct Container {
     neuron_count: u64,
     edge_count: u64,
+    modulatory_count: u64,
     id: Hash,
     sections: Vec<(String, Range<usize>)>,
     bytes: Vec<u8>,
@@ -167,7 +175,8 @@ impl Container {
         let neuron_count = read_u64(&bytes, 16);
         let edge_count = read_u64(&bytes, 24);
         let file_length = read_u64(&bytes, 32);
-        if bytes[40..FIXED_HEADER].iter().any(|&byte| byte != 0) {
+        let modulatory_count = read_u64(&bytes, 40);
+        if bytes[48..FIXED_HEADER].iter().any(|&byte| byte != 0) {
             return Err(corrupt("reserved header bytes are not zero"));
         }
 
@@ -236,6 +245,7 @@ impl Container {
         Ok(Self {
             neuron_count,
             edge_count,
+            modulatory_count,
             id,
             sections,
             bytes,
@@ -250,6 +260,11 @@ impl Container {
     /// The number of edges recorded in the header.
     pub fn edge_count(&self) -> u64 {
         self.edge_count
+    }
+
+    /// The number of modulatory edges recorded in the header.
+    pub fn modulatory_count(&self) -> u64 {
+        self.modulatory_count
     }
 
     /// The header hash, which identifies the whole file.
@@ -291,6 +306,7 @@ mod tests {
         encode(
             3,
             4,
+            5,
             &[
                 Section {
                     tag: "first",
@@ -320,6 +336,7 @@ mod tests {
         let container = decode(bytes.clone()).unwrap();
         assert_eq!(container.neuron_count(), 3);
         assert_eq!(container.edge_count(), 4);
+        assert_eq!(container.modulatory_count(), 5);
         assert_eq!(container.section("first"), Some(&[1, 2, 3, 4, 5][..]));
         assert_eq!(container.section("empty"), Some(&[][..]));
         assert_eq!(container.section("sixteen_byte_tag"), Some(&[9; 100][..]));
@@ -360,13 +377,13 @@ mod tests {
     #[test]
     fn reports_an_unknown_version_as_unsupported() {
         let mut bytes = example();
-        bytes[8] = 2;
+        bytes[8] = 1;
         assert!(matches!(decode(bytes), Err(DataError::Unsupported { .. })));
     }
 
     #[test]
     fn accepts_a_container_with_no_sections() {
-        let container = decode(encode(0, 0, &[])).unwrap();
+        let container = decode(encode(0, 0, 0, &[])).unwrap();
         assert_eq!(container.tags().count(), 0);
     }
 }

@@ -58,11 +58,12 @@ pub struct RemovedEdges {
 }
 
 /// What happened to the rows of the source edge table. `source` equals `kept` plus
-/// the sum of `removed`, in edges and in contacts.
+/// `modulatory` plus the sum of `removed`, in edges and in contacts.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EdgeAccount {
     pub source: Tally,
     pub removed: Vec<RemovedEdges>,
+    /// The fast edges: the graph the spiking model runs on.
     pub kept: Tally,
     /// The part of `kept` with a positive count.
     pub excitatory: Tally,
@@ -70,17 +71,22 @@ pub struct EdgeAccount {
     pub inhibitory: Tally,
     /// The largest number of contacts on one kept edge.
     pub max_contacts: u32,
+    /// The edges of modulatory neurons, kept as the file's second edge set.
+    pub modulatory: Tally,
 }
 
 /// The neurons that share a transmitter (or, for a published sign, a sign) and the
-/// sign they were given, with the edges leaving them.
+/// effect they were given, with the edges leaving them.
 ///
-/// The edges counted are those that pass every rule except the sign rule, so a
-/// group with sign `0` shows exactly what setting it to zero removed.
+/// The edges counted are those that pass every rule before the effect is looked
+/// at. A group with the effect `none` therefore shows exactly what that choice
+/// removed, and a `modulatory` group shows what went to the second edge set.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SignGroup {
     pub label: String,
     pub sign: i8,
+    /// `excitatory`, `inhibitory`, `modulatory` or `none`.
+    pub effect: String,
     pub neurons: u64,
     #[serde(flatten)]
     pub outgoing: Tally,
@@ -202,15 +208,23 @@ impl Manifest {
             grouped(self.edges.inhibitory.edges),
             grouped(u64::from(self.edges.max_contacts)),
         ));
+        if self.edges.modulatory.edges > 0 {
+            lines.push(format!(
+                "            {} more edges ({} contacts) kept apart as modulatory",
+                grouped(self.edges.modulatory.edges),
+                grouped(self.edges.modulatory.contacts),
+            ));
+        }
         lines.push("  signs     group, sign, neurons, outgoing edges".to_owned());
         for group in &self.sign_groups {
-            let sign = match group.sign {
-                0 => "0",
-                1.. => "+1",
+            let sign = match (group.sign, group.effect.as_str()) {
+                (_, "modulatory") => "mod",
+                (0, _) => "0",
+                (1.., _) => "+1",
                 _ => "-1",
             };
             lines.push(format!(
-                "            {:<14} {sign:>2} {:>9} {:>12}",
+                "            {:<14} {sign:>3} {:>9} {:>12}",
                 group.label,
                 grouped(group.neurons),
                 grouped(group.outgoing.edges)

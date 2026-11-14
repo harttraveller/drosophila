@@ -9,14 +9,14 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use arrow_array::{ArrayRef, BooleanArray, Int8Array, Int64Array, RecordBatch};
+use arrow_array::{ArrayRef, BooleanArray, Int8Array, Int64Array, RecordBatch, StringArray};
 
 use super::edges::EdgeCollector;
 use super::error::DataError;
 use super::file::{self, Parts};
 use super::malecns::edge_error;
 use super::manifest::{self, Manifest, NeuronAccount, SignGroup, Tally};
-use super::policy::{GraphPolicy, NeuronRule, SignRule};
+use super::policy::{Effect, GraphPolicy, NeuronRule, SignRule};
 use super::sources;
 use super::table::Table;
 use super::units;
@@ -45,7 +45,8 @@ const COLUMNS: [&str; 7] = [
 /// `dataset` names the release, for example `flywire-v783`. Neurons are stored in
 /// ascending identifier order, which for the published files is also the order of
 /// the neuron list, so row `i` here is index `i` in Shiu's code. The neuron table
-/// has `bodyId`, `Completed` and `sign` (`0` for a neuron with no outgoing edge).
+/// has `bodyId`, `Completed`, `sign` (`0` for a neuron with no outgoing edge) and
+/// `effect`. There are no modulatory edges.
 pub fn build_flywire(
     dataset: &str,
     sources: &FlyWireSources,
@@ -155,8 +156,9 @@ pub fn build_flywire(
     })?;
     let edge_error = |error| edge_error(path, &body_ids, &error);
     let raw = collector.finish().map_err(edge_error)?;
+    let effects: Vec<Effect> = signs.iter().map(|&sign| Effect::of_sign(sign)).collect();
     let signed = raw
-        .apply(policy, &signs, source, Vec::new())
+        .apply(policy, &effects, source, Vec::new())
         .map_err(edge_error)?;
     drop(raw);
 
@@ -169,10 +171,12 @@ pub fn build_flywire(
         .iter()
         .map(|&index| Some(listed[index as usize].1))
         .collect();
-    let columns: [(&str, ArrayRef); 3] = [
+    let effect_names: StringArray = effects.iter().map(|effect| Some(effect.name())).collect();
+    let columns: [(&str, ArrayRef); 4] = [
         ("bodyId", Arc::new(Int64Array::from(ids))),
         ("Completed", Arc::new(completed)),
         ("sign", Arc::new(Int8Array::from(signs.clone()))),
+        ("effect", Arc::new(effect_names)),
     ];
     let neurons =
         Table::new(RecordBatch::try_from_iter(columns).expect("neuron columns have equal lengths"));
@@ -184,6 +188,7 @@ pub fn build_flywire(
             let mut group = SignGroup {
                 label: label.to_owned(),
                 sign,
+                effect: Effect::of_sign(sign).name().to_owned(),
                 neurons: 0,
                 outgoing: Tally::default(),
             };
@@ -216,6 +221,7 @@ pub fn build_flywire(
         output,
         &Parts {
             graph: &signed.graph,
+            modulatory: &signed.modulatory,
             body_ids: &body_ids,
             neurons: &neurons,
             units: &unit_table,

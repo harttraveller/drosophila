@@ -14,15 +14,17 @@ from drosophila_verify.kinds import (
     ABSENT,
     ROLES,
     SIDES,
+    SIGN_OF_EFFECT,
     TRANSMITTERS,
     UNCLEAR,
     UNKNOWN_SIDE,
+    Effect,
     NeuronRule,
     Refused,
     Role,
     Side,
 )
-from drosophila_verify.policy import Policy, TransmitterSigns
+from drosophila_verify.policy import Policy
 from drosophila_verify.report import some
 
 ROLE_OF_SUPERCLASS: dict[str, Role] = {
@@ -55,10 +57,11 @@ RULE_COLUMN: dict[NeuronRule, str] = {
     "typed": "type",
 }
 
-ADDED_COLUMNS = ("side", "role", "transmitter", "sign")
+ADDED_COLUMNS = ("side", "role", "transmitter", "sign", "effect")
 
-# The order in which the manifest lists sign groups.
+# The order in which the manifest lists sign groups: by transmitter, then by effect.
 GROUP_LABELS: tuple[str, ...] = (*TRANSMITTERS, UNCLEAR, ABSENT)
+GROUP_EFFECTS: tuple[Effect, ...] = ("inhibitory", "none", "modulatory", "excitatory")
 
 
 @dataclass(frozen=True)
@@ -72,7 +75,9 @@ class Neurons:
     role: list[Role | None]
     cell_type: list[str | None]
     transmitter: list[str]
+    effect: list[Effect]
     sign: NDArray[np.int8]
+    """The sign that goes with each neuron's effect."""
 
 
 def derive_neurons(policy: Policy, annotations: Path, transmitters: Path) -> Neurons:
@@ -82,6 +87,9 @@ def derive_neurons(policy: Policy, annotations: Path, transmitters: Path) -> Neu
         raise Refused([f"a MaleCNS build cannot use the policy {policy.label()}"])
 
     table = arrow_io.read_feather(annotations)
+    taken = [name for name in ADDED_COLUMNS if name in table.names]
+    if taken:
+        raise Refused([f"the annotation table already has the columns {some(taken)}"])
     ids_column = table.frame(["bodyId"]).columns[0]
     if not isinstance(ids_column, NumberColumn) or ids_column.type != "int64":
         raise Refused([f"the annotation column bodyId is {ids_column.storage}, expected int64"])
@@ -105,6 +113,7 @@ def derive_neurons(policy: Policy, annotations: Path, transmitters: Path) -> Neu
 
     soma = carried.text("somaSide")
     root = carried.text("rootSide")
+    effect = [signs.of(name, nt) for name, nt in zip(cell_type, transmitter, strict=True)]
     return Neurons(
         body_ids=body_ids,
         source_rows=table.rows,
@@ -120,12 +129,13 @@ def derive_neurons(policy: Policy, annotations: Path, transmitters: Path) -> Neu
         ],
         cell_type=cell_type,
         transmitter=transmitter,
-        sign=_signs(signs, cell_type, transmitter),
+        effect=effect,
+        sign=np.array([SIGN_OF_EFFECT[name] for name in effect], dtype=np.int8),
     )
 
 
 def expected_table(neurons: Neurons) -> Frame:
-    """The neuron table: the carried columns, then the four added ones."""
+    """The neuron table: the carried columns, then the five added ones."""
     carried = neurons.carried
     return Frame(
         rows=carried.rows,
@@ -136,6 +146,7 @@ def expected_table(neurons: Neurons) -> Frame:
             text_column(neurons.role),
             text_column(neurons.transmitter),
             number_column("int8", neurons.sign),
+            text_column(neurons.effect),
         ),
     )
 
@@ -144,13 +155,17 @@ def derive_edges(policy: Policy, weights: Path, neurons: Neurons) -> Edges:
     """Step 4 of section 5: every weights row through the edge rules."""
     builder = EdgeBuilder(len(neurons.body_ids), policy.min_contacts, policy.self_connections)
     sign = neurons.sign.astype(np.int64)
+    slow = np.array([name == "modulatory" for name in neurons.effect], dtype=np.bool_)
     for pre, post, weight in arrow_io.feather_integers(
         weights, ["body_pre", "body_post", "weight"]
     ):
         source = lookup(neurons.body_ids, pre)
         target = lookup(neurons.body_ids, post)
-        row_sign = sign[np.maximum(source, 0)] if len(sign) else np.zeros_like(source)
-        builder.add(source, target, weight, row_sign)
+        if len(sign):
+            from_row = np.maximum(source, 0)
+            builder.add(source, target, weight, sign[from_row], slow[from_row])
+        else:
+            builder.add(source, target, weight, np.zeros_like(source))
 
     repeated = repeated_pairs(lambda: arrow_io.feather_integers(weights, ["body_pre", "body_post"]))
     edges = builder.finish()
@@ -160,16 +175,18 @@ def derive_edges(policy: Policy, weights: Path, neurons: Neurons) -> Edges:
 
 
 def sign_groups(neurons: Neurons, edges: Edges) -> Json:
-    """The sign groups of section 8: neurons by transmitter, then by ascending sign."""
+    """The sign groups of section 8: neurons by transmitter, then by effect."""
     transmitter = np.array(neurons.transmitter, dtype=np.str_)
+    effect = np.array(neurons.effect, dtype=np.str_)
     groups: list[Json] = []
     for label in GROUP_LABELS:
-        for sign in (-1, 0, 1):
-            members = (transmitter == label) & (neurons.sign == sign)
+        for name in GROUP_EFFECTS:
+            members = (transmitter == label) & (effect == name)
             if members.any():
                 groups.append({
                     "label": label,
-                    "sign": sign,
+                    "sign": SIGN_OF_EFFECT[name],
+                    "effect": name,
                     "neurons": int(members.sum()),
                     "edges": int(edges.out_edges[members].sum()),
                     "contacts": int(edges.out_contacts[members].sum()),
@@ -238,13 +255,6 @@ def _transmitters(body_ids: NDArray[np.int64], path: Path) -> list[str]:
         if name is not None:
             result[neuron] = name
     return result
-
-
-def _signs(
-    signs: TransmitterSigns, cell_type: list[str | None], transmitter: list[str]
-) -> NDArray[np.int8]:
-    pairs = zip(cell_type, transmitter, strict=True)
-    return np.array([signs.of(name, nt) for name, nt in pairs], dtype=np.int8)
 
 
 def _side(value: str | None) -> Side:

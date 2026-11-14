@@ -69,6 +69,15 @@ class GraphFile:
         """The number of synaptic contacts over all edges."""
 
     @property
+    def modulatory_edge_count(self) -> int:
+        """The number of modulatory edges: the connections of neurons whose effect
+        is slow, which the file keeps apart from the graph."""
+
+    @property
+    def modulatory_contact_count(self) -> int:
+        """The number of synaptic contacts over all modulatory edges."""
+
+    @property
     def manifest(self) -> str:
         """The manifest as JSON, exactly as stored in the file."""
 
@@ -97,3 +106,7 @@ class GraphFile:
 
     def out_edges(self, neuron: int) -> tuple[list[int], list[int]]:
         """The targets and signed contact counts of the edges leaving a neuron."""
+
+    def modulatory_out_edges(self, neuron: int) -> tuple[list[int], list[int]]:
+        """The targets and contact counts of the modulatory edges leaving a neuron.
+        The counts have no sign."""

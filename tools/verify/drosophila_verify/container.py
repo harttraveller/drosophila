@@ -8,15 +8,27 @@ import struct
 from dataclasses import dataclass
 
 MAGIC = b"DROSGRPH"
-VERSION = 1
+VERSION = 2
 HEADER_BYTES = 64
+RESERVED_START = 48
 ENTRY_BYTES = 64
 HASH_BYTES = 32
 TAG_BYTES = 16
 ALIGNMENT = 64
 
-# The sections of a version 1 file, in file order.
-SECTION_TAGS = ("row_ptr", "targets", "counts", "body_ids", "neurons", "units", "manifest")
+# The sections of a version 2 file, in file order.
+SECTION_TAGS = (
+    "row_ptr",
+    "targets",
+    "counts",
+    "mod_row_ptr",
+    "mod_targets",
+    "mod_counts",
+    "body_ids",
+    "neurons",
+    "units",
+    "manifest",
+)
 
 
 @dataclass(frozen=True)
@@ -42,7 +54,10 @@ class Container:
     data: bytes
     neurons: int
     edges: int
+    """`E`, the number of fast edges."""
     recorded_length: int
+    modulatory: int
+    """`M`, the number of modulatory edges."""
     reserved: bytes
     entries: tuple[Entry, ...]
 
@@ -69,7 +84,7 @@ def read_container(data: bytes) -> Container | str:
         return f"the file has {len(data)} bytes, fewer than a header"
     if data[:8] != MAGIC:
         return f"the magic is {data[:8]!r}, expected {MAGIC!r}"
-    version, count, neurons, edges, recorded = struct.unpack_from("<IIQQQ", data, 8)
+    version, count, neurons, edges, recorded, modulatory = struct.unpack_from("<IIQQQQ", data, 8)
     if version != VERSION:
         return f"unsupported format version {version}; this verifier knows version {VERSION}"
     table_end = HEADER_BYTES + ENTRY_BYTES * count
@@ -92,7 +107,8 @@ def read_container(data: bytes) -> Container | str:
         neurons=neurons,
         edges=edges,
         recorded_length=recorded,
-        reserved=data[40:HEADER_BYTES],
+        modulatory=modulatory,
+        reserved=data[RESERVED_START:HEADER_BYTES],
         entries=tuple(entries),
     )
 
@@ -100,7 +116,9 @@ def read_container(data: bytes) -> Container | str:
 def header_problems(box: Container) -> list[str]:
     problems: list[str] = []
     if any(box.reserved):
-        problems.append("the reserved header bytes 40 to 64 are not all zero")
+        problems.append(
+            f"the reserved header bytes {RESERVED_START} to {HEADER_BYTES} are not all zero"
+        )
     if box.recorded_length != len(box.data):
         problems.append(
             f"the header records a length of {box.recorded_length} bytes, "
@@ -161,7 +179,7 @@ def hash_problems(box: Container) -> list[str]:
 
 
 def section_problems(box: Container) -> list[str]:
-    """The seven sections in order, and array sections of the lengths N and E imply."""
+    """The ten sections in order, and array sections of the lengths N, E and M imply."""
     problems: list[str] = []
     tags = tuple(entry.tag() for entry in box.entries)
     if tags != SECTION_TAGS:
@@ -170,6 +188,9 @@ def section_problems(box: Container) -> list[str]:
         "row_ptr": 4 * (box.neurons + 1),
         "targets": 4 * box.edges,
         "counts": 2 * box.edges,
+        "mod_row_ptr": 4 * (box.neurons + 1),
+        "mod_targets": 4 * box.modulatory,
+        "mod_counts": 2 * box.modulatory,
         "body_ids": 8 * box.neurons,
     }
     for entry in box.entries:
@@ -177,7 +198,8 @@ def section_problems(box: Container) -> list[str]:
         if tag in expected and entry.length != expected[tag]:
             problems.append(
                 f"section {tag} has {entry.length} bytes, "
-                f"N = {box.neurons} and E = {box.edges} imply {expected[tag]}"
+                f"N = {box.neurons}, E = {box.edges} and M = {box.modulatory} "
+                f"imply {expected[tag]}"
             )
     return problems
 

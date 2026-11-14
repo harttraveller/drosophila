@@ -10,33 +10,60 @@ from drosophila_verify.kinds import (
     TRANSMITTERS,
     UNCLEAR,
     UNKNOWN,
+    Effect,
     NeuronRule,
 )
 
 PUBLISHED = "published"
 
-# What a sign policy gives a sign to: the seven transmitters, then `unknown`.
+# The fields of a policy, and of a transmitter sign policy, in the manifest's order.
+POLICY_FIELDS = ("neurons", "min_contacts", "self_connections", "sign")
+
+# What a sign policy gives an effect to: the seven transmitters, then `unknown`.
 SIGN_KEYS: tuple[str, ...] = (*TRANSMITTERS, UNKNOWN)
+SIGN_FIELDS = ("name", *SIGN_KEYS, "by_type")
+
+# The JSON value that stands for each effect in a sign policy.
+MODULATORY_VALUE = "modulatory"
+EFFECT_OF_INTEGER: dict[int, Effect] = {1: "excitatory", -1: "inhibitory", 0: "none"}
 
 # The two built-in sign policies, in the order of `SIGN_KEYS`.
-BUILT_IN: dict[str, tuple[int, ...]] = {
-    "shiu": (1, -1, -1, 1, 1, 1, 1, 1),
-    "cautious": (1, -1, -1, -1, 0, 0, 0, 0),
+BUILT_IN: dict[str, tuple[Effect, ...]] = {
+    "shiu": (
+        "excitatory",
+        "inhibitory",
+        "inhibitory",
+        "excitatory",
+        "excitatory",
+        "excitatory",
+        "excitatory",
+        "excitatory",
+    ),
+    "cautious": (
+        "excitatory",
+        "inhibitory",
+        "inhibitory",
+        "inhibitory",
+        "modulatory",
+        "modulatory",
+        "modulatory",
+        "none",
+    ),
 }
 
 
 @dataclass(frozen=True)
 class TransmitterSigns:
     name: str
-    signs: dict[str, int]
-    """A sign for each of `SIGN_KEYS`."""
-    by_type: dict[str, int]
+    effects: dict[str, Effect]
+    """An effect for each of `SIGN_KEYS`."""
+    by_type: dict[str, Effect]
 
-    def of(self, cell_type: str | None, transmitter: str) -> int:
-        """The sign of a neuron with this cell type and transmitter."""
+    def of(self, cell_type: str | None, transmitter: str) -> Effect:
+        """The effect of a neuron with this cell type and transmitter."""
         if cell_type is not None and cell_type in self.by_type:
             return self.by_type[cell_type]
-        return self.signs[UNKNOWN if transmitter in {UNCLEAR, ABSENT} else transmitter]
+        return self.effects[UNKNOWN if transmitter in {UNCLEAR, ABSENT} else transmitter]
 
 
 @dataclass(frozen=True)
@@ -56,9 +83,7 @@ class Policy:
 
 def parse_policy(value: Json) -> Policy:
     fields = jsonshape.obj(value, "policy")
-    jsonshape.require_keys(
-        fields, ("neurons", "min_contacts", "self_connections", "sign"), "policy"
-    )
+    jsonshape.require_keys(fields, POLICY_FIELDS, "policy")
     min_contacts = jsonshape.integer(fields["min_contacts"], "policy.min_contacts")
     if min_contacts < 1:
         raise Malformed(f"policy.min_contacts is {min_contacts}, it must be 1 or more")
@@ -71,17 +96,38 @@ def parse_policy(value: Json) -> Policy:
 
 
 def built_in_problems(policy: Policy) -> list[str]:
-    """A policy that carries a built-in name must have that policy's signs."""
+    """A policy that carries a built-in name must have that policy's effects."""
     sign = policy.sign
     if sign is None or sign.name not in BUILT_IN:
         return []
     expected = dict(zip(SIGN_KEYS, BUILT_IN[sign.name], strict=True))
     return [
-        f"the sign policy is named {sign.name} but gives {key} the sign {sign.signs[key]}, "
-        f"the built-in policy gives {expected[key]}"
+        f"the sign policy is named {sign.name} but makes {key} {sign.effects[key]}, "
+        f"the built-in policy makes it {expected[key]}"
         for key in SIGN_KEYS
-        if sign.signs[key] != expected[key]
+        if sign.effects[key] != expected[key]
     ]
+
+
+def order_problems(value: Json) -> list[str]:
+    """The fields of a stored policy are in the manifest's order, and `by_type` is sorted.
+
+    The identity is a hash of the policy as stored, so the order is part of it.
+    """
+    fields = jsonshape.obj(value, "policy")
+    problems: list[str] = []
+    if tuple(fields) != POLICY_FIELDS:
+        problems.append(f"policy has its fields in the order {list(fields)}")
+    sign = fields.get("sign")
+    if not isinstance(sign, dict):
+        return problems
+    transmitter = jsonshape.obj(sign.get("transmitter"), "policy.sign.transmitter")
+    if tuple(transmitter) != SIGN_FIELDS:
+        problems.append(f"policy.sign.transmitter has its fields in the order {list(transmitter)}")
+    cell_types = list(jsonshape.obj(transmitter.get("by_type"), "policy.sign.transmitter.by_type"))
+    if cell_types != sorted(cell_types, key=lambda name: name.encode("utf-8")):
+        problems.append("policy.sign.transmitter.by_type is not sorted by cell type")
+    return problems
 
 
 def _neuron_rule(name: str) -> NeuronRule:
@@ -98,20 +144,24 @@ def _sign(value: Json) -> TransmitterSigns | None:
     jsonshape.require_keys(outer, ("transmitter",), "policy.sign")
     where = "policy.sign.transmitter"
     fields = jsonshape.obj(outer["transmitter"], where)
-    jsonshape.require_keys(fields, ("name", *SIGN_KEYS, "by_type"), where)
+    jsonshape.require_keys(fields, SIGN_FIELDS, where)
     by_type = jsonshape.obj(fields["by_type"], f"{where}.by_type")
     return TransmitterSigns(
         name=jsonshape.text(fields["name"], f"{where}.name"),
-        signs={key: _one_sign(fields[key], f"{where}.{key}") for key in SIGN_KEYS},
+        effects={key: _effect(fields[key], f"{where}.{key}") for key in SIGN_KEYS},
         by_type={
-            cell_type: _one_sign(sign, f"{where}.by_type[{cell_type!r}]")
-            for cell_type, sign in by_type.items()
+            cell_type: _effect(effect, f"{where}.by_type[{cell_type!r}]")
+            for cell_type, effect in by_type.items()
         },
     )
 
 
-def _one_sign(value: Json, where: str) -> int:
-    sign = jsonshape.integer(value, where)
-    if sign not in {-1, 0, 1}:
-        raise Malformed(f"{where} is {sign}, a sign is -1, 0 or 1")
-    return sign
+def _effect(value: Json, where: str) -> Effect:
+    """One of the four JSON values an effect is written as: 1, -1, 0 or `"modulatory"`."""
+    if value == MODULATORY_VALUE:
+        return "modulatory"
+    if isinstance(value, bool) or not isinstance(value, int) or value not in EFFECT_OF_INTEGER:
+        raise Malformed(
+            f'{where} is {jsonshape.compact(value)}, an effect is 1, -1, 0 or "modulatory"'
+        )
+    return EFFECT_OF_INTEGER[value]

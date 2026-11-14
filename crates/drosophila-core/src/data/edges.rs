@@ -4,7 +4,7 @@
 use crate::kernel::Graph;
 
 use super::manifest::{EdgeAccount, RemovedEdges, Tally};
-use super::policy::GraphPolicy;
+use super::policy::{Effect, GraphPolicy};
 
 /// Edges between kept neurons as they arrive from a source table, in any order.
 pub(crate) struct EdgeCollector {
@@ -113,9 +113,13 @@ impl EdgeCollector {
 
 /// What applying the policy produced.
 pub(crate) struct Signed {
+    /// The fast edges, signed.
     pub(crate) graph: Graph,
+    /// The edges of modulatory neurons. Every count is positive.
+    pub(crate) modulatory: Graph,
     pub(crate) account: EdgeAccount,
-    /// Per source neuron: its edges that passed every rule except the sign rule.
+    /// Per source neuron: its edges that passed every rule before the effect is
+    /// looked at.
     pub(crate) outgoing: Vec<Tally>,
 }
 
@@ -129,26 +133,28 @@ impl RawEdges {
     }
 
     /// Applies the policy's edge rules in a fixed order (self-connections, minimum
-    /// contacts, zero sign) and signs what is left.
+    /// contacts, no effect), then signs the edges of fast neurons and sets the edges
+    /// of modulatory neurons aside as the second edge set.
     ///
-    /// `sign` holds one value per neuron: the sign of every edge leaving it.
+    /// `effect` holds one value per neuron and decides every edge leaving it.
     /// `source` and `removed_before` describe the source table and what the caller
     /// already left out, so the account covers every row of that table.
     pub(crate) fn apply(
         &self,
         policy: &GraphPolicy,
-        sign: &[i8],
+        effect: &[Effect],
         source: Tally,
         removed_before: Vec<RemovedEdges>,
     ) -> Result<Signed, EdgeError> {
         let neurons = self.row_ptr.len() - 1;
-        debug_assert_eq!(sign.len(), neurons);
+        debug_assert_eq!(effect.len(), neurons);
 
         let mut self_connections = Tally::default();
         let mut below_minimum = Tally::default();
         let mut zero_sign = Tally::default();
         let mut excitatory = Tally::default();
         let mut inhibitory = Tally::default();
+        let mut modulatory = Tally::default();
         let mut max_contacts = 0u32;
         let mut outgoing = vec![Tally::default(); neurons];
 
@@ -156,6 +162,10 @@ impl RawEdges {
         let mut targets = Vec::new();
         let mut counts: Vec<i16> = Vec::new();
         row_ptr.push(0u32);
+        let mut slow_row_ptr = Vec::with_capacity(neurons + 1);
+        let mut slow_targets = Vec::new();
+        let mut slow_counts: Vec<i16> = Vec::new();
+        slow_row_ptr.push(0u32);
         for neuron in 0..neurons {
             let range = self.row_ptr[neuron] as usize..self.row_ptr[neuron + 1] as usize;
             for edge in range {
@@ -175,16 +185,22 @@ impl RawEdges {
                     target,
                     contacts,
                 })?;
-                match sign[neuron] {
-                    0 => {
+                match effect[neuron] {
+                    Effect::None => {
                         zero_sign.add(contacts);
                         continue;
                     }
-                    1.. => {
+                    Effect::Modulatory => {
+                        modulatory.add(contacts);
+                        slow_targets.push(target);
+                        slow_counts.push(magnitude);
+                        continue;
+                    }
+                    Effect::Excitatory => {
                         excitatory.add(contacts);
                         counts.push(magnitude);
                     }
-                    _ => {
+                    Effect::Inhibitory => {
                         inhibitory.add(contacts);
                         counts.push(-magnitude);
                     }
@@ -194,6 +210,7 @@ impl RawEdges {
             }
             // `finish` already refused more edges than fit 32 bits.
             row_ptr.push(targets.len() as u32);
+            slow_row_ptr.push(slow_targets.len() as u32);
         }
 
         let kept = Tally {
@@ -218,11 +235,13 @@ impl RawEdges {
             excitatory,
             inhibitory,
             max_contacts,
+            modulatory,
         };
-        let graph = Graph::from_parts(row_ptr, targets, counts)
-            .expect("rows built from sorted, deduplicated, non-zero edges are a valid graph");
+        const VALID: &str =
+            "rows built from sorted, deduplicated, non-zero edges are a valid graph";
         Ok(Signed {
-            graph,
+            graph: Graph::from_parts(row_ptr, targets, counts).expect(VALID),
+            modulatory: Graph::from_parts(slow_row_ptr, slow_targets, slow_counts).expect(VALID),
             account,
             outgoing,
         })
@@ -233,14 +252,19 @@ impl RawEdges {
 pub(crate) fn balanced(account: &EdgeAccount) -> bool {
     let removed_edges: u64 = account.removed.iter().map(|r| r.tally.edges).sum();
     let removed_contacts: u64 = account.removed.iter().map(|r| r.tally.contacts).sum();
-    account.source.edges == account.kept.edges + removed_edges
-        && account.source.contacts == account.kept.contacts + removed_contacts
+    let fast = account.kept;
+    let slow = account.modulatory;
+    account.source.edges == fast.edges + slow.edges + removed_edges
+        && account.source.contacts == fast.contacts + slow.contacts + removed_contacts
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::data::policy::Effect::{Excitatory as E, Inhibitory as I, Modulatory as M};
     use crate::data::policy::{SignPolicy, SignRule};
+
+    const NONE: Effect = Effect::None;
 
     fn collect(edges: &[(u32, u32, u32)]) -> Result<RawEdges, EdgeError> {
         let mut collector = EdgeCollector::new(4);
@@ -299,7 +323,7 @@ mod tests {
     fn keeps_everything_under_the_default_policy() {
         let raw = collect(&EDGES).unwrap();
         let signed = raw
-            .apply(&policy(1, true), &[1, -1, 1, -1], raw.tally(), Vec::new())
+            .apply(&policy(1, true), &[E, I, E, I], raw.tally(), Vec::new())
             .unwrap();
         assert_eq!(signed.graph.row_ptr(), [0, 3, 4, 6, 7]);
         assert_eq!(signed.graph.targets(), [0, 1, 2, 0, 0, 3, 3]);
@@ -310,6 +334,44 @@ mod tests {
         assert_eq!(signed.account.inhibitory.contacts, 16);
         assert!(balanced(&signed.account));
         assert!(signed.account.removed.iter().all(|r| r.tally.edges == 0));
+        assert_eq!(signed.modulatory.row_ptr(), [0, 0, 0, 0, 0]);
+        assert_eq!(signed.account.modulatory, Tally::default());
+    }
+
+    #[test]
+    fn sets_the_edges_of_modulatory_neurons_aside() {
+        let raw = collect(&EDGES).unwrap();
+        // Neurons 0 and 3 are modulatory. Neuron 3's only edge is a self-connection,
+        // and neuron 0 has one edge under 2 contacts: both rules come first.
+        let signed = raw
+            .apply(&policy(2, false), &[M, I, E, M], raw.tally(), Vec::new())
+            .unwrap();
+        assert_eq!(signed.graph.row_ptr(), [0, 0, 1, 2, 2]);
+        assert_eq!(signed.graph.targets(), [0, 0]);
+        assert_eq!(signed.graph.counts(), [-7, 4]);
+        assert_eq!(signed.modulatory.row_ptr(), [0, 2, 2, 2, 2]);
+        assert_eq!(signed.modulatory.targets(), [1, 2]);
+        assert_eq!(signed.modulatory.counts(), [2, 5]);
+        let tally = |edges, contacts| Tally { edges, contacts };
+        assert_eq!(signed.account.kept, tally(2, 11));
+        assert_eq!(signed.account.modulatory, tally(2, 7));
+        assert_eq!(signed.account.max_contacts, 7);
+        let removed: Vec<(&str, u64, u64)> = signed
+            .account
+            .removed
+            .iter()
+            .map(|r| (r.rule.as_str(), r.tally.edges, r.tally.contacts))
+            .collect();
+        assert_eq!(
+            removed,
+            [
+                ("self_connection", 2, 10),
+                ("below_min_contacts", 1, 1),
+                ("zero_sign", 0, 0)
+            ]
+        );
+        assert!(balanced(&signed.account));
+        assert_eq!(signed.outgoing[0], tally(2, 7));
     }
 
     #[test]
@@ -317,7 +379,7 @@ mod tests {
         let raw = collect(&EDGES).unwrap();
         // Neuron 2 has sign 0. Self-connections go first, then edges under 2 contacts.
         let signed = raw
-            .apply(&policy(2, false), &[1, -1, 0, 1], raw.tally(), Vec::new())
+            .apply(&policy(2, false), &[E, I, NONE, E], raw.tally(), Vec::new())
             .unwrap();
         let removed: Vec<(&str, u64, u64)> = signed
             .account
@@ -351,7 +413,7 @@ mod tests {
     #[test]
     fn refuses_a_count_that_does_not_fit_16_bits() {
         let raw = collect(&[(0, 1, 32_767), (1, 0, 32_768)]).unwrap();
-        let result = raw.apply(&policy(1, true), &[1, 1, 1, 1], raw.tally(), Vec::new());
+        let result = raw.apply(&policy(1, true), &[E, M, E, E], raw.tally(), Vec::new());
         assert_eq!(
             result.err(),
             Some(EdgeError::CountTooLarge {
@@ -370,7 +432,7 @@ mod tests {
             ..GraphPolicy::flywire()
         };
         let signed = raw
-            .apply(&policy, &[-1, 0, 0, 0], raw.tally(), Vec::new())
+            .apply(&policy, &[I, NONE, NONE, NONE], raw.tally(), Vec::new())
             .unwrap();
         assert_eq!(signed.graph.counts(), [-3]);
     }

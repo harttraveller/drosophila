@@ -22,7 +22,7 @@ use super::file::{self, Parts};
 use super::manifest::{
     self, Manifest, NeuronAccount, RemovedEdges, RemovedNeurons, SignGroup, Tally,
 };
-use super::policy::{GraphPolicy, NeuronRule, SignRule, Transmitter};
+use super::policy::{Effect, GraphPolicy, NeuronRule, SignRule, Transmitter};
 use super::sources::{self, IdLookup};
 use super::table::Table;
 use super::units;
@@ -39,13 +39,13 @@ pub struct MaleCnsSources {
 }
 
 /// Columns the build adds to the annotation table.
-const ADDED: [&str; 4] = ["side", "role", "transmitter", "sign"];
+const ADDED: [&str; 5] = ["side", "role", "transmitter", "sign", "effect"];
 
 /// Builds the graph file for a MaleCNS release and returns its manifest.
 ///
 /// `dataset` names the release, for example `malecns-v1.0`. The neuron table is the
 /// annotation table restricted to the kept neurons, in ascending `bodyId` order,
-/// with four columns added: `side`, `role`, `transmitter` and `sign`.
+/// with five columns added: `side`, `role`, `transmitter`, `sign` and `effect`.
 pub fn build_malecns(
     dataset: &str,
     sources: &MaleCnsSources,
@@ -85,18 +85,18 @@ pub fn build_malecns(
         .keys()
         .map(|name| (name.as_str(), 0))
         .collect();
-    let signs: Vec<i8> = (0..ids.len())
+    let effects: Vec<Effect> = (0..ids.len())
         .map(|row| {
             let by_type = kinds
                 .is_valid(row)
                 .then(|| sign_policy.by_type.get_key_value(kinds.value(row)))
                 .flatten();
             match by_type {
-                Some((name, &sign)) => {
+                Some((name, &effect)) => {
                     *overridden.entry(name.as_str()).or_default() += 1;
-                    sign
+                    effect
                 }
-                None => sign_policy.sign(transmitters[row]),
+                None => sign_policy.effect(transmitters[row]),
             }
         })
         .collect();
@@ -143,7 +143,7 @@ pub fn build_malecns(
         tally: dropped,
     }];
     let signed = raw
-        .apply(policy, &signs, source, removed)
+        .apply(policy, &effects, source, removed)
         .map_err(edge_error)?;
     drop(raw);
 
@@ -161,11 +161,14 @@ pub fn build_malecns(
         .iter()
         .map(|transmitter| Some(transmitter.name()))
         .collect();
-    let added: [ArrayRef; 4] = [
+    let signs: Int8Array = effects.iter().map(|effect| Some(effect.sign())).collect();
+    let effect_names: StringArray = effects.iter().map(|effect| Some(effect.name())).collect();
+    let added: [ArrayRef; 5] = [
         Arc::new(side),
         Arc::new(role),
         Arc::new(transmitter),
-        Arc::new(Int8Array::from(signs.clone())),
+        Arc::new(signs),
+        Arc::new(effect_names),
     ];
     let schema = annotations.schema();
     let mut fields: Vec<Field> = schema.fields().iter().map(|f| f.as_ref().clone()).collect();
@@ -185,22 +188,23 @@ pub fn build_malecns(
     let neurons = Table::new(neurons);
     let (unit_table, roles) = units::build(&neurons)?;
 
-    let mut groups: BTreeMap<(usize, i8), (u64, Tally)> = BTreeMap::new();
+    let mut groups: BTreeMap<(usize, Effect), (u64, Tally)> = BTreeMap::new();
     for (row, &transmitter) in transmitters.iter().enumerate() {
         let order = Transmitter::ALL
             .iter()
             .position(|&other| other == transmitter)
             .expect("every transmitter is listed");
-        let (count, tally) = groups.entry((order, signs[row])).or_default();
+        let (count, tally) = groups.entry((order, effects[row])).or_default();
         *count += 1;
         tally.edges += signed.outgoing[row].edges;
         tally.contacts += signed.outgoing[row].contacts;
     }
     let sign_groups = groups
         .into_iter()
-        .map(|((order, sign), (neurons, outgoing))| SignGroup {
+        .map(|((order, effect), (neurons, outgoing))| SignGroup {
             label: Transmitter::ALL[order].name().to_owned(),
-            sign,
+            sign: effect.sign(),
+            effect: effect.name().to_owned(),
             neurons,
             outgoing,
         })
@@ -222,6 +226,7 @@ pub fn build_malecns(
         output,
         &Parts {
             graph: &signed.graph,
+            modulatory: &signed.modulatory,
             body_ids: &body_ids,
             neurons: &neurons,
             units: &unit_table,

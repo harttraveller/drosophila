@@ -25,6 +25,6 @@ pub use manifest::{
     EdgeAccount, Manifest, NeuronAccount, RemovedEdges, RemovedNeurons, RoleAccount, SignGroup,
     SourceFile, Tally,
 };
-pub use policy::{GraphPolicy, NeuronRule, SignPolicy, SignRule, Transmitter};
+pub use policy::{Effect, GraphPolicy, NeuronRule, SignPolicy, SignRule, Transmitter};
 pub use table::{Selector, Table};
 pub use units::{SUMMARISED, role_of, side_of};

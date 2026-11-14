@@ -29,24 +29,59 @@ class Tally:
 
 
 @dataclass(frozen=True)
-class Edges:
-    """The graph the sources and the policy give, and what the rules removed."""
+class EdgeSet[Count: (np.int16, np.uint16)]:
+    """One edge set in the form the file stores it: edges grouped by source neuron."""
 
     row_ptr: NDArray[np.uint32]
     targets: NDArray[np.uint32]
-    counts: NDArray[np.int16]
+    counts: NDArray[Count]
+
+
+@dataclass(frozen=True)
+class Edges:
+    """The two edge sets the sources and the policy give, and what the rules removed."""
+
+    fast: EdgeSet[np.int16]
+    modulatory: EdgeSet[np.uint16]
     source: Tally
     removed: dict[EdgeRule, Tally]
     out_edges: NDArray[np.int64]
-    """Per neuron, the edges leaving it that pass every rule except `zero_sign`."""
+    """Per neuron, the edges leaving it that pass rules 1 to 3, whatever set they go to."""
     out_contacts: NDArray[np.int64]
     violations: list[str]
     """Reasons for which the builder must have refused these sources."""
 
 
 @dataclass
+class _Collected:
+    """The edges of one set, as they come out of the rules: in source order, not sorted."""
+
+    sources: list[NDArray[np.uint32]] = field(default_factory=list[NDArray[np.uint32]])
+    targets: list[NDArray[np.uint32]] = field(default_factory=list[NDArray[np.uint32]])
+    counts: list[NDArray[np.int64]] = field(default_factory=list[NDArray[np.int64]])
+
+    def add(
+        self, source: NDArray[np.int64], target: NDArray[np.int64], counts: NDArray[np.int64]
+    ) -> None:
+        self.sources.append(source.astype(np.uint32))
+        self.targets.append(target.astype(np.uint32))
+        self.counts.append(counts)
+
+
+@dataclass(frozen=True)
+class _Sorted:
+    """One edge set sorted by source and target, with what each neuron sends through it."""
+
+    row_ptr: NDArray[np.uint32]
+    targets: NDArray[np.uint32]
+    counts: NDArray[np.int64]
+    out_edges: NDArray[np.int64]
+    out_contacts: NDArray[np.int64]
+
+
+@dataclass
 class EdgeBuilder:
-    """Applies the edge rules in order and collects the edges that survive."""
+    """Applies the edge rules in order and collects the edges that survive, set by set."""
 
     neurons: int
     min_contacts: int
@@ -55,9 +90,8 @@ class EdgeBuilder:
     removed: dict[EdgeRule, Tally] = field(
         default_factory=lambda: {rule: Tally() for rule in EDGE_RULES}
     )
-    _sources: list[NDArray[np.uint32]] = field(default_factory=list[NDArray[np.uint32]])
-    _targets: list[NDArray[np.uint32]] = field(default_factory=list[NDArray[np.uint32]])
-    _counts: list[NDArray[np.int64]] = field(default_factory=list[NDArray[np.int64]])
+    _fast: _Collected = field(default_factory=_Collected)
+    _modulatory: _Collected = field(default_factory=_Collected)
     _zero_sources: list[NDArray[np.int64]] = field(default_factory=list[NDArray[np.int64]])
     _zero_contacts: list[NDArray[np.int64]] = field(default_factory=list[NDArray[np.int64]])
     _without_contact: int = 0
@@ -71,13 +105,18 @@ class EdgeBuilder:
         target: NDArray[np.int64],
         contacts: NDArray[np.int64],
         sign: NDArray[np.int64],
+        slow: NDArray[np.bool_] | None = None,
     ) -> None:
         """Add source rows.
 
         `source` and `target` are graph rows, or -1 for a neuron that is not kept.
-        `sign` is the sign of each row's source neuron; it is read only for rows
-        whose endpoints are both kept.
+        `sign` is the sign of each row's source neuron and `slow` says whether that
+        neuron is modulatory; without `slow` none is. Both are read only for rows
+        whose endpoints are both kept. A row whose source neuron is neither slow
+        nor has a sign is one of a neuron with the effect `none`.
         """
+        if slow is None:
+            slow = np.zeros(len(contacts), dtype=np.bool_)
         self.source.add(contacts)
         self._without_contact += int((contacts < 1).sum())
         left = np.ones(len(contacts), dtype=np.bool_)
@@ -96,18 +135,19 @@ class EdgeBuilder:
         left &= ~weak
         self._too_many += int((left & (contacts > MAX_CONTACTS)).sum())
 
-        silent = left & (sign == 0)
+        silent = left & ~slow & (sign == 0)
         self.removed["zero_sign"].add(contacts[silent])
         self._zero_sources.append(source[silent])
         self._zero_contacts.append(contacts[silent])
         left &= ~silent
 
-        self._sources.append(source[left].astype(np.uint32))
-        self._targets.append(target[left].astype(np.uint32))
-        self._counts.append(contacts[left] * sign[left])
+        fast = left & ~slow
+        self._fast.add(source[fast], target[fast], contacts[fast] * sign[fast])
+        modulatory = left & slow
+        self._modulatory.add(source[modulatory], target[modulatory], contacts[modulatory])
 
     def finish(self) -> Edges:
-        """Sort the kept edges by source and target and build the graph arrays."""
+        """Sort the kept edges of each set by source and target and build its arrays."""
         violations: list[str] = []
         if self._without_contact:
             violations.append(f"{self._without_contact} rows have fewer than 1 contact")
@@ -115,31 +155,10 @@ class EdgeBuilder:
             violations.append(
                 f"{self._too_many} edges pass rules 1 to 3 with more than {MAX_CONTACTS} contacts"
             )
-        # Each list is emptied as soon as it is joined, to hold the edges once.
-        sources = np.concatenate([np.zeros(0, dtype=np.uint32), *self._sources])
-        self._sources.clear()
-        targets = np.concatenate([np.zeros(0, dtype=np.uint32), *self._targets])
-        self._targets.clear()
-        counts = np.concatenate([np.zeros(0, dtype=np.int64), *self._counts])
-        self._counts.clear()
-
-        degree = np.bincount(sources, minlength=self.neurons).astype(np.int64)
-        keys = sources.astype(np.int64) * self.neurons + targets
-        del sources
-        order = np.argsort(keys, kind="stable")
-        keys = keys[order]
-        targets = targets[order]
-        counts = counts[order]
-        repeated = np.flatnonzero(keys[1:] == keys[:-1])
-        if len(repeated):
-            violations.append(f"{len(repeated)} kept ordered pairs are listed more than once")
-        if len(keys) >= PACKABLE:
-            violations.append(f"{len(keys)} kept edges do not fit a 32-bit row pointer")
-
-        row_ptr = np.concatenate([np.zeros(1, dtype=np.int64), np.cumsum(degree)])
-        running = np.concatenate([np.zeros(1, dtype=np.int64), np.cumsum(np.abs(counts))])
-        out_edges = degree
-        out_contacts = running[row_ptr[1:]] - running[row_ptr[:-1]]
+        fast = self._sorted(self._fast, "fast", violations)
+        modulatory = self._sorted(self._modulatory, "modulatory", violations)
+        out_edges = fast.out_edges + modulatory.out_edges
+        out_contacts = fast.out_contacts + modulatory.out_contacts
 
         zero_sources = np.concatenate([np.zeros(0, dtype=np.int64), *self._zero_sources])
         zero_contacts = np.concatenate([np.zeros(0, dtype=np.int64), *self._zero_contacts])
@@ -150,14 +169,49 @@ class EdgeBuilder:
             out_contacts = out_contacts + summed.astype(np.int64)
 
         return Edges(
-            row_ptr=row_ptr.astype(np.uint32),
-            targets=targets,
-            counts=counts.astype(np.int16),
+            fast=EdgeSet(fast.row_ptr, fast.targets, fast.counts.astype(np.int16)),
+            modulatory=EdgeSet(
+                modulatory.row_ptr, modulatory.targets, modulatory.counts.astype(np.uint16)
+            ),
             source=self.source,
             removed=self.removed,
             out_edges=out_edges,
             out_contacts=out_contacts,
             violations=violations,
+        )
+
+    def _sorted(self, collected: _Collected, name: str, violations: list[str]) -> _Sorted:
+        # Each list is emptied as soon as it is joined, to hold the edges once.
+        sources = np.concatenate([np.zeros(0, dtype=np.uint32), *collected.sources])
+        collected.sources.clear()
+        targets = np.concatenate([np.zeros(0, dtype=np.uint32), *collected.targets])
+        collected.targets.clear()
+        counts = np.concatenate([np.zeros(0, dtype=np.int64), *collected.counts])
+        collected.counts.clear()
+
+        degree = np.bincount(sources, minlength=self.neurons).astype(np.int64)
+        keys = sources.astype(np.int64) * self.neurons + targets
+        del sources
+        order = np.argsort(keys, kind="stable")
+        keys = keys[order]
+        targets = targets[order]
+        counts = counts[order]
+        repeated = np.flatnonzero(keys[1:] == keys[:-1])
+        if len(repeated):
+            violations.append(
+                f"{len(repeated)} kept ordered pairs are listed more than once ({name} edges)"
+            )
+        if len(keys) >= PACKABLE:
+            violations.append(f"{len(keys)} {name} edges do not fit a 32-bit row pointer")
+
+        row_ptr = np.concatenate([np.zeros(1, dtype=np.int64), np.cumsum(degree)])
+        running = np.concatenate([np.zeros(1, dtype=np.int64), np.cumsum(np.abs(counts))])
+        return _Sorted(
+            row_ptr=row_ptr.astype(np.uint32),
+            targets=targets,
+            counts=counts,
+            out_edges=degree,
+            out_contacts=running[row_ptr[1:]] - running[row_ptr[:-1]],
         )
 
 

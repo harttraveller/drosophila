@@ -8,11 +8,24 @@ use std::path::Path;
 use drosophila_core::data::container::{self, Container, Section};
 use drosophila_core::data::{DataError, GraphFile, GraphPolicy, SignPolicy, build_malecns};
 
-const TAGS: [&str; 7] = [
-    "row_ptr", "targets", "counts", "body_ids", "neurons", "units", "manifest",
+const TAGS: [&str; 10] = [
+    "row_ptr",
+    "targets",
+    "counts",
+    "mod_row_ptr",
+    "mod_targets",
+    "mod_counts",
+    "body_ids",
+    "neurons",
+    "units",
+    "manifest",
 ];
 
 fn built(directory: &Path, name: &str, bodies: &[common::Body]) -> Vec<u8> {
+    built_with(directory, name, bodies, SignPolicy::shiu())
+}
+
+fn built_with(directory: &Path, name: &str, bodies: &[common::Body], sign: SignPolicy) -> Vec<u8> {
     let sources = directory.join(name);
     std::fs::create_dir(&sources).unwrap();
     let sources = common::write_malecns(
@@ -22,7 +35,7 @@ fn built(directory: &Path, name: &str, bodies: &[common::Body]) -> Vec<u8> {
         &common::weights(),
     );
     let output = directory.join(format!("{name}.graph"));
-    let policy = GraphPolicy::malecns(SignPolicy::shiu());
+    let policy = GraphPolicy::malecns(sign);
     build_malecns("test-v1", &sources, &policy, &output).unwrap();
     std::fs::read(output).unwrap()
 }
@@ -44,35 +57,136 @@ fn sections(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
 }
 
 /// Reassembles sections into a container whose hashes are all valid.
-fn reassemble(neurons: u64, edges: u64, sections: &[(String, Vec<u8>)]) -> Vec<u8> {
+fn reassemble(
+    neurons: u64,
+    edges: u64,
+    modulatory: u64,
+    sections: &[(String, Vec<u8>)],
+) -> Vec<u8> {
     let sections: Vec<Section<'_>> = sections
         .iter()
         .map(|(tag, bytes)| Section { tag, bytes })
         .collect();
-    container::encode(neurons, edges, &sections)
+    container::encode(neurons, edges, modulatory, &sections)
 }
 
 /// Opens a copy of a valid file with one section edited and every hash recomputed,
-/// and returns the error message.
-fn refused(bytes: &[u8], tag: &str, edit: impl FnOnce(&mut Vec<u8>)) -> String {
+/// and returns the error message. The file has `edges` fast edges and `modulatory`
+/// modulatory ones.
+fn refused_with(
+    bytes: &[u8],
+    (edges, modulatory): (u64, u64),
+    tag: &str,
+    edit: impl FnOnce(&mut Vec<u8>),
+) -> String {
     let mut parts = sections(bytes);
     let part = parts.iter_mut().find(|(name, _)| name == tag).unwrap();
     edit(&mut part.1);
-    let error = open(reassemble(7, 10, &parts)).unwrap_err();
+    let error = open(reassemble(7, edges, modulatory, &parts)).unwrap_err();
     assert!(matches!(error, DataError::Corrupt { .. }), "{error}");
     error.to_string()
 }
 
+/// As [`refused_with`], for the standard file: ten fast edges and no modulatory ones.
+fn refused(bytes: &[u8], tag: &str, edit: impl FnOnce(&mut Vec<u8>)) -> String {
+    refused_with(bytes, (10, 0), tag, edit)
+}
+
 #[test]
-fn a_built_file_has_the_seven_sections_in_order() {
+fn a_built_file_has_the_ten_sections_in_order() {
     let directory = tempfile::tempdir().unwrap();
     let bytes = built(directory.path(), "standard", &common::bodies());
     let parts = sections(&bytes);
     let tags: Vec<&str> = parts.iter().map(|(tag, _)| tag.as_str()).collect();
     assert_eq!(tags, TAGS);
     // Reassembling the untouched sections gives the same bytes back.
-    assert_eq!(reassemble(7, 10, &parts), bytes);
+    assert_eq!(reassemble(7, 10, 0, &parts), bytes);
     open(bytes).unwrap();
+}
+
+#[test]
+fn refuses_valid_hashes_over_invalid_modulatory_edges() {
+    let directory = tempfile::tempdir().unwrap();
+    // Under `cautious` the file has six fast edges and one modulatory edge, from
+    // neuron 5 (body 70, dopamine) to neuron 6 with 7 contacts.
+    let good = built_with(
+        directory.path(),
+        "cautious",
+        &common::bodies(),
+        SignPolicy::cautious(),
+    );
+    let sizes = (6, 1);
+    let parts = sections(&good);
+    assert_eq!(reassemble(7, 6, 1, &parts), good);
+    let section = |tag: &str| &parts.iter().find(|(name, _)| name == tag).unwrap().1;
+    assert_eq!(section("mod_targets"), &[6, 0, 0, 0]);
+    assert_eq!(section("mod_counts"), &[7, 0]);
+
+    let message = refused_with(&good, sizes, "mod_counts", |bytes| bytes[0] = 0);
+    assert!(
+        message.contains("the modulatory edges") && message.contains("contact count of zero"),
+        "{message}"
+    );
+
+    // 0x8000 is a valid unsigned count in the file's type but above the limit.
+    let message = refused_with(&good, sizes, "mod_counts", |bytes| {
+        *bytes = vec![0x00, 0x80];
+    });
+    assert!(message.contains("more than 32,767 contacts"), "{message}");
+
+    let message = refused_with(&good, sizes, "mod_targets", |bytes| bytes[0] = 7);
+    assert!(message.contains("does not exist"), "{message}");
+
+    // Hand the edge to neuron 4, which has no effect: rows 5 onward now start at 1.
+    let message = refused_with(&good, sizes, "mod_row_ptr", |bytes| bytes[20] = 1);
+    assert!(
+        message.contains("neuron 4 is none and has modulatory edges"),
+        "{message}"
+    );
+
+    let message = refused_with(&good, sizes, "mod_counts", |bytes| bytes[0] = 8);
+    assert!(message.contains("totals do not match"), "{message}");
+
+    // The header's count of modulatory edges decides the section lengths.
+    let error = open(reassemble(7, 6, 0, &parts)).unwrap_err().to_string();
+    assert!(
+        error.contains("section 'mod_counts' has 2 bytes"),
+        "{error}"
+    );
+}
+
+#[test]
+fn refuses_a_neuron_whose_edges_disagree_with_its_effect() {
+    let directory = tempfile::tempdir().unwrap();
+    let good = built(directory.path(), "standard", &common::bodies());
+
+    // Row 0 is neuron 0, excitatory, with counts 4, 5 and 300: negate the first.
+    let message = refused(&good, "counts", |bytes| {
+        bytes[..2].copy_from_slice(&(-4i16).to_le_bytes());
+    });
+    assert!(
+        message.contains("neuron 0 is excitatory and has a fast edge of another sign"),
+        "{message}"
+    );
+
+    // The neuron table of a build under another policy: its effects do not describe
+    // this file's edges.
+    let cautious = built_with(
+        directory.path(),
+        "cautious",
+        &common::bodies(),
+        SignPolicy::cautious(),
+    );
+    let other_neurons = sections(&cautious)
+        .into_iter()
+        .find(|(tag, _)| tag == "neurons")
+        .unwrap()
+        .1;
+    let message = refused(&good, "neurons", |bytes| *bytes = other_neurons);
+    assert!(
+        message.contains("neuron 2 is inhibitory and has a fast edge of another sign"),
+        "{message}"
+    );
 }
 
 #[test]
@@ -146,8 +260,7 @@ fn refuses_parts_that_do_not_belong_together() {
         "{message}"
     );
 
-    // A sign flip keeps the graph valid but breaks nothing the manifest totals see,
-    // so change a magnitude instead: the contact total no longer matches.
+    // A changed magnitude: the contact total no longer matches.
     let message = refused(&good, "counts", |bytes| bytes[0] = 5);
     assert!(message.contains("totals do not match"), "{message}");
 
@@ -189,7 +302,7 @@ fn refuses_a_file_with_a_section_missing() {
     for tag in TAGS {
         let mut parts = sections(&good);
         parts.retain(|(name, _)| name != tag);
-        let error = open(reassemble(7, 10, &parts)).unwrap_err().to_string();
+        let error = open(reassemble(7, 10, 0, &parts)).unwrap_err().to_string();
         assert!(error.contains(&format!("no '{tag}' section")), "{error}");
     }
 }

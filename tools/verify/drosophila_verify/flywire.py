@@ -7,10 +7,10 @@ import numpy as np
 from numpy.typing import NDArray
 
 from drosophila_verify import arrow_io
-from drosophila_verify.columns import Frame, number_column
+from drosophila_verify.columns import Frame, number_column, text_column
 from drosophila_verify.edges import EdgeBuilder, Edges, repeated_pairs
 from drosophila_verify.jsonshape import Json
-from drosophila_verify.kinds import Refused
+from drosophila_verify.kinds import SIGN_OF_EFFECT, Effect, Refused
 from drosophila_verify.policy import Policy
 from drosophila_verify.report import some
 
@@ -27,8 +27,19 @@ CONNECTIVITY_COLUMNS = (
     "Excitatory x Connectivity",
 )
 
-# The sign groups of a FlyWire manifest, always all three, in this order.
-GROUPS: tuple[tuple[str, int], ...] = (("inhibitory", -1), ("no_outputs", 0), ("excitatory", 1))
+# The columns the neuron table adds to those of the neuron list.
+ADDED_COLUMNS = ("sign", "effect")
+
+# The sign groups of a FlyWire manifest, always all three, in this order, each
+# with the effect of its neurons.
+GROUPS: tuple[tuple[str, Effect], ...] = (
+    ("inhibitory", "inhibitory"),
+    ("no_outputs", "none"),
+    ("excitatory", "excitatory"),
+)
+
+# A FlyWire neuron's effect follows from the sign of its outgoing rows.
+EFFECT_OF_SIGN: dict[int, Effect] = {1: "excitatory", -1: "inhibitory", 0: "none"}
 
 
 @dataclass(frozen=True)
@@ -127,25 +138,28 @@ def derive_edges(policy: Policy, path: Path, listed: Listed) -> tuple[Edges, NDA
 
 
 def expected_table(listed: Listed, sign: NDArray[np.int8]) -> Frame:
-    """The neuron table: `bodyId`, `Completed` and `sign`, in graph order."""
+    """The neuron table: `bodyId`, `Completed`, `sign` and `effect`, in graph order."""
     return Frame(
         rows=len(listed.ids),
-        names=("bodyId", "Completed", "sign"),
+        names=("bodyId", "Completed", *ADDED_COLUMNS),
         columns=(
             number_column("int64", listed.body_ids),
             number_column("bool", listed.completed[listed.order]),
             number_column("int8", sign),
+            text_column([EFFECT_OF_SIGN[value] for value in sign.tolist()]),
         ),
     )
 
 
 def sign_groups(sign: NDArray[np.int8], edges: Edges) -> Json:
     groups: list[Json] = []
-    for label, value in GROUPS:
+    for label, effect in GROUPS:
+        value = SIGN_OF_EFFECT[effect]
         members = sign == value
         groups.append({
             "label": label,
             "sign": value,
+            "effect": effect,
             "neurons": int(members.sum()),
             "edges": int(edges.out_edges[members].sum()),
             "contacts": int(edges.out_contacts[members].sum()),

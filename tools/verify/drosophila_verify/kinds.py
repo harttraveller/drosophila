@@ -7,6 +7,7 @@ type NeuronRule = Literal["superclass", "traced", "typed", "listed"]
 type EdgeRule = Literal["endpoint_not_kept", "self_connection", "below_min_contacts", "zero_sign"]
 type Role = Literal["ascending", "descending", "motor", "sensory"]
 type Side = Literal["L", "R", "M", "U"]
+type Effect = Literal["excitatory", "inhibitory", "modulatory", "none"]
 
 NEURON_RULES: tuple[NeuronRule, ...] = ("superclass", "traced", "typed", "listed")
 
@@ -38,7 +39,17 @@ UNCLEAR = "unclear"
 ABSENT = "absent"
 UNKNOWN = "unknown"
 
-# A count is stored as a signed 16-bit integer.
+# The four effects a neuron can have, and the `sign` that goes with each.
+SIGN_OF_EFFECT: dict[Effect, int] = {
+    "excitatory": 1,
+    "inhibitory": -1,
+    "modulatory": 0,
+    "none": 0,
+}
+EFFECTS: tuple[Effect, ...] = tuple(SIGN_OF_EFFECT)
+
+# The most contacts an edge of either set may have: a fast count is a signed
+# 16-bit integer, and a modulatory count is held to the same limit.
 MAX_CONTACTS = 32_767
 
 

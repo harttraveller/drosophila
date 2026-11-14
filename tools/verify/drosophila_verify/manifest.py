@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from drosophila_verify import jsonshape
 from drosophila_verify.jsonshape import Json, Malformed
 from drosophila_verify.kinds import DatasetKind
-from drosophila_verify.policy import Policy, built_in_problems, parse_policy
+from drosophila_verify.policy import Policy, built_in_problems, order_problems, parse_policy
 
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 
 # The fields of the manifest, in order.
 FIELDS = (
@@ -95,16 +95,29 @@ def expected_identity(manifest: Manifest) -> str:
     return hashlib.sha256(jsonshape.compact(described).encode("utf-8")).hexdigest()
 
 
-def manifest_problems(
-    data: bytes, manifest: Manifest, neurons: int, edges: int, contacts: int
-) -> list[str]:
-    """The form of the manifest, and the checks a loader makes on it (section 3, item 8)."""
+@dataclass(frozen=True)
+class GraphTotals:
+    """What the stored graph holds, for the manifest to be checked against."""
+
+    neurons: int
+    edges: int
+    """The number of fast edges."""
+    contacts: int
+    modulatory_edges: int
+    modulatory_contacts: int
+
+
+def manifest_problems(data: bytes, manifest: Manifest, graph: GraphTotals) -> list[str]:
+    """The form of the manifest, and the checks a loader makes on it (section 3, item 9)."""
     raw = manifest.raw
     problems: list[str] = []
     if tuple(raw) != FIELDS:
         problems.append(f"the fields are in the order {list(raw)}, expected {list(FIELDS)}")
     if raw["format_version"] != FORMAT_VERSION or isinstance(raw["format_version"], bool):
-        problems.append(f"format_version is {jsonshape.compact(raw['format_version'])}")
+        problems.append(
+            f"format_version is {jsonshape.compact(raw['format_version'])}, "
+            f"expected {FORMAT_VERSION}"
+        )
     if not isinstance(raw["builder"], str):
         problems.append("builder is not text")
     if jsonshape.indented(raw).encode("utf-8") != data:
@@ -112,16 +125,27 @@ def manifest_problems(
             "the manifest is not stored as section 8 says: indented by two spaces, "
             "a final newline, and no escapes beyond those JSON requires"
         )
+    problems += order_problems(raw["policy"])
     problems += built_in_problems(manifest.policy)
 
     kept_neurons = _number(raw["neurons"], ("kept",), "neurons")
-    if kept_neurons != neurons:
-        problems.append(f"neurons.kept is {kept_neurons}, the graph has {neurons} neurons")
+    if kept_neurons != graph.neurons:
+        problems.append(f"neurons.kept is {kept_neurons}, the graph has {graph.neurons} neurons")
     account = jsonshape.obj(raw["edges"], "edges")
-    for field, graph_total in (("edges", edges), ("contacts", contacts)):
+    totals = (
+        ("edges", graph.edges, graph.modulatory_edges),
+        ("contacts", graph.contacts, graph.modulatory_contacts),
+    )
+    for field, fast_total, modulatory_total in totals:
         kept = _number(account, ("kept", field), "edges")
-        if kept != graph_total:
-            problems.append(f"edges.kept.{field} is {kept}, the graph has {graph_total}")
+        if kept != fast_total:
+            problems.append(f"edges.kept.{field} is {kept}, the fast edges have {fast_total}")
+        modulatory = _number(account, ("modulatory", field), "edges")
+        if modulatory != modulatory_total:
+            problems.append(
+                f"edges.modulatory.{field} is {modulatory}, "
+                f"the modulatory edges have {modulatory_total}"
+            )
         source = _number(account, ("source", field), "edges")
         removed = sum(
             _number(entry, (field,), f"edges.removed[{index}]")
@@ -129,10 +153,10 @@ def manifest_problems(
                 jsonshape.items(jsonshape.member(account, "removed", "edges"), "edges.removed")
             )
         )
-        if source != kept + removed:
+        if source != kept + modulatory + removed:
             problems.append(
-                f"the edge account does not balance in {field}: "
-                f"source {source}, kept {kept} plus removed {removed}"
+                f"the edge account does not balance in {field}: source {source}, "
+                f"kept {kept} plus modulatory {modulatory} plus removed {removed}"
             )
     return problems
 

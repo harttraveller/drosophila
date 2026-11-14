@@ -247,7 +247,8 @@ def test_a_different_policy_is_a_different_graph(built: Built, tmp_path: Path) -
 
 def test_flywire_rows_follow_the_published_index(built: Built) -> None:
     graph = built.graph("flywire-v783")
-    assert graph.neuron_columns() == ["bodyId", "Completed", "sign"]
+    assert graph.neuron_columns() == ["bodyId", "Completed", "sign", "effect"]
+    assert graph.modulatory_edge_count == 0
     assert graph.unit_count == 0
     # The published neuron list is in identifier order, so graph row i is Shiu's index i.
     lines = data.completeness_783.path.read_text().splitlines()[1:]
@@ -366,6 +367,34 @@ def test_signs_follow_the_transmitter_under_the_default_policy(built: Built) -> 
         assert targets == sorted(set(targets))
         checked += 1
     assert checked > 200
+
+
+def test_cautious_keeps_modulatory_connections_apart(built: Built, tmp_path: Path) -> None:
+    item = connectome.connectomes["malecns-v1.0"]
+    default = built.graph("malecns-v1.0")
+    assert default.modulatory_edge_count == 0
+    assert set(default.neuron_text("effect")) == {"excitatory", "inhibitory"}
+
+    item.build(item.policy("cautious"), output=tmp_path / "cautious.graph")
+    graph = rs.GraphFile.open(tmp_path / "cautious.graph")
+    effects = graph.neuron_text("effect")
+    # Dopamine, serotonin and octopamine neurons, and those without a prediction.
+    assert effects.count("modulatory") == 392 + 48 + 101
+    assert effects.count("none") == 3_177
+    assert graph.modulatory_edge_count == 241_694 + 45_328 + 148_519
+    assert default.edge_count - graph.edge_count == graph.modulatory_edge_count + 588_262
+    assert graph.select({"effect": ["modulatory"]}, count=541)
+
+    # A modulatory neuron has the connections it has under `shiu`, without a sign,
+    # and none of them is in the graph the model runs on.
+    checked = 0
+    for neuron in graph.select({"effect": ["modulatory"]})[::20]:
+        targets, counts = graph.modulatory_out_edges(neuron)
+        assert (targets, counts) == default.out_edges(neuron)
+        assert graph.out_edges(neuron) == ([], [])
+        checked += len(targets)
+    assert checked > 10_000
+    assert graph.modulatory_contact_count > graph.modulatory_edge_count
 
 
 def test_the_build_command_writes_and_reports(

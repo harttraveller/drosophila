@@ -8,8 +8,8 @@ use std::path::Path;
 use arrow_array::{Array, Float64Array, Int8Array, Int64Array, UInt32Array};
 use arrow_schema::DataType;
 use drosophila_core::data::{
-    DataError, GraphFile, GraphPolicy, Manifest, NeuronRule, RoleAccount, Selector, SignPolicy,
-    Table, Tally, build_malecns,
+    DataError, Effect, GraphFile, GraphPolicy, Manifest, NeuronRule, RoleAccount, Selector,
+    SignPolicy, Table, Tally, build_malecns,
 };
 
 fn default_policy() -> GraphPolicy {
@@ -54,6 +54,14 @@ fn removed(manifest: &Manifest) -> Vec<(&str, u64, u64)> {
         .collect()
 }
 
+fn effects(manifest: &Manifest) -> Vec<&str> {
+    manifest
+        .sign_groups
+        .iter()
+        .map(|group| group.effect.as_str())
+        .collect()
+}
+
 fn groups(manifest: &Manifest) -> Vec<(&str, i8, u64, u64, u64)> {
     manifest
         .sign_groups
@@ -81,7 +89,12 @@ fn builds_the_expected_graph() {
     assert_eq!(graph.targets(), [0, 1, 6, 0, 6, 0, 0, 5, 6, 6]);
     assert_eq!(graph.counts(), [4, 5, 300, -3, -6, 1, 2, 1, 7, 1]);
 
-    assert_eq!(manifest.format_version, 1);
+    // Under `shiu` no neuron is modulatory, so the second edge set is empty.
+    assert_eq!(file.modulatory().neuron_count(), 7);
+    assert_eq!(file.modulatory().edge_count(), 0);
+    assert_eq!(manifest.edges.modulatory, tally(0, 0));
+
+    assert_eq!(manifest.format_version, 2);
     assert_eq!(manifest.dataset, "test-v1");
     assert_eq!(manifest.identity.len(), 64);
     let roles: Vec<&str> = manifest.sources.iter().map(|s| s.role.as_str()).collect();
@@ -119,10 +132,21 @@ fn builds_the_expected_graph() {
             ("absent", 1, 2, 2, 2)
         ]
     );
+    assert_eq!(
+        effects(&manifest),
+        [
+            "excitatory",
+            "inhibitory",
+            "excitatory",
+            "excitatory",
+            "excitatory",
+            "excitatory"
+        ]
+    );
 }
 
 #[test]
-fn neuron_table_is_the_annotations_plus_four_columns() {
+fn neuron_table_is_the_annotations_plus_five_columns() {
     let directory = tempfile::tempdir().unwrap();
     let (_, file) = build(directory.path(), &default_policy());
     let neurons = file.neurons();
@@ -142,7 +166,8 @@ fn neuron_table_is_the_annotations_plus_four_columns() {
             "side",
             "role",
             "transmitter",
-            "sign"
+            "sign",
+            "effect"
         ]
     );
     let batch = neurons.batch();
@@ -210,6 +235,18 @@ fn neuron_table_is_the_annotations_plus_four_columns() {
     let sign = batch.column_by_name("sign").unwrap();
     let sign = sign.as_any().downcast_ref::<Int8Array>().unwrap();
     assert_eq!(sign.values(), &[1, -1, 1, 1, 1, 1, 1]);
+    assert_eq!(
+        strings(neurons, "effect"),
+        some(&[
+            "excitatory",
+            "inhibitory",
+            "excitatory",
+            "excitatory",
+            "excitatory",
+            "excitatory",
+            "excitatory"
+        ])
+    );
 }
 
 #[test]
@@ -314,6 +351,11 @@ fn applies_every_edge_rule_and_accounts_for_it() {
     assert_eq!(graph.row_ptr(), [0, 2, 4, 4, 4, 4, 4, 4]);
     assert_eq!(graph.targets(), [1, 6, 0, 6]);
     assert_eq!(graph.counts(), [5, 300, -3, -6]);
+    // Body 70 releases dopamine: its edge to body 80 is kept apart, unsigned.
+    let modulatory = file.modulatory();
+    assert_eq!(modulatory.row_ptr(), [0, 0, 0, 0, 0, 0, 1, 1]);
+    assert_eq!(modulatory.targets(), [6]);
+    assert_eq!(modulatory.counts(), [7]);
 
     assert_eq!(manifest.policy, policy);
     assert_eq!(manifest.edges.source, tally(12, 341));
@@ -323,13 +365,14 @@ fn applies_every_edge_rule_and_accounts_for_it() {
             ("endpoint_not_kept", 2, 11),
             ("self_connection", 2, 5),
             ("below_min_contacts", 2, 2),
-            ("zero_sign", 2, 9)
+            ("zero_sign", 1, 2)
         ]
     );
     assert_eq!(manifest.edges.kept, tally(4, 314));
     assert_eq!(manifest.edges.excitatory, tally(2, 305));
     assert_eq!(manifest.edges.inhibitory, tally(2, 9));
-    // A zero-sign group still reports the edges its sign removed.
+    assert_eq!(manifest.edges.modulatory, tally(1, 7));
+    // A group without a fast sign still reports the edges that left the graph.
     assert_eq!(
         groups(&manifest),
         [
@@ -341,6 +384,31 @@ fn applies_every_edge_rule_and_accounts_for_it() {
             ("absent", 0, 2, 0, 0)
         ]
     );
+    assert_eq!(
+        effects(&manifest),
+        [
+            "excitatory",
+            "inhibitory",
+            "inhibitory",
+            "modulatory",
+            "none",
+            "none"
+        ]
+    );
+    assert_eq!(
+        strings(file.neurons(), "effect"),
+        some(&[
+            "excitatory",
+            "inhibitory",
+            "inhibitory",
+            "none",
+            "none",
+            "modulatory",
+            "none"
+        ])
+    );
+    let modulatory = Selector::new([("effect", vec!["modulatory"])]);
+    assert_eq!(file.neurons().select(&modulatory).unwrap(), [5]);
     let sign = file
         .neurons()
         .batch()
@@ -383,7 +451,7 @@ fn a_type_override_takes_precedence_over_the_transmitter() {
     let directory = tempfile::tempdir().unwrap();
     let mut sign = SignPolicy::shiu();
     sign.name = "shiu-dna02-inhibits".to_owned();
-    sign.by_type.insert("DNa02".to_owned(), -1);
+    sign.by_type.insert("DNa02".to_owned(), Effect::Inhibitory);
     let (manifest, file) = build(directory.path(), &GraphPolicy::malecns(sign));
 
     assert_eq!(file.graph().counts(), [-4, -5, -300, -3, -6, 1, 2, 1, 7, 1]);
@@ -395,6 +463,55 @@ fn a_type_override_takes_precedence_over_the_transmitter() {
 }
 
 #[test]
+fn a_type_can_be_made_modulatory_and_a_transmitter_can_hold_two_effects() {
+    let directory = tempfile::tempdir().unwrap();
+    let mut sign = SignPolicy::shiu();
+    sign.name = "lb3c-modulates".to_owned();
+    // Bodies 40 (histamine) and 50 (unclear) are LB3c; body 60 is absent like 80.
+    sign.by_type.insert("LB3c".to_owned(), Effect::Modulatory);
+    sign.by_type.insert("MN9".to_owned(), Effect::None);
+    let (manifest, file) = build(directory.path(), &GraphPolicy::malecns(sign));
+
+    let graph = file.graph();
+    assert_eq!(graph.row_ptr(), [0, 3, 5, 5, 5, 6, 7, 7]);
+    assert_eq!(graph.targets(), [0, 1, 6, 0, 6, 5, 6]);
+    assert_eq!(graph.counts(), [4, 5, 300, -3, -6, 1, 7]);
+    let modulatory = file.modulatory();
+    assert_eq!(modulatory.row_ptr(), [0, 0, 0, 1, 2, 2, 2, 2]);
+    assert_eq!(modulatory.targets(), [0, 0]);
+    assert_eq!(modulatory.counts(), [1, 2]);
+
+    assert_eq!(removed(&manifest)[3], ("zero_sign", 1, 1));
+    assert_eq!(manifest.edges.kept, tally(7, 326));
+    assert_eq!(manifest.edges.modulatory, tally(2, 3));
+    // Within a transmitter the groups go: inhibitory, none, modulatory, excitatory.
+    assert_eq!(
+        groups(&manifest),
+        [
+            ("acetylcholine", 1, 1, 3, 309),
+            ("gaba", -1, 1, 2, 9),
+            ("histamine", 0, 1, 1, 1),
+            ("dopamine", 1, 1, 1, 7),
+            ("unclear", 0, 1, 1, 2),
+            ("absent", 0, 1, 1, 1),
+            ("absent", 1, 1, 1, 1)
+        ]
+    );
+    assert_eq!(
+        effects(&manifest),
+        [
+            "excitatory",
+            "inhibitory",
+            "modulatory",
+            "excitatory",
+            "modulatory",
+            "none",
+            "excitatory"
+        ]
+    );
+}
+
+#[test]
 fn refuses_invalid_policies() {
     let directory = tempfile::tempdir().unwrap();
     let sources = common::standard_malecns(directory.path());
@@ -402,7 +519,7 @@ fn refuses_invalid_policies() {
     let attempt = |policy: &GraphPolicy| build_malecns("test-v1", &sources, policy, &output);
 
     let mut sign = SignPolicy::shiu();
-    sign.by_type.insert("NoSuchType".to_owned(), 0);
+    sign.by_type.insert("NoSuchType".to_owned(), Effect::None);
     let error = attempt(&GraphPolicy::malecns(sign)).unwrap_err();
     assert!(matches!(error, DataError::Policy(_)), "{error}");
     assert!(error.to_string().contains("NoSuchType"), "{error}");
@@ -591,15 +708,16 @@ test-v1 (superclass-cautious-min2-noself)
             removed 2 edges (11 contacts): endpoint_not_kept
             removed 2 edges (5 contacts): self_connection
             removed 2 edges (2 contacts): below_min_contacts
-            removed 2 edges (9 contacts): zero_sign
+            removed 1 edges (2 contacts): zero_sign
             2 excitatory, 2 inhibitory, at most 300 contacts on one edge
+            1 more edges (7 contacts) kept apart as modulatory
   signs     group, sign, neurons, outgoing edges
-            acetylcholine  +1         1            2
-            gaba           -1         1            2
-            histamine      -1         1            0
-            dopamine        0         1            1
-            unclear         0         1            1
-            absent          0         2            0
+            acetylcholine   +1         1            2
+            gaba            -1         1            2
+            histamine       -1         1            0
+            dopamine       mod         1            1
+            unclear          0         1            1
+            absent           0         2            0
   units     descending  2 units over 2 neurons; 0 more have no type
             motor       1 units over 1 neurons; 0 more have no type
             sensory     1 units over 2 neurons; 1 more have no type

@@ -73,7 +73,11 @@ def require_keys(value: dict[str, Json], keys: tuple[str, ...], where: str) -> N
 
 
 def differences(expected: Json, stored: Json, where: str) -> list[str]:
-    """Every place where `stored` differs from `expected`, with its path."""
+    """Every place where `stored` differs from `expected`, with its path.
+
+    The fields of an object are compared in order too: the manifest is written
+    with its fields in the order the specification gives them.
+    """
     if isinstance(expected, dict) and isinstance(stored, dict):
         found: list[str] = []
         for key, value in expected.items():
@@ -82,6 +86,10 @@ def differences(expected: Json, stored: Json, where: str) -> list[str]:
             else:
                 found.append(f"{where}.{key} is absent, expected {compact(value)}")
         found += [f"{where}.{key} is not expected" for key in stored if key not in expected]
+        if set(stored) == set(expected) and list(stored) != list(expected):
+            found.append(
+                f"{where} has its fields in the order {list(stored)}, expected {list(expected)}"
+            )
         return found
     if isinstance(expected, list) and isinstance(stored, list):
         found = []

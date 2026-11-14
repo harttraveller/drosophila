@@ -189,6 +189,19 @@ mod rs {
             self.inner.graph().contact_count()
         }
 
+        /// The number of modulatory edges: the connections of neurons whose effect
+        /// is slow, which the file keeps apart from the graph.
+        #[getter]
+        fn modulatory_edge_count(&self) -> usize {
+            self.inner.modulatory().edge_count()
+        }
+
+        /// The number of synaptic contacts over all modulatory edges.
+        #[getter]
+        fn modulatory_contact_count(&self) -> u64 {
+            self.inner.modulatory().contact_count()
+        }
+
         /// The manifest as JSON, exactly as stored in the file.
         #[getter]
         fn manifest(&self) -> String {
@@ -245,15 +258,24 @@ mod rs {
 
         /// The targets and signed contact counts of the edges leaving a neuron.
         fn out_edges(&self, neuron: u32) -> PyResult<(Vec<u32>, Vec<i16>)> {
-            let graph = self.inner.graph();
-            if neuron as usize >= graph.neuron_count() {
-                return Err(PyIndexError::new_err(format!(
-                    "neuron {neuron} is out of range for {} neurons",
-                    graph.neuron_count()
-                )));
-            }
-            let (targets, counts) = graph.out_edges(neuron);
-            Ok((targets.to_vec(), counts.to_vec()))
+            row(self.inner.graph(), neuron)
         }
+
+        /// The targets and contact counts of the modulatory edges leaving a neuron.
+        /// The counts have no sign.
+        fn modulatory_out_edges(&self, neuron: u32) -> PyResult<(Vec<u32>, Vec<i16>)> {
+            row(self.inner.modulatory(), neuron)
+        }
+    }
+
+    fn row(graph: &drosophila_core::kernel::Graph, neuron: u32) -> PyResult<(Vec<u32>, Vec<i16>)> {
+        if neuron as usize >= graph.neuron_count() {
+            return Err(PyIndexError::new_err(format!(
+                "neuron {neuron} is out of range for {} neurons",
+                graph.neuron_count()
+            )));
+        }
+        let (targets, counts) = graph.out_edges(neuron);
+        Ok((targets.to_vec(), counts.to_vec()))
     }
 }

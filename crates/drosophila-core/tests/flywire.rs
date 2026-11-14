@@ -52,7 +52,17 @@ fn builds_the_expected_graph() {
     assert_eq!(graph.counts(), [-2, -3, 4]);
 
     let neurons = file.neurons();
-    assert_eq!(neurons.column_names(), ["bodyId", "Completed", "sign"]);
+    assert_eq!(
+        neurons.column_names(),
+        ["bodyId", "Completed", "sign", "effect"]
+    );
+    let effect: Vec<Option<&str>> = neurons.strings("effect").unwrap().iter().collect();
+    assert_eq!(
+        effect,
+        [Some("inhibitory"), Some("none"), Some("excitatory")]
+    );
+    assert_eq!(file.modulatory().edge_count(), 0);
+    assert_eq!(manifest_of(&file).edges.modulatory.edges, 0);
     let sign = neurons.batch().column_by_name("sign").unwrap();
     let sign = sign.as_any().downcast_ref::<Int8Array>().unwrap();
     assert_eq!(sign.values(), &[-1, 0, 1]);
@@ -248,4 +258,8 @@ fn refuses_a_bad_neuron_list_or_policy() {
             "'{error}' lacks '{expected}'"
         );
     }
+}
+
+fn manifest_of(file: &GraphFile) -> &drosophila_core::data::Manifest {
+    file.manifest()
 }
