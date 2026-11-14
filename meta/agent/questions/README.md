@@ -2,6 +2,8 @@
 
 One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in `../docs/backlog.md` instead.
 
+**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test (`../docs/backlog.md`, "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
+
 ## Rules
 
 - **A question lives here and nowhere else.** Other documents refer to it by number ("see Q007") and do not restate it.

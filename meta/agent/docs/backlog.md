@@ -123,3 +123,15 @@ From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; th
 ## Pheromone taste on the legs needs more than one element
 
 The channel `taste_leg` has one `pheromone` element per leg. The cells are of several kinds with different effects (Tastekin et al. 2026, text read): the ppk23 cells (`LgLG1a`, `LgLG1b`, and `LgLG5` to `LgLG8` in the male's front legs), the Ir52a and Ir52b cells that promote courtship (`LgLG2`), and the Gr32a cells that inhibit it (`LgAG1`, which the harness already drives as bitter). Split the element when another fly's body is given a taste (see "The world: what the first version leaves out"), and add the entries then.
+
+## Resolving the open questions: a literature campaign first
+
+Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
+
+1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. It produces a list with what each is wanted for. It does not download them.
+2. **The user downloads them** into `meta/research/`.
+3. **The PDFs are converted to Markdown** with a tool such as docling with the granite model, so that fewer errors come in at transcription than with plain text extraction. (`pypdf` is in the dev dependencies and was used for the first four articles; its text loses equations and figure content.)
+4. **A detailed literature review**, recorded as the research directive says.
+5. **Then the tickets**: hypotheses drawn from the review, each tested on the simulation and kept or dropped.
+
+What must exist before step 5 is worth doing: a simulation general enough that testing a hypothesis is quick. That is the reason to move on with the plan first.
