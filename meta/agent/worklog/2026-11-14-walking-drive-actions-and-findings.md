@@ -68,3 +68,15 @@ With PubMed and Consensus available after a reload of the session.
 Left as they are, with backlog entries: the `walk_halt` entry reads Bluebell and not the Brake neurons; the walking drive treats the two walking types alike; the decoder for turns in flight adds an inhibitory neuron; take-off discards its direction; `python/drosophila/fly.py` still labels DNg60 "halting" (the Python path is to be replaced).
 
 Still unverified: that loss of leg contact starts flight (`findings.md`, entries 13 and 18); the 130 Hz Giant Fiber figure taken from a reference project's description (`fidelity.md`, section 3); which MaleCNS type is the article's Foxglove.
+
+## Open questions as tickets
+
+Asked for by the user, so that a question's whole context is in one place.
+
+- **`meta/agent/questions/`** (new): `README.md` with the rules, the layout of a ticket and an index; twenty tickets, Q001 to Q020, migrated from the docs; an `answered/` folder for closed ones.
+- **Scattered copies replaced by ticket numbers** in `findings.md` (every "Test" line; entry 13's two hypotheses and their literature moved to Q002 and Q020), `saturation.md`, `deviations.md`, `backlog.md` (the leg contact section moved to Q002), `plan.md`, `references.md`, `fidelity.md` (a note) and a comment in `tools/validate/drosophila_validate/flywire.py`.
+- **`meta/agent/directives/research.md`** and **`AGENTS.md`**: the ticket rules.
+- `saturation.md` stays the page for Q014 and keeps its own table of next tests.
+- `uv run check` passes all eight steps.
+
+Open after this: all twenty. Left out on purpose: the phase 9 learning test in `findings.md`, entry 15, which is planned work and not an open question.

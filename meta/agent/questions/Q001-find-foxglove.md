@@ -1,0 +1,40 @@
+---
+id: Q001
+title: Which MaleCNS neuron is Foxglove?
+status: open
+opened: 2026-11-14
+kind: experiment
+raised-by: agent
+---
+
+# Q001: Which MaleCNS neuron is Foxglove?
+
+Sapkal et al. (2024) name a GABAergic neuron, Foxglove, that stops forward walking during feeding. Which neuron of MaleCNS is it?
+
+## Why it matters
+
+Silencing it is the decisive test of the "feeding stops walking" result: in the article's model, the walking neurons are released when Foxglove is silenced. The harness's halting entry cannot be put right without it.
+
+## What is known
+
+- Foxglove and Bluebell are GABAergic neurons of the lower brain that descend to the front of the nerve cord. They are downstream of the sugar pathway and connect directly to the Fdg neurons. Foxglove strongly inhibits BDN2 and, with P9 active, oDN1 (Sapkal et al. 2024, full text; `references.md`).
+- MaleCNS's neuron table carries the article's names for Bluebell (DNg60), BDN2 (DNg100) and oDN1 (DNg97) in its `synonyms` column. It has no entry for Foxglove.
+- In the model, sugar silences DNg100 and DNg97 while their current is still on, and DNg60 fires at 4 Hz (`fidelity.md`, section 16). DNg60 alone reaching 0.11 on the halt decoder suggests most of the suppression comes by another route, which would be Foxglove.
+
+## Tried
+
+- 2026-11-14: searched the `synonyms`, `flywireType` and `hemibrainType` columns for "foxglove". Not there.
+
+## Next step
+
+- An ablation screen: under `walk_drive` 0.5 and sugar, silence in turn each inhibitory cell type with strong input to DNg100, and rank them by how far the forward command recovers.
+- Check candidates against the article's description: lower brain, descends only to the front of the cord, input from the sugar pathway.
+- The article's supplementary identifier table would answer it directly (Q019).
+
+## When answered, update
+
+- `findings.md`, entry 6
+- `backlog.md`, the halting bullet under "Harness"
+- the `walk_halt` source text in `tools/validate/drosophila_validate/literature.py`
+- `references.md`, the Sapkal entry
+- `plan.md`, phase 11's first entries

@@ -50,7 +50,7 @@ Decided 2026-11-13, during plan phase 4. Recorded here 2026-11-14.
 - **No variation between trials.** Flies given only currents are identical whatever their seed, so such results have no spread and cannot be given an error bar (`fidelity.md`, section 13).
 - **No adaptation.** A real receptor's response decays under a constant stimulus: a fly's bristle neuron fires a burst and then slows while the bristle is held (Corfas and Dudai 1990). A held current does not decay.
 
-**How to test the group effect.** Drive the loom cells once by current and once by random events at the rate the current produces, and compare the Giant Fiber. If the current gives more, add a small spread to each neuron's current and see whether the two agree. Not done.
+**Open question:** Q015 (`meta/agent/questions/`), whether neurons held by one current overstate what they drive, and the test for it.
 
 ## 3. The walking drive
 

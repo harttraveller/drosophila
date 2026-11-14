@@ -1,6 +1,6 @@
 # Runaway activity on MaleCNS
 
-On the MaleCNS connectome the published model (Shiu et al. 2024) has two states: silent, and firing everywhere without end. Any input tested moves it from the first to the second, and it stays there after the input is removed. This page says what was measured, what is known about the cause, and what is still a hypothesis. Written 2026-11-14 from the measurements of 2026-11-13.
+On the MaleCNS connectome the published model (Shiu et al. 2024) has two states: silent, and firing everywhere without end. Any input tested moves it from the first to the second, and it stays there after the input is removed. This page says what was measured, what is known about the cause, and what is still a hypothesis. It is the context for open question Q014 (`meta/agent/questions/`). Written 2026-11-14 from the measurements of 2026-11-13.
 
 The measurements are in `fidelity.md`, sections 5 to 8 and 11, and each can be re-run with `uv run validate <experiment>`. The experiment's name is given in brackets. Articles are cited as (Author Year) and listed in full in `references.md`; the statements about the fly were checked there on 2026-11-14, abstracts only.
 
@@ -82,7 +82,7 @@ The weight of 0.275 mV per contact is the model's one free parameter, and the au
 
 A transmitter prediction is made per neuron. When it is wrong for a neuron with many strong outputs, a whole inhibitory circuit turns excitatory. `lLN1_bc` is the measured example: 30 local neurons of the antennal lobe, predicted cholinergic, firing at 323 Hz in the loop that follows a smell. In the fly many local neurons of the antennal lobe release GABA and inhibit (Wilson and Laurent 2005).
 
-- **Against it for this cell type:** a population of cholinergic, excitatory local neurons does exist in the antennal lobe (Shang et al. 2007). `lLN1_bc` may be that population, in which case its predicted sign is right and making it inhibitory, as `settled` does, is a fix that works for the wrong reason. Not resolved.
+- **Against it for this cell type:** a population of cholinergic, excitatory local neurons does exist in the antennal lobe (Shang et al. 2007). `lLN1_bc` may be that population, in which case its predicted sign is right and making it inhibitory, as `settled` does, is a fix that works for the wrong reason. Not resolved: Q012.
 
 - **Status: measured for two cell types, by trial and not from the literature.** Making all twenty local-neuron types that are predicted cholinergic inhibitory does no better than the two.
 - **Not yet done:** a list of large neurons whose predicted transmitter contradicts a published identification. Plan phase 10's survey covers it.
@@ -115,10 +115,10 @@ This is less a cause than the reason the other causes are fatal. With adaptation
 
 ## 5. What neither state tells us
 
-- **Silence is not the fly's resting state either.** A real brain is active without stimulation: many neurons fire at a few spikes per second, some are pacemakers, and a fly that is awake is always sensing something. Its legs touch the ground, gravity pulls on its antennae, light reaches its eyes. A fly held in a void would not be quiet; losing contact with the ground is itself the signal that starts flight.
+- **Silence is not the fly's resting state either.** A real brain is active without stimulation: many neurons fire at a few spikes per second, some are pacemakers, and a fly that is awake is always sensing something. Its legs touch the ground, gravity pulls on its antennae, light reaches its eyes. A fly held in a void would not be quiet; losing contact with the ground is itself the signal that starts flight (from memory; Q003).
 - **So the `settled` preset is a working point, not a claim of realism.** It shows that the published pathways still function when the network does not run away, and it runs fast. That it falls silent between stimuli says the model has no source of resting activity, which was already known.
 - **The right target is in between:** low firing rates that depend on the input. No measurement from a fly has been compared with either preset on this connectome. Candidates are recorded firing rates of identified neurons (olfactory projection neurons, descending neurons during walking), and the fraction of Kenyon cells that answer an odour.
-- **Resting input from the body is untested.** Whether the standing fly's own senses (leg contact, load, gravity) give the model a resting state other than silence is a question for the body of plan phase 5. `findings.md` records what a first look showed.
+- **Resting input from the body is untested.** Whether the standing fly's own senses (leg contact, load, gravity) give the model a resting state other than silence is a question for the body of plan phase 5. `findings.md` records what a first look showed. What a realistic resting state would be is Q016.
 
 ## 6. Next tests, in order of cost
 

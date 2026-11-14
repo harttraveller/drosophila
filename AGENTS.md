@@ -49,7 +49,8 @@ When you learn something about the fly or the model from a source, or find that 
 - A new or corrected fact is propagated to every place the old one appears before the task is done: the agent docs, the `source` text of harness entries and their generator, preset texts, code comments, the plan and the backlog. Search the repository for it; do not rely on remembering where it was written.
 - Living text is rewritten. Dated records (a reported run in `fidelity.md`, a worklog entry) are not rewritten: they get a dated note.
 - If a correction bears on behaviour and the code is not changed in the same task, a backlog entry says so.
-- Measurements go in `fidelity.md`, observations and hypotheses in `findings.md`, departures from the published model in `deviations.md`.
+- Measurements go in `fidelity.md`, observations in `findings.md`, departures from the published model in `deviations.md`.
+- An open research question is a ticket in `meta/agent/questions/` (see its `README.md`): one file with the question, the hypotheses, what was tried, the next step and the places to update when it is answered. A question lives in its ticket and nowhere else; other documents refer to it by number. Look for a ticket before starting research, and open one for anything left unknown.
 
 ## Checks
 

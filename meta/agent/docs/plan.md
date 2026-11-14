@@ -141,7 +141,7 @@ Modules inside `drosophila-core`, lowest first. Each uses only the ones above it
 | `tools/` | Extra Python packages, each a uv workspace member: maintenance tools and small standalone research packages (the Brian2 golden-file generator, benchmark runners, the model experiments of phase 3) |
 | `scripts/` | Throwaway scripts in any language (the three short tests of phase 0, one-off checks) |
 | `docs/` | The public documentation site |
-| `meta/` | Plans, research, worklog |
+| `meta/` | Plans, research, open questions, worklog |
 | root `pyproject.toml` | `drosophila-project`: the development environment only, not published |
 
 ### Terms
@@ -673,7 +673,7 @@ Work:
    - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song);
    - leg contact stops flight, through inhibitory ascending neurons (Kuo et al. 2026, a preprint), where the model currently does the opposite (`findings.md`, entry 13).
 
-   Full citations for every article used are kept in `references.md`, with how far each was checked.
+   Full citations for every article used are kept in `references.md`, with how far each was checked. Open questions that would become entries are tickets in `meta/agent/questions/`.
 
 Each discrepancy the library finds goes into `findings.md` with a test that could separate its four possible causes: the typing, the model, the way the harness encodes the stimulus, and the reconstruction of this one animal.
 

@@ -70,7 +70,7 @@ What the files settle about the model, each read off a file by a test:
 - About 1 neuron in 400 is expected beyond 3 standard errors by chance; 1 or 2 are.
 - The published file `sugarR.parquet` was made at 200 Hz, not at the model's default of 150: its driven neurons fire at 197 Hz.
 - Sugar at 100 Hz with the 21 bitter neurons at a second rate (no published file to compare with; 12 flies): MN9 is 67.0 ± 4.7 Hz without bitter, 41.2 ± 5.4 at 50 Hz, 2.3 ± 2.1 at 100 Hz and 0 at 200 Hz. The paper reports that bitter suppresses the sugar response.
-- FlyWire v783 (`8a5358d3d9048621`), the 104 LC4 neurons at 200 Hz, 12 flies: the Giant Fiber fires at 133.2 ± 1.8 Hz. One reference project reports about 130 Hz from the authors' code; that figure was not checked at its source. Cell types are from the annotation table of Schlegel et al.
+- FlyWire v783 (`8a5358d3d9048621`), the 104 LC4 neurons at 200 Hz, 12 flies: the Giant Fiber fires at 133.2 ± 1.8 Hz. One reference project reports about 130 Hz from the authors' code; that figure was not checked at its source. (Open question Q018.) Cell types are from the annotation table of Schlegel et al.
 
 `drosophila.shiu.run_exp` has the signature and the result file of the authors' function, so their notebooks run on this kernel with the import changed.
 

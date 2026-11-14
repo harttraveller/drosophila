@@ -1,0 +1,37 @@
+---
+id: Q019
+title: Do the MaleCNS types match the neurons named in Sapkal et al. 2024?
+status: open
+opened: 2026-11-14
+kind: literature
+raised-by: agent
+---
+
+# Q019: Do the MaleCNS types match the neurons named in Sapkal et al. 2024?
+
+The walking drive and several comparisons rest on BDN2 being DNg100, oDN1 being DNg97, Bluebell being DNg60 and the Brake neurons being AN19A018. The first three come from MaleCNS's `synonyms` column and the fourth is inferred. Does the article's own identifier table agree?
+
+## Why it matters
+
+Everything in `fidelity.md`, section 16 that is compared with the article depends on it.
+
+## What is known
+
+- The article's supplement includes a table of FlyWire, FANC and MANC identifiers for every neuron it names (Sapkal et al. 2024, full text). It was not available through PubMed Central.
+- AN19A018 has six neurons per side, and the article numbers its Brake neurons 1 to 6.
+
+## Tried
+
+- Nothing yet.
+
+## Next step
+
+- Obtain the supplementary table and match its identifiers to MaleCNS through the neuron table's `mancBodyid` and `flywireType` columns.
+- It would also name Foxglove (Q001).
+
+## When answered, update
+
+- `references.md`, the Sapkal entry
+- `deviations.md`, section 3
+- the `walk_drive` and `walk_halt` sources in `tools/validate/drosophila_validate/literature.py`
+- `fidelity.md`, section 16 (dated note)

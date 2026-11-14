@@ -20,7 +20,18 @@ A statement about the fly, or about what the model does, that someone could act 
 | A measurement, with its table and the command that reproduces it | `meta/agent/docs/fidelity.md` |
 | An observation, a hypothesis (yours or the user's) and the test for it | `meta/agent/docs/findings.md` |
 | A place where the project departs from the published model, with why and the expected effect on fidelity | `meta/agent/docs/deviations.md` |
-| Something that should be changed and is not being changed now | `meta/agent/docs/backlog.md` |
+| Something that should be changed and is not being changed now, where the answer is known | `meta/agent/docs/backlog.md` |
+| Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `meta/agent/questions/` |
+
+## Open questions
+
+`meta/agent/questions/README.md` has the rules and the layout. The ones that matter most:
+
+- A question lives in its ticket and nowhere else. Other documents refer to it by number and do not restate it. Do not leave a "to test" or "not checked" line in a doc: open a ticket and write its number there.
+- Before starting research, look for a ticket on the subject. Work from it, and add a dated line under "Tried" for what you did, including what found nothing.
+- A ticket's "When answered, update" list is written when the ticket is opened. It is step 2 of the procedure below, done in advance.
+- When a question is answered, close the ticket as its README says, and carry out that list.
+- A hypothesis the user proposes gets a ticket with `raised-by: user`.
 
 ## Citing
 
@@ -42,7 +53,8 @@ A statement about the fly, or about what the model does, that someone could act 
 4. **If the correction bears on behaviour** (which neurons a harness entry drives or reads, a sign in a preset, a decoder), do one of two things: change it, with its tests, and re-run the experiments that depended on it; or leave it and add a backlog entry that names the claim, the file and what to re-run. Code must not contradict the docs without a backlog entry saying so.
 5. **If the correction bears on a hypothesis**, update its status in `findings.md` or `saturation.md`: supported, contradicted or still open, and by what.
 6. **Before finishing**, search once more for the marker phrases and for the old wording. What is still unverified stays marked.
-7. **In the worklog**, list the places you searched and changed, and the claims that remain unverified.
+7. **Tickets.** If what you learned answers or bears on an open question, update its ticket. If it leaves something unknown, open one.
+8. **In the worklog**, list the places you searched and changed, the tickets opened, changed or closed, and the claims that remain unverified.
 
 ## Checks that go with a change
 

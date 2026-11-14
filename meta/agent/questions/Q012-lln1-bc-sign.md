@@ -1,0 +1,40 @@
+---
+id: Q012
+title: Is `lLN1_bc` excitatory or inhibitory in the fly?
+status: open
+opened: 2026-11-14
+kind: literature
+raised-by: agent
+---
+
+# Q012: Is `lLN1_bc` excitatory or inhibitory in the fly?
+
+The `settled` preset makes the antennal lobe cell type `lLN1_bc`, predicted cholinergic, inhibitory, because that stops the activity that lasts after a smell. Is the override right?
+
+## Why it matters
+
+It is one of three changes `settled` needs to come back to rest, and it has no source. If the prediction is right, the override hides a different problem.
+
+## What is known
+
+- 30 neurons, predicted acetylcholine; they fire at 323 Hz in the loop that follows a smell (`fidelity.md`, section 7). One reference project made the same override.
+- Many local neurons of the antennal lobe are GABAergic (Wilson and Laurent 2005).
+- A population of cholinergic, excitatory local neurons exists there (Shang et al. 2007). Whether `lLN1_bc` is that population is not known.
+- The second overridden type, `GLNO`, has an unclear prediction.
+
+## Tried
+
+- 2026-11-14: abstracts of the two articles above.
+
+## Next step
+
+- Find what `lLN1_bc` corresponds to in published classifications of antennal lobe local neurons, and its transmitter.
+- If it is excitatory in the fly, find what restrains it there, and remove the override in favour of that.
+
+## When answered, update
+
+- `python/drosophila/preset.py`, the antennal lobe addition
+- `saturation.md`, H3
+- `fidelity.md`, sections 7, 11 and 12 (dated notes)
+- `deviations.md`, section 5
+- `findings.md`, entry 18

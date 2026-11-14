@@ -140,7 +140,7 @@ def looming() -> None:
 
     Cell types are from the FlyWire annotation table of Schlegel et al., which is
     for this release. One reference project reports about 130 Hz from the authors'
-    code; that figure was not checked at its source.
+    code; that figure was not checked at its source (open question Q018 in meta/agent/questions).
     """
     annotations = (
         repository()

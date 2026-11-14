@@ -19,7 +19,7 @@ Every article the agent docs cite, with what it is cited for and how far it was 
   - FG and BB are downstream of the sugar pathway and are needed for halting at food; silencing them does not change proboscis extension.
   - BRK is recruited during grooming; the head grooming commands (DNg12) are the main input to the front BRK neurons. In the model, head bristle input drives DNg12 and not FG or BB, and sugar the reverse.
   - Flies with the head removed have no inherent drive to walk forwards, as intact flies do.
-  - **Not in the text:** which MaleCNS types these names correspond to. BDN2 = DNg100, oDN1 = DNg97 and BB = DNg60 are from the MaleCNS neuron table's `synonyms` column; BRK = AN19A018 is inferred from the MaleCNS authors' table, which gives that type as halting and cites this article, and from its count of six per side. FG is not identified in MaleCNS.
+  - **Not in the text:** which MaleCNS types these names correspond to. BDN2 = DNg100, oDN1 = DNg97 and BB = DNg60 are from the MaleCNS neuron table's `synonyms` column; BRK = AN19A018 is inferred from the MaleCNS authors' table, which gives that type as halting and cites this article, and from its count of six per side. FG is not identified in MaleCNS (Q001). Checking these correspondences against the article's identifier table is Q019.
 
 ## Escape, take-off, flight and landing
 
