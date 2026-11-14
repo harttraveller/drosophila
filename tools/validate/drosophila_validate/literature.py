@@ -315,11 +315,13 @@ def actions() -> list[Json]:
         ),
         action(
             "walk_halt",
-            {"level": {"terms": [term(["DNg60"], 1.0, 30.0)], "tau": 100.0}},
-            f"DNg60 (Bluebell), halting: {table}. In Sapkal et al. 2024 Bluebell mainly "
-            "suppresses turning, a second neuron (Foxglove, not identified in MaleCNS) "
-            "suppresses forward walking, and the neurons that stop all walking are the "
-            "ascending Brake neurons, which this entry does not read. Full scale hand-set",
+            {"level": {"terms": [term(["AN19A018"], 1.0, 30.0)], "tau": 100.0}},
+            f"AN19A018, halting: {table} (Sapkal et al. 2024). Taken to be that article's "
+            "Brake neurons, which stop all walking and stiffen the legs, from the table and "
+            "from their number, six a side; the article's own identifiers were not checked. "
+            "Its other halting neurons, Bluebell (DNg60) and Foxglove, act by silencing the "
+            "walking neurons and so already show in the walking command. 30 Hz full scale "
+            "is hand-set",
         ),
         action(
             "jump",

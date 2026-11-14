@@ -323,7 +323,7 @@ It produces the antennal grooming command strongly, as the published model repor
 
 ## 16. The walking drive and the fly's actions
 
-`uv run validate actions`, 2026-11-14. The literature harness after channel list 2: 153 sense entries, 14 action entries, id `bb5c4a477c1f3897` when these were run. (The wording of four entries' sources was brought up to date with the literature later the same day, which changes the id to `7f6a07ea4c645081` and nothing that is computed.) 6 flies, ticks of 20 ms. Level actions are from 0 to 1 (turns from -1 to 1, positive to the left) and are means over the last 0.3 s of a 0.5 s stimulus; the three events are counts per fly.
+`uv run validate actions`, 2026-11-14. The literature harness after channel list 2: 153 sense entries, 14 action entries, id `bb5c4a477c1f3897` when these were run. (The wording of four entries' sources was brought up to date with the literature later the same day, which changes the id to `7f6a07ea4c645081` and nothing that is computed.) Two things that are computed were then changed, and the results that differ are at the end of this section. 6 flies, ticks of 20 ms. Level actions are from 0 to 1 (turns from -1 to 1, positive to the left) and are means over the last 0.3 s of a 0.5 s stimulus; the three events are counts per fly.
 
 **The walking drive.** Section 15 found that nothing in the model starts a walk. The harness now has a sensor value, `walk_drive`, which holds a current on the walking neurons DNg100 and DNg97 (`deviations.md`, section 3). Model `settled`, the drive held for 1 s:
 
@@ -436,3 +436,45 @@ It produces the antennal grooming command strongly, as the published model repor
 
 - The agreement is on a different connectome from the one the article used, and with a nerve cord, which theirs did not have.
 - Nothing here was tuned to produce it. But it is one preset and one short run, and the decisive test, silencing each halt neuron in turn, has not been done.
+
+**After two fixes to the harness**, 2026-11-14. `uv run validate actions` again; harness id `13f17357e6b2fa09`. Everything above is as it was run before them; only what follows differs.
+
+- **The turn decoder's baseline now holds still while the turn command is at full scale.** A long hard turn is no longer followed by a turn the other way. The same minute:
+
+| Seconds | Given | Forward command | Turn command | Proboscis | Jumps | Distance from the start, mm | Heading, degrees to the left | All spikes/s |
+|---|---|---|---|---|---|---|---|---|
+| 0 to 5 |  | 0.50 | 0 | 0 | 0 | 70 | +4 | 11,175 |
+| 5 to 10 |  | 0.49 | 0 | 0 | 0 | 138 | +2 | 12,584 |
+| 10 to 15 |  | 0.49 | 0.01 | 0 | 0 | 204 | +13 | 12,911 |
+| 15 to 20 | sugar | 0.02 | -0.01 | 0.76 | 0 | 207 | +1 | 23,193 |
+| 20 to 25 |  | 0.49 | 0 | 0.02 | 0 | 274 | +1 | 12,631 |
+| 25 to 30 |  | 0.49 | 0 | 0 | 0 | 342 | +3 | 12,612 |
+| 30 to 35 | image motion, left eye | 0.79 | 0.99 | 0 | 0 | 345 | +1495 | 344,748 |
+| 35 to 40 |  | 0.50 | 0.06 | 0 | 0 | 298 | +1578 | 12,801 |
+| 40 to 45 |  | 0.49 | -0.01 | 0 | 0 | 276 | +1562 | 12,645 |
+| 45 to 50 | loom, left eye | 0.44 | -0.05 | 0 | 1.00 | 333 | +1491 | 54,529 |
+| 50 to 55 |  | 0.49 | 0.02 | 0 | 0 | 385 | +1520 | 12,732 |
+| 55 to 60 |  | 0.49 | 0.01 | 0 | 0 | 428 | +1533 | 12,677 |
+
+- After the 5 s of image motion the turn command is 0.06 and then zero, where it had been -0.95 falling to -0.11 over 25 s. A turn inside full scale is still absorbed over 8 s and leaves a rebound no larger than itself.
+- **`walk_halt` now reads the Brake neurons** (AN19A018) and no longer Bluebell (DNg60), following Sapkal et al. (2024): the Brake neurons stop all walking, while Bluebell and Foxglove act by silencing the walking neurons, which the forward command already shows.
+
+| Stimulus, the fly walking | `walk_halt` |
+|---|---|
+| nothing | 0.09 |
+| sugar | 0 |
+| bitter | 0.14 |
+| high salt | 0.01 |
+| water | 0.08 |
+| loom, left eye | 0 |
+| image motion, left eye | 0.18 |
+| touch, left front leg | 0.02 |
+| all six legs touching | 0.86 |
+| wind on both antennae | 0.32 |
+| smell, every glomerulus | 0.02 |
+
+- **Sugar no longer reads as a brake**, and the walk still stops: with sugar the stop is in the walking neurons themselves. That is the article's split between its two halting mechanisms.
+- **Grooming does read as a brake** (wind on the antennae, 0.32), as the article reports for the fly.
+- **The Brake neurons fire a little whenever the fly walks** (0.09 with nothing else sensed), so the walk is 9% slower than its forward command says: 14 mm/s in the minute above.
+- **All six legs touching gives a brake of 0.86.** That stimulus is not to be trusted (question Q002).
+- No other column of the tables above changed.

@@ -13,7 +13,7 @@ The same input to both eyes gives 100 Hz in the left DNa02 and 82 Hz in the righ
 
 ## Why it matters
 
-The turn decoder carries a slow baseline only to remove this bias, and that baseline causes a 25 s rebound after a long turn (`findings.md`, entry 14).
+The turn decoder carries a slow baseline only to remove this bias. The baseline absorbs any held turn inside full scale over 8 s and leaves a rebound of the same size (`findings.md`, entry 14); if the bias is not real, the baseline can go.
 
 ## What is known
 
@@ -31,4 +31,4 @@ The turn decoder carries a slow baseline only to remove this bias, and that base
 ## When answered, update
 
 - `findings.md`, entries 4 and 14
-- `backlog.md`, the turn decoder bullet under "Harness"
+- the `walk_turn` entry in `tools/validate/drosophila_validate/literature.py` (its `recenter`)

@@ -151,7 +151,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 
 - **Seen:** after 5 s of full left turn, the turn command reads -0.95, -0.76, -0.44, -0.20 and -0.11 over the next 25 s with nothing sensed. The body spins the other way.
 - **Cause:** the harness, not the brain. The turn decoder subtracts a baseline that follows the left-right difference with a time constant of 8 s, to remove the bias of entry 4. The baseline follows the raw difference, which reached six times the decoder's full scale, and takes 25 s to return.
-- **Fix, not made:** let the baseline follow only while the difference is small, or limit how far it can move. It is in `backlog.md`. Whether the bias it exists for is real is Q006.
+- **Fixed 2026-11-14:** the baseline now holds still while the turn command is at full scale, so a long hard turn leaves no rebound (`fidelity.md`, section 16, last part). A turn inside full scale is still absorbed over 8 s. Whether the bias the baseline exists for is real is Q006.
 
 ## 15. The fly's reward system is in the graph and does nothing
 
@@ -198,4 +198,4 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Three predicted signs agree with published identities**: APL (GABA), DNb01 (glutamate, inhibitory) and DNg60 (GABA, a halting neuron of Sapkal et al. 2024).
 - **Still from memory:** that loss of leg contact starts flight (Q003).
 - **The basis of the walking drive: settled the same day by reading the full text.** Activating oDN1 or BDN2 starts forward walking, BDN2 much more strongly; flies with the head removed still walk when either is activated; only silencing BDN2 slows a walking fly; and BDN2's activity follows forward speed and not turning (Sapkal et al. 2024). That BDN2 is DNg100 and oDN1 is DNg97 rests on the MaleCNS neuron table's `synonyms` column; the article's own identifier table was not available (Q019).
-- **The harness's halting entry reads the wrong neuron for a full stop.** It reads DNg60, which is Bluebell. In the article Bluebell mainly suppresses turning, Foxglove suppresses forward walking, and the neurons that stop all walking are the Brake neurons. It is in the backlog.
+- **The harness's halting entry read the wrong neuron for a full stop.** It read DNg60, which is Bluebell. In the article Bluebell mainly suppresses turning, Foxglove suppresses forward walking, and the neurons that stop all walking are the Brake neurons. Fixed the same day: `walk_halt` now reads the Brake neurons (`fidelity.md`, section 16, last part).

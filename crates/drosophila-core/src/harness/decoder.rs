@@ -153,11 +153,17 @@ impl Difference {
         } else {
             1.0
         };
-        let value = gate * (raw - self.baseline) / self.full_scale;
-        if let Some(seconds) = self.recenter.filter(|&seconds| seconds > 0.0) {
+        let scaled = (raw - self.baseline) / self.full_scale;
+        // The baseline is there to remove a standing bias between the sides. A
+        // difference at or beyond full scale is a turn, not a bias, so the
+        // baseline holds still through it. Otherwise a long hard turn would move
+        // the baseline far and be followed by a turn the other way.
+        if let Some(seconds) = self.recenter.filter(|&seconds| seconds > 0.0)
+            && scaled.abs() < 1.0
+        {
             self.baseline += (dt / (seconds * 1000.0)).min(1.0) * (raw - self.baseline);
         }
-        value.clamp(-1.0, 1.0)
+        (gate * scaled).clamp(-1.0, 1.0)
     }
 
     fn calibrate(&mut self) {
@@ -413,6 +419,31 @@ mod tests {
             values.last().unwrap().abs() < 0.01,
             "and fades over a minute"
         );
+    }
+
+    /// A turn at full scale is not a bias: the baseline holds still through it,
+    /// so that when the turn ends there is no turn the other way.
+    #[test]
+    fn a_hard_turn_leaves_no_rebound() {
+        let pair = || (Meter::new(0, 1, 150.0), Meter::new(1, 1, 150.0), 1.0);
+        let mut decoder = Decoder::Difference(Difference::new(vec![pair()], 25.0, Some(8.0)));
+        // 5 s of a difference six times full scale, then both sides equal.
+        let turning = run(&mut decoder, &[170.0, 20.0], 250);
+        assert!(turning[50..].iter().all(|&value| value == 1.0));
+        let after = run(&mut decoder, &[20.0, 20.0], 250);
+        assert!(
+            after[50..].iter().all(|value| value.abs() < 0.05),
+            "worst after the turn: {}",
+            after[50..]
+                .iter()
+                .fold(0.0_f64, |worst, value| worst.max(value.abs()))
+        );
+        // A difference inside full scale is still absorbed, and that does leave
+        // a rebound no larger than the turn itself.
+        let mut mild = Decoder::Difference(Difference::new(vec![pair()], 25.0, Some(8.0)));
+        run(&mut mild, &[35.0, 20.0], 1000);
+        let rebound = run(&mut mild, &[20.0, 20.0], 50);
+        assert!(rebound[49] < -0.3 && rebound[49] > -0.61, "{}", rebound[49]);
     }
 
     #[test]

@@ -131,8 +131,9 @@ pub enum DecoderSpec {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         reverse: Option<Reverse>,
     },
-    /// -1 to 1: left minus right. A baseline, which starts at the calibrated rest
-    /// and follows the difference over `recenter` seconds, is subtracted; and the
+    /// -1 to 1: left minus right. A baseline is subtracted, which starts at the
+    /// calibrated rest and follows the difference over `recenter` seconds while
+    /// the result is inside its range; at full scale it holds still. And the
     /// result fades as the pair falls silent, so that two silent neurons do not
     /// read as a turn.
     Difference {

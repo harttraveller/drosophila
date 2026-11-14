@@ -74,11 +74,10 @@ Refused today by `KernelBrain` with a clear error, and by the presets for lack o
 
 From `findings.md`, 2026-11-14. Each is a flaw in the literature harness or its decoders, not in the brain.
 
-- **The turn decoder rebounds.** After a long turn its baseline, which follows the raw left-right difference over 8 s, gives a turn the other way for 25 s (`findings.md`, entry 14). Let the baseline follow only a small difference, or limit how far it moves. Whether the bias it removes is real is Q006.
 - **Leg contact is encoded as a steady rate.** Six legs on the ground give half a million spikes per second. What the encoding should be waits on Q002.
 - **The walking drive is a switch, not a dial.** A tenth of it gives a third of top speed, because a neuron held by a steady current cannot fire slowly (`fidelity.md`, section 16). A current with some randomness in it would allow low rates; the kernel has none.
 - **Neurons under one current fire in step** (`deviations.md`, section 2). A spread in each neuron's current, drawn from the fly's seed, would remove that and give such results an error bar. Whether it matters is Q015.
-- **The halting entry reads the wrong neuron for a full stop.** `walk_halt` reads DNg60, the article's Bluebell, which mainly suppresses turning. The neurons that stop all walking are the Brake neurons (AN19A018, six per side) (Sapkal et al. 2024; `references.md`). Read the Brake neurons for `walk_halt` and re-run `uv run validate actions`. The neuron that stops forward walking, Foxglove, has to be found first: Q001.
+- **The forward entry cannot be completed until Foxglove is found** (Q001): the neuron that stops forward walking during feeding is not identified in MaleCNS, so its effect can be seen only through the walking neurons.
 - **The walking drive treats the two walking types alike.** In the fly DNg100 (BDN2) is the stronger and the one that matters in spontaneous walking (same article). Consider driving it alone or more strongly, after Q011.
 - **The decoder for turns in flight may have the wrong sign.** It adds DNa15 and DNb01 of a side; DNb01 is inhibitory (Ros et al. 2024). Fix or split the decoder once Q013 says which neurons make which turn.
 - **Take-off has a direction the harness discards.** Two take-off neurons promote opposite directions (Dombrovski et al. 2023). Read them separately, after Q008.

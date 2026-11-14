@@ -3342,10 +3342,10 @@
               "target": {
                 "where": {
                   "type": [
-                    "DNg60"
+                    "AN19A018"
                   ]
                 },
-                "count": 2
+                "count": 12
               },
               "weight": 1.0,
               "full_scale": 30.0
@@ -3355,7 +3355,7 @@
         }
       },
       "provenance": "literature",
-      "source": "DNg60 (Bluebell), halting: function from the MaleCNS authors' table of descending neurons. In Sapkal et al. 2024 Bluebell mainly suppresses turning, a second neuron (Foxglove, not identified in MaleCNS) suppresses forward walking, and the neurons that stop all walking are the ascending Brake neurons, which this entry does not read. Full scale hand-set"
+      "source": "AN19A018, halting: function from the MaleCNS authors' table of descending neurons (Sapkal et al. 2024). Taken to be that article's Brake neurons, which stop all walking and stiffen the legs, from the table and from their number, six a side; the article's own identifiers were not checked. Its other halting neurons, Bluebell (DNg60) and Foxglove, act by silencing the walking neurons and so already show in the walking command. 30 Hz full scale is hand-set"
     },
     {
       "channel": "jump",

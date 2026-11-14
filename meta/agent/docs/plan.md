@@ -513,7 +513,7 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Walk forwards and backwards | `walk_forward` | DNg100, DNg97, DNp09; MDN for backwards | Sets speed; legs step at the rate a fly's would |
 | Turn while walking | `walk_turn` | DNa02, DNa01, left against right | Sets yaw rate |
 | Sidestep | `walk_sideways` | - | Sets sideways speed |
-| Stop | `walk_halt` | DNg60, which in the fly mainly stops turning; the neurons that stop all walking are not read yet (`backlog.md`) | Brakes the walk |
+| Stop | `walk_halt` | The Brake neurons (AN19A018) | Brakes the walk |
 | Escape jump | `jump` | The Giant Fiber | An impulse away from the threat, then flight |
 | Take off | `takeoff` | DNp02, DNp04, DNp11 | Wings raised, then a jump into flight |
 | Land | `land` | DNp07, DNp10 | Legs extended; flight ends on contact |
