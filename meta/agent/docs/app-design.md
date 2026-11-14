@@ -164,6 +164,11 @@ Made when Simulate was built, 2026-11-14:
 - **A scenario saved from the app goes to `~/.drosophila/scenarios/`**, not into the repository, and never over a file that is there.
 - **The pace is 0.1, 0.25 or 1 times real time, or as fast as it runs.** On this machine the fly's brain in a world runs at about 0.7 times real time, so 1 times is shown as slow motion.
 - **A live simulation stops once at the end of its scenario's time and can be run on.**
+- **Looking back does not rewind.** The timeline can be dragged over what has been simulated; the view and every panel then show that tick, and the simulation stays where it is, paused. Nothing can be changed from there, and running goes on from now. Going back to a tick and running on from it differently would be a second run, and is not built.
+- **The snapshot of every tick is kept in memory to look back at, up to 256 MB**, about six and a half minutes of simulated time; the oldest go first and the app says so.
+- **Choosing a pace does not start the simulation.** The Run button does.
+- **The camera:** scroll zooms; in orbit a drag turns; a drag with Cmd or Ctrl held, or with the middle button, slides the view over the floor; a double click centres it.
+- **The eyes are drawn as the fly's field of view**, the front between the two, so the right eye is the left one's mirror image.
 - **"Another fly" is not a place tool yet.** A brain cannot be added to a running world (section 2 lists several flies for the second build, and the place tool with them).
 
 Open:
@@ -205,13 +210,13 @@ To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `car
   - "Not the fly": the stand-ins, the supplied behaviours, the experimenter's inputs (held, changed, let go) and the tether as switches, and the line over the view that says what is moving the body;
   - the two eyes, ommatidium by ommatidium; watched groups of neurons with their rates over the last seconds, added by a selector;
   - the session log: everything done by hand and everything that happened, with its tick;
-  - the transport: run, pause, one tick, restart, pace; simulated time, tick, real-time factor, compute time per tick, whole-brain spikes, snapshots dropped; the timeline with every act and event;
+  - the transport: run, pause, one tick, restart, pace; simulated time, tick, real-time factor, compute time per tick, whole-brain spikes, snapshots dropped; the timeline across the whole width with every act and event, which can be dragged to look back at any tick that has been simulated (a click ahead of now says it has not been simulated yet);
   - "save recording", and a check that makes the recording again on a new brain and says whether every hash was met.
 
 **Not built yet**, of what section 2 marks for the first build:
 
 - Simulate's Brain view and the small soma cloud on the World view. The tab says so.
-- On Simulate's World view: the camera through the eyes; "save as an experiment"; a second fly; odour, light and wind as place tools (the world has them, the tools do not); labels in the view at the legs that taste; taking a watched group away.
+- On Simulate's World view: the camera through the eyes; running on from an earlier tick; the switches and inputs as they were at a tick being looked back at (they are shown as they are now); "save as an experiment"; a second fly; odour, light and wind as place tools (the world has them, the tools do not); labels in the view at the legs that taste; taking a watched group away.
 - Experiment's Brain view; an experiment as an editable form; the arm editor and the expectation editor; export; the results of a screen (a screen can be run and its report is saved, and nothing shows its ranking).
 - History's detail of one item (every hash, the model constants), and reopening an old run in place of the latest.
 - The fly is a plain drawn model. The mesh is asset work of its own (`plan.md`, phase 6).
@@ -224,4 +229,4 @@ To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `car
 - They run a live simulation through the commands (ticks, things done by hand, a refusal, a pace, saving) beside the same run made with the core alone, and compare positions, commands and the recordings, which must be equal; the saved recording made again on a new brain meets its hash.
 - The snapshot's layout is pinned by a file (`backend/tests/fixtures/snapshot-v1.bin` with its description) that the backend's test writes and compares, and that the page's own decoder reads in its test (`ui/src/snapshot.test.ts`).
 - `DROSOPHILA_SELFTEST=1` opens the real window, asks the backend for its status through the window's own channel, opens a simulation and fetches a snapshot of its second tick as bytes, checks the page drew, and closes.
-- The screens were photographed in a headless browser against the mock, and Simulate was driven there with real clicks (a post placed and dragged, a switch, a ball sent at the fly, run, save, check), each compared with what the backend then reported.
+- The screens were photographed in a headless browser against the mock, and Simulate was driven there with real clicks on a screen of two device pixels a pixel (a post placed and dragged, a switch, a ball sent at the fly, run, looking back and to now, sliding the view, save, check), each compared with what the backend then reported.

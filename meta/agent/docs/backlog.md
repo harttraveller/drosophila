@@ -179,7 +179,7 @@ Raised by the user on 2026-11-14, as a deferred task. Not started.
 
 From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
 
-- **Simulate, World, what is left**: the camera through the eyes; "save as an experiment" (the scenario as the protocol, what was done by hand as an arm); playing a recorded simulation back in the view, and scrubbing back; a second fly while it runs, which needs the core to add a creature to a running simulation; odour, light and wind tools; taking a watched group away; labels in the view.
+- **Simulate, World, what is left**: the camera through the eyes; "save as an experiment" (the scenario as the protocol, what was done by hand as an arm); playing a recorded simulation back in the view; running on from an earlier tick (looking back is built, and does not rewind); the switches as they were at a tick looked back at; a second fly while it runs, which needs the core to add a creature to a running simulation; odour, light and wind tools; taking a watched group away; labels in the view.
 - **A session's parts are not in a scenario file.** "Save as scenario" keeps the world, the flies, the inputs and the tether; a stand-in or supplied behaviour that was switched is not something a scenario file can say.
 - **Snapshots only of what is shown.** Every snapshot carries all 3,064 sensor values (12 kB). `plan.md` asks for heavy data only while its panel is open.
 - **A check of a long recording blocks its command** for as long as the run took. It should be a job in the queue.
