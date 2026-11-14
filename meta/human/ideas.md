@@ -29,3 +29,8 @@ Maybe could integrate rustworkx in a way that allows you to load the brain as a 
 ## expanded scope: scientific research tool
 
 Maybe try and make this an entire scientific research tool, where humans or agents can conduct research to try and more accurately map out the function of the fly connectome, such that each circuit or even neuron is interpretable?
+
+
+## UI
+
+Add `train` panel, `embody` tabs, which allow for training fly to reach objective, exporting trained graph, and linking fly to robotic system respectively.
