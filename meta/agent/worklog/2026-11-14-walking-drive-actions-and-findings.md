@@ -53,3 +53,18 @@ With PubMed and Consensus available after a reload of the session.
 - `findings.md`, entry 18 lists what the check changed. The main ones: the antennal lobe cell types `settled` makes inhibitory may really be excitatory; the decoder for turns in flight reads an inhibitory neuron as excitatory; leg contact does stop flight in the fly, through inhibitory ascending neurons, where the model does the opposite.
 - `deviations.md`: the basis for the walking drive is stated as what it is, an entry in the MaleCNS authors' table that the cited article's abstract does not confirm.
 - No code or harness file was changed.
+
+## The walking drive's basis, and a workflow for research
+
+- **Read the full text of Sapkal et al. 2024** (PubMed Central). It settles the walking drive: activating either neuron pair starts forward walking, DNg100's much more strongly. It also shows that the "feeding stops walking" result is a published one, from the same kind of model on FlyWire, and gives expected outcomes for several more comparisons. A short run of four of them agrees with the article (`fidelity.md`, section 16, last part).
+- **A sweep for stale statements** found places the earlier literature check had not reached, now updated:
+  - the `source` text of four harness entries (`walk_drive`, `walk_halt`, `flight_yaw`, `takeoff`) in `tools/validate/drosophila_validate/literature.py`; the harness was regenerated and its id is now `7f6a07ea4c645081`. Nothing computed changed;
+  - the evidence text of the antennal lobe addition in `python/drosophila/preset.py`;
+  - `fidelity.md`, sections 7 and 16 (dated notes), and the action table in `plan.md`.
+- **Searched:** `meta/agent/docs/`, `python/drosophila/`, `tools/validate/`, for the neuron names involved (DNg100, DNg97, DNg60, DNb01, DNa15, lLN1_bc, AN19A018) and for "from memory", "not checked", "unverified", "not consulted".
+- **`meta/agent/directives/research.md`** (new) and a section in `AGENTS.md`: how a new or corrected fact is cited, recorded and propagated.
+- `uv run check` passes all eight steps.
+
+Left as they are, with backlog entries: the `walk_halt` entry reads Bluebell and not the Brake neurons; the walking drive treats the two walking types alike; the decoder for turns in flight adds an inhibitory neuron; take-off discards its direction; `python/drosophila/fly.py` still labels DNg60 "halting" (the Python path is to be replaced).
+
+Still unverified: that loss of leg contact starts flight (`findings.md`, entries 13 and 18); the 130 Hz Giant Fiber figure taken from a reference project's description (`fidelity.md`, section 3); which MaleCNS type is the article's Foxglove.

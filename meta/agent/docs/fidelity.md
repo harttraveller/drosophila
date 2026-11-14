@@ -139,7 +139,7 @@ Sugar: 34 neurons at 150 Hz.
 | Smell | 489,117 | 8,441 | The mushroom body (Kenyon cells: `KCg-m` at 76 Hz) and the antennal lobe (`lLN1_bc` at 323 Hz) |
 
 - These are loops of neurons that excite each other strongly enough to keep going. The model has nothing that would stop them: no adaptation, no synaptic depression, no graded neurons.
-- **The smell loop has a known handle.** `lLN1_bc` (30 local neurons of the antennal lobe) is predicted to be cholinergic. Making it and `GLNO` inhibitory, as one reference project (Strandbeest) did, removes the activity after smell at 0.2 mV and leaves 31 ± 31 thousand at 0.275 mV. Making all twenty cholinergic-predicted local-neuron types inhibitory does no better. Whether these cells are in fact inhibitory was not checked against the literature.
+- **The smell loop has a known handle.** `lLN1_bc` (30 local neurons of the antennal lobe) is predicted to be cholinergic. Making it and `GLNO` inhibitory, as one reference project (Strandbeest) did, removes the activity after smell at 0.2 mV and leaves 31 ± 31 thousand at 0.275 mV. Making all twenty cholinergic-predicted local-neuron types inhibitory does no better. Whether these cells are in fact inhibitory was not checked against the literature. (Checked 2026-11-14: excitatory cholinergic local neurons exist in the antennal lobe, so they may not be. `findings.md`, entry 18.)
 - **The loop after a loom is the flight motor circuit**, and it survives every change tried, at about 4 thousand spikes per second in every fly. A real fly's flight, once started, also sustains itself; that is an observation, not a claim that the model is right about it.
 
 ## 8. Weight per contact and contact threshold
@@ -323,7 +323,7 @@ It produces the antennal grooming command strongly, as the published model repor
 
 ## 16. The walking drive and the fly's actions
 
-`uv run validate actions`, 2026-11-14. The literature harness after channel list 2: 153 sense entries, 14 action entries, id `bb5c4a477c1f3897`. 6 flies, ticks of 20 ms. Level actions are from 0 to 1 (turns from -1 to 1, positive to the left) and are means over the last 0.3 s of a 0.5 s stimulus; the three events are counts per fly.
+`uv run validate actions`, 2026-11-14. The literature harness after channel list 2: 153 sense entries, 14 action entries, id `bb5c4a477c1f3897` when these were run. (The wording of four entries' sources was brought up to date with the literature later the same day, which changes the id to `7f6a07ea4c645081` and nothing that is computed.) 6 flies, ticks of 20 ms. Level actions are from 0 to 1 (turns from -1 to 1, positive to the left) and are means over the last 0.3 s of a 0.5 s stimulus; the three events are counts per fly.
 
 **The walking drive.** Section 15 found that nothing in the model starts a walk. The harness now has a sensor value, `walk_drive`, which holds a current on the walking neurons DNg100 and DNg97 (`deviations.md`, section 3). Model `settled`, the drive held for 1 s:
 
@@ -417,3 +417,22 @@ It produces the antennal grooming command strongly, as the published model repor
 - A tenth of the drive, on four neurons, takes the network to a million spikes per second, and it stays there.
 - The forward command is zero throughout: in that state the walking neurons are held silent although their current is still on.
 - In that state front leg rubbing and song read as on whatever is sensed. The tables are printed by the experiment.
+
+**Against a published account of halting.** Sapkal et al. (2024; `references.md`) report which neurons stop a walking fly in two situations, from experiments and from the same kind of model run on the FlyWire brain. The same neurons here, by the names the MaleCNS neuron table gives them. Model `settled`, `walk_drive` 0.5, each stimulus for 0.5 s, 6 flies, Hz per neuron. A short run, not part of `uv run validate actions`.
+
+| Stimulus | Walking: DNg100 (BDN2) | Walking: DNg97 (oDN1) | Feeding halt: DNg60 (Bluebell) | Brake: AN19A018 | Head grooming command: DNg12 types | Feeding: MN9 |
+|---|---|---|---|---|---|---|
+| Nothing | 24.0 | 15.0 | 0 | 3.0 | 0 | 0 |
+| Sugar | 0 | 0.3 | 4.0 | 0.3 | 0 | 23.8 |
+| Wind on both antennae | 0 | 0 | 0 | 9.7 | 60.0 | 2.0 |
+| Bitter | 6.8 | 9.8 | 0 | 4.8 | 0 | 0 |
+
+| What the article reports | Here |
+|---|---|
+| Sugar taste suppresses both walking types (their model) | Yes: both fall silent |
+| Sugar recruits the feeding halt neurons and not the grooming commands (their model) | Yes for Bluebell; Foxglove is not identified in MaleCNS |
+| A grooming stimulus recruits the grooming commands and not the feeding halt neurons (their model; they used head bristles) | Yes, with wind on the antennae as the stimulus |
+| Grooming recruits the Brake neurons, which stop walking (their experiments) | The Brake neurons rise from 3 to 10 Hz and walking stops; that one causes the other was not tested |
+
+- The agreement is on a different connectome from the one the article used, and with a nerve cord, which theirs did not have.
+- Nothing here was tuned to produce it. But it is one preset and one short run, and the decisive test, silencing each halt neuron in turn, has not been done.

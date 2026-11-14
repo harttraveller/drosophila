@@ -137,7 +137,9 @@ SETTLED = Preset(
             evidence=(
                 f"{_FIDELITY}, activity that outlasts its input. The two cell types are "
                 "predicted to be cholinergic; one reference project (Strandbeest) made the "
-                "same change. Unverified against the literature"
+                "same change. The literature gives a reason to doubt it: excitatory, "
+                "cholinergic local neurons do exist in the antennal lobe (Shang et al. 2007, "
+                "doi:10.1016/j.cell.2006.12.034), so the prediction may be right"
             ),
             by_type={"lLN1_bc": -1, "GLNO": -1},
         ),

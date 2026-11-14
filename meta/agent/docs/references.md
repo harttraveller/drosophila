@@ -10,7 +10,16 @@ Every article the agent docs cite, with what it is cited for and how far it was 
 
 ## Walking and halting
 
-- **Sapkal et al. 2024.** Sapkal N, Mancini N, Kumar DS, et al. Neural circuit mechanisms underlying context-specific halting in Drosophila. *Nature* 634:191-200. [doi:10.1038/s41586-024-07854-7](https://doi.org/10.1038/s41586-024-07854-7). PMID 39358520. Abstract read: two halting mechanisms. "Walk-OFF" uses GABAergic neurons that inhibit specific descending walking commands in the brain and is engaged during feeding. "Brake" uses excitatory neurons in the nerve cord and is engaged during grooming. **Not in the abstract:** the names BDN2 and oDN1, and that activating DNg100 or DNg97 alone makes a fly walk. Those come from the MaleCNS authors' table of descending neurons and the neuron table's `synonyms` column, which cite this article.
+- **Sapkal et al. 2024.** Sapkal N, Mancini N, Kumar DS, et al. Neural circuit mechanisms underlying context-specific halting in Drosophila. *Nature* 634:191-200. [doi:10.1038/s41586-024-07854-7](https://doi.org/10.1038/s41586-024-07854-7). PMID 39358520, PMC11446846. **Full text read** (PubMed Central, 2026-11-14; figures and supplementary tables not available). What it is cited for, each found in the text:
+  - Three halting neurons: Foxglove (FG) and Bluebell (BB), GABAergic neurons of the lower brain that descend to the front of the nerve cord, and Brake (BRK), excitatory neurons of the nerve cord with ascending projections.
+  - Walking neurons from the authors' earlier work: P9 (DNp09) drives forward walking with turning, BPN drives straight forward walking, MDN drives backward walking.
+  - BRK suppresses all walking commands. FG suppresses the forward component of walking. BB mainly suppresses the turning that P9 induces.
+  - Activating oDN1 or BDN2 starts walking, BDN2 much more strongly, also in flies with the head removed. Only silencing BDN2 reduces forward speed. BDN2's activity follows forward and not angular velocity. The authors suggest BDN2 is critical in spontaneous walking and oDN1 redundant or used in particular contexts.
+  - A leaky integrate-and-fire model of the whole FlyWire brain was used. In it, sugar taste neurons driven with P9 or BPN suppress oDN1 and BDN2; silencing FG releases them.
+  - FG and BB are downstream of the sugar pathway and are needed for halting at food; silencing them does not change proboscis extension.
+  - BRK is recruited during grooming; the head grooming commands (DNg12) are the main input to the front BRK neurons. In the model, head bristle input drives DNg12 and not FG or BB, and sugar the reverse.
+  - Flies with the head removed have no inherent drive to walk forwards, as intact flies do.
+  - **Not in the text:** which MaleCNS types these names correspond to. BDN2 = DNg100, oDN1 = DNg97 and BB = DNg60 are from the MaleCNS neuron table's `synonyms` column; BRK = AN19A018 is inferred from the MaleCNS authors' table, which gives that type as halting and cites this article, and from its count of six per side. FG is not identified in MaleCNS.
 
 ## Escape, take-off, flight and landing
 

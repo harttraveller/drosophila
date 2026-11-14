@@ -503,7 +503,7 @@ The actions of the reduced body, which are the behaviour-level actuator channels
 | Walk forwards and backwards | `walk_forward` | DNg100, DNg97, DNp09; MDN for backwards | Sets speed; legs step at the rate a fly's would |
 | Turn while walking | `walk_turn` | DNa02, DNa01, left against right | Sets yaw rate |
 | Sidestep | `walk_sideways` | - | Sets sideways speed |
-| Stop | `walk_halt` | DNg60 | Brakes the walk |
+| Stop | `walk_halt` | DNg60, which in the fly mainly stops turning; the neurons that stop all walking are not read yet (`backlog.md`) | Brakes the walk |
 | Escape jump | `jump` | The Giant Fiber | An impulse away from the threat, then flight |
 | Take off | `takeoff` | DNp02, DNp04, DNp11 | Wings raised, then a jump into flight |
 | Land | `land` | DNp07, DNp10 | Legs extended; flight ends on contact |
@@ -669,7 +669,7 @@ Work:
    - the three silencing experiments the model's authors ship with their sugar result (reproduced on FlyWire in phase 3);
    - bitter suppressing the sugar response;
    - the four pathways of phase 4;
-   - feeding stops walking, and which neurons do it (Sapkal et al. 2024; `findings.md`, entry 6);
+   - from Sapkal et al. 2024, whose full text gives the outcome of each in the fly or in the authors' own model (`references.md`): feeding stops walking and silencing the neuron Foxglove restores it; activating DNg100 or DNg97 starts forward walking and silencing DNg100 slows it; the Brake neurons stop all walking; sugar recruits the feeding halt neurons and not the grooming commands, and head bristles the reverse (`findings.md`, entries 5 and 6);
    - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song);
    - leg contact stops flight, through inhibitory ascending neurons (Kuo et al. 2026, a preprint), where the model currently does the opposite (`findings.md`, entry 13).
 

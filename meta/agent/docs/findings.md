@@ -70,6 +70,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. Artic
 
 - **Seen:** driving the wind and gravity cells of both antennae switches on antennal grooming and head grooming, fires the landing neurons, and gives a backwards walking command of -0.15. Nothing that would correct a tilt.
 - **Might mean:** these cells are one population in the annotation (475 cells called wind and gravity) and the harness drives them all alike. In the fly, different cells of this organ answer wind, gravity and sound, and touching the antenna is what starts grooming.
+- **The stop is what the fly does when it grooms.** In the fly, grooming commands recruit ascending "Brake" neurons that stop walking and steady the standing legs; the command neurons for head grooming (the DNg12 types) are their main input at the front legs (Sapkal et al. 2024, full text). In the model under this stimulus the DNg12 types fire at 60 Hz, the Brake neurons (AN19A018) rise from 3 to 10 Hz, and the walking neurons fall silent (`fidelity.md`, section 16).
 - **Test:** split the population by the subtypes in the neuron table's `synonyms` and drive each alone.
 
 ## 6. Feeding stops walking
@@ -77,9 +78,10 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. Artic
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** with the walking neurons held on, sugar on the proboscis takes the forward command from 0.52 to 0.01. The walking neurons themselves fall from about 22 and 12 Hz to under 2 Hz, although their current is still on. When the sugar is removed the fly walks again. On a rewired graph sugar changes nothing (0.78 before, 0.79 during).
-- **Might mean:** the connectome contains a path by which taste suppresses the walking command. That is a behaviour of the real fly, and its mechanism is published: a "walk-OFF" mechanism, engaged during feeding, in which GABAergic neurons in the brain inhibit specific descending walking commands (Sapkal et al. 2024). What the model does has the same shape: the walking neurons are silenced while their drive is still on. This is the first interaction between two behaviours seen in this model here, and it was not built in.
-- **Caution:** one preset, six flies, one control. The halting neuron the harness reads (DNg60) reaches only 0.11, so the suppression is mostly by some other route than the one read. DNg60 is predicted GABAergic in MaleCNS, which agrees with the article's account of the walk-OFF neurons.
-- **Test:** find the path. Silence candidate neurons between the taste cells and DNg100 one type at a time and see which restores walking. Compare with the neurons Sapkal et al. name.
+- **This reproduces a published result.** Sapkal et al. (2024, full text read) ran the same kind of model on the FlyWire brain: sugar taste neurons driven together with walking neurons, reading the same two descending types (their oDN1 and BDN2, MaleCNS's DNg97 and DNg100). They found both "tightly regulated" by the balance of walking and feeding drive, and that silencing one GABAergic neuron, Foxglove, releases them. In flies, Foxglove and a second neuron, Bluebell, are recruited to halt during feeding, and silencing them does not affect proboscis extension. So what is seen here is their result again, on a different connectome and a nerve cord they did not have, and it was not built in.
+- **The pattern of who is recruited matches too.** With sugar the model's Bluebell (DNg60) fires and neither the Brake neurons nor the head grooming commands do; with wind on the antennae it is the reverse (`fidelity.md`, section 16). The article reports the same split in its model: sugar recruits Foxglove and Bluebell and not the grooming commands, head bristles the reverse.
+- **Caution:** one preset, six flies, one control. Foxglove is not identified in MaleCNS: the neuron table carries the article's names for Bluebell and for the walking neurons but not for Foxglove.
+- **Test:** find Foxglove. It should be a GABAergic neuron of the lower brain, downstream of the sugar neurons, with strong inhibitory input to DNg100 and DNg97; silencing it should bring the walk back while sugar is still on, as it does in the article's model. An ablation screen over the inhibitory inputs of DNg100 does this (plan phase 11).
 
 ## 7. A loom stops the walk and turns the fly away
 
@@ -110,7 +112,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. Artic
 2026-11-14 (`fidelity.md`, section 16).
 
 - **Seen:** under the same current, DNg100 fires at the rate the current alone gives (22 Hz at 8 mV) and DNg97 at 12 to 14 Hz. On a rewired graph both fire at the full rate. Also, the neuron dMS9, which the MaleCNS authors' table gives for pulse song, fires at 12 to 30 Hz whenever the walking neurons are driven.
-- **Might mean:** activity that DNg100 starts in the nerve cord comes back and inhibits DNg97, so the two walking pathways are not independent in this graph. dMS9 may be part of walking circuits as well as song, or its place in the model's nerve cord is wrong.
+- **Might mean:** activity that DNg100 starts in the nerve cord comes back and inhibits DNg97, so the two walking pathways are not independent in this graph. In the fly the two are not equal either: activating BDN2 (DNg100) gives much the stronger walking, only silencing BDN2 slows a walking fly, and the authors suggest oDN1 (DNg97) is redundant or used in particular contexts (Sapkal et al. 2024, full text). dMS9 may be part of walking circuits as well as song, or its place in the model's nerve cord is wrong.
 - **Test:** drive each pair alone and read the other.
 
 ## 11. Under the published signs, four neurons start the runaway
@@ -198,7 +200,7 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. Artic
 
 ## 18. What the literature check changed
 
-2026-11-14. The statements marked "from memory" were checked against PubMed and Consensus, abstracts only (`references.md`). Most stood. These did not, or turned up something new:
+2026-11-14. The statements marked "from memory" were checked against PubMed and Consensus, from abstracts except where `references.md` says the full text was read. Most stood. These did not, or turned up something new:
 
 - **The antennal lobe cell types made inhibitory in `settled` may really be excitatory.** `saturation.md` took `lLN1_bc`, predicted cholinergic, as a likely wrong prediction, since most local neurons there release GABA (Wilson and Laurent 2005). But a population of cholinergic, excitatory local neurons exists in the antennal lobe (Shang et al. 2007). So the prediction may be right, and the cause of the lasting activity after a smell may be elsewhere: these neurons' strength, or a missing brake. Whether `lLN1_bc` is that population is not known to me.
 - **The mushroom body's brake is non-spiking, and local.** APL does not fire spikes (Amin et al. 2020), which supports hypothesis H4 of `saturation.md`. But its inhibition is local within the neuron, not one global signal, so a single gain for all Kenyon cells would not be a faithful stand-in. MaleCNS has one APL per side, predicted GABAergic.
@@ -208,4 +210,5 @@ Each entry says what was **seen**, what it **might mean**, and a **test**. Artic
 - **Octopamine is not what starts flight** (Brembs et al. 2007); it regulates how flight starts and is sustained.
 - **Three predicted signs agree with published identities**: APL (GABA), DNb01 (glutamate, inhibitory) and DNg60 (GABA, a halting neuron of Sapkal et al. 2024).
 - **Still from memory:** that loss of leg contact starts flight.
-- **Checked only as far as the abstract, and it matters:** that activating DNg100 or DNg97 alone makes a fly walk. The walking drive rests on it (`deviations.md`, section 3). It comes from the MaleCNS authors' table, which cites Sapkal et al. 2024; the abstract speaks of "descending walking commands" and does not name them.
+- **The basis of the walking drive: settled the same day by reading the full text.** Activating oDN1 or BDN2 starts forward walking, BDN2 much more strongly; flies with the head removed still walk when either is activated; only silencing BDN2 slows a walking fly; and BDN2's activity follows forward speed and not turning (Sapkal et al. 2024). That BDN2 is DNg100 and oDN1 is DNg97 rests on the MaleCNS neuron table's `synonyms` column; the article's own identifier table was not available.
+- **The harness's halting entry reads the wrong neuron for a full stop.** It reads DNg60, which is Bluebell. In the article Bluebell mainly suppresses turning, Foxglove suppresses forward walking, and the neurons that stop all walking are the Brake neurons. It is in the backlog.

@@ -22,7 +22,7 @@
       "offset": 7.0,
       "limit": 11.0,
       "provenance": "hand_set",
-      "source": "DNg100 (BDN2) and DNg97 (oDN1): activating either makes a fly walk (Sapkal et al. 2024, as listed in the MaleCNS authors' table of descending neurons). That the urge is a current on these cells, and its size, are this project's: the model has no internal state to start a walk"
+      "source": "DNg100 (BDN2) and DNg97 (oDN1): activating either makes a fly walk forwards, BDN2 more strongly, and silencing BDN2 slows a walking fly (Sapkal et al. 2024, full text read; the match of these names to MaleCNS types is from the MaleCNS neuron table). That the urge is a current on these cells, and its size, are this project's: the model has no internal state to start a walk"
     },
     {
       "channel": "taste_labellum",
@@ -3355,7 +3355,7 @@
         }
       },
       "provenance": "literature",
-      "source": "DNg60, halting: function from the MaleCNS authors' table of descending neurons. Full scale hand-set"
+      "source": "DNg60 (Bluebell), halting: function from the MaleCNS authors' table of descending neurons. In Sapkal et al. 2024 Bluebell mainly suppresses turning, a second neuron (Foxglove, not identified in MaleCNS) suppresses forward walking, and the neurons that stop all walking are the ascending Brake neurons, which this entry does not read. Full scale hand-set"
     },
     {
       "channel": "jump",
@@ -3461,7 +3461,7 @@
         }
       },
       "provenance": "literature",
-      "source": "DNp02, DNp04 and DNp11, escape takeoff by routes other than the Giant Fiber: function from the MaleCNS authors' table of descending neurons (Dombrovski et al. 2023). Spike count, window and refractory period are hand-set"
+      "source": "DNp02, DNp04 and DNp11, escape takeoff by routes other than the Giant Fiber: function from the MaleCNS authors' table of descending neurons (Dombrovski et al. 2023). In that article two take-off neurons promote opposite directions; pooling them here discards the direction. Spike count, window and refractory period are hand-set"
     },
     {
       "channel": "land",
@@ -3545,7 +3545,7 @@
         }
       },
       "provenance": "literature",
-      "source": "DNa15 and DNb01, turns in flight: function from the MaleCNS authors' table of descending neurons (Ros et al. 2024). Which side turns which way is assumed, not checked; the 25 Hz full scale is hand-set"
+      "source": "DNa15 and DNb01, turns in flight: function from the MaleCNS authors' table of descending neurons (Ros et al. 2024). In that article each turn direction has an excitatory neuron and an inhibitory one, DNb01; this entry adds the two, which may be wrong. Which side turns which way is assumed, not checked; the 25 Hz full scale is hand-set"
     },
     {
       "channel": "groom",

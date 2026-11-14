@@ -75,10 +75,11 @@ def senses() -> list[Json]:
             {"type": ["DNg100", "DNg97"]},
             "current",
             WALK_DRIVE,
-            "DNg100 (BDN2) and DNg97 (oDN1): activating either makes a fly walk (Sapkal et "
-            "al. 2024, as listed in the MaleCNS authors' table of descending neurons). That "
-            "the urge is a current on these cells, and its size, are this project's: the "
-            "model has no internal state to start a walk",
+            "DNg100 (BDN2) and DNg97 (oDN1): activating either makes a fly walk forwards, "
+            "BDN2 more strongly, and silencing BDN2 slows a walking fly (Sapkal et al. 2024, "
+            "full text read; the match of these names to MaleCNS types is from the MaleCNS "
+            "neuron table). That the urge is a current on these cells, and its size, are "
+            "this project's: the model has no internal state to start a walk",
             offset=GAP,
             limit=GAP + WALK_DRIVE,
             provenance="hand_set",
@@ -315,7 +316,10 @@ def actions() -> list[Json]:
         action(
             "walk_halt",
             {"level": {"terms": [term(["DNg60"], 1.0, 30.0)], "tau": 100.0}},
-            f"DNg60, halting: {table}. Full scale hand-set",
+            f"DNg60 (Bluebell), halting: {table}. In Sapkal et al. 2024 Bluebell mainly "
+            "suppresses turning, a second neuron (Foxglove, not identified in MaleCNS) "
+            "suppresses forward walking, and the neurons that stop all walking are the "
+            "ascending Brake neurons, which this entry does not read. Full scale hand-set",
         ),
         action(
             "jump",
@@ -356,8 +360,9 @@ def actions() -> list[Json]:
             "takeoff",
             event(["DNp02", "DNp04", "DNp11"]),
             f"DNp02, DNp04 and DNp11, escape takeoff by routes other than the Giant Fiber: "
-            f"{table} (Dombrovski et al. 2023). Spike count, window and refractory period are "
-            "hand-set",
+            f"{table} (Dombrovski et al. 2023). In that article two take-off neurons promote "
+            "opposite directions; pooling them here discards the direction. Spike count, "
+            "window and refractory period are hand-set",
         ),
         action(
             "land",
@@ -374,8 +379,10 @@ def actions() -> list[Json]:
                     "tau": 100.0,
                 }
             },
-            f"DNa15 and DNb01, turns in flight: {table} (Ros et al. 2024). Which side turns "
-            "which way is assumed, not checked; the 25 Hz full scale is hand-set",
+            f"DNa15 and DNb01, turns in flight: {table} (Ros et al. 2024). In that article "
+            "each turn direction has an excitatory neuron and an inhibitory one, DNb01; this "
+            "entry adds the two, which may be wrong. Which side turns which way is assumed, "
+            "not checked; the 25 Hz full scale is hand-set",
         ),
         action(
             "groom",

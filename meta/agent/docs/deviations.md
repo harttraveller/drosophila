@@ -60,7 +60,7 @@ Added 2026-11-14.
 
 **Why.** The model is silent without input. Nothing in it fires by itself, so nothing starts a walk, and in a one-minute closed loop the fly stood still under both presets (`fidelity.md`, section 15). A real fly starts walking from inside: arousal, hunger, the time of day. The model has none of these. The drive stands in for them.
 
-**Why these neurons.** The MaleCNS authors' table of descending neurons lists both pairs as walking neurons, citing Sapkal et al. (2024), and the neuron table gives them that article's names BDN2 and oDN1. The article's abstract describes halting neurons that inhibit "descending walking commands" and does not name them. That activating either pair alone makes a fly walk is therefore taken from the table and has not been read in the article itself. If it holds, the drive is the same intervention as that experiment, held instead of pulsed.
+**Why these neurons.** In the fly, activating either pair starts forward walking, DNg100 (the article's BDN2) much more strongly, and it does so even in flies with the head removed. Only silencing BDN2 slows a walking fly, and its activity follows forward speed (Sapkal et al. 2024, full text read). The drive is the same intervention as that experiment, held instead of pulsed. The same article notes that flies without a head have no inherent drive to walk as intact flies do, which is the thing this drive stands in for. That the article's names are these MaleCNS types is taken from the MaleCNS neuron table.
 
 **What is ours and not the literature's.** That the urge to walk arrives at these neurons at all (in a fly it arrives from neurons upstream of them), that it is a current, and its size.
 

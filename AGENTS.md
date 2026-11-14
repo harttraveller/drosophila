@@ -40,6 +40,17 @@ When you complete a task, add a log of it to meta/agent/worklog/.
 
 When you want to write docs, markdown write ups, etc, add them to meta/agent/docs/ instead of elsewhere in the repository. This is because your text throughput is orders of magnitude higher than human throughput, so if you just scatter them around the project the developer(s) won't have the time to read them, and so they'll become noise.
 
+## Research and claims
+
+When you learn something about the fly or the model from a source, or find that an earlier statement is wrong, follow `meta/agent/directives/research.md`. In short:
+
+- Every article cited has a full citation with a link in `meta/agent/docs/references.md`, which also says what it is cited for and how far it was read. Cite it in the text as (Author Year). Do not cite what you have not read, and do not fill in details the source did not give.
+- A statement about the fly that has not been checked at a source carries the words "from memory".
+- A new or corrected fact is propagated to every place the old one appears before the task is done: the agent docs, the `source` text of harness entries and their generator, preset texts, code comments, the plan and the backlog. Search the repository for it; do not rely on remembering where it was written.
+- Living text is rewritten. Dated records (a reported run in `fidelity.md`, a worklog entry) are not rewritten: they get a dated note.
+- If a correction bears on behaviour and the code is not changed in the same task, a backlog entry says so.
+- Measurements go in `fidelity.md`, observations and hypotheses in `findings.md`, departures from the published model in `deviations.md`.
+
 ## Checks
 
 `uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust` or `uv run check python` runs one half. The tool lives in `tools/check/`.
