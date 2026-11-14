@@ -320,6 +320,8 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     let first = backend.snapshot().unwrap();
     let word = |at: usize| u32::from_le_bytes(first[at..at + 4].try_into().unwrap());
     assert_eq!((word(0), word(4), tick_of(&first)), (MAGIC, VERSION, 0));
+    assert_eq!(word(48) & 1, 0, "opened, it stands still");
+    assert_eq!(opened["kept"], json!([0, 0]));
     assert_eq!(opened["snapshot"]["header"], HEADER);
     let last = opened["snapshot"]["sections"]
         .as_array()
@@ -395,6 +397,37 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     }
     let described = ask(&backend, json!({"cmd": "session"}));
     assert!(described["structure"].as_u64() > opened["structure"].as_u64());
+
+    // Every tick made can be looked back at, each read with the things there
+    // were then: the post was put in before tick 11.
+    assert_eq!(described["kept"], json!([0, 50]));
+    let eras = described["eras"].as_array().unwrap();
+    assert_eq!(
+        eras.iter()
+            .map(|era| era["from"].as_u64().unwrap())
+            .collect::<Vec<_>>(),
+        [0, 11]
+    );
+    assert_eq!(eras[1]["things"][0]["name"], "post");
+    let back = backend.snapshot_at(10).unwrap();
+    assert_eq!(
+        (tick_of(&back), section(&opened, &back, "flies")),
+        (10, drawn.clone())
+    );
+    assert_eq!(section(&opened, &back, "acted"), acted);
+    let after = backend.snapshot_at(11).unwrap();
+    assert_eq!(
+        u32::from_le_bytes(after[60..64].try_into().unwrap()),
+        1,
+        "one thing"
+    );
+    assert_eq!(after.len(), back.len() + 16);
+    assert!(backend.snapshot_at(51).is_none(), "not simulated yet");
+    assert_eq!(
+        tick_of(&backend.snapshot().unwrap()),
+        50,
+        "looking back moves nothing"
+    );
     assert_eq!(described["things"].as_array().unwrap().len(), 1);
     assert_eq!(described["inputs"]["walk_drive"], 0.8);
     let kinds: Vec<&str> = described["log"]

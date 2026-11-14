@@ -31,13 +31,15 @@ declare global {
 const HTTP = "http://127.0.0.1:7878/command";
 const HTTP_SNAPSHOT = "http://127.0.0.1:7878/snapshot";
 
-/** The live simulation's latest snapshot as bytes, or null if there is none. */
-async function snapshot(): Promise<ArrayBuffer | null> {
+/** The live simulation's latest snapshot as bytes, or the one of a tick it has
+ * made; null if there is none. */
+async function snapshot(tick?: number): Promise<ArrayBuffer | null> {
   if (window.__TAURI__) {
-    const bytes = (await window.__TAURI__.core.invoke("snapshot", {})) as ArrayBuffer;
+    const bytes = (await window.__TAURI__.core.invoke("snapshot", { tick: tick ?? null })) as ArrayBuffer;
     return bytes.byteLength > 0 ? bytes : null;
   }
-  const response = await fetch(HTTP_SNAPSHOT, { cache: "no-store" });
+  const address = tick === undefined ? HTTP_SNAPSHOT : `${HTTP_SNAPSHOT}?tick=${tick}`;
+  const response = await fetch(address, { cache: "no-store" });
   if (response.status !== 200) return null;
   return response.arrayBuffer();
 }

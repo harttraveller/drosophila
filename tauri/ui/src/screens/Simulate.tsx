@@ -51,7 +51,7 @@ const TOOLS: { tool: Tool | null; label: string; glyph: string; about: string }[
   { tool: null, label: "Fly", glyph: "✣", about: "Not built yet: a fly cannot be added to a running world" },
 ];
 
-const empty = (): LiveFeed => ({ info: null, snap: null, history: {} });
+const empty = (): LiveFeed => ({ info: null, snap: null, now: null, live: null, history: {} });
 
 function formOf(thing: LiveThing): string {
   if ("patch" in thing.form) return `patch · r ${thing.form.patch.radius} mm`;
@@ -78,9 +78,24 @@ export function Simulate(props: {
   const [saving, setSaving] = useState<string | null>(null);
   const [saved, setSaved] = useState<{ run: string; verdict: string | null } | null>(null);
   const [status, setStatus] = useState("");
+  // The tick being looked back at, or null when what is shown is now.
+  const [looking, setLooking] = useState<number | null>(null);
+  const look = useRef<number | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const say = useCallback((text: string) => setToast(text), []);
+  useEffect(() => {
+    if (toast === null) return;
+    const timer = window.setTimeout(() => setToast(null), 3200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+  const lookAt = useCallback((tick: number | null) => {
+    look.current = tick;
+    setLooking(tick);
+  }, []);
 
   const adopt = useCallback(
     (found: SessionInfo | null) => {
+      feed.current.now = found;
       feed.current.info = found;
       setInfo(found);
       onInfo(found);
@@ -94,6 +109,7 @@ export function Simulate(props: {
       setSaved(null);
       setSelected(null);
       setTool(null);
+      lookAt(null);
       backend
         .openSession(path, seed, kept.watch)
         .then((found) => {
@@ -106,7 +122,7 @@ export function Simulate(props: {
         .catch(onFail)
         .finally(() => setOpening(null));
     },
-    [adopt, kept.watch, onFail, onKeep],
+    [adopt, kept.watch, lookAt, onFail, onKeep],
   );
 
   // On arriving: the simulation that is open, or the scenario last open, or
@@ -142,6 +158,8 @@ export function Simulate(props: {
     let asked = 0;
     let failed = 0;
     let lastTick = -1;
+    // The tick being looked back at whose snapshot is in hand.
+    let shown = -1;
     const describe = () => {
       if (asking) return;
       asking = true;
@@ -150,7 +168,8 @@ export function Simulate(props: {
         .session()
         .then((found) => {
           if (!stop && found) {
-            feed.current.info = found;
+            feed.current.now = found;
+            if (look.current === null) feed.current.info = found;
             setInfo(found);
           }
         })
@@ -165,23 +184,49 @@ export function Simulate(props: {
       if (busy || performance.now() < failed) return;
       busy = true;
       try {
+        const back = look.current;
+        const known = feed.current.now;
+        if (back !== null && known) {
+          // Looking back: the snapshot of that tick, read with the things and
+          // gauges there were then. The simulation stays where it is.
+          if (performance.now() - asked > 500) describe();
+          if (shown !== back) {
+            const bytes = await backend.snapshot(back);
+            const era = [...known.eras].reverse().find((one) => one.from <= back);
+            if (bytes && era && !stop) {
+              const snap = decode(bytes, era.sections);
+              feed.current.info = {
+                ...known,
+                structure: snap.structure,
+                things: era.things,
+                gauges: era.gauges,
+                snapshot: { ...known.snapshot, sections: era.sections },
+              };
+              feed.current.snap = snap;
+              shown = back;
+            }
+          }
+          return;
+        }
         const bytes = await backend.snapshot();
         if (bytes && !stop) {
           const head = header(bytes);
-          const known = feed.current.info;
           if (!known || head.structure !== known.structure || performance.now() - asked > 500) describe();
           if (known) {
             const snap = decode(bytes, known.snapshot.sections);
-            if (snap.tick < lastTick) feed.current.history = {};
             if (snap.tick !== lastTick && snap.structure === known.structure) {
               known.gauges.forEach((gauge, index) => {
                 if (gauge.slot !== null) return;
                 const points = (feed.current.history[gauge.name] ??= []);
-                points.push([snap.values.gauges[index * 3], snap.values.gauges[index * 3 + 1]]);
+                if (points.length > 0 && points[points.length - 1][0] >= snap.tick) return;
+                points.push([snap.tick, snap.values.gauges[index * 3], snap.values.gauges[index * 3 + 1]]);
                 if (points.length > 300) points.shift();
               });
             }
             lastTick = snap.tick;
+            shown = -1;
+            feed.current.info = known;
+            feed.current.live = snap;
             feed.current.snap = snap;
           }
         }
@@ -203,7 +248,7 @@ export function Simulate(props: {
   useEffect(() => {
     let resume: Pace | null = null;
     const hidden = () => {
-      const snap = feed.current.snap;
+      const snap = feed.current.live;
       if (document.hidden) {
         if (snap && snap.running) {
           resume = snap.pace < 0 ? "fast" : { times: snap.pace };
@@ -230,8 +275,7 @@ export function Simulate(props: {
       const heading = ((flies[3] * 180) / Math.PI) % 360;
       setStatus(
         `x ${flies[0].toFixed(1)} · y ${flies[1].toFixed(1)} mm   heading ${heading.toFixed(0)}°   ` +
-          `${flies[9].toFixed(1)} mm/s   ${flies[6] > 0.5 ? "in the air" : "on the ground"}   ` +
-          `energy ${flies[10].toFixed(2)}   crop ${flies[11].toFixed(2)} µl`,
+          `${flies[9].toFixed(1)} mm/s   ${flies[6] > 0.5 ? "in the air" : "on the ground"}`,
       );
     }, 200);
     return () => window.clearInterval(timer);
@@ -239,9 +283,36 @@ export function Simulate(props: {
 
   const act = useCallback(
     (what: Act) => {
+      if (look.current !== null) {
+        say(`You are looking back at tick ${look.current}. Go to now to change anything.`);
+        return;
+      }
       backend.act(what).catch(onFail);
     },
-    [onFail],
+    [onFail, say],
+  );
+
+  // Looks at a time on the timeline: one that has been simulated, or now.
+  const seek = useCallback(
+    (seconds: number) => {
+      const now = feed.current.now;
+      const live = feed.current.live;
+      if (!now || !live) return;
+      if (!Number.isFinite(seconds)) {
+        lookAt(null);
+        return;
+      }
+      const tick = Math.round((seconds * 1000) / now.tick_ms);
+      if (tick >= live.tick) {
+        if (tick > live.tick) say("Cannot go forward: that has not been simulated yet. Run the simulation to get there.");
+        lookAt(null);
+        return;
+      }
+      if (live.running) backend.pace("paused").catch(onFail);
+      if (tick < now.kept[0]) say(`Ticks before ${now.kept[0]} are no longer kept.`);
+      lookAt(Math.max(tick, now.kept[0]));
+    },
+    [lookAt, onFail, say],
   );
 
   const place = useCallback(
@@ -290,10 +361,25 @@ export function Simulate(props: {
     [act],
   );
 
-  const run = (running: boolean) => backend.pace(running ? pace : "paused").catch(onFail);
+  const run = (running: boolean) => {
+    // Running goes on from now, whatever was being looked at.
+    if (running) lookAt(null);
+    backend.pace(running ? pace : "paused").catch(onFail);
+  };
+  // The pace is how fast it runs when it runs; choosing one does not start it.
   const choose = (next: Pace) => {
     setPace(next);
-    if (feed.current.snap?.running) backend.pace(next).catch(onFail);
+    if (look.current === null && feed.current.live?.running) backend.pace(next).catch(onFail);
+  };
+  const step = () => {
+    const back = look.current;
+    const live = feed.current.live;
+    if (back !== null && live) {
+      // One tick on through what has been simulated, up to now.
+      lookAt(back + 1 >= live.tick ? null : back + 1);
+      return;
+    }
+    backend.step(1).catch(onFail);
   };
   const watch = (name: string, selector: Record<string, string[]>) => {
     backend.watch({ name, selector }).catch(onFail);
@@ -533,6 +619,7 @@ export function Simulate(props: {
               onPick={setSelected}
               onDrag={drag}
             />
+            {looking !== null && <div className="lookingback">looking back · tick {looking}</div>}
             <div className="over top">
               <div className="switch">
                 {(["follow", "orbit", "top"] as const).map((camera) => (
@@ -563,7 +650,9 @@ export function Simulate(props: {
             </div>
             <div className="over bottom mono">
               <span>{status}</span>
-              <span className="dimmer">5 mm lines</span>
+              <span className="dimmer">
+                {kept.camera === "orbit" ? "drag turns · " : ""}⌘-drag slides · scroll zooms · double-click centres · 5 mm lines
+              </span>
             </div>
           </div>
           <div className="lower">
@@ -578,13 +667,20 @@ export function Simulate(props: {
           <NotTheFly info={info} onAct={act} />
         </div>
       </div>
+      {toast !== null && (
+        <div className="toast" onClick={() => setToast(null)}>
+          {toast}
+        </div>
+      )}
       <LiveTransport
         feed={feed}
         pace={pace}
         onPace={choose}
         onRun={run}
-        onStep={() => backend.step(1).catch(onFail)}
+        onStep={step}
         onRestart={() => open(info.path, info.seed)}
+        onSeek={seek}
+        looking={looking}
         recording={
           saved === null ? (
             <button title="Save everything done so far, to make this run again" onClick={record}>

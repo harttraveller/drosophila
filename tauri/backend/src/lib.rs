@@ -786,6 +786,16 @@ impl Backend {
         session.as_ref().and_then(Session::snapshot)
     }
 
+    /// The snapshot of a tick the live simulation has made, to look back at.
+    /// `None` if there is no simulation, the tick has not been made, or it is
+    /// no longer kept.
+    pub fn snapshot_at(&self, tick: u64) -> Option<Arc<Vec<u8>>> {
+        let session = self.session.lock().expect("no holder panics");
+        session
+            .as_ref()
+            .and_then(|session| session.snapshot_at(tick))
+    }
+
     fn scenarios(&self) -> Value {
         let mut listed = Vec::new();
         for (folder, saved) in [

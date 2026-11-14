@@ -7,7 +7,8 @@
 //!
 //! It listens on this machine only. `POST /command` takes a command as JSON
 //! and answers with the backend's reply. `GET /snapshot` answers with the live
-//! simulation's latest snapshot as bytes, or with nothing if there is none.
+//! simulation's latest snapshot as bytes, and `GET /snapshot?tick=12` with the
+//! one of that tick; with nothing if there is none.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -67,8 +68,16 @@ fn serve(backend: &Backend, mut stream: TcpStream) {
     let mut parts = first.split_whitespace();
     match (parts.next(), parts.next()) {
         (Some("OPTIONS"), _) => respond(&mut stream, "204 No Content", ""),
-        (Some("GET"), Some("/snapshot")) => {
-            let bytes = backend.snapshot();
+        (Some("GET"), Some(path)) if path.split('?').next() == Some("/snapshot") => {
+            // `/snapshot` is the latest; `/snapshot?tick=12` is that tick's.
+            let tick = path
+                .split_once("?tick=")
+                .map(|(_, tick)| tick.parse::<u64>());
+            let bytes = match tick {
+                None => backend.snapshot(),
+                Some(Ok(tick)) => backend.snapshot_at(tick),
+                Some(Err(_)) => None,
+            };
             respond_bytes(&mut stream, bytes.as_deref().map_or(&[], Vec::as_slice));
         }
         (Some("POST"), Some("/command")) => {

@@ -1,6 +1,11 @@
-// The world of the live simulation, drawn from its latest snapshot. Nothing
-// here simulates or moves anything: a click or a drag is sent as a request, and
-// what is drawn is where the simulation then says things are.
+// The world of the live simulation, drawn from a snapshot of it: the latest, or
+// an earlier one that is being looked back at. Nothing here simulates or moves
+// anything: a click or a drag is sent as a request, and what is drawn is where
+// the simulation then says things are.
+//
+// The camera: scroll zooms, a drag turns it (in orbit), a drag with Cmd or Ctrl
+// held (or with the middle button) slides the view over the floor, and a
+// double click centres it again.
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -109,7 +114,9 @@ export function LiveViewport(props: {
     }
 
     const flies: FlyModel[] = [];
-    const trails: { line: THREE.Line; points: Float32Array; count: number }[] = [];
+    // Each point of a path with the tick it was seen at, so that looking back
+    // draws the path up to then.
+    const trails: { line: THREE.Line; points: Float32Array; ticks: number[] }[] = [];
     for (let index = 0; index < first.flies; index += 1) {
       const colour = FLY_COLOURS[index % FLY_COLOURS.length];
       const fly = makeFly(colour);
@@ -125,7 +132,7 @@ export function LiveViewport(props: {
       );
       line.frustumCulled = false;
       scene.add(line);
-      trails.push({ line, points, count: 0 });
+      trails.push({ line, points, ticks: [] });
     }
 
     // The things of the world, made again whenever the description changes.
@@ -177,17 +184,19 @@ export function LiveViewport(props: {
     const orbit = { bearing: 0.95, lift: 0.5, reach: 20, top: arena.radius * 2.75 };
     const target = new THREE.Vector3();
     let settled = false;
+    // How far the view has been slid from its centre, in the simulation's x and y.
+    const pan = { x: 0, y: 0 };
 
     // Where on the floor the pointer is, in the simulation's millimetres.
     const caster = new THREE.Raycaster();
     const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    const onFloor = (event: PointerEvent): [number, number] | null => {
+    const onFloor = (event: PointerEvent, through: THREE.Camera = camera): [number, number] | null => {
       const box = renderer.domElement.getBoundingClientRect();
       const pointer = new THREE.Vector2(
         ((event.clientX - box.left) / box.width) * 2 - 1,
         -((event.clientY - box.top) / box.height) * 2 + 1,
       );
-      caster.setFromCamera(pointer, camera);
+      caster.setFromCamera(pointer, through);
       const hit = new THREE.Vector3();
       return caster.ray.intersectPlane(ground, hit) ? [hit.x, -hit.z] : null;
     };
@@ -203,12 +212,29 @@ export function LiveViewport(props: {
       }
       return best;
     };
-    let press: { x: number; y: number; moved: boolean; thing: string | null; sent: number } | null = null;
+    let press: {
+      x: number;
+      y: number;
+      moved: boolean;
+      thing: string | null;
+      sent: number;
+      /** If the view is being slid: the point of the floor that was grabbed,
+       * with the camera and the slide as they were then. */
+      grabbed: { at: [number, number]; camera: THREE.Camera; pan: { x: number; y: number } } | null;
+    } | null = null;
     const down = (event: PointerEvent) => {
       const at = onFloor(event);
       const thing = at ? under(at[0], at[1]) : null;
       const grabbed = thing !== null && thing === live.current.selected && !live.current.placing;
-      press = { x: event.clientX, y: event.clientY, moved: false, thing: grabbed ? thing : null, sent: 0 };
+      const sliding = event.metaKey || event.ctrlKey || event.button === 1;
+      press = {
+        x: event.clientX,
+        y: event.clientY,
+        moved: false,
+        thing: grabbed && !sliding ? thing : null,
+        sent: 0,
+        grabbed: sliding && at ? { at, camera: camera.clone(), pan: { ...pan } } : null,
+      };
       renderer.domElement.setPointerCapture(event.pointerId);
     };
     const move = (event: PointerEvent) => {
@@ -216,6 +242,19 @@ export function LiveViewport(props: {
       const [dx, dy] = [event.clientX - press.x, event.clientY - press.y];
       if (!press.moved && Math.hypot(dx, dy) < 4) return;
       press.moved = true;
+      if (press.grabbed !== null) {
+        // The floor is held where it was taken: the view slides until that
+        // point is under the pointer again.
+        // Worked out through the camera as it was when the floor was taken,
+        // so that it does not depend on how often the picture is drawn.
+        const at = onFloor(event, press.grabbed.camera);
+        if (at) {
+          pan.x = press.grabbed.pan.x - (at[0] - press.grabbed.at[0]);
+          pan.y = press.grabbed.pan.y - (at[1] - press.grabbed.at[1]);
+          settled = false;
+        }
+        return;
+      }
       if (press.thing !== null) {
         // The thing is asked to go where the pointer is; it is drawn where the
         // simulation then puts it.
@@ -257,6 +296,14 @@ export function LiveViewport(props: {
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerup", up);
     canvas.addEventListener("wheel", wheel, { passive: false });
+    const centre = () => {
+      pan.x = 0;
+      pan.y = 0;
+      settled = false;
+    };
+    const menu = (event: Event) => event.preventDefault();
+    canvas.addEventListener("dblclick", centre);
+    canvas.addEventListener("contextmenu", menu);
 
     let lastTick = -1;
     let handle = 0;
@@ -279,7 +326,6 @@ export function LiveViewport(props: {
       if (snap) {
         const values = snap.values.flies;
         const width = info.names.fly_fields.length;
-        if (snap.tick < lastTick) trails.forEach((trail) => (trail.count = 0));
         flies.forEach((fly, index) => {
           const at = index * width;
           if (!values || at + width > values.length) return;
@@ -294,11 +340,17 @@ export function LiveViewport(props: {
             speed: values[at + 9],
           });
           const trail = trails[index];
-          if (snap.tick !== lastTick && trail.count < TRAIL) {
-            trail.points.set([values[at], values[at + 2] + 0.03, -values[at + 1]], trail.count * 3);
-            trail.count += 1;
-            trail.line.geometry.setDrawRange(0, trail.count);
+          const count = trail.ticks.length;
+          if (count < TRAIL && (count === 0 || snap.tick > trail.ticks[count - 1])) {
+            trail.points.set([values[at], values[at + 2] + 0.03, -values[at + 1]], count * 3);
+            trail.ticks.push(snap.tick);
             (trail.line.geometry.getAttribute("position") as THREE.BufferAttribute).needsUpdate = true;
+          }
+          if (snap.tick !== lastTick) {
+            // The path up to the tick that is shown.
+            let shown = trail.ticks.length;
+            while (shown > 0 && trail.ticks[shown - 1] > snap.tick) shown -= 1;
+            trail.line.geometry.setDrawRange(0, shown);
           }
         });
         lastTick = snap.tick;
@@ -323,10 +375,10 @@ export function LiveViewport(props: {
       const fly = flies[0].group.position;
       const mode = live.current.camera;
       if (mode === "top") {
-        camera.position.set(0, orbit.top, 0.001);
-        target.set(0, 0, 0);
+        target.set(pan.x, 0, -pan.y);
+        camera.position.set(target.x, orbit.top, target.z + 0.001);
       } else {
-        const aim = new THREE.Vector3(fly.x, Math.max(fly.y, 0.4), fly.z);
+        const aim = new THREE.Vector3(fly.x + pan.x, Math.max(fly.y, 0.4), fly.z - pan.y);
         if (settled) target.lerp(aim, closing);
         else target.copy(aim);
         settled = true;
@@ -353,6 +405,8 @@ export function LiveViewport(props: {
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("wheel", wheel);
+      canvas.removeEventListener("dblclick", centre);
+      canvas.removeEventListener("contextmenu", menu);
       renderer.dispose();
       dispose(scene);
       element.removeChild(canvas);

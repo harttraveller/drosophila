@@ -25,12 +25,15 @@ fn command(backend: State<'_, Arc<Backend>>, request: String) -> String {
     backend.handle(&request)
 }
 
-/// The live simulation's latest snapshot, as bytes; empty if there is no
-/// simulation. The one thing that does not cross as JSON, since it is asked
+/// The live simulation's latest snapshot, or the one of a tick it has made, as
+/// bytes; empty if there is none. The one thing that does not cross as JSON, since it is asked
 /// for many times a second.
 #[tauri::command]
-fn snapshot(backend: State<'_, Arc<Backend>>) -> tauri::ipc::Response {
-    let bytes = backend.snapshot();
+fn snapshot(backend: State<'_, Arc<Backend>>, tick: Option<u64>) -> tauri::ipc::Response {
+    let bytes = match tick {
+        Some(tick) => backend.snapshot_at(tick),
+        None => backend.snapshot(),
+    };
     tauri::ipc::Response::new(bytes.map_or_else(Vec::new, |bytes| bytes.to_vec()))
 }
 

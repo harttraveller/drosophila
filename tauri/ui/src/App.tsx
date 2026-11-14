@@ -180,7 +180,20 @@ export function App() {
     <div className="app">
       <div className="top">
         <div className="brand">
-          <i />
+          {/* The mark of the design: an ommatidium and the six around it. */}
+          <svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="drosophila">
+            <circle cx="12" cy="12" r="2.6" fill="#f4904a" />
+            {[
+              [18, 12],
+              [6, 12],
+              [15, 17.2],
+              [9, 17.2],
+              [15, 6.8],
+              [9, 6.8],
+            ].map(([x, y]) => (
+              <circle key={`${x}:${y}`} cx={x} cy={y} r="2.6" fill="#c4513b" />
+            ))}
+          </svg>
           drosophila
         </div>
         <div className="tabs">

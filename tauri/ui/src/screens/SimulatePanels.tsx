@@ -9,9 +9,14 @@ import type { Feed } from "../components/LiveViewport";
 import type { Snapshot } from "../snapshot";
 import type { Act, Gauge, LogLine, Pace, SessionInfo } from "../types";
 
+/** `info` and `snap` are what is shown: the simulation as it is now, or an
+ * earlier tick of it that is being looked back at. */
 export interface LiveFeed extends Feed {
-  /** For each watched group, its left and right rates at the last ticks seen. */
-  history: Record<string, [number, number][]>;
+  /** The simulation as it is now: its description and its latest snapshot. */
+  now: SessionInfo | null;
+  live: Snapshot | null;
+  /** For each watched group: the tick, and its left and right rates then, for the last ticks seen. */
+  history: Record<string, [number, number, number][]>;
 }
 
 export type FeedRef = { current: LiveFeed };
@@ -117,6 +122,10 @@ export function Commands(props: { feed: FeedRef }) {
                 {event ? (
                   last === undefined ? (
                     <span className="dimmer">{quiet ? "no signal" : "not fired"}</span>
+                  ) : feed.snap && last > feed.snap.tick ? (
+                    <span className="dimmer" title="It last fired after the tick being looked at">
+                      later, at {last}
+                    </span>
                   ) : (
                     <span title="The tick it last fired at">at {last}</span>
                   )
@@ -334,6 +343,11 @@ export function Eyes(props: { feed: FeedRef }) {
     if (!context) return;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
+    // Which way each eye faces: the front of the fly is between the two.
+    context.fillStyle = "#808c96";
+    context.font = "10px 'IBM Plex Mono', monospace";
+    context.textAlign = "center";
+    context.fillText("→ front ←", width / 2, height - 2);
     info.names.eyes.forEach((eye, which) => {
       if (eye.length === 0) return;
       // The two hex coordinates run up and forwards and up and backwards:
@@ -345,8 +359,12 @@ export function Eyes(props: { feed: FeedRef }) {
       const half = width / 2;
       const scale = Math.min((half - 16) / (right - left + 1), (height - 10) / ((high - low + 1) * 0.58));
       const dot = Math.max(scale * 0.62, 1);
+      // The core's eye looks further forwards as the difference rises, on
+      // both sides. Drawn as the fly's field of view, the front is between
+      // the two eyes: the right eye is the left one's mirror image.
+      const forwards = which === 0 ? 1 : -1;
       eye.forEach(([a, b, slot]) => {
-        const x = which * half + half / 2 + (a - b - (left + right) / 2) * scale;
+        const x = which * half + half / 2 + forwards * (a - b - (left + right) / 2) * scale;
         const y = height / 2 - (a + b - (low + high) / 2) * scale * 0.58;
         const light = sensed && slot !== null ? sensed[slot] : 0;
         const level = Math.round(38 + 217 * Math.min(Math.max(light, 0), 1));
@@ -403,8 +421,9 @@ export function selector(text: string): Record<string, string[]> | null {
   return Object.keys(out).length > 0 ? out : null;
 }
 
-function Spark(props: { points: [number, number][] }) {
-  const { points } = props;
+function Spark(props: { points: [number, number, number][]; upTo: number }) {
+  // Up to the tick that is shown.
+  const points = props.points.filter(([tick]) => tick <= props.upTo).map(([, left, right]) => [left, right]);
   const top = Math.max(1, ...points.map(([left, right]) => Math.max(left, right)));
   const path = (side: 0 | 1) =>
     points
@@ -482,7 +501,7 @@ export function Watched(props: {
                     {gauge.neurons[0] + gauge.neurons[1] + gauge.neurons[2]} neurons
                   </div>
                 </div>
-                <Spark points={feed.history[gauge.name] ?? []} />
+                <Spark points={feed.history[gauge.name] ?? []} upTo={feed.snap ? feed.snap.tick : 0} />
                 <div className="mono value">
                   {quiet ? <span className="dimmer">no signal</span> : <Rates gauge={gauge} rates={rates} index={index} />}
                 </div>
@@ -540,46 +559,55 @@ export function LiveTransport(props: {
   onRun: (running: boolean) => void;
   onStep: () => void;
   onRestart: () => void;
+  /** Asks to look at a time: one already simulated, or now. */
+  onSeek: (seconds: number) => void;
+  /** The tick being looked back at, or null when what is shown is now. */
+  looking: number | null;
   recording: React.ReactNode;
 }) {
   useBeat(100);
+  const line = useRef<HTMLDivElement>(null);
+  const held = useRef(false);
   const feed = props.feed.current;
-  const info = feed.info;
+  const info = feed.now;
   const snap = feed.snap;
-  if (!info) return <div className="transport" />;
+  const live = feed.live;
+  if (!info) return <div className="transport tall" />;
   const tick = info.tick_ms / 1000;
+  // The time that is shown, and the time the simulation has reached.
   const now = snap ? snap.seconds : 0;
-  const seconds = Math.max(info.scenario.seconds, now);
+  const reached = live ? live.seconds : now;
+  const seconds = Math.max(info.scenario.seconds, reached);
+  const seek = (event: React.PointerEvent) => {
+    const box = line.current?.getBoundingClientRect();
+    if (!box) return;
+    props.onSeek(Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1) * seconds);
+  };
   const share = (time: number) => `${(100 * Math.min(Math.max(time / Math.max(seconds, 1e-9), 0), 1)).toFixed(3)}%`;
   const marks = info.log.filter((line) => line.kind !== "watch" && line.kind !== "refused");
   const labelled = marks.filter(
     (mark, index, all) => index === 0 || (mark.tick - all[index - 1].tick) * tick > seconds / 8,
   );
-  const running = snap?.running ?? false;
-  const asked = snap ? (snap.pace < 0 ? Infinity : snap.pace) : 0;
-  const slow = running && Number.isFinite(asked) && snap !== null && snap.factor < 0.9 * asked;
+  const running = props.looking === null && (live?.running ?? false);
+  const asked = live ? (live.pace < 0 ? Infinity : live.pace) : 0;
+  const slow = running && Number.isFinite(asked) && live !== null && live.factor < 0.9 * asked;
   const same = (a: Pace, b: Pace) => JSON.stringify(a) === JSON.stringify(b);
   return (
-    <div className="transport">
-      <div className="row">
-        <button title="Start the scenario again" onClick={props.onRestart}>
-          ⏮
-        </button>
-        <button className="primary" style={{ width: 34 }} onClick={() => props.onRun(!running)}>
-          {running ? "❚❚" : "▶"}
-        </button>
-        <button title="One tick" onClick={props.onStep}>
-          ⏭
-        </button>
-      </div>
-      <div className="switch">
-        {PACES.map(([label, pace]) => (
-          <span key={label} className={same(props.pace, pace) ? "on" : ""} onClick={() => props.onPace(pace)}>
-            {label}
-          </span>
-        ))}
-      </div>
-      <div className="timeline" style={{ cursor: "default" }}>
+    <div className="transport tall">
+      <div
+        className="timeline"
+        ref={line}
+        title="Drag to look back at what has been simulated"
+        onPointerDown={(event) => {
+          held.current = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          seek(event);
+        }}
+        onPointerMove={(event) => held.current && seek(event)}
+        onPointerUp={() => {
+          held.current = false;
+        }}
+      >
         <div className="track" />
         {info.scenario.window && (
           <div
@@ -590,7 +618,7 @@ export function LiveTransport(props: {
             }}
           />
         )}
-        <div className="played" style={{ width: share(now) }} />
+        <div className="played" style={{ width: share(reached) }} />
         {marks.map((mark, index) => (
           <div
             key={index}
@@ -603,6 +631,30 @@ export function LiveTransport(props: {
         ))}
         <div className="head" style={{ left: share(now) }} />
       </div>
+      <div className="controls">
+      <div className="row">
+        <button title="Start the scenario again" onClick={props.onRestart}>
+          ⏮
+        </button>
+        <button
+          className="primary"
+          style={{ width: 84 }}
+          title={running ? "Pause the simulation" : "Run the simulation at the pace chosen"}
+          onClick={() => props.onRun(!running)}
+        >
+          {running ? "❚❚ Pause" : "▶ Run"}
+        </button>
+        <button title="One tick" onClick={props.onStep}>
+          ⏭
+        </button>
+      </div>
+      <div className="switch">
+        {PACES.map(([label, pace]) => (
+          <span key={label} className={same(props.pace, pace) ? "on" : ""} onClick={() => props.onPace(pace)}>
+            {label}
+          </span>
+        ))}
+      </div>
       <div className="readout">
         <div className="label">Sim time</div>
         <b>{now.toFixed(3)} s</b>
@@ -614,7 +666,7 @@ export function LiveTransport(props: {
       <div className="readout">
         <div className="label">Real-time factor</div>
         <b>
-          {running && snap ? `${snap.factor.toFixed(2)}×` : "paused"}
+          {running && live ? `${live.factor.toFixed(2)}×` : "paused"}
           {slow && <span className="dimmer"> slow motion</span>}
         </b>
       </div>
@@ -628,9 +680,19 @@ export function LiveTransport(props: {
       </div>
       <div className="readout">
         <div className="label">Snapshots dropped</div>
-        <b>{snap ? snap.dropped : 0}</b>
+        <b>{live ? live.dropped : 0}</b>
       </div>
+      {/* Always there, so that the timeline keeps its width while it is dragged. */}
+      <button
+        title="Show the simulation as it is now"
+        style={{ visibility: props.looking === null ? "hidden" : "visible" }}
+        onClick={() => props.onSeek(Infinity)}
+      >
+        To now ⏵
+      </button>
+      <div className="spacer" />
       {props.recording}
+      </div>
     </div>
   );
 }

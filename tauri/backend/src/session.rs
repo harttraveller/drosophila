@@ -16,6 +16,10 @@
 //!   number goes up whenever the shape of the snapshot changes, and the
 //!   snapshot carries the number it was made under.
 //!
+//! The snapshot of every tick is also kept, up to a size, so that the view can
+//! look back at what has been simulated. Looking back changes nothing: the
+//! simulation stays where it is.
+//!
 //! The pace is a fraction of real time, or as fast as it runs. When the brain
 //! is slower than the pace asked for, the world slows down and the factor
 //! says so: a tick is never skipped.
@@ -43,6 +47,9 @@ const WINDOW: f64 = 0.5;
 const HASH_EVERY: u64 = 50;
 /// The most snapshots made in a second of wall time.
 const SNAPSHOTS: f64 = 60.0;
+/// The most bytes of past snapshots that are kept; the oldest go first. At
+/// 13 kB a tick this is about six and a half minutes of simulated time.
+const KEPT_BYTES: usize = 256 << 20;
 
 /// The first four bytes of a snapshot, and the version of its layout.
 pub const MAGIC: u32 = 0x594C_4644;
@@ -108,10 +115,19 @@ struct Latest {
     dropped: u32,
 }
 
+/// The snapshot of each tick made so far, oldest first, as far back as they
+/// are kept. The ticks are consecutive.
+#[derive(Default)]
+struct Past {
+    snapshots: VecDeque<(u64, Arc<Vec<u8>>)>,
+    bytes: usize,
+}
+
 struct Shared {
     inbox: Mutex<Inbox>,
     wake: Condvar,
     latest: Mutex<Latest>,
+    past: Mutex<Past>,
     description: Mutex<Arc<Value>>,
 }
 
@@ -282,9 +298,10 @@ impl Session {
                 taken: true,
                 dropped: 0,
             }),
+            past: Mutex::new(Past::default()),
             description: Mutex::new(Arc::new(Value::Null)),
         });
-        let runner = Runner {
+        let mut runner = Runner {
             shared: Arc::clone(&shared),
             file: Arc::clone(file),
             names: names(&live),
@@ -304,10 +321,13 @@ impl Session {
             noted_end: false,
             fired: BTreeMap::new(),
             events,
+            eras: Vec::new(),
+            shape: None,
         };
         // The first description and snapshot are there before this returns.
+        runner.keep();
         runner.describe();
-        runner.publish(true);
+        runner.publish(false);
         let thread = std::thread::Builder::new()
             .name("simulation".to_owned())
             .spawn(move || runner.run())
@@ -345,6 +365,16 @@ impl Session {
     /// The description, as it last was.
     pub fn description(&self) -> Arc<Value> {
         Arc::clone(&self.shared.description.lock().expect("no holder panics"))
+    }
+
+    /// The snapshot of a tick that has been made, if it is still kept.
+    pub fn snapshot_at(&self, tick: u64) -> Option<Arc<Vec<u8>>> {
+        let past = self.shared.past.lock().expect("no holder panics");
+        let first = past.snapshots.front()?.0;
+        let index = usize::try_from(tick.checked_sub(first)?).ok()?;
+        past.snapshots
+            .get(index)
+            .map(|(_, bytes)| Arc::clone(bytes))
     }
 
     /// The latest snapshot. Taking it marks it as seen.
@@ -458,6 +488,11 @@ struct Runner {
     fired: BTreeMap<usize, u64>,
     /// Which actuator values are events.
     events: Vec<usize>,
+    /// Each stretch of ticks whose snapshots have one shape: the tick it
+    /// starts at, the things in the world then, the gauges, the sections.
+    eras: Vec<Value>,
+    /// What the present era's shape is told by.
+    shape: Option<String>,
 }
 
 /// A thing done by hand, in a few words.
@@ -617,6 +652,7 @@ impl Runner {
         self.seen.leaps = leaps;
         self.seen.struck = struck;
         self.seen.fed = fed;
+        self.keep();
     }
 
     fn describe(&self) {
@@ -632,33 +668,14 @@ impl Runner {
             })
             .collect();
         let inputs: BTreeMap<&str, f64> = simulation.inputs().collect();
-        let gauges: Vec<Value> = self
-            .gauges
-            .gauges()
-            .iter()
-            .map(|gauge| json!({ "name": gauge.name, "slot": gauge.slot, "neurons": gauge.neurons() }))
-            .collect();
-        // By the channel list, since before the first tick nothing has been
-        // commanded or sensed yet.
-        let channels = simulation.creatures()[0].fly().layout();
-        let (acted, sensed) = (channels.actuator_count(), channels.sensor_count());
-        let sections: Vec<Value> = layout(
-            simulation.creatures().len(),
-            world.things.len(),
-            acted,
-            gauges.len(),
-            sensed,
-        )
-        .iter()
-        .map(|section| {
-            json!({
-                "name": section.name,
-                "offset": section.offset,
-                "count": section.count,
-                "width": section.width,
-            })
-        })
-        .collect();
+        let gauges = self.gauges_told();
+        let sections = self.sections_told();
+        let kept = {
+            let past = self.shared.past.lock().expect("no holder panics");
+            let first = past.snapshots.front().map_or(0, |(tick, _)| *tick);
+            let last = past.snapshots.back().map_or(0, |(tick, _)| *tick);
+            [first, last]
+        };
         let description = json!({
             "structure": self.structure,
             "path": self.path,
@@ -686,6 +703,8 @@ impl Runner {
             "window": self.gauges.window(),
             "terms": self.live.terms(),
             "fired": self.fired,
+            "eras": self.eras,
+            "kept": kept,
             "log": self.log,
             "error": self.error,
             "names": self.names,
@@ -694,8 +713,85 @@ impl Runner {
         *self.shared.description.lock().expect("no holder panics") = Arc::new(description);
     }
 
+    fn gauges_told(&self) -> Vec<Value> {
+        self.gauges
+            .gauges()
+            .iter()
+            .map(|gauge| json!({ "name": gauge.name, "slot": gauge.slot, "neurons": gauge.neurons() }))
+            .collect()
+    }
+
+    /// Where the sections of a snapshot made now are.
+    fn sections_told(&self) -> Vec<Value> {
+        let simulation = self.live.simulation();
+        // By the channel list, since before the first tick nothing has been
+        // commanded or sensed yet.
+        let channels = simulation.creatures()[0].fly().layout();
+        layout(
+            simulation.creatures().len(),
+            simulation.world.things.len(),
+            channels.actuator_count(),
+            self.gauges.gauges().len(),
+            channels.sensor_count(),
+        )
+        .iter()
+        .map(|section| {
+            json!({
+                "name": section.name,
+                "offset": section.offset,
+                "count": section.count,
+                "width": section.width,
+            })
+        })
+        .collect()
+    }
+
+    /// Keeps the snapshot of the tick just made, to be looked back at.
+    fn keep(&mut self) {
+        let simulation = self.live.simulation();
+        let tick = simulation.ticks();
+        // A snapshot can be read only with the things and gauges there were
+        // when it was made: a new era starts when those change.
+        let names: Vec<&str> = simulation
+            .world
+            .things
+            .iter()
+            .map(|thing| thing.name.as_str())
+            .collect();
+        let shape = format!("{}\n{}", names.join("\n"), self.gauges.gauges().len());
+        if self.shape.as_deref() != Some(shape.as_str()) {
+            self.eras.push(json!({
+                "from": tick,
+                "things": simulation.world.things,
+                "gauges": self.gauges_told(),
+                "sections": self.sections_told(),
+            }));
+            self.shape = Some(shape);
+        }
+        let bytes = Arc::new(self.bytes(false, 0));
+        let mut past = self.shared.past.lock().expect("no holder panics");
+        past.bytes += bytes.len();
+        past.snapshots.push_back((tick, bytes));
+        while past.bytes > KEPT_BYTES {
+            let Some((_, gone)) = past.snapshots.pop_front() else {
+                break;
+            };
+            past.bytes -= gone.len();
+        }
+    }
+
     /// Makes a snapshot of things as they stand and leaves it for the view.
     fn publish(&self, running: bool) {
+        let mut latest = self.shared.latest.lock().expect("no holder panics");
+        if !latest.taken {
+            latest.dropped += 1;
+        }
+        latest.bytes = Some(Arc::new(self.bytes(running, latest.dropped)));
+        latest.taken = false;
+    }
+
+    /// A snapshot of things as they stand.
+    fn bytes(&self, running: bool, dropped: u32) -> Vec<u8> {
         let simulation = self.live.simulation();
         let mut flies = Vec::with_capacity(simulation.creatures().len() * FLY.len());
         for creature in simulation.creatures() {
@@ -729,10 +825,6 @@ impl Runner {
         for index in 0..self.gauges.gauges().len() {
             rates.extend(self.gauges.rates(index).map(|rate| rate as f32));
         }
-        let mut latest = self.shared.latest.lock().expect("no holder panics");
-        if !latest.taken {
-            latest.dropped += 1;
-        }
         let flags = u32::from(running)
             | (u32::from(self.live.ended()) << 1)
             | (u32::from(self.error.is_some()) << 2)
@@ -744,7 +836,7 @@ impl Runner {
             factor: if running { self.factor as f32 } else { 0.0 },
             compute_ms: self.compute_ms as f32,
             spikes: self.gauges.spikes() as f32,
-            dropped: latest.dropped,
+            dropped,
             flags,
             pace: match self.pace {
                 Pace::Paused => 0.0,
@@ -752,14 +844,12 @@ impl Runner {
                 Pace::Fast => -1.0,
             },
         };
-        let bytes = encode(
+        encode(
             &header,
             [&flies, &things, &acted, &rates, &sensed],
             simulation.creatures().len() as u32,
             simulation.world.things.len() as u32,
-        );
-        latest.bytes = Some(Arc::new(bytes));
-        latest.taken = false;
+        )
     }
 
     fn run(mut self) {
@@ -769,6 +859,8 @@ impl Runner {
         let mut published = Instant::now();
         let mut described = Instant::now();
         let mut told = self.structure;
+        // Whether a tick has been made that the description does not tell of.
+        let mut stale = false;
         let shared = Arc::clone(&self.shared);
         loop {
             // What has been asked for since the last tick.
@@ -783,6 +875,11 @@ impl Runner {
                         && (inbox.pace == Pace::Paused || self.error.is_some());
                     if !idle {
                         break;
+                    }
+                    if stale {
+                        // Come to a stop: the description is brought up to it.
+                        self.describe();
+                        stale = false;
                     }
                     if self.pace != inbox.pace {
                         // Standing still, the pace asked for is still shown.
@@ -830,6 +927,9 @@ impl Runner {
                 self.describe();
                 described = now;
                 told = self.structure;
+                stale = false;
+            } else if running {
+                stale = true;
             }
             let moving = running && !single && self.pace != Pace::Paused;
             if changed || asked || single || !moving || now.duration_since(published) >= gap {

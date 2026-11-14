@@ -321,6 +321,10 @@ export interface SessionInfo {
   terms: Record<string, number>;
   /** For each actuator value that is an event and has fired: the tick it last fired at. */
   fired: Record<string, number>;
+  /** Each stretch of ticks whose snapshots have one shape, to read a past snapshot with. */
+  eras: { from: number; things: LiveThing[]; gauges: Gauge[]; sections: import("./snapshot").Section[] }[];
+  /** The first and the last tick whose snapshot is kept, to look back at. */
+  kept: [number, number];
   log: LogLine[];
   error: string | null;
   names: {
