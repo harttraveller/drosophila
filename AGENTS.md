@@ -2,9 +2,14 @@
 
 This is a provisional document and will be updated.
 
-## Project Goal
+## Project Goals
 
-Build a Python toolkit that makes it easy to connect a simulated fruit fly (*Drosophila melanogaster*) nervous system to robotics projects. Optimize the simulation kernel by having it run in rust. Add a tauri app for simulation. Stay faithful to fly biology.
+- Build a Python toolkit that makes it easy to connect a simulated fruit fly (*Drosophila melanogaster*) nervous system to robotics projects.
+- Create a simulated environment that allows us to converge towards a more accurate typing/model via both intelligent observation/experiment, and natural selection.
+    - The (probably unattainable) goal result would be a high fidelity fruit fly that behaves exactly like a real fruit fly, with an accurate model/typing down to the neuron level and interpretability of each neurons role, just like there is for nematodes.
+- Optimize the simulation kernel by having it run in rust.
+- Add a tauri app for simulation.
+- Stay faithful to fly biology.
 
 ## Project Layout
 
