@@ -156,3 +156,21 @@ From 2026-11-14 (`bench.md`).
 ## Desktop app: panels the user can rearrange
 
 The first build has fixed panels (`app-design.md`, section 6; decided 2026-11-14, to keep the first build small). Later: drag a panel to another place, hide one, and keep the layout between sessions.
+
+## A firing-rate model on sparse matrices, for many flies at once
+
+Raised by the user on 2026-11-14, as a deferred task. Not started.
+
+**The idea.** Replace spikes with a graded activation for each neuron, and compute what each neuron receives as a sparse matrix product: the connection matrix (which the graph already is, stored by source) times the activations. For many flies the activations are a matrix, one row for each fly, and the connection matrix is shared. That is the operation a GPU does best.
+
+**Why it could be faster, and where.**
+
+- A rate changes on the time scale of the synapse and the membrane (5 and 20 ms), so a step can be 1 ms or more in place of 0.1 ms: ten times fewer steps or better.
+- Its cost does not depend on activity. One step touches all 25 million connections: at a 1 ms step that is 25 billion multiply-adds for each fly-second.
+- So on a CPU it is slower than the spiking kernel when the brain is quiet (the lazy kernel only follows neurons that fired) and about level when it is busy. It is only a gain on a GPU, with many flies in one batch. It is a tool for populations, not for one fly.
+
+**What it is not.** It is not the same model. It loses spike timing, and with it whatever depends on neurons firing together (Q015). It needs a rule for turning input into a rate, which should be derived from the spiking neuron's own response so that the two models are two views of one set of constants.
+
+**How it would be accepted.** As a second model behind the brain interface (plan rule 14), run through the bench on the same experiment files as the spiking kernel. Where the two agree it can stand in; where they differ is itself a finding. The likely use is the search of plan phase 9 onward: screen hundreds of flies with the rate model, confirm the survivors with the spiking one.
+
+**Before building it:** measure a sparse product of this graph on the GPUs we have, for 1, 32 and 256 flies, against the kernel's figures in `benchmarks.md`. The reference projects' batched spiking kernels scaled poorly (see "A GPU kernel, portable from the start"); a rate model avoids their scatter of spikes, so it may do better, and that is the thing to find out first.
