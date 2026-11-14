@@ -628,6 +628,25 @@ impl Rig {
         self.seen.fill(0);
     }
 
+    /// For each action of the harness: the slot of its actuator value and the
+    /// neurons its decoder reads, in ascending order. For showing the rates a
+    /// decoded value was read from beside it.
+    pub fn action_neurons(&self) -> Vec<(usize, Vec<u32>)> {
+        self.actions
+            .iter()
+            .map(|(slot, decoder)| {
+                let mut neurons: Vec<u32> = decoder
+                    .groups()
+                    .into_iter()
+                    .flat_map(|group| self.lists[group].iter().copied())
+                    .collect();
+                neurons.sort_unstable();
+                neurons.dedup();
+                (*slot, neurons)
+            })
+            .collect()
+    }
+
     /// The neurons the harness drives, by any sense: for reports.
     pub fn driven_neurons(&self) -> Vec<u32> {
         let mut neurons: Vec<u32> = self

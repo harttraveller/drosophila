@@ -138,6 +138,54 @@ impl Default for Parts {
 }
 
 impl Parts {
+    /// The name of every part, the stand-ins first.
+    pub const NAMES: [&'static str; 7] = [
+        "gait",
+        "stabiliser",
+        "energy",
+        "hover",
+        "flight_seconds",
+        "walk_urge",
+        "jump_steering",
+    ];
+
+    /// Whether the part of this name is a stand-in (and not a supplied
+    /// behaviour), whether it is on, and its number if it has one. `None` if
+    /// there is no such part.
+    pub fn get(&self, name: &str) -> Option<(bool, bool, Option<f64>)> {
+        Some(match name {
+            "gait" => (true, self.gait, None),
+            "stabiliser" => (true, self.stabiliser, None),
+            "energy" => (true, self.energy, None),
+            "hover" => (false, self.hover, None),
+            "flight_seconds" => (false, self.flight_seconds.is_some(), self.flight_seconds),
+            "walk_urge" => (false, self.walk_urge.is_some(), self.walk_urge),
+            "jump_steering" => (false, self.jump_steering, None),
+            _ => return None,
+        })
+    }
+
+    /// Switches the part of this name on or off. `flight_seconds` and
+    /// `walk_urge` need their number to be switched on.
+    pub fn set(&mut self, name: &str, on: bool, value: Option<f64>) -> Result<(), String> {
+        let number = |what: &str| match (on, value) {
+            (false, _) => Ok(None),
+            (true, Some(value)) if value.is_finite() => Ok(Some(value)),
+            (true, _) => Err(format!("{name} needs {what} to be switched on")),
+        };
+        match name {
+            "gait" => self.gait = on,
+            "stabiliser" => self.stabiliser = on,
+            "energy" => self.energy = on,
+            "hover" => self.hover = on,
+            "flight_seconds" => self.flight_seconds = number("a number of seconds")?,
+            "walk_urge" => self.walk_urge = number("a level")?,
+            "jump_steering" => self.jump_steering = on,
+            _ => return Err(format!("the body has no part called {name}")),
+        }
+        Ok(())
+    }
+
     /// Every part switched off: the body does only what it is told.
     pub fn none() -> Self {
         Self {

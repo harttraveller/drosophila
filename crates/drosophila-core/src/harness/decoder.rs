@@ -290,6 +290,27 @@ pub enum Decoder {
 }
 
 impl Decoder {
+    /// The rig's groups this decoder reads, in the order it holds them.
+    pub fn groups(&self) -> Vec<usize> {
+        fn of(level: &Level) -> Vec<usize> {
+            let terms = level.terms.iter().map(|term| term.meter.group);
+            terms
+                .chain(level.reverse.iter().map(|reverse| reverse.meter.group))
+                .collect()
+        }
+        match self {
+            Self::Level(level) => of(level),
+            Self::Difference(difference) => difference
+                .pairs
+                .iter()
+                .flat_map(|(left, right, _)| [left.group, right.group])
+                .collect(),
+            Self::Event(event) => vec![event.group],
+            Self::Switch(switch) => of(&switch.level),
+            Self::Rate(meter) => vec![meter.group],
+        }
+    }
+
     /// Takes each group's spikes over the last `dt` milliseconds and returns the
     /// decoded value. An event or a switch gives 1 or 0.
     pub fn step(&mut self, spikes: &[f64], dt: f64) -> f64 {

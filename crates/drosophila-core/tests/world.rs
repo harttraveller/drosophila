@@ -13,8 +13,8 @@ use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
 use drosophila_core::sim::body::{Body, ReducedBody};
 use drosophila_core::sim::{
-    Beat, Clock, Creature, Fly, Mind, Options, Scenario, SimError, Simulation, World,
-    WorldRecording,
+    Act, Beat, Clock, Creature, Edit, Fly, Gauges, Live, Mind, Options, Scenario, SimError,
+    Simulation, World, WorldRecording,
 };
 
 const FEED: &str = include_str!("../scenarios/feed.json");
@@ -307,4 +307,156 @@ fn several_brains_in_one_world_give_the_same_run_every_time() {
     assert_eq!(hashes.len(), 10);
     // Two minds for three flies is refused.
     assert!(turn.play(vec![lab.fly(0), lab.fly(1)], 0, 0).is_err());
+}
+
+#[test]
+fn a_live_run_keeps_what_is_done_by_hand_and_is_made_again_exactly() {
+    let lab = lab();
+    let feed = scenario(FEED);
+
+    // Taken a tick at a time and left alone, it is the run `play` makes.
+    let (played, outcome) = feed.play(vec![lab.fly(3)], 3, 50).unwrap();
+    let mut alone = Live::open(&feed, vec![lab.fly(3)], 3, 50).unwrap();
+    assert_eq!(alone.length(), 1000);
+    while !alone.ended() {
+        alone.step().unwrap();
+    }
+    assert_eq!(alone.simulation().state_hash(), played.state_hash());
+    assert_eq!(alone.outcome().recording, outcome.recording);
+    assert!(!outcome.recording.to_json().contains("acts"));
+
+    // Things done by hand, each before the tick it is done at.
+    let mut live = Live::open(&feed, vec![lab.fly(3)], 3, 50).unwrap();
+    let act = |json: &str| serde_json::from_str::<Act>(json).unwrap();
+    for _ in 0..40 {
+        live.step().unwrap();
+    }
+    let drop = r#"{"edit": {"add": {"name": "drop", "form": {"sphere": {"radius": 0.5}},
+        "position": [0.0, 3.0, 0.5], "taste": {"sugar": 1.0}}}}"#;
+    assert_eq!(live.act(act(drop)).unwrap(), 40);
+    live.act(act(
+        r#"{"input": {"name": "taste_labellum.sugar", "value": 1.0}}"#,
+    ))
+    .unwrap();
+    for _ in 0..60 {
+        live.step().unwrap();
+    }
+    live.act(act(r#"{"input": {"name": "taste_labellum.sugar"}}"#))
+        .unwrap();
+    live.act(act(r#"{"part": {"name": "gait", "on": false}}"#))
+        .unwrap();
+    live.act(act(
+        r#"{"part": {"name": "walk_urge", "on": true, "value": 0.4}}"#,
+    ))
+    .unwrap();
+    // The scenario's own input is still held; the one let go of is not.
+    let held: Vec<&str> = live.simulation().inputs().map(|(name, _)| name).collect();
+    assert_eq!(held, ["walk_drive"]);
+    let body = live.simulation().creatures()[0].body();
+    assert_eq!(body.parts.get("gait"), Some((true, false, None)));
+    assert_eq!(body.parts.get("walk_urge"), Some((false, true, Some(0.4))));
+    // What cannot be done is refused and changes nothing.
+    for wrong in [
+        r#"{"part": {"name": "wings", "on": true}}"#,
+        r#"{"part": {"name": "flight_seconds", "on": true}}"#,
+        r#"{"input": {"name": "no_such_sense", "value": 1.0}}"#,
+        drop,
+    ] {
+        assert!(live.act(act(wrong)).is_err(), "{wrong}");
+    }
+    for _ in 0..100 {
+        live.step().unwrap();
+    }
+    // A live run goes on past nothing here: 200 of the scenario's 1000 ticks.
+    assert!(!live.ended());
+    let recording = live.recording();
+    assert_eq!((recording.ticks, recording.hashes.len()), (200, 4));
+    assert_eq!(recording.acts.len(), 4);
+    assert_eq!(
+        recording
+            .acts
+            .iter()
+            .map(|(tick, _)| *tick)
+            .collect::<Vec<_>>(),
+        [40, 100, 100, 100]
+    );
+    assert!(matches!(&recording.edits[..], [(40, Edit::Add(thing))] if thing.name == "drop"));
+    assert!(
+        live.outcome()
+            .engineered
+            .iter()
+            .any(|line| line.contains("walking urge")),
+        "{:?}",
+        live.outcome().engineered
+    );
+    assert_ne!(live.simulation().state_hash(), {
+        let mut other = Live::open(&feed, vec![lab.fly(3)], 3, 0).unwrap();
+        for _ in 0..200 {
+            other.step().unwrap();
+        }
+        other.simulation().state_hash()
+    });
+
+    let kept = WorldRecording::from_json(&recording.to_json()).unwrap();
+    assert_eq!(kept, recording);
+    let again = kept.replay(vec![lab.fly(3)]).unwrap();
+    assert_eq!(again.state_hash(), live.simulation().state_hash());
+    assert_eq!(again.tally(0), live.simulation().tally(0));
+    // Without what was done by hand it is another run.
+    let mut bare = recording.clone();
+    bare.acts.clear();
+    assert!(matches!(
+        bare.replay(vec![lab.fly(3)]),
+        Err(SimError::Diverged { .. })
+    ));
+}
+
+#[test]
+fn gauges_give_the_rates_a_command_is_read_from() {
+    let lab = lab();
+    let drink = scenario(DRINK);
+    let mut fly = lab.fly(0);
+    let mut gauges = Gauges::for_actions(&mut fly, &lab.file, 0.5).unwrap();
+    let selector = serde_json::from_str(r#"{"type": ["MN9"]}"#).unwrap();
+    gauges.add(&mut fly, &lab.file, "motor", &selector).unwrap();
+    assert!(gauges.add(&mut fly, &lab.file, "motor", &selector).is_err());
+    let nothing = serde_json::from_str(r#"{"type": ["no such type"]}"#).unwrap();
+    assert!(gauges.add(&mut fly, &lab.file, "none", &nothing).is_err());
+    assert_eq!(gauges.window(), 0.5);
+
+    let names: Vec<&str> = gauges
+        .gauges()
+        .iter()
+        .map(|gauge| gauge.name.as_str())
+        .collect();
+    let extend = names
+        .iter()
+        .position(|name| *name == "proboscis_extend")
+        .unwrap();
+    let motor = names.iter().position(|name| *name == "motor").unwrap();
+    assert!(gauges.gauges()[extend].slot.is_some() && gauges.gauges()[motor].slot.is_none());
+    assert_eq!(gauges.gauges()[motor].neurons().iter().sum::<usize>(), 1);
+
+    // The gauges change nothing: the run is the one made without them.
+    let (plain, _) = drink.play(vec![lab.fly(0)], 0, 0).unwrap();
+    let mut live = Live::open(&drink, vec![fly], 0, 0).unwrap();
+    let mut before = [0.0; 3];
+    let mut during = [0.0; 3];
+    let mut spikes = 0.0;
+    while !live.ended() {
+        live.step().unwrap();
+        gauges.read(live.simulation().creatures()[0].fly());
+        spikes += gauges.fired();
+        match live.simulation().ticks() {
+            45 => before = gauges.rates(motor),
+            150 => during = gauges.rates(motor),
+            _ => {}
+        }
+    }
+    assert_eq!(live.simulation().state_hash(), plain.state_hash());
+    // Silent until the drop comes at 1 s; then the motor neuron fires, and the
+    // action read from it shows the same rate.
+    assert_eq!(before, [0.0; 3]);
+    assert!(during.iter().sum::<f64>() > 5.0, "{during:?}");
+    assert!(spikes > 0.0 && gauges.spikes() >= 0.0);
 }

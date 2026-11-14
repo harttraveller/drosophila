@@ -168,6 +168,26 @@ impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
         Ok(())
     }
 
+    /// Lets go of an input set by [`Simulation::set_input`]. Returns whether
+    /// it was held.
+    pub fn clear_input(&mut self, name: &str) -> bool {
+        let before = self.inputs.len();
+        self.inputs.retain(|(held, _, _)| held != name);
+        self.inputs.len() != before
+    }
+
+    /// The inputs held, by name, in the order they were set.
+    pub fn inputs(&self) -> impl Iterator<Item = (&str, f64)> {
+        self.inputs
+            .iter()
+            .map(|(name, _, value)| (name.as_str(), *value))
+    }
+
+    /// How the creatures are held.
+    pub fn tethered(&self) -> Tether {
+        self.tether
+    }
+
     /// Holds every creature in one of the ways of [`Tether`], or lets it go.
     pub fn tether(&mut self, tether: Tether) {
         self.tether = tether;

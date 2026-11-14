@@ -18,6 +18,7 @@ use super::SimError;
 use super::body::{Body, ReducedBody};
 use super::creature::{Beat, Clock, Creature, Mind};
 use super::eye::Vector;
+use super::live::{Act, Live};
 use super::simulation::{Simulation, Tether};
 use super::world::{Edit, Pattern, World};
 
@@ -103,6 +104,10 @@ pub struct WorldRecording {
     pub seed: u64,
     pub ticks: u64,
     pub edits: Vec<(u64, Edit)>,
+    /// What else was done by hand, each with the number of the tick it came
+    /// before: inputs held, parts of the body switched, the tether.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub acts: Vec<(u64, Act)>,
     pub hash_every: u64,
     /// The hash after each `hash_every` ticks, in hexadecimal.
     pub hashes: Vec<String>,
@@ -266,55 +271,12 @@ impl Scenario {
         hash_every: u64,
         mut watch: impl FnMut(&Simulation<M, ReducedBody>),
     ) -> Result<(Simulation<M, ReducedBody>, Outcome), SimError> {
-        if self.flip {
-            // The scenario that is played, and recorded, is the one for this
-            // seed, with nothing left to flip.
-            let mut played = if seed % 2 == 1 {
-                self.mirrored()
-            } else {
-                self.clone()
-            };
-            played.flip = false;
-            return played.play_and_watch(minds, seed, hash_every, watch);
+        let mut live = Live::open(self, minds, seed, hash_every)?;
+        while !live.ended() {
+            live.step()?;
+            watch(live.simulation());
         }
-        let mut simulation = self.stage(minds, seed)?;
-        let seconds = simulation.tick_ms() / 1000.0;
-        let ticks = (self.seconds / seconds).round() as u64;
-        let mut events: Vec<&Event> = self.events.iter().collect();
-        events.sort_by(|a, b| a.at.total_cmp(&b.at));
-        let mut next = 0;
-        let mut hashes = Vec::new();
-        for tick in 0..ticks {
-            let now = tick as f64 * seconds;
-            while next < events.len() && events[next].at <= now + 1e-9 {
-                let event = events[next];
-                let edit = if event.by_fly {
-                    from_fly(&event.edit, simulation.creatures()[0].body())
-                } else {
-                    event.edit.clone()
-                };
-                simulation.edit(edit)?;
-                next += 1;
-            }
-            simulation.tick()?;
-            watch(&simulation);
-            if hash_every > 0 && (tick + 1) % hash_every == 0 {
-                hashes.push(format!("{:016x}", simulation.state_hash()));
-            }
-        }
-        let outcome = Outcome {
-            terms: self.score(&simulation),
-            engineered: simulation.engineered(),
-            recording: WorldRecording {
-                scenario: self.clone(),
-                seed,
-                ticks,
-                edits: simulation.edits().to_vec(),
-                hash_every,
-                hashes,
-            },
-        };
-        Ok((simulation, outcome))
+        Ok(live.finish())
     }
 
     /// Every score term for the first fly of a run.
@@ -390,7 +352,7 @@ impl Scenario {
 
 /// An edit whose positions and velocities are given from a body, taken to the
 /// world's frame. Only the body's heading is used, not its tilt.
-fn from_fly(edit: &Edit, body: &dyn Body) -> Edit {
+pub(super) fn from_fly(edit: &Edit, body: &dyn Body) -> Edit {
     let state = body.state();
     let (sin, cos) = state.yaw.sin_cos();
     let turn = |v: Vector| [v[0] * cos - v[1] * sin, v[0] * sin + v[1] * cos, v[2]];
@@ -440,11 +402,16 @@ impl WorldRecording {
     ) -> Result<Simulation<M, ReducedBody>, SimError> {
         let mut simulation = self.scenario.stage(minds, self.seed)?;
         let mut next = 0;
+        let mut next_act = 0;
         let mut hashes = self.hashes.iter();
         for tick in 0..self.ticks {
             while next < self.edits.len() && self.edits[next].0 == tick {
                 simulation.edit(self.edits[next].1.clone())?;
                 next += 1;
+            }
+            while next_act < self.acts.len() && self.acts[next_act].0 == tick {
+                super::live::apply(&mut simulation, &self.acts[next_act].1)?;
+                next_act += 1;
             }
             simulation.tick()?;
             if self.hash_every > 0 && (tick + 1) % self.hash_every == 0 {
