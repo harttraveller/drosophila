@@ -3,11 +3,12 @@
 
 use std::collections::BTreeMap;
 
-use drosophila_core::harness::Harness;
+use drosophila_core::harness::{Harness, InputKind};
 use drosophila_core::kernel::{Kernel, Real};
-use drosophila_core::sim::{self, Options, Recording, SimError};
+use drosophila_core::sim::{self, Options, Recording, Replay, SimError};
 use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
+use pyo3::types::PyBytes;
 
 use crate::brain::model_from_map;
 use crate::harness::condition_of;
@@ -68,6 +69,8 @@ pub struct FlyCheckpoint {
 #[pyclass(module = "drosophila.rs")]
 pub struct Fly {
     inner: Inner,
+    /// A replay being run one tick at a time.
+    replay: Option<Replay>,
 }
 
 #[pymethods]
@@ -117,7 +120,10 @@ impl Fly {
                 )));
             }
         };
-        Ok(Self { inner })
+        Ok(Self {
+            inner,
+            replay: None,
+        })
     }
 
     /// One tick: the sensor values become input on neurons, the brain advances by
@@ -200,6 +206,104 @@ impl Fly {
     fn replay(&mut self, py: Python<'_>, recording: &str) -> PyResult<Vec<Vec<f64>>> {
         let recording = Recording::from_json(recording).map_err(to_python)?;
         on!(&mut self.inner, fly => py.detach(|| fly.replay(&recording)).map_err(to_python))
+    }
+
+    /// Resets the fly and prepares to run a recording again one tick at a time
+    /// with `step_replay`, for a caller that reads something between ticks.
+    /// Raises as `replay` does.
+    fn start_replay(&mut self, recording: &str) -> PyResult<()> {
+        let recording = Recording::from_json(recording).map_err(to_python)?;
+        self.replay = None;
+        let replay =
+            on!(&mut self.inner, fly => fly.start_replay(&recording)).map_err(to_python)?;
+        self.replay = Some(replay);
+        Ok(())
+    }
+
+    /// The next tick of the replay begun with `start_replay`: its actuator
+    /// values, or `None` when the recording has been run to its end. Raises
+    /// `RuntimeError` if no replay was started.
+    fn step_replay(&mut self, py: Python<'_>) -> PyResult<Option<Vec<f64>>> {
+        let Some(replay) = &mut self.replay else {
+            return Err(PyRuntimeError::new_err(
+                "no replay is in progress; call start_replay first",
+            ));
+        };
+        let stepped = on!(&mut self.inner, fly => py.detach(|| fly.step_replay(replay)));
+        match stepped {
+            Ok(Some(actuators)) => Ok(Some(actuators)),
+            Ok(None) => {
+                self.replay = None;
+                Ok(None)
+            }
+            Err(error) => {
+                self.replay = None;
+                Err(to_python(error))
+            }
+        }
+    }
+
+    /// Holds a current on neurons, beside what the harness gives them, in the
+    /// millivolts each would settle at. It replaces any current set this way
+    /// before, stays until changed or until a reset, and takes effect at the
+    /// next tick. This is how a sense written as a function reaches the brain.
+    fn drive_current(&mut self, neurons: Vec<u32>, millivolts: f64) -> PyResult<()> {
+        on!(&mut self.inner, fly => fly.drive(InputKind::Current, &neurons, millivolts))
+            .map_err(to_python)
+    }
+
+    /// Gives neurons random input events at `hz`, beside what the harness gives
+    /// them. As `drive_current`, for a rate.
+    fn drive_rate(&mut self, neurons: Vec<u32>, hz: f64) -> PyResult<()> {
+        on!(&mut self.inner, fly => fly.drive(InputKind::Rate, &neurons, hz)).map_err(to_python)
+    }
+
+    /// Sets the gain of neurons: a factor on the synaptic input each receives.
+    /// 1 is neutral. Kept through a reset, and not part of a recording.
+    fn set_gain(&mut self, neurons: Vec<u32>, gain: f64) -> PyResult<()> {
+        on!(&mut self.inner, fly => {
+            for &neuron in &neurons {
+                fly.brain_mut()
+                    .set_gain(neuron, gain)
+                    .map_err(|error| to_python(SimError::Kernel(error)))?;
+            }
+            Ok(())
+        })
+    }
+
+    /// Starts or stops counting spikes per neuron. Starting clears the counts.
+    fn count_neurons(&mut self, on: bool) {
+        on!(&mut self.inner, fly => {
+            let neurons = fly.brain().neuron_count();
+            fly.brain_mut().readout_mut().count_neurons(on.then_some(neurons));
+        });
+    }
+
+    /// Spikes per neuron since the fly was made, reset or restored from a
+    /// checkpoint, as little-endian `u32`. Raises `ValueError` if per-neuron
+    /// counting is off.
+    fn neuron_counts<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyBytes>> {
+        on!(&self.inner, fly => {
+            let counts = fly.brain().readout().neuron_counts().ok_or_else(|| {
+                PyValueError::new_err("per-neuron counting is off; call count_neurons(True)")
+            })?;
+            let bytes: Vec<u8> = counts.iter().flat_map(|count| count.to_le_bytes()).collect();
+            Ok(PyBytes::new(py, &bytes))
+        })
+    }
+
+    /// Counts the spikes of a group of neurons from now on, for a readout
+    /// written as a function. Returns the number to ask `watched` with. Call it
+    /// between ticks.
+    fn watch(&mut self, neurons: Vec<u32>) -> PyResult<usize> {
+        on!(&mut self.inner, fly => fly.watch(&neurons)).map_err(to_python)
+    }
+
+    /// The spikes a watched group fired in the last tick, all its neurons
+    /// together. Raises `IndexError` if there is no such group.
+    fn watched(&self, index: usize) -> PyResult<f64> {
+        on!(&self.inner, fly => fly.watched(index))
+            .ok_or_else(|| PyIndexError::new_err(format!("no watched group {index}")))
     }
 
     /// Silences neurons (their spikes reach no one) or lets them speak again.

@@ -514,6 +514,47 @@ class Fly:
         graph, harness, model or condition, and `ReplayDiverged` if the brain does
         not pass through the states the recording did."""
 
+    def start_replay(self, recording: str) -> None:
+        """Resets the fly and prepares to run a recording again one tick at a time
+        with `step_replay`, for a caller that reads something between ticks.
+        Raises as `replay` does."""
+
+    def step_replay(self) -> list[float] | None:
+        """The next tick of the replay begun with `start_replay`: its actuator
+        values, or `None` when the recording has been run to its end. Raises
+        `RuntimeError` if no replay was started."""
+
+    def drive_current(self, neurons: Sequence[int], millivolts: float) -> None:
+        """Holds a current on neurons, beside what the harness gives them, in the
+        millivolts each would settle at. It replaces any current set this way
+        before, stays until changed or until a reset, and takes effect at the
+        next tick. This is how a sense written as a function reaches the brain."""
+
+    def drive_rate(self, neurons: Sequence[int], hz: float) -> None:
+        """Gives neurons random input events at `hz`, beside what the harness gives
+        them. As `drive_current`, for a rate."""
+
+    def set_gain(self, neurons: Sequence[int], gain: float) -> None:
+        """Sets the gain of neurons: a factor on the synaptic input each receives.
+        1 is neutral. Kept through a reset, and not part of a recording."""
+
+    def count_neurons(self, on: bool) -> None:
+        """Starts or stops counting spikes per neuron. Starting clears the counts."""
+
+    def neuron_counts(self) -> bytes:
+        """Spikes per neuron since the fly was made, reset or restored from a
+        checkpoint, as little-endian `u32`. Raises `ValueError` if per-neuron
+        counting is off."""
+
+    def watch(self, neurons: Sequence[int]) -> int:
+        """Counts the spikes of a group of neurons from now on, for a readout
+        written as a function. Returns the number to ask `watched` with. Call it
+        between ticks."""
+
+    def watched(self, index: int) -> float:
+        """The spikes a watched group fired in the last tick, all its neurons
+        together. Raises `IndexError` if there is no such group."""
+
     def set_silenced(self, neurons: Sequence[int], silenced: bool = True) -> None:
         """Silences neurons (their spikes reach no one) or lets them speak again.
         Kept through a reset, and not part of a recording."""

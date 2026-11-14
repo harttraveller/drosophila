@@ -5,7 +5,7 @@ mod common;
 
 use common::{HARNESS, harness_graph_file};
 use drosophila_core::data::GraphFile;
-use drosophila_core::harness::{Condition, Harness, HarnessError};
+use drosophila_core::harness::{Condition, Harness, HarnessError, InputKind};
 use drosophila_core::sim::{Fly, Options, Recording, SimError, What};
 
 struct World {
@@ -316,4 +316,103 @@ fn a_control_condition_runs_on_a_control_graph() {
         assert_eq!(response, 0.0, "{}", condition.name());
         assert_eq!(reported, condition);
     }
+}
+
+/// A sense written as a function reaches the brain through `drive`: input on
+/// neurons beside the harness's, which adds to it and is recorded.
+#[test]
+fn direct_input_adds_to_the_harness_and_is_recorded() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    let blank = world.sensors(&fly, &[]);
+    // Row 0 is the left DNa02, the neuron the turn is read from.
+    let left = [0u32];
+    let turn = |fly: &mut Fly<f32>, sensors: &[f64]| {
+        let mut out = Vec::new();
+        for _ in 0..25 {
+            out = fly.tick(sensors).unwrap();
+        }
+        value(fly, &out, "walk_turn", "")
+    };
+
+    fly.record(10).unwrap();
+    assert_eq!(turn(&mut fly, &blank), 0.0);
+    // 8 mV is 1 mV over the gap: about 23 spikes per second, under full scale.
+    fly.drive(InputKind::Current, &left, 8.0).unwrap();
+    let alone = turn(&mut fly, &blank);
+    assert!(alone > 0.3, "{alone}");
+    // With the harness also driving the same neuron, the two add.
+    let motion = world.sensors(&fly, &[("flow_yaw", "left", 2.0)]);
+    assert!(turn(&mut fly, &motion) > alone + 0.2);
+    fly.drive(InputKind::Current, &left, 0.0).unwrap();
+    assert!(
+        turn(&mut fly, &blank) < 0.01,
+        "the decoder's filter runs down"
+    );
+    let recording = fly.finish_recording().unwrap();
+    assert_eq!(recording.marks.len(), 2);
+    world.fly(Options::default()).replay(&recording).unwrap();
+    // The same replay one tick at a time gives the same values.
+    let whole = world.fly(Options::default()).replay(&recording).unwrap();
+    let mut stepped = world.fly(Options::default());
+    let mut replay = stepped.start_replay(&recording).unwrap();
+    let mut ticks = Vec::new();
+    while let Some(actuators) = stepped.step_replay(&mut replay).unwrap() {
+        ticks.push(actuators);
+    }
+    assert!(ticks == whole && ticks.len() == 100);
+    assert!(stepped.step_replay(&mut replay).unwrap().is_none());
+
+    // A reset removes it; blank input does not deliver it; nonsense is refused.
+    fly.drive(InputKind::Current, &left, 12.0).unwrap();
+    fly.reset(None).unwrap();
+    assert_eq!(turn(&mut fly, &blank), 0.0);
+    let mut blanked = world.fly(Options {
+        condition: Condition::BlankInput,
+        ..Options::default()
+    });
+    blanked.drive(InputKind::Current, &left, 12.0).unwrap();
+    assert_eq!(turn(&mut blanked, &blank), 0.0);
+    assert!(fly.drive(InputKind::Current, &[1_000_000], 1.0).is_err());
+    assert!(fly.drive(InputKind::Rate, &left, -1.0).is_err());
+    // A negative current is allowed: it holds a neuron down against other input.
+    fly.reset(None).unwrap();
+    fly.drive(InputKind::Current, &left, -50.0).unwrap();
+    assert_eq!(turn(&mut fly, &motion), 0.0);
+}
+
+/// A readout written as a function gets its spikes through `watch`.
+#[test]
+fn a_watched_group_reports_its_spikes_each_tick() {
+    let world = world();
+    let mut fly = world.fly(Options::default());
+    let sugar = world.sensors(&fly, &[("taste_labellum", "sugar", 1.0)]);
+    // Row 6 is the motor neuron MN9.
+    let motor = [6u32];
+    let both = fly.watch(&[0, 1]).unwrap();
+    let feeding = fly.watch(&motor).unwrap();
+    assert_eq!((both, feeding), (0, 1));
+    assert_eq!(fly.watched(feeding), Some(0.0));
+    assert_eq!(fly.watched(7), None);
+
+    let mut spikes = 0.0;
+    let mut out = Vec::new();
+    for _ in 0..25 {
+        out = fly.tick(&sugar).unwrap();
+        spikes += fly.watched(feeding).unwrap();
+    }
+    assert!(spikes > 10.0, "{spikes}");
+    // The harness's own decoders still read what they read before.
+    assert!(value(&fly, &out, "proboscis_extend", "") > 0.3);
+
+    // A checkpoint carries the watches; a fly that never watched takes them on.
+    let checkpoint = fly.checkpoint();
+    let onward = fly.tick(&sugar).unwrap();
+    let count = fly.watched(feeding);
+    let mut twin = world.fly(Options::default());
+    twin.restore(&checkpoint).unwrap();
+    assert!(twin.tick(&sugar).unwrap() == onward);
+    assert_eq!(twin.watched(feeding), count);
+    assert!(fly.watch(&[1_000_000]).is_err());
+    assert_eq!(fly.watched(2), None, "a refused group is not added");
 }

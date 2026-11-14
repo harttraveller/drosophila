@@ -110,6 +110,8 @@ struct Driven {
     neurons: Vec<u32>,
     applied: Vec<f64>,
     wanted: Vec<f64>,
+    /// What a caller adds beside the senses, per neuron.
+    extra: Vec<f64>,
 }
 
 impl Driven {
@@ -120,6 +122,7 @@ impl Driven {
                 self.neurons.push(neuron);
                 self.applied.push(0.0);
                 self.wanted.push(0.0);
+                self.extra.push(0.0);
                 self.neurons.len() - 1
             }
         }
@@ -136,6 +139,10 @@ pub struct Rig {
     currents: Driven,
     /// Every group of neurons a decoder reads, for the fly's spike counters.
     groups: Arc<Groups>,
+    /// The neurons of every group: the decoders' first, then the watched ones.
+    lists: Vec<Vec<u32>>,
+    /// How many of the groups are the decoders'.
+    decoder_groups: usize,
     /// (actuator slot, decoder) per action entry.
     actions: Vec<(usize, Decoder)>,
     seen: Vec<u64>,
@@ -350,6 +357,8 @@ impl Rig {
             rates,
             currents,
             groups: Arc::new(Groups::new(neurons, &resolver.groups)?),
+            lists: resolver.groups,
+            decoder_groups: group_count,
             actions,
             seen: vec![0; group_count],
             fresh: vec![0.0; group_count],
@@ -453,6 +462,13 @@ impl Rig {
                 wanted[index] += input;
             }
         }
+        if delivered {
+            for driven in [&mut self.rates, &mut self.currents] {
+                for (wanted, extra) in driven.wanted.iter_mut().zip(&driven.extra) {
+                    *wanted += extra;
+                }
+            }
+        }
 
         let top = fly.network().model().max_rate();
         for index in 0..self.rates.neurons.len() {
@@ -535,10 +551,72 @@ impl Rig {
         }
         self.rates.applied.fill(0.0);
         self.currents.applied.fill(0.0);
+        self.rates.extra.fill(0.0);
+        self.currents.extra.fill(0.0);
         self.frozen = None;
         fly.readout_mut().clear_counts();
         self.seen.fill(0);
         Ok(())
+    }
+
+    /// Adds input to one neuron beside what the senses ask for: for a sense
+    /// written as a function instead of as harness data. The value replaces any
+    /// set before for this neuron and kind, stays until changed, and takes
+    /// effect at the next [`Rig::apply`]. It adds to the senses' input, is not
+    /// delivered under blank input or no input, and is removed by a reset. A
+    /// current may be negative; the sum of the rates on a neuron is not.
+    pub fn set_extra(
+        &mut self,
+        kind: InputKind,
+        neuron: u32,
+        value: f64,
+    ) -> Result<(), HarnessError> {
+        if neuron as usize >= self.neurons {
+            return Err(HarnessError::Kernel(
+                crate::kernel::KernelError::NeuronOutOfRange {
+                    neuron,
+                    neurons: self.neurons,
+                },
+            ));
+        }
+        // A current may be negative, which holds a neuron down. A rate may not.
+        if !value.is_finite() || (kind == InputKind::Rate && value < 0.0) {
+            return Err(HarnessError::Target(format!(
+                "extra input to neuron {neuron} is {value}"
+            )));
+        }
+        let driven = match kind {
+            InputKind::Rate => &mut self.rates,
+            InputKind::Current => &mut self.currents,
+        };
+        let index = driven.index(neuron);
+        driven.extra[index] = value;
+        Ok(())
+    }
+
+    /// Counts the spikes of one more group of neurons, for a readout written as
+    /// a function. Returns the number to ask [`Rig::watched`] with. The fly must
+    /// be attached again afterwards, which starts every count from zero.
+    pub fn watch(&mut self, neurons: &[u32]) -> Result<usize, HarnessError> {
+        self.lists.push(neurons.to_vec());
+        match Groups::new(self.neurons, &self.lists) {
+            Ok(groups) => {
+                self.groups = Arc::new(groups);
+                self.seen.push(0);
+                self.fresh.push(0.0);
+                Ok(self.lists.len() - 1 - self.decoder_groups)
+            }
+            Err(error) => {
+                self.lists.pop();
+                Err(error.into())
+            }
+        }
+    }
+
+    /// The spikes a watched group fired in the tick last read, all its neurons
+    /// together.
+    pub fn watched(&self, index: usize) -> Option<f64> {
+        self.fresh.get(self.decoder_groups + index).copied()
     }
 
     /// Starts the count of the fly's spikes again from zero. A fly's spike

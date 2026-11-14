@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use super::SimError;
+use crate::harness::InputKind;
 use crate::kernel::Model;
 
 /// The version of the recording format this code reads and writes.
@@ -29,6 +30,12 @@ pub enum What {
         channel: String,
         element: String,
         ms: f64,
+    },
+    /// Input was set on neurons directly, beside the harness.
+    Drive {
+        kind: InputKind,
+        neurons: Vec<u32>,
+        value: f64,
     },
 }
 

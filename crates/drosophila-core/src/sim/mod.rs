@@ -14,7 +14,7 @@ mod recording;
 
 use std::fmt;
 
-pub use fly::{Checkpoint, Fly, Options};
+pub use fly::{Checkpoint, Fly, Options, Replay};
 pub use recording::{Frame, Mark, Recording, What};
 
 use crate::harness::HarnessError;

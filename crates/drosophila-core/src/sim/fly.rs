@@ -5,7 +5,7 @@ use std::sync::Arc;
 use super::SimError;
 use super::recording::{self, Mark, Recording, What};
 use crate::data::GraphFile;
-use crate::harness::{Condition, Harness, Layout, Rig};
+use crate::harness::{Condition, Harness, InputKind, Layout, Rig};
 use crate::kernel::{self, Kernel, Model, Network, Real};
 
 /// How a [`Fly`] is made.
@@ -43,6 +43,16 @@ pub struct Checkpoint {
     rig: Rig,
     ticks: u64,
     fresh: bool,
+}
+
+/// A replay in progress: the recording and how far through it the fly is.
+#[derive(Debug, Clone)]
+pub struct Replay {
+    recording: Recording,
+    frame: usize,
+    mark: usize,
+    hash: usize,
+    sensors: Vec<f64>,
 }
 
 /// A brain on a graph, connected to a body's channels by a harness, with a clock.
@@ -176,6 +186,48 @@ impl<R: Real> Fly<R> {
         Ok(())
     }
 
+    /// Sets input on neurons directly, beside what the harness gives them: a
+    /// held current in millivolts, or random input events per second. This is
+    /// how a sense written as a function reaches the brain.
+    ///
+    /// The value replaces any set this way before for these neurons and this
+    /// kind, adds to the harness's input, and stays until changed or until a
+    /// reset. It takes effect at the next tick, and is part of a recording.
+    pub fn drive(&mut self, kind: InputKind, neurons: &[u32], value: f64) -> Result<(), SimError> {
+        let count = self.brain.neuron_count();
+        if let Some(&neuron) = neurons.iter().find(|&&neuron| neuron as usize >= count) {
+            return Err(SimError::Kernel(kernel::KernelError::NeuronOutOfRange {
+                neuron,
+                neurons: count,
+            }));
+        }
+        for &neuron in neurons {
+            self.rig.set_extra(kind, neuron, value)?;
+        }
+        self.mark(What::Drive {
+            kind,
+            neurons: neurons.to_vec(),
+            value,
+        });
+        self.fresh = false;
+        Ok(())
+    }
+
+    /// Counts the spikes of a group of neurons from now on, for a readout
+    /// written as a function. Returns the number to ask [`Fly::watched`] with.
+    /// Call it between ticks.
+    pub fn watch(&mut self, neurons: &[u32]) -> Result<usize, SimError> {
+        let index = self.rig.watch(neurons)?;
+        self.rig.attach(&mut self.brain)?;
+        Ok(index)
+    }
+
+    /// The spikes a watched group fired in the last tick, all its neurons
+    /// together. `None` if there is no such group.
+    pub fn watched(&self, index: usize) -> Option<f64> {
+        self.rig.watched(index)
+    }
+
     fn mark(&mut self, what: What) {
         if let Some(recording) = &mut self.recording {
             recording.marks.push(Mark {
@@ -218,6 +270,8 @@ impl<R: Real> Fly<R> {
     pub fn restore(&mut self, checkpoint: &Checkpoint) -> Result<(), SimError> {
         self.brain.restore(&checkpoint.brain)?;
         self.rig = checkpoint.rig.clone();
+        // The checkpoint's rig may watch other groups than this fly's did.
+        self.rig.attach(&mut self.brain)?;
         self.rig.resync(&mut self.brain);
         self.ticks = checkpoint.ticks;
         self.fresh = checkpoint.fresh;
@@ -279,6 +333,18 @@ impl<R: Real> Fly<R> {
     /// model or condition, or if the brain does not pass through the states the
     /// recording did.
     pub fn replay(&mut self, recording: &Recording) -> Result<Vec<Vec<f64>>, SimError> {
+        let mut replay = self.start_replay(recording)?;
+        let mut out = Vec::with_capacity(recording.ticks as usize);
+        while let Some(actuators) = self.step_replay(&mut replay)? {
+            out.push(actuators);
+        }
+        Ok(out)
+    }
+
+    /// Resets the fly and prepares to run a recording again one tick at a time,
+    /// with [`Fly::step_replay`]: for a caller that reads something between
+    /// ticks. The checks are those of [`Fly::replay`].
+    pub fn start_replay(&mut self, recording: &Recording) -> Result<Replay, SimError> {
         let differs = |what: &str, theirs: &dyn std::fmt::Display, ours: &dyn std::fmt::Display| {
             Err(SimError::Recording(format!(
                 "made with {what} {theirs}; this fly has {ours}"
@@ -313,43 +379,68 @@ impl<R: Real> Fly<R> {
         if recording.tick_ms != self.tick_ms {
             return differs("a tick of", &recording.tick_ms, &self.tick_ms);
         }
-
         self.reset(Some(recording.seed))?;
-        let mut frames = recording.frames.iter().peekable();
-        let mut marks = recording.marks.iter().peekable();
-        let mut hashes = recording.hashes.iter().peekable();
-        let mut sensors = vec![0.0; self.layout().sensor_count()];
-        let mut out = Vec::with_capacity(recording.ticks as usize);
-        for tick in 0..=recording.ticks {
-            while let Some(mark) = marks.next_if(|mark| mark.tick == tick) {
-                match &mark.what {
-                    What::Calibrate => self.calibrate(),
-                    What::Veto {
-                        channel,
-                        element,
-                        ms,
-                    } => self.veto(channel, element, *ms)?,
-                }
-            }
-            if tick == recording.ticks {
-                break;
-            }
-            if let Some(frame) = frames.next_if(|frame| frame.tick == tick) {
-                sensors.clone_from(&frame.sensors);
-            }
-            out.push(self.tick(&sensors)?);
-            if let Some((_, expected)) = hashes.next_if(|(at, _)| *at == self.ticks) {
-                let found = recording::hex(self.brain.state_hash());
-                if *expected != found {
-                    return Err(SimError::Diverged {
-                        tick: self.ticks,
-                        expected: expected.clone(),
-                        found,
-                    });
-                }
+        Ok(Replay {
+            recording: recording.clone(),
+            frame: 0,
+            mark: 0,
+            hash: 0,
+            sensors: vec![0.0; self.layout().sensor_count()],
+        })
+    }
+
+    /// The next tick of a replay: its actuator values, or `None` when the
+    /// recording has been run to its end.
+    pub fn step_replay(&mut self, replay: &mut Replay) -> Result<Option<Vec<f64>>, SimError> {
+        let recording = &replay.recording;
+        while let Some(mark) = recording
+            .marks
+            .get(replay.mark)
+            .filter(|mark| mark.tick == self.ticks)
+        {
+            replay.mark += 1;
+            match &mark.what {
+                What::Calibrate => self.calibrate(),
+                What::Veto {
+                    channel,
+                    element,
+                    ms,
+                } => self.veto(channel, element, *ms)?,
+                What::Drive {
+                    kind,
+                    neurons,
+                    value,
+                } => self.drive(*kind, neurons, *value)?,
             }
         }
-        Ok(out)
+        if self.ticks >= recording.ticks {
+            return Ok(None);
+        }
+        if let Some(frame) = recording
+            .frames
+            .get(replay.frame)
+            .filter(|frame| frame.tick == self.ticks)
+        {
+            replay.frame += 1;
+            replay.sensors.clone_from(&frame.sensors);
+        }
+        let actuators = self.tick(&replay.sensors)?;
+        if let Some((_, expected)) = recording
+            .hashes
+            .get(replay.hash)
+            .filter(|(at, _)| *at == self.ticks)
+        {
+            replay.hash += 1;
+            let found = recording::hex(self.brain.state_hash());
+            if *expected != found {
+                return Err(SimError::Diverged {
+                    tick: self.ticks,
+                    expected: expected.clone(),
+                    found,
+                });
+            }
+        }
+        Ok(Some(actuators))
     }
 
     // ---- reading -------------------------------------------------------------
