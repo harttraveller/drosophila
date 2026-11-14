@@ -28,7 +28,7 @@ The first version has four deliverables:
 3. **A simulated fly in a simulated world**, written in Rust so it runs without Python or a window: a body that walks, flies, feeds and escapes; an environment with objects, food, odour, light and other flies; and replay that reproduces a run exactly.
 4. **A desktop app** (Tauri) that shows that simulation, lets you edit the world while it runs, and shows what the brain is doing.
 
-The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body) and 9 (training) are exploratory and follow it.
+The first version is phases 0 to 7 (section 6). Each ends with something that runs and a test that says whether to go on. Phases 8 (an articulated body), 9 (training) and 10 (slow chemical modulation) are exploratory and follow it.
 
 Three things you should know before reading further:
 
@@ -65,6 +65,7 @@ Not in the first version:
 - A GPU backend.
 - The female connectome, mating, and the evolutionary search itself.
 - Learning or plasticity. Six projects tried it and none showed improvement through the connectome. It is phase 9, and the kernel is built so it stays possible (rule 15).
+- Slow chemical modulation (dopamine, serotonin, octopamine, neuropeptides). The Shiu model has only fast connections. It is phase 10, and the graph file and the kernel are built so it can be added without rework (rule 16).
 - Vision from photoreceptors. It does not work in this model; visual signals are measured by the body and injected at motion and loom detecting cells.
 - Muscle-level control of legs and wings.
 
@@ -155,8 +156,8 @@ Modules inside `drosophila-core`, lowest first. Each uses only the ones above it
 
 | File | Contents | Identified by |
 |---|---|---|
-| Graph file | Neurons, edges as signed contact counts, body IDs | Hash of the source files and the build policy |
-| Unit table | Units with selectors, enforced counts, side, class, cross-dataset type links, dimorphism flags | Annotation version |
+| Graph file | Neurons, edges as signed contact counts, body IDs, the neuron table, the unit table and the build manifest, in one file (`graph-file-format.md`) | Identity: a hash of the source files and the build policy. The file also has a content hash |
+| Unit table | Units with selectors, enforced counts, side, class, cross-dataset type links, dimorphism flags. Stored inside the graph file | The graph file it is in |
 | Channel list | Every sensor and actuator channel with shape, unit and range | Version number |
 | Harness | Sense and action entries, each with its provenance (literature, hand-set, evolved) | Content hash |
 | Scenario | Arena, objects, flies, seed, enabled engineered parts, score terms | Content hash and task version |
@@ -199,6 +200,14 @@ Three more rules keep the articulated body possible (decision 2):
 | 15 | Weights can differ per fly without copying the graph. Each fly may carry an overlay: a sparse list of edge changes applied on top of the shared read-only graph. This keeps training, and later a search that mutates weights, possible with hundreds of flies | 2 |
 | 14 | The neuron model is replaceable. The harness and the simulation use the brain through a small interface (set input, advance, read spikes or rates), so a model with graded neurons or a rhythm generator can stand in for the Shiu kernel without changes above it | 2, 4 |
 
+One rule keeps slow chemical signalling possible (asked for 2026-11-13; the goal is the most accurate simulation the data and the literature allow):
+
+| # | Rule | Phase |
+|---|---|---|
+| 16 | A connection can be of more than one kind. The fast, signed connection of the Shiu model is one kind. A second kind acts slowly on how strongly its target responds, which is what dopamine, serotonin and octopamine do. Two things follow now, before any such mechanism exists. The graph file keeps the connections of modulatory neurons as a separate set instead of discarding them when their fast sign is 0. The kernel gives every neuron of every fly a gain that something outside the fast network can drive. With nothing driving it the gain is neutral and results are bit-identical to the plain model | 2, 10 |
+
+Why this is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a dopamine neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
+
 ---
 
 ## 6. Phases
@@ -208,7 +217,7 @@ Sizes are relative effort, not time.
 | # | Phase | Delivers | Needs | Size | Status |
 |---|---|---|---|---|---|
 | 0 | Foundations | Workspace, test and benchmark scaffolding, three short technical tests | | S | done 2026-11-13 |
-| 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | not started |
+| 1 | Data | Graph file and unit table for MaleCNS and for FlyWire | 0 | M | done 2026-11-13 |
 | 2 | Kernel | The Rust kernel, proven against Brian2, benchmarked | 1 | L | not started |
 | 3 | Model validation | Whole-network numbers, the open model questions answered, a default preset | 2 | M | not started |
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | not started |
@@ -217,6 +226,7 @@ Sizes are relative effort, not time.
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
+| 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
 
 ### Phase 0: foundations
 
@@ -290,6 +300,18 @@ Tests: neuron, edge and contact totals match the known figures; every population
 
 Done when: `drosophila data build` produces both graph files and the verifier passes.
 
+What was built (2026-11-13). The format and every build rule are specified in `graph-file-format.md`; timings are in `benchmarks.md`.
+
+- **One file per graph**, not a graph file with tables beside it. The neuron table, the unit table and the manifest are sections of the graph file, so they cannot be mismatched, and one content hash covers all of it.
+- **The neuron table is the whole MaleCNS annotation table** for the kept neurons (all 36 columns), plus `side`, `role`, `transmitter` and `sign`. Selectors written against the published column names work unchanged.
+- **Units are one cell type on one side**: 751 sensory, 367 motor, 951 descending and 1,093 ascending. Neurons with a role and no cell type are in no unit (937 sensory, 10 motor, 6 descending, 5 ascending); the manifest counts them. The coarser units the search may start from (organ and nerve) are not built yet; the table's selector column already allows them.
+- **Two sign policies are built in.** `shiu` is the published rule applied literally. `cautious` makes histamine inhibitory and gives dopamine, serotonin, octopamine and unpredicted neurons no fast effect. `data build` uses `shiu` because decision 3 makes the plain Shiu model the library default. Phase 3 chooses the default preset; the manifest already reports what each choice touches (for example, zeroing unpredicted neurons would remove 588,262 edges).
+- **The loader reads the file into memory** and checks every hash and rule on each open (0.19 s for MaleCNS). The layout allows memory-mapping; nothing needs it yet.
+- **FlyWire v783 and v630** are built from Shiu's files as published. The FlyWire downloads are now opt-in (`drosophila data download --flywire`).
+- **The verifier** (`tools/verify/`, `uv run verify-graph`) was written by a separate agent from the specification alone. It re-derives the neurons, the graph arrays, every account and the unit table from the raw tables, and agrees exactly with the builder on nine graphs built from the real data: the three defaults, and six with other neuron rules, sign policies, thresholds and type overrides. On synthetic data the two also produce byte-identical graph arrays, in every run of `uv run check`.
+- To change in phase 2 (rule 16): a sign of 0 currently removes a neuron's outgoing connections from the file. For modulatory neurons they will be kept as a second edge set, so that phase 10 has them. The format specification and the verifier change with it.
+- Not done: annotations for FlyWire neurons (the published files have none; phase 3 uses Shiu's identifier lists), and graph positions for drawing (the annotation table's `somaLocation` is carried through for phase 6).
+
 ### Phase 2: kernel
 
 This is the fidelity core. The step order is settled by three projects that tested against Brian2: exact update of voltage and synaptic variable, strict threshold, delivery of delayed spikes with input to refractory neurons dropped, external input with the same rule, then reset.
@@ -304,6 +326,9 @@ Work, in order:
    A fly may also carry a weight overlay (rule 15): edge changes held per fly and applied during delivery. A fly with an empty overlay must give the same state hash as one without the feature.
 6. **The lazy kernel**: skip a neuron while it provably cannot reach threshold and bring it up to date in closed form when input arrives. No platform `exp` at run time. Results must not depend on how calls are split.
 7. **Readout**: spike counts per registered group inside the kernel, and spike events on request, with overflow as an error.
+   **Room for modulation** (rule 16). No modulation mechanism is built in this phase, only the two places it will attach:
+   - The graph file gains an optional second edge set for the connections of modulatory neurons, with unsigned contact counts. The sign policy says per transmitter whether its connections are fast with a sign, kept as modulatory, or left out. `graph-file-format.md`, the loader and the verifier are updated together.
+   - Each fly has a gain per neuron, neutral by default, settable by unit through the brain interface. This is also the hook the body's hunger uses in phase 5. A fly whose gains are all neutral must give the same state hash as one built without the feature.
 8. **`drosophila test <seconds>`**: a check that the downloaded data runs as a brain. It builds or loads the graph, runs the kernel for the given number of simulated seconds with input on the sensory neurons, and shows the activity live in the terminal (built with `textual`, already a dependency).
    - Input: random drive on random sensory neurons by default; `--stimulus <name>` for a named one such as `sugar`, so a known response (MN9) can be watched.
    - Display: firing-rate bars per region and per named population, a scrolling raster for a sample of neurons, spikes per second, the real-time factor.
@@ -476,6 +501,34 @@ After the first version. A pipeline that modifies connections, in two forms:
 - **Online**: weights change while the fly runs, through the per-fly overlay (rule 15) and a learning rule in the kernel.
 
 Start with the mushroom body, where a real fly's associative learning happens and the synapses involved can be identified in MaleCNS. Every result is compared with the same training on a shuffled graph. Six reference projects tried plasticity and none showed behaviour improving through it, so this is exploratory and has no "done when".
+
+### Phase 10: modulation
+
+The Shiu model has one kind of connection: a fast push on the target's voltage. Real flies also signal slowly, through chemicals that change how strongly neurons respond over seconds to minutes. Phase 1 counted what is at stake in MaleCNS: 541 dopamine, serotonin and octopamine neurons with 435,541 outgoing connections, which the `shiu` policy treats as fast excitation and the `cautious` policy leaves out. Neither is what the fly does.
+
+The connectome cannot supply these mechanisms, so this phase is research first and code second.
+
+Work, in order:
+
+1. **A literature survey**, written to `meta/agent/docs/modulation-research.md`. For each modulatory system, and for each cell type where it is known:
+   - which receptors the target neurons carry, and whether the effect raises or lowers their responsiveness;
+   - how strong the effect is and how fast it builds and fades;
+   - which behaviour it is known to change, with the experiment that showed it;
+   - what is established, what is disputed and what is unknown. Every entry carries its citation.
+
+   The same survey covers three related gaps in the fast model:
+   - fast transmitters whose sign depends on the receptor (glutamate excites some targets);
+   - the 3,177 neurons with no usable transmitter prediction, where an experiment may have identified the transmitter;
+   - neuropeptides, which the transmitter table does not cover at all.
+2. **Sign overrides from the survey**, as a named sign policy with a source for each override. This needs no new mechanism and can be tested as soon as phase 3 is done.
+3. **A modulation mechanism** in the kernel: a slow variable per target neuron, driven by spikes arriving over the modulatory edge set, acting on the neuron's gain (rule 16). Its parameters are per transmitter and receptor class and come from the survey. Where the survey has no number, the parameter is marked as fitted or guessed, never left looking measured.
+4. **One system at a time**, starting where the published evidence is strongest. Each is a declared addition with an off switch, listed with its sources.
+
+Tests: each mechanism must reproduce a published effect that the plain model does not, and is compared against two controls: the mechanism switched off, and the modulatory connections shuffled among targets. With every mechanism off, results are bit-identical to the plain model.
+
+There is no "done when". After each system, `fidelity.md` records what was added, what it reproduces, and which of its numbers are measured, fitted or guessed.
+
+What is not known yet: whether published data is detailed enough to set these parameters for more than a few well-studied circuits. The survey answers that before any mechanism is built.
 
 ---
 

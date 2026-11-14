@@ -1,0 +1,19 @@
+[project]
+name = "drosophila-verify"
+version = "0.1.0"
+description = "Checks a drosophila graph file against its source tables through code that shares nothing with the builder."
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.4",
+    "pyarrow>=20",
+]
+
+[project.scripts]
+verify-graph = "drosophila_verify.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["drosophila_verify"]

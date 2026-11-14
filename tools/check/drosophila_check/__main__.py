@@ -27,6 +27,9 @@ type Group = Literal["rust", "python"]
 # Every directory that may hold Python. All of it is linted, formatted and type-checked.
 PYTHON_PATHS = ["python", "tools", "scripts"]
 
+# Every directory of Python tests: the package's own, then each tool's.
+TEST_PATHS = ["python/tests", "tools/verify/tests"]
+
 
 @dataclass(frozen=True)
 class Step:
@@ -80,7 +83,7 @@ def steps() -> list[Step]:
             fix=[*py, "ruff", "format", *PYTHON_PATHS],
         ),
         Step("pyright", "python", [*py, "pyright", *PYTHON_PATHS]),
-        Step("pytest", "python", [*py, "pytest", "python/tests", "-q"]),
+        Step("pytest", "python", [*py, "pytest", *TEST_PATHS, "-q"]),
     ]
 
 

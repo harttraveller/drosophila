@@ -1,9 +1,16 @@
-//! The computational core of the drosophila project.
+//! The Rust core of the drosophila project: everything computationally intensive.
 //!
-//! This crate must not depend on Python. The Python package (`python/`) and
-//! the desktop app (`tauri/`) each depend on it separately.
+//! Modules, lowest first. Each uses only the ones above it.
+//!
+//! - [`kernel`]: the spiking network. Standard library only.
+//! - [`data`]: source tables to a graph file, and loading one.
+//!
+//! The harness and the simulation follow in later phases of the plan.
 
-/// The version of this crate, as set in its `Cargo.toml`.
+pub mod data;
+pub mod kernel;
+
+/// The version of this crate, as set in the workspace manifest.
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
@@ -13,7 +20,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn version_matches_manifest() {
-        assert_eq!(version(), env!("CARGO_PKG_VERSION"));
+    fn version_is_set() {
+        assert!(!version().is_empty());
     }
 }

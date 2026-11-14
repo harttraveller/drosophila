@@ -38,3 +38,5 @@ When you want to write docs, markdown write ups, etc, add them to meta/agent/doc
 ## Checks
 
 `uv run check` runs every check in the repository (rustfmt, clippy, Rust tests, a rebuild of the Python extension, ruff, pyright, pytest) and exits non-zero if any fails. Run it before calling a task done. `uv run check --fix` lets rustfmt and ruff rewrite files; `uv run check rust` or `uv run check python` runs one half. The tool lives in `tools/check/`.
+
+`uv run verify-graph <graph file> --sources ~/.drosophila` re-derives a built graph file from its source tables through code that shares nothing with the builder (`tools/verify/`, written from `meta/agent/docs/graph-file-format.md` alone). Run it after any change to the builder in `crates/drosophila-core/src/data/`, and keep it independent: do not copy builder logic into it.

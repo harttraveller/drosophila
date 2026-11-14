@@ -7,3 +7,12 @@ type Side = Literal["left", "right"]
 
 type Aggregate = Literal["last", "mean"]
 """How samples pushed between two ticks are combined: keep the newest, or average them."""
+
+type DatasetGroup = Literal["malecns", "flywire"]
+"""What a source file is for: the MaleCNS brain, or validation against FlyWire."""
+
+type ConnectomeName = Literal["malecns-v1.0", "flywire-v783", "flywire-v630"]
+"""A dataset a graph file can be built from."""
+
+type SignPolicyName = Literal["shiu", "cautious"]
+"""A built-in rule for the sign of each neuron's outgoing connections."""
