@@ -1,0 +1,50 @@
+{
+  "name": "floor-sugar",
+  "about": "A walking fly in an arena whose whole floor is sugar, after the experiment of Thoma et al. 2016, in which flies on a floor of sugar all but stop walking and flies on a floor of water do not. Compare the path with that of `floor-plain`, the same arena with nothing on the floor. The experimenter supplies the walking.",
+  "seconds": 10.0,
+  "world": {
+    "arena": {
+      "radius": 40.0
+    },
+    "things": [
+      {
+        "name": "sugar",
+        "form": {
+          "patch": {
+            "radius": 40.0
+          }
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "luminance": 0.5,
+        "taste": {
+          "sugar": 1.0
+        }
+      }
+    ]
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scatter": 5.0,
+      "swing": 3.14159
+    }
+  ],
+  "inputs": {
+    "walk_drive": 0.5
+  },
+  "clock": {
+    "walk_forward": {
+      "value": 0.45
+    }
+  },
+  "primary": "path"
+}

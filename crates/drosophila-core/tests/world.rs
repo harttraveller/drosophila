@@ -51,6 +51,8 @@ const DRINK: &str = include_str!("../scenarios/drink.json");
 const ESCAPE: &str = include_str!("../scenarios/escape.json");
 const TURN: &str = include_str!("../scenarios/turn.json");
 const FOLLOW: &str = include_str!("../scenarios/follow.json");
+const FLOOR_SUGAR: &str = include_str!("../scenarios/floor-sugar.json");
+const FLOOR_PLAIN: &str = include_str!("../scenarios/floor-plain.json");
 
 struct Lab {
     file: GraphFile,
@@ -87,7 +89,7 @@ fn schedule(json: &str) -> BTreeMap<String, Beat> {
 
 #[test]
 fn the_scenario_files_are_read_and_written_back_the_same() {
-    for json in [FEED, DRINK, ESCAPE, TURN, FOLLOW] {
+    for json in [FEED, DRINK, ESCAPE, TURN, FOLLOW, FLOOR_SUGAR, FLOOR_PLAIN] {
         let read = scenario(json);
         assert_eq!(scenario(&read.to_json()), read);
         assert!(!read.about.is_empty() && !read.primary.is_empty());

@@ -109,6 +109,314 @@
       "source": "cell types of the labellar bristles; Shiu et al. 2024 drive the sugar neurons"
     },
     {
+      "channel": "taste_labellum",
+      "element": "low_salt",
+      "target": {
+        "where": {
+          "subclass": [
+            "labellar bristle"
+          ],
+          "type": [
+            "LB3b"
+          ]
+        },
+        "count": 11
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LB3b: its projections match the Ir56b-labelled labellar neurons, the main mediators of the attractive response to low salt, which overlap with the sugar neurons (Tastekin et al. 2026, text read). These are also sugar cells in this harness"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LF.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 39
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LF.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 5
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LM.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 33
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LM.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 3
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LH.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 34
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "LH.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "L"
+          ]
+        },
+        "count": 4
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RF.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 40
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RF.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "ProLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 5
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RM.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 33
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RM.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "MesoLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 4
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RH.sugar",
+      "target": {
+        "where": {
+          "type": [
+            "LgLG3",
+            "LgLG4",
+            "LgAG2"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 37
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text read). Sweet cells of the leg that end in the cord suppress walking and those that ascend start feeding (Thoma et al. 2016, abstract)"
+    },
+    {
+      "channel": "taste_leg",
+      "element": "RH.bitter",
+      "target": {
+        "where": {
+          "type": [
+            "LgAG1"
+          ],
+          "entryNerve": [
+            "MetaLN"
+          ],
+          "side": [
+            "R"
+          ]
+        },
+        "count": 4
+      },
+      "input": "rate",
+      "gain": 150.0,
+      "limit": 150.0,
+      "provenance": "literature",
+      "source": "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    },
+    {
       "channel": "loom_expansion",
       "element": "left",
       "target": {

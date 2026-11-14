@@ -1,0 +1,32 @@
+{
+  "name": "floor-plain",
+  "about": "The comparison for `floor-sugar`: the same arena and the same walking fly, with nothing on the floor.",
+  "seconds": 10.0,
+  "world": {
+    "arena": {
+      "radius": 40.0
+    },
+    "things": []
+  },
+  "flies": [
+    {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "scatter": 5.0,
+      "swing": 3.14159
+    }
+  ],
+  "inputs": {
+    "walk_drive": 0.5
+  },
+  "clock": {
+    "walk_forward": {
+      "value": 0.45
+    }
+  },
+  "primary": "path"
+}

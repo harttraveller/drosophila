@@ -81,7 +81,12 @@ def test_the_literature_harness_is_valid_data_with_a_source_for_every_entry() ->
     text = harness.literature()
     parsed = json.loads(text)
     assert (parsed["format"], parsed["dataset"], parsed["channels"]) == (1, "malecns-v1.0", 2)
-    assert len(parsed["senses"]) == 153 and len(parsed["actions"]) == 14
+    assert len(parsed["senses"]) == 166 and len(parsed["actions"]) == 14
+    # Taste on each leg is connected for sugar and for bitter, each to that leg's cells.
+    legs = [entry for entry in parsed["senses"] if entry["channel"] == "taste_leg"]
+    assert len(legs) == 12
+    assert {entry["element"] for entry in legs} >= {"LF.sugar", "RH.bitter"}
+    assert all(len(entry["target"]["where"]["entryNerve"]) == 1 for entry in legs)
     # The urge to walk is a current, so that the network can still hold the walking
     # neurons back, and it is declared as this project's choice.
     drive = next(entry for entry in parsed["senses"] if entry["channel"] == "walk_drive")
@@ -116,7 +121,7 @@ def test_a_rig_runs_the_literature_harness_on_the_real_graph(settled: rs.GraphFi
     flies = rs.Population(settled.graph(), [1, 1, 2], model=preset.SETTLED.model)
     rigs = [rs.Rig(text, settled), rs.Rig(text, settled, condition="blank_input")]
     assert (rigs[0].condition, rigs[1].condition) == ("intact", "blank_input")
-    assert len(rigs[0].driven_neurons()) == 19_959
+    assert len(rigs[0].driven_neurons()) == 20_200
     for fly, rig in enumerate(rigs):
         rig.attach(flies, fly)
 

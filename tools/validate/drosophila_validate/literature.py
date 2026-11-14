@@ -95,6 +95,44 @@ def senses() -> list[Json]:
     ):
         where = {"subclass": [LABELLAR], "type": types}
         out.append(sense("taste_labellum", element, where, "rate", 150.0, taste, limit=150.0))
+    out.append(
+        sense(
+            "taste_labellum",
+            "low_salt",
+            {"subclass": [LABELLAR], "type": ["LB3b"]},
+            "rate",
+            150.0,
+            "LB3b: its projections match the Ir56b-labelled labellar neurons, the main mediators "
+            "of the attractive response to low salt, which overlap with the sugar neurons "
+            "(Tastekin et al. 2026, text read). These are also sugar cells in this harness",
+            limit=150.0,
+        )
+    )
+
+    # Taste on the legs. A fly's legs touch food first. The cell types and what
+    # each tastes are the proposals of Tastekin et al. 2026, made by matching
+    # the shape and the wiring of each type to labelled receptor lines.
+    leg_sugar = (
+        "leg taste cells of this leg proposed to taste sugar: LgLG3 (likely sugar receptors, "
+        "especially Gr5a) and LgLG4 (matched to Gr64f- and Ir56b-labelled cells; its path "
+        "reaches MN9, the pump and the Foxglove halting neuron), which end in the nerve cord, "
+        "and LgAG2 (matched to Gr61a), which ascends to the brain (Tastekin et al. 2026, text "
+        "read). Sweet cells of the leg that end in the cord suppress walking and those that "
+        "ascend start feeding (Thoma et al. 2016, abstract)"
+    )
+    leg_bitter = (
+        "LgAG1 of this leg: matched to Gr33a, which marks bitter cells; it also expresses "
+        "Gr32a and senses pheromones that inhibit courtship (Tastekin et al. 2026, text read)"
+    )
+    for name, side in SIDES:
+        for leg, nerve in LEG_NERVES.items():
+            for element, types, source in (
+                ("sugar", ["LgLG3", "LgLG4", "LgAG2"], leg_sugar),
+                ("bitter", ["LgAG1"], leg_bitter),
+            ):
+                where = {"type": types, "entryNerve": [nerve], "side": [side]}
+                label = f"{side}{leg}.{element}"
+                out.append(sense("taste_leg", label, where, "rate", 150.0, source, limit=150.0))
 
     for name, side in SIDES:
         # Looming. Gains from one reference project (Strandbeest), in mV per degree
