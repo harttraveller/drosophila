@@ -7,3 +7,5 @@
     - go through docs and ask questions about everything, create wiki with answers for terms, examples, etc
 - reimplement myself mostly as claude did, so I understand, and as a way to get better at rust, write docs, flesh out comprehensive and deep understanding
 - reimplement a second time from scratch, starting from a place where I understand exactly what's going on and can implement it in a way that makes the most sense to me
+- write out full docs
+    - add wiki section for terms, use quartz for easy reference and work with obsidian (https://github.com/jackyzha0/quartz)
