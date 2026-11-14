@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "drosophila",
+    "pandas>=3.1.1",
+    "polars>=2.1.0",
 ]
 
 [project.optional-dependencies]
