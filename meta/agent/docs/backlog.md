@@ -104,3 +104,18 @@ Deferred 2026-11-14, with the user. The world of plan phase 5 is plain shapes in
 - Phase 0 measured Rapier 0.36.1 for this (`plan.md`, phase 0): exact replay is possible with conditions, and a kinematic body pushes with unlimited strength, so how a small body pushes needs a rule of its own.
 - This is about momentum and collisions only. Light, sight and ray casting are part of the world now.
 
+## The world: what the first version leaves out
+
+From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; they are work.
+
+- **A random harness as a comparison.** The plan names it. The scenario runner uses a rewired graph in its place.
+- **A persistent thread pool for several flies in one world.** A thread is started per fly per tick (`benchmarks.md`, phase 5).
+- **Python bindings for the body, the world, scenarios and the runner**, and a command for the runner. Deferred with the user on 2026-11-14.
+- **The supplied behaviours cannot be switched on from a scenario file.** They can from code (`Parts`). Add it only if a demonstration needs it.
+- **Wind as a plume**: an odour thins with distance only, and wind does not carry it.
+- **Taste between flies**: a fly that touches another tastes nothing. The channel has a `pheromone` element.
+- **The floor is flat and the arena round.** Walls to walk on, ceilings and uneven ground are later (plan phase 12).
+- **A thing that runs into a fly pushes it along** for as long as it keeps coming, since nothing has momentum (see "Dynamics of pushed objects").
+- **Food does not restore energy.** The crop fills and the energy account does not draw on it (Q021 for the numbers).
+- **The head does not move.** The eyes are fixed to the body; the `head` channel is carried out as a posture and does not turn the gaze.
+- **A run through the app's command path against the same run headless**: a test the plan asks for, which waits for the app (phase 6).

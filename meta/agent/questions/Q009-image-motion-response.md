@@ -19,14 +19,16 @@ The turn is one of the four pathways the plan relies on. The rest may be artefac
 
 - Forward command rises from 0.52 to 0.80; one landing event; 340 thousand spikes per second (`fidelity.md`, section 16).
 - Fly: the landing neurons' visual responses are strongly reduced when the fly is not flying (Ache et al. 2019). The harness has no flight state.
+- In a world (`fidelity.md`, section 17; `findings.md`, entries 22 to 24): a drum at 57 degrees per second holds the turn command at its limit in open loop; in closed loop the fly follows at 0.47 of the drum's rate; image motion alone gives a forward command of 0.3 and leaps, on one direction of turning only; and the fly's own walking raises its forward command from 0.45 to 0.80.
 
 ## Tried
 
-- Nothing yet.
+- 2026-11-14: the `turn` and `follow` scenarios, 24 runs each. One drum speed only.
 
 ## Next step
 
-- A sweep of injection strength.
+- A sweep of injection strength, and of the drum's speed in `turn` and `follow`.
+- Literature: the gain with which a walking fly follows a drum, open and closed loop.
 - Motion on both eyes at once against one eye.
 - Decide how a flight state should gate the landing entry (`wing_state` is the channel).
 

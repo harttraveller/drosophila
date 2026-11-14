@@ -145,3 +145,22 @@ Measured 2026-11-13 on the same machine, under the same load.
 
 Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The process held 0.4 GiB before the export.
 
+## Phase 5: the body, the world and several flies
+
+2026-11-14. `cargo run --release -p drosophila-core --example scenarios -- <graph> <harness> --weight 0.2 --bench <scenario files>`. MaleCNS, `settled`, the literature harness, ticks of 20 ms, on the `turn` and `follow` scenarios (a striped drum round one fly).
+
+| | Wall seconds per fly-second |
+|---|---|
+| Body, world and both eyes, with no brain | 0.0036 to 0.0037 |
+| With the brain | 0.40 to 0.44 |
+
+- **The body and the world cost under 1% of the brain's time** (0.8% to 0.9%; the plan's target was under 5%). That is 73 microseconds a tick, most of it the 1,762 rays of the two eyes.
+- **The brain is slower in a world than alone**: 2.2 to 2.5 fly-seconds per second, because a fly that sees and walks has more of its brain active.
+
+| Flies in one world | Fly-seconds per wall second |
+|---|---|
+| 1 | 2.2 to 2.5 |
+| 12 | 5.9 to 7.1 |
+| 100 | 6.3 to 7.2 |
+
+- **Several flies in one world scale poorly**: 12 flies give under three times one fly's throughput. Each tick starts a thread per fly (`backlog.md`, "Kernel speed", the persistent pool), and the flies see each other, which adds activity. Runs of one fly each on separate threads do better: the five scenarios of `fidelity.md`, section 17, 420 runs and 4,704 fly-seconds, took 5.5 minutes.

@@ -22,6 +22,7 @@ Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spik
 14. Phase 4: the input-output atlas
 15. Phase 4: a closed loop, and three questions from the review
 16. The walking drive and the fly's actions
+17. Phase 5: the fly in a world
 
 ---
 
@@ -492,3 +493,71 @@ It produces the antennal grooming command strongly, as the published model repor
 - **The Brake neurons fire a little whenever the fly walks** (0.09 with nothing else sensed), so the walk is 9% slower than its forward command says: 14 mm/s in the minute above.
 - **All six legs touching gives a brake of 0.86.** That stimulus is not to be trusted (question Q002).
 - No other column of the tables above changed.
+
+## 17. Phase 5: the fly in a world
+
+2026-11-14. The first runs of the whole fly (MaleCNS, the `settled` preset, the literature harness `13f17357e6b2fa09`) in a body in a world, in Rust with no Python in the loop. Five scenario files in `crates/drosophila-core/scenarios/`. To repeat:
+
+```
+cargo run --release -p drosophila-core --example scenarios -- \
+    ~/.drosophila/graphs/malecns-v1.0.superclass-settled-min1.graph \
+    python/drosophila/harnesses/literature-malecns-v1.0.json --weight 0.2 --seeds 12 \
+    crates/drosophila-core/scenarios/*.json
+```
+
+`--trace` prints what the fly did twice a second for seeds 0 and 1, and `--bench` the costs.
+
+**What is not the fly's own in these runs.** The body's stand-ins (gait, flight stabiliser, energy account); leg contact switched off for the brain (Q002); the walking drive at 0.5 where a scenario says so; a tether where a scenario says so. No supplied behaviour is on (`deviations.md`, section 7). The runner prints this list with every table.
+
+**What the fly is compared with.** `still`: no brain, nothing is done. `clock`: no brain, a schedule written in the scenario that knows nothing of what is sensed. `blank input`, `sides crossed`, `rewired`: the brain under a control condition. A random harness, which the plan also names, is not built; `rewired` (the same harness on a graph connected at random) stands in its place. 12 seeds each; a seed sets the brain's random numbers and the fly's starting place and heading, and in three scenarios odd seeds run the mirror image. "Other seeds" is the fly on seeds 12 to 23: the difference from the first row is the noise floor.
+
+The primary term of each scenario, mean ± standard deviation:
+
+| Scenario | Primary term | Fly | Other seeds | Still | Clock | Blank input | Sides crossed | Rewired |
+|---|---|---|---|---|---|---|---|---|
+| `drink`: a drop of sugar held to a tethered fly's proboscis for 5 s | `responds` | 0.904 ± 0.040 | 0.903 ± 0.037 | 0 | -0.100 | 0 | 0.904 ± 0.040 | 0 |
+| `feed`: a walking fly crosses a patch of sugar | `ingested`, microlitres | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `escape`: a ball comes at a walking fly from the side | `answered` | 1.000 ± 0 | 1.000 ± 0 | 0 | 0 | 0 | 1.000 ± 0 | 0 |
+| `turn`: a striped drum turns round a tethered fly, open loop | `turn_gain` | 6.165 ± 0.230 | 6.165 ± 0.230 | 0 | 0 | 0 | -6.165 ± 0.230 | 0 |
+| `follow`: the same drum, the fly free to turn, closed loop | `turn_gain` | 0.471 ± 0.028 | 0.471 ± 0.028 | 0 | 0 | 0 | -5.516 ± 0.141 | 0 |
+
+- `responds` is the share of the time the proboscis is out while food is in reach, less the share while it is not. `answered` is 1 if the fly left the ground while the ball was coming and at no other time. `turn_gain` is the fly's mean turning rate the way the stripes go, divided by the stripes' rate. Each is built so that something that does not sense scores nothing.
+
+**Drinking works; finding food does not.**
+
+- **`drink`.** The proboscis goes out 0.3 s after the drop arrives, stays out while it is there (command 0.6 to 0.95) and is back within a second of its removal. On a rewired graph, nothing.
+- **It drinks slowly.** 0.026 ± 0.018 microlitres in five seconds, about 5% of what the pump would take at full rate. The clock, pumping at full rate for a quarter of the time, takes 0.100. So the fly beats the clock on responding and loses to it on amount (Q025).
+- **`feed`.** The fly walks over the sugar, 0.69 ± 0.24 s on it, and its proboscis never moves. Its feet taste the sugar and nothing carries that to the brain: the harness has no entry for taste on the legs, because it is not known which typed leg cells taste sugar (Q022). The fly has to stop and put its proboscis out before the proboscis can taste anything, and it has no reason to.
+- Crossing the sides changes nothing in either: taste has no side in the harness.
+
+**Escape works, without a direction.**
+
+- The fly leaps 0.220 ± 0.021 s after the ball appears, 0.33 s before it would arrive, on all 24 runs, and at no other time. It is never struck. A fly that stands, and one with blank input, is struck every time.
+- The leap is a hop the way the body faces (`deviations.md`, section 7), about 27 mm, which here takes it out of the ball's path because the ball comes from the side.
+- With the sides crossed it leaps as well (1.5 ± 0.5 leaps, none outside the window): nothing in the score has a side. Whether the escape has a direction is Q008.
+- The rewired graph leaps six times in six seconds, one of them in the window: at random.
+
+**Turning with image motion works, and is very strong.**
+
+- **Open loop (`turn`)**: the turn command is at its limit, 1.0, for the whole run. The gain of 6.2 is that limit (400 degrees per second) over the drum's 57 degrees per second, not a measured sensitivity. 5.945 with the drum turning left, 6.385 turning right.
+- **Closed loop (`follow`)**: held in place and free to turn, the fly follows the drum at about half its rate: 0.498 to the left and 0.444 to the right. Its turn command settles near 0.08.
+- **Crossing the eyes reverses it**: -6.2 open loop, and -5.5 closed loop, where the reversed sign makes the fly spin away from the stripes as fast as it can.
+- Image motion alone makes the legs walk: with no walking drive the forward command is about 0.3 in `follow`.
+- The fly leaps during these runs: once in `turn` and three times in `follow` when the drum turns left, never when it turns right, and 9.0 ± 8.4 times with the eyes crossed.
+
+**Walking in the open.**
+
+- With the walking drive at 0.5 the forward command in a world is 0.80, where it was 0.45 with nothing to see (section 16). The fly's own movement puts image motion on both eyes, and image motion raises the walking command (`findings.md`, entry 24).
+- The fly wanders, turning both ways, and spends much of a run going round the wall.
+
+**Variation.** Where every input is a held current, a run does not depend on the seed: `escape`, `turn` and `follow` give two values, one for each mirror image, and the two sets of seeds agree exactly. `drink` varies, because taste is delivered as random events.
+
+**The plan's gate** ("the fly feeds, escapes and turns with visual rotation, each beating every baseline by more than the measured noise"):
+
+| | Met? | |
+|---|---|---|
+| Turns with visual rotation | Yes | Above every comparison, by far more than the noise |
+| Escapes | In part | Above still, clock, blank input and rewired. Equal to sides crossed, because the score has no side in it and the leap has no direction (Q008) |
+| Feeds | No | A walking fly does not feed (Q022). A fly given sugar at the proboscis responds, above every comparison but sides crossed, which taste cannot tell apart; and it drinks less than the clock |
+
+Costs are in `benchmarks.md`.

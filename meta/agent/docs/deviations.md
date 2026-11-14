@@ -81,6 +81,14 @@ The literature harness does not drive the photoreceptors. Image motion is measur
 
 - **Expected effect:** further from the fly at the eye, since the body does the eye's computation by hand. Closer downstream than the alternative, which is no visual behaviour at all.
 
+How the body measures them, since plan phase 5 (`crates/drosophila-core/src/sim/eye.rs`):
+
+- **The eye is a lattice of ommatidia**, 881 to an eye, 5 degrees apart, each casting one ray. The lattice and the field of view are regular and hand-set (Q023).
+- **Image motion is computed from geometry**: from how far away each ommatidium's surface is and how the fly and the surface move. A fly's eye computes it from changes of light. So contrast, the width of the stripes and their speed do not shape the response as they do in a fly, and a surface gives motion if it is marked as having a pattern and none if not.
+- **A loom and a small target are measured for compact objects only** (balls, posts, other flies), from their size and speed. An approaching wall does not loom.
+- **The fly's own movement is left in** what the eyes report.
+- **The other path is kept open.** The same eye reports the light on each ommatidium, which is the input to the photoreceptors. Nothing carries it to the brain yet (plan phase 5, stage 5; Q023).
+
 ## 5. The `settled` preset
 
 Five changes to the published model, each of which can be left out on its own. They and their measurements are in `fidelity.md`, section 11, and the reasoning is in `saturation.md`.

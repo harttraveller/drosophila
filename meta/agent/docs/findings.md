@@ -25,6 +25,12 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 17. Water does nothing
 18. What the literature check changed
 19. The fly's own leg speed slows its walk
+20. A walking fly cannot find food
+21. The fly drinks, slowly
+22. The fly follows a turning drum at half its rate
+23. Image motion makes the fly walk, and leap
+24. Walking in a world is faster than walking in the dark
+25. A rewired brain leaps at random
 
 ---
 
@@ -209,3 +215,54 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Might mean:** a negative feedback from the legs' movement sensors onto the walking command, which would steady walking speed. Or only that the encoding is too strong: every chordotonal neuron of every leg is driven alike, at up to 150 Hz, and position, movement and vibration cells are not told apart. One reference project saw proprioceptive drive shift unrelated pathways by 37 to 81% (`reference-review.md`).
 - **Why it matters:** the body of plan phase 5 will report joint movement. Whether that should reach the brain, and how strongly, is the same question as for leg contact.
 - **Open question:** Q002.
+
+## 20. A walking fly cannot find food
+
+2026-11-14 (`fidelity.md`, section 17, `feed`).
+
+- **Seen:** driven to walk, the fly crosses a patch of sugar in about 0.7 s and does nothing. Its feet are on sugar and the body reports it; its proboscis stays in.
+- **Why:** the harness connects taste at the proboscis only. A fly's legs touch food first, and sugar on the legs is what stops it and brings the proboscis out (Thoma et al. 2016, abstract). Which of the typed leg taste cells in MaleCNS taste sugar is not known to this project, so no entry was written for them.
+- **Not done about it:** letting the proboscis taste food it is only standing over would have made the fly feed. That would be an engineered behaviour (`AGENTS.md`).
+- **Open question:** Q022.
+
+## 21. The fly drinks, slowly
+
+2026-11-14 (`fidelity.md`, section 17, `drink`).
+
+- **Seen:** a drop of sugar at the proboscis brings it out in 0.3 s, holds it out while the drop is there, and it goes back within a second of the drop's removal. The pump runs at about 5% of its full rate.
+- **Might mean:** the pump motor neurons are driven weakly by sugar in this model, or the decoder's scale is wrong: its full scale was hand-set.
+- **Open question:** Q025.
+
+## 22. The fly follows a turning drum at half its rate
+
+2026-11-14 (`fidelity.md`, section 17, `turn` and `follow`).
+
+- **Seen:** with the fly's turning fed back to its eyes, it settles at 0.47 of the drum's rate, a little more to the left than to the right. With the feedback cut (a fixed tether), a drum at 57 degrees per second holds the turn command at its limit. With the eyes crossed it turns the other way at full rate.
+- **Might mean:** the sense is far too strong for an open loop, and the closed loop hides that, as a strong reflex does. A fly follows a drum at less than its rate (from memory; no source read). The strength comes from the harness's gain on image motion, which is hand-set.
+- **The asymmetry** goes with the left bias of the steering neurons (entry 4; Q006).
+- **Open question:** Q009.
+
+## 23. Image motion makes the fly walk, and leap
+
+2026-11-14 (`fidelity.md`, section 17, `follow` and `turn`).
+
+- **Seen:** a turning drum, with no walking drive, gives a forward command of about 0.3. And the fly leaps: three times in ten seconds when the drum turns left, never when it turns right, and nine times on average with the eyes crossed, when it is spinning at full rate.
+- **Might mean:** image motion injected at thousands of motion cells reaches the walking neurons and the Giant Fiber. A real fly does not jump at a turning drum (from memory). The one-sidedness may again be the bias of entry 4.
+- **Open question:** Q009.
+
+## 24. Walking in a world is faster than walking in the dark
+
+2026-11-14 (`fidelity.md`, section 17).
+
+- **Seen:** the walking drive at 0.5 gives a forward command of 0.45 with nothing to see, and 0.80 in an arena with a floor that has a grain.
+- **Why:** the fly's own movement moves the image front to back on both eyes, and image motion raises the walking command (entry 8). The body's eyes report that motion as it is; the plan had expected to remove the self-generated part, and it was left in, since a fly sees it.
+- **Might mean:** a positive feedback between walking and seeing, bounded here by the decoder's range. Whether a fly has it, and what holds it in check, is not known to this project.
+- **Open question:** Q009.
+
+## 25. A rewired brain leaps at random
+
+2026-11-14 (`fidelity.md`, section 17).
+
+- **Seen:** on a graph connected at random, with the walking drive, the body leaps 6 times in 6 s in `escape` and 14.5 ± 1.2 times in 20 s in `feed`, whatever is in the world. The intact brain leaps once, when the ball comes.
+- **Why it matters:** it shows what the `answered` score is for. Counting leaps while the ball is coming would give the rewired brain a point on every run.
+- **Open question:** none.

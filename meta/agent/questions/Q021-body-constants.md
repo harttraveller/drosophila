@@ -26,6 +26,7 @@ The plan's physical checks compare the body with "the real range". If a quoted n
   - jump speed 0.6 m/s (quoted range 0.5 to 1, no citation), at 45 degrees;
   - flight turn rate 500 degrees per second and free-flight speed 0.3 to 1 m/s, both quoted without a citation.
 - Hand-set, with no source at all: sideways speed, the lags, air drag (chosen so that cruise speed falls in the quoted range), the take-off numbers, and the energy costs.
+- Hand-set since stage 3, with no source: where the eyes, antennae, feet and proboscis sit on the body and how far the proboscis reaches (`Frame` in `body.rs`); how an odour thins with distance, how fast food is taken in, the size of the crop, the wind that bends an antenna fully and how far a song carries (`crates/drosophila-core/src/sim/world.rs`). The eye's lattice is Q023.
 - The flybody model is published (Vaxenburg et al. 2025, *Nature*, "Whole-body physics simulation of fruit fly locomotion"), found in a search on 2026-11-14 and not read.
 
 ## Tried
@@ -40,7 +41,8 @@ The plan's physical checks compare the body with "the real range". If a quoted n
 
 ## When answered, update
 
-- `crates/drosophila-core/src/sim/body.rs`: `Shape::default` and its comments
+- `crates/drosophila-core/src/sim/body.rs`: `Shape::default`, `Frame::default` and their comments
+- `crates/drosophila-core/src/sim/world.rs`: the constants at its head
 - `crates/drosophila-core/tests/body.rs`: the ranges the checks use
 - `references.md`
 - `plan.md`, phase 5, the body

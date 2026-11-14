@@ -66,3 +66,4 @@ Two or three sentences that say what is not known.
 | [Q022](Q022-leg-taste-cells.md) | Which leg taste cells carry sugar, and which carry each other taste? | open | literature | agent |
 | [Q023](Q023-photoreceptor-columns.md) | Which photoreceptors belong to which ommatidium, and where does each ommatidium look? | open | both | user |
 | [Q024](Q024-wing-power.md) | What should the harness read to know that the wings are beating? | open | both | agent |
+| [Q025](Q025-pump-rate.md) | Why does the fly pump at a twentieth of the full rate when it drinks? | open | both | agent |

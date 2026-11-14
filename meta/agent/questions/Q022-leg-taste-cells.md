@@ -29,6 +29,7 @@ A fly finds food with its legs. The legs touch it first, sugar on the legs stops
 - 2026-11-14: Consensus, one search. Found Tastekin et al. 2026, Thoma et al. 2016 and Kohatsu et al. 2022.
 - 2026-11-14: Tastekin et al. 2026 has no free full text in PubMed Central. Its preprint (bioRxiv, [doi:10.1101/2025.08.25.671814](https://doi.org/10.1101/2025.08.25.671814)) refused two automated requests (HTTP 429). Not read beyond the abstract.
 - 2026-11-14: searched the reference projects for the type names. Several list them; none says what they taste.
+- 2026-11-14: the `feed` scenario, 24 runs. The fly crosses the sugar and does not feed (`fidelity.md`, section 17).
 
 ## Next step
 
