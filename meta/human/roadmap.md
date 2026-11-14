@@ -2,6 +2,7 @@
 - have claude implement all backlogged, idea features
 - have claude go through and identify locations where there is a lack of fidelity to bio fly
     - also do comprehensive literature review, pull papers, convert to markdown, make them available
+    - check the references in "the complete gustatory" paper, seems like theres a bunch of useful resources in there
 - have claude write comprehensive docs (cover theory, practice, API, implementation, etc)
     - go through docs and ask questions about everything, create wiki with answers for terms, examples, etc
 - reimplement myself mostly as claude did, so I understand, and as a way to get better at rust, write docs, flesh out comprehensive and deep understanding
