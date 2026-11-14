@@ -25,3 +25,7 @@ Maybe could integrate rustworkx in a way that allows you to load the brain as a 
 ## Test CLI
 
 - start process in CLI, apply random inputs, view random outputs, TUI visualization with textual
+
+## expanded scope: scientific research tool
+
+Maybe try and make this an entire scientific research tool, where humans or agents can conduct research to try and more accurately map out the function of the fly connectome, such that each circuit or even neuron is interpretable?
