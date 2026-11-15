@@ -99,6 +99,8 @@ Asked for 2026-11-14. An interface in the Rust crate, bound in Python, for givin
 
 Deferred 2026-11-14, with the user. The world of plan phase 5 is plain shapes in Rust: a fly cannot walk through an obstacle, and nothing is pushed.
 
+**Since 2026-11-15 this has a home.** The physics for the articulated body is an engine of our own (`plan.md`, phase 8), and the user wants the world's things to obey it too in time: a looming sphere that is dropped and falls under gravity with a mass, and meets what it lands on, in place of one that travels a set line. A thing is then a body of that engine with no joint, and what is missing is contact between bodies (sphere on sphere, sphere and capsule on box and cylinder; `parry` is the mature crate for exact contact between shapes if ours are not enough: `body-engine-review.md`, section 5). What follows was written before that decision.
+
 - A fly weighs a milligram and moves at centimetres a second. It has too little momentum to move anything a scenario would hold, so a physics library would buy nothing for the fly.
 - It becomes important when the simulation is extended to a robot, which can push things, and for the articulated body of phase 8.
 - Phase 0 measured Rapier 0.36.1 for this (`plan.md`, phase 0): exact replay is possible with conditions, and a kinematic body pushes with unlimited strength, so how a small body pushes needs a rule of its own.

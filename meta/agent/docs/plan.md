@@ -237,7 +237,7 @@ Sizes are relative effort, not time.
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend, the Experiment screen with playback and Simulate's World view are built; the Brain views and the editors are not (`app-design.md`, section 8) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | put off by the user on 2026-11-14 until the project is stable and well tested; later phases do not wait for it |
-| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | started 2026-11-14: three candidates for the physics measured (`body-physics.md`); the choice is with the user |
+| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | started 2026-11-14: the physics measured (`body-physics.md`) and reviewed (`body-engine-review.md`); decided 2026-11-15: an engine of our own, in the core |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
 | 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | the tooling built 2026-11-14 (`bench.md`); four experiments; the library itself waits for the literature campaign |
@@ -706,6 +706,24 @@ Decided with the user on 2026-11-14:
 - **The order.** First the steps that are tooling (1 to 3 below: the physics, the leg at the grain of the motor pools, the unmodified brain's baseline). Then a review of the literature, at least one. Then step 4, the changes to the brain, which the review feeds. That the first part will not look like progress is accepted.
 - **The physics is chosen by building the candidates and measuring them**, not by argument.
 
+Decided with the user on 2026-11-15, after the measurement (`body-physics.md`) and the review of what it implies (`body-engine-review.md`): **the physics is an engine of our own, written for an articulated animal, in the core, in plain Rust.** MuJoCo is not a dependency (it would bring C++ into the project); it is the reference the engine is checked against, run from Python by a tool, as Brian2 is for the kernel. Rapier is not used.
+
+The engine's scope, which is not to grow without a body in the repository needing it:
+
+- A tree of hinges on a free body. A body with no hinge is a loose rigid thing, so that the things of the world can later be bodies of the same engine.
+- On a joint: a servo (a target, a stiffness, a damping, a limit on its torque), a spring, a damper, an added inertia, stops at the ends of its range, and a plain torque for what is not a servo.
+- Contact of points on a body with the ground: soft, with friction that grips and slides. Adhesion, capsules and contact with shapes come with the leg model and the world.
+- The force at each point of contact, read back.
+- Every stiff force taken at the end of the step, so that the step need not shrink for it.
+- The same bits on every machine: its own sine and cosine, fixed orders, a hash of its state.
+
+When to think again is written in `body-engine-review.md`, section 9.
+
+**What the user wants of it later** (2026-11-15), which the design is to leave room for and which is not built now:
+
+- **Things that obey physics at a fly's scale.** A looming object is now a sphere that travels in a straight line; it should be able to be a sphere that is dropped and falls, with a mass, and meets what it lands on. So a thing is to be a body of this engine, and contact is to be between bodies and not only with the ground.
+- **Places that look like somewhere**, most of all once the photoreceptors are connected: a table top with the things found on one, a kitchen, something natural. If the fly is anything like a fly it should be put somewhere a fly would know and not in a grey grid. So the world's geometry is to serve both contact and sight (phase 12).
+
 Starting facts:
 
 - MaleCNS has 381 leg motor neurons whose types are muscle names, and 67 wing motor neurons. Those are the fly's actual degrees of control, and far fewer than "every joint".
@@ -819,7 +837,7 @@ Phase 5 already gives the pieces this needs: scenario files, objects that can be
 Work:
 
 1. **An environment as data.** The scenario format of phase 5, extended to describe a whole place: surfaces and their orientation (floor, wall, ceiling, a leaf), light and its daily cycle, wind, temperature and humidity, and what is in it at the start.
-2. **A library of environments**, each a file:
+2. **A library of environments**, each a file. The user's emphasis (2026-11-15): places that resemble somewhere a fly would know (a table top with common things on it, a kitchen, a natural setting), which matters most once the photoreceptor path carries sight, since a faithful fly in a grey void is being asked to behave where no fly has been. This needs surfaces and shapes that are both seen and touched, from one description.
    - an empty arena, as the control for all the others;
    - places a fly lives: a fruit bowl, a kitchen surface, a plant;
    - places built for experiments, modelled on the apparatus real fly experiments use, so that a result in one can be set beside a published one: a choice chamber for two odours, an open field, a flight arena with a moving surround, a wind tunnel with an odour plume, a chamber for two flies.
