@@ -8,6 +8,7 @@ dependencies = [
     "drosophila",
     "pandas>=3.1.1",
     "polars>=2.1.0",
+    "pypdf>=7.1.0",
 ]
 
 [project.optional-dependencies]
@@ -18,9 +19,10 @@ test = [
     "pytest-mock>=3.17.0",
     "pytest-xdist>=3.8.0",
 ]
-docs = [
-    "zensical>=0.1.1",
-]
+# TODO: use quartz for docs instead
+# docs = [
+#     "zensical>=0.1.1",
+# ]
 
 [dependency-groups]
 dev = [
