@@ -163,13 +163,15 @@ Made when Simulate was built, 2026-11-14:
 - **Snapshots are fetched, not pushed.** The simulation thread keeps its latest snapshot and the page asks for it every frame. The simulation never waits for the page, and a snapshot that is replaced before it was fetched is counted as dropped. `plan.md` says pushed; fetching does the same job through one command and works the same in a browser.
 - **A scenario saved from the app goes to `~/.drosophila/scenarios/`**, not into the repository, and never over a file that is there.
 - **The pace is 0.1, 0.25 or 1 times real time, or as fast as it runs.** On this machine the fly's brain in a world runs at about 0.7 times real time, so 1 times is shown as slow motion.
-- **A live simulation stops once at the end of its scenario's time and can be run on.**
+- **A simulation need not be of a scenario.** The app opens with none: one fly in an empty arena, with nothing supplied and nothing planned. A scenario is chosen from the same picker. With no scenario the fly stands still unless its brain moves it; the walking drive is an experimenter's input and is held by hand under "Not the fly", as the rule for such inputs says.
+- **How long it runs is set apart from the scenario**: a number of simulated seconds, or with no end. A scenario starts with its own length and no scenario with a minute. It stops once when the time is up and can be run on. A restart keeps the length set.
 - **Looking back does not rewind.** The timeline can be dragged over what has been simulated; the view and every panel then show that tick, and the simulation stays where it is, paused. Nothing can be changed from there, and running goes on from now. Going back to a tick and running on from it differently would be a second run, and is not built.
-- **The snapshot of every tick is kept in memory to look back at, up to 256 MB**, about six and a half minutes of simulated time; the oldest go first and the app says so.
+- **Recording is a switch, on at first.** While it is on, the snapshot of every tick is kept in memory to look back at, up to 256 MB, about six and a half minutes of simulated time; the oldest go first and the panel says how much is kept. Switched off, what was kept goes, and the timeline is greyed: there is nothing to look back at. Before a run with no end is recorded the app asks, once for each simulation, with what it costs. What makes the run again exactly (the scenario, the seed, what was done by hand, the hashes) is a few bytes a second and is always kept: "Save session" writes it whether recording is on or not.
 - **Choosing a pace does not start the simulation.** The Run button does.
-- **The camera:** scroll zooms; in orbit a drag turns; a drag with Cmd or Ctrl held, or with the middle button, slides the view over the floor; a double click centres it.
+- **The camera** follows a fly, or is free and stays where it is put, or looks straight down. In all of them scroll zooms and a drag with Cmd or Ctrl held, or with the middle button, slides the view over the floor. A drag with Alt held turns it: about the fly when following, about the point of the floor under the pointer when free; from above it changes to the free camera. A double click centres on the fly. A drag with nothing held moves a selected thing and nothing else. (An earlier "orbit" camera that turned with a plain drag was replaced by this on the user's review.)
 - **The eyes are drawn as the fly's field of view**, the front between the two, so the right eye is the left one's mirror image.
-- **"Another fly" is not a place tool yet.** A brain cannot be added to a running world (section 2 lists several flies for the second build, and the place tool with them).
+- **Flies are listed apart from objects**, since a fly is an animal with a brain and not a thing. Clicking one follows it. "Fly" is a place tool, marked as such, and for now answers that several flies in one simulation are not supported: a brain cannot be added to a running world. When a scenario has more than one fly the panels still show the first one's brain, senses and eyes.
+- **Nothing on the page is selected by dragging over it**, but what is typed in.
 
 Open:
 
@@ -202,16 +204,16 @@ To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `car
 - **Transport**: play, pause, one tick, back to the start, speed, a timeline with what happened marked and the window shaded, simulated time and tick.
 - **History**: every saved run, newest first, with what it ran on and how fast; opening one goes to its experiment. A recorded simulation is listed with whether it replays exactly, or a button that checks; opening one opens its scenario and seed in Simulate.
 - **Simulate, World** (second part, the same day):
-  - the scenario picker (the core's files and the ones saved from the app), seed, restart, "save as scenario";
-  - the world in 3D with follow, orbit and top cameras; the fly, its path, the things, a striped wall turning;
-  - the things in the world with their fields; place tools for food, a drop, a post and a ball that looms at the fly; a click on the floor places, a drag moves, and what is drawn is where the simulation then says the thing is;
+  - the scenario picker (none, the core's files and the ones saved from the app), how long it runs or with no end, the record switch, seed, restart, "save as scenario";
+  - the world in 3D with the following, free and top cameras; the fly, its path, the things, a striped wall turning;
+  - the flies, and the objects with their fields; place tools for food, a drop, a post and a ball that looms at the fly; a click on the floor places, a drag moves, and what is drawn is where the simulation then says the thing is;
   - what the brain commands: every value the harness reads, with its range, beside the rates of the neurons it is read from, left and right; "no signal" where none of them fired; for an event, the tick it last fired at;
   - what the body senses: every sensor channel with a value that is not zero, with what is held by the experimenter and what is not sent to the brain marked;
   - "Not the fly": the stand-ins, the supplied behaviours, the experimenter's inputs (held, changed, let go) and the tether as switches, and the line over the view that says what is moving the body;
   - the two eyes, ommatidium by ommatidium; watched groups of neurons with their rates over the last seconds, added by a selector;
   - the session log: everything done by hand and everything that happened, with its tick;
   - the transport: run, pause, one tick, restart, pace; simulated time, tick, real-time factor, compute time per tick, whole-brain spikes, snapshots dropped; the timeline across the whole width with every act and event, which can be dragged to look back at any tick that has been simulated (a click ahead of now says it has not been simulated yet);
-  - "save recording", and a check that makes the recording again on a new brain and says whether every hash was met.
+  - "save session", and a check that makes the saved run again on a new brain and says whether every hash was met.
 
 **Not built yet**, of what section 2 marks for the first build:
 

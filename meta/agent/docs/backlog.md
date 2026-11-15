@@ -179,11 +179,20 @@ Raised by the user on 2026-11-14, as a deferred task. Not started.
 
 From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
 
+- **Several flies in one simulation, from the app.** The "Fly" place tool answers that it is not supported. It needs the core to add a creature to a running simulation, the snapshot to carry each fly's commands, senses and gauges (it carries the first's), and the panels to follow the fly that is selected. Clicking a fly already follows it in the view.
 - **Simulate, World, what is left**: the camera through the eyes; "save as an experiment" (the scenario as the protocol, what was done by hand as an arm); playing a recorded simulation back in the view; running on from an earlier tick (looking back is built, and does not rewind); the switches as they were at a tick looked back at; a second fly while it runs, which needs the core to add a creature to a running simulation; odour, light and wind tools; taking a watched group away; labels in the view.
 - **A session's parts are not in a scenario file.** "Save as scenario" keeps the world, the flies, the inputs and the tether; a stand-in or supplied behaviour that was switched is not something a scenario file can say.
 - **Snapshots only of what is shown.** Every snapshot carries all 3,064 sensor values (12 kB). `plan.md` asks for heavy data only while its panel is open.
 - **A check of a long recording blocks its command** for as long as the run took. It should be a job in the queue.
 - **Simulate, Brain**: the soma cloud needs the soma positions as a small binary from MaleCNS `somaLocation`.
+- **The Brain view as a place to work, not a picture** (the user, 2026-11-14). It should be larger than the mock has it and be where neurons are worked on: search for neurons and populations; statistics of a population; ablate (silence) a selection and run the simulation or the experiment again to see what the behaviour does. The bench already has the selector, silencing and the rest as changes of a variant; the view needs to write them. The user is content for the first version to be a mock.
+- **A debugger for the brain** (the user, 2026-11-14): a design plan first. The watched-neurons panel is already like a debugger's watch list; the plan is to go through what a code debugger offers (the one in VS Code is the model) and say what each would be for a fly's brain:
+  - breakpoints, with conditions, on groups of neurons: stop the simulation at the tick a population's rate crosses a level, or an actuator value does, or an event fires;
+  - step over a tick, and run to a condition;
+  - the watch list with autocomplete for types, classes and the other selector columns as they are typed;
+  - in the Brain view, "watched only": every neuron that is not watched made invisible;
+  - what a call stack and variables would be here (the path a signal took; the state of a neuron at a tick) is for the plan to say, with what the kernel would have to expose.
+  Looking back over kept ticks is the piece of this that exists.
 - **Experiment**: the arm editor and the expectation editor (the form that writes an experiment file), the results of a screen, export, past runs of one experiment side by side.
 - **History**: the detail of one run, and opening an old run in place of the latest.
 - **The fly's mesh**, decimated from the flybody meshes with a notice (`plan.md`, phase 6).
