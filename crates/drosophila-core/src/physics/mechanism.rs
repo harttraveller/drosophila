@@ -13,7 +13,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-use super::spatial::{M3, V3, dot};
+use super::spatial::{M3, V3, add, dot, mm, mv, rotation};
 
 /// Something wrong with a mechanism or with what an engine was asked.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -189,6 +189,26 @@ impl Mechanism {
     /// The place of the link of this name among the links.
     pub fn link(&self, name: &str) -> Option<usize> {
         self.links.iter().position(|link| link.name == name)
+    }
+
+    /// Where every body is with the root at a place and every joint at an
+    /// angle: for each, its axes (as columns) and its origin, in the frame the
+    /// root's are given in. `out` is given one entry for each body, the root
+    /// first.
+    ///
+    /// # Panics
+    /// If the number of angles is not the number of joints.
+    pub fn placed(&self, root: (M3, V3), angles: &[f64], out: &mut Vec<(M3, V3)>) {
+        assert_eq!(angles.len(), self.links.len(), "one angle for each joint");
+        out.clear();
+        out.push(root);
+        for (link, &angle) in self.links.iter().zip(angles) {
+            let (axes, origin) = out[link.parent];
+            out.push((
+                mm(&axes, &rotation(link.joint.axis, angle)),
+                add(origin, mv(&axes, link.joint.at)),
+            ));
+        }
     }
 }
 

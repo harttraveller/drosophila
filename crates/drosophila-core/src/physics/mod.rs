@@ -23,7 +23,7 @@
 mod engine;
 mod exact;
 mod mechanism;
-mod spatial;
+pub(crate) mod spatial;
 
 pub use engine::{Drive, Engine, Ground, Stops};
 pub use exact::sin_cos;

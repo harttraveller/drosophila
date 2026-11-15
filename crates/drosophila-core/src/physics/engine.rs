@@ -261,14 +261,8 @@ impl Engine {
 
     /// Where every body is in the world.
     fn place_bodies(&mut self) {
-        self.placed[0] = (matrix_of(self.orientation), self.position);
-        for (index, link) in self.mechanism.links.iter().enumerate() {
-            let (axes, origin) = self.placed[link.parent];
-            self.placed[index + 1] = (
-                crate::physics::spatial::mm(&axes, &rotation(link.joint.axis, self.angles[index])),
-                add(origin, mv(&axes, link.joint.at)),
-            );
-        }
+        let root = (matrix_of(self.orientation), self.position);
+        self.mechanism.placed(root, &self.angles, &mut self.placed);
     }
 
     /// The velocity of every body in its own frame, into `out`.

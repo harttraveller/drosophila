@@ -46,7 +46,7 @@ use crate::harness::Layout;
 use crate::physics::{Drive, Engine, Mechanism, quaternion_of};
 
 /// The jointed body's description, made from the flybody model.
-const FLY: &str = include_str!("../../bodies/fly-legs.json");
+pub(super) const FLY: &str = include_str!("../../bodies/fly-legs.json");
 
 /// The step of the physics, seconds.
 pub const PHYSICS_STEP: f64 = 1.0e-4;
@@ -117,7 +117,7 @@ pub struct JointedBody {
 }
 
 /// How the jointed body stands when it is made: what a picture of it needs
-/// to draw it standing, and to draw a body that is one piece as a fly.
+/// to draw it standing, and to draw a body that gives no places as a fly.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Stance {
     /// How high the root's origin is above the floor.

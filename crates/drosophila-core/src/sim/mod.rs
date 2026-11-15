@@ -25,6 +25,7 @@ mod live;
 mod recording;
 mod scenario;
 mod simulation;
+mod stepping;
 pub mod world;
 
 use std::fmt;
@@ -39,6 +40,7 @@ pub use live::{Act, Gauge, Gauges, Live};
 pub use recording::{Frame, Mark, Recording, What};
 pub use scenario::{Event, Outcome, Scenario, Start, WorldRecording};
 pub use simulation::{Simulation, Tally, Tether};
+pub use stepping::{LIFT, REACH};
 pub use world::{Edit, Thing, World};
 
 use crate::harness::HarnessError;

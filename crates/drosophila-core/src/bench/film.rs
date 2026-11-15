@@ -38,8 +38,9 @@ pub struct Frame {
     /// For each thing in the world at this tick: its place in [`Film::things`]
     /// and where it is.
     pub things: Vec<(u32, [f32; 3])>,
-    /// For each fly whose body has parts, where each is
-    /// ([`Body::poses`]): the root, then every link. Empty if no fly's has.
+    /// For each fly, where each part of its body is drawn
+    /// ([`Body::poses`]): the root, then every link. Empty if no body gives
+    /// any.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parts: Vec<Vec<[f32; 7]>>,
 }

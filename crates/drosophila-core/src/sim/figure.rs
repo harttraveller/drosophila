@@ -7,9 +7,11 @@
 //! flybody model's meshes; `bodies/NOTICE.md` says what was taken and changed.
 //!
 //! A view draws a fly from three things: this figure; where each part is,
-//! from [`super::Body::poses`]; and, for a body that is one piece, how the
-//! jointed body stands ([`super::JointedBody::stance`]), so that it can be
-//! drawn standing at the place and heading of its state.
+//! from [`super::Body::poses`] (for the reduced body, which has no legs, a
+//! picture of its gait stand-in: `sim/stepping.rs`); and, for a body that
+//! gives no places, how the jointed body stands
+//! ([`super::JointedBody::stance`]), so that it can be drawn standing at the
+//! place and heading of its state.
 
 use std::collections::BTreeMap;
 

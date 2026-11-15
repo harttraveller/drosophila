@@ -35,7 +35,7 @@ pub const STEP: f64 = 0.001;
 const LEGS: [&str; 6] = ["LF", "LM", "LH", "RF", "RM", "RH"];
 /// Where each leg is in the stepping cycle relative to the first: the legs move
 /// as two tripods, half a cycle apart (LF, LH and RM; LM, RF and RH).
-const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];
+pub(super) const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];
 const GROOMED: [&str; 5] = ["antenna", "head", "front_legs", "abdomen", "wings"];
 
 /// The surface a body stands on.
@@ -538,8 +538,12 @@ pub trait Body {
     /// Where each part of a body that has parts is, for drawing it: the root
     /// and then each link in the order of the body's description, each as a
     /// place in the world (x, y, z) and a turn (a unit quaternion, scalar
-    /// first). A body that is one piece adds nothing, and is drawn standing
-    /// at the place and heading of its state.
+    /// first). A body that says nothing is drawn standing at the place and
+    /// heading of its state.
+    ///
+    /// The reduced body has no parts. What it gives is a picture of its gait
+    /// stand-in on the jointed body's legs (`sim/stepping.rs`), which nothing
+    /// but a view reads.
     fn poses(&self, _out: &mut Vec<[f64; 7]>) {}
 }
 
@@ -686,6 +690,19 @@ impl ReducedBody {
         } else {
             1.0 / (self.stance(speed) + self.shape.swing)
         }
+    }
+
+    /// If the gait stand-in is stepping the legs: the time a foot is down in
+    /// a step, seconds, and the share of the step's cycle that is.
+    pub fn stepping(&self) -> Option<(f64, f64)> {
+        let state = &self.state;
+        let pace = state.speed.hypot(state.side_speed);
+        (self.parts.gait && state.mode != Mode::Airborne && pace >= self.shape.stand_below).then(
+            || {
+                let stance = self.stance(pace);
+                (stance, stance / (stance + self.shape.swing))
+            },
+        )
     }
 
     fn events(&mut self, actuators: &[f64]) {
@@ -1170,6 +1187,10 @@ impl Body for ReducedBody {
 
     fn engineered(&self) -> Vec<String> {
         self.parts.declared()
+    }
+
+    fn poses(&self, out: &mut Vec<[f64; 7]>) {
+        super::stepping::poses(&self.state, self.stepping(), out);
     }
 }
 

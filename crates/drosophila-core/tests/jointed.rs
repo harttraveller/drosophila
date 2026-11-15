@@ -452,16 +452,21 @@ fn the_figure_is_drawn_on_this_bodys_parts() {
 #[test]
 fn a_body_says_where_its_parts_are_for_a_picture() {
     let layout = Layout::new();
-    // The reduced body is one piece: it has no parts to place.
-    let mut none = Vec::new();
-    ReducedBody::new(&layout, [0.0; 3], 0.0).poses(&mut none);
-    assert!(none.is_empty());
-
     // The jointed body, as it is made, stands as its stance says.
     let stance = JointedBody::stance();
     let mut body = JointedBody::new(&layout, [3.0, -2.0, 0.0], 0.0);
     let mut poses = Vec::new();
     body.poses(&mut poses);
+
+    // The reduced body has no parts. What it gives for a picture is the
+    // jointed body's parts, and while it stands they are where that body's
+    // are when it is made.
+    let mut drawn = Vec::new();
+    ReducedBody::new(&layout, [3.0, -2.0, 0.0], 0.0).poses(&mut drawn);
+    assert_eq!(drawn.len(), poses.len());
+    for (one, other) in drawn.iter().zip(&poses) {
+        assert!(one.iter().zip(other).all(|(a, b)| (a - b).abs() < 1e-12));
+    }
     assert_eq!(poses.len(), 49);
     assert!((poses[0][0] - 3.0).abs() < 1e-12 && (poses[0][1] + 2.0).abs() < 1e-12);
     assert!((poses[0][2] - stance.height).abs() < 1e-12);
@@ -516,4 +521,113 @@ fn a_body_says_where_its_parts_are_for_a_picture() {
         (after[lift][3] - 1.0).abs() > 1e-3,
         "the lifted femur has turned"
     );
+}
+
+/// Where the middle of each foot's pad is in the world, from a body's parts.
+fn feet_of(poses: &[[f64; 7]], pads: &[(usize, [f64; 3], f64)]) -> [[f64; 3]; 6] {
+    std::array::from_fn(|foot| {
+        let (body, at, _) = pads[foot];
+        let pose = poses[body];
+        let moved = turn([pose[3], pose[4], pose[5], pose[6]], at);
+        std::array::from_fn(|axis| pose[axis] + moved[axis])
+    })
+}
+
+/// The reduced body has no legs, and its gait stand-in is drawn on the
+/// jointed body's (`sim/stepping.rs`). The picture is held to what the
+/// stand-in says: a foot it has down does not move over the ground, a foot
+/// it has up is off the ground, and with the stand-in off nothing steps.
+#[test]
+fn the_reduced_bodys_gait_is_drawn_with_feet_that_stay_where_they_are_put() {
+    let layout = Layout::new();
+    let pads: Vec<(usize, [f64; 3], f64)> = JointedBody::new(&layout, [0.0; 3], 0.0)
+        .engine()
+        .mechanism()
+        .pads[..6]
+        .iter()
+        .map(|pad| (pad.body, pad.at, pad.radius))
+        .collect();
+    let forward = layout.slot("walk_forward", "").unwrap();
+    let turning = layout.slot("walk_turn", "").unwrap();
+
+    // Straight, at a third of top speed and at top speed; then on a curve,
+    // where a foot's path under the body is an arc and is drawn as a line.
+    for (command, turn_command, allowed) in [(0.33, 0.0, 1e-6), (1.0, 0.0, 1e-6), (0.6, 0.15, 0.02)]
+    {
+        let mut body = ReducedBody::new(&layout, [0.0; 3], 0.3);
+        let mut actuators = vec![0.0; layout.actuator_count()];
+        actuators[forward] = command;
+        actuators[turning] = turn_command;
+        // Up to speed, a millisecond at a time.
+        for _ in 0..1500 {
+            body.act(&actuators, 1.0, &Flat(0.0));
+        }
+        let mut poses = Vec::new();
+        let mut put: [Option<[f64; 3]>; 6] = [None; 6];
+        let (mut slid, mut highest) = ([0.0_f64; 6], [0.0_f64; 6]);
+        let mut steps = [0_u32; 6];
+        for _ in 0..1000 {
+            body.act(&actuators, 1.0, &Flat(0.0));
+            poses.clear();
+            body.poses(&mut poses);
+            assert_eq!(poses.len(), 49);
+            let feet = feet_of(&poses, &pads);
+            for foot in 0..6 {
+                let under = feet[foot][2] - pads[foot].2;
+                assert!(under > -1e-9, "{}: below the floor by {under}", LEGS[foot]);
+                if body.state().contact[foot] == 1.0 {
+                    let at = *put[foot].get_or_insert_with(|| {
+                        steps[foot] += 1;
+                        feet[foot]
+                    });
+                    let moved = (feet[foot][0] - at[0]).hypot(feet[foot][1] - at[1]);
+                    slid[foot] = slid[foot].max(moved);
+                    assert!(under < 0.03, "{}: down, and {under} up", LEGS[foot]);
+                } else {
+                    put[foot] = None;
+                    highest[foot] = highest[foot].max(under);
+                }
+            }
+        }
+        for foot in 0..6 {
+            assert!(
+                steps[foot] >= 2,
+                "{} took {} steps",
+                LEGS[foot],
+                steps[foot]
+            );
+            assert!(
+                slid[foot] < allowed,
+                "{} slid {} at a command of {command}",
+                LEGS[foot],
+                slid[foot]
+            );
+            assert!(
+                highest[foot] > 0.05,
+                "{} was lifted {} at most",
+                LEGS[foot],
+                highest[foot]
+            );
+        }
+    }
+
+    // With the stand-in off the body still goes forward and nothing steps:
+    // every part keeps its place on the root.
+    let mut body = ReducedBody::new(&layout, [0.0; 3], 0.0);
+    body.parts.gait = false;
+    let mut actuators = vec![0.0; layout.actuator_count()];
+    actuators[forward] = 1.0;
+    let mut before = Vec::new();
+    body.poses(&mut before);
+    for _ in 0..50 {
+        body.act(&actuators, 20.0, &Flat(0.0));
+    }
+    let mut after = Vec::new();
+    body.poses(&mut after);
+    let gone = after[0][0] - before[0][0];
+    assert!(gone > 10.0, "it went {gone} mm");
+    for (one, other) in before.iter().zip(&after) {
+        assert!((other[0] - one[0] - gone).abs() < 1e-9 && (other[2] - one[2]).abs() < 1e-12);
+        assert!((3..7).all(|part| (other[part] - one[part]).abs() < 1e-12));
+    }
 }
