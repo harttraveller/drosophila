@@ -254,6 +254,13 @@ export function NotTheFly(props: { info: SessionInfo; onAct: (act: Act) => void 
       </header>
       <div className="body rows">
         <div className="label">Stand-ins: carry out what the brain asks</div>
+        {info.fixed.map(([name, about]) => (
+          <div key={name} className="switchrow" title="Part of this body: it has no switch">
+            <span className="chip hatch">always</span>
+            <span>{name[0].toUpperCase() + name.slice(1)}</span>
+            <span className="dimmer small">{about}</span>
+          </div>
+        ))}
         {info.parts.filter((one) => one.stand_in).map(part)}
         <div className="label">Supplied behaviours: decide for the fly</div>
         {info.parts.filter((one) => !one.stand_in).map(part)}

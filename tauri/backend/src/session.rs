@@ -8,7 +8,7 @@
 //!
 //! - a **snapshot**, small and binary, of what changes every tick: where every
 //!   body and thing is, what the brain commands, what the body senses, the
-//!   rates of the gauges. The thread keeps only the latest; one that is
+//!   rates of the gauges, and where each part of a body that has parts is. The thread keeps only the latest; one that is
 //!   replaced before it was fetched is counted as dropped, and the simulation
 //!   never waits for the view.
 //! - the **description**, as JSON, of what changes rarely: the scenario, the
@@ -40,7 +40,9 @@ use drosophila_core::bench::{Bench, Variant};
 use drosophila_core::data::{GraphFile, Selector};
 use drosophila_core::harness::{Direction, Harness};
 use drosophila_core::sim::body::Body;
-use drosophila_core::sim::{Act, Edit, Fly, Gauges, Live, Scenario, Start, WorldRecording};
+use drosophila_core::sim::{
+    Act, BodyKind, Edit, Fly, Gauges, Live, Scenario, Start, WorldRecording,
+};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -58,7 +60,7 @@ const KEPT_BYTES: usize = 256 << 20;
 
 /// The first four bytes of a snapshot, and the version of its layout.
 pub const MAGIC: u32 = 0x594C_4644;
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 /// The bytes before a snapshot's sections.
 pub const HEADER: usize = 64;
 /// The numbers kept for each fly and for each thing.
@@ -77,6 +79,9 @@ pub const FLY: [&str; 12] = [
     "crop",
 ];
 pub const THING: [&str; 4] = ["x", "y", "z", "amount"];
+/// The numbers kept for each part of a body that has parts: where it is and
+/// how it is turned (a unit quaternion, scalar first).
+pub const PART: [&str; 7] = ["x", "y", "z", "qw", "qx", "qy", "qz"];
 
 /// The simulation that is not of a scenario: one fly in the middle of an empty
 /// arena. Nothing is held on it and nothing happens that is not done by hand.
@@ -180,13 +185,14 @@ pub struct Section {
 }
 
 /// Where each section of a snapshot is, for these numbers of flies, things,
-/// actuator values, gauges and sensor values.
+/// actuator values, gauges, sensor values and parts of bodies.
 pub fn layout(
     flies: usize,
     things: usize,
     acted: usize,
     gauges: usize,
     sensed: usize,
+    parts: usize,
 ) -> Vec<Section> {
     let mut offset = HEADER;
     [
@@ -195,6 +201,7 @@ pub fn layout(
         ("acted", acted, 1),
         ("gauges", gauges, 3),
         ("sensed", sensed, 1),
+        ("parts", parts, PART.len()),
     ]
     .into_iter()
     .map(|(name, count, width)| {
@@ -233,7 +240,7 @@ pub struct Header {
 
 /// A snapshot's bytes: the header, then each section's numbers, all
 /// little-endian.
-pub fn encode(header: &Header, sections: [&[f32]; 5], flies: u32, things: u32) -> Vec<u8> {
+pub fn encode(header: &Header, sections: [&[f32]; 6], flies: u32, things: u32) -> Vec<u8> {
     let floats: usize = sections.iter().map(|section| section.len()).sum();
     let mut out = Vec::with_capacity(HEADER + floats * 4);
     out.extend(MAGIC.to_le_bytes());
@@ -273,6 +280,7 @@ impl Session {
         watch: &[Watched],
         run_for: RunFor,
         record: bool,
+        body: Option<BodyKind>,
     ) -> Result<Self, String> {
         let wrong = |error: &dyn std::fmt::Display| match path {
             Some(path) => format!("{}: {error}", path.display()),
@@ -282,7 +290,11 @@ impl Session {
             Some(path) => std::fs::read_to_string(path).map_err(|error| wrong(&error))?,
             None => OPEN.to_owned(),
         };
-        let scenario = Scenario::from_json(&text).map_err(|error| wrong(&error))?;
+        let mut scenario = Scenario::from_json(&text).map_err(|error| wrong(&error))?;
+        // The body asked for takes the place of the one the scenario names.
+        if let Some(body) = body {
+            scenario.body = body;
+        }
         let variant = Variant {
             extends: base.to_vec(),
             ..Variant::default()
@@ -498,6 +510,7 @@ fn names(live: &Live<Fly<f32>>) -> Value {
         "eyes": eyes,
         "fly_fields": FLY,
         "thing_fields": THING,
+        "part_fields": PART,
     })
 }
 
@@ -753,7 +766,9 @@ impl Runner {
         let scenario = self.live.scenario();
         let world = &simulation.world;
         let body = simulation.creatures()[0].body();
-        let parts: Vec<Value> = drosophila_core::sim::Parts::NAMES
+        // The switches that act on this body.
+        let parts: Vec<Value> = body
+            .switched()
             .iter()
             .filter_map(|name| {
                 let (stand_in, on, value) = body.parts().get(name)?;
@@ -791,7 +806,10 @@ impl Runner {
             "arena": world.arena,
             "things": world.things,
             "flies": simulation.creatures().len(),
+            "body": scenario.body,
+            "bodies": self.bodies_told(),
             "parts": parts,
+            "fixed": body.fixed(),
             "inputs": inputs,
             "tether": simulation.tethered(),
             "unheard": simulation.creatures()[0].unheard(),
@@ -818,6 +836,23 @@ impl Runner {
             .collect()
     }
 
+    /// For each fly, how many parts its body is drawn as: none for a body
+    /// that is one piece. Their places are in a snapshot's `parts`, the
+    /// flies' one after another.
+    fn bodies_told(&self) -> Vec<usize> {
+        let mut poses = Vec::new();
+        self.live
+            .simulation()
+            .creatures()
+            .iter()
+            .map(|creature| {
+                poses.clear();
+                creature.body().poses(&mut poses);
+                poses.len()
+            })
+            .collect()
+    }
+
     /// Where the sections of a snapshot made now are.
     fn sections_told(&self) -> Vec<Value> {
         let simulation = self.live.simulation();
@@ -830,6 +865,7 @@ impl Runner {
             channels.actuator_count(),
             self.gauges.gauges().len(),
             channels.sensor_count(),
+            self.bodies_told().iter().sum(),
         )
         .iter()
         .map(|section| {
@@ -894,7 +930,12 @@ impl Runner {
     fn bytes(&self, running: bool, dropped: u32) -> Vec<u8> {
         let simulation = self.live.simulation();
         let mut flies = Vec::with_capacity(simulation.creatures().len() * FLY.len());
+        let mut parts: Vec<f32> = Vec::new();
+        let mut poses = Vec::new();
         for creature in simulation.creatures() {
+            poses.clear();
+            creature.body().poses(&mut poses);
+            parts.extend(poses.iter().flatten().map(|&value| value as f32));
             let state = creature.body().state();
             flies.extend(state.position.map(|value| value as f32));
             flies.extend([
@@ -946,7 +987,7 @@ impl Runner {
         };
         encode(
             &header,
-            [&flies, &things, &acted, &rates, &sensed],
+            [&flies, &things, &acted, &rates, &sensed, &parts],
             simulation.creatures().len() as u32,
             simulation.world.things.len() as u32,
         )

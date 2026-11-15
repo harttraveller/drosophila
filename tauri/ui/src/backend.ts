@@ -5,7 +5,9 @@
 
 import type {
   Act,
+  BodyKind,
   ExperimentDetail,
+  FigureData,
   Film,
   HistoryEntry,
   Job,
@@ -65,7 +67,18 @@ async function send(command: Record<string, unknown>): Promise<unknown> {
   return reply.ok;
 }
 
+/** The fly as it is drawn. It does not change, so it is asked for once. */
+let drawn: Promise<FigureData> | null = null;
+function figure(): Promise<FigureData> {
+  drawn ??= (send({ cmd: "figure" }) as Promise<FigureData>).catch((error: unknown) => {
+    drawn = null;
+    throw error;
+  });
+  return drawn;
+}
+
 export const backend = {
+  figure,
   status: () => send({ cmd: "status" }) as Promise<Status>,
   library: () => send({ cmd: "library" }) as Promise<Library>,
   experiment: (path: string) => send({ cmd: "experiment", path }) as Promise<ExperimentDetail>,
@@ -80,8 +93,16 @@ export const backend = {
   report: (run: string) => send({ cmd: "report", run }) as Promise<Report>,
 
   scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
-  openSession: (path: string | null, seed: number, watch: WatchSpec[], runFor: RunFor, record: boolean) =>
-    send({ cmd: "open_session", path, seed, watch, run_for: runFor, record }) as Promise<SessionInfo>,
+  /** `body` is the body every fly is given; null leaves the one the scenario names. */
+  openSession: (
+    path: string | null,
+    seed: number,
+    watch: WatchSpec[],
+    runFor: RunFor,
+    record: boolean,
+    body: BodyKind | null,
+  ) =>
+    send({ cmd: "open_session", path, seed, watch, run_for: runFor, record, body }) as Promise<SessionInfo>,
   runFor: (runFor: RunFor) => send({ cmd: "run_for", run_for: runFor }),
   record: (on: boolean) => send({ cmd: "record", on }),
   session: () => send({ cmd: "session" }) as Promise<SessionInfo | null>,

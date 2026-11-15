@@ -4,7 +4,7 @@
 // knows how many flies, things or sensor values there are.
 
 export const MAGIC = 0x594c4644;
-export const VERSION = 1;
+export const VERSION = 2;
 
 export interface Section {
   name: string;
@@ -32,7 +32,7 @@ export interface Snapshot {
   pace: number;
   flyCount: number;
   thingCount: number;
-  /** The sections, by name: `flies`, `things`, `acted`, `gauges`, `sensed`. */
+  /** The sections, by name: `flies`, `things`, `acted`, `gauges`, `sensed`, `parts`. */
   values: Record<string, Float32Array>;
 }
 

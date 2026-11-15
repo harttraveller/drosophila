@@ -183,6 +183,45 @@ export interface Pose {
 export interface Frame {
   flies: Pose[];
   things: [number, [number, number, number]][];
+  /** For each fly whose body has parts, where each is: x, y, z and a turn (w, x, y, z).
+   * Absent if no fly's body has parts. */
+  parts?: number[][][];
+}
+
+/** Which body a fly has: the reduced one, which is one piece, or the one with jointed legs. */
+export type BodyKind = "reduced" | "jointed";
+
+/** One surface of the fly as it is drawn: the triangles of one material on one part. */
+export interface Surface {
+  name: string;
+  /** The link whose frame the surface is in; empty for the root's. */
+  link: string;
+  /** What says where a part with places is: the wings, or how far out the proboscis is. */
+  moved_by?: "wings" | "proboscis";
+  /** The places such a part can be in, in the root's frame: x, y, z and a turn (w, x, y, z). */
+  places?: number[][];
+  material: string;
+  /** x, y, z of each corner in turn, in whole numbers of the figure's unit. */
+  vertices: number[];
+  triangles: number[];
+}
+
+/** The fly as it is drawn, from the core, and how the jointed body stands. */
+export interface FigureData {
+  figure: {
+    name: string;
+    about: string;
+    /** Millimetres to one of the whole numbers that vertices are given in. */
+    unit: number;
+    materials: Record<string, [number, number, number, number]>;
+    parts: Surface[];
+  };
+  stance: {
+    /** How high the root's origin is above the floor. */
+    height: number;
+    /** Each link in the order of a body's parts, with its origin in the root's frame. */
+    links: { name: string; at: [number, number, number] }[];
+  };
 }
 
 export interface Mark {
@@ -318,7 +357,15 @@ export interface SessionInfo {
   arena: Scenario["world"]["arena"];
   things: LiveThing[];
   flies: number;
+  /** The body the flies have. */
+  body: BodyKind;
+  /** For each fly, how many parts its body is drawn as: none for a body that is one piece.
+   * Their places are in a snapshot's `parts`, one fly's after another's. */
+  bodies: number[];
+  /** The switches that act on this body. */
   parts: Part[];
+  /** What stands in for a part of the fly in this body and has no switch: a name and what it is. */
+  fixed: [string, string][];
   inputs: Record<string, number>;
   tether: "free" | "pivot" | "fixed";
   unheard: string[];

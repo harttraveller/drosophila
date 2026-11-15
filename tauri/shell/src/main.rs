@@ -8,8 +8,9 @@
 //! With `DROSOPHILA_SELFTEST=1` the app checks itself and closes: once the page
 //! has loaded it asks the backend for its status through the window's own
 //! channel, reads what the page is showing, prints both and exits with 0 if the
-//! page drew, the backend answered, and a simulation opened through the window
-//! gave a snapshot of its second tick as bytes. This is the test that the window, its
+//! page drew, the backend answered, the fly's figure came through, and a
+//! simulation opened through the window with the jointed body gave a snapshot
+//! of its second tick as bytes. This is the test that the window, its
 //! content security policy and the page's way to the backend all work together.
 
 use std::sync::Arc;
@@ -43,7 +44,9 @@ fn selftest(app: AppHandle, report: String) {
     println!("{report}");
     let passed = report.contains("\"answered\":true")
         && report.contains("\"drew\":true")
-        && report.contains("\"snapshot\":2,");
+        && report.contains("\"snapshot\":2,")
+        && report.contains("\"figure\":true")
+        && report.contains("\"parts\":49,");
     app.exit(i32::from(!passed));
 }
 
@@ -60,12 +63,18 @@ setTimeout(async () => {
   } catch (error) {
     dataset = String(error);
   }
-  // A simulation opened and one snapshot of it fetched, as bytes.
+  // The fly as it is drawn, a simulation opened with the jointed body, and
+  // one snapshot of it fetched, as bytes, with where its parts are.
   let snapshot = 0;
+  let figure = false;
+  let parts = 0;
   try {
     const ask = async (command) => JSON.parse(await invoke("command", { request: JSON.stringify(command) }));
+    const drawn = (await ask({ cmd: "figure" })).ok;
+    figure = drawn.figure.parts.length > 49 && drawn.stance.links.length === 48;
     const scenarios = (await ask({ cmd: "scenarios" })).ok;
-    await ask({ cmd: "open_session", path: scenarios[0].path, seed: 0 });
+    const opened = (await ask({ cmd: "open_session", path: scenarios[0].path, seed: 0, body: "jointed" })).ok;
+    parts = opened.snapshot.sections.find((one) => one.name === "parts").count;
     await ask({ cmd: "step", ticks: 2 });
     await new Promise((done) => setTimeout(done, 1500));
     const bytes = await invoke("snapshot");
@@ -78,7 +87,7 @@ setTimeout(async () => {
   const root = document.getElementById("root");
   const text = document.body.innerText.replace(/\s+/g, " ").slice(0, 160);
   const drew = root !== null && root.childElementCount > 0 && text.includes("drosophila");
-  await invoke("selftest", { report: JSON.stringify({ answered, drew, snapshot, dataset, text }) });
+  await invoke("selftest", { report: JSON.stringify({ answered, drew, figure, parts, snapshot, dataset, text }) });
 }, 2000);
 "#;
 

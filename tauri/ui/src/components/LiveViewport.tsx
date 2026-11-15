@@ -14,7 +14,8 @@ import * as THREE from "three";
 
 import type { Snapshot } from "../snapshot";
 import type { SessionInfo } from "../types";
-import { makeFly, makeThing, place, poseFly, stripes, type FlyModel } from "./Viewport";
+import { makeFly, makeKit, place, poseFly, useFigure, type FlyModel } from "./FlyFigure";
+import { makeThing, stripes } from "./Viewport";
 
 export type LiveCamera = "follow" | "free" | "top";
 
@@ -53,11 +54,12 @@ export function LiveViewport(props: {
   const host = useRef<HTMLDivElement>(null);
   const live = useRef(props);
   live.current = props;
+  const figure = useFigure();
 
   useEffect(() => {
     const element = host.current;
     const first = live.current.feed.current.info;
-    if (!element || !first) return;
+    if (!element || !first || !figure) return;
     const arena = first.arena;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -119,14 +121,15 @@ export function LiveViewport(props: {
       scene.add(drum);
     }
 
+    const kit = makeKit(figure);
     const flies: FlyModel[] = [];
     // Each point of a path with the tick it was seen at, so that looking back
     // draws the path up to then.
     const trails: { line: THREE.Line; points: Float32Array; ticks: number[] }[] = [];
     for (let index = 0; index < first.flies; index += 1) {
       const colour = FLY_COLOURS[index % FLY_COLOURS.length];
-      const fly = makeFly(colour);
-      scene.add(fly.group);
+      const fly = makeFly(kit, colour);
+      scene.add(fly.whole);
       flies.push(fly);
       const points = new Float32Array(TRAIL * 3);
       const geometry = new THREE.BufferGeometry();
@@ -376,19 +379,31 @@ export function LiveViewport(props: {
       if (snap) {
         const values = snap.values.flies;
         const width = info.names.fly_fields.length;
+        // Where the parts of each body that has parts are: one fly's after
+        // another's.
+        const placed = snap.values.parts;
+        let partsAt = 0;
         flies.forEach((fly, index) => {
           const at = index * width;
+          const from = partsAt;
+          const jointed = info.bodies?.[index] ?? 0;
+          partsAt += jointed * 7;
           if (!values || at + width > values.length) return;
-          poseFly(fly, {
-            position: [values[at], values[at + 1], values[at + 2]],
-            yaw: values[at + 3],
-            pitch: values[at + 4],
-            roll: values[at + 5],
-            airborne: values[at + 6] > 0.5,
-            proboscis: values[at + 7],
-            leg_phase: values[at + 8],
-            speed: values[at + 9],
-          });
+          poseFly(
+            fly,
+            {
+              position: [values[at], values[at + 1], values[at + 2]],
+              yaw: values[at + 3],
+              pitch: values[at + 4],
+              roll: values[at + 5],
+              airborne: values[at + 6] > 0.5,
+              proboscis: values[at + 7],
+              leg_phase: values[at + 8],
+              speed: values[at + 9],
+            },
+            jointed > 0 ? placed : null,
+            from,
+          );
           const trail = trails[index];
           const count = trail.ticks.length;
           if (count < TRAIL && (count === 0 || snap.tick > trail.ticks[count - 1])) {
@@ -479,7 +494,7 @@ export function LiveViewport(props: {
       dispose(scene);
       element.removeChild(canvas);
     };
-  }, [props.scene]);
+  }, [props.scene, figure]);
 
   return <div ref={host} style={{ position: "absolute", inset: 0 }} />;
 }

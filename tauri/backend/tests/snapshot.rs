@@ -1,14 +1,16 @@
 //! The layout of a snapshot, pinned by a file the frontend's own test reads.
 //!
-//! `fixtures/snapshot-v1.bin` is a snapshot made here from the numbers below,
-//! and `fixtures/snapshot-v1.json` says where its sections are and what a
+//! `fixtures/snapshot-v2.bin` is a snapshot made here from the numbers below,
+//! and `fixtures/snapshot-v2.json` says where its sections are and what a
 //! reader must find in them. The frontend's test decodes the same bytes by the
 //! same description. To write both again after a change to the layout, run
 //! this test with `DROSOPHILA_WRITE_FIXTURES=1`, and raise the version.
 
 use std::path::Path;
 
-use drosophila_app_backend::session::{FLY, HEADER, Header, MAGIC, THING, VERSION, encode, layout};
+use drosophila_app_backend::session::{
+    FLY, HEADER, Header, MAGIC, PART, THING, VERSION, encode, layout,
+};
 use serde_json::json;
 
 #[test]
@@ -31,10 +33,20 @@ fn a_snapshot_is_laid_out_as_the_fixture_says() {
     let acted = [0.51, -0.04, 0.0];
     let gauges = [41.0, 38.5, 0.0, 0.0, 0.0, 12.25];
     let sensed = [0.62, 0.58, 0.0, 1.0];
-    let bytes = encode(&header, [&flies, &things, &acted, &gauges, &sensed], 1, 2);
-    let sections = layout(1, 2, acted.len(), 2, sensed.len());
+    // Two parts of a body: one where it is put, one turned a quarter about z.
+    let parts = [
+        1.5, -2.0, 1.25, 1.0, 0.0, 0.0, 0.0, //
+        1.75, -1.5, 1.0, 0.70710677, 0.0, 0.0, 0.70710677,
+    ];
+    let bytes = encode(
+        &header,
+        [&flies, &things, &acted, &gauges, &sensed, &parts],
+        1,
+        2,
+    );
+    let sections = layout(1, 2, acted.len(), 2, sensed.len(), 2);
 
-    assert_eq!(bytes.len(), HEADER + 4 * (12 + 8 + 3 + 6 + 4));
+    assert_eq!(bytes.len(), HEADER + 4 * (12 + 8 + 3 + 6 + 4 + 14));
     assert_eq!(bytes[0..4], MAGIC.to_le_bytes());
     assert_eq!(sections[0].offset, HEADER);
     assert_eq!(
@@ -42,7 +54,7 @@ fn a_snapshot_is_laid_out_as_the_fixture_says() {
             .iter()
             .map(|section| section.name)
             .collect::<Vec<_>>(),
-        ["flies", "things", "acted", "gauges", "sensed"]
+        ["flies", "things", "acted", "gauges", "sensed", "parts"]
     );
     let read = |name: &str| -> Vec<f32> {
         let section = sections
@@ -57,6 +69,7 @@ fn a_snapshot_is_laid_out_as_the_fixture_says() {
     assert_eq!(read("flies"), flies);
     assert_eq!(read("acted"), acted);
     assert_eq!(read("gauges"), gauges);
+    assert_eq!(read("parts"), parts);
     assert!(read("things")[7].is_nan());
 
     // An absent amount is written as null: JSON has no NaN.
@@ -88,23 +101,25 @@ fn a_snapshot_is_laid_out_as_the_fixture_says() {
             "acted": acted,
             "gauges": [[41.0, 38.5, 0.0], [0.0, 0.0, 12.25]],
             "sensed": sensed,
+            "parts": [parts[..7], parts[7..]],
         },
         "fly_fields": FLY,
         "thing_fields": THING,
+        "part_fields": PART,
     });
     let text = serde_json::to_string_pretty(&expected).unwrap() + "\n";
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
     if std::env::var_os("DROSOPHILA_WRITE_FIXTURES").is_some() {
-        std::fs::write(folder.join("snapshot-v1.bin"), &bytes).unwrap();
-        std::fs::write(folder.join("snapshot-v1.json"), &text).unwrap();
+        std::fs::write(folder.join("snapshot-v2.bin"), &bytes).unwrap();
+        std::fs::write(folder.join("snapshot-v2.json"), &text).unwrap();
     }
     assert_eq!(
-        std::fs::read(folder.join("snapshot-v1.bin")).unwrap(),
+        std::fs::read(folder.join("snapshot-v2.bin")).unwrap(),
         bytes,
         "the layout changed: raise the version and write the fixtures again"
     );
     assert_eq!(
-        std::fs::read_to_string(folder.join("snapshot-v1.json")).unwrap(),
+        std::fs::read_to_string(folder.join("snapshot-v2.json")).unwrap(),
         text
     );
 }

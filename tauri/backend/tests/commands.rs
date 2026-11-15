@@ -9,12 +9,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use drosophila_app_backend::session::{HEADER, MAGIC, TICK_MS, VERSION};
+use drosophila_app_backend::session::{HEADER, MAGIC, OPEN, TICK_MS, VERSION};
 use drosophila_app_backend::{Backend, Config};
 use drosophila_core::bench::{Bench, Experiment, Keep, Variant};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
-use drosophila_core::sim::{Act, Body, Live, Scenario, WorldRecording};
+use drosophila_core::sim::{Act, Body, BodyKind, JointedBody, Live, Scenario, WorldRecording};
 use serde_json::{Value, json};
 
 fn repository() -> PathBuf {
@@ -248,6 +248,27 @@ fn section(description: &Value, bytes: &[u8], name: &str) -> Vec<f32> {
         .chunks_exact(4)
         .map(|four| f32::from_le_bytes(four.try_into().unwrap()))
         .collect()
+}
+
+/// Waits until something is so, however busy the machine is: these tests run
+/// side by side, each with a brain of its own.
+fn until(what: &str, mut so: impl FnMut() -> bool) {
+    for _ in 0..3000 {
+        if so() {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    panic!("it did not come about: {what}");
+}
+
+/// The kind of the last line of the live simulation's log.
+fn last_logged(backend: &Backend) -> String {
+    let described = ask(backend, json!({"cmd": "session"}));
+    described["log"].as_array().unwrap().last().unwrap()["kind"]
+        .as_str()
+        .unwrap()
+        .to_owned()
 }
 
 /// Waits until the live simulation has made this many ticks and stands still.
@@ -541,36 +562,34 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     assert_eq!(tick_of(&backend.snapshot_at(reached).unwrap()), reached);
 
     // Set to run for a time, it stops there by itself, once.
-    let until = (reached + 7) as f64 * TICK_MS / 1000.0;
+    let seconds = (reached + 7) as f64 * TICK_MS / 1000.0;
     ask(
         &backend,
-        json!({"cmd": "run_for", "run_for": {"seconds": until}}),
+        json!({"cmd": "run_for", "run_for": {"seconds": seconds}}),
     );
     ask(&backend, json!({"cmd": "pace", "pace": "fast"}));
     at_tick(&backend, reached + 7);
-    std::thread::sleep(Duration::from_millis(500));
+    let flags = |bytes: &[u8]| u32::from_le_bytes(bytes[48..52].try_into().unwrap()) & 0b11;
+    until("standing, its time up", || {
+        flags(&backend.snapshot().unwrap()) == 0b10
+    });
+    // It stays there.
+    std::thread::sleep(Duration::from_millis(300));
     let stopped = backend.snapshot().unwrap();
-    assert_eq!(tick_of(&stopped), reached + 7);
-    let flags = u32::from_le_bytes(stopped[48..52].try_into().unwrap());
-    assert_eq!(flags & 0b11, 0b10, "standing, its time up");
+    assert_eq!((tick_of(&stopped), flags(&stopped)), (reached + 7, 0b10));
+    until("the end is in the log", || last_logged(&backend) == "end");
     let described = ask(&backend, json!({"cmd": "session"}));
-    assert!((described["limit"].as_f64().unwrap() - until).abs() < 1e-9);
-    assert_eq!(
-        described["log"].as_array().unwrap().last().unwrap()["kind"],
-        "end"
-    );
+    assert!((described["limit"].as_f64().unwrap() - seconds).abs() < 1e-9);
     // A length that is none is refused in the log, and the one set stays.
     ask(
         &backend,
         json!({"cmd": "run_for", "run_for": {"seconds": -1.0}}),
     );
-    std::thread::sleep(Duration::from_millis(400));
+    until("the refusal is in the log", || {
+        last_logged(&backend) == "refused"
+    });
     let described = ask(&backend, json!({"cmd": "session"}));
-    assert_eq!(
-        described["log"].as_array().unwrap().last().unwrap()["kind"],
-        "refused"
-    );
-    assert!((described["limit"].as_f64().unwrap() - until).abs() < 1e-9);
+    assert!((described["limit"].as_f64().unwrap() - seconds).abs() < 1e-9);
 
     // With no scenario: one fly in an empty arena, with nothing held, that
     // runs until it is paused.
@@ -616,4 +635,106 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
             .unwrap()
             .contains("no simulation is open")
     );
+}
+
+#[test]
+fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
+    let folder = tempfile::tempdir().unwrap();
+    let Some((backend, config)) = backend(folder.path()) else {
+        return;
+    };
+
+    // The figure a fly is drawn as, and how the jointed body stands.
+    let drawn = ask(&backend, json!({"cmd": "figure"}));
+    let stance = JointedBody::stance();
+    assert_eq!(drawn["stance"]["height"], stance.height);
+    let links = drawn["stance"]["links"].as_array().unwrap();
+    assert_eq!(links.len(), 48);
+    assert_eq!(links[0]["name"], "LF.protract");
+    let surfaces = drawn["figure"]["parts"].as_array().unwrap();
+    assert!(surfaces.len() > 49);
+    for surface in surfaces {
+        let link = surface["link"].as_str().unwrap();
+        assert!(
+            link.is_empty() || links.iter().any(|one| one["name"] == link),
+            "{link}"
+        );
+    }
+
+    // A body that is one piece has no parts in a snapshot.
+    let plain = ask(&backend, json!({"cmd": "open_session", "seed": 0}));
+    assert_eq!(
+        (plain["body"].clone(), plain["bodies"].clone()),
+        (json!("reduced"), json!([0]))
+    );
+    assert!(section(&plain, &backend.snapshot().unwrap(), "parts").is_empty());
+
+    // The same simulation with the jointed body: its 49 parts, standing.
+    let opened = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 0, "body": "jointed", "run_for": {"seconds": 2.0}}),
+    );
+    assert_eq!(
+        (opened["body"].clone(), opened["bodies"].clone()),
+        (json!("jointed"), json!([49]))
+    );
+    assert_eq!(opened["names"]["part_fields"].as_array().unwrap().len(), 7);
+    let engineered = opened["engineered"].to_string();
+    assert!(
+        engineered.contains("does not carry out the walking commands"),
+        "{engineered}"
+    );
+    let first = section(&opened, &backend.snapshot().unwrap(), "parts");
+    assert_eq!(first.len(), 49 * 7);
+    assert_eq!(first[0..4], [0.0, 0.0, stance.height as f32, 1.0]);
+    for (index, (_, at)) in stance.links.iter().enumerate() {
+        let part = &first[(index + 1) * 7..(index + 2) * 7];
+        for axis in 0..3 {
+            assert!(
+                (f64::from(part[axis]) - at[axis] - if axis == 2 { stance.height } else { 0.0 })
+                    .abs()
+                    < 1e-5
+            );
+        }
+    }
+
+    // The same run made without the app: every part is where the core has it.
+    let file = GraphFile::open(&config.graph).unwrap();
+    let harness = Harness::from_json(&std::fs::read_to_string(&config.harness).unwrap()).unwrap();
+    let bench = Bench {
+        file: &file,
+        harness: &harness,
+    };
+    let settled = Variant {
+        extends: vec!["settled".to_owned()],
+        ..Variant::default()
+    }
+    .resolved(&[])
+    .unwrap();
+    let mut scenario = Scenario::from_json(OPEN).unwrap();
+    scenario.body = BodyKind::Jointed;
+    let fly = bench.fly(&settled, TICK_MS, 0).unwrap();
+    let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
+    for _ in 0..25 {
+        alone.step().unwrap();
+    }
+    ask(&backend, json!({"cmd": "step", "ticks": 25}));
+    let later = section(&opened, &at_tick(&backend, 25), "parts");
+    let mut poses = Vec::new();
+    alone.simulation().creatures()[0].body().poses(&mut poses);
+    let expected: Vec<f32> = poses.iter().flatten().map(|&value| value as f32).collect();
+    assert_eq!(later, expected);
+    // No brain drives its muscles, so it has given at its joints.
+    assert!(
+        later[2] < first[2] - 0.05,
+        "the root has sunk from {} to {}",
+        first[2],
+        later[2]
+    );
+
+    // The world saved as a scenario keeps the body it was run with.
+    let saved = ask(&backend, json!({"cmd": "save_scenario", "name": "limp"}));
+    let text = std::fs::read_to_string(saved["path"].as_str().unwrap()).unwrap();
+    assert_eq!(Scenario::from_json(&text).unwrap().body, BodyKind::Jointed);
+    ask(&backend, json!({"cmd": "close_session"}));
 }

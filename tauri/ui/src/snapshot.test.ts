@@ -12,13 +12,13 @@ const fixture = (name: string) =>
   fileURLToPath(new URL(`../../backend/tests/fixtures/${name}`, import.meta.url));
 
 test("a snapshot from the backend is read as the backend says", () => {
-  const said = JSON.parse(readFileSync(fixture("snapshot-v1.json"), "utf8")) as {
+  const said = JSON.parse(readFileSync(fixture("snapshot-v2.json"), "utf8")) as {
     magic: number;
     version: number;
     sections: Section[];
     expect: Record<string, unknown>;
   };
-  const file = readFileSync(fixture("snapshot-v1.bin"));
+  const file = readFileSync(fixture("snapshot-v2.bin"));
   const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
   expect([said.magic, said.version]).toEqual([MAGIC, VERSION]);
 
@@ -55,7 +55,7 @@ test("a snapshot from the backend is read as the backend says", () => {
 
 test("what is not a snapshot is refused", () => {
   expect(() => decode(new ArrayBuffer(8), [])).toThrow("not a snapshot");
-  const file = readFileSync(fixture("snapshot-v1.bin"));
+  const file = readFileSync(fixture("snapshot-v2.bin"));
   const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
   expect(() => decode(bytes, [{ name: "sensed", offset: 64, count: 4000, width: 1 }])).toThrow(
     "ends before",

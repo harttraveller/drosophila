@@ -26,7 +26,9 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use drosophila_core::bench::{Bench, Experiment, Keep, Protocol, Report, Screen, Variant, Watch};
 use drosophila_core::data::GraphFile;
 use drosophila_core::harness::Harness;
-use drosophila_core::sim::{Act, Scenario, SimError, WorldRecording};
+use drosophila_core::sim::{
+    Act, BodyKind, FLY_FIGURE, JointedBody, Scenario, SimError, WorldRecording,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -148,7 +150,14 @@ pub enum Command {
         run_for: RunFor,
         #[serde(default = "yes")]
         record: bool,
+        /// The body every fly is given, `"reduced"` or `"jointed"`, in place
+        /// of the one the scenario names.
+        #[serde(default)]
+        body: Option<BodyKind>,
     },
+    /// The fly as it is drawn: its figure (the surfaces of its parts, from
+    /// the core) and how the jointed body stands. It does not change.
+    Figure,
     /// Sets how long the live simulation runs before it stops by itself.
     RunFor {
         run_for: RunFor,
@@ -361,7 +370,9 @@ impl Backend {
                 watch,
                 run_for,
                 record,
-            } => self.open_session(path.as_deref(), seed, base, &watch, run_for, record),
+                body,
+            } => self.open_session(path.as_deref(), seed, base, &watch, run_for, record, body),
+            Command::Figure => Self::figure(),
             Command::RunFor { run_for } => self.live(|session| {
                 session.ask(Request::RunFor(run_for));
                 Ok(json!({}))
@@ -855,6 +866,24 @@ impl Backend {
         json!(listed)
     }
 
+    /// The figure as the core holds it, with where each link of the jointed
+    /// body is while it stands: what a view needs to draw a fly, whichever
+    /// body it has.
+    fn figure() -> Result<Value, String> {
+        let figure: Value = serde_json::from_str(FLY_FIGURE).map_err(failed)?;
+        let stance = JointedBody::stance();
+        let links: Vec<Value> = stance
+            .links
+            .iter()
+            .map(|(name, at)| json!({ "name": name, "at": at }))
+            .collect();
+        Ok(json!({
+            "figure": figure,
+            "stance": { "height": stance.height, "links": links },
+        }))
+    }
+
+    #[allow(clippy::too_many_arguments)]
     fn open_session(
         &self,
         path: Option<&str>,
@@ -863,6 +892,7 @@ impl Backend {
         watch: &[Watched],
         run_for: RunFor,
         record: bool,
+        body: Option<BodyKind>,
     ) -> Result<Value, String> {
         let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
         // The one there is ends first: two brains of this size at once are
@@ -877,6 +907,7 @@ impl Backend {
             watch,
             run_for,
             record,
+            body,
         )?;
         let description = (*session.description()).clone();
         *self.session.lock().expect("no holder panics") = Some(session);

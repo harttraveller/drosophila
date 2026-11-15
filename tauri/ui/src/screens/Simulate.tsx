@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { backend } from "../backend";
 import { LiveViewport, type LiveCamera } from "../components/LiveViewport";
 import { decode, header } from "../snapshot";
-import type { Act, LiveThing, Pace, RunFor, ScenarioEntry, SessionInfo, WatchSpec } from "../types";
+import type { Act, BodyKind, LiveThing, Pace, RunFor, ScenarioEntry, SessionInfo, WatchSpec } from "../types";
 import {
   Commands,
   Eyes,
@@ -26,6 +26,8 @@ export interface KeptSimulation {
   /** Whether every tick is kept to look back at. */
   record: boolean;
   simSeed: number;
+  /** The body the flies are given; absent or null, the one the scenario names. */
+  body?: BodyKind | null;
   camera: LiveCamera;
   watch: WatchSpec[];
   /** Only from the address, for a test or a screenshot: ticks to make on opening. */
@@ -117,7 +119,9 @@ export function Simulate(props: {
   );
 
   const open = useCallback(
-    (path: string | null, seed: number, steps?: number, runFor?: RunFor) => {
+    (path: string | null, seed: number, steps?: number, runFor?: RunFor, body?: BodyKind) => {
+      // A body that was chosen stays chosen, whatever is opened next.
+      const given = body ?? kept.body ?? null;
       setOpening(path ?? "");
       busyOpening.current = true;
       setSaved(null);
@@ -129,13 +133,20 @@ export function Simulate(props: {
       backend
         // A scenario runs for its own length. With no scenario it runs for a
         // minute, unless it is told otherwise.
-        .openSession(path, seed, kept.watch, runFor ?? (path === null ? { seconds: 60 } : "scenario"), kept.record)
+        .openSession(
+          path,
+          seed,
+          kept.watch,
+          runFor ?? (path === null ? { seconds: 60 } : "scenario"),
+          kept.record,
+          given,
+        )
         .then((found) => {
           generation.current += 1;
           feed.current = empty();
           adopt(found);
           setOpened((count) => count + 1);
-          onKeep({ scenario: path, simSeed: seed });
+          onKeep({ scenario: path, simSeed: seed, body: given });
           if (steps) return backend.step(steps);
         })
         .catch(onFail)
@@ -144,7 +155,7 @@ export function Simulate(props: {
           setOpening(null);
         });
     },
-    [adopt, kept.record, kept.watch, lookAt, onFail, onKeep],
+    [adopt, kept.body, kept.record, kept.watch, lookAt, onFail, onKeep],
   );
 
   // On arriving: the simulation that is open, or the scenario last open, or
@@ -467,6 +478,10 @@ export function Simulate(props: {
   }
 
   const standIns = info.parts.filter((part) => part.on);
+  // Whether anything the harness reads is a leg muscle.
+  const undriven = !info.gauges.some(
+    (gauge) => gauge.slot !== null && (info.names.actuators[gauge.slot] ?? "").startsWith("leg_muscle"),
+  );
   const primary = info.terms[info.scenario.primary];
 
   return (
@@ -494,6 +509,41 @@ export function Simulate(props: {
                 {info.path !== null && !entry && <option value={info.path}>{info.scenario.name}</option>}
               </select>
               <div className="dim small">{info.scenario.about}</div>
+              <div className="switchrow">
+                <span className="dim">Body</span>
+                <div className="switch">
+                  {(["reduced", "jointed"] as const).map((body) => (
+                    <span
+                      key={body}
+                      className={info.body === body ? "on" : ""}
+                      title={
+                        body === "reduced"
+                          ? "One piece: it carries out the brain's commands (walk, turn, jump) by rule. For driving a robot."
+                          : "Legs with joints, moved by physics from the leg muscle channels. For research on the motor system."
+                      }
+                      onClick={() => {
+                        if (info.body !== body && opening === null)
+                          open(
+                            info.path,
+                            info.seed,
+                            undefined,
+                            info.limit === null ? "indefinite" : { seconds: info.limit },
+                            body,
+                          );
+                      }}
+                    >
+                      {body[0].toUpperCase() + body.slice(1)}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="dimmer small">
+                {info.body === "reduced"
+                  ? "One piece. It is drawn standing: this body has no legs to move, and a stand-in carries out the walking commands."
+                  : undriven
+                    ? "Legs with joints, moved by physics. The harness connects no neuron to its muscles, so nothing holds it up: it rests on its joints' stops."
+                    : "Legs with joints, moved by physics from the muscle channels the harness reads."}
+              </div>
               <div className="switchrow">
                 <span className="dim">Run for</span>
                 <input
@@ -751,6 +801,11 @@ export function Simulate(props: {
               <div className="moving">
                 <span className="dim">Moving the body:</span>
                 <span className="chip">brain</span>
+                {info.fixed.map(([name, about]) => (
+                  <span key={name} className="chip hatch" title={about}>
+                    {name} stand-in
+                  </span>
+                ))}
                 {standIns.map((part) => (
                   <span key={part.name} className="chip hatch">
                     {part.name}

@@ -40,6 +40,26 @@
       ]
     ],
     "pace": -1.0,
+    "parts": [
+      [
+        1.5,
+        -2.0,
+        1.25,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.75,
+        -1.5,
+        1.0,
+        0.7071067690849304,
+        0.0,
+        0.0,
+        0.7071067690849304
+      ]
+    ],
     "running": true,
     "seconds": 148.24,
     "sensed": [
@@ -82,6 +102,15 @@
   ],
   "header": 64,
   "magic": 1498170948,
+  "part_fields": [
+    "x",
+    "y",
+    "z",
+    "qw",
+    "qx",
+    "qy",
+    "qz"
+  ],
   "sections": [
     {
       "count": 1,
@@ -112,6 +141,12 @@
       "name": "sensed",
       "offset": 180,
       "width": 1
+    },
+    {
+      "count": 2,
+      "name": "parts",
+      "offset": 196,
+      "width": 7
     }
   ],
   "thing_fields": [
@@ -120,5 +155,5 @@
     "z",
     "amount"
   ],
-  "version": 1
+  "version": 2
 }
