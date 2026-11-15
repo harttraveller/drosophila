@@ -158,8 +158,31 @@ struct Spec {
     starts_at: f64,
     ramp: f64,
     steps: Vec<f64>,
+    /// The lengths of the tarsal segments after the tibia, if the leg has
+    /// them (`TARSI=1`): a harder fly, with segments as light as a real one's.
+    tarsal: Vec<f64>,
+    /// Inertia added to every joint (`ARMATURE`), as the published bodies do.
+    armature: f64,
     stand_seconds: f64,
     step_seconds: f64,
+}
+
+/// The mass of a tarsal segment, mg: the lightest of the flybody model's.
+const TARSAL_MASS: f64 = 5.0e-5;
+/// The spring and the damper of a tarsal joint, from the flybody model
+/// (0.1 and 0.002 in its centimetres, grams and seconds).
+const TARSAL_SPRING: f64 = 1.0e4;
+const TARSAL_DAMPER: f64 = 200.0;
+
+/// The test fly with a real leg's far end: a tibia of the flybody model's
+/// length and mass with the first tarsal segment fixed to it, and four more
+/// tarsal segments on sprung hinges, each of 0.00005 mg. The body is then
+/// 18,000 times its lightest part.
+fn with_tarsi(mut s: Spec) -> Spec {
+    s.lengths[2] = 0.75;
+    s.masses[2] = 0.0021;
+    s.tarsal = vec![0.136, 0.091, 0.091, 0.091];
+    s
 }
 
 fn spec() -> Spec {
@@ -196,6 +219,8 @@ fn spec() -> Spec {
         starts_at: f(&v["gait"]["starts_at"]),
         ramp: f(&v["gait"]["ramp"]),
         steps: v["steps"].as_array().unwrap().iter().map(f).collect(),
+        tarsal: Vec::new(),
+        armature: std::env::var("ARMATURE").ok().and_then(|text| text.parse().ok()).unwrap_or(0.0),
         stand_seconds: f(&v["tests"]["stand_seconds"]),
         step_seconds: f(&v["tests"]["step_seconds"]),
     }
@@ -210,6 +235,8 @@ struct Link {
     inertia: M6,
     mass: f64,
     centre: V3,
+    /// 0, 1, 2: the servoed joints (protract, lift, flex). 3: a sprung tarsal joint.
+    role: usize,
 }
 
 /// A point that can touch the ground: on which body, where, how large.
@@ -233,8 +260,10 @@ fn model(s: &Spec) -> Model {
         // lift raises the femur; positive flexion bends the tibia down.
         let axes = [scale(z, -side), cross(o, z), cross(z, o)];
         let offsets = [hip, scale(o, s.lengths[0]), scale(o, s.lengths[1])];
-        for k in 0..3 {
-            let (m, l) = (s.masses[k], s.lengths[k]);
+        let per = 3 + s.tarsal.len();
+        let mut before = 0.0;
+        for k in 0..per {
+            let (m, l) = if k < 3 { (s.masses[k], s.lengths[k]) } else { (TARSAL_MASS, s.tarsal[k - 3]) };
             let across = m * l * l / 12.0;
             let along = m * s.rod_radius * s.rod_radius / 2.0;
             let mut rod = [[0.0; 3]; 3];
@@ -243,15 +272,19 @@ fn model(s: &Spec) -> Model {
             } }
             let centre = scale(o, l / 2.0);
             links.push(Link {
-                parent: if k == 0 { 0 } else { leg * 3 + k },
-                offset: offsets[k],
-                axis: axes[k],
+                parent: if k == 0 { 0 } else { leg * per + k },
+                // A tarsal joint is at the end of the segment before it and
+                // bends as the knee does.
+                offset: if k < 3 { offsets[k] } else { scale(o, before) },
+                axis: axes[k.min(2)],
                 inertia: spatial_inertia(m, centre, &rod),
                 mass: m,
                 centre,
+                role: k.min(3),
             });
+            before = l;
         }
-        pads.push(Pad { body: leg * 3 + 3, at: scale(o, s.lengths[2]), radius: s.foot_radius });
+        pads.push(Pad { body: leg * per + per, at: scale(o, before), radius: s.foot_radius });
     }
     for &(at, radius) in &s.belly { pads.push(Pad { body: 0, at, radius }); }
     Model { base_inertia: spatial_inertia(s.body_mass, [0.0; 3], &ic), base_mass: s.body_mass, links, pads }
@@ -279,7 +312,11 @@ fn ground(dt: f64) -> (f64, f64) {
     // (its damping ratio) can be set from outside, to find where it stops
     // being stable.
     let number = |name: &str, usual: f64| std::env::var(name).ok().and_then(|text| text.parse().ok()).unwrap_or(usual);
-    let k = ((number("GROUND", 1.0) / dt).powi(2) * LIGHTEST).min(2.0e6);
+    let k = match std::env::var("GROUND_K").ok().and_then(|text| text.parse::<f64>().ok()) {
+        // One stiffness whatever the step: the ground is then a physical thing.
+        Some(fixed) => fixed,
+        None => ((number("GROUND", 1.0) / dt).powi(2) * LIGHTEST).min(2.0e6),
+    };
     (k, 2.0 * number("GROUND_DAMPING", 0.6) * (k * LIGHTEST).sqrt())
 }
 
@@ -290,10 +327,10 @@ struct SlipMeter { down: Vec<Option<[f64; 2]>>, moved: Vec<f64>, total: f64, sta
 
 impl<'a> Fly<'a> {
     fn new(s: &'a Spec, m: &'a Model) -> Self {
-        let q: Vec<f64> = (0..m.links.len()).map(|i| s.stand[i % 3]).collect();
-        let out = s.lengths[0] + s.lengths[1] * s.stand[1].cos() + s.lengths[2] * (s.stand[1] - s.stand[2]).cos();
-        let down = -(s.lengths[1] * s.stand[1].sin() + s.lengths[2] * (s.stand[1] - s.stand[2]).sin());
-        let _ = out;
+        let q: Vec<f64> = m.links.iter().map(|link| if link.role < 3 { s.stand[link.role] } else { 0.0 }).collect();
+        // Standing, the tarsal segments carry the tibia's line on.
+        let far = s.lengths[2] + s.tarsal.iter().sum::<f64>();
+        let down = -(s.lengths[1] * s.stand[1].sin() + far * (s.stand[1] - s.stand[2]).sin());
         let height = down - s.legs[0].0[2] + s.foot_radius + s.drop;
         let st = State { rot: ID3, pos: [0.0, 0.0, height], vel: [0.0; 6], qd: vec![0.0; q.len()], q, anchors: vec![None; m.pads.len()], time: 0.0 };
         let slip = SlipMeter { down: vec![None; s.legs.len()], moved: vec![0.0; s.legs.len()], ..SlipMeter::default() };
@@ -332,6 +369,7 @@ impl<'a> Fly<'a> {
                 }
             }
             out.extend(q);
+            out.extend(s.tarsal.iter().map(|_| 0.0));
         }
         out
     }
@@ -356,6 +394,8 @@ impl<'a> Fly<'a> {
         }
 
         // Forces from outside: weight, and the ground at every pad.
+        let implicit = std::env::var("IMPLICIT_GROUND").is_ok();
+        let mut added = vec![[[0.0; 6]; 6]; n + 1];
         let mut force = vec![[0.0; 6]; n + 1];
         let weigh = |rot: &M3, mass: f64, centre: V3| {
             let f = mtv(rot, [0.0, 0.0, mass * s.gravity]);
@@ -374,12 +414,23 @@ impl<'a> Fly<'a> {
                 continue;
             }
             let speed = mv(&rot, add(tail(&v[pad.body]), cross(head(&v[pad.body]), pad.at)));
-            let normal = (k * depth - c * speed[2]).max(0.0);
+            // With `IMPLICIT_GROUND`, the ground's springs and dampers are
+            // taken at the end of the step, as the servos are: the force is
+            // what it will be once the point has moved for one step at its
+            // present speed, and the rest (its change with the acceleration)
+            // is an inertia added to the body at the point. `ahead` is the
+            // step looked ahead by; 0 leaves the force as it is now.
+            let ahead = if implicit { dt } else { 0.0 };
+            let normal = (k * (depth - ahead * speed[2]) - c * speed[2]).max(0.0);
             let anchor = *self.st.anchors[index].get_or_insert([at[0], at[1]]);
-            let mut along = [-k * (at[0] - anchor[0]) - c * speed[0], -k * (at[1] - anchor[1]) - c * speed[1]];
+            let mut along = [
+                -k * (at[0] + ahead * speed[0] - anchor[0]) - c * speed[0],
+                -k * (at[1] + ahead * speed[1] - anchor[1]) - c * speed[1],
+            ];
             let size = along[0].hypot(along[1]);
             let most = s.friction * normal;
-            if size > most {
+            let grips = size <= most;
+            if !grips {
                 // It slides: the grip moves to where the spring is at its limit.
                 let keep = if size > 0.0 { most / size } else { 0.0 };
                 along = [along[0] * keep, along[1] * keep];
@@ -387,10 +438,31 @@ impl<'a> Fly<'a> {
             }
             let f = mtv(&rot, [along[0], along[1], normal]);
             force[pad.body] = add6(force[pad.body], join(cross(pad.at, f), f));
+            if implicit && normal > 0.0 {
+                // The added inertia: (dt*c + dt^2*k) along each direction in
+                // which the spring holds. A foot that slides is held along
+                // the normal only.
+                let w = dt * c + dt * dt * k;
+                let held = [if grips { w } else { 0.0 }, if grips { w } else { 0.0 }, w];
+                // The point's velocity in the world is rot * (v + omega x at):
+                // each row of `to_point` gives one world direction of it from
+                // the body's spatial velocity.
+                let px = skew(pad.at);
+                let mut to_point = [[0.0; 6]; 3];
+                for a in 0..3 { for b in 0..3 { for e in 0..3 {
+                    to_point[a][b] -= rot[a][e] * px[e][b];
+                } to_point[a][b + 3] = rot[a][b]; } }
+                for a in 0..6 { for b in 0..6 { for e in 0..3 {
+                    added[pad.body][a][b] += to_point[e][a] * held[e] * to_point[e][b];
+                } } }
+            }
         }
 
         // Articulated inertias and bias forces, inwards.
         let mut ia: Vec<M6> = std::iter::once(m.base_inertia).chain(m.links.iter().map(|l| l.inertia)).collect();
+        if implicit {
+            for i in 0..=n { for a in 0..6 { for b in 0..6 { ia[i][a][b] += added[i][a][b]; } } }
+        }
         let mut pa = vec![[0.0; 6]; n + 1];
         for i in 0..=n {
             let own = if i == 0 { &m.base_inertia } else { &m.links[i - 1].inertia };
@@ -407,15 +479,20 @@ impl<'a> Fly<'a> {
             let u = m6v(&ia[i + 1], &axis);
             // The servo, taken at the end of the step; a plain torque when it
             // is at its limit.
-            let (low, high) = (s.limits[i % 3][0], s.limits[i % 3][1]);
-            let target = targets[i].clamp(low, high);
-            let wanted = s.kp * (target - self.st.q[i] - dt * self.st.qd[i]) - s.kd * self.st.qd[i];
-            let (torque, stiff) = if wanted.abs() <= s.torque_limit {
-                (wanted, s.kd * dt + s.kp * dt * dt)
+            // A tarsal joint is a spring and a damper about straight, taken
+            // at the end of the step like a servo, with no limit.
+            let (kp, kd, most, target) = if link.role < 3 {
+                (s.kp, s.kd, s.torque_limit, targets[i].clamp(s.limits[link.role][0], s.limits[link.role][1]))
             } else {
-                (wanted.signum() * s.torque_limit, 0.0)
+                (TARSAL_SPRING, TARSAL_DAMPER, f64::INFINITY, 0.0)
             };
-            let d = dot6(&axis, &u) + stiff;
+            let wanted = kp * (target - self.st.q[i] - dt * self.st.qd[i]) - kd * self.st.qd[i];
+            let (torque, stiff) = if wanted.abs() <= most {
+                (wanted, kd * dt + kp * dt * dt)
+            } else {
+                (wanted.signum() * most, 0.0)
+            };
+            let d = dot6(&axis, &u) + stiff + s.armature;
             let t = torque - dot6(&axis, &pa[i + 1]);
             let mut inner = ia[i + 1];
             for a in 0..6 { for b in 0..6 { inner[a][b] -= u[a] * u[b] / d; } }
@@ -526,7 +603,9 @@ fn stand(s: &Spec, m: &Model, dt: f64) -> serde_json::Value {
             squares += fly.st.pos[2] * fly.st.pos[2];
             count += 1.0;
             tilt = tilt.max(fly.tilt());
-            for (i, q) in fly.st.q.iter().enumerate() { error = error.max((q - s.stand[i % 3]).abs()); }
+            for (q, link) in fly.st.q.iter().zip(&m.links) {
+                if link.role < 3 { error = error.max((q - s.stand[link.role]).abs()); }
+            }
         }
     }
     let mean = sum / count;
@@ -590,10 +669,99 @@ fn speed(s: &Spec, m: &Model, dt: f64, flies: usize) -> f64 {
     best
 }
 
+impl Fly<'_> {
+    /// Kinetic and potential energy, and the momentum of the whole fly in the
+    /// world (mass times the velocity of each body's centre).
+    fn totals(&self) -> (f64, f64, V3) {
+        let n = self.m.links.len();
+        let mut v = vec![[0.0; 6]; n + 1];
+        v[0] = self.st.vel;
+        for (i, link) in self.m.links.iter().enumerate() {
+            let x = Xf { e: transpose(&rotation(link.axis, self.st.q[i])), r: link.offset };
+            v[i + 1] = add6(x.motion(&v[link.parent]), join(scale(link.axis, self.st.qd[i]), [0.0; 3]));
+        }
+        let (mut potential, mut momentum) = (0.0, [0.0; 3]);
+        for i in 0..=n {
+            let (mass, centre) = if i == 0 { (self.m.base_mass, [0.0; 3]) } else { (self.m.links[i - 1].mass, self.m.links[i - 1].centre) };
+            let (rot, origin) = self.world[i];
+            let at = add(origin, mv(&rot, centre));
+            potential -= mass * self.s.gravity * at[2];
+            let speed = mv(&rot, add(tail(&v[i]), cross(head(&v[i]), centre)));
+            momentum = add(momentum, scale(speed, mass));
+        }
+        (self.kinetic(), potential, momentum)
+    }
+}
+
+/// A fly thrown into the air, tumbling, with its joints swinging freely: no
+/// servo, no ground. Its energy must stay what it was, and its momentum must
+/// change only by its weight.
+fn free(s: &mut Spec, m: &Model, dt: f64) -> serde_json::Value {
+    let (kp, kd) = (s.kp, s.kd);
+    s.kp = 0.0;
+    s.kd = 0.0;
+    let mut fly = Fly::new(s, m);
+    fly.st.pos = [0.0, 0.0, 1000.0];
+    fly.st.vel = [3.0, -7.0, 5.0, 20.0, -10.0, 30.0];
+    for (i, qd) in fly.st.qd.iter_mut().enumerate() { *qd = 40.0 * ((i * 7 % 5) as f64 - 2.0); }
+    fly.place();
+    let (k0, p0, m0) = fly.totals();
+    let (mut worst, mut q_most) = (0.0_f64, 0.0_f64);
+    let seconds = 0.2;
+    for _ in 0..(seconds / dt).round() as u64 {
+        fly.step(dt, false);
+        let (k, p, _) = fly.totals();
+        worst = worst.max(((k + p) - (k0 + p0)).abs());
+        for q in &fly.st.q { q_most = q_most.max(q.abs()); }
+    }
+    let (k1, p1, m1) = fly.totals();
+    let mass: f64 = m.base_mass + m.links.iter().map(|l| l.mass).sum::<f64>();
+    let expected = add(m0, [0.0, 0.0, mass * s.gravity * fly.st.time]);
+    let off = sub(m1, expected);
+    s.kp = kp;
+    s.kd = kd;
+    serde_json::json!({
+        "dt": dt,
+        "kinetic_start": k0,
+        "energy_error_largest": worst,
+        "energy_error_end": (k1 + p1) - (k0 + p0),
+        "energy_error_largest_over_kinetic": worst / k0,
+        "momentum_error": dot(off, off).sqrt(),
+        "momentum_size": dot(expected, expected).sqrt(),
+        "largest_joint_angle": q_most,
+    })
+}
+
 fn main() {
-    let s = spec();
-    let m = model(&s);
+    let mut s = spec();
     let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 2 && args[1] == "physics" {
+        // The dynamics alone, at shrinking steps: the error must shrink with them.
+        let m = model(&s);
+        for dt in [0.0004, 0.0002, 0.0001, 0.00005, 0.000025] {
+            println!("{}", free(&mut s, &m, dt));
+        }
+        return;
+    }
+    if args.len() >= 2 && args[1] == "size" {
+        // The cost of a step against the number of joints: the same legs over again.
+        let legs = s.legs.clone();
+        for times in [1, 2, 4, 6, 12] {
+            s.legs = (0..times).flat_map(|_| legs.clone()).collect();
+            let m = model(&s);
+            println!("{} joints: {:.2} microseconds a step", m.links.len(), speed(&s, &m, 0.0002, 1));
+        }
+        return;
+    }
+    let s = if std::env::var("TARSI").is_ok() { with_tarsi(s) } else { s };
+    let m = model(&s);
+    if args.len() == 3 && args[1] == "walk" {
+        // One walk at one step length, for looking at how the result settles.
+        let dt: f64 = args[2].parse().expect("a step length");
+        let (k, _) = ground(dt);
+        println!("dt {dt} ground {k:.0}: stand {} | step {}", stand(&s, &m, dt), walk(&s, &m, dt).0);
+        return;
+    }
     if args.len() == 3 && args[1] == "hash" {
         let dt: f64 = args[2].parse().expect("a step length");
         println!("{:016x}", walk(&s, &m, dt).1);

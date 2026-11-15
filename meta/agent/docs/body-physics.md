@@ -2,6 +2,8 @@
 
 2026-11-14. Plan phase 8, step 1. The user asked for the candidates to be built and measured before one is chosen. This page has the measurement and a recommendation. **The choice is the user's and has not been made.**
 
+**Followed up on 2026-11-15 in `body-engine-review.md`**, after the user ruled MuJoCo out as a dependency (it would bring C++ into the project): the sources of MuJoCo and Rapier read, what a fly's body asks of an engine, our solver tested harder, and what writing our own implies. Read that page for the recommendation as it now stands.
+
 ## Contents
 
 1. What was measured
@@ -43,7 +45,7 @@ Apple M2 Max, one thread. "At rest" means the standing fly's kinetic energy fall
 | The servo's torque limit | kept | kept, but a servo at its limit is integrated explicitly and can throw a light segment | not kept: the only stable servo cannot be limited (the torque asked for stayed under it in these tests) | the same |
 | What it took to make it work | The ground's stiffness set from the step length | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default | Contact stiffness 100 times its default; multibody joints; two other defaults | the same |
 
-**Double precision changes nothing that matters for Rapier** (measured 2026-11-15 at the user's request, with `rapier3d-f64`, the same code and settings). It is 5 to 6% slower, the fly walks the same to three figures, and it comes fully to rest where single precision leaves a trace of motion. It does not help at 1 ms: the fly still does not come to rest there, and still veers, to the other side (heading change +0.27 rad against -0.19), which says the veer is noise and not a bias. A note on the words: "single precision" is about how many digits a number carries; both builds are ordinary 64-bit programs for this machine.
+**Double precision changes nothing that matters for Rapier** (measured 2026-11-15 at the user's request, with `rapier3d-f64`, the same code and settings). It is 5 to 6% slower, the fly walks the same to three figures, and it comes fully to rest where single precision leaves a trace of motion. It does not help at 1 ms: the fly still does not come to rest there, and still veers, to the other side (heading change +0.27 rad against -0.19), which says the veer is noise and not a bias. A note on the words: "single precision" is about how many digits a number carries; both builds are ordinary 64-bit programs for this machine. (Found later by reading Rapier's source: its double-precision crate also switches on a `block-solver` feature by default that the single-precision one leaves off, so the two columns differ in that as well as in digits. Not measured apart.)
 
 For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick (`benchmarks.md`). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%, in either precision.
 
