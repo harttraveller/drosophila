@@ -20,6 +20,7 @@ A statement about the fly, or about what the model does, that someone could act 
 | A measurement, with its table and the command that reproduces it | `meta/agent/docs/fidelity.md` |
 | An observation, a hypothesis (yours or the user's) and the test for it | `meta/agent/docs/findings.md` |
 | A place where the project departs from the published model, with why and the expected effect on fidelity | `meta/agent/docs/deviations.md` |
+| A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | `meta/agent/docs/limitations.md` |
 | Something that should be changed and is not being changed now, where the answer is known | `meta/agent/docs/backlog.md` |
 | Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `meta/agent/questions/` |
 

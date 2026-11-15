@@ -1,0 +1,47 @@
+---
+id: Q029
+title: Which animal is the body, and how far is it from the male the connectome is of?
+status: open
+opened: 2026-11-15
+kind: literature
+raised-by: agent
+needs: the flybody article read in full; the literature review planned after phase 8's first half
+---
+
+# Q029: Which animal is the body, and how far is it from the male the connectome is of?
+
+The connectome is an adult male (MaleCNS). Both bodies take their mass from the flybody model, and the jointed body takes its legs from it segment by segment. It is not known to this project what animal that model was made from, and so not known how wrong its sizes and masses are for the male whose motor neurons are to drive it.
+
+## Why it matters
+
+Leg lengths, segment masses and the weight the legs carry set what torque a muscle needs, how fast a leg swings and where a foot lands. If the body is a larger animal's, a brain that is right would still step wrongly, and a strength fitted on this body would be wrong for the fly. The user asked on 2026-11-15 for this to be recorded as a limitation (`limitations.md`, A2).
+
+## What is known
+
+- The flybody model is "an anatomically detailed biomechanical representation" of *Drosophila melanogaster* (Vaxenburg et al. 2025, abstract read through PubMed on 2026-11-15). The abstract does not give the sex, the strain or how the body was measured. The repository's front page does not either. One of its example notebooks names a file of walking data "female-only", which is about the tracked flies and not about the body.
+- **From memory, not found at a source:** the model was made from microscope images of a female.
+- **From memory:** a female fly is larger and heavier than a male. A male's front legs carry sex combs.
+- MaleCNS's front legs have male-specific taste cells (`LgLG5` to `LgLG8`; Tastekin et al. 2026, text read), so the nervous system expects a male's legs in at least that respect.
+- The reduced body's mass, 0.98 mg, is the flybody model's as well (Q021).
+
+## Hypotheses
+
+- **H1. The body is a female's**, and is larger and heavier than the MaleCNS male by an amount that matters for stepping.
+- **H2. The difference is within what scaling the model by one factor would put right**, the proportions of the legs being close between the sexes.
+- **H3. The MaleCNS animal's own body was imaged** along with its nervous system, in enough of it to measure leg segments.
+
+## Tried
+
+- 2026-11-15: searched the flybody repository's front page and documents for the sex; read the article's abstract. Neither says.
+
+## Next step
+
+Read the article's methods for the animal imaged (sex, strain, age, how segments were measured and how masses were assigned). Find measured male and female body masses and leg segment lengths. Find whether the MaleCNS release describes or holds images of the animal's body. Then decide between a scale factor on the body's description and leaving it, and record the choice in `deviations.md`.
+
+## When answered, update
+
+- `limitations.md`, A2 and H7.
+- `deviations.md`, section 8, the row for the rest of the leg and the body.
+- `crates/drosophila-core/bodies/NOTICE.md` and the generator's text (`tools/bodyref/drosophila_bodyref/model.py`), if a scale is applied.
+- `references.md`, the entry for Vaxenburg et al. 2025 (how far it was read).
+- Q021, for the reduced body's mass; Q028, for muscle strength.

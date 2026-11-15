@@ -1,0 +1,188 @@
+# Limitations
+
+Every place where the simulated fly is known not to be the fly, in one list. Started 2026-11-15 at the user's request, from the project's documents and the work so far.
+
+This page is an index, not the evidence. Each entry says what the limit is, what it does to results, where the detail is, and what would lift it. Measurements stay in `fidelity.md`, observations in `findings.md`, departures from the published model in `deviations.md`, open questions in `meta/agent/questions/` (referred to by number), work that is only work in `backlog.md`. Articles are cited as (Author Year) and listed in `references.md`. "From memory" marks a statement about the fly that has not been checked at a source.
+
+**Keeping it.** Add an entry when a limit is found or built in; an entry has a letter and a number so that other pages can point at it (A3, G2), and numbers are not reused. When a limit is lifted, do not delete the entry: mark it **lifted**, with the date and what lifted it.
+
+## Contents
+
+- The ones that matter most
+- A. The animal: what the data is of
+- B. The neuron and the synapse
+- C. The state of the brain
+- D. What the fly has no state for
+- E. Senses: from the world to neurons
+- F. Actions: from neurons to the body
+- G. The reduced body
+- H. The jointed body
+- I. The physics engine
+- J. The world
+- K. Time: the tick between brain and body
+- L. How far the evidence goes
+- M. Tools that limit what can be seen
+
+---
+
+## The ones that matter most
+
+In the order I would expect them to change results if lifted. This ordering is a judgement, not a measurement.
+
+1. **The brain has two states, silent and saturated** (C1, C2). Everything shown so far is shown on a preset that removes the second by silencing 3,177 neurons, and that removes at least one published pathway with them (C3).
+2. **Nothing in the model lasts longer than 20 ms** (B6, D1 to D4). No hunger, thirst, arousal, learning or flight state, and nothing that starts a behaviour from inside. A fly that is not driven stands still.
+3. **Every neuron spikes, with the same constants** (B1, B2). More than half of the neurons are in parts of the nervous system that in the fly signal with graded voltages.
+4. **Sight is measured for the fly, not seen by it** (E1 to E4). The path from the photoreceptors is dead in this model.
+5. **Gains and scales in the harness are hand-set** (E10, F2), and several senses are plainly too strong (E5, E6, E8).
+6. **No brain drives the jointed body yet** (H1), and the body it would drive is a reduction of a model of a different animal (A2, H2 to H5).
+7. **The tick between brain and body is 20 ms** (K1), which is too long for feedback to hold a leg.
+
+---
+
+## A. The animal: what the data is of
+
+- **A1. One animal.** The connectome is one adult male (MaleCNS v1.0: 166,700 neurons, 25.6 million connections). There is no second animal to say which of its features are the species' and which are this individual's or its reconstruction's. Two left-right asymmetries have already been met and neither is explained: the sugar response comes out on one side (Q005) and the steering neurons lean left (Q006). *Would lift it:* the same experiments on a second connectome (FlyWire for the brain; the bench's presets and selectors are written for MaleCNS only, `backlog.md`).
+- **A2. The brain is a male's and the body is not that male's.** Both bodies take their mass (0.98 mg) from the flybody model (Vaxenburg et al. 2025), and the jointed body takes its legs, segment by segment, from it. From memory, that model was made from a female fly; this was not found at a source (the article's abstract and the repository's front page do not say). From memory, a female is larger and heavier than a male, and a male's front legs carry things a female's do not (sex combs; the male-specific taste cells `LgLG5` to `LgLG8`, which MaleCNS has: Tastekin et al. 2026). So leg lengths, masses and the weight the legs must carry are probably those of a larger animal than the one whose motor neurons will drive them, and sex-specific parts of the body are missing or wrong. Whichever sex the model is, it is not the animal the connectome is of. *Where:* Q029; `deviations.md`, section 8; `bodies/NOTICE.md`. *Would lift it:* a body scaled or measured for a male, at best the MaleCNS animal itself if its body was imaged.
+- **A3. Transmitters are predictions.** The sign of every connection comes from a predicted transmitter for the source neuron. 3,177 neurons (588,262 connections) have no usable prediction; 7,891 are histaminergic and 541 release dopamine, serotonin or octopamine, none of which the published rule covers. *Where:* `fidelity.md`, section 6. *Would lift it:* identities from experiment, type by type (plan phase 10's survey).
+- **A4. What a sensory cell detects is taken from labels, some of them carried over from another dataset.** MaleCNS does not say what a taste cell tastes. The cells typed "high salt" drive feeding harder than the sweet ones, and the cells the published work drove as "sugar" are a mixture by today's typing (`findings.md`, entries 1 and 2; Q004). The cells typed as water do nothing (Q017).
+- **A5. Named neurons of the literature are matched by name tables, not by the articles' own identifiers.** That BDN2 is DNg100 and oDN1 is DNg97 rests on a synonyms column (Q019). Foxglove is not identified at all (Q001). Whether DNa15 is the article's DNae014 was not checked (Q013).
+- **A6. Photoreceptors R1 to R6 are not assigned to ommatidia in the dataset.** From memory these carry motion vision. Only R7 and R8 can be driven by the eye (Q023).
+- **A7. Where each ommatidium looks is this project's rule**, not the animal's measured optics: the dataset's lattice wrapped on a sphere at 5 degrees between neighbours, with one end guessed to be the front (`deviations.md`, section 4; Q023).
+- **A8. Glia are left out**, and with them anything glia do. Neurons without an assigned superclass are left out as well.
+- **A9. The leg motor neurons are not yet mapped to muscles.** 381 neurons in 38 types; 41 neurons in 19 types have only a number for a name, and the reading of the rest onto muscle groups is from memory (Q028).
+
+## B. The neuron and the synapse
+
+The model is that of Shiu et al. (2024): a leaky integrate-and-fire neuron with one kind of connection. The kernel reproduces it exactly (`fidelity.md`, section 2), so these are limits of the model and not errors of the code.
+
+- **B1. Every neuron is the same neuron.** One threshold, one rest, one membrane time (20 ms), one refractory period (2.2 ms) for all 166,700. Fewer than 1% of cell types have measured electrical properties (`research-and-design.md`). A threshold per cell type cannot even be expressed (`backlog.md`, "What the kernel cannot express").
+- **B2. Every neuron spikes.** The early visual system (photoreceptors, lamina, medulla) signals with graded voltages; one reference project counts 95,501 of the 166,700 neurons as modelled wrongly for this reason (`research-and-design.md`). The mushroom body's brake, APL, does not spike either (Amin et al. 2020). In a spiking model these stages fall silent or act all-or-none.
+- **B3. A neuron is a point.** No dendrites, no distance along a neurite, no local computation. APL's inhibition is local within the neuron (`findings.md`, entry 18), which a point cannot do.
+- **B4. One kind of connection: a fast push on the voltage**, in proportion to the number of contacts, with one weight per contact for the whole nervous system and one delay (1.8 ms) whatever the distance. The weight (0.275 mV) was fitted by the authors on another connectome; `settled` uses 0.2 mV, chosen because it works.
+- **B5. A neuron has one sign.** Acetylcholine excites, GABA and glutamate inhibit, for every target. In the fly the effect depends on the receptor (glutamate excites some targets), and neurons can release more than one transmitter (both from memory; plan phase 10).
+- **B6. Nothing slow.** No modulation by dopamine, serotonin, octopamine or neuropeptides: their connections are treated as fast excitation (`shiu`) or set aside (`settled`). No gap junctions. No adaptation, no synaptic depression or facilitation, no plasticity. The longest time constant in the model is 20 ms, so nothing can be remembered for longer than a few tens of milliseconds except by a loop that keeps firing.
+- **B7. Nothing stops a loop of mutually exciting neurons.** This follows from B6 and is the general form of the runaway (`saturation.md`, H7; `fidelity.md`, section 7).
+- **B8. No activity from inside.** No pacemakers, no noise in the neuron, no spontaneous release. With no input the network is silent under every sign rule tested (Q016).
+- **B9. A stimulus is one of two artificial things.** Random events that each force a spike and remove the neuron's refractory period (the published way), or a held current (ours; `deviations.md`, section 2). Under one current a group of neurons fires in step, which probably overstates what it drives (Q015), gives no spread between trials, and cannot fire slowly: the walking drive is a switch more than a dial (`backlog.md`).
+- **B10. No sensory adaptation.** A receptor's response to a held stimulus decays in the fly (Corfas and Dudai 1990, for a bristle). Here a held stimulus is a held rate.
+- **B11. A step of 0.1 ms is required.** At 0.5 ms readouts move by 2% to 18% (`fidelity.md`, section 9). This is a cost, not an error, as long as 0.1 ms is used.
+
+## C. The state of the brain
+
+- **C1. Under the published signs, MaleCNS runs away.** Any input tested takes it from silence to about 1.2 million spikes a second, where it stays with the input removed. Four descending neurons are enough to start it (`fidelity.md`, section 5; `findings.md`, entry 11; Q014).
+- **C2. Everything behavioural is shown on `settled`, which is not a fit.** It is the published model with five declared changes; two of them (two antennal lobe cell types made inhibitory, the weight of 0.2 mV) have no source, and for the cell types the literature gives a reason for doubt (Shang et al. 2007; Q012). Its weight came from a coarse sweep on one set of seeds (`fidelity.md`, sections 11 and 12).
+- **C3. `settled` silences every neuron with no transmitter prediction, and that cuts at least one published pathway**: sugar on the legs reaches its first relays and no further, and letting those neurons excite again restores it (`findings.md`, entries 26 and 27; Q026). Other pathways may be cut the same way and not yet noticed.
+- **C4. `settled` is silent between stimuli.** A fly's brain is not (Q016).
+- **C5. Activity that outlasts its input.** After a loom the flight motor neurons fire at 37 Hz without end; a smell leaves activity under every sign choice (`findings.md`, entry 13; `fidelity.md`, section 7).
+- **C6. In a world the brain is near half its ceiling**, dominated by injected image motion: 676 to 735 thousand spikes a second against 11.5 thousand for the same fly walking in the dark (`findings.md`, entry 28; Q009). Results in a world are results of that state.
+
+## D. What the fly has no state for
+
+- **D1. No reason to walk.** The model's fly stands still. Walking in any result is started by a held current on two pairs of descending neurons, an experimenter's input that is off by default and labelled (`deviations.md`, section 3; Q016).
+- **D2. No hunger, thirst, arousal, sleep, time of day or mating state.** The body keeps an energy reserve and a crop, and there are channels for energy, water, crop and time of day, but nothing connects them to the brain, and food does not restore energy (plan phase 10; `backlog.md`).
+- **D3. No learning.** The mushroom body and its dopamine neurons are in the graph and nothing changes (`findings.md`, entry 15; plan phase 9).
+- **D4. No flight state.** The landing neurons fire in a standing fly, where in the fly their visual responses are gated by flight (Ache et al. 2019). `wing_state` is a channel with nothing connected (Q009).
+- **D5. One age, one temperature, one fly.** No development, no ageing, no effect of temperature on anything.
+
+## E. Senses: from the world to neurons
+
+- **E1. Motion is computed from geometry and injected at the motion cells** (T4, T5 and others), not computed by the eye from light. Contrast, stripe width and speed do not shape it as in a fly (`deviations.md`, section 4).
+- **E2. A loom and a small target are measured for compact objects only**, and injected at LC4 and LPLC2. An approaching wall does not loom.
+- **E3. The path from the photoreceptors goes nowhere.** Light on R7 and R8 fires them and nothing downstream (`fidelity.md`, sections 6 and 20; `findings.md`, entry 30). It is off unless a run switches it on. Colour, polarised light and brightness as such therefore reach nothing.
+- **E4. The fly's own movement is left in what the eyes report**, with nothing that predicts and removes it. Walking in a lit world is faster than in the dark for this reason (`findings.md`, entry 24). Whether that is a limit or the fly is not known (Q009).
+- **E5. Image motion is far too strong in open loop.** A slow drum holds the turn command at its limit; a drum makes the fly walk and leap (`findings.md`, entries 22 and 23; Q009).
+- **E6. Leg contact floods the brain and is switched off for the brain by default.** Six legs on the ground give half a million spikes a second and drive the flight motor neurons. The switch hides a runaway and is declared for that reason (`findings.md`, entry 12; `deviations.md`, section 7; Q002).
+- **E7. The antenna's 475 wind and gravity cells are driven as one population**, and give grooming and backing up, where in the fly different cells of that organ answer wind, gravity and sound (`findings.md`, entry 5; Q007).
+- **E8. The legs' movement sensors are driven all alike**, position, movement and vibration cells together, at up to 150 Hz, and this slows the walk (`findings.md`, entry 19; Q002). Joint angle and load have channels and no harness entry. The existing entry's element names should be reviewed against the jointed body's joints (Q028).
+- **E9. Senses with a channel and nothing connected:** sound, temperature, humidity, carbon dioxide, heat and damage, airspeed, roll of the image, the direction of a loom, the speed of a target, leg load, joint angle, and the body's own state (energy, water, crop, wing state, time of day). The halteres and wing sensors are not connected (`deviations.md`, section 7).
+- **E10. Every gain is hand-set.** How many hertz or millivolts a unit of stimulus gives is this project's number in almost every entry of the harness, not a measurement.
+- **E11. Pheromone taste is one element per leg** where the cells are of several kinds with opposite effects (`backlog.md`; Tastekin et al. 2026).
+
+## F. Actions: from neurons to the body
+
+- **F1. An action is a rate read from a few named neurons**, averaged over a window and scaled. The body then carries it out. With the reduced body, the motor neurons of the legs and wings are not what moves anything.
+- **F2. Full scales and thresholds of the decoders are hand-set.** The pump runs at 5% of "full" when the fly drinks, which may be the decoder's scale and not the fly (Q025).
+- **F3. The turn decoder subtracts a slow baseline** (8 s) to remove the left bias of A1. It is a correction applied outside the nervous system for a bias whose cause is not known (Q006; `findings.md`, entry 14).
+- **F4. Turns in flight may be read with the wrong sign**: an inhibitory neuron is added as if excitatory (Ros et al. 2024; Q013).
+- **F5. The direction of an escape is thrown away.** The take-off neurons are pooled into one event (Dombrovski et al. 2023; Q008).
+- **F6. The order of the two escapes is the reverse of the fly's.** The slow take-off fires before the Giant Fiber's jump, where in the fly the Giant Fiber's is the faster (Card et al. 2008; `findings.md`, entry 29).
+- **F7. Nothing reads wing power**, so no brain can keep a fly in the air, and a take-off is a hop of half a millimetre (Q024).
+- **F8. Actions with a channel and nothing connected:** flight power, pitch and roll, wing extension, sine song, sidestepping, aggression, head and antenna movement, grooming of abdomen and wings, copulation, and the 36 leg muscle groups (`backlog.md`). Some connected actions have never been seen in any run: front leg rubbing, abdomen bending.
+- **F9. The proboscis comes out for a looming ball** (Q027), which a fly would not do (from memory).
+
+## G. The reduced body
+
+The body for robotics: a point with a heading that carries out commands. Its stand-ins are declared and listed with every run (`deviations.md`, section 7).
+
+- **G1. The legs are a gait generator.** They step as two tripods at the rate a fly's would at the body's speed. Stepping, coordination and posture are not the nervous system's doing.
+- **G2. Flight is a stabiliser.** Pitch and roll are held at the commanded angles. With hover off (the default) there is no flight at all, only hops.
+- **G3. The energy account is ours.** A reserve that falls with time, walking and flight, with unmeasured costs.
+- **G4. The physical constants were not read at their sources**: mass, walking speed, the stepping law, turning rates, jump and flight speeds are quoted from reference projects (Q021).
+- **G5. The head does not move** and the eyes are fixed to the body; the antennae are not moved either.
+- **G6. Four supplied behaviours exist as switches**, off by default: hover, a flight limit, a walking urge, a steered jump. A run with one on is not a run of the fly.
+
+## H. The jointed body
+
+The body for research: legs with joints on the project's physics engine (`deviations.md`, section 8). Built 2026-11-15.
+
+- **H1. No brain drives it yet.** There is no harness entry for a leg muscle (A9, Q028). What the unmodified brain does with it is not yet measured.
+- **H2. A leg has 8 hinges where the flybody model's has 11.** The joint at the body has one axis for the model's three, and the model's second hinge between coxa and femur is left out. What a fly's leg has was not checked at a source; from memory there is also a trochanter between coxa and femur.
+- **H3. The axis at the body is hand-set**, upright, with a hand-set range. It is none of the model's three axes, and the same for all three pairs of legs, which in the fly differ.
+- **H4. A muscle is a torque with a top speed.** No dependence on length, no activation delay, no stiffness, no tendon. Strength and top speed are hand-set and the same for all 36 groups.
+- **H5. Six muscle groups to a leg** for a fly's fourteen or so muscles (from memory). The motor neurons' names speak of muscles this body has no place for: rotators, an adductor, a femur reductor, the long tendon muscle, the tarsal muscles.
+- **H6. The joint between tibia and tarsus is held by a spring**; the tarsal segments beyond it by the flybody model's springs. Nothing drives them.
+- **H7. Joint ranges, springs and dampers are the flybody model's numbers.** Whether they were measured or tuned is not known to this project: the article was not read.
+- **H8. Limp, it does not fall.** It rests on a joint's stop and the tip of its abdomen with 74% of its weight on its legs. "The fly stayed up" is not evidence that anything held it.
+- **H9. No adhesion at the feet**, which both published fly bodies have and a fly needs on anything but a level floor.
+- **H10. Everything that is not a leg is one rigid part.** No wings, head, abdomen, proboscis or antennae that move. It does not fly, jump, take off or land, and it does not carry out the walking commands of F1.
+- **H11. Its eyes and mouth are placed by the reduced body's geometry**, not by its own.
+- **H12. Its energy falls with time only**; muscle work costs nothing.
+- **H13. It cannot be tethered.**
+
+## I. The physics engine
+
+Our own, in the core. Compared with MuJoCo on two test bodies (`body-physics.md`, `body-engine-review.md`, `benchmarks.md`).
+
+- **I1. The ground and the joints' stops are springs with hand-set stiffness and damping.** The ground's damping is one number set for a fly's foot and is wrong for anything heavier.
+- **I2. Contact is with a flat floor only, through spheres.** A leg passes through another leg and through the body. The world's things stop the fly as a whole, by the world's rule, and not its legs. No capsules, no contact between bodies.
+- **I3. No air.** No drag and no lift; the flybody article's abstract says its authors needed models of fluid and adhesion forces to get walking and flight (Vaxenburg et al. 2025, abstract).
+- **I4. Sliding friction is taken at the start of the step**, the one force that is. Walking failed at steps of 0.5 and 1 ms in the spike; the engine is used at 0.1 ms.
+- **I5. The integration is of first order.** Freely swinging limbs gain or lose a fifth of their energy in a tenth of a second; held and damped joints are far from that.
+- **I6. The reference is weak where it matters.** At a fly's real tarsal masses MuJoCo's own answer ranges from 6.4 to 13.2 mm/s with its settings; the golden file for that case is accepted to 15% (`body-physics.md`, section 7).
+- **I7. Bit-for-bit repeatability is shown on one machine.**
+
+## J. The world
+
+- **J1. A flat floor in a round arena, with plain shapes.** No walls to climb, ceilings, uneven ground or places a fly would know (plan phase 12).
+- **J2. Nothing has momentum.** A thing travels a set line; a thing that meets a fly pushes it for as long as it keeps coming; a fly moves nothing (`backlog.md`, "Dynamics of pushed objects").
+- **J3. An odour thins with distance only.** No plume, and wind does not carry it.
+- **J4. A fly that touches another tastes nothing of it.** The channel has a pheromone element with nothing behind it (E11).
+- **J5. A surface gives image motion if a scenario marks it as patterned and none if not** (E1). What a thing looks like is a mark, not an appearance.
+- **J6. No sound, temperature or humidity** as things in the world.
+
+## K. Time: the tick between brain and body
+
+- **K1. Brain and body exchange values once a tick, and a tick has been 20 ms.** A sense is held for a tick; an action is a rate over a window. A fly's fastest reflexes are quicker than that (from memory), and with the jointed body a rule that holds the fly standing needs about 2 ms (`deviations.md`, section 8; Q028).
+- **K2. Inside a tick the brain hears nothing new**, so anything that depends on the timing of sensory spikes within 20 ms is lost.
+
+## L. How far the evidence goes
+
+Limits on what the project can claim, as distinct from limits of the fly.
+
+- **L1. Almost every behavioural result is one preset on one connectome**, with 6 to 12 seeds, on one machine (Apple M2 Max).
+- **L2. Flies given only currents are identical whatever their seed**, so those results have no spread and no error bar (B9).
+- **L3. The published model is validated on FlyWire by five experiments** the authors ship, and on MaleCNS against one independent result. One comparison figure came from a reference project's description (Q018).
+- **L4. Agreement with the literature is mostly qualitative**: a direction or an order of who is recruited (feeding stops walking; a loom turns the fly away). No response has been matched to a measured rate, latency or dose.
+- **L5. The controls are a rewired graph, crossed sides and blank input.** A random harness, which the plan names, is not built.
+- **L6. Many statements about the fly are from memory or from abstracts.** `references.md` says how far each article was read; the flybody article was not read beyond its abstract. The literature review after phase 8's first half is where this is to be put right.
+- **L7. Silence is silence for a second.** Longer runs after an input ended were not made in the model validation (`fidelity.md`, section 12).
+- **L8. The bench's expectations are about a mean over a window**, not a time course, a latency or an order of events (`backlog.md`).
+
+## M. Tools that limit what can be seen
+
+Not limits of the fly, but they bound what a person can check by looking.
+
+- **M1. The app draws the reduced fly whatever the body.** The jointed legs cannot be seen.
+- **M2. The app shows one fly's senses and gauges**, and several flies cannot be placed from it.
+- **M3. The bench has no measure of a leg**: joint angles, feet down, load.
+- **M4. The jointed body, the engine, the world and the bench have no Python bindings.**

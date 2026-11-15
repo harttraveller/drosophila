@@ -72,3 +72,4 @@ Two or three sentences that say what is not known.
 | [Q026](Q026-leg-sugar-goes-nowhere.md) | Why does sugar on the legs neither stop the model's fly nor bring its proboscis out? | open | experiment | agent |
 | [Q027](Q027-proboscis-on-looming.md) | Why does the model's fly put its proboscis out when a ball looms? | open | experiment | agent |
 | [Q028](Q028-leg-motor-neurons.md) | Which leg motor neuron moves which joint which way, how hard, and at what tick can the brain hold a leg? | open | both | agent |
+| [Q029](Q029-which-animal-is-the-body.md) | Which animal is the body, and how far is it from the male the connectome is of? | open | literature | agent |

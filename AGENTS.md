@@ -61,6 +61,7 @@ When you learn something about the fly or the model from a source, or find that 
 - Living text is rewritten. Dated records (a reported run in `fidelity.md`, a worklog entry) are not rewritten: they get a dated note.
 - If a correction bears on behaviour and the code is not changed in the same task, a backlog entry says so.
 - Measurements go in `fidelity.md`, observations in `findings.md`, departures from the published model in `deviations.md`.
+- `limitations.md` is the one list of every place the simulated fly is known not to be the fly. Add an entry when a limit is found or built in, and mark an entry lifted when it is; do not delete it.
 - An open research question is a ticket in `meta/agent/questions/` (see its `README.md`): one file with the question, the hypotheses, what was tried, the next step and the places to update when it is answered. A question lives in its ticket and nowhere else; other documents refer to it by number. Look for a ticket before starting research, and open one for anything left unknown.
 
 ## Checks
