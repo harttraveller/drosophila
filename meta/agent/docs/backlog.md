@@ -197,7 +197,6 @@ From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
   Looking back over kept ticks is the piece of this that exists.
 - **Experiment**: the arm editor and the expectation editor (the form that writes an experiment file), the results of a screen, export, past runs of one experiment side by side.
 - **History**: the detail of one run, and opening an old run in place of the latest.
-- **The fly's mesh**, decimated from the flybody meshes with a notice (`plan.md`, phase 6).
 - **A film as binary.** A film of a long run is large as JSON: 300 frames are a few hundred kilobytes, an hour would not be workable.
 - **A second fly in a film's view.** A film holds every fly; the view draws the first.
 - **A self-test in the checks.** `DROSOPHILA_SELFTEST=1` opens a real window, so it is run by hand and not by `uv run check`. The same goes for driving Simulate with real clicks in a headless browser, which was done by a script that is not in the repository.
@@ -219,7 +218,12 @@ From building its first version (2026-11-15; `plan.md`, phase 8). None of it blo
 
 From building it (2026-11-15; `plan.md`, phase 8, step 2; `deviations.md`, section 8).
 
-- **The app draws the reduced fly whatever body a scenario has.** A film and a snapshot carry the root's pose and not the joints. To see the legs, both need the bodies' poses (the engine has them: `Engine::body`), and the view a jointed fly to draw.
+- **Drawn since 2026-11-15** (`app-design.md`, section 8, "The fly as it is drawn"). What is left of it:
+  - The reduced body is drawn standing and its legs do not move. To show its gait stand-in stepping, the core would have to say where that body's legs are (its feet are fixed points of its frame today), so that the page does not make up a pose.
+  - The wings have two places (folded, spread) and are not drawn beating; the head, antennae, abdomen and halteres are fixed to the root.
+  - A film of a fly with jointed legs carries 343 numbers a tick as text: a minute is about 10 MB. See "A film as binary" under the app.
+  - The jointed body's muscles are a stand-in with no switch. `Muscles` can be set in code (a strength of nothing is off); a scenario and the app cannot say it.
+  - The page's first figure is 0.9 MB of JSON, sent once. Fine on one machine; a binary form if it is ever sent further.
 - **A tether is not supported**: a fly held in place is put back each tick with its legs hanging. It needs the root held by the engine.
 - **Adhesion at the feet**, which a fly walking on anything but a level floor needs, and which both published bodies have.
 - **The bench has no measure of a leg**: joint angles, which feet are down, the load on each. An experiment on stepping needs them as measures and traces.

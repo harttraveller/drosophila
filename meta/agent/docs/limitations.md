@@ -182,7 +182,9 @@ Limits on what the project can claim, as distinct from limits of the fly.
 
 Not limits of the fly, but they bound what a person can check by looking.
 
-- **M1. The app draws the reduced fly whatever the body.** The jointed legs cannot be seen.
+- **M1. The app draws the reduced fly whatever the body.** The jointed legs cannot be seen. **Lifted 2026-11-15**: every view draws the core's figure, and a fly with jointed legs is drawn where the core says each of its parts is (`app-design.md`, section 8).
 - **M2. The app shows one fly's senses and gauges**, and several flies cannot be placed from it.
 - **M3. The bench has no measure of a leg**: joint angles, feet down, load.
 - **M4. The jointed body, the engine, the world and the bench have no Python bindings.**
+- **M5. A fly with the reduced body is drawn standing, with legs that do not move**, and the stepping of its gait stand-in is not shown. The drawn fly is the flybody model's size (about 3 mm), whichever body it has (A2).
+- **M6. The drawn proboscis and wings are pictures of two numbers**, how far out and whether in the air, using joints of the flybody model that neither body has. The drawn tip of the proboscis is not the point the core tastes with (H11).
