@@ -1,0 +1,47 @@
+{
+  "about": "The test fly of the physics comparison (plan phase 8, step 1). Units: millimetres, milligrams, seconds, radians. Force is then in mg mm/s^2 (1e-9 N) and torque in mg mm^2/s^2. Read PROTOCOL.md with this file.",
+  "gravity": [0.0, 0.0, -9810.0],
+  "body": {
+    "mass": 0.9,
+    "semi_axes": [1.25, 0.45, 0.4],
+    "inertia_diagonal": [0.06525, 0.31005, 0.31770],
+    "belly_spheres": [
+      {"at": [0.0, 0.0, 0.0], "radius": 0.4},
+      {"at": [0.8, 0.0, 0.0], "radius": 0.35},
+      {"at": [-0.8, 0.0, 0.0], "radius": 0.35}
+    ]
+  },
+  "legs": [
+    {"name": "LF", "hip": [0.45, 0.30, -0.15], "azimuth": 0.8727, "side": 1},
+    {"name": "LM", "hip": [0.0, 0.35, -0.15], "azimuth": 1.5708, "side": 1},
+    {"name": "LH", "hip": [-0.45, 0.30, -0.15], "azimuth": 2.2689, "side": 1},
+    {"name": "RF", "hip": [0.45, -0.30, -0.15], "azimuth": -0.8727, "side": -1},
+    {"name": "RM", "hip": [0.0, -0.35, -0.15], "azimuth": -1.5708, "side": -1},
+    {"name": "RH", "hip": [-0.45, -0.30, -0.15], "azimuth": -2.2689, "side": -1}
+  ],
+  "segments": {
+    "radius": 0.04,
+    "coxa": {"length": 0.3, "mass": 0.004},
+    "femur": {"length": 0.7, "mass": 0.006},
+    "tibia": {"length": 1.1, "mass": 0.004}
+  },
+  "foot": {"radius": 0.03, "friction": 1.0},
+  "joints": {
+    "protract": {"low": -0.8, "high": 0.8, "stand": 0.0},
+    "lift": {"low": -0.5, "high": 1.4, "stand": 0.5},
+    "flex": {"low": 0.2, "high": 2.6, "stand": 1.7}
+  },
+  "servo": {"kp": 60000.0, "kd": 100.0, "torque_limit": 20000.0},
+  "start": {"drop": 0.05},
+  "gait": {
+    "frequency": 10.0,
+    "stance_fraction": 0.6,
+    "offsets": {"LF": 0.0, "RM": 0.0, "LH": 0.0, "RF": 0.5, "LM": 0.5, "RH": 0.5},
+    "protract_amplitude": 0.35,
+    "lift_amplitude": 0.25,
+    "starts_at": 0.5,
+    "ramp": 0.2
+  },
+  "steps": [0.001, 0.0005, 0.0002, 0.0001],
+  "tests": {"stand_seconds": 2.0, "step_seconds": 4.0}
+}

@@ -1,0 +1,19 @@
+# Throwaway: the Rapier arm of the physics comparison (plan phase 8, step 1).
+# See ../PROTOCOL.md and ../spec.json. Reproduce everything with:
+#     cargo run --release
+[package]
+name = "spike-articulated-rapier"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# The repository root is a Cargo workspace that excludes scripts/; keep this crate standalone.
+[workspace]
+
+[dependencies]
+# `enhanced-determinism` always on; never `simd8`, never `parallel` (single thread).
+rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"] }
+serde_json = "1"
+
+[profile.release]
+debug = false

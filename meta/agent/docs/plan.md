@@ -237,7 +237,7 @@ Sizes are relative effort, not time.
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend, the Experiment screen with playback and Simulate's World view are built; the Brain views and the editors are not (`app-design.md`, section 8) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | put off by the user on 2026-11-14 until the project is stable and well tested; later phases do not wait for it |
-| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
+| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | started 2026-11-14: three candidates for the physics measured (`body-physics.md`); the choice is with the user |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
 | 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | the tooling built 2026-11-14 (`bench.md`); four experiments; the library itself waits for the literature campaign |
@@ -700,6 +700,12 @@ Put off, with the user, on 2026-11-14. Nothing is released until the project is 
 
 Exploratory, and expected to fail at first. The aim is a body with the fine motor control a real fly has, as a second implementation of the body interface, so that there is something to refine.
 
+Decided with the user on 2026-11-14:
+
+- **Both bodies stay, and the app is to offer both.** The reduced body takes commands such as "walk forwards" and is what a robot or a drone is driven through; the articulated body is driven muscle by muscle and is for research on the nervous system. Neither replaces the other.
+- **The order.** First the steps that are tooling (1 to 3 below: the physics, the leg at the grain of the motor pools, the unmodified brain's baseline). Then a review of the literature, at least one. Then step 4, the changes to the brain, which the review feeds. That the first part will not look like progress is accepted.
+- **The physics is chosen by building the candidates and measuring them**, not by argument.
+
 Starting facts:
 
 - MaleCNS has 381 leg motor neurons whose types are muscle names, and 67 wing motor neurons. Those are the fly's actual degrees of control, and far fewer than "every joint".
@@ -708,7 +714,7 @@ Starting facts:
 
 Work, in rough order:
 
-1. Choose the physics. Phase 0 measured Rapier's articulated joints: stable at fly scale in millimetre units, but too slow for more than a few flies. Start with Rapier for a single fly, since it is already in the world, and measure MuJoCo with the flybody or NeuroMechFly model before committing to either.
+1. Choose the physics. **Measured on 2026-11-14 (`body-physics.md`):** a solver of our own, Rapier and MuJoCo on one test fly. Ours and MuJoCo cost the same for a tick and agree; Rapier is 13 to 60 times slower. Recommended: our own in the core, checked against MuJoCo as the kernel is against Brian2. Not yet decided. What was written before the measurement: Phase 0 measured Rapier's articulated joints: stable at fly scale in millimetre units, but too slow for more than a few flies. Start with Rapier for a single fly, since it is already in the world, and measure MuJoCo with the flybody or NeuroMechFly model before committing to either.
 2. A leg model at the grain of the motor pools: six muscle groups per leg, joint angles, load and contact fed back through the proprioceptive and touch units.
 3. Read the motor units directly and record what the unmodified model does. This is the baseline to improve on.
 4. Then iterate on the brain side, each change declared: graded transmission for cord interneurons, a rhythm source, calibrated feedback gains. Compare each against the gait the reduced body produces and against real stepping data.

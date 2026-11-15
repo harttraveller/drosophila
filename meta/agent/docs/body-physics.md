@@ -1,0 +1,99 @@
+# The physics for the articulated body: three candidates measured
+
+2026-11-14. Plan phase 8, step 1. The user asked for the candidates to be built and measured before one is chosen. This page has the measurement and a recommendation. **The choice is the user's and has not been made.**
+
+## Contents
+
+1. What was measured
+2. Results
+3. What each would mean for the project
+4. Recommendation
+5. What this does not tell us
+6. How to run it again
+
+## 1. What was measured
+
+One test fly, built three times from one description (`scripts/spike-articulated/spec.json`, `PROTOCOL.md`): a rigid body of 0.9 mg with six legs of three segments, 18 hinges, 24 degrees of freedom, in millimetres, milligrams and seconds. Each joint has a position servo. The fly is far simpler than a fly; it is light where a fly is light (a tibia of 0.004 mg on a body of 0.9 mg), which is what makes the problem hard for a solver.
+
+Each engine ran the same tests at steps of 1, 0.5, 0.2 and 0.1 ms: stand for 2 s; walk for 3.5 s with a scripted tripod gait at 10 Hz; time a step; repeat a run and compare every bit.
+
+| Candidate | What it is | Built by |
+|---|---|---|
+| Our own | Featherstone's articulated-body algorithm in plain Rust, about 500 lines, no dependency. The ground is a spring and damper with a grip that does not creep. The servo is taken at the end of the step, so that it is stable | this session |
+| Rapier 0.36.1 | The Rust physics library measured in phase 0. Its reduced-coordinate multibody joints | a sub-agent, checked by rerunning one setting |
+| MuJoCo 4.0.1 | The C++ engine the published fly bodies (flybody, NeuroMechFly) are built on. Run from Python for this measurement | a sub-agent, checked by rerunning its quick mode |
+
+The gait is a crude one and no result here is about the fly. With no slip the middle legs would carry the body at 15.0 mm/s and the front and hind legs at 11.5, so the legs disagree and about half a millimetre of slip in each stance is built in.
+
+## 2. Results
+
+Apple M2 Max, one thread. "At rest" means the standing fly's kinetic energy falls to nothing.
+
+| | Our own | Rapier | MuJoCo |
+|---|---|---|---|
+| Longest step at which it stands at rest and walks straight | 0.2 ms (at 0.5 ms it stands 0.11 mm low and walks a third slower; at 1 ms it is on its belly) | 0.5 ms with its usual settings (at 1 ms it does not come to rest and veers) | 1 ms |
+| Time for one step of one fly, microseconds | 3.7 to 3.9 | 221 to 231 (67 with one solver iteration, which also passes) | 15.8 to 17.6 in the engine; under 1 more from Python |
+| Time for 20 ms of body at that longest step, milliseconds | 0.37 (100 steps) | 9.0 (40 steps), or 2.7 with one iteration | 0.35 (20 steps) |
+| The same for 100 flies | 100 times as much, on one thread | 100 times as much | 100 times as much, as separate flies; 3.7 times more again if they share one model |
+| Walking speed where it walks well, mm/s | 12.2 to 13.0 | 13.4 to 13.6 | 13.2 to 13.5 (12.3 to 12.5 with its other friction cone) |
+| Slip per stance, mm | 0.58 to 0.70 | 0.51 to 0.54 | 0.50 to 0.52 |
+| Standing height, mm (0.870 with rigid servos) | 0.837 to 0.854 | 0.860 | 0.836 |
+| Repeats bit for bit, same machine, across processes | yes | yes | yes |
+| Numbers | 64-bit | 32-bit (a 64-bit build exists and was not measured) | 64-bit |
+| The servo's torque limit | kept | not kept: the only stable servo cannot be limited (the torque asked for stayed under it in these tests) | kept, but a servo at its limit is integrated explicitly and can throw a light segment |
+| What it took to make it work | The ground's stiffness set from the step length | Contact stiffness 100 times its default; multibody joints; two other defaults | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default |
+
+For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick (`benchmarks.md`). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%.
+
+**The three agree.** Walking speed is within 10% across them and standing height within 0.03 mm. The differences are of the size that MuJoCo's own choice of friction model makes (13.5 against 12.4 mm/s). The standing heights differ because how much of the weight the feet's grip carries is not determined by the statics; with its no-slip pass on, MuJoCo stands at 0.848 to 0.857, like the other two. (That reading is an inference.)
+
+**A fly body in full detail is much dearer.** The flybody model (67 bodies, 108 degrees of freedom, 78 actuators) takes 77 to 98 microseconds a step in MuJoCo at its own 0.1 ms step: 15 to 20 ms for a 20 ms tick, about real time by itself.
+
+## 3. What each would mean for the project
+
+**Rapier is the weakest here.** It is 13 to 60 times slower than the others for the same fly, in single precision, cannot limit a servo's torque stably, hides numbers that have stopped being finite, and its heading was touchy to one setting. Phase 0 reached the same view on cost. Nothing in this measurement speaks for it.
+
+**MuJoCo is the best solver.** It takes the longest step, holds the fly quietest, and brings what a fly body needs later: muscles and tendons as actuators, adhesion, and the two published fly bodies ready to load. A thing can be put into a running simulation and taken out (the model is compiled again in about 0.6 ms, with the state kept). Against it:
+
+- It is a C++ library. The core would link it, the Python wheels and the app would carry it, and "the core is plain Rust" would end.
+- There is no official Rust binding. The maintained third-party one (`mujoco-rs`) binds 3.17, not 4.0. No binding was built or run here.
+- The result rests on the `discrete` integrator, two months old. With the older ones the step limit is about 0.25 ms, no better than ours.
+- Whether it repeats bit for bit across machines was not tested, and a run with a thing added differs from one without it by rounding.
+
+**Our own is the cheapest per step, the simplest to build and ship, and entirely the project's.** It costs the same as MuJoCo for a tick, since it needs five times as many steps and each is a fifth of the price. Against it:
+
+- The ground's softness depends on the step length, so results change with the step (12.2 mm/s at 0.2 ms, 13.0 at 0.1 ms). A fixed, physical stiffness with a step of 0.1 ms would remove that, at twice the cost.
+- It solves no constraint. Joint limits, a foot's adhesion, things to bump into and other flies would each be written by hand, and each is a place to be wrong.
+- Its sines and cosines come from the machine's library. For the same bits on another machine it needs the exact functions the kernel already has for the exponential.
+- It has been checked against two other engines on one fly and one gait, and nothing more.
+
+## 4. Recommendation
+
+**Our own solver in the core, with MuJoCo as the reference it is checked against and not something the core links.** This is the arrangement the kernel already has: written in Rust, and proven against Brian2 through golden files that a Python tool regenerates. Here a tool would run the same body and the same commands in MuJoCo and store what it did, and the core's tests would compare.
+
+Why:
+
+- The cost is the same, and neither is a cost that matters beside the brain.
+- It keeps the core plain Rust, the builds simple and the replay exact, all of which the project has paid for elsewhere.
+- The search over many flies wants bodies that cost little and need no shared library.
+- The agreement measured here says a solver of this kind is not far wrong. The reference keeps it honest as the body grows.
+
+What would change this: if the body the research needs turns out to be the full flybody model with its tendons and its 108 degrees of freedom, MuJoCo behind the same body interface is the way, and nothing in the recommendation closes that door. It would be a second articulated body, not a replacement.
+
+## 5. What this does not tell us
+
+- Nothing about muscles. Every candidate drove its joints with a position servo. A muscle is a force that depends on activation, length and speed, and may be harder on a solver.
+- Nothing about a brain driving the body. A scripted gait never saturates a servo; a brain might.
+- Nothing about flight, about things to bump into, or about a second fly.
+- One machine. No Linux, no x86.
+- The Rapier and MuJoCo arms were built by sub-agents and checked by rerunning one configuration of each, not line by line.
+
+## 6. How to run it again
+
+From `scripts/spike-articulated/`:
+
+- Ours: `cargo run --release --manifest-path own/Cargo.toml` (under a minute).
+- Rapier: `cargo run --release --manifest-path rapier/Cargo.toml` (about 15 minutes).
+- MuJoCo: in `mujoco/`, `uv run --no-project --with mujoco --with numpy python -I run.py` (about 37 minutes; `--quick` for a few).
+
+Each writes `results/<engine>.json`, which also holds the variants each arm tried and every setting it changed.

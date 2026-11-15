@@ -197,3 +197,15 @@ The bare brain is fast because little of it is active. A world run is slow becau
 | 100 | 35 | 7.7 | 3.8 |
 
 Fly-seconds per wall second.
+
+## The physics for an articulated body (2026-11-14)
+
+Three engines on one 24-degree-of-freedom test fly, one thread, Apple M2 Max. The whole measurement and what it means are in `body-physics.md`.
+
+| Engine | Microseconds a step, one fly | Longest step that works | Milliseconds for a 20 ms tick |
+|---|---|---|---|
+| Our own, plain Rust | 3.7 to 3.9 | 0.2 ms | 0.37 |
+| MuJoCo 4.0.1 | 15.8 to 17.6 | 1 ms | 0.35 |
+| Rapier 0.36.1 | 221 to 231 (67 with one iteration) | 0.5 ms | 9.0 (2.7) |
+
+The flybody model in MuJoCo (108 degrees of freedom): 77 to 98 microseconds a step at 0.1 ms, 15 to 20 ms for a tick.

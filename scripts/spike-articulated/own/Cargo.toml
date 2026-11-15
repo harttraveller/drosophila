@@ -1,0 +1,15 @@
+# Throwaway spike: a solver of our own for the articulated fly. See ../PROTOCOL.md.
+[package]
+name = "spike-own"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# The repository root is a Cargo workspace that excludes scripts/; keep this crate standalone.
+[workspace]
+
+[dependencies]
+serde_json = "1"
+
+[profile.release]
+debug = false

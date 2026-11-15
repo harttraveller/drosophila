@@ -1,0 +1,2053 @@
+{
+ "engine": "MuJoCo 4.0.1 (Python package mujoco 4.0.1 from PyPI, numpy 2.5.4, Python 3.13.1; Apple M2 Max, arm64 Darwin 25.5.0)",
+ "how": "MuJoCo through its Python package, one MjModel compiled from MJCF that run.py generates from spec.json, in the spec's units (mm, mg, s; gravity -9810). Joint model: reduced (generalized) coordinates, a free joint and 18 hinges, 24 DoF, each body with an explicit <inertial> (inertiafromgeom=false), armature 0, joint damping 0, joint ranges from the spec. Integrator: discrete (new in MuJoCo 3.13.0; the default is Euler): the contact solve and the implicit update are one operation in the metric M + h*D + h^2*K, so both the kp and the kd term of the servo are implicit and the contact solver sees them. Servo: one <position> actuator per joint, kp and kv = kd from the spec, forcerange +-torque_limit; the target of time k*dt is written to ctrl before step k. Contacts: MuJoCo's soft convex contact, Newton solver (100 iterations at most, tolerance 1e-8), pyramidal friction cone, condim 3 (sliding friction only), impratio 1, no noslip pass, friction 1.0 on feet, belly and ground. Only the six foot spheres and three belly spheres collide (contype 1, conaffinity 0) and only with the ground plane (contype 0, conaffinity 1); the leg capsules and the body ellipsoid are for looking at and collide with nothing. Overridden from MuJoCo's defaults: integrator discrete; contact (and joint-limit) solref time constant 0.0002 s instead of 0.02 s. Everything else is the default; see settings and notes.",
+ "settings": {
+  "integrator": "discrete",
+  "solver": "Newton",
+  "iterations": 100,
+  "tolerance": 1e-08,
+  "cone": "pyramidal",
+  "impratio": 1.0,
+  "noslip_iterations": 0,
+  "solref": [
+   0.0002,
+   1.0
+  ],
+  "solimp": [
+   0.9,
+   0.95,
+   0.001,
+   0.5,
+   2.0
+  ],
+  "servo": "actuator"
+ },
+ "runs": [
+  {
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8362016880713333,
+    "height_sd": 2.7694913892504775e-07,
+    "tilt_max": 5.3804645190719585e-05,
+    "joint_error_max": 0.027287338213919488,
+    "drift": 0.002399485902380536,
+    "kinetic_end": 6.052521272532278e-19,
+    "extra": {
+     "foot_sink_mean": 0.0006992524809846315,
+     "joint_error_max_at": "RM lift",
+     "height_first_touch_to_end_min": 0.8362015465096936,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true,
+     "contacts_at_end": 6
+    }
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.63034690040259,
+    "sideways": -1.8595254575514826,
+    "speed": 13.512874439288561,
+    "height_sd": 0.01888057345459962,
+    "tilt_max": 0.04938085061126438,
+    "slip_per_stance": 0.43345758683013597,
+    "heading_change": 0.003969826638438979,
+    "extra": {
+     "stances_detected": 236,
+     "stances_commanded": 198.0,
+     "slide_total_all_feet": 102.2959904919121,
+     "feet_down_mean": 3.9378976067858225,
+     "height_mean": 0.8129834458293881,
+     "height_min": 0.768221989747584,
+     "joint_error_max": 0.07942719756392658,
+     "joint_limit_reached": false,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true
+    }
+   },
+   "speed": {
+    "us_per_step_1": 18.31565625,
+    "us_per_step_per_fly_10": 18.1578021,
+    "us_per_step_per_fly_100": 17.509199895,
+    "extra": {
+     "engine_only_rollout_1": 17.56025,
+     "engine_only_rollout_10": 17.690209375000002,
+     "one_model_10": 20.00335415,
+     "one_model_10_lowest_body_at_end": 0.810269638389379,
+     "engine_only_rollout_100": 17.540468335,
+     "one_model_100": 65.6390908325,
+     "one_model_100_lowest_body_at_end": 0.810269638389379
+    }
+   },
+   "repeat": {
+    "same_process": true,
+    "other_process": true,
+    "extra": {
+     "sha256_of_qpos_and_qvel_bytes": "07ecf2df9e1848f38d093bd591d5eb15a1e72af136893c06c7241bba673a3121",
+     "other_process_sha256": "07ecf2df9e1848f38d093bd591d5eb15a1e72af136893c06c7241bba673a3121",
+     "rollout_gives_the_same_bits": true,
+     "the_measured_step_test_gives_the_same_bits": true
+    }
+   }
+  },
+  {
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.836521013984821,
+    "height_sd": 1.474079806130019e-07,
+    "tilt_max": 2.843850990691063e-05,
+    "joint_error_max": 0.027236464423705642,
+    "drift": 0.0019982460001089436,
+    "kinetic_end": 4.727550790993452e-20,
+    "extra": {
+     "foot_sink_mean": 0.00037986771840596914,
+     "joint_error_max_at": "RM lift",
+     "height_first_touch_to_end_min": 0.8365209416431948,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true,
+     "contacts_at_end": 6
+    }
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.71989049926844,
+    "sideways": -0.8644596800295629,
+    "speed": 13.237487383013898,
+    "height_sd": 0.017067464450178926,
+    "tilt_max": 0.03907336919427963,
+    "slip_per_stance": 0.5042972218077676,
+    "heading_change": -0.013813526323705555,
+    "extra": {
+     "stances_detected": 204,
+     "stances_commanded": 198.0,
+     "slide_total_all_feet": 102.8766332487846,
+     "feet_down_mean": 3.951219512195122,
+     "height_mean": 0.8165800666749379,
+     "height_min": 0.7851854792922696,
+     "joint_error_max": 0.0809586264442107,
+     "joint_limit_reached": false,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true
+    }
+   },
+   "speed": {
+    "us_per_step_1": 17.688807375,
+    "us_per_step_per_fly_10": 17.371122399999997,
+    "us_per_step_per_fly_100": 17.53744989625,
+    "extra": {
+     "engine_only_rollout_1": 16.88213025,
+     "engine_only_rollout_10": 16.889535425,
+     "one_model_10": 19.2988265625,
+     "one_model_10_lowest_body_at_end": 0.8130158240057954,
+     "engine_only_rollout_100": 16.9249309375,
+     "one_model_100": 63.22032224,
+     "one_model_100_lowest_body_at_end": 0.8130158240057954
+    }
+   },
+   "repeat": {
+    "same_process": true,
+    "other_process": true,
+    "extra": {
+     "sha256_of_qpos_and_qvel_bytes": "abc3b853856755d32477f259a493c223660a839bdbe5bc1ef9387c242642db5c",
+     "other_process_sha256": "abc3b853856755d32477f259a493c223660a839bdbe5bc1ef9387c242642db5c",
+     "rollout_gives_the_same_bits": true,
+     "the_measured_step_test_gives_the_same_bits": true
+    }
+   }
+  },
+  {
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8367620309905899,
+    "height_sd": 4.881451120177422e-07,
+    "tilt_max": 1.1530312093664717e-05,
+    "joint_error_max": 0.027180100680310626,
+    "drift": 0.0016697287740788983,
+    "kinetic_end": 2.6722284547128007e-18,
+    "extra": {
+     "foot_sink_mean": 0.00013904225184276087,
+     "joint_error_max_at": "RM lift",
+     "height_first_touch_to_end_min": 0.8367617738068039,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true,
+     "contacts_at_end": 6
+    }
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.563306569037024,
+    "sideways": -0.584345324845184,
+    "speed": 13.486754645901453,
+    "height_sd": 0.01818716721933831,
+    "tilt_max": 0.03584693985022866,
+    "slip_per_stance": 0.5072074220296633,
+    "heading_change": 0.0009283305355191769,
+    "extra": {
+     "stances_detected": 204,
+     "stances_commanded": 198.0,
+     "slide_total_all_feet": 103.4703140940513,
+     "feet_down_mean": 3.9740621780498153,
+     "height_mean": 0.8158572537276311,
+     "height_min": 0.7915052267573193,
+     "joint_error_max": 0.07960272038777727,
+     "joint_limit_reached": false,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true
+    }
+   },
+   "speed": {
+    "us_per_step_1": 16.85921875,
+    "us_per_step_per_fly_10": 16.518487915,
+    "us_per_step_per_fly_100": 16.4074585625,
+    "extra": {
+     "engine_only_rollout_1": 15.85288335,
+     "engine_only_rollout_10": 15.985067080000002,
+     "one_model_10": 18.616637915000002,
+     "one_model_10_lowest_body_at_end": 0.8194612121783098,
+     "engine_only_rollout_100": 16.336882292,
+     "one_model_100": 63.178155374999996,
+     "one_model_100_lowest_body_at_end": 0.8194612121783097
+    }
+   },
+   "repeat": {
+    "same_process": true,
+    "other_process": true,
+    "extra": {
+     "sha256_of_qpos_and_qvel_bytes": "9ac421597c7fcac1644fa15d99cfd8c5098d4bd7c88929eb66230405d0425e63",
+     "other_process_sha256": "9ac421597c7fcac1644fa15d99cfd8c5098d4bd7c88929eb66230405d0425e63",
+     "rollout_gives_the_same_bits": true,
+     "the_measured_step_test_gives_the_same_bits": true
+    }
+   }
+  },
+  {
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8366836812040467,
+    "height_sd": 1.0349142372804946e-10,
+    "tilt_max": 1.2308756023025243e-05,
+    "joint_error_max": 0.02719396196753321,
+    "drift": 0.0011386049400748195,
+    "kinetic_end": 9.90807167482231e-27,
+    "extra": {
+     "foot_sink_mean": 0.0002171336191885316,
+     "joint_error_max_at": "RM lift",
+     "height_first_touch_to_end_min": 0.8366836811666954,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true,
+     "contacts_at_end": 6
+    }
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.4005444999761,
+    "sideways": -0.5222572315683566,
+    "speed": 13.444033307017174,
+    "height_sd": 0.018884086088243074,
+    "tilt_max": 0.03675551393097591,
+    "slip_per_stance": 0.5203228261264309,
+    "heading_change": -0.0023437598675776486,
+    "extra": {
+     "stances_detected": 204,
+     "stances_commanded": 198.0,
+     "slide_total_all_feet": 106.1458565297919,
+     "feet_down_mean": 4.000454531680858,
+     "height_mean": 0.8136877918234487,
+     "height_min": 0.7898079484498338,
+     "joint_error_max": 0.07991161811437997,
+     "joint_limit_reached": false,
+     "servo_saturated_fraction": 0.0,
+     "only_feet_and_belly_touch_ground": true
+    }
+   },
+   "speed": {
+    "us_per_step_1": 16.6742354,
+    "us_per_step_per_fly_10": 16.553127394999997,
+    "us_per_step_per_fly_100": 16.8171735625,
+    "extra": {
+     "engine_only_rollout_1": 15.827686475,
+     "engine_only_rollout_10": 15.8305169775,
+     "one_model_10": 18.6119490625,
+     "one_model_10_lowest_body_at_end": 0.8193398815846111,
+     "engine_only_rollout_100": 15.838834219,
+     "one_model_100": 59.64106360425,
+     "one_model_100_lowest_body_at_end": 0.8193398815846109
+    }
+   },
+   "repeat": {
+    "same_process": true,
+    "other_process": true,
+    "extra": {
+     "sha256_of_qpos_and_qvel_bytes": "20be2a867bf5f60ff2cfa5585a0f07d4a8da2d8953da98b3386afc106a508f9d",
+     "other_process_sha256": "20be2a867bf5f60ff2cfa5585a0f07d4a8da2d8953da98b3386afc106a508f9d",
+     "rollout_gives_the_same_bits": true,
+     "the_measured_step_test_gives_the_same_bits": true
+    }
+   }
+  }
+ ],
+ "notes": [
+  "By the protocol's criteria: dt 0.001: stand passes, step passes; dt 0.0005: stand passes, step passes; dt 0.0002: stand passes, step passes; dt 0.0001: stand passes, step passes. A failure's reason is in its 'why'.",
+  "The integrator decides everything here. The main runs use 'discrete', which MuJoCo added in 3.13.0 (8 September 2026, two months before this measurement). With implicitfast, the integrator MuJoCo's documentation recommends in general, and the contact time constant at the 2*dt it requires: dt 0.001: stand fails, step fails; dt 0.0005: stand passes, step passes; dt 0.0002: stand passes, step passes; dt 0.0001: stand passes, step passes. Not failing by the criteria but shaking, not standing: dt 0.0005 (tilt up to 0.097 rad, drift 0.77 mm, kinetic energy at the end 388 mg mm^2/s^2, heading change in the walk 0.85 rad). Euler, RK4 and the servo applied as an explicit torque fail at more step lengths still (variants).",
+  "Why implicitfast fails at the long steps (run, in standing_linear_stability): one step linearised at the standing equilibrium (mjd_transitionFD) has spectral radius 1.120 at dt 0.001, 1.067 at dt 0.0005, 1.048 at dt 0.0004, 1.018 at dt 0.0003; it is 1.000 (only the neutral modes of sliding and turning on the plane) at dt 0.00025, 0.0002, 0.0001. So under implicitfast standing is unstable above about 0.25 to 0.3 ms whatever the start; the 0.05 mm drop is not the cause. The growing mode is a slow one that the step resolves well: dt 0.001: pitch at 487 rad/s; dt 0.0005: z (heave) at 552 rad/s; dt 0.0004: z (heave) at 664 rad/s; dt 0.0003: z (heave) at 844 rad/s (the body bouncing or rocking on the leg servos). Under discrete the radius is 1.000 at dt 0.001, 1.000 at dt 0.0005, 1.000 at dt 0.0004, 1.000 at dt 0.0003, 1.000 at dt 0.00025, 1.000 at dt 0.0002, 1.000 at dt 0.0001.",
+  "The cause, partly inferred. MuJoCo's documentation gives the update of Euler, implicit and implicitfast as v+ = v + h*(M + h*D)^-1 * M * a(v), where a(v) already holds the contact forces that the solver found with the plain inertia M; of discrete it says that the constraint forces are computed against the same effective inertia that performs the update, and its changelog says the discrete integrator's treatment of actuator gains resolves 'the stiff-servo timestep limitation'. Here kd = 100 acts on leg segments whose inertia about their joints is of the order 1e-3 mg mm^2, so h*kd is 10 to 100 times that inertia and under implicitfast the legs answer the contact force far more slowly than the contact solver assumed. That this is what destabilises the fly is my inference; the evidence is the linearisation with kd scaled (diagnosis only, it changes the fly): with kd times 3 the radius under implicitfast is 1.088 at dt 0.001, 1.059 at dt 0.0005, 1.049 at dt 0.0004, 1.037 at dt 0.0003, 1.028 at dt 0.00025, 1.017 at dt 0.0002, 1.000 at dt 0.0001; with kd = 0 it is 11.115 at dt 0.001, 1.000 at dt 0.0005, 1.000 at dt 0.0004, 1.000 at dt 0.0003, 1.000 at dt 0.00025, 1.000 at dt 0.0002, 1.000 at dt 0.0001.",
+  "Scale. MuJoCo's defaults that carry units are for metres, kilograms, seconds. (1) solref's time constant, default 0.02 s, is far too soft for a fly: with it, dt 0.001: stand height 0.602, kinetic 8.7e-26; step 2.93 mm/s, slip 2.24; dt 0.0005: stand height 0.476, kinetic 1.9e-22; step fails; dt 0.0002: stand fails; step fails; dt 0.0001: stand fails; step fails. It is set to 0.0002 s at every step length, the value flybody uses. Under discrete a contact too stiff for the step (time constant below dt) is replaced by MuJoCo (its refsafe flag, on by default) with the stiffest contact without rebound that the step can resolve, so at dt 0.001 and 0.0005 the contact is that one and at 0.0002 and 0.0001 it is as written. (The other integrators raise the time constant to 2*dt instead.) (2) solimp's width, default 0.001, is a length (here 1 micrometre); left at the default, so the impedance is at its upper value 0.95 for any penetration beyond that. (3) The torsional and rolling friction defaults (0.005, 0.0001) are lengths; unused with condim 3. (4) armature, margin and gap are 0 by default. (5) The solver tolerance is relative, no units. (6) MuJoCo refuses a moving body whose mass or inertia is below mjMINVAL = 1e-15: in mm, mg the smallest inertia here is 3.2e-06 and is accepted; the same tibia in kg, m units (3.2e-18, 4.0e-16 kg m^2) is refused ('Error: mass and inertia of moving bodies must be larger than mjMINVAL'). So SI units cannot be used for a fly in MuJoCo; mm, mg, s (or flybody's cm, g, s) must be.",
+  "MuJoCo's contact is soft and its softness is relative to the inertia seen at the contact, so the light feet (a 0.004 mg tibia under a 0.9 mg body) sink more than the time constant suggests. Standing, the feet are 0.70 micrometres at dt 0.001, 0.38 micrometres at dt 0.0005, 0.14 micrometres at dt 0.0002, 0.22 micrometres at dt 0.0001 into the ground. With implicitfast and a time constant of 0.002 s (variant) they are 42 micrometres at dt 0.0002, 42 micrometres at dt 0.0001 in; the foot's radius is 30 micrometres.",
+  "Standing height is 0.8362 mm at dt 0.001, 0.8365 mm at dt 0.0005, 0.8368 mm at dt 0.0002, 0.8367 mm at dt 0.0001, not 0.870: the servo has no integral term and holds the body's weight with a steady error of 0.0272 rad at the worst joint (RM lift), which is a torque of 1632 mg mm^2/s^2 over kp. That is the fly's servo, not the engine; every engine should show it.",
+  "Standing is not perfectly still in one respect: the centre creeps 2.4 micrometres at dt 0.001, 2.0 micrometres at dt 0.0005, 1.7 micrometres at dt 0.0002, 1.1 micrometres at dt 0.0001 over the 2 s and the body tilts 5.4e-05 rad, 2.8e-05 rad, 1.2e-05 rad, 1.2e-05 rad. With the elliptic friction cone (variant) the creep is 1.3e-04, 1.3e-04, 1.4e-04, 1.4e-04 micrometres and the tilt 1.3e-07, 1.2e-07, 1.2e-07, 1.2e-07 rad, so this comes with the pyramidal cone's approximation of friction; I did not look further.",
+  "Walking speed: 13.51 mm/s at dt 0.001, 13.24 mm/s at dt 0.0005, 13.49 mm/s at dt 0.0002, 13.44 mm/s at dt 0.0001. The stance stroke is 0.900 mm for a middle leg and 0.690 mm along x for a front or hind leg. Stroke times frequency gives 6.9 to 9.0 mm/s, but a foot sweeps its stroke in the stance time (60 ms) and, with a stance fraction of 0.6, some tripod is always in stance, so a fly whose feet do not slip moves at stroke over stance time: 11.5 to 15.0 mm/s. The legs disagree with each other (the feet move on arcs about their hips, and front and hind legs ask for a slower body than the middle legs), so some slip is forced by the gait whatever the engine. Slip per stance in the main runs: 0.43 mm at dt 0.001, 0.50 mm at dt 0.0005, 0.51 mm at dt 0.0002, 0.52 mm at dt 0.0001. With other friction settings, in the order of the step lengths that walk: elliptic cone: 0.20, 0.48, 0.48, 0.50; elliptic cone, impratio 10: 0.22, 0.45, 0.48, 0.50; noslip_iterations 3: 0.35, 0.50, 0.51, 0.52. Separate down intervals found per run: 236, 204, 204, 204 against 198 commanded in the window (more means a foot bounced or chattered; stances cut by the two ends of the window can add one per leg).",
+  "Definitions used where the protocol leaves room. forward and sideways: displacement of the body's centre along world x and y from t = 0 (the starting body axes are the world's). speed: x displacement from starts_at + ramp to the end, over that time. slip_per_stance: over the same window, the horizontal path length of each foot centre while it is down (centre below foot.radius + 0.01, at both ends of a step), summed over the six feet and divided by the number of separate down intervals found (extra.stances_detected; the gait commands extra.stances_commanded). A foot that chatters makes many short 'stances' and a small slip per stance, so read the two together. Foot positions are computed from qpos by the protocol's formulas, which the model check compares with MuJoCo's own to 2e-15 mm. tilt: angle between the body's z axis and the world's. heading_change: unwrapped yaw of the body's x axis, end minus start. drift: horizontal distance between the centre at the start and at the end. kinetic_end: 0.5 * qvel . M qvel with MuJoCo's inertia matrix.",
+  "Speed. us_per_step_1 and us_per_step_per_fly_N time the whole step test in a Python loop, best of three: writing 18 targets from a table made beforehand into ctrl, then mj_step; one thread; model compilation not timed. For N flies they are N separate MjData sharing one MjModel, stepped one after another inside each step. extra.engine_only_rollout_N is the same steps and targets through mujoco.rollout (the loop in C++, one thread, N separate rollouts one after another), so the difference is Python's cost. extra.one_model_N has the N flies in one MjModel on one plane, 6 mm apart (Python loop; its Python cost is one call per step for all flies). Flies in one process are identical and start identically.",
+  "Many flies, microseconds per step per fly, ranges over the four step lengths. Separate MjData, engine only: 15.8 to 17.6 for 1, 15.8 to 17.7 for 10, 15.8 to 17.5 for 100: the cost per fly does not change. In one MjModel: 18.6 to 20.0 for 10 and 59.6 to 65.6 for 100, so with the discrete integrator and the Newton solver one big model costs several times more per fly than separate ones. (With implicitfast a probe of 1000 steps at dt 0.0002 gave about 12 per fly for 1, 10 and 100 flies in one model; seen while choosing settings and not in this file.)",
+  "Repeat: the hash is sha256 of the raw bytes of qpos then qvel at the end of the step test. same_process compares two runs with a fresh MjModel and MjData each; other_process is a new Python process running the same test. extra also says whether mujoco.rollout and the instrumented run that produced the step numbers end on the same bits.",
+  "Not changed: the fly. Masses, lengths, inertias, gains, torque limit, gait, friction and joint ranges are the spec's. In the main runs a joint range is never reached and the largest fraction of steps in which any servo is at its torque limit is 0.0000.",
+  "Things to know about the discrete integrator: mjData.qacc is the step (v+ - v)/h and not the continuous acceleration, so anything read from qacc or from accelerometer-type sensors is a finite difference; and it is two months old.",
+  "A servo at its torque limit is integrated explicitly (saturated_servo_check; not part of the protocol, where no servo saturates). One link with the tibia's inertia about its end on the spec's servo, one step of 1 ms: with the target 0.1 rad away the speed after the step is 37.1 rad/s, which is torque over (I + h*kd + h^2*kp); with the target 1.0 rad away the torque is the limit and the speed is 12397 rad/s, which is the limit over the bare inertia. So the limit is respected, but a saturated servo on a light leg loses the implicit damping: any target more than torque_limit/kp = 0.33 rad from the joint does this. The protocol's gait is continuous and stays well inside that; a brain driving the targets may not.",
+  "Variant, everything else as the main runs. implicitfast integrator, contact time constant 2*dt: dt 0.001: stand fails; step fails | dt 0.0005: stand height 0.832, kinetic 3.9e+02; step 5.45 mm/s, slip 0.15 | dt 0.0002: stand height 0.835, kinetic 7.8e-22; step 14.28 mm/s, slip 0.64 | dt 0.0001: stand height 0.836, kinetic 1.4e-22; step 13.68 mm/s, slip 0.54.",
+  "Variant, everything else as the main runs. implicitfast integrator, contact time constant fixed at 0.002 s: dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand height 0.794, kinetic 4.6e-20; step 9.48 mm/s, slip 0.97 | dt 0.0001: stand height 0.794, kinetic 4.1e-21; step 9.59 mm/s, slip 0.95.",
+  "Variant, everything else as the main runs. implicitfast integrator, MuJoCo's default contact (solref 0.02 s): dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand fails; step fails.",
+  "Variant, everything else as the main runs. implicit integrator, contact time constant 2*dt: dt 0.001: stand fails; step fails | dt 0.0005: stand height 0.832, kinetic 4.5e+02; step 7.31 mm/s, slip 0.15 | dt 0.0002: stand height 0.835, kinetic 6.7e-23; step 14.28 mm/s, slip 0.65 | dt 0.0001: stand height 0.836, kinetic 2.0e-22; step 13.68 mm/s, slip 0.54.",
+  "Variant, everything else as the main runs. Euler integrator, contact time constant 2*dt: dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand fails; step fails.",
+  "Variant, everything else as the main runs. RK4 integrator, contact time constant 2*dt: dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand height 0.836, kinetic 6.7e-24; step fails.",
+  "Variant, everything else as the main runs. implicitfast integrator, servo as explicit torque in qfrc_applied: dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand fails; step fails.",
+  "Variant, everything else as the main runs. servo as explicit torque in qfrc_applied: dt 0.001: stand fails; step fails | dt 0.0005: stand fails; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand fails; step fails.",
+  "Variant, everything else as the main runs. contact time constant 2*dt: dt 0.001: stand height 0.835, kinetic 1.7e-26; step 13.27 mm/s, slip 0.41 | dt 0.0005: stand height 0.836, kinetic 8.7e-24; step 13.25 mm/s, slip 0.51 | dt 0.0002: stand height 0.836, kinetic 6.8e-24; step 13.36 mm/s, slip 0.52 | dt 0.0001: stand height 0.837, kinetic 9.9e-27; step 13.44 mm/s, slip 0.52.",
+  "Variant, everything else as the main runs. contact time constant fixed at 0.002 s: dt 0.001: stand height 0.835, kinetic 1.7e-26; step 13.27 mm/s, slip 0.41 | dt 0.0005: stand height 0.834, kinetic 6.6e-23; step 13.14 mm/s, slip 0.55 | dt 0.0002: stand height 0.831, kinetic 1.6e-22; step 12.55 mm/s, slip 0.57 | dt 0.0001: stand height 0.827, kinetic 8.0e-23; step 12.08 mm/s, slip 0.61.",
+  "Variant, everything else as the main runs. MuJoCo's default contact (solref 0.02 s): dt 0.001: stand height 0.602, kinetic 8.7e-26; step 2.93 mm/s, slip 2.24 | dt 0.0005: stand height 0.476, kinetic 1.9e-22; step fails | dt 0.0002: stand fails; step fails | dt 0.0001: stand fails; step fails.",
+  "Variant, everything else as the main runs. stiffer impedance (solimp 0.99 0.999): dt 0.001: stand height 0.839, kinetic 1.5e-06; step 13.49 mm/s, slip 0.27 | dt 0.0005: stand height 0.841, kinetic 3.5e-06; step 13.42 mm/s, slip 0.49 | dt 0.0002: stand height 0.843, kinetic 5.6e-06; step 13.58 mm/s, slip 0.51 | dt 0.0001: stand height 0.839, kinetic 6.8e-07; step 13.64 mm/s, slip 0.51.",
+  "Variant, everything else as the main runs. elliptic cone: dt 0.001: stand height 0.836, kinetic 1.5e-11; step 12.34 mm/s, slip 0.20 | dt 0.0005: stand height 0.836, kinetic 7.1e-13; step 12.41 mm/s, slip 0.48 | dt 0.0002: stand height 0.837, kinetic 9.0e-14; step 12.92 mm/s, slip 0.48 | dt 0.0001: stand height 0.837, kinetic 5.0e-22; step 12.79 mm/s, slip 0.50.",
+  "Variant, everything else as the main runs. elliptic cone, impratio 10: dt 0.001: stand height 0.847, kinetic 8.8e-06; step 12.42 mm/s, slip 0.22 | dt 0.0005: stand height 0.846, kinetic 8.7e-06; step 12.55 mm/s, slip 0.45 | dt 0.0002: stand height 0.846, kinetic 8.4e-06; step 12.97 mm/s, slip 0.48 | dt 0.0001: stand height 0.841, kinetic 3.6e-06; step 12.89 mm/s, slip 0.50.",
+  "Variant, everything else as the main runs. noslip_iterations 3: dt 0.001: stand height 0.848, kinetic 1.2e-04; step 13.55 mm/s, slip 0.35 | dt 0.0005: stand height 0.857, kinetic 3.5e-06; step 13.31 mm/s, slip 0.50 | dt 0.0002: stand height 0.857, kinetic 2.6e-10; step 13.55 mm/s, slip 0.51 | dt 0.0001: stand height 0.857, kinetic 2.4e-11; step 13.58 mm/s, slip 0.52.",
+  "Variant, everything else as the main runs. CG solver: dt 0.001: stand height 0.836, kinetic 1.6e-16; step 13.51 mm/s, slip 0.43 | dt 0.0005: stand height 0.837, kinetic 3.6e-14; step 13.24 mm/s, slip 0.50 | dt 0.0002: stand height 0.837, kinetic 2.7e-15; step 13.49 mm/s, slip 0.51 | dt 0.0001: stand height 0.837, kinetic 1.7e-16; step 13.44 mm/s, slip 0.52."
+ ],
+ "model_check": {
+  "total_mass": 0.9840000000000001,
+  "total_mass_expected": 0.984,
+  "foot_out_from_hip": [
+   1.3129013232476017,
+   1.312901323247602,
+   1.3129013232476017,
+   1.3129013232476017,
+   1.312901323247602,
+   1.3129013232476017
+  ],
+  "foot_below_hip": [
+   0.6896451175410067,
+   0.6896451175410069,
+   0.6896451175410071,
+   0.6896451175410067,
+   0.6896451175410069,
+   0.6896451175410071
+  ],
+  "formula_out_down": [
+   1.312901323247602,
+   0.6896451175410069
+  ],
+  "body_height_when_feet_touch": 0.8696451175410072,
+  "body_inertia": [
+   0.06525,
+   0.31005,
+   0.3177
+  ],
+  "tibia_inertia": [
+   3.2000000000000003e-06,
+   0.0004033333333333334,
+   0.0004033333333333334
+  ],
+  "positive_joint_does_the_right_thing": {
+   "protract": true,
+   "lift": true,
+   "flex": true
+  },
+  "mjcf_against_formula_max_abs_mm": 1.7763568394002505e-15,
+  "degrees_of_freedom": 24,
+  "hinge_joints": 18,
+  "actuators": 18,
+  "ok": true
+ },
+ "minimum_inertia_check": {
+  "tibia_in_kg_m_units": [
+   3.2000000000000007e-18,
+   4.0333333333333346e-16,
+   4.0333333333333346e-16
+  ],
+  "compiles": false,
+  "error": "Error: mass and inertia of moving bodies must be larger than mjMINVAL"
+ },
+ "saturated_servo_check": {
+  "link_inertia": 0.0016133333333333336,
+  "dt": 0.001,
+  "discrete_within_limit": {
+   "target_rad": 0.1,
+   "actuator_force": 6000.0,
+   "qvel_after_one_step": 37.12564969886973,
+   "expected_if_explicit": 3719.008264462809,
+   "expected_if_kd_implicit": 59.047369111665134,
+   "expected_if_kd_and_kp_implicit": 37.12564969886973
+  },
+  "discrete_saturated": {
+   "target_rad": 1.0,
+   "actuator_force": 20000.0,
+   "qvel_after_one_step": 12396.694214876032,
+   "expected_if_explicit": 12396.694214876032,
+   "expected_if_kd_implicit": 196.82456370555045,
+   "expected_if_kd_and_kp_implicit": 123.7521656628991
+  },
+  "implicitfast_within_limit": {
+   "target_rad": 0.1,
+   "actuator_force": 6000.0,
+   "qvel_after_one_step": 59.047369111665134,
+   "expected_if_explicit": 3719.008264462809,
+   "expected_if_kd_implicit": 59.047369111665134,
+   "expected_if_kd_and_kp_implicit": 37.12564969886973
+  },
+  "implicitfast_saturated": {
+   "target_rad": 1.0,
+   "actuator_force": 20000.0,
+   "qvel_after_one_step": 12396.694214876032,
+   "expected_if_explicit": 12396.694214876032,
+   "expected_if_kd_implicit": 196.82456370555045,
+   "expected_if_kd_and_kp_implicit": 123.7521656628991
+  }
+ },
+ "no_slip_speed": {
+  "stroke_middle_leg_mm": 0.900381970293927,
+  "stroke_front_hind_leg_along_x_mm": 0.6897530774555213,
+  "stroke_times_frequency_mm_per_s": [
+   6.897530774555213,
+   9.00381970293927
+  ],
+  "stroke_over_stance_time_mm_per_s": [
+   11.495884624258688,
+   15.00636617156545
+  ]
+ },
+ "standing_linear_stability": [
+  {
+   "integrator": "discrete",
+   "dt": 0.001,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.000000181629534,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.001,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.1201115782245425,
+   "unstable": true,
+   "growth_per_second": 113.42830375969048,
+   "angular_frequency_rad_per_s": 487.1934324992745,
+   "largest_body_motion": "pitch"
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.001,
+   "kd_scale": 0.0,
+   "spectral_radius": 11.115021537882965,
+   "unstable": true,
+   "growth_per_second": 2408.2974851455433,
+   "angular_frequency_rad_per_s": 3141.592653589793,
+   "largest_body_motion": "roll"
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.001,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0879224314672737,
+   "unstable": true,
+   "growth_per_second": 84.2698512848844,
+   "angular_frequency_rad_per_s": 257.8801728483581,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.0005,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000530775532,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0005,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0674460725704333,
+   "unstable": true,
+   "growth_per_second": 130.5378946923353,
+   "angular_frequency_rad_per_s": 552.4140057364326,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0005,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.0000000000035023,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0005,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0588802826554295,
+   "unstable": true,
+   "growth_per_second": 114.42402537837619,
+   "angular_frequency_rad_per_s": 484.9145736352634,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.0004,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000296118314,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0004,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.04763930517729,
+   "unstable": true,
+   "growth_per_second": 116.34838052020166,
+   "angular_frequency_rad_per_s": 664.0919759458877,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0004,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.0000000000148292,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0004,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0494612139757904,
+   "unstable": true,
+   "growth_per_second": 120.6922573163661,
+   "angular_frequency_rad_per_s": 600.5510205385505,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.0003,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000064692907,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0003,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0178586514131795,
+   "unstable": true,
+   "growth_per_second": 59.00353062814646,
+   "angular_frequency_rad_per_s": 843.5500058116232,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0003,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.0000000002768648,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0003,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0368752915409511,
+   "unstable": true,
+   "growth_per_second": 120.70554378413306,
+   "angular_frequency_rad_per_s": 796.5295304602062,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.00025,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000026317,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.00025,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000173468,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.00025,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.0000000000014095,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.00025,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0284119008549484,
+   "unstable": true,
+   "growth_per_second": 112.06307418793962,
+   "angular_frequency_rad_per_s": 955.8672563165816,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.0002,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000030873,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0002,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000013347,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0002,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.000000000014198,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0002,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0172198741655263,
+   "unstable": true,
+   "growth_per_second": 85.36646242497417,
+   "angular_frequency_rad_per_s": 1198.3611102337918,
+   "largest_body_motion": "z (heave)"
+  },
+  {
+   "integrator": "discrete",
+   "dt": 0.0001,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000083908,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0001,
+   "kd_scale": 1.0,
+   "spectral_radius": 1.0000000000031184,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0001,
+   "kd_scale": 0.0,
+   "spectral_radius": 1.0000000000046465,
+   "unstable": false
+  },
+  {
+   "integrator": "implicitfast",
+   "dt": 0.0001,
+   "kd_scale": 3.0,
+   "spectral_radius": 1.0000000000051534,
+   "unstable": false
+  }
+ ],
+ "variants": [
+  {
+   "variant": "implicitfast integrator, contact time constant 2*dt",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant 2*dt",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8322912411569218,
+    "height_sd": 0.00930583476316233,
+    "tilt_max": 0.0966227158722718,
+    "joint_error_max": 0.06765844985553826,
+    "drift": 0.7694666839991764,
+    "kinetic_end": 388.21253216667037,
+    "foot_sink_mean": 0.01191339499448199
+   },
+   "step": {
+    "failed": false,
+    "forward": 18.986142691563362,
+    "sideways": 14.00647562662316,
+    "speed": 5.447653683775174,
+    "height_sd": 0.0805726277263411,
+    "tilt_max": 0.40018873632622987,
+    "slip_per_stance": 0.14954428510185727,
+    "heading_change": 0.8531118863890902,
+    "stances_detected": 2603
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant 2*dt",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8352024589896675,
+    "height_sd": 3.482732999473446e-14,
+    "tilt_max": 1.2990531157078375e-07,
+    "joint_error_max": 0.027130718775059237,
+    "drift": 9.320617797267648e-08,
+    "kinetic_end": 7.842574476695013e-22,
+    "foot_sink_mean": 0.0016983587249010737
+   },
+   "step": {
+    "failed": false,
+    "forward": 48.219776609113005,
+    "sideways": -0.338468464631466,
+    "speed": 14.278141259157744,
+    "height_sd": 0.016043970032932627,
+    "tilt_max": 0.03044601269948816,
+    "slip_per_stance": 0.6377355197357977,
+    "heading_change": 0.027776843955531278,
+    "stances_detected": 213
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant 2*dt",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8363119346251077,
+    "height_sd": 8.832293367693534e-15,
+    "tilt_max": 1.2467205919833125e-07,
+    "joint_error_max": 0.02713075320360392,
+    "drift": 1.1109385160340311e-07,
+    "kinetic_end": 1.3988148137535833e-22,
+    "foot_sink_mean": 0.0005888830894885677
+   },
+   "step": {
+    "failed": false,
+    "forward": 46.18320681805875,
+    "sideways": -0.23018854499370076,
+    "speed": 13.680926165473007,
+    "height_sd": 0.017979939219638592,
+    "tilt_max": 0.035726879793718365,
+    "slip_per_stance": 0.5432280804767523,
+    "heading_change": 0.018139722166564717,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant fixed at 0.002 s",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant fixed at 0.002 s",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.1150 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.1150 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant fixed at 0.002 s",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.7944418496355651,
+    "height_sd": 1.0672189940176802e-15,
+    "tilt_max": 2.7917316548817243e-07,
+    "joint_error_max": 0.027131657983378243,
+    "drift": 6.743681288146689e-07,
+    "kinetic_end": 4.557027173414046e-20,
+    "foot_sink_mean": 0.042458968076985536
+   },
+   "step": {
+    "failed": false,
+    "forward": 31.889711835951083,
+    "sideways": 0.5918428697361799,
+    "speed": 9.477678475791514,
+    "height_sd": 0.040620845132166246,
+    "tilt_max": 0.03978051657189469,
+    "slip_per_stance": 0.9742293930059479,
+    "heading_change": 0.08719606291166865,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "implicitfast integrator, contact time constant fixed at 0.002 s",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.7944418496355663,
+    "height_sd": 8.553260837523021e-15,
+    "tilt_max": 2.7917316548817243e-07,
+    "joint_error_max": 0.027131657983420876,
+    "drift": 2.7915407071384787e-07,
+    "kinetic_end": 4.1271597710021386e-21,
+    "foot_sink_mean": 0.04245896807698413
+   },
+   "step": {
+    "failed": false,
+    "forward": 32.195240642782096,
+    "sideways": -0.2333396041918778,
+    "speed": 9.587549826699826,
+    "height_sd": 0.039505297105219515,
+    "tilt_max": 0.038847718577896616,
+    "slip_per_stance": 0.9481279090413619,
+    "heading_change": 0.05566155390424276,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "implicitfast integrator, MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0100 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0100 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0110 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0110 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0114 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0114 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0118 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0118 s"
+   }
+  },
+  {
+   "variant": "implicit integrator, contact time constant 2*dt",
+   "settings": "integrator=implicit, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0370 s"
+   }
+  },
+  {
+   "variant": "implicit integrator, contact time constant 2*dt",
+   "settings": "integrator=implicit, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8323298235324335,
+    "height_sd": 0.009527942213329041,
+    "tilt_max": 0.09870779363729094,
+    "joint_error_max": 0.07024623662520812,
+    "drift": 0.345684309874688,
+    "kinetic_end": 454.27895665722986,
+    "foot_sink_mean": 0.01180476058571758
+   },
+   "step": {
+    "failed": false,
+    "forward": 24.26206348432472,
+    "sideways": 4.743456403937642,
+    "speed": 7.305150953953315,
+    "height_sd": 0.09134204581631385,
+    "tilt_max": 0.4817458807530591,
+    "slip_per_stance": 0.1456444239590304,
+    "heading_change": 0.5990011115077164,
+    "stances_detected": 2638
+   }
+  },
+  {
+   "variant": "implicit integrator, contact time constant 2*dt",
+   "settings": "integrator=implicit, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8352024589896729,
+    "height_sd": 5.736777557769774e-14,
+    "tilt_max": 1.2990531157078375e-07,
+    "joint_error_max": 0.02713071877504314,
+    "drift": 9.299846024061225e-08,
+    "kinetic_end": 6.708568292022632e-23,
+    "foot_sink_mean": 0.0016983587249012506
+   },
+   "step": {
+    "failed": false,
+    "forward": 48.23515229633936,
+    "sideways": 0.0007601861262924659,
+    "speed": 14.282761902617265,
+    "height_sd": 0.01604706788129424,
+    "tilt_max": 0.03070718053878096,
+    "slip_per_stance": 0.6538017225330367,
+    "heading_change": 0.04212426124266782,
+    "stances_detected": 206
+   }
+  },
+  {
+   "variant": "implicit integrator, contact time constant 2*dt",
+   "settings": "integrator=implicit, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8363119346251083,
+    "height_sd": 7.998833774546266e-15,
+    "tilt_max": 1.2467205919833125e-07,
+    "joint_error_max": 0.027130753203625124,
+    "drift": 1.1107335530012418e-07,
+    "kinetic_end": 2.0308868416377865e-22,
+    "foot_sink_mean": 0.0005888830894886024
+   },
+   "step": {
+    "failed": false,
+    "forward": 46.18848401088871,
+    "sideways": -0.2577543960986603,
+    "speed": 13.68250133235111,
+    "height_sd": 0.018075005183183286,
+    "tilt_max": 0.03586615512263286,
+    "slip_per_stance": 0.5436302771584498,
+    "heading_change": 0.01458014594216673,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "Euler integrator, contact time constant 2*dt",
+   "settings": "integrator=Euler, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   }
+  },
+  {
+   "variant": "Euler integrator, contact time constant 2*dt",
+   "settings": "integrator=Euler, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "MuJoCo reported a bad (NaN or huge) qpos, qvel or qacc and reset the state at t = 0.0095 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "MuJoCo reported a bad (NaN or huge) qpos, qvel or qacc and reset the state at t = 0.0095 s"
+   }
+  },
+  {
+   "variant": "Euler integrator, contact time constant 2*dt",
+   "settings": "integrator=Euler, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0596 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0596 s"
+   }
+  },
+  {
+   "variant": "Euler integrator, contact time constant 2*dt",
+   "settings": "integrator=Euler, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0216 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0216 s"
+   }
+  },
+  {
+   "variant": "RK4 integrator, contact time constant 2*dt",
+   "settings": "integrator=RK4, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0060 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0060 s"
+   }
+  },
+  {
+   "variant": "RK4 integrator, contact time constant 2*dt",
+   "settings": "integrator=RK4, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went above 5.0 mm at t = 0.0045 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went above 5.0 mm at t = 0.0045 s"
+   }
+  },
+  {
+   "variant": "RK4 integrator, contact time constant 2*dt",
+   "settings": "integrator=RK4, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went above 5.0 mm at t = 0.0488 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went above 5.0 mm at t = 0.0488 s"
+   }
+  },
+  {
+   "variant": "RK4 integrator, contact time constant 2*dt",
+   "settings": "integrator=RK4, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8363119346251118,
+    "height_sd": 4.440892098500626e-16,
+    "tilt_max": 1.2467205919833125e-07,
+    "joint_error_max": 0.027130753203574942,
+    "drift": 1.2201140396491082e-07,
+    "kinetic_end": 6.693250283526716e-24,
+    "foot_sink_mean": 0.0005888830894883908
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.5414 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, servo as explicit torque in qfrc_applied",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, servo as explicit torque in qfrc_applied",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "MuJoCo reported a bad (NaN or huge) qpos, qvel or qacc and reset the state at t = 0.0100 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "MuJoCo reported a bad (NaN or huge) qpos, qvel or qacc and reset the state at t = 0.0100 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, servo as explicit torque in qfrc_applied",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0984 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0984 s"
+   }
+  },
+  {
+   "variant": "implicitfast integrator, servo as explicit torque in qfrc_applied",
+   "settings": "integrator=implicitfast, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.4928 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.4928 s"
+   }
+  },
+  {
+   "variant": "servo as explicit torque in qfrc_applied",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   }
+  },
+  {
+   "variant": "servo as explicit torque in qfrc_applied",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0005,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0070 s"
+   }
+  },
+  {
+   "variant": "servo as explicit torque in qfrc_applied",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.5614 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.5702 s"
+   }
+  },
+  {
+   "variant": "servo as explicit torque in qfrc_applied",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=explicit",
+   "dt": 0.0001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0119 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0119 s"
+   }
+  },
+  {
+   "variant": "contact time constant 2*dt",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8346609657779631,
+    "height_sd": 1.160073743891279e-10,
+    "tilt_max": 0.0002941950986603116,
+    "joint_error_max": 0.027948999172858535,
+    "drift": 0.0036614425140404925,
+    "kinetic_end": 1.6601074579077502e-26,
+    "foot_sink_mean": 0.002239340726570886
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.80682156392719,
+    "sideways": 2.5512816572291586,
+    "speed": 13.273144057379387,
+    "height_sd": 0.019949978317606976,
+    "tilt_max": 0.05869463653425897,
+    "slip_per_stance": 0.4059386443969111,
+    "heading_change": 0.14904828871413917,
+    "stances_detected": 256
+   }
+  },
+  {
+   "variant": "contact time constant 2*dt",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.001, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8360018066755356,
+    "height_sd": 1.5313483063575993e-09,
+    "tilt_max": 8.090973498450791e-05,
+    "joint_error_max": 0.027394937434644495,
+    "drift": 0.002389334135386893,
+    "kinetic_end": 8.666440163459141e-24,
+    "foot_sink_mean": 0.0008989593475204789
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.75588915618575,
+    "sideways": -1.5264124329042925,
+    "speed": 13.250158886969148,
+    "height_sd": 0.018682975898522292,
+    "tilt_max": 0.04299967429391203,
+    "slip_per_stance": 0.5125749001677802,
+    "heading_change": -0.019204790386338443,
+    "stances_detected": 203
+   }
+  },
+  {
+   "variant": "contact time constant 2*dt",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0004, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8364683207133063,
+    "height_sd": 6.70372263605455e-11,
+    "tilt_max": 2.0735558787598482e-05,
+    "joint_error_max": 0.02723422885746052,
+    "drift": 0.0012167971297474913,
+    "kinetic_end": 6.761239354935169e-24,
+    "foot_sink_mean": 0.0004324891577586129
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.11733805430106,
+    "sideways": -1.2055048449445809,
+    "speed": 13.361021957107923,
+    "height_sd": 0.0189721745153019,
+    "tilt_max": 0.03813445615374979,
+    "slip_per_stance": 0.5155736323017798,
+    "heading_change": -0.029518863554476884,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "contact time constant 2*dt",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8366836812040467,
+    "height_sd": 1.0349142372804946e-10,
+    "tilt_max": 1.2308756023025243e-05,
+    "joint_error_max": 0.02719396196753321,
+    "drift": 0.0011386049400748195,
+    "kinetic_end": 9.90807167482231e-27,
+    "foot_sink_mean": 0.0002171336191885316
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.4005444999761,
+    "sideways": -0.5222572315683566,
+    "speed": 13.444033307017174,
+    "height_sd": 0.018884086088243074,
+    "tilt_max": 0.03675551393097591,
+    "slip_per_stance": 0.5203228261264309,
+    "heading_change": -0.0023437598675776486,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "contact time constant fixed at 0.002 s",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8346609657779631,
+    "height_sd": 1.160073743891279e-10,
+    "tilt_max": 0.0002941950986603116,
+    "joint_error_max": 0.027948999172858535,
+    "drift": 0.0036614425140404925,
+    "kinetic_end": 1.6601074579077502e-26,
+    "foot_sink_mean": 0.002239340726570886
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.80682156392719,
+    "sideways": 2.5512816572291586,
+    "speed": 13.273144057379387,
+    "height_sd": 0.019949978317606976,
+    "tilt_max": 0.05869463653425897,
+    "slip_per_stance": 0.4059386443969111,
+    "heading_change": 0.14904828871413917,
+    "stances_detected": 256
+   }
+  },
+  {
+   "variant": "contact time constant fixed at 0.002 s",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8335569840885524,
+    "height_sd": 2.1222423486914998e-15,
+    "tilt_max": 0.0003713501815676475,
+    "joint_error_max": 0.02834007650149384,
+    "drift": 0.0028049695635380388,
+    "kinetic_end": 6.623293468814963e-23,
+    "foot_sink_mean": 0.0033427364679307764
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.38604028312584,
+    "sideways": -0.48211428407097406,
+    "speed": 13.143359349667415,
+    "height_sd": 0.01918487676911704,
+    "tilt_max": 0.04860437338603106,
+    "slip_per_stance": 0.5452012963858248,
+    "heading_change": -0.007990590106303803,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "contact time constant fixed at 0.002 s",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.830524420568856,
+    "height_sd": 0.0,
+    "tilt_max": 0.0005315613131784291,
+    "joint_error_max": 0.029164973678672546,
+    "drift": 0.002052787602598909,
+    "kinetic_end": 1.6012437480192043e-22,
+    "foot_sink_mean": 0.0063733340309461255
+   },
+   "step": {
+    "failed": false,
+    "forward": 42.39678003727126,
+    "sideways": -4.61074884114688,
+    "speed": 12.546704965606827,
+    "height_sd": 0.019392007021171755,
+    "tilt_max": 0.042301963892853886,
+    "slip_per_stance": 0.5744699170033553,
+    "heading_change": -0.1918958274871631,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "contact time constant fixed at 0.002 s",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8265566312455042,
+    "height_sd": 2.220446049250313e-16,
+    "tilt_max": 0.0006508710548084291,
+    "joint_error_max": 0.029788964632427528,
+    "drift": 0.0016975083800782236,
+    "kinetic_end": 8.046796945873212e-23,
+    "foot_sink_mean": 0.010338978506210097
+   },
+   "step": {
+    "failed": false,
+    "forward": 40.7971457273473,
+    "sideways": -3.3214463392661386,
+    "speed": 12.077707752164919,
+    "height_sd": 0.020994170138131003,
+    "tilt_max": 0.04558399902022475,
+    "slip_per_stance": 0.6050532877387347,
+    "heading_change": -0.14320560412299405,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.6024005850585988,
+    "height_sd": 2.801115873624158e-16,
+    "tilt_max": 0.039442314876160095,
+    "joint_error_max": 0.03551939421890449,
+    "drift": 0.03075102409599505,
+    "kinetic_end": 8.673690746985964e-26,
+    "foot_sink_mean": 0.23383327901833778
+   },
+   "step": {
+    "failed": false,
+    "forward": 10.172588419721627,
+    "sideways": -13.40126118363272,
+    "speed": 2.931147265421348,
+    "height_sd": 0.04451928319987557,
+    "tilt_max": 0.10613298927607884,
+    "slip_per_stance": 2.237511956563355,
+    "heading_change": -1.3318492630196814,
+    "stances_detected": 114
+   }
+  },
+  {
+   "variant": "MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.4763852788777337,
+    "height_sd": 5.732504083967161e-15,
+    "tilt_max": 0.060616861865604575,
+    "joint_error_max": 0.03581015935821208,
+    "drift": 0.042609518923230026,
+    "kinetic_end": 1.9290368905358698e-22,
+    "foot_sink_mean": 0.3590041931132615
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.5730 s"
+   }
+  },
+  {
+   "variant": "MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0210 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0210 s"
+   }
+  },
+  {
+   "variant": "MuJoCo's default contact (solref 0.02 s)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.02, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0172 s"
+   },
+   "step": {
+    "failed": true,
+    "why": "the body's centre went below 0.45 mm (on its belly) at t = 0.0172 s"
+   }
+  },
+  {
+   "variant": "stiffer impedance (solimp 0.99 0.999)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.99, 0.999, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8394668890995052,
+    "height_sd": 0.0011398644467927087,
+    "tilt_max": 0.00017347361593172018,
+    "joint_error_max": 0.026709640146825864,
+    "drift": 0.0032413413456084954,
+    "kinetic_end": 1.4745012512298136e-06,
+    "foot_sink_mean": 0.00010905966393074534
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.59087234279383,
+    "sideways": 0.2716367535052697,
+    "speed": 13.492652329460737,
+    "height_sd": 0.01832520418922338,
+    "tilt_max": 0.04809750018203213,
+    "slip_per_stance": 0.268498103528389,
+    "heading_change": 0.031445886531722075,
+    "stances_detected": 366
+   }
+  },
+  {
+   "variant": "stiffer impedance (solimp 0.99 0.999)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.99, 0.999, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.841206409593241,
+    "height_sd": 0.00140821620565404,
+    "tilt_max": 0.0001522172478979617,
+    "joint_error_max": 0.026189576400047265,
+    "drift": 0.002456606502328237,
+    "kinetic_end": 3.4586312436641926e-06,
+    "foot_sink_mean": 4.1439794873886215e-05
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.39643624210723,
+    "sideways": -0.13376949600436866,
+    "speed": 13.419021311186322,
+    "height_sd": 0.01712282997611727,
+    "tilt_max": 0.036709482736729346,
+    "slip_per_stance": 0.4923619267245276,
+    "heading_change": 0.02405651265192491,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "stiffer impedance (solimp 0.99 0.999)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.99, 0.999, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.843038261285344,
+    "height_sd": 0.0015559072225192181,
+    "tilt_max": 0.00011786914680711154,
+    "joint_error_max": 0.025498743852643058,
+    "drift": 0.0015811071627983497,
+    "kinetic_end": 5.569591506404737e-06,
+    "foot_sink_mean": 1.2765516878999322e-05
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.91304388627715,
+    "sideways": -0.10098879695736161,
+    "speed": 13.57794461972805,
+    "height_sd": 0.017411231903256413,
+    "tilt_max": 0.03325131991607449,
+    "slip_per_stance": 0.5072540791951134,
+    "heading_change": 0.010708804335911166,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "stiffer impedance (solimp 0.99 0.999)",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.99, 0.999, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8387147495235131,
+    "height_sd": 0.0009159078139070267,
+    "tilt_max": 5.762402920463458e-05,
+    "joint_error_max": 0.02684808589235943,
+    "drift": 0.001264875326604994,
+    "kinetic_end": 6.754016861429422e-07,
+    "foot_sink_mean": 2.1083970189260393e-05
+   },
+   "step": {
+    "failed": false,
+    "forward": 46.08375667750585,
+    "sideways": -0.32757605349200264,
+    "speed": 13.637030884897507,
+    "height_sd": 0.018480676793747278,
+    "tilt_max": 0.03455754290830642,
+    "slip_per_stance": 0.5138930418621017,
+    "heading_change": 0.006369580480748121,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "elliptic cone",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8361145478652411,
+    "height_sd": 4.002357441474801e-05,
+    "tilt_max": 1.2555941601360387e-07,
+    "joint_error_max": 0.027144448493655715,
+    "drift": 1.2824309294558304e-07,
+    "kinetic_end": 1.455463464929027e-11,
+    "foot_sink_mean": 0.0008186009094659184
+   },
+   "step": {
+    "failed": false,
+    "forward": 41.65320295148406,
+    "sideways": -0.6932056677885936,
+    "speed": 12.342388895713094,
+    "height_sd": 0.020027755218591785,
+    "tilt_max": 0.06386103393091329,
+    "slip_per_stance": 0.20000349967146072,
+    "heading_change": -0.014023152301004585,
+    "stances_detected": 434
+   }
+  },
+  {
+   "variant": "elliptic cone",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8364699060493911,
+    "height_sd": 1.6985062063750824e-05,
+    "tilt_max": 1.2467205919833125e-07,
+    "joint_error_max": 0.027136169169558966,
+    "drift": 1.2646070244656354e-07,
+    "kinetic_end": 7.149917760619967e-13,
+    "foot_sink_mean": 0.0004431209385178797
+   },
+   "step": {
+    "failed": false,
+    "forward": 41.89778730484011,
+    "sideways": -0.24283098142508125,
+    "speed": 12.410846450929203,
+    "height_sd": 0.017945578909833077,
+    "tilt_max": 0.048553395899070866,
+    "slip_per_stance": 0.4834504433118593,
+    "heading_change": 0.00272602136753229,
+    "stances_detected": 202
+   }
+  },
+  {
+   "variant": "elliptic cone",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8367495722342791,
+    "height_sd": 9.430972476261373e-06,
+    "tilt_max": 1.237783411580038e-07,
+    "joint_error_max": 0.027132189377387927,
+    "drift": 1.420438224042513e-07,
+    "kinetic_end": 9.005891141741599e-14,
+    "foot_sink_mean": 0.00015758806801570435
+   },
+   "step": {
+    "failed": false,
+    "forward": 43.62094745419679,
+    "sideways": -0.2819253623292579,
+    "speed": 12.923550590719644,
+    "height_sd": 0.01832478713608462,
+    "tilt_max": 0.04425990710046719,
+    "slip_per_stance": 0.48135828110053697,
+    "heading_change": 0.0003673024208822404,
+    "stances_detected": 203
+   }
+  },
+  {
+   "variant": "elliptic cone",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.83666042372526,
+    "height_sd": 4.9991618074866674e-08,
+    "tilt_max": 1.2467205919833125e-07,
+    "joint_error_max": 0.027131895819995422,
+    "drift": 1.3662843187604237e-07,
+    "kinetic_end": 5.03867883543595e-22,
+    "foot_sink_mean": 0.00024041697584810395
+   },
+   "step": {
+    "failed": false,
+    "forward": 43.141485064808215,
+    "sideways": -0.4441860155088554,
+    "speed": 12.791593977051848,
+    "height_sd": 0.019082323217999127,
+    "tilt_max": 0.044741106832837,
+    "slip_per_stance": 0.4965242244684001,
+    "heading_change": -0.0011659903168298818,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "elliptic cone, impratio 10",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=10.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8472114111339687,
+    "height_sd": 0.0015900512678173582,
+    "tilt_max": 8.161702118890975e-08,
+    "joint_error_max": 0.022074223160346906,
+    "drift": 9.613546563988069e-08,
+    "kinetic_end": 8.817166896851659e-06,
+    "foot_sink_mean": 0.0008267777611779513
+   },
+   "step": {
+    "failed": false,
+    "forward": 41.92896329709522,
+    "sideways": -0.7632476667401923,
+    "speed": 12.416770478254525,
+    "height_sd": 0.01935074888766193,
+    "tilt_max": 0.06239656162346114,
+    "slip_per_stance": 0.2190803432625514,
+    "heading_change": -0.008156989841866458,
+    "stances_detected": 390
+   }
+  },
+  {
+   "variant": "elliptic cone, impratio 10",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=10.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8463606211271439,
+    "height_sd": 0.0016511061376299604,
+    "tilt_max": 8.688795409866128e-08,
+    "joint_error_max": 0.022821603601215767,
+    "drift": 9.870990264401075e-08,
+    "kinetic_end": 8.711196930417992e-06,
+    "foot_sink_mean": 0.00044630309683723474
+   },
+   "step": {
+    "failed": false,
+    "forward": 42.39298518822631,
+    "sideways": -0.7518125500288249,
+    "speed": 12.54819011684283,
+    "height_sd": 0.017983811079374017,
+    "tilt_max": 0.049950409470494554,
+    "slip_per_stance": 0.4507390420290318,
+    "heading_change": -0.010802561070720751,
+    "stances_detected": 214
+   }
+  },
+  {
+   "variant": "elliptic cone, impratio 10",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=10.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8458833188064264,
+    "height_sd": 0.0016711278838720143,
+    "tilt_max": 9.541398640621977e-08,
+    "joint_error_max": 0.023266775283445562,
+    "drift": 1.1730152182297775e-07,
+    "kinetic_end": 8.401589102619964e-06,
+    "foot_sink_mean": 0.00015854645973900974
+   },
+   "step": {
+    "failed": false,
+    "forward": 43.8058777652836,
+    "sideways": -0.5221999403971741,
+    "speed": 12.967382455731842,
+    "height_sd": 0.018299697073738935,
+    "tilt_max": 0.04405088325373625,
+    "slip_per_stance": 0.48053151150965745,
+    "heading_change": -0.008681952115994486,
+    "stances_detected": 203
+   }
+  },
+  {
+   "variant": "elliptic cone, impratio 10",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=elliptic, impratio=10.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.841079656762175,
+    "height_sd": 0.001457030103622703,
+    "tilt_max": 1.1250129990683128e-07,
+    "joint_error_max": 0.025749204194682407,
+    "drift": 1.262760890948218e-07,
+    "kinetic_end": 3.567636311387434e-06,
+    "foot_sink_mean": 0.00024090276781845235
+   },
+   "step": {
+    "failed": false,
+    "forward": 43.50584658367183,
+    "sideways": -0.4322519550732255,
+    "speed": 12.891828726683451,
+    "height_sd": 0.019391977770000464,
+    "tilt_max": 0.044410818021337284,
+    "slip_per_stance": 0.49992321274614704,
+    "heading_change": -0.0019421148130763768,
+    "stances_detected": 203
+   }
+  },
+  {
+   "variant": "noslip_iterations 3",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=3, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8476905636705712,
+    "height_sd": 0.0020199348666384525,
+    "tilt_max": 0.010364400460642444,
+    "joint_error_max": 0.030335666505703296,
+    "drift": 0.024179411643007107,
+    "kinetic_end": 0.0001246815352565279,
+    "foot_sink_mean": 0.0008508716922616018
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.82303239384876,
+    "sideways": -0.5872162719407439,
+    "speed": 13.554461969438655,
+    "height_sd": 0.018309636245273122,
+    "tilt_max": 0.04936806168626847,
+    "slip_per_stance": 0.3549638141347797,
+    "heading_change": -0.005730998530371915,
+    "stances_detected": 282
+   }
+  },
+  {
+   "variant": "noslip_iterations 3",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=3, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8574164602584943,
+    "height_sd": 3.56879280399913e-05,
+    "tilt_max": 0.00020294481583271862,
+    "joint_error_max": 0.015610393086364138,
+    "drift": 0.004600143823689179,
+    "kinetic_end": 3.482299599720877e-06,
+    "foot_sink_mean": 0.0005490227957628373
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.02253404672183,
+    "sideways": -1.218411435418093,
+    "speed": 13.314410107820683,
+    "height_sd": 0.017411709541725225,
+    "tilt_max": 0.039796168948880266,
+    "slip_per_stance": 0.5004528571106213,
+    "heading_change": -0.04493832465618656,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "noslip_iterations 3",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=3, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8574636764409249,
+    "height_sd": 2.2983026873643743e-06,
+    "tilt_max": 2.4709940130113278e-05,
+    "joint_error_max": 0.015373377888207584,
+    "drift": 0.00047065986684996465,
+    "kinetic_end": 2.613270555776112e-10,
+    "foot_sink_mean": 0.00023721107573771577
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.80363841602903,
+    "sideways": -0.9259848377357018,
+    "speed": 13.549237950317755,
+    "height_sd": 0.018141597523539953,
+    "tilt_max": 0.035800325777233265,
+    "slip_per_stance": 0.5050613364433423,
+    "heading_change": -0.025354203933278162,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "noslip_iterations 3",
+   "settings": "integrator=discrete, solver=Newton, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=3, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8573503137833947,
+    "height_sd": 3.519345232451822e-07,
+    "tilt_max": 1.3314060361835679e-05,
+    "joint_error_max": 0.01538074337494244,
+    "drift": 0.0002301995213787242,
+    "kinetic_end": 2.4337970576827125e-11,
+    "foot_sink_mean": 0.00034034634871693906
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.88042776446178,
+    "sideways": -0.8284705283694938,
+    "speed": 13.57957300807065,
+    "height_sd": 0.018892749968680508,
+    "tilt_max": 0.037204561287494956,
+    "slip_per_stance": 0.5183263894060478,
+    "heading_change": -0.014475168853915798,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "CG solver",
+   "settings": "integrator=discrete, solver=CG, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8362016881310685,
+    "height_sd": 2.7700570119409727e-07,
+    "tilt_max": 5.380489899243045e-05,
+    "joint_error_max": 0.02728734171754177,
+    "drift": 0.002399477769336744,
+    "kinetic_end": 1.6220375827237112e-16,
+    "foot_sink_mean": 0.0006992524808323089
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.630362778489115,
+    "sideways": -1.859529572634755,
+    "speed": 13.512879528182273,
+    "height_sd": 0.01888051742906432,
+    "tilt_max": 0.049380978853419,
+    "slip_per_stance": 0.4334580355049039,
+    "heading_change": 0.0039712790205387654,
+    "stances_detected": 236
+   }
+  },
+  {
+   "variant": "CG solver",
+   "settings": "integrator=discrete, solver=CG, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0005,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8365210139803138,
+    "height_sd": 1.4741814330180561e-07,
+    "tilt_max": 2.8438841740072244e-05,
+    "joint_error_max": 0.027236468219704046,
+    "drift": 0.001998243736656975,
+    "kinetic_end": 3.622519689092502e-14,
+    "foot_sink_mean": 0.00037986771874958664
+   },
+   "step": {
+    "failed": false,
+    "forward": 44.72026592274678,
+    "sideways": -0.8672536196244522,
+    "speed": 13.237601136270198,
+    "height_sd": 0.017067071084121813,
+    "tilt_max": 0.03907337321273235,
+    "slip_per_stance": 0.5042695313057796,
+    "heading_change": -0.013486067248910676,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "CG solver",
+   "settings": "integrator=discrete, solver=CG, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0002,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8367620309931897,
+    "height_sd": 4.881591881603563e-07,
+    "tilt_max": 1.1530158032899285e-05,
+    "joint_error_max": 0.027180101515110744,
+    "drift": 0.0016697288161643493,
+    "kinetic_end": 2.736746980007539e-15,
+    "foot_sink_mean": 0.00013904225185986177
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.563307730635465,
+    "sideways": -0.5843497434438891,
+    "speed": 13.486754947213209,
+    "height_sd": 0.018187165510076316,
+    "tilt_max": 0.03584694271105083,
+    "slip_per_stance": 0.5072074990434509,
+    "heading_change": 0.0009281402489374084,
+    "stances_detected": 204
+   }
+  },
+  {
+   "variant": "CG solver",
+   "settings": "integrator=discrete, solver=CG, iterations=100, tolerance=1e-08, cone=pyramidal, impratio=1.0, noslip_iterations=0, solref=(0.0002, 1.0), solimp=(0.9, 0.95, 0.001, 0.5, 2.0), servo=actuator",
+   "dt": 0.0001,
+   "stand": {
+    "failed": false,
+    "height_mean": 0.8366836812113908,
+    "height_sd": 1.0684686690737705e-10,
+    "tilt_max": 1.2309098769989116e-05,
+    "joint_error_max": 0.027193962768425894,
+    "drift": 0.0011386053494985631,
+    "kinetic_end": 1.7497724359554635e-16,
+    "foot_sink_mean": 0.00021713361912606075
+   },
+   "step": {
+    "failed": false,
+    "forward": 45.40054455922757,
+    "sideways": -0.522256948538007,
+    "speed": 13.444033324072054,
+    "height_sd": 0.018884086093839344,
+    "tilt_max": 0.036755513781140434,
+    "slip_per_stance": 0.5203228267421658,
+    "heading_change": -0.002343742017208289,
+    "stances_detected": 204
+   }
+  }
+ ],
+ "flybody": {
+  "source": "flybody (Vaxenburg et al.), Apache-2.0; MJCF loaded as data, none of its Python run",
+  "units": "centimetres, grams, seconds (its gravity is -981)",
+  "fly_alone": {
+   "loaded": true,
+   "file": ".local/reference/flybody/flybody/fruitfly/assets/fruitfly.xml",
+   "bodies": 68,
+   "bodies_without_world": 67,
+   "joints": 103,
+   "degrees_of_freedom": 108,
+   "nq": 109,
+   "actuators": 78,
+   "geoms": 159,
+   "meshes": 85,
+   "tendons": 8,
+   "sensors": 15,
+   "timestep": 0.0001,
+   "integrator": "Euler",
+   "noslip_iterations": 3,
+   "steps_timed": 3000,
+   "us_per_mj_step_python_loop": 77.47433333333333,
+   "us_per_mj_step_rollout": 75.738653,
+   "contacts_at_end": 4,
+   "finite_at_end": true,
+   "bad_state_warnings": 0
+  },
+  "fly_on_floor": {
+   "loaded": true,
+   "file": ".local/reference/flybody/flybody/fruitfly/assets/floor.xml",
+   "bodies": 68,
+   "bodies_without_world": 67,
+   "joints": 103,
+   "degrees_of_freedom": 108,
+   "nq": 109,
+   "actuators": 78,
+   "geoms": 160,
+   "meshes": 85,
+   "tendons": 8,
+   "sensors": 15,
+   "timestep": 0.0001,
+   "integrator": "Euler",
+   "noslip_iterations": 3,
+   "steps_timed": 3000,
+   "us_per_mj_step_python_loop": 97.94543033333335,
+   "us_per_mj_step_rollout": 95.94258333333333,
+   "contacts_at_end": 10,
+   "finite_at_end": true,
+   "bad_state_warnings": 0
+  }
+ },
+ "add_remove_body": {
+  "method": "MjSpec.from_string -> compile; spec.worldbody.add_body(...) / spec.delete(body); new_model, new_data = spec.recompile(model, data)",
+  "tried": true,
+  "state_of_fly_kept_bit_for_bit_on_add": true,
+  "state_of_fly_kept_bit_for_bit_on_remove": true,
+  "recompile_ms_add": 0.639875,
+  "recompile_ms_remove": 0.578584,
+  "fly_qpos_max_abs_difference_from_untouched_run_after_1000_steps_with_ball": 8.881784197001252e-16,
+  "fly_qpos_max_abs_difference_from_untouched_run_at_end": 1.7763568394002505e-15,
+  "ball_position_0p2_s_after_adding_at_20_0_1": [
+   20.0,
+   -2.265872471696751e-16,
+   0.2999563805200934
+  ],
+  "caveat": "a body added through MjSpec with explicitinertial=True must have ipos set: left unset (it reads [nan, 0, 0]) the compiled centre of mass was at the body's pos again, 20 mm off the ball, and the ball flew about (seen in MuJoCo 4.0.1 while writing this test)",
+  "fly_still_standing_at_end": true
+ },
+ "wall_seconds_for_everything": 2217.2451450824738
+}

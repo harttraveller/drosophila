@@ -1,0 +1,134 @@
+{
+  "engine": "our own, plain Rust, no dependency",
+  "how": "Featherstone's articulated-body algorithm in spatial vectors; semi-implicit Euler; the servo as a stable PD taken at the end of the step (kd*dt + kp*dt^2 added to the joint's inertia), a plain torque when at its limit; the ground as a spring and damper along its normal and a spring to an anchor along it, limited by Coulomb friction, with the stiffness set from the step length (see each run's `ground`). Many flies are separate flies stepped in turn on one thread.",
+  "notes": [
+    "The ground's stiffness is (GROUND / dt)^2 times the mass of the lightest segment (0.004 mg), with GROUND = 1.0 and a damping ratio of 0.6: the stiffest that left the standing fly with no kinetic energy at every step length it stood at. Scanned: at 0.6 it is softer and as stable; at 1.5 a 1 ms step stands but the walk's slip could not be measured; at 2.5 and above the standing fly keeps moving (kinetic energy 20 to 400) or is thrown.",
+    "A longer step means a softer ground, so the fly stands lower: that, and not the joints, is what fails at 1 ms.",
+    "The joints' limits are applied to the servo's target only; no test reaches them.",
+    "No constraint is solved: the cost of a step does not depend on how many feet are down."
+  ],
+  "runs": [
+    {
+      "dt": 0.001,
+      "ground": {
+        "damping": 4.8,
+        "stiffness": 4000.0
+      },
+      "repeat": null,
+      "speed": null,
+      "stand": {
+        "failed": true,
+        "why": "on its belly at 0.0110 s (height 0.418 mm)"
+      },
+      "step": {
+        "failed": true,
+        "why": "on its belly at 0.0110 s (height 0.418 mm)"
+      }
+    },
+    {
+      "dt": 0.0005,
+      "ground": {
+        "damping": 9.6,
+        "stiffness": 16000.0
+      },
+      "repeat": {
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "us_per_step_1": 3.685083,
+        "us_per_step_per_fly_10": 3.8650083,
+        "us_per_step_per_fly_100": 3.82996
+      },
+      "stand": {
+        "drift": 4.407017684415123e-7,
+        "failed": false,
+        "height_mean": 0.7431212490117237,
+        "height_sd": 1.0269916617937551e-7,
+        "joint_error_max": 0.023123789227150304,
+        "kinetic_end": 1.7410315128230427e-27,
+        "tilt_max": 4.78464196860864e-7
+      },
+      "step": {
+        "failed": false,
+        "forward": 28.330527242016085,
+        "heading_change": 0.06128316318957454,
+        "height_sd": 0.0603137824107785,
+        "sideways": 0.2905455842343607,
+        "slip_per_stance": 1.5802559107453371,
+        "speed": 8.468334252328605,
+        "tilt_max": 0.04344699142922978
+      }
+    },
+    {
+      "dt": 0.0002,
+      "ground": {
+        "damping": 24.0,
+        "stiffness": 100000.0
+      },
+      "repeat": {
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "us_per_step_1": 3.8452168000000007,
+        "us_per_step_per_fly_10": 3.873395,
+        "us_per_step_per_fly_100": 3.8385595
+      },
+      "stand": {
+        "drift": 1.2681168525719754e-7,
+        "failed": false,
+        "height_mean": 0.8374201084411769,
+        "height_sd": 2.356080457693621e-8,
+        "joint_error_max": 0.017169899829291513,
+        "kinetic_end": 6.282752753207872e-28,
+        "tilt_max": 1.0848209096909347e-7
+      },
+      "step": {
+        "failed": false,
+        "forward": 41.18630463226906,
+        "heading_change": -0.013565289863411805,
+        "height_sd": 0.02482358403740096,
+        "sideways": -1.063415117673653,
+        "slip_per_stance": 0.702315308046575,
+        "speed": 12.226234823503022,
+        "tilt_max": 0.048860042395359855
+      }
+    },
+    {
+      "dt": 0.0001,
+      "ground": {
+        "damping": 48.0,
+        "stiffness": 400000.0
+      },
+      "repeat": {
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "us_per_step_1": 3.8114915999999996,
+        "us_per_step_per_fly_10": 3.83786,
+        "us_per_step_per_fly_100": 3.8785055
+      },
+      "stand": {
+        "drift": 7.48265790684946e-8,
+        "failed": false,
+        "height_mean": 0.8537562975488461,
+        "height_sd": 0.0,
+        "joint_error_max": 0.014533211194344031,
+        "kinetic_end": 3.093054669957558e-25,
+        "tilt_max": 0.0
+      },
+      "step": {
+        "failed": false,
+        "forward": 43.919959626484584,
+        "heading_change": 0.005730052074701003,
+        "height_sd": 0.02093690963107213,
+        "sideways": -0.22946182153657638,
+        "slip_per_stance": 0.5784112558820175,
+        "speed": 13.025347681386231,
+        "tilt_max": 0.045177714180659946
+      }
+    }
+  ]
+}
