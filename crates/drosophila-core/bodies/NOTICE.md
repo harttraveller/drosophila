@@ -7,7 +7,7 @@
 
 What was taken from its model file (`flybody/fruitfly/assets/fruitfly.xml`), read as data in its default pose: the mass, centre and rotational inertia of every leg segment and of the rest of the body; where each leg joint is; the axes, ranges, springs and dampers of the leg hinges from the femur outwards; where each claw ends; and the collision shapes of the body, each reduced to a sphere.
 
-What was changed: everything that is not a leg is one rigid part; the joint between body and coxa has one upright axis where the model has three; hinges are turned so that positive is lifting at the femur and flexing at the tibia; the joint between tibia and tarsus is held by a spring as stiff as the servo the model drives it with; no inertia is added to any joint. Lengths are in millimetres and masses in milligrams where the model's are in centimetres and grams.
+What was changed: everything that is not a leg is one rigid part; the joint between body and coxa has one upright axis where the model has three (`coxa_abduct`, `coxa_twist`, `coxa`), and that axis is none of the three; the model's second hinge between coxa and femur (`femur_twist`) is left out, so a leg has 8 hinges where the model's has 11; hinges are turned so that positive is lifting at the femur and flexing at the tibia; the joint between tibia and tarsus is held by a spring as stiff as the servo the model drives it with; no inertia is added to any joint. Lengths are in millimetres and masses in milligrams where the model's are in centimetres and grams.
 
 The file is written by `uv run body-model` (`tools/bodyref/drosophila_bodyref/model.py`), which says the same. It is not to be edited by hand.
 

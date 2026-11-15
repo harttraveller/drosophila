@@ -15,6 +15,9 @@ What is changed, and why (the core's `sim/jointed.rs` and `deviations.md` say mo
   part, since this body is about legs.
 - The joint at the body has one axis, upright, where the fly's and flybody's have three.
   The core's channels have one pair of muscle groups for it (protract, retract).
+- The femur turns on the coxa about one axis, flybody's `femur` hinge. Flybody's second
+  hinge there, `femur_twist`, is left out: the core's channels have one pair of muscle
+  groups for that joint (lift, depress).
 - The hinges are turned so that a positive angle is the movement the core's channels
   name: at the femur, lifting; at the tibia, flexing.
 - The joint between tibia and tarsus has no muscle in the core's channels. It is held by

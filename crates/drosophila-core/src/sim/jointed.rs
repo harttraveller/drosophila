@@ -31,6 +31,8 @@
 //!   stops at the ends of its leg joints' ranges and on the tip of its
 //!   abdomen.
 //! - **The joint at the body has one axis** where a fly's has three.
+//! - **The femur turns on the coxa about one axis**: the flybody model's second hinge
+//!   there (`femur_twist`) is left out.
 //! - **Everything that is not a leg is one rigid part.** The proboscis, the
 //!   wings' postures, the reserves and what else the reduced body keeps are
 //!   kept here by the same code.

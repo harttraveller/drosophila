@@ -28,3 +28,7 @@
 
 - The harness's `leg_muscle` entries and the unmodified brain's baseline: step 3.
 - What is in `backlog.md`, "The jointed body: what is left": the app does not draw the legs; no tether; no adhesion; no bench measures of a leg.
+
+## Note, 2026-11-15, later the same day
+
+Asked whether the joints are the fly's, I compared the body's file with the flybody model's joint list and found a departure that was in the generator but not in the records: the flybody model has two hinges between coxa and femur (`femur`, `femur_twist`) and the generator takes only the first. A leg has 8 hinges where the model's has 11 (two fewer at the body, one fewer at the femur). Now recorded in `deviations.md` section 8, `bodies/NOTICE.md`, the generator's text and `sim/jointed.rs`. No code or data changed.
