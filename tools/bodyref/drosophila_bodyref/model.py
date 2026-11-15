@@ -85,6 +85,27 @@ def rounded(values: Array) -> list[Any]:
     )
 
 
+def frames(model: MjModel, data: MjData) -> tuple[list[int], Array, dict[int, tuple[str, Array]]]:
+    """How the core's parts lie in the flybody model, in its world at the pose `data` holds.
+
+    Returns the bodies that are not legs; their centre of mass, which is the origin of the
+    core's root; and for each leg body the name of the core's link it is with the place of
+    that link's joint, which is the link's origin. A link's axes are the world's at this pose.
+    """
+    links: dict[int, tuple[str, Array]] = {}
+    for leg, theirs in LEGS.items():
+        for name, part, hinge in PARTS:
+            index = int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"{part}_{theirs}"))
+            which = int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, f"{hinge}_{theirs}"))
+            links[index] = (f"{leg}.{name}", np.array(data.xanchor[which], dtype=float))
+    rest = [index for index in range(1, model.nbody) if index not in links]
+    mass = float(sum(model.body_mass[index] for index in rest))
+    centre: Array = np.asarray(
+        sum(model.body_mass[index] * data.xipos[index] for index in rest) / mass, dtype=np.float64
+    )
+    return rest, centre, links
+
+
 def build(path: Path) -> Json:
     model: MjModel = mujoco.MjModel.from_xml_path(str(path))
     data: MjData = mujoco.MjData(model)
@@ -104,12 +125,9 @@ def build(path: Path) -> Json:
         axes = data.ximat[index].reshape(3, 3)
         return axes @ np.diag(model.body_inertia[index]) @ axes.T
 
-    leg_bodies = {body(f"{part}_{leg}") for leg in LEGS.values() for _, part, _ in PARTS}
-    rest = [index for index in range(1, model.nbody) if index not in leg_bodies]
-
     # Everything that is not a leg, as one rigid part about its own centre of mass.
+    rest, centre, _ = frames(model, data)
     mass = float(sum(model.body_mass[index] for index in rest))
-    centre = sum(model.body_mass[index] * data.xipos[index] for index in rest) / mass
     inertia = np.zeros((3, 3))
     for index in rest:
         arm = data.xipos[index] - centre

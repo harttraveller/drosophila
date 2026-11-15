@@ -11,6 +11,7 @@ dependencies = [
 [project.scripts]
 body-golden = "drosophila_bodyref.__main__:main"
 body-model = "drosophila_bodyref.model:main"
+body-figure = "drosophila_bodyref.figure:main"
 
 [build-system]
 requires = ["hatchling"]
