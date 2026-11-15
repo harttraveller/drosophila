@@ -214,3 +214,15 @@ From building its first version (2026-11-15; `plan.md`, phase 8). None of it blo
 - **The pinned hash has been checked on one machine.** The engine uses only operations that give the same bits everywhere, by design; that it does so is to be shown on a second machine (Linux, x86) before it is relied on.
 - **The integration is of first order.** Limbs swinging freely at 80 rad/s lose or gain a fifth of their energy in a tenth of a second at a step of 0.1 ms. Damped and held joints are far from that, but a better integrator is a known improvement.
 - **Each body's inertia is carried back to its parent as a full six by six product**, the largest cost of a step. A spatial inertia has structure that would make it cheaper. Not needed at 4 microseconds.
+
+## The jointed body: what is left
+
+From building it (2026-11-15; `plan.md`, phase 8, step 2; `deviations.md`, section 8).
+
+- **The app draws the reduced fly whatever body a scenario has.** A film and a snapshot carry the root's pose and not the joints. To see the legs, both need the bodies' poses (the engine has them: `Engine::body`), and the view a jointed fly to draw.
+- **A tether is not supported**: a fly held in place is put back each tick with its legs hanging. It needs the root held by the engine.
+- **Adhesion at the feet**, which a fly walking on anything but a level floor needs, and which both published bodies have.
+- **The bench has no measure of a leg**: joint angles, which feet are down, the load on each. An experiment on stepping needs them as measures and traces.
+- **Python**: the jointed body and the engine have no bindings.
+- **The head and the mouth are placed by the reduced body's geometry**, on the root's pose. The jointed body's own description has a head; its eyes and mouth should come from that.
+- **The reserve of energy falls with time only**, since the reduced body's account of walking does not apply. A cost of muscle work would replace it.

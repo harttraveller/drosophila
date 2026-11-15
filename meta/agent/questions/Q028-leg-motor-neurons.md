@@ -1,0 +1,48 @@
+---
+id: Q028
+title: Which leg motor neuron moves which joint which way, how hard, and at what tick can the brain hold a leg?
+status: open
+opened: 2026-11-15
+kind: both
+raised-by: agent
+needs: the jointed body (built 2026-11-15); the literature review planned after it
+---
+
+# Q028: Which leg motor neuron moves which joint which way, how hard, and at what tick can the brain hold a leg?
+
+The jointed body has six muscle groups to a leg. MaleCNS has 381 leg motor neurons in 38 types. Connecting the one to the other needs to know, for each type, the muscle, the joint it moves, the direction and the strength; and the body's stand-in for a muscle has two numbers that were set by hand.
+
+## Why it matters
+
+It is the connection between the nervous system and the body that phase 8 exists for. A wrong assignment (a flexor read as an extensor) makes any result about stepping meaningless, and a hand-set strength decides whether the fly can stand at all.
+
+## What is known
+
+- MaleCNS v1.0, leg motor neurons by type (counted 2026-11-15 from the annotation table; subclasses `fl`, `ml`, `hl`): Acc. ti flexor MN 47, Ti flexor MN 37, Tr flexor MN 35, Acc. tr flexor MN 22, Sternal posterior rotator MN 22, ltm MN 21, Fe reductor MN 20, Sternotrochanter MN 14, Pleural remotor/abductor MN 14, Ti extensor MN 12, Tergotr. MN 12, Sternal anterior rotator MN 12, ltm2-femur MN 12, Tr extensor MN 11, ltm1-tibia MN 9, Ta depressor MN 9 (front legs only), Tergopleural/Pleural promotor MN 8 (front legs only), Sternal adductor MN 6, Ta levator MN 5 (front legs only), and 41 neurons in 19 types named only by number (`MNml78`, `MNhl65` and so on).
+- A reading of those names onto the six groups, **from memory and not checked at a source**: tibia flexors to `flex`; tibia extensor to `extend`; trochanter flexors to `lift`; trochanter extensor, sternotrochanter and tergotrochanter to `depress`; promotor and sternal anterior rotator to `protract`; remotor and sternal posterior rotator to `retract`. No group for the femur reductor, the long tendon muscle, the tarsal muscles or the adductor. The 41 numbered neurons have no reading.
+- The front legs have types the others lack, and the counts differ between pairs: the three pairs are not copies of each other.
+- The body: with every motor neuron silent it rests on its joints' stops and its abdomen. A rule that opposes each joint's angle and speed holds it standing at a tick of 2 ms (`deviations.md`, section 8).
+- The published fly bodies drive joints with position servos and have no muscles (`body-engine-review.md`, section 3), so there is no model to copy the strength from.
+
+## Hypotheses
+
+- **H1. The names are enough for a first connection**, and what is wrong with it will show as a leg that moves the wrong way under a known drive.
+- **H2. The unmodified model's motor neurons are silent or saturated at rest**, as the rest of the network is (Q016), so that the first thing seen with this body is the limp settling and not stepping.
+- **H3. A tick of 20 ms is too long for the brain to hold a leg through**, whatever the circuits do, because the delay round the loop is longer than the leg's own time.
+
+## Tried
+
+- 2026-11-15: the types counted; the body built and tested with no brain. Nothing connected yet.
+
+## Next step
+
+1. Connect the motor neurons to the muscle groups by the reading above, each entry marked as hand-set with the name it was read from, and run the unmodified brain with this body: plan phase 8, step 3. Record what it does.
+2. In the literature review: the muscle each type innervates, the joint and direction, and what is measured of force and speed (the leg motor system of the nerve cord connectomes; the size principle in the tibia flexors). Then replace the hand-set numbers.
+3. Run the same scenario at ticks of 20, 5, 2 and 1 ms (H3).
+
+## When answered, update
+
+- `deviations.md`, section 8
+- the harness generator's `leg_muscle` entries and their `source` text, once they exist
+- `crates/drosophila-core/src/sim/jointed.rs` (`Muscles`)
+- `plan.md`, phase 8

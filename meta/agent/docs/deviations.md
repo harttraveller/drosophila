@@ -13,6 +13,7 @@ With every entry here left unused, the kernel is the published model: it matches
 5. The `settled` preset
 6. Parts that change nothing until used
 7. The reduced body: stand-ins and supplied behaviours
+8. The jointed body: stand-ins
 
 ---
 
@@ -126,3 +127,24 @@ Sorted 2026-11-14, after the user's rule that nothing outside the nervous system
 - **Expected effect of the defaults on fidelity:** closer. The simulated fly now does less: it does not fly, and it does not walk unless a run drives it. Each of those is a true statement about the model and the harness as they are.
 - **One sense is switched off for the brain by default**: leg contact, because as encoded it floods the brain (Q002). That hides a runaway, and is listed here for that reason. It is reported by the body, shown in every run's list of what is engineered, and can be switched on.
 
+## 8. The jointed body: stand-ins
+
+2026-11-15 (plan phase 8, step 2). The second body, `crates/drosophila-core/src/sim/jointed.rs`: legs with joints, moved by the project's physics engine. It decides nothing: it has no gait, no posture it returns to and no rule that starts or stops anything. Whether the fly stands or steps with it is the nervous system's doing. A scenario chooses it with `"body": "jointed"`; the reduced body is the default and is not replaced.
+
+| Stand-in | What it stands for | Numbers and where they are from | What would replace it |
+|---|---|---|---|
+| A muscle group is a torque in proportion to its drive, falling to nothing as the joint reaches a top speed its way | A muscle: its force, and that the force falls as it shortens faster. No dependence on length, no activation delay, no stiffness of its own | Strength 20,000 mg mm²/s² (20 µN mm) at full drive; top speed 100 rad/s. **Both hand-set.** A leg needs about 3,200 to carry a third of the body at a lever of a millimetre, so full drive is about six times that | Muscle properties from the literature, for each muscle; the review after this step |
+| Three driven joints to a leg, each with one pair of muscle groups | A leg's 14 or so muscles and its seven or so degrees of freedom. The channel list has six groups to a leg: protract and retract, lift and depress, flex and extend | The groups are the channel list's (plan phase 4). Which motor neurons belong to which is Q028 | More groups and joints, when the motor neurons are mapped muscle by muscle |
+| The joint at the body turns about one upright axis | The fly's joint between thorax and coxa, which turns three ways and differs between the three pairs of legs | Hand-set. The range, 0.8 rad either way, is hand-set too | Its three axes, as the flybody model has them, with the muscles that move each |
+| The joint between tibia and tarsus is held by a spring | The tarsal muscles (MaleCNS names tarsus depressor and levator motor neurons, in the front legs) | As stiff as the servo the flybody model drives that joint with (40,000 mg mm²/s² a radian), from its model file | A driven joint, when there is a channel for it |
+| The rest of each leg, and the body, are the flybody model's | The fly's own masses, sizes and joints | Read from that model's file as data (Vaxenburg et al. 2025; `bodies/NOTICE.md`). Everything that is not a leg is one rigid part | A model measured from the animal the connectome is of, if there is ever one |
+| The ground is a spring; a joint's end is a spring | The cuticle's and the substrate's give; the joint's own stop | Ground 400,000 mg/s² with damping 48; stops 500,000 mg mm²/s² a radian with damping 500. **Hand-set**, in `physics/engine.rs` | Measured compliance |
+| No adhesion at the feet | The pulvilli and claws, which hold a fly to what it stands on | None. Both published fly bodies have it | Adhesion at a pad (`backlog.md`) |
+
+**What it does not carry out**, and says so in every result: the walking commands (`walk_forward`, `walk_turn` and the rest: with this body the legs are what walks), and a jump, a take-off, a landing and flight. A tether is not supported: a held fly is put back in its place every tick and its legs hang.
+
+**What it does with every motor neuron silent** (measured, `tests/jointed.rs`): it settles 0.29 mm lower and lies still, 74% of its weight on its legs and the rest on the tip of its abdomen. Its legs carry that much because the joint between coxa and femur stands 0.15 rad from the end of its range in the flybody model's pose, and its stop takes the load. So "the fly did not fall" is not, with this body, evidence that anything held it up.
+
+**What it can do** (the same tests): each of the 36 muscle groups turns its joint the way it is named; and a rule written in a test, which drives each pair against its joint's angle and speed at a tick of 2 ms, holds the fly standing with all six feet down. That rule is not in the body and is not the fly's.
+
+**The tick matters with this body.** The brain and the body exchange values once a tick, and a tick has been 20 ms. A joint held by feedback through a 20 ms delay is not held: the test's reflex needs about 2 ms. What tick the fly's own reflexes need is part of Q028.

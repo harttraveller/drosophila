@@ -82,3 +82,7 @@ Articles the user has supplied as PDF files are in `meta/research/paper/`. "Text
 ## Cited by the MaleCNS authors' table and not checked here
 
 The literature harness takes several neuron-to-behaviour assignments from the MaleCNS authors' table of descending neurons (`.local/reference/2025malecns/supplemental_data/dnan_cluster_function_20260509.csv`), which gives a short reference for each. Those not listed above were not looked up: Bidaye 2014 (MDN, backwards walking), Hampel 2015 (DNg62 and DNge078, antennal grooming), Yang 2024 and Rayshubskiy 2025 (DNa01 and DNa02, turning), Namiki 2022 (the DNg02 types, flight), Lima 2005 and Kennedy and Broadie 2018 (the Giant Fiber).
+
+## Bodies
+
+- **Vaxenburg et al. 2025.** Vaxenburg R, Siwanowicz I, Merel J, Robie AA, et al. Whole-body physics simulation of fruit fly locomotion. *Nature*, 2025. [doi:10.1038/s41586-025-09029-4](https://doi.org/10.1038/s41586-025-09029-4). The author list beyond the first four and the volume and pages were not retrieved; the citation is the one the model's repository gives. **The article was not read.** What is cited is its model file (`flybody/fruitfly/assets/fruitfly.xml`, repository commit `d015e9b`), read as data: the masses, inertias, joint places, axes, ranges, springs and dampers of the jointed body (`crates/drosophila-core/bodies/fly-legs.json`, `bodies/NOTICE.md`), and the fact that the model has no muscles and drives its leg joints with position servos (`body-engine-review.md`, section 3).
