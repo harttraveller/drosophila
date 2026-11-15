@@ -295,7 +295,15 @@ export interface Part {
 /** The description of the live simulation: what changes rarely. */
 export interface SessionInfo {
   structure: number;
-  path: string;
+  /** The scenario's file; null for the simulation with no scenario. */
+  path: string | null;
+  open: boolean;
+  /** The simulated seconds it runs for before it stops by itself; null for until it is paused. */
+  limit: number | null;
+  /** Whether every tick is kept to look back at, and how much that takes of the most it may. */
+  record: boolean;
+  kept_bytes: number;
+  kept_most: number;
   base: string[];
   changes: string[];
   scenario: {
@@ -307,7 +315,6 @@ export interface SessionInfo {
   };
   seed: number;
   tick_ms: number;
-  length: number;
   arena: Scenario["world"]["arena"];
   things: LiveThing[];
   flies: number;
@@ -324,7 +331,7 @@ export interface SessionInfo {
   /** Each stretch of ticks whose snapshots have one shape, to read a past snapshot with. */
   eras: { from: number; things: LiveThing[]; gauges: Gauge[]; sections: import("./snapshot").Section[] }[];
   /** The first and the last tick whose snapshot is kept, to look back at. */
-  kept: [number, number];
+  kept: [number, number] | null;
   log: LogLine[];
   error: string | null;
   names: {
@@ -351,6 +358,9 @@ export type Act =
   | { tether: "free" | "pivot" | "fixed" };
 
 export type Pace = "paused" | "fast" | { times: number };
+
+/** How long a simulation runs before it stops by itself. */
+export type RunFor = "scenario" | "indefinite" | { seconds: number };
 
 export interface WatchSpec {
   name: string;

@@ -12,6 +12,7 @@ import type {
   Library,
   Pace,
   Report,
+  RunFor,
   ScenarioEntry,
   SessionInfo,
   Status,
@@ -79,8 +80,10 @@ export const backend = {
   report: (run: string) => send({ cmd: "report", run }) as Promise<Report>,
 
   scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
-  openSession: (path: string, seed: number, watch: WatchSpec[]) =>
-    send({ cmd: "open_session", path, seed, watch }) as Promise<SessionInfo>,
+  openSession: (path: string | null, seed: number, watch: WatchSpec[], runFor: RunFor, record: boolean) =>
+    send({ cmd: "open_session", path, seed, watch, run_for: runFor, record }) as Promise<SessionInfo>,
+  runFor: (runFor: RunFor) => send({ cmd: "run_for", run_for: runFor }),
+  record: (on: boolean) => send({ cmd: "record", on }),
   session: () => send({ cmd: "session" }) as Promise<SessionInfo | null>,
   closeSession: () => send({ cmd: "close_session" }) as Promise<{ closed: boolean }>,
   pace: (pace: Pace) => send({ cmd: "pace", pace }),

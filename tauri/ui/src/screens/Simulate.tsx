@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { backend } from "../backend";
 import { LiveViewport, type LiveCamera } from "../components/LiveViewport";
 import { decode, header } from "../snapshot";
-import type { Act, LiveThing, Pace, ScenarioEntry, SessionInfo, WatchSpec } from "../types";
+import type { Act, LiveThing, Pace, RunFor, ScenarioEntry, SessionInfo, WatchSpec } from "../types";
 import {
   Commands,
   Eyes,
@@ -21,7 +21,10 @@ import {
 } from "./SimulatePanels";
 
 export interface KeptSimulation {
+  /** The scenario's file, or null for a simulation with no scenario. */
   scenario: string | null;
+  /** Whether every tick is kept to look back at. */
+  record: boolean;
   simSeed: number;
   camera: LiveCamera;
   watch: WatchSpec[];
@@ -40,7 +43,8 @@ export const FIRST_WATCH: WatchSpec[] = [
 
 type Tool = "food" | "drop" | "post" | "loom";
 
-const TOOLS: { tool: Tool | null; label: string; glyph: string; about: string }[] = [
+/** `fly` is not a thing but an animal with a brain of its own. */
+const TOOLS: { tool: Tool | "fly" | null; label: string; glyph: string; about: string }[] = [
   { tool: "food", label: "Food", glyph: "◍", about: "A patch of sugar on the floor, 4 mm across, 1 µl" },
   { tool: "drop", label: "Drop", glyph: "●", about: "A drop of sugar, 0.2 µl" },
   { tool: "post", label: "Post", glyph: "▮", about: "A dark post, 2 mm wide and 6 mm high" },
@@ -48,7 +52,7 @@ const TOOLS: { tool: Tool | null; label: string; glyph: string; about: string }[
   { tool: null, label: "Odour", glyph: "≈", about: "Not built yet" },
   { tool: null, label: "Light", glyph: "✳", about: "Not built yet" },
   { tool: null, label: "Wind", glyph: "⇶", about: "Not built yet" },
-  { tool: null, label: "Fly", glyph: "✣", about: "Not built yet: a fly cannot be added to a running world" },
+  { tool: "fly", label: "Fly", glyph: "✣", about: "Another fly, with a brain of its own" },
 ];
 
 const empty = (): LiveFeed => ({ info: null, snap: null, now: null, live: null, history: {} });
@@ -67,6 +71,10 @@ export function Simulate(props: {
 }) {
   const { kept, onKeep, onFail, onInfo } = props;
   const feed = useRef<LiveFeed>(empty());
+  // Counts the simulations opened, and says whether one is being opened: an
+  // answer about the one before must not be taken for the new one's.
+  const generation = useRef(0);
+  const busyOpening = useRef(false);
   const [info, setInfo] = useState<SessionInfo | null>(null);
   const [scenarios, setScenarios] = useState<ScenarioEntry[]>([]);
   const [opening, setOpening] = useState<string | null>(null);
@@ -78,6 +86,11 @@ export function Simulate(props: {
   const [saving, setSaving] = useState<string | null>(null);
   const [saved, setSaved] = useState<{ run: string; verdict: string | null } | null>(null);
   const [status, setStatus] = useState("");
+  // Which fly the camera follows.
+  const [followed, setFollowed] = useState(0);
+  // Asked before a run that has no end is recorded: what to do once it is answered.
+  const [warning, setWarning] = useState<(() => void) | null>(null);
+  const warned = useRef(false);
   // The tick being looked back at, or null when what is shown is now.
   const [looking, setLooking] = useState<number | null>(null);
   const look = useRef<number | null>(null);
@@ -104,15 +117,21 @@ export function Simulate(props: {
   );
 
   const open = useCallback(
-    (path: string, seed: number, steps?: number) => {
-      setOpening(path);
+    (path: string | null, seed: number, steps?: number, runFor?: RunFor) => {
+      setOpening(path ?? "");
+      busyOpening.current = true;
       setSaved(null);
       setSelected(null);
       setTool(null);
+      setFollowed(0);
+      warned.current = false;
       lookAt(null);
       backend
-        .openSession(path, seed, kept.watch)
+        // A scenario runs for its own length. With no scenario it runs for a
+        // minute, unless it is told otherwise.
+        .openSession(path, seed, kept.watch, runFor ?? (path === null ? { seconds: 60 } : "scenario"), kept.record)
         .then((found) => {
+          generation.current += 1;
           feed.current = empty();
           adopt(found);
           setOpened((count) => count + 1);
@@ -120,9 +139,12 @@ export function Simulate(props: {
           if (steps) return backend.step(steps);
         })
         .catch(onFail)
-        .finally(() => setOpening(null));
+        .finally(() => {
+          busyOpening.current = false;
+          setOpening(null);
+        });
     },
-    [adopt, kept.watch, lookAt, onFail, onKeep],
+    [adopt, kept.record, kept.watch, lookAt, onFail, onKeep],
   );
 
   // On arriving: the simulation that is open, or the scenario last open, or
@@ -139,12 +161,11 @@ export function Simulate(props: {
           setOpened((count) => count + 1);
           return;
         }
+        // The scenario that was open, if its file is still there; otherwise
+        // a simulation with no scenario.
         const usable = list.filter((entry) => entry.error === undefined);
-        const first =
-          usable.find((entry) => entry.path === kept.scenario) ??
-          usable.find((entry) => entry.name === "feed") ??
-          usable[0];
-        if (first) open(first.path, kept.simSeed, kept.steps);
+        const found = usable.find((entry) => entry.path === kept.scenario);
+        open(found ? found.path : null, kept.simSeed, kept.steps);
       })
       .catch(onFail);
   }, [adopt, kept, onFail, open]);
@@ -161,13 +182,14 @@ export function Simulate(props: {
     // The tick being looked back at whose snapshot is in hand.
     let shown = -1;
     const describe = () => {
-      if (asking) return;
+      if (asking || busyOpening.current) return;
       asking = true;
       asked = performance.now();
+      const of = generation.current;
       backend
         .session()
         .then((found) => {
-          if (!stop && found) {
+          if (!stop && found && of === generation.current && !busyOpening.current) {
             feed.current.now = found;
             if (look.current === null) feed.current.info = found;
             setInfo(found);
@@ -181,8 +203,11 @@ export function Simulate(props: {
     const loop = async () => {
       if (stop) return;
       requestAnimationFrame(loop);
-      if (busy || performance.now() < failed) return;
+      if (busy || busyOpening.current || performance.now() < failed) return;
       busy = true;
+      const of = generation.current;
+      // What comes back after another simulation was opened is of the old one.
+      const stale = () => stop || of !== generation.current || busyOpening.current;
       try {
         const back = look.current;
         const known = feed.current.now;
@@ -193,7 +218,7 @@ export function Simulate(props: {
           if (shown !== back) {
             const bytes = await backend.snapshot(back);
             const era = [...known.eras].reverse().find((one) => one.from <= back);
-            if (bytes && era && !stop) {
+            if (bytes && era && !stale()) {
               const snap = decode(bytes, era.sections);
               feed.current.info = {
                 ...known,
@@ -209,7 +234,7 @@ export function Simulate(props: {
           return;
         }
         const bytes = await backend.snapshot();
-        if (bytes && !stop) {
+        if (bytes && !stale()) {
           const head = header(bytes);
           if (!known || head.structure !== known.structure || performance.now() - asked > 500) describe();
           if (known) {
@@ -302,6 +327,10 @@ export function Simulate(props: {
         lookAt(null);
         return;
       }
+      if (!now.record || now.kept === null) {
+        say("Recording is off, so nothing is kept to look back at.");
+        return;
+      }
       const tick = Math.round((seconds * 1000) / now.tick_ms);
       if (tick >= live.tick) {
         if (tick > live.tick) say("Cannot go forward: that has not been simulated yet. Run the simulation to get there.");
@@ -362,9 +391,21 @@ export function Simulate(props: {
   );
 
   const run = (running: boolean) => {
+    const now = feed.current.now;
+    if (running && now && now.record && now.limit === null && !warned.current) {
+      // A run with no end, recorded: asked about once for each simulation.
+      setWarning(() => () => run(true));
+      return;
+    }
     // Running goes on from now, whatever was being looked at.
     if (running) lookAt(null);
     backend.pace(running ? pace : "paused").catch(onFail);
+  };
+  const runFor = (next: RunFor) => backend.runFor(next).catch(onFail);
+  const record = (on: boolean) => {
+    if (!on) lookAt(null);
+    onKeep({ record: on });
+    backend.record(on).catch(onFail);
   };
   // The pace is how fast it runs when it runs; choosing one does not start it.
   const choose = (next: Pace) => {
@@ -385,7 +426,7 @@ export function Simulate(props: {
     backend.watch({ name, selector }).catch(onFail);
     onKeep({ watch: [...kept.watch.filter((one) => one.name !== name), { name, selector }] });
   };
-  const record = () => {
+  const saveSession = () => {
     backend
       .saveSession()
       .then((found) => setSaved({ run: found.run, verdict: null }))
@@ -403,8 +444,14 @@ export function Simulate(props: {
       });
   };
 
+  // The same scenario and seed from the start, for as long as this one was set to run.
+  const restart = () => {
+    const now = feed.current.now;
+    if (now) open(now.path, now.seed, undefined, now.limit === null ? "indefinite" : { seconds: now.limit });
+  };
+
   const scene = useMemo(() => `${info?.path ?? ""}#${opened}`, [info?.path, opened]);
-  const entry = scenarios.find((one) => one.path === info?.path);
+  const entry = info?.path ? scenarios.find((one) => one.path === info.path) : undefined;
   const chosen = info?.things.find((thing) => thing.name === selected) ?? null;
 
   if (!info) {
@@ -431,10 +478,11 @@ export function Simulate(props: {
             <div className="body rows">
               <select
                 className="text"
-                value={info.path}
+                value={info.path ?? ""}
                 disabled={opening !== null}
-                onChange={(event) => open(event.target.value, info.seed)}
+                onChange={(event) => open(event.target.value === "" ? null : event.target.value, info.seed)}
               >
+                <option value="">No scenario</option>
                 {scenarios
                   .filter((one) => one.error === undefined)
                   .map((one) => (
@@ -443,11 +491,53 @@ export function Simulate(props: {
                       {one.saved ? " (saved)" : ""}
                     </option>
                   ))}
-                {!entry && <option value={info.path}>{info.scenario.name}</option>}
+                {info.path !== null && !entry && <option value={info.path}>{info.scenario.name}</option>}
               </select>
               <div className="dim small">{info.scenario.about}</div>
+              <div className="switchrow">
+                <span className="dim">Run for</span>
+                <input
+                  className="seed number"
+                  type="number"
+                  min={0.1}
+                  step={1}
+                  disabled={info.limit === null}
+                  defaultValue={info.limit ?? (info.open ? 60 : info.scenario.seconds)}
+                  key={`limit:${info.limit}:${opened}`}
+                  title="Simulated seconds before it stops by itself. Enter sets it."
+                  onKeyDown={(event) => {
+                    const seconds = Number(event.currentTarget.value);
+                    if (event.key === "Enter" && seconds > 0) runFor({ seconds });
+                  }}
+                  onBlur={(event) => {
+                    const seconds = Number(event.currentTarget.value);
+                    if (seconds > 0 && seconds !== info.limit) runFor({ seconds });
+                  }}
+                />
+                <span className="dim">s</span>
+                <label className="check" title="It runs until it is paused">
+                  <input
+                    type="checkbox"
+                    checked={info.limit === null}
+                    onChange={(event) =>
+                      runFor(event.target.checked ? "indefinite" : { seconds: info.open ? 60 : info.scenario.seconds })
+                    }
+                  />
+                  indefinitely
+                </label>
+              </div>
+              <div className="switchrow">
+                <label className="check" title="Keeps every tick in memory, to look back at with the timeline">
+                  <input type="checkbox" checked={info.record} onChange={(event) => record(event.target.checked)} />
+                  Record
+                </label>
+                <span className="dimmer small">
+                  {info.record
+                    ? `${(info.kept_bytes / 1048576).toFixed(0)} of ${(info.kept_most / 1048576).toFixed(0)} MB kept`
+                    : "nothing is kept to look back at"}
+                </span>
+              </div>
               <div className="chips">
-                <span className="chip">{info.scenario.seconds} s</span>
                 <label className="chip">
                   seed{" "}
                   <input
@@ -461,12 +551,14 @@ export function Simulate(props: {
                     }}
                   />
                 </label>
-                <span className="chip" title="The score term this scenario is about, as things stand">
-                  {info.scenario.primary} {primary === undefined ? "–" : primary.toFixed(3)}
-                </span>
+                {!info.open && (
+                  <span className="chip" title="The score term this scenario is about, as things stand">
+                    {info.scenario.primary} {primary === undefined ? "–" : primary.toFixed(3)}
+                  </span>
+                )}
               </div>
               <div className="row">
-                <button disabled={opening !== null} onClick={() => open(info.path, info.seed)}>
+                <button disabled={opening !== null} onClick={() => restart()}>
                   ⏮ Restart
                 </button>
                 <button onClick={() => setSaving(saving === null ? "" : null)}>Save as scenario</button>
@@ -501,7 +593,30 @@ export function Simulate(props: {
           </div>
 
           <div className="panel">
-            <header>In the world</header>
+            <header>
+              Flies
+              <span className="note">click one to follow it</span>
+            </header>
+            <div className="body rows">
+              {Array.from({ length: info.flies }, (_, index) => (
+                <div
+                  key={index}
+                  className={`thing pick agent ${index === followed ? "on" : ""}`}
+                  onClick={() => {
+                    setFollowed(index);
+                    onKeep({ camera: "follow" });
+                    if (index > 0) say("The view follows this fly. The panels still show the first fly's brain, senses and eyes.");
+                  }}
+                >
+                  <span>Fly {index + 1}</span>
+                  <span className="mono dimmer">MaleCNS · {info.base.join(", ") || "published"}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="panel">
+            <header>Objects</header>
             <div className="body rows">
               <div className="thing">
                 <span>Arena</span>
@@ -520,10 +635,7 @@ export function Simulate(props: {
                   </span>
                 </div>
               ))}
-              <div className="thing">
-                <span>{info.flies === 1 ? "Fly 1" : `${info.flies} flies`}</span>
-                <span className="mono dimmer">MaleCNS · {info.base.join(", ") || "published"}</span>
-              </div>
+              {info.things.length === 0 && <div className="dimmer small">Nothing yet. Place something below.</div>}
               {chosen && (
                 <div className="facts mono small">
                   <div>
@@ -570,8 +682,11 @@ export function Simulate(props: {
                   <div
                     key={one.label}
                     title={one.about}
-                    className={`tool ${one.tool === null ? "off" : ""} ${one.tool !== null && one.tool === tool ? "on" : ""}`}
-                    onClick={() => one.tool !== null && setTool(tool === one.tool ? null : one.tool)}
+                    className={`tool ${one.tool === null ? "off" : ""} ${one.tool === "fly" ? "agent" : ""} ${one.tool !== null && one.tool === tool ? "on" : ""}`}
+                    onClick={() => {
+                      if (one.tool === "fly") say("Several flies in one simulation are not supported yet.");
+                      else if (one.tool !== null) setTool(tool === one.tool ? null : one.tool);
+                    }}
                   >
                     <b>{one.glyph}</b>
                     {one.label}
@@ -613,6 +728,8 @@ export function Simulate(props: {
               feed={feed}
               scene={scene}
               camera={kept.camera}
+              onCamera={(camera) => onKeep({ camera })}
+              followed={followed}
               selected={selected}
               placing={tool !== null}
               onFloor={place}
@@ -622,7 +739,7 @@ export function Simulate(props: {
             {looking !== null && <div className="lookingback">looking back · tick {looking}</div>}
             <div className="over top">
               <div className="switch">
-                {(["follow", "orbit", "top"] as const).map((camera) => (
+                {(["follow", "free", "top"] as const).map((camera) => (
                   <span key={camera} className={kept.camera === camera ? "on" : ""} onClick={() => onKeep({ camera })}>
                     {camera[0].toUpperCase() + camera.slice(1)}
                   </span>
@@ -651,7 +768,7 @@ export function Simulate(props: {
             <div className="over bottom mono">
               <span>{status}</span>
               <span className="dimmer">
-                {kept.camera === "orbit" ? "drag turns · " : ""}⌘-drag slides · scroll zooms · double-click centres · 5 mm lines
+                ⌘-drag slides · ⌥-drag turns · scroll zooms · double-click centres · 5 mm lines
               </span>
             </div>
           </div>
@@ -667,6 +784,54 @@ export function Simulate(props: {
           <NotTheFly info={info} onAct={act} />
         </div>
       </div>
+      {warning !== null && (
+        <div className="veil">
+          <div className="modal">
+            <h2>Record a run that has no end?</h2>
+            <p>
+              This simulation runs until you pause it, and recording keeps every tick in memory to look back at:
+              about 39 MB for each minute simulated.
+            </p>
+            <p>
+              It keeps at most {(info.kept_most / 1048576).toFixed(0)} MB, about six and a half minutes; after that the
+              oldest ticks are dropped. Nothing is written to disk unless you save.
+            </p>
+            <div className="row">
+              <button
+                className="primary"
+                onClick={() => {
+                  warned.current = true;
+                  const go = warning;
+                  setWarning(null);
+                  go();
+                }}
+              >
+                Record and run
+              </button>
+              <button
+                onClick={() => {
+                  warned.current = true;
+                  const go = warning;
+                  setWarning(null);
+                  onKeep({ record: false });
+                  lookAt(null);
+                  backend
+                    .record(false)
+                    .then(() => {
+                      // The description says so before the run is asked for again.
+                      if (feed.current.now) feed.current.now = { ...feed.current.now, record: false };
+                      go();
+                    })
+                    .catch(onFail);
+                }}
+              >
+                Run without recording
+              </button>
+              <button onClick={() => setWarning(null)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
       {toast !== null && (
         <div className="toast" onClick={() => setToast(null)}>
           {toast}
@@ -678,13 +843,16 @@ export function Simulate(props: {
         onPace={choose}
         onRun={run}
         onStep={step}
-        onRestart={() => open(info.path, info.seed)}
+        onRestart={() => restart()}
         onSeek={seek}
         looking={looking}
         recording={
           saved === null ? (
-            <button title="Save everything done so far, to make this run again" onClick={record}>
-              <i className="dot" /> Save recording
+            <button
+              title="Saves the scenario, the seed and everything done by hand, with which this run is made again exactly"
+              onClick={saveSession}
+            >
+              <i className="dot" /> Save session
             </button>
           ) : saved.verdict === null ? (
             <button title={saved.run} onClick={check}>

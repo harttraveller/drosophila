@@ -36,6 +36,7 @@ function kept(): Kept {
     scenario: null,
     simSeed: 0,
     camera: "follow",
+    record: true,
     watch: FIRST_WATCH,
   };
   let found = first;
@@ -53,6 +54,8 @@ function kept(): Kept {
   } catch {
     // An address that says nothing readable is ignored.
   }
+  // What an earlier version of the app kept under another name.
+  if ((found.camera as string) === "orbit") found = { ...found, camera: "free" };
   return found;
 }
 
@@ -290,7 +293,7 @@ export function App() {
           onClose={() => setHistory(false)}
           onOpen={(meta) => {
             if (meta.kind === "simulation") {
-              change({ screen: "simulate", scenario: meta.path, simSeed: meta.seeds });
+              change({ screen: "simulate", scenario: meta.path || null, simSeed: meta.seeds });
             } else {
               change({ screen: "experiment", view: "results", path: meta.path });
             }

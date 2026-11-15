@@ -3,9 +3,11 @@
 // anything: a click or a drag is sent as a request, and what is drawn is where
 // the simulation then says things are.
 //
-// The camera: scroll zooms, a drag turns it (in orbit), a drag with Cmd or Ctrl
-// held (or with the middle button) slides the view over the floor, and a
-// double click centres it again.
+// The camera follows a fly, or is free and stays where it is put, or looks
+// straight down. Scroll zooms; a drag with Cmd or Ctrl held (or with the middle
+// button) slides the view over the floor; a drag with Alt held turns it, about
+// the fly when following and about the point of the floor under the pointer
+// when free; a double click centres it on the fly again.
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -14,7 +16,7 @@ import type { Snapshot } from "../snapshot";
 import type { SessionInfo } from "../types";
 import { makeFly, makeThing, place, poseFly, stripes, type FlyModel } from "./Viewport";
 
-export type LiveCamera = "follow" | "orbit" | "top";
+export type LiveCamera = "follow" | "free" | "top";
 
 /** What the view draws from: the description and the latest snapshot. */
 export interface Feed {
@@ -37,6 +39,10 @@ export function LiveViewport(props: {
   /** Changes when another simulation is opened: the scene is built again. */
   scene: string;
   camera: LiveCamera;
+  /** Asked for when a gesture leaves the mode it was made in. */
+  onCamera: (camera: LiveCamera) => void;
+  /** Which fly the camera follows. */
+  followed: number;
   selected: string | null;
   /** A tool is armed: the next click on the floor places something. */
   placing: boolean;
@@ -180,8 +186,12 @@ export function LiveViewport(props: {
     observer.observe(element);
     resize();
 
-    // The camera the user turns: a bearing, a height and a distance about the fly.
-    const orbit = { bearing: 0.95, lift: 0.5, reach: 20, top: arena.radius * 2.75 };
+    // The camera: a bearing, a height and a distance about what it looks at,
+    // and the height it looks down from in the view from above.
+    const orbit = { bearing: 0.95, lift: 0.4, reach: 20, top: arena.radius * 2.75 };
+    // What the free camera looks at, in the picture's own coordinates.
+    const spot = new THREE.Vector3();
+    let mode: LiveCamera | null = null;
     const target = new THREE.Vector3();
     let settled = false;
     // How far the view has been slid from its centre, in the simulation's x and y.
@@ -219,21 +229,44 @@ export function LiveViewport(props: {
       thing: string | null;
       sent: number;
       /** If the view is being slid: the point of the floor that was grabbed,
-       * with the camera and the slide as they were then. */
-      grabbed: { at: [number, number]; camera: THREE.Camera; pan: { x: number; y: number } } | null;
+       * with the camera, the slide and the free camera's spot as they were then. */
+      grabbed: {
+        at: [number, number];
+        camera: THREE.Camera;
+        pan: { x: number; y: number };
+        spot: THREE.Vector3;
+      } | null;
+      /** If the view is being turned: the point it turns about, and the
+       * bearing, the height and the spot as they were then. */
+      turned: { about: THREE.Vector3; bearing: number; lift: number; spot: THREE.Vector3 } | null;
     } | null = null;
     const down = (event: PointerEvent) => {
       const at = onFloor(event);
       const thing = at ? under(at[0], at[1]) : null;
       const grabbed = thing !== null && thing === live.current.selected && !live.current.placing;
       const sliding = event.metaKey || event.ctrlKey || event.button === 1;
+      const turning = event.altKey && !sliding;
+      if (turning && live.current.camera === "top") {
+        // The view from above does not turn: it becomes the free camera,
+        // which does.
+        live.current.onCamera("free");
+        return;
+      }
       press = {
         x: event.clientX,
         y: event.clientY,
         moved: false,
-        thing: grabbed && !sliding ? thing : null,
+        thing: grabbed && !sliding && !turning ? thing : null,
         sent: 0,
-        grabbed: sliding && at ? { at, camera: camera.clone(), pan: { ...pan } } : null,
+        grabbed: sliding && at ? { at, camera: camera.clone(), pan: { ...pan }, spot: spot.clone() } : null,
+        turned: turning
+          ? {
+              about: at ? new THREE.Vector3(at[0], 0, -at[1]) : spot.clone(),
+              bearing: orbit.bearing,
+              lift: orbit.lift,
+              spot: spot.clone(),
+            }
+          : null,
       };
       renderer.domElement.setPointerCapture(event.pointerId);
     };
@@ -249,8 +282,29 @@ export function LiveViewport(props: {
         // so that it does not depend on how often the picture is drawn.
         const at = onFloor(event, press.grabbed.camera);
         if (at) {
-          pan.x = press.grabbed.pan.x - (at[0] - press.grabbed.at[0]);
-          pan.y = press.grabbed.pan.y - (at[1] - press.grabbed.at[1]);
+          const [x, y] = [at[0] - press.grabbed.at[0], at[1] - press.grabbed.at[1]];
+          if (live.current.camera === "free") {
+            spot.set(press.grabbed.spot.x - x, 0, press.grabbed.spot.z + y);
+          } else {
+            pan.x = press.grabbed.pan.x - x;
+            pan.y = press.grabbed.pan.y - y;
+          }
+          settled = false;
+        }
+        return;
+      }
+      if (press.turned !== null) {
+        // Sideways turns the view, up and down tilts it. Following, it turns
+        // about the fly. Free, it turns about the point that was under the
+        // pointer, which stays where it is in the world.
+        const turn = -(event.clientX - press.x) * 0.008;
+        const { about, bearing, lift } = press.turned;
+        orbit.bearing = bearing + turn;
+        orbit.lift = Math.min(Math.max(lift + (event.clientY - press.y) * 0.006, 0.05), 1.5);
+        if (live.current.camera === "free") {
+          const [x, z] = [press.turned.spot.x - about.x, press.turned.spot.z - about.z];
+          const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
+          spot.set(about.x + x * cos + z * sin, 0, about.z - x * sin + z * cos);
           settled = false;
         }
         return;
@@ -266,12 +320,6 @@ export function LiveViewport(props: {
         }
         return;
       }
-      if (live.current.camera === "orbit") {
-        orbit.bearing -= dx * 0.008;
-        orbit.lift = Math.min(Math.max(orbit.lift + dy * 0.006, 0.05), 1.5);
-      }
-      press.x = event.clientX;
-      press.y = event.clientY;
     };
     const up = (event: PointerEvent) => {
       const was = press;
@@ -299,6 +347,8 @@ export function LiveViewport(props: {
     const centre = () => {
       pan.x = 0;
       pan.y = 0;
+      const fly = (flies[live.current.followed] ?? flies[0]).group.position;
+      spot.set(fly.x, 0, fly.z);
       settled = false;
     };
     const menu = (event: Event) => event.preventDefault();
@@ -372,21 +422,39 @@ export function LiveViewport(props: {
         mark.scale.setScalar(chosen.radius + 0.6);
       }
 
-      const fly = flies[0].group.position;
-      const mode = live.current.camera;
+      const fly = (flies[live.current.followed] ?? flies[0]).group.position;
+      const wanted = live.current.camera;
+      if (wanted !== mode) {
+        // Changing how the camera is held does not move the picture, but for
+        // the view from above, which is of the arena.
+        if (wanted === "free") {
+          if (mode === "top") {
+            spot.set(pan.x, 0, -pan.y);
+            orbit.bearing = 0;
+            orbit.lift = 1.2;
+            orbit.reach = Math.min(orbit.top, arena.radius * 3);
+          } else {
+            spot.set(target.x, 0, target.z);
+          }
+        } else {
+          pan.x = 0;
+          pan.y = 0;
+        }
+        settled = false;
+        mode = wanted;
+      }
       if (mode === "top") {
         target.set(pan.x, 0, -pan.y);
         camera.position.set(target.x, orbit.top, target.z + 0.001);
       } else {
-        const aim = new THREE.Vector3(fly.x + pan.x, Math.max(fly.y, 0.4), fly.z - pan.y);
+        const aim =
+          mode === "free"
+            ? spot.clone()
+            : new THREE.Vector3(fly.x + pan.x, Math.max(fly.y, 0.4), fly.z - pan.y);
         if (settled) target.lerp(aim, closing);
         else target.copy(aim);
         settled = true;
-        // Follow keeps one bearing, so that turning shows as turning; orbit
-        // has the bearing the user gave it.
-        const bearing = mode === "orbit" ? orbit.bearing : 0.95;
-        const lift = mode === "orbit" ? orbit.lift : 0.4;
-        const reach = orbit.reach;
+        const { bearing, lift, reach } = orbit;
         camera.position.set(
           target.x + reach * Math.cos(lift) * Math.sin(bearing),
           target.y + reach * Math.sin(lift),

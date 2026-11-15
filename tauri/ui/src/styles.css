@@ -59,8 +59,16 @@ body {
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+  /* Nothing is selected by dragging over it, but what is typed in. WebKit,
+     which the app's window is, needs its own word for it. */
+  -webkit-user-select: none;
   user-select: none;
   cursor: default;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .mono {
@@ -73,6 +81,7 @@ body {
   color: var(--text-3);
 }
 .selectable {
+  -webkit-user-select: text;
   user-select: text;
   cursor: text;
 }
@@ -1064,4 +1073,77 @@ select.text {
   gap: 18px;
   height: 46px;
   padding: 0 12px 4px;
+}
+
+/* An animal with a brain of its own, as against a thing. */
+.thing.agent > span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 4px;
+  background: var(--eye);
+}
+.tool.agent {
+  border-color: rgba(196, 81, 59, 0.55);
+  background: rgba(196, 81, 59, 0.08);
+}
+.tool.agent b {
+  color: #e2826f;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.seed.number {
+  width: 52px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-chip);
+  background: var(--raised);
+}
+.seed.number:disabled {
+  opacity: 0.4;
+}
+.transport.tall .timeline.off {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 5, 6, 0.6);
+}
+.modal {
+  width: 460px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.modal h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal p {
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+.modal .row {
+  margin-top: 16px;
 }

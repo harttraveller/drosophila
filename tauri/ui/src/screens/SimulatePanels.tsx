@@ -577,7 +577,9 @@ export function LiveTransport(props: {
   // The time that is shown, and the time the simulation has reached.
   const now = snap ? snap.seconds : 0;
   const reached = live ? live.seconds : now;
-  const seconds = Math.max(info.scenario.seconds, reached);
+  // The timeline is as long as the run is set to be; with no end set, as long
+  // as what has been simulated.
+  const seconds = Math.max(info.limit ?? 0, reached, 1);
   const seek = (event: React.PointerEvent) => {
     const box = line.current?.getBoundingClientRect();
     if (!box) return;
@@ -595,10 +597,16 @@ export function LiveTransport(props: {
   return (
     <div className="transport tall">
       <div
-        className="timeline"
+        className={`timeline ${info.record ? "" : "off"}`}
         ref={line}
-        title="Drag to look back at what has been simulated"
+        title={
+          info.record
+            ? "Drag to look back at what has been simulated"
+            : "Recording is off: nothing is kept to look back at"
+        }
         onPointerDown={(event) => {
+          // Nothing else on the page is to be selected by the drag.
+          event.preventDefault();
           held.current = true;
           event.currentTarget.setPointerCapture(event.pointerId);
           seek(event);
@@ -609,7 +617,7 @@ export function LiveTransport(props: {
         }}
       >
         <div className="track" />
-        {info.scenario.window && (
+        {info.scenario.window && !info.open && (
           <div
             className="window"
             style={{

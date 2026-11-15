@@ -294,7 +294,11 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
         (opened["base"].clone(), opened["flies"].clone()),
         (json!(["settled"]), json!(1))
     );
-    assert_eq!(opened["length"], 300);
+    assert_eq!(opened["limit"], 6.0);
+    assert_eq!(
+        (opened["open"].clone(), opened["record"].clone()),
+        (json!(false), json!(true))
+    );
     assert!(opened["log"][0]["kind"] == "refused", "{}", opened["log"]);
     let gauges = opened["gauges"].as_array().unwrap();
     let fiber = gauges
@@ -322,6 +326,7 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     assert_eq!((word(0), word(4), tick_of(&first)), (MAGIC, VERSION, 0));
     assert_eq!(word(48) & 1, 0, "opened, it stands still");
     assert_eq!(opened["kept"], json!([0, 0]));
+    assert_eq!(opened["kept_bytes"], first.len());
     assert_eq!(opened["snapshot"]["header"], HEADER);
     let last = opened["snapshot"]["sections"]
         .as_array()
@@ -516,6 +521,87 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
             .iter()
             .any(|one| one["name"] == "A post" && one["saved"] == true)
     );
+
+    // With recording off nothing is kept; on again, it is kept from there.
+    ask(&backend, json!({"cmd": "record", "on": false}));
+    ask(&backend, json!({"cmd": "step", "ticks": 2}));
+    let reached = tick_of(&at_tick(&backend, tick_of(&still) + 2));
+    let described = ask(&backend, json!({"cmd": "session"}));
+    assert_eq!(described["record"], false);
+    assert_eq!(
+        (described["kept"].clone(), described["kept_bytes"].clone()),
+        (Value::Null, json!(0))
+    );
+    assert!(backend.snapshot_at(10).is_none());
+    ask(&backend, json!({"cmd": "record", "on": true}));
+    ask(&backend, json!({"cmd": "step", "ticks": 1}));
+    at_tick(&backend, reached + 1);
+    let described = ask(&backend, json!({"cmd": "session"}));
+    assert_eq!(described["kept"], json!([reached, reached + 1]));
+    assert_eq!(tick_of(&backend.snapshot_at(reached).unwrap()), reached);
+
+    // Set to run for a time, it stops there by itself, once.
+    let until = (reached + 7) as f64 * TICK_MS / 1000.0;
+    ask(
+        &backend,
+        json!({"cmd": "run_for", "run_for": {"seconds": until}}),
+    );
+    ask(&backend, json!({"cmd": "pace", "pace": "fast"}));
+    at_tick(&backend, reached + 7);
+    std::thread::sleep(Duration::from_millis(500));
+    let stopped = backend.snapshot().unwrap();
+    assert_eq!(tick_of(&stopped), reached + 7);
+    let flags = u32::from_le_bytes(stopped[48..52].try_into().unwrap());
+    assert_eq!(flags & 0b11, 0b10, "standing, its time up");
+    let described = ask(&backend, json!({"cmd": "session"}));
+    assert!((described["limit"].as_f64().unwrap() - until).abs() < 1e-9);
+    assert_eq!(
+        described["log"].as_array().unwrap().last().unwrap()["kind"],
+        "end"
+    );
+    // A length that is none is refused in the log, and the one set stays.
+    ask(
+        &backend,
+        json!({"cmd": "run_for", "run_for": {"seconds": -1.0}}),
+    );
+    std::thread::sleep(Duration::from_millis(400));
+    let described = ask(&backend, json!({"cmd": "session"}));
+    assert_eq!(
+        described["log"].as_array().unwrap().last().unwrap()["kind"],
+        "refused"
+    );
+    assert!((described["limit"].as_f64().unwrap() - until).abs() < 1e-9);
+
+    // With no scenario: one fly in an empty arena, with nothing held, that
+    // runs until it is paused.
+    let open = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 1, "record": false}),
+    );
+    assert_eq!(
+        (
+            open["open"].clone(),
+            open["limit"].clone(),
+            open["record"].clone()
+        ),
+        (json!(true), Value::Null, json!(false))
+    );
+    assert_eq!(
+        open["things"].as_array().unwrap().len() + open["inputs"].as_object().unwrap().len(),
+        0
+    );
+    assert_eq!(
+        (open["flies"].clone(), open["kept"].clone()),
+        (json!(1), Value::Null)
+    );
+    ask(&backend, json!({"cmd": "step", "ticks": 3}));
+    at_tick(&backend, 3);
+    let saved = ask(&backend, json!({"cmd": "save_session"}));
+    let checked = ask(
+        &backend,
+        json!({"cmd": "check_recording", "run": saved["run"]}),
+    );
+    assert_eq!(checked["replays"], "exact");
 
     assert_eq!(
         ask(&backend, json!({"cmd": "close_session"}))["closed"],

@@ -16,7 +16,12 @@
 //!   number goes up whenever the shape of the snapshot changes, and the
 //!   snapshot carries the number it was made under.
 //!
-//! The snapshot of every tick is also kept, up to a size, so that the view can
+//! A simulation need not be of a scenario: with none it is one fly in an empty
+//! arena, with nothing supplied and nothing planned ([`OPEN`]). How long it
+//! runs before it stops by itself is set apart from the scenario, and can be
+//! not at all ([`RunFor`]).
+//!
+//! While recording is on, the snapshot of every tick is also kept, up to a size, so that the view can
 //! look back at what has been simulated. Looking back changes nothing: the
 //! simulation stays where it is.
 //!
@@ -73,6 +78,30 @@ pub const FLY: [&str; 12] = [
 ];
 pub const THING: [&str; 4] = ["x", "y", "z", "amount"];
 
+/// The simulation that is not of a scenario: one fly in the middle of an empty
+/// arena. Nothing is held on it and nothing happens that is not done by hand.
+/// Its length is not used: how long it runs is set by [`RunFor`].
+pub const OPEN: &str = r#"{
+  "name": "no scenario",
+  "about": "One fly in an empty arena. Nothing is supplied and nothing is planned: put things in and see what the fly does. It walks only if its brain says so; to supply the walking drive as an experimenter, hold walk_drive under Not the fly.",
+  "seconds": 60.0,
+  "flies": [{"position": [0.0, 0.0, 0.0]}],
+  "primary": "path"
+}"#;
+
+/// How long a session runs before it stops by itself.
+#[derive(Debug, Clone, Copy, PartialEq, Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RunFor {
+    /// The length of its scenario; without a scenario, not at all.
+    #[default]
+    Scenario,
+    /// Until it is paused.
+    Indefinite,
+    /// This many simulated seconds.
+    Seconds(f64),
+}
+
 /// How fast a session runs.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -95,6 +124,9 @@ pub struct Watched {
 pub enum Request {
     Act(Act),
     Watch(Watched),
+    RunFor(RunFor),
+    /// Whether the snapshot of every tick is kept to look back at.
+    Record(bool),
     /// The recording up to here.
     Recording(Sender<WorldRecording>),
     /// The world as it stands, as a scenario of this name.
@@ -191,7 +223,7 @@ pub struct Header {
     /// The whole network's spikes per second.
     pub spikes: f32,
     pub dropped: u32,
-    /// 1 running, 2 the scenario's time is up, 4 stopped by an error, 8 as
+    /// 1 running, 2 the time it was set to run for is up, 4 stopped by an error, 8 as
     /// fast as it runs.
     pub flags: u32,
     /// The pace asked for: a fraction of real time, 0 paused, -1 as fast as
@@ -227,19 +259,29 @@ pub fn encode(header: &Header, sections: [&[f32]; 5], flies: u32, things: u32) -
 }
 
 impl Session {
-    /// Stages a scenario under the presets named and starts its thread,
-    /// paused. Each fly of the scenario gets a brain of its own; the first
-    /// has the seed given and each next one the seed after.
+    /// Stages a scenario, or the open world if no file is given, under the
+    /// presets named and starts its thread, paused. Each fly of the scenario
+    /// gets a brain of its own; the first has the seed given and each next
+    /// one the seed after.
+    #[allow(clippy::too_many_arguments)]
     pub fn open(
         file: &Arc<GraphFile>,
         harness: &Harness,
-        path: &Path,
+        path: Option<&Path>,
         seed: u64,
         base: &[String],
         watch: &[Watched],
+        run_for: RunFor,
+        record: bool,
     ) -> Result<Self, String> {
-        let wrong = |error: &dyn std::fmt::Display| format!("{}: {error}", path.display());
-        let text = std::fs::read_to_string(path).map_err(|error| wrong(&error))?;
+        let wrong = |error: &dyn std::fmt::Display| match path {
+            Some(path) => format!("{}: {error}", path.display()),
+            None => error.to_string(),
+        };
+        let text = match path {
+            Some(path) => std::fs::read_to_string(path).map_err(|error| wrong(&error))?,
+            None => OPEN.to_owned(),
+        };
         let scenario = Scenario::from_json(&text).map_err(|error| wrong(&error))?;
         let variant = Variant {
             extends: base.to_vec(),
@@ -307,7 +349,7 @@ impl Session {
             names: names(&live),
             live,
             gauges,
-            path: path.to_path_buf(),
+            path: path.map(Path::to_path_buf),
             base: base.to_vec(),
             changes: variant.changes(),
             log,
@@ -318,13 +360,16 @@ impl Session {
             recent: VecDeque::new(),
             factor: 0.0,
             seen: Seen::default(),
-            noted_end: false,
+            limit: None,
+            noted: None,
+            record,
             fired: BTreeMap::new(),
             events,
             eras: Vec::new(),
             shape: None,
         };
         // The first description and snapshot are there before this returns.
+        runner.run_for(run_for)?;
         runner.keep();
         runner.describe();
         runner.publish(false);
@@ -471,7 +516,8 @@ struct Runner {
     live: Live<Fly<f32>>,
     gauges: Gauges,
     names: Value,
-    path: PathBuf,
+    /// The scenario's file; none for the open world.
+    path: Option<PathBuf>,
     base: Vec<String>,
     changes: Vec<String>,
     log: Vec<Value>,
@@ -483,7 +529,11 @@ struct Runner {
     recent: VecDeque<Instant>,
     factor: f64,
     seen: Seen,
-    noted_end: bool,
+    /// The tick it stops at by itself, if any, and the one it has stopped at.
+    limit: Option<u64>,
+    noted: Option<u64>,
+    /// Whether the snapshot of every tick is kept.
+    record: bool,
     /// For each actuator value that is an event: the last tick it fired at.
     fired: BTreeMap<usize, u64>,
     /// Which actuator values are events.
@@ -522,6 +572,30 @@ impl Runner {
             .push(json!({ "tick": tick, "kind": kind, "text": text.into() }));
     }
 
+    /// Sets how long it runs before it stops by itself.
+    fn run_for(&mut self, run_for: RunFor) -> Result<(), String> {
+        self.limit = match run_for {
+            RunFor::Scenario if self.path.is_some() => Some(self.live.length()),
+            RunFor::Scenario | RunFor::Indefinite => None,
+            RunFor::Seconds(seconds) => {
+                if !(seconds.is_finite() && seconds > 0.0) {
+                    return Err(format!("{seconds} s is not a length of time to run for"));
+                }
+                Some(((seconds * 1000.0 / TICK_MS).round() as u64).max(1))
+            }
+        };
+        // A time that has passed already is not stopped at.
+        let ticks = self.live.simulation().ticks();
+        self.noted = self.limit.filter(|&limit| limit <= ticks);
+        Ok(())
+    }
+
+    /// Whether the time it was set to run for is up.
+    fn time_up(&self) -> bool {
+        self.limit
+            .is_some_and(|limit| self.live.simulation().ticks() >= limit)
+    }
+
     fn answer(&mut self, request: Request) {
         match request {
             Request::Act(act) => {
@@ -550,6 +624,25 @@ impl Runner {
                 {
                     Ok(()) => self.note("watch", format!("watching {}", watched.name)),
                     Err(error) => self.note("refused", error.to_string()),
+                }
+                self.structure += 1;
+            }
+            Request::RunFor(run_for) => {
+                if let Err(error) = self.run_for(run_for) {
+                    self.note("refused", error);
+                }
+                self.structure += 1;
+            }
+            Request::Record(on) => {
+                self.record = on;
+                // A new stretch of ticks starts here, or what was kept goes.
+                self.shape = None;
+                if on {
+                    self.keep();
+                } else {
+                    let mut past = self.shared.past.lock().expect("no holder panics");
+                    past.snapshots.clear();
+                    past.bytes = 0;
                 }
                 self.structure += 1;
             }
@@ -670,11 +763,11 @@ impl Runner {
         let inputs: BTreeMap<&str, f64> = simulation.inputs().collect();
         let gauges = self.gauges_told();
         let sections = self.sections_told();
-        let kept = {
+        // The first and the last tick kept, and what they take in memory.
+        let (kept, kept_bytes) = {
             let past = self.shared.past.lock().expect("no holder panics");
-            let first = past.snapshots.front().map_or(0, |(tick, _)| *tick);
-            let last = past.snapshots.back().map_or(0, |(tick, _)| *tick);
-            [first, last]
+            let ends = past.snapshots.front().zip(past.snapshots.back());
+            (ends.map(|(first, last)| [first.0, last.0]), past.bytes)
         };
         let description = json!({
             "structure": self.structure,
@@ -690,7 +783,11 @@ impl Runner {
             },
             "seed": self.live.seed(),
             "tick_ms": TICK_MS,
-            "length": self.live.length(),
+            "open": self.path.is_none(),
+            "limit": self.limit.map(|limit| limit as f64 * TICK_MS / 1000.0),
+            "record": self.record,
+            "kept_bytes": kept_bytes,
+            "kept_most": KEPT_BYTES,
             "arena": world.arena,
             "things": world.things,
             "flies": simulation.creatures().len(),
@@ -748,6 +845,9 @@ impl Runner {
 
     /// Keeps the snapshot of the tick just made, to be looked back at.
     fn keep(&mut self) {
+        if !self.record {
+            return;
+        }
         let simulation = self.live.simulation();
         let tick = simulation.ticks();
         // A snapshot can be read only with the things and gauges there were
@@ -826,7 +926,7 @@ impl Runner {
             rates.extend(self.gauges.rates(index).map(|rate| rate as f32));
         }
         let flags = u32::from(running)
-            | (u32::from(self.live.ended()) << 1)
+            | (u32::from(self.time_up()) << 1)
             | (u32::from(self.error.is_some()) << 2)
             | (u32::from(self.pace == Pace::Fast) << 3);
         let header = Header {
@@ -911,11 +1011,11 @@ impl Runner {
             let running = (single || self.pace != Pace::Paused) && self.error.is_none();
             if running {
                 self.tick();
-                if self.live.ended() && !self.noted_end {
-                    // The scenario's time is up: stop there once. It can be
-                    // run on from here.
-                    self.noted_end = true;
-                    self.note("end", "the scenario's time is up");
+                if self.time_up() && self.noted != self.limit {
+                    // The time it was to run for is up: stop there once. It
+                    // can be run on from here.
+                    self.noted = self.limit;
+                    self.note("end", "the time it was set to run for is up");
                     self.structure += 1;
                     self.shared.inbox.lock().expect("no holder panics").pace = Pace::Paused;
                     self.pace = Pace::Paused;

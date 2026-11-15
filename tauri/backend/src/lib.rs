@@ -30,7 +30,7 @@ use drosophila_core::sim::{Act, Scenario, SimError, WorldRecording};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use session::{Pace, Request, Session, TICK_MS, Watched};
+use session::{Pace, Request, RunFor, Session, TICK_MS, Watched};
 
 /// What a film is kept under: the experiment's file, the arm and the seed.
 type FilmKey = (String, String, u64);
@@ -130,15 +130,32 @@ pub enum Command {
     /// The scenario files: the core's and the ones saved from the app.
     Scenarios,
     /// Stages a scenario as the live simulation, paused, in place of the one
-    /// there is. `base` is the presets it runs under; `settled` if not given.
+    /// there is; with no `path`, one fly in an empty arena. `base` is the
+    /// presets it runs under; `settled` if not given. `run_for` is how long
+    /// it runs before it stops by itself: `"scenario"` (the scenario's
+    /// length; without a scenario, not at all), `"indefinite"` or
+    /// `{"seconds": 30}`. `record` keeps every tick to look back at.
     OpenSession {
-        path: String,
+        #[serde(default)]
+        path: Option<String>,
         #[serde(default)]
         seed: u64,
         #[serde(default)]
         base: Option<Vec<String>>,
         #[serde(default)]
         watch: Vec<Watched>,
+        #[serde(default)]
+        run_for: RunFor,
+        #[serde(default = "yes")]
+        record: bool,
+    },
+    /// Sets how long the live simulation runs before it stops by itself.
+    RunFor {
+        run_for: RunFor,
+    },
+    /// Switches the keeping of every tick on or off. Off, what was kept goes.
+    Record {
+        on: bool,
     },
     /// The live simulation's description, or `null` if there is none.
     Session,
@@ -176,6 +193,10 @@ pub enum Command {
 
 fn one() -> u64 {
     1
+}
+
+fn yes() -> bool {
+    true
 }
 
 /// How a job stands.
@@ -338,7 +359,17 @@ impl Backend {
                 seed,
                 base,
                 watch,
-            } => self.open_session(&path, seed, base, &watch),
+                run_for,
+                record,
+            } => self.open_session(path.as_deref(), seed, base, &watch, run_for, record),
+            Command::RunFor { run_for } => self.live(|session| {
+                session.ask(Request::RunFor(run_for));
+                Ok(json!({}))
+            }),
+            Command::Record { on } => self.live(|session| {
+                session.ask(Request::Record(on));
+                Ok(json!({}))
+            }),
             Command::Session => Ok(self
                 .live(|session| Ok((*session.description()).clone()))
                 .unwrap_or(Value::Null)),
@@ -826,10 +857,12 @@ impl Backend {
 
     fn open_session(
         &self,
-        path: &str,
+        path: Option<&str>,
         seed: u64,
         base: Option<Vec<String>>,
         watch: &[Watched],
+        run_for: RunFor,
+        record: bool,
     ) -> Result<Value, String> {
         let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
         // The one there is ends first: two brains of this size at once are
@@ -838,10 +871,12 @@ impl Backend {
         let session = Session::open(
             &self.file,
             &self.harness,
-            Path::new(path),
+            path.map(Path::new),
             seed,
             &base,
             watch,
+            run_for,
+            record,
         )?;
         let description = (*session.description()).clone();
         *self.session.lock().expect("no holder panics") = Some(session);
