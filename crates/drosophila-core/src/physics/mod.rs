@@ -28,3 +28,4 @@ mod spatial;
 pub use engine::{Drive, Engine, Ground, Stops};
 pub use exact::sin_cos;
 pub use mechanism::{Hexapod, Hinge, JOINTS, LEGS, Link, Mechanism, Pad, PhysicsError, Root};
+pub use spatial::quaternion_of;

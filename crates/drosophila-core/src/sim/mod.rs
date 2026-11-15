@@ -18,6 +18,7 @@
 pub mod body;
 mod creature;
 pub mod eye;
+mod figure;
 mod fly;
 mod jointed;
 mod live;
@@ -31,8 +32,9 @@ use std::fmt;
 pub use body::{Anatomy, Body, BodyKind, Flat, FlyBody, Ground, Mode, Parts, ReducedBody, Shape};
 pub use creature::{Beat, Clock, Creature, Mind, QUIET};
 pub use eye::{Eyes, View};
+pub use figure::{FLY_FIGURE, Figure, Surface};
 pub use fly::{Checkpoint, Fly, Options, Replay};
-pub use jointed::{JointedBody, Muscles, PHYSICS_STEP};
+pub use jointed::{JointedBody, Muscles, PHYSICS_STEP, Stance};
 pub use live::{Act, Gauge, Gauges, Live};
 pub use recording::{Frame, Mark, Recording, What};
 pub use scenario::{Event, Outcome, Scenario, Start, WorldRecording};

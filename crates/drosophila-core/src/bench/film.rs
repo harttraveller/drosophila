@@ -38,6 +38,10 @@ pub struct Frame {
     /// For each thing in the world at this tick: its place in [`Film::things`]
     /// and where it is.
     pub things: Vec<(u32, [f32; 3])>,
+    /// For each fly whose body has parts, where each is
+    /// ([`Body::poses`]): the root, then every link. Empty if no fly's has.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<Vec<[f32; 7]>>,
 }
 
 /// Something that happened at a tick.
@@ -194,9 +198,25 @@ impl Bench<'_> {
                                 });
                             placed.push((index as u32, thing.position.map(|value| value as f32)));
                         }
+                        let mut parts: Vec<Vec<[f32; 7]>> = Vec::new();
+                        let mut poses = Vec::new();
+                        for creature in simulation.creatures() {
+                            poses.clear();
+                            creature.body().poses(&mut poses);
+                            parts.push(
+                                poses
+                                    .iter()
+                                    .map(|pose| pose.map(|value| value as f32))
+                                    .collect(),
+                            );
+                        }
+                        if parts.iter().all(Vec::is_empty) {
+                            parts.clear();
+                        }
                         frames.push(Frame {
                             flies,
                             things: placed,
+                            parts,
                         });
                     })?;
                 let (measures, trace) = meter.finish();

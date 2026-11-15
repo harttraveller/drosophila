@@ -43,7 +43,7 @@
 
 use super::body::{Anatomy, Body, Ground, Mode, Parts, ReducedBody, STEP, State};
 use crate::harness::Layout;
-use crate::physics::{Drive, Engine, Mechanism};
+use crate::physics::{Drive, Engine, Mechanism, quaternion_of};
 
 /// The jointed body's description, made from the flybody model.
 const FLY: &str = include_str!("../../bodies/fly-legs.json");
@@ -116,6 +116,25 @@ pub struct JointedBody {
     actuator_count: usize,
 }
 
+/// How the jointed body stands when it is made: what a picture of it needs
+/// to draw it standing, and to draw a body that is one piece as a fly.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Stance {
+    /// How high the root's origin is above the floor.
+    pub height: f64,
+    /// Each link in the order of the body's description, with its origin in
+    /// the root's frame. A link's axes are the root's while it stands.
+    pub links: Vec<(String, [f64; 3])>,
+}
+
+/// How high the root's origin is above a floor that the lowest foot just
+/// touches, with the engine as it is placed.
+fn height_of(engine: &Engine) -> f64 {
+    (0..6)
+        .map(|foot| engine.mechanism().pads[foot].radius - engine.pad(foot)[2])
+        .fold(f64::NEG_INFINITY, f64::max)
+}
+
 /// A heading as a quaternion about the upright axis.
 fn facing(yaw: f64) -> [f64; 4] {
     let (sin, cos) = crate::physics::sin_cos(yaw / 2.0);
@@ -123,6 +142,21 @@ fn facing(yaw: f64) -> [f64; 4] {
 }
 
 impl JointedBody {
+    /// The stand-ins this body is made with: a name and what it is. They are
+    /// listed in `deviations.md`, section 8.
+    pub const STAND_INS: [(&'static str, &'static str); 2] = [
+        (
+            "muscles",
+            "each group a torque in proportion to its drive that falls off with speed",
+        ),
+        (
+            "jointed legs",
+            "with one axis at the body and no muscle at the tarsus",
+        ),
+    ];
+    /// Of the reduced body's parts, the ones that act on this body.
+    pub const SWITCHED: [&'static str; 2] = ["energy", "walk_urge"];
+
     /// A body standing at a position, facing along `yaw`, with every muscle
     /// at rest.
     ///
@@ -174,9 +208,7 @@ impl JointedBody {
         let joints = mechanism.links.len();
         let mut engine = Engine::new(mechanism).expect("the body in the crate is sound");
         // How high it stands: its lowest foot just touching.
-        let standing = (0..6)
-            .map(|foot| engine.mechanism().pads[foot].radius - engine.pad(foot)[2])
-            .fold(f64::NEG_INFINITY, f64::max);
+        let standing = height_of(&engine);
         let mut body = Self {
             rest: ReducedBody::new(layout, position, yaw),
             engine: {
@@ -194,6 +226,33 @@ impl JointedBody {
         };
         body.stand_at(position, yaw);
         body
+    }
+
+    /// How the body stands when it is made. It does not depend on a fly.
+    ///
+    /// # Panics
+    /// If the body's description in the crate is not a sound mechanism.
+    pub fn stance() -> Stance {
+        let mechanism = Mechanism::from_json(FLY).expect("the body in the crate is sound");
+        let engine = Engine::new(mechanism).expect("the body in the crate is sound");
+        let root = engine.body(0).1;
+        let links = engine
+            .mechanism()
+            .links
+            .iter()
+            .enumerate()
+            .map(|(index, link)| {
+                let at = engine.body(index + 1).1;
+                (
+                    link.name.clone(),
+                    std::array::from_fn(|axis| at[axis] - root[axis]),
+                )
+            })
+            .collect();
+        Stance {
+            height: height_of(&engine),
+            links,
+        }
     }
 
     /// Puts it standing at a position, at rest.
@@ -370,6 +429,14 @@ impl Body for JointedBody {
 
     fn hash(&self) -> u64 {
         self.rest.hash() ^ self.engine.hash().rotate_left(17)
+    }
+
+    fn poses(&self, out: &mut Vec<[f64; 7]>) {
+        for body in 0..=self.drives.len() {
+            let (axes, at) = self.engine.body(body);
+            let [w, x, y, z] = quaternion_of(&axes);
+            out.push([at[0], at[1], at[2], w, x, y, z]);
+        }
     }
 
     fn engineered(&self) -> Vec<String> {

@@ -534,6 +534,13 @@ pub trait Body {
 
     /// What the body supplies that the brain did not ask for.
     fn engineered(&self) -> Vec<String>;
+
+    /// Where each part of a body that has parts is, for drawing it: the root
+    /// and then each link in the order of the body's description, each as a
+    /// place in the world (x, y, z) and a turn (a unit quaternion, scalar
+    /// first). A body that is one piece adds nothing, and is drawn standing
+    /// at the place and heading of its state.
+    fn poses(&self, _out: &mut Vec<[f64; 7]>) {}
 }
 
 /// Where the body's channels are among the sensor and actuator values.
@@ -1236,6 +1243,24 @@ impl FlyBody {
         }
     }
 
+    /// The names of the parts that act on this body when they are switched.
+    /// The jointed body keeps the reduced body's switches and uses two.
+    pub fn switched(&self) -> &'static [&'static str] {
+        match self {
+            Self::Reduced(_) => &Parts::NAMES,
+            Self::Jointed(_) => &super::JointedBody::SWITCHED,
+        }
+    }
+
+    /// What stands in for a part of the fly in this body whenever it is
+    /// used, with no switch: a name and what it is.
+    pub fn fixed(&self) -> &'static [(&'static str, &'static str)] {
+        match self {
+            Self::Reduced(_) => &[],
+            Self::Jointed(_) => &super::JointedBody::STAND_INS,
+        }
+    }
+
     fn inner(&self) -> &dyn Body {
         match self {
             Self::Reduced(body) => body.as_ref(),
@@ -1282,5 +1307,9 @@ impl Body for FlyBody {
 
     fn engineered(&self) -> Vec<String> {
         self.inner().engineered()
+    }
+
+    fn poses(&self, out: &mut Vec<[f64; 7]>) {
+        self.inner().poses(out);
     }
 }

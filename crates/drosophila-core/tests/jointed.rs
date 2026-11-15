@@ -8,7 +8,7 @@
 
 use drosophila_core::harness::Layout;
 use drosophila_core::sim::body::{Body, Flat};
-use drosophila_core::sim::{BodyKind, Clock, FlyBody, JointedBody, Scenario};
+use drosophila_core::sim::{BodyKind, Clock, Figure, FlyBody, JointedBody, ReducedBody, Scenario};
 
 const LEGS: [&str; 6] = ["LF", "LM", "LH", "RF", "RM", "RH"];
 /// A muscle group, the joint whose angle it changes, and which way.
@@ -311,4 +311,209 @@ fn a_scenario_can_put_its_flies_in_it_and_the_world_can_move_it() {
             after[foot]
         );
     }
+}
+
+/// A turn (a unit quaternion, scalar first) applied to a point.
+fn turn(q: [f64; 4], v: [f64; 3]) -> [f64; 3] {
+    let [w, x, y, z] = q;
+    let u = [x, y, z];
+    let cross = |a: [f64; 3], b: [f64; 3]| {
+        [
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        ]
+    };
+    let t = cross(u, v).map(|part| 2.0 * part);
+    let s = cross(u, t);
+    std::array::from_fn(|axis| v[axis] + w * t[axis] + s[axis])
+}
+
+#[test]
+fn the_figure_is_drawn_on_this_bodys_parts() {
+    let figure = Figure::fly();
+    let stance = JointedBody::stance();
+    assert_eq!(stance.links.len(), 48);
+    // Every surface is on the root or on a link the body has, and is sound.
+    let mut lowest = f64::INFINITY;
+    let mut drawn = std::collections::BTreeSet::new();
+    let mut triangles = 0;
+    for part in &figure.parts {
+        let origin = if part.link.is_empty() {
+            [0.0; 3]
+        } else {
+            stance
+                .links
+                .iter()
+                .find(|(name, _)| *name == part.link)
+                .unwrap_or_else(|| panic!("the body has no link {}", part.link))
+                .1
+        };
+        assert!(
+            figure.materials.contains_key(&part.material),
+            "{}",
+            part.material
+        );
+        assert_eq!(part.vertices.len() % 3, 0);
+        assert_eq!(part.triangles.len() % 3, 0);
+        let corners = part.vertices.len() / 3;
+        assert!(
+            part.triangles
+                .iter()
+                .all(|&corner| (corner as usize) < corners)
+        );
+        triangles += part.triangles.len() / 3;
+        match part.moved_by.as_deref() {
+            None => {
+                assert!(part.places.is_empty());
+                drawn.insert(part.link.clone());
+                for corner in part.vertices.chunks(3) {
+                    lowest = lowest.min(origin[2] + f64::from(corner[2]) * figure.unit);
+                }
+            }
+            Some(by) => {
+                assert!(by == "wings" || by == "proboscis", "{by}");
+                assert!(
+                    part.places.len() >= 2,
+                    "{} has places to be between",
+                    part.name
+                );
+                for place in &part.places {
+                    let length: f64 = place[3..].iter().map(|part| part * part).sum();
+                    assert!((length - 1.0).abs() < 1e-4, "a turn is a unit quaternion");
+                }
+            }
+        }
+    }
+    // Every link is drawn, and the root.
+    assert_eq!(drawn.len(), 49);
+    assert!(
+        triangles > 20_000 && triangles < 80_000,
+        "{triangles} triangles"
+    );
+    // The figure stands where the body does: its lowest point, a claw, is at
+    // the floor when the root is at the height the body stands at.
+    assert!(
+        (lowest + stance.height).abs() < 0.03,
+        "the figure's lowest point is {lowest} mm below the root, which stands {} mm up",
+        stance.height
+    );
+
+    // The proboscis reaches further down the further out it is, and a wing
+    // lies nearer the body's middle line folded than spread.
+    let place_of = |name: &str, which: usize| {
+        let part = figure.parts.iter().find(|part| part.name == name).unwrap();
+        part.places[which.min(part.places.len() - 1)]
+    };
+    assert!(place_of("haustellum", usize::MAX)[2] < place_of("haustellum", 0)[2] - 0.2);
+    let tip = |which: usize| {
+        let part = figure
+            .parts
+            .iter()
+            .find(|part| part.name == "wing_left")
+            .unwrap();
+        let place = part.places[which];
+        // The corner of the wing furthest from its hinge.
+        let far = part
+            .vertices
+            .chunks(3)
+            .map(|corner| {
+                corner
+                    .iter()
+                    .map(|&value| f64::from(value) * figure.unit)
+                    .collect::<Vec<_>>()
+            })
+            .max_by(|a, b| {
+                let size = |v: &Vec<f64>| v.iter().map(|part| part * part).sum::<f64>();
+                size(a).total_cmp(&size(b))
+            })
+            .unwrap();
+        let turned = turn(
+            [place[3], place[4], place[5], place[6]],
+            [far[0], far[1], far[2]],
+        );
+        [
+            place[0] + turned[0],
+            place[1] + turned[1],
+            place[2] + turned[2],
+        ]
+    };
+    let (folded, spread) = (tip(0), tip(1));
+    assert!(
+        spread[1] > 2.0,
+        "spread, the left wing reaches out to the left: {spread:?}"
+    );
+    assert!(
+        folded[1].abs() < 1.0 && folded[0] < -1.0,
+        "folded, it lies back over the abdomen: {folded:?}"
+    );
+}
+
+#[test]
+fn a_body_says_where_its_parts_are_for_a_picture() {
+    let layout = Layout::new();
+    // The reduced body is one piece: it has no parts to place.
+    let mut none = Vec::new();
+    ReducedBody::new(&layout, [0.0; 3], 0.0).poses(&mut none);
+    assert!(none.is_empty());
+
+    // The jointed body, as it is made, stands as its stance says.
+    let stance = JointedBody::stance();
+    let mut body = JointedBody::new(&layout, [3.0, -2.0, 0.0], 0.0);
+    let mut poses = Vec::new();
+    body.poses(&mut poses);
+    assert_eq!(poses.len(), 49);
+    assert!((poses[0][0] - 3.0).abs() < 1e-12 && (poses[0][1] + 2.0).abs() < 1e-12);
+    assert!((poses[0][2] - stance.height).abs() < 1e-12);
+    for (pose, (name, at)) in poses[1..].iter().zip(&stance.links) {
+        for axis in 0..3 {
+            assert!(
+                (pose[axis] - poses[0][axis] - at[axis]).abs() < 1e-9,
+                "{name}"
+            );
+        }
+        assert!(
+            (pose[3] - 1.0).abs() < 1e-9,
+            "{name} is not turned while it stands"
+        );
+    }
+
+    // Facing another way, every part is turned with it: a quarter turn to
+    // the left puts what was ahead of the root to its left.
+    let quarter = std::f64::consts::FRAC_PI_2;
+    let turned = JointedBody::new(&layout, [0.0; 3], quarter);
+    let mut placed = Vec::new();
+    turned.poses(&mut placed);
+    for (pose, (name, at)) in placed[1..].iter().zip(&stance.links) {
+        assert!(
+            (pose[0] + at[1]).abs() < 1e-9 && (pose[1] - at[0]).abs() < 1e-9,
+            "{name}"
+        );
+        let q = [pose[3], pose[4], pose[5], pose[6]];
+        let ahead = turn(q, [1.0, 0.0, 0.0]);
+        assert!(
+            ahead[0].abs() < 1e-9 && (ahead[1] - 1.0).abs() < 1e-9,
+            "{name}: {ahead:?}"
+        );
+    }
+
+    // With a muscle driven, a leg's parts move and the others stay.
+    let slot = layout.slot("leg_muscle", "LF.lift").unwrap();
+    let mut actuators = vec![0.0; layout.actuator_count()];
+    actuators[slot] = 1.0;
+    for _ in 0..10 {
+        body.act(&actuators, 2.0, &Flat(0.0));
+    }
+    let mut after = Vec::new();
+    body.poses(&mut after);
+    let lift = stance
+        .links
+        .iter()
+        .position(|(name, _)| name == "LF.lift")
+        .unwrap()
+        + 1;
+    assert!(
+        (after[lift][3] - 1.0).abs() > 1e-3,
+        "the lifted femur has turned"
+    );
 }

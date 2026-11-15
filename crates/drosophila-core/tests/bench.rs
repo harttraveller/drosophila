@@ -768,6 +768,45 @@ fn one_fly_can_be_simulated_again_as_a_film_and_a_run_can_be_watched() {
     assert_eq!(cut.measures["ingested"], 0.0);
     assert_eq!(cut.changes.len(), 1);
     assert!(bench.film(&experiment, "nobody", 0).is_err());
+    // The reduced body is one piece: a frame has no parts to place, and the
+    // film's text does not mention them.
+    assert!(cut.frames.iter().all(|frame| frame.parts.is_empty()));
+    assert!(!cut.to_json().contains("\"parts\""));
+
+    // A fly with jointed legs is filmed with where each of its parts is: the
+    // root and its 48 links at every tick. Nothing drives its muscles, so
+    // its root sinks.
+    std::fs::write(
+        folder.path().join("limp.json"),
+        r#"{"name": "limp", "about": "A fly with jointed legs, left alone.", "seconds": 0.4,
+            "body": "jointed", "flies": [{"position": [0.0, 0.0, 0.0]}], "primary": "path"}"#,
+    )
+    .unwrap();
+    let limp = folder.path().join("limp-experiment.json");
+    std::fs::write(
+        &limp,
+        r#"{"name": "limp", "protocol": {"world": {"scenario_file": "limp.json"}},
+            "read": {"motor": {"type": ["MN9"]}}, "seeds": 1}"#,
+    )
+    .unwrap();
+    let film = bench
+        .film(&Experiment::from_file(&limp).unwrap(), "intact", 0)
+        .unwrap();
+    assert_eq!(film.frames.len(), 20);
+    assert!(
+        film.frames
+            .iter()
+            .all(|frame| frame.parts.len() == 1 && frame.parts[0].len() == 49)
+    );
+    let height = |frame: usize| film.frames[frame].parts[0][0][2];
+    assert!(
+        height(19) < height(0) - 0.02,
+        "{} then {}",
+        height(0),
+        height(19)
+    );
+    let again: drosophila_core::bench::Film = serde_json::from_str(&film.to_json()).unwrap();
+    assert_eq!(again.frames[19].parts, film.frames[19].parts);
 
     // The brain alone has no world to film: the readings, and no frames.
     let brain = Experiment::from_json(SUGAR).unwrap();
