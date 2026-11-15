@@ -202,3 +202,15 @@ From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
 - **A second fly in a film's view.** A film holds every fly; the view draws the first.
 - **A self-test in the checks.** `DROSOPHILA_SELFTEST=1` opens a real window, so it is run by hand and not by `uv run check`. The same goes for driving Simulate with real clicks in a headless browser, which was done by a script that is not in the repository.
 - **Packaging**: icons in every size, a bundle, signing (plan phase 7).
+
+## The physics engine: what is left
+
+From building its first version (2026-11-15; `plan.md`, phase 8). None of it blocks the leg model.
+
+- **A sliding pad is taken at the start of the step.** It is the one force that is. In the spike it is why the simple fly's walk failed at steps of 0.5 and 1 ms while it stood at rest at both. Not run down. The engine is used at 0.1 to 0.2 ms, where it does not show.
+- **The ground's damping is one number, not scaled by what presses on it.** It is set for a fly's foot. A ball of 5 mg dropped on it rings for a second before it rests. MuJoCo scales its contact by the inertia at the contact; ours should when loose things arrive.
+- **Adhesion** at a pad, which both published fly bodies rely on: with the leg model.
+- **Capsules, and contact with things and with other bodies**: with the world's things becoming bodies of this engine.
+- **The pinned hash has been checked on one machine.** The engine uses only operations that give the same bits everywhere, by design; that it does so is to be shown on a second machine (Linux, x86) before it is relied on.
+- **The integration is of first order.** Limbs swinging freely at 80 rad/s lose or gain a fifth of their energy in a tenth of a second at a step of 0.1 ms. Damped and held joints are far from that, but a better integrator is a known improvement.
+- **Each body's inertia is carried back to its parent as a full six by six product**, the largest cost of a step. A spatial inertia has structure that would make it cheaper. Not needed at 4 microseconds.

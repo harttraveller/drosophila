@@ -2,7 +2,9 @@
 
 2026-11-15. A follow-up to `body-physics.md`, asked for by the user: MuJoCo is to be avoided (it would bring C++ into the project), Rapier measured far too slow, so the remaining path is an engine of our own. Before taking it: what would we be giving up, what would we have to find out again, and might an engine that is fast now grow slow as it grows?
 
-The sources of MuJoCo and of Rapier were read for this (`.local/reference/mujoco`, `.local/reference/rapier`), as were the two published fly bodies. **The choice is the user's.** Section 9 has the recommendation.
+The sources of MuJoCo and of Rapier were read for this (`.local/reference/mujoco`, `.local/reference/rapier`), as were the two published fly bodies. Section 9 has the recommendation.
+
+**Decided by the user on 2026-11-15: an engine of our own.** Its scope is in `plan.md`, phase 8. Its first version is in the core (`crates/drosophila-core/src/physics`), checked against MuJoCo by `tools/bodyref`. The text below is as it was written before the decision.
 
 ## Contents
 

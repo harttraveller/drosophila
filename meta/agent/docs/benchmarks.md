@@ -210,3 +210,14 @@ Three engines on one 24-degree-of-freedom test fly, one thread, Apple M2 Max. Th
 | Rapier 0.36.1, double precision | 232 to 239 (71 with one iteration) | 0.5 ms | 9.5 (2.8) |
 
 The flybody model in MuJoCo (108 degrees of freedom): 77 to 98 microseconds a step at 0.1 ms, 15 to 20 ms for a tick.
+
+## The physics engine in the core (2026-11-15)
+
+`cargo run --release -p drosophila-core --example bench_body`. One thread, Apple M2 Max, the test fly walking.
+
+| Body | Joints | Microseconds a step | 20 ms at 0.2 ms, ms | 20 ms at 0.1 ms, ms |
+|---|---|---|---|---|
+| test fly | 18 | 4.36 | 0.44 | 0.87 |
+| test fly with tarsi | 42 | 9.93 | 0.99 | 1.99 |
+
+A little more a step than the spike it came from (3.9), since the ground and the joints' stops are now taken at the end of the step. Beside the 29 ms a brain takes for the same 20 ms, the body is 2 to 7%.

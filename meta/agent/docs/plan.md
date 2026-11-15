@@ -237,7 +237,7 @@ Sizes are relative effort, not time.
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend, the Experiment screen with playback and Simulate's World view are built; the Brain views and the editors are not (`app-design.md`, section 8) |
 | 7 | Release | Wheels, app bundle, reports, notices | 6 | M | put off by the user on 2026-11-14 until the project is stable and well tested; later phases do not wait for it |
-| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | started 2026-11-14: the physics measured (`body-physics.md`) and reviewed (`body-engine-review.md`); decided 2026-11-15: an engine of our own, in the core |
+| 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | started 2026-11-14: the physics measured (`body-physics.md`) and reviewed (`body-engine-review.md`); decided 2026-11-15: an engine of our own; its first version is in the core (`src/physics`), tested and checked against MuJoCo. Next: the leg at the grain of the motor pools |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
 | 11 | Experiment library | Published fly experiments encoded as tests, with the tools to silence, activate and record; a score for any typing and model | 4 | L, open-ended | the tooling built 2026-11-14 (`bench.md`); four experiments; the library itself waits for the literature campaign |
@@ -718,6 +718,15 @@ The engine's scope, which is not to grow without a body in the repository needin
 - The same bits on every machine: its own sine and cosine, fixed orders, a hash of its state.
 
 When to think again is written in `body-engine-review.md`, section 9.
+
+**Built on 2026-11-15** (`crates/drosophila-core/src/physics`; tests in `tests/physics.rs`):
+
+- `Mechanism`: a body as data (a free root, hinged links, pads), read from and written to JSON to the last bit. `Hexapod` makes the two test bodies.
+- `Engine`: the articulated-body algorithm; servos, joint springs, dampers and stops, and the ground, all taken at the end of the step; the force at each pad; a hash of the state. Nothing is allocated in a step.
+- Its own sine and cosine, the same on every machine.
+- Tests against physics: a dropped ball falls by the integration's own rule and settles where the ground's spring carries it; energy and momentum errors halve with the step; the test fly stands at rest and walks the same at half the step; a fly with tarsal segments of 0.00005 mg does too, with no inertia added; stops and servo limits hold where they must; a run's hash is pinned.
+- Tests against another engine: `uv run body-golden` runs the same bodies and commands in MuJoCo and stores what it did; the core compares (10% on the simple fly; 15% on the one with tarsi, where MuJoCo's own answer is not firm: `body-physics.md`, section 7).
+- Not in it yet, of the scope above: adhesion, capsules, contact with anything but the floor, and a pad that slides taken at the end of the step.
 
 **What the user wants of it later** (2026-11-15), which the design is to leave room for and which is not built now:
 

@@ -12,6 +12,7 @@
 4. Recommendation
 5. What this does not tell us
 6. How to run it again
+7. MuJoCo on a fly with tarsal segments as light as a real one's
 
 ## 1. What was measured
 
@@ -102,3 +103,26 @@ From `scripts/spike-articulated/`:
 - MuJoCo: in `mujoco/`, `uv run --no-project --with mujoco --with numpy python -I run.py` (about 37 minutes; `--quick` for a few).
 
 Each writes `results/<engine>.json`, which also holds the variants each arm tried and every setting it changed.
+
+## 7. MuJoCo on a fly with tarsal segments as light as a real one's
+
+2026-11-15, measured while making the reference for the engine in the core (`tools/bodyref`). The test fly with four tarsal segments of 0.00005 mg on each leg (42 joints; the body 18,000 times its lightest part), standing half a second and walking two with the same gait, in MuJoCo 4.0.1 with nothing changed but what the row says. No inertia added to any joint unless stated.
+
+| MuJoCo's settings | Standing height, mm | Walking speed, mm/s |
+|---|---|---|
+| `implicitfast`, step 0.1 ms, contact time constant 0.2 ms | 0.862 | 6.4 |
+| the same, step 0.05 ms | 0.862 | 6.8 |
+| the same, step 0.02 ms | 0.862 | 7.5 |
+| the same, step 0.02 ms, contact time constant 0.05 ms | 0.880 | 10.7 |
+| `discrete`, step 0.1 ms | 0.892 | 12.9 |
+| `discrete`, step 0.05 ms | 0.886 | 13.2 |
+| `discrete`, step 0.1 ms, contact time constant 0.05 ms | 0.901 | 13.2 |
+| `implicitfast`, step 0.1 ms, added joint inertia 0.01 mg mm² | 0.879 | 11.6 |
+| the same, added joint inertia 0.1 (the flybody model's) | 0.853 | 9.7 |
+| `discrete`, step 0.1 ms, added joint inertia 0.01 | 0.876 | 12.0 |
+
+- **MuJoCo's answer for this fly is between 6.4 and 13.2 mm/s, depending on its own settings.** With its recommended integrator it does not settle as the step shrinks. Its guide says mass ratios over 1,000 to 1 degrade its solver; this is 18,000 to 1.
+- **The inertia the published bodies add changes the walk**: 11.6 mm/s with a little, 9.7 with the flybody model's amount.
+- **Our engine gives 12.0 mm/s on this fly and the same to 0.2% across steps**, with nothing added.
+- So on a leg with real masses MuJoCo is a weak reference. The golden file for this case uses `discrete`, which was steady across the settings tried, and the core's test allows it 15% where the simple fly is held to 10%. What holds our engine to account on this fly is its own convergence with the step.
+- This does not say our engine is right and MuJoCo wrong. It says that at these mass ratios the two cannot be told apart by comparing them, and that a published result made with either depends on settings of this kind.
