@@ -99,6 +99,17 @@ pub struct Scenario {
     pub primary: String,
 }
 
+/// The tick of a recording that does not say: the one every run had before a
+/// recording said.
+fn usual_tick() -> f64 {
+    20.0
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)]
+fn is_usual_tick(tick_ms: &f64) -> bool {
+    *tick_ms == usual_tick()
+}
+
 /// A run that can be made again: the scenario, the seed, every change made to
 /// the world with its tick, and the hash of everything every so many ticks.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -106,6 +117,10 @@ pub struct Scenario {
 pub struct WorldRecording {
     pub scenario: Scenario,
     pub seed: u64,
+    /// The length of a tick, ms. The minds it is replayed with must have the
+    /// same one. A recording that does not say was made at 20 ms.
+    #[serde(default = "usual_tick", skip_serializing_if = "is_usual_tick")]
+    pub tick_ms: f64,
     pub ticks: u64,
     pub edits: Vec<(u64, Edit)>,
     /// What else was done by hand, each with the number of the tick it came
@@ -405,6 +420,13 @@ impl WorldRecording {
         minds: Vec<M>,
     ) -> Result<Simulation<M, FlyBody>, SimError> {
         let mut simulation = self.scenario.stage(minds, self.seed)?;
+        if simulation.tick_ms() != self.tick_ms {
+            return Err(SimError::Recording(format!(
+                "the recording was made at a tick of {} ms and the minds given have one of {} ms",
+                self.tick_ms,
+                simulation.tick_ms()
+            )));
+        }
         let mut next = 0;
         let mut next_act = 0;
         let mut hashes = self.hashes.iter();

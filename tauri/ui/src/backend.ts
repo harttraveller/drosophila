@@ -93,7 +93,8 @@ export const backend = {
   report: (run: string) => send({ cmd: "report", run }) as Promise<Report>,
 
   scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
-  /** `body` is the body every fly is given; null leaves the one the scenario names. */
+  /** `body` is the body every fly is given; null leaves the one the scenario names.
+   * `tickMs` is the length of a tick; null is the experiments' 20 ms. */
   openSession: (
     path: string | null,
     seed: number,
@@ -101,8 +102,18 @@ export const backend = {
     runFor: RunFor,
     record: boolean,
     body: BodyKind | null,
+    tickMs: number | null,
   ) =>
-    send({ cmd: "open_session", path, seed, watch, run_for: runFor, record, body }) as Promise<SessionInfo>,
+    send({
+      cmd: "open_session",
+      path,
+      seed,
+      watch,
+      run_for: runFor,
+      record,
+      body,
+      tick_ms: tickMs,
+    }) as Promise<SessionInfo>,
   runFor: (runFor: RunFor) => send({ cmd: "run_for", run_for: runFor }),
   record: (on: boolean) => send({ cmd: "record", on }),
   session: () => send({ cmd: "session" }) as Promise<SessionInfo | null>,

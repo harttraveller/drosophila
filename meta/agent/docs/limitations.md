@@ -164,7 +164,7 @@ Our own, in the core. Compared with MuJoCo on two test bodies (`body-physics.md`
 
 ## K. Time: the tick between brain and body
 
-- **K1. Brain and body exchange values once a tick, and a tick has been 20 ms.** A sense is held for a tick; an action is a rate over a window. A fly's fastest reflexes are quicker than that (from memory), and with the jointed body a rule that holds the fly standing needs about 2 ms (`deviations.md`, section 8; Q028).
+- **K1. Brain and body exchange values once a tick, and a tick has been 20 ms.** A sense is held for a tick; an action is a rate over a window. A fly's fastest reflexes are quicker than that (from memory), and with the jointed body a rule that holds the fly standing needs about 2 ms (`deviations.md`, section 8; Q028). Since 2026-11-15 a simulation in the app can be opened at a tick of 5, 2 or 1 ms (the core takes any whole number of model steps); a tick of 1 ms costs about a tenth more time than one of 20 ms. The experiments, and everything measured so far, are at 20 ms: what the fly does at a shorter tick has not been measured against it.
 - **K2. Inside a tick the brain hears nothing new**, so anything that depends on the timing of sensory spikes within 20 ms is lost.
 
 ## L. How far the evidence goes

@@ -20,6 +20,9 @@ import {
   type LiveFeed,
 } from "./SimulatePanels";
 
+/** The lengths of a tick that can be chosen, ms. */
+const TICKS = [20, 5, 2, 1];
+
 export interface KeptSimulation {
   /** The scenario's file, or null for a simulation with no scenario. */
   scenario: string | null;
@@ -28,6 +31,8 @@ export interface KeptSimulation {
   simSeed: number;
   /** The body the flies are given; absent or null, the one the scenario names. */
   body?: BodyKind | null;
+  /** The length of a tick, ms; absent or null, the experiments' 20 ms. */
+  tick?: number | null;
   camera: LiveCamera;
   watch: WatchSpec[];
   /** Only from the address, for a test or a screenshot: ticks to make on opening. */
@@ -119,9 +124,17 @@ export function Simulate(props: {
   );
 
   const open = useCallback(
-    (path: string | null, seed: number, steps?: number, runFor?: RunFor, body?: BodyKind) => {
-      // A body that was chosen stays chosen, whatever is opened next.
+    (
+      path: string | null,
+      seed: number,
+      steps?: number,
+      runFor?: RunFor,
+      body?: BodyKind,
+      tick?: number,
+    ) => {
+      // A body and a tick that were chosen stay chosen, whatever is opened next.
       const given = body ?? kept.body ?? null;
+      const tickGiven = tick ?? kept.tick ?? null;
       setOpening(path ?? "");
       busyOpening.current = true;
       setSaved(null);
@@ -140,13 +153,14 @@ export function Simulate(props: {
           runFor ?? (path === null ? { seconds: 60 } : "scenario"),
           kept.record,
           given,
+          tickGiven,
         )
         .then((found) => {
           generation.current += 1;
           feed.current = empty();
           adopt(found);
           setOpened((count) => count + 1);
-          onKeep({ scenario: path, simSeed: seed, body: given });
+          onKeep({ scenario: path, simSeed: seed, body: given, tick: tickGiven });
           if (steps) return backend.step(steps);
         })
         .catch(onFail)
@@ -155,7 +169,7 @@ export function Simulate(props: {
           setOpening(null);
         });
     },
-    [adopt, kept.body, kept.record, kept.watch, lookAt, onFail, onKeep],
+    [adopt, kept.body, kept.record, kept.tick, kept.watch, lookAt, onFail, onKeep],
   );
 
   // On arriving: the simulation that is open, or the scenario last open, or
@@ -543,6 +557,36 @@ export function Simulate(props: {
                   : undriven
                     ? "Legs with joints, moved by physics. The harness connects no neuron to its muscles, so nothing holds it up: it rests on its joints' stops."
                     : "Legs with joints, moved by physics from the muscle channels the harness reads."}
+              </div>
+              <div className="switchrow">
+                <span className="dim">Tick, ms</span>
+                <div className="switch">
+                  {TICKS.map((tick) => (
+                    <span
+                      key={tick}
+                      className={info.tick_ms === tick ? "on" : ""}
+                      title={`Brain and body exchange values every ${tick} ms.`}
+                      onClick={() => {
+                        if (info.tick_ms !== tick && opening === null)
+                          open(
+                            info.path,
+                            info.seed,
+                            undefined,
+                            info.limit === null ? "indefinite" : { seconds: info.limit },
+                            undefined,
+                            tick,
+                          );
+                      }}
+                    >
+                      {tick}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="dimmer small">
+                How often brain and body exchange values, and how often the picture is made. The experiments use
+                20 ms. A shorter tick is closer to the fly and stays smooth when slowed down; it is another run,
+                and the fly can do otherwise in it.
               </div>
               <div className="switchrow">
                 <span className="dim">Run for</span>

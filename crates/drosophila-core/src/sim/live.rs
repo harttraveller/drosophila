@@ -205,6 +205,7 @@ impl<M: Mind + Send> Live<M> {
         WorldRecording {
             scenario: self.scenario.clone(),
             seed: self.seed,
+            tick_ms: self.simulation.tick_ms(),
             ticks: self.simulation.ticks(),
             edits: self.simulation.edits().to_vec(),
             acts: self.acts.clone(),

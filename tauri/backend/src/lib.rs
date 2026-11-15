@@ -32,7 +32,7 @@ use drosophila_core::sim::{
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use session::{Pace, Request, RunFor, Session, TICK_MS, Watched};
+use session::{Pace, Request, RunFor, Session, Watched};
 
 /// What a film is kept under: the experiment's file, the arm and the seed.
 type FilmKey = (String, String, u64);
@@ -154,6 +154,11 @@ pub enum Command {
         /// of the one the scenario names.
         #[serde(default)]
         body: Option<BodyKind>,
+        /// The length of a tick, ms: how often brain and body exchange
+        /// values. 20, the experiments', if not given. A whole number of the
+        /// model's steps.
+        #[serde(default)]
+        tick_ms: Option<f64>,
     },
     /// The fly as it is drawn: its figure (the surfaces of its parts, from
     /// the core) and how the jointed body stands. It does not change.
@@ -371,7 +376,17 @@ impl Backend {
                 run_for,
                 record,
                 body,
-            } => self.open_session(path.as_deref(), seed, base, &watch, run_for, record, body),
+                tick_ms,
+            } => self.open_session(
+                path.as_deref(),
+                seed,
+                base,
+                &watch,
+                run_for,
+                record,
+                body,
+                tick_ms,
+            ),
             Command::Figure => Self::figure(),
             Command::RunFor { run_for } => self.live(|session| {
                 session.ask(Request::RunFor(run_for));
@@ -893,6 +908,7 @@ impl Backend {
         run_for: RunFor,
         record: bool,
         body: Option<BodyKind>,
+        tick_ms: Option<f64>,
     ) -> Result<Value, String> {
         let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
         // The one there is ends first: two brains of this size at once are
@@ -908,6 +924,7 @@ impl Backend {
             run_for,
             record,
             body,
+            tick_ms,
         )?;
         let description = (*session.description()).clone();
         *self.session.lock().expect("no holder panics") = Some(session);
@@ -950,7 +967,7 @@ impl Backend {
             graph: self.file.id(),
             harness: self.harness.id(),
             took: 0.0,
-            fly_seconds: flies as f64 * recording.ticks as f64 * TICK_MS / 1000.0,
+            fly_seconds: flies as f64 * recording.ticks as f64 * recording.tick_ms / 1000.0,
             base,
             replays: None,
         };
@@ -1015,7 +1032,7 @@ impl Backend {
         let mut flies = Vec::with_capacity(recording.scenario.flies.len());
         for index in 0..recording.scenario.flies.len() {
             let fly = bench
-                .fly(&variant, TICK_MS, recording.seed + index as u64)
+                .fly(&variant, recording.tick_ms, recording.seed + index as u64)
                 .map_err(failed)?;
             flies.push(fly);
         }

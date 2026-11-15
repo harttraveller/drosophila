@@ -742,3 +742,87 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
     assert_eq!(Scenario::from_json(&text).unwrap().body, BodyKind::Jointed);
     ask(&backend, json!({"cmd": "close_session"}));
 }
+
+/// A tick need not be the experiments' 20 ms. A simulation opened at a
+/// shorter one is the run the core makes at that tick, it says its tick, and
+/// what is saved of it is made again at that tick.
+#[test]
+fn a_simulation_at_a_shorter_tick_is_the_cores_run_at_that_tick() {
+    let folder = tempfile::tempdir().unwrap();
+    let Some((backend, config)) = backend(folder.path()) else {
+        return;
+    };
+    let refused = |tick: f64| -> String {
+        let request = json!({"cmd": "open_session", "seed": 0, "tick_ms": tick}).to_string();
+        let reply: Value = serde_json::from_str(&backend.handle(&request)).unwrap();
+        reply["error"]
+            .as_str()
+            .unwrap_or_else(|| panic!("a tick of {tick} ms was not refused"))
+            .to_owned()
+    };
+    assert!(refused(0.01).contains("from 0.5 to 100 ms"));
+    assert!(refused(1000.0).contains("from 0.5 to 100 ms"));
+    // Not a whole number of the model's steps.
+    assert!(refused(1.05).contains("1.05"));
+
+    let plain = ask(&backend, json!({"cmd": "open_session", "seed": 3}));
+    assert_eq!(plain["tick_ms"], TICK_MS);
+    let opened = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 3, "tick_ms": 1.0, "run_for": {"seconds": 2.0}}),
+    );
+    assert_eq!(opened["tick_ms"], 1.0);
+    assert_eq!(opened["limit"], 2.0);
+
+    let file = GraphFile::open(&config.graph).unwrap();
+    let harness = Harness::from_json(&std::fs::read_to_string(&config.harness).unwrap()).unwrap();
+    let bench = Bench {
+        file: &file,
+        harness: &harness,
+    };
+    let settled = Variant {
+        extends: vec!["settled".to_owned()],
+        ..Variant::default()
+    }
+    .resolved(&[])
+    .unwrap();
+    let scenario = Scenario::from_json(OPEN).unwrap();
+    let fly = bench.fly(&settled, 1.0, 3).unwrap();
+    let mut alone = Live::open(&scenario, vec![fly], 3, 1000).unwrap();
+    // A quarter of a second: 250 ticks, where the usual tick makes 12.
+    for _ in 0..250 {
+        alone.step().unwrap();
+    }
+    ask(&backend, json!({"cmd": "step", "ticks": 250}));
+    let bytes = at_tick(&backend, 250);
+    let state = alone.simulation().creatures()[0].body().state();
+    let flies = section(&opened, &bytes, "flies");
+    assert_eq!(
+        flies[0..4],
+        [
+            state.position[0] as f32,
+            state.position[1] as f32,
+            state.position[2] as f32,
+            state.yaw as f32
+        ]
+    );
+    let mut poses = Vec::new();
+    alone.simulation().creatures()[0].body().poses(&mut poses);
+    let expected: Vec<f32> = poses.iter().flatten().map(|&value| value as f32).collect();
+    assert_eq!(section(&opened, &bytes, "parts"), expected);
+
+    // Saved, it says its tick, and is made again at it.
+    ask(&backend, json!({"cmd": "step", "ticks": 1750}));
+    at_tick(&backend, 2000);
+    let saved = ask(&backend, json!({"cmd": "save_session"}));
+    assert_eq!(
+        (saved["ticks"].clone(), saved["hashes"].clone()),
+        (json!(2000), json!(2))
+    );
+    let run = saved["run"].as_str().unwrap();
+    let text = std::fs::read_to_string(folder.path().join(run).join("recording.json")).unwrap();
+    assert_eq!(WorldRecording::from_json(&text).unwrap().tick_ms, 1.0);
+    let checked = ask(&backend, json!({"cmd": "check_recording", "run": run}));
+    assert_eq!(checked["replays"], "exact");
+    ask(&backend, json!({"cmd": "close_session"}));
+}

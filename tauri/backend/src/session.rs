@@ -46,16 +46,21 @@ use drosophila_core::sim::{
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-/// The length of a tick, ms: the one the experiments use.
+/// The length of a tick, ms, unless a session is opened with another: the one
+/// the experiments use.
 pub const TICK_MS: f64 = 20.0;
+/// The shortest and the longest tick a session may be opened with, ms.
+pub const TICKS: [f64; 2] = [0.5, 100.0];
 /// The seconds a gauge's rate is taken over.
 const WINDOW: f64 = 0.5;
-/// The hash of everything is kept after every so many ticks.
-const HASH_EVERY: u64 = 50;
+/// The hash of everything is kept after every so many seconds of the
+/// simulation's time: 50 ticks of 20 ms.
+const HASH_SECONDS: f64 = 1.0;
 /// The most snapshots made in a second of wall time.
 const SNAPSHOTS: f64 = 60.0;
 /// The most bytes of past snapshots that are kept; the oldest go first. At
-/// 13 kB a tick this is about six and a half minutes of simulated time.
+/// 14 kB a tick this is about six minutes of simulated time at a tick of
+/// 20 ms, and 18 seconds at a tick of 1 ms.
 const KEPT_BYTES: usize = 256 << 20;
 
 /// The first four bytes of a snapshot, and the version of its layout.
@@ -281,7 +286,15 @@ impl Session {
         run_for: RunFor,
         record: bool,
         body: Option<BodyKind>,
+        tick_ms: Option<f64>,
     ) -> Result<Self, String> {
+        let tick_ms = tick_ms.unwrap_or(TICK_MS);
+        if !(TICKS[0]..=TICKS[1]).contains(&tick_ms) {
+            return Err(format!(
+                "a tick of {tick_ms} ms: it may be from {} to {} ms",
+                TICKS[0], TICKS[1]
+            ));
+        }
         let wrong = |error: &dyn std::fmt::Display| match path {
             Some(path) => format!("{}: {error}", path.display()),
             None => error.to_string(),
@@ -308,7 +321,7 @@ impl Session {
         let mut flies: Vec<Fly<f32>> = Vec::with_capacity(scenario.flies.len());
         for index in 0..scenario.flies.len() {
             let fly = bench
-                .fly(&variant, TICK_MS, seed + index as u64)
+                .fly(&variant, tick_ms, seed + index as u64)
                 .map_err(|error| wrong(&error))?;
             flies.push(fly);
         }
@@ -323,7 +336,8 @@ impl Session {
             }
         }
         let scenario = variant.scenario(&scenario).map_err(|error| wrong(&error))?;
-        let live = Live::open(&scenario, flies, seed, HASH_EVERY).map_err(|error| wrong(&error))?;
+        let hash_every = ((HASH_SECONDS * 1000.0 / tick_ms).round() as u64).max(1);
+        let live = Live::open(&scenario, flies, seed, hash_every).map_err(|error| wrong(&error))?;
         let events = {
             let layout = live.simulation().creatures()[0].fly().layout();
             let mut slot = 0;
@@ -579,6 +593,11 @@ fn words(act: &Act) -> String {
 }
 
 impl Runner {
+    /// The length of this session's tick, ms.
+    fn tick_ms(&self) -> f64 {
+        self.live.simulation().tick_ms()
+    }
+
     fn note(&mut self, kind: &str, text: impl Into<String>) {
         let tick = self.live.simulation().ticks();
         self.log
@@ -594,7 +613,7 @@ impl Runner {
                 if !(seconds.is_finite() && seconds > 0.0) {
                     return Err(format!("{seconds} s is not a length of time to run for"));
                 }
-                Some(((seconds * 1000.0 / TICK_MS).round() as u64).max(1))
+                Some(((seconds * 1000.0 / self.tick_ms()).round() as u64).max(1))
             }
         };
         // A time that has passed already is not stopped at.
@@ -718,7 +737,7 @@ impl Runner {
             && self.recent.len() > 1
         {
             let wall = now.duration_since(*first).as_secs_f64();
-            self.factor = (self.recent.len() - 1) as f64 * TICK_MS / 1000.0 / wall.max(1e-9);
+            self.factor = (self.recent.len() - 1) as f64 * self.tick_ms() / 1000.0 / wall.max(1e-9);
         }
 
         let simulation = self.live.simulation();
@@ -797,9 +816,9 @@ impl Runner {
                 "window": scenario.window,
             },
             "seed": self.live.seed(),
-            "tick_ms": TICK_MS,
+            "tick_ms": self.tick_ms(),
             "open": self.path.is_none(),
-            "limit": self.limit.map(|limit| limit as f64 * TICK_MS / 1000.0),
+            "limit": self.limit.map(|limit| limit as f64 * self.tick_ms() / 1000.0),
             "record": self.record,
             "kept_bytes": kept_bytes,
             "kept_most": KEPT_BYTES,
@@ -995,7 +1014,7 @@ impl Runner {
     }
 
     fn run(mut self) {
-        let tick = Duration::from_secs_f64(TICK_MS / 1000.0);
+        let tick = Duration::from_secs_f64(self.tick_ms() / 1000.0);
         let gap = Duration::from_secs_f64(1.0 / SNAPSHOTS);
         let mut due = Instant::now();
         let mut published = Instant::now();
