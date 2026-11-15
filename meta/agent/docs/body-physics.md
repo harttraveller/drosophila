@@ -86,6 +86,7 @@ What would change this: if the body the research needs turns out to be the full 
 - Nothing about a brain driving the body. A scripted gait never saturates a servo; a brain might.
 - Nothing about flight, about things to bump into, or about a second fly.
 - One machine. No Linux, no x86.
+- The timings were taken while the other arms were running on the same machine (the Rapier arm reports a load of 4 to 6 on 12 cores). The differences between the engines are far larger than that could account for, but the figures are not clean to a few percent.
 - The Rapier and MuJoCo arms were built by sub-agents and checked by rerunning one configuration of each, not line by line.
 
 ## 6. How to run it again
