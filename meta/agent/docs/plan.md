@@ -236,7 +236,7 @@ Sizes are relative effort, not time.
 | 4 | Harness and Python | The real package; the literature harness; open-loop results against controls | 3 | L | done 2026-11-13, with the gaps listed in its section |
 | 5 | Body and world | The headless simulation with scenarios and several flies | 4 for the brain side; the body and world can start after 0 against a scripted brain | XL | stages 1 to 5 built 2026-11-14; the gate is met for turning, in part for escape, not for feeding |
 | 6 | Desktop app | The Tauri app | 5; the shell can start after 0 | XL | started 2026-11-14: the shell, the backend, the Experiment screen with playback and Simulate's World view are built; the Brain views and the editors are not (`app-design.md`, section 8) |
-| 7 | Release | Wheels, app bundle, reports, notices | 6 | M | not started |
+| 7 | Release | Wheels, app bundle, reports, notices | 6 | M | put off by the user on 2026-11-14 until the project is stable and well tested; later phases do not wait for it |
 | 8 | Articulated body | A second body with joints and muscles, driven from motor neurons; exploratory | 5; can run beside 6 and 7 | XL, open-ended | not started |
 | 9 | Training | A pipeline that changes connection weights; after the first version | 7 | L, open-ended | not started |
 | 10 | Modulation | Slow chemical signalling, with each mechanism taken from published experiments; exploratory | 4 for the mechanisms; the literature survey can start any time | L, open-ended | not started |
@@ -687,6 +687,8 @@ Tests: snapshot layout generated from the Rust definition, with fixtures checked
 Done when: you can open a scenario, watch the fly, add and move food, a light, an obstacle and a second fly while it runs, trigger a loom, switch a control on and see the output change, and replay the session exactly.
 
 ### Phase 7: release
+
+Put off, with the user, on 2026-11-14. Nothing is released until the project is in a stable, working state with a good deal of testing behind it, so that a researcher who picks up the first release is not put off by it. The phases after this one go ahead without it; phase 9 is listed as needing it and does not.
 
 - Wheels for macOS arm64 and Linux x86-64; the same golden state hash on both in CI.
 - An app bundle for macOS.
