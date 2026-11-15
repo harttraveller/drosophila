@@ -26,3 +26,7 @@ I told both sub-agents that the gait would give about 9 mm/s with no slip. That 
 - The choice of engine: it is the user's.
 - Steps 2 and 3 of phase 8.
 - No binding of MuJoCo to Rust was built. No other machine was used.
+
+## Note of 2026-11-15: Rapier in double precision
+
+The user asked for Rapier's double-precision build to be measured, since the page said it had not been. Done: `rapier3d-f64` behind a feature of the same crate (`--no-default-features --features f64`), the whole protocol, and the single-precision run again on the quiet machine for a fair pair. Double precision is 5 to 6% slower and walks the same; it comes fully to rest; it does not help at 1 ms. `body-physics.md` has it as a fourth column, and `benchmarks.md` a row. Our own solver was timed again as well (3.9 to 4.0 microseconds a step). "Single precision" is about digits; neither build is a 32-bit program.

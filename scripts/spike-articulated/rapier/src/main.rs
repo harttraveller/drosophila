@@ -20,6 +20,10 @@
 //!     --servo motor|spring|explicit   --static-hz F   --static-zeta F   --iters N
 //!     --pgs N   --stab N   --limits true|false   --default-damping true|false
 //!     --recycling true|false   --sleep true|false
+// With the `f64` feature, Rapier's double-precision crate under the usual name.
+#[cfg(feature = "f64")]
+extern crate rapier3d_f64 as rapier3d;
+
 mod fly;
 mod spec;
 mod tests;
@@ -287,7 +291,7 @@ fn all(spec: &Spec, eng: &Engine) {
     }
 
     let out = json!({
-        "engine": format!("Rapier (rapier3d {}, single precision, feature enhanced-determinism; no simd8, no parallel)", rapier3d::VERSION),
+        "engine": format!("Rapier ({} {}, feature enhanced-determinism; no simd8, no parallel)", if cfg!(feature = "f64") { "rapier3d-f64, double precision," } else { "rapier3d, single precision," }, rapier3d::VERSION),
         "how": HOW,
         "settings": {"used": eng.describe(), "rapier_defaults": Engine::rapier_defaults().describe()},
         "runs": runs,
@@ -306,7 +310,7 @@ fn all(spec: &Spec, eng: &Engine) {
         "reproduce": "cargo run --release   (in scripts/spike-articulated/rapier; one alternative: cargo run --release -- one --dt 0.001 <flags>)",
         "wall_seconds_for_this_file": started.elapsed().as_secs_f64().round(),
     });
-    let path = here().join("../results/rapier.json");
+    let path = here().join(if cfg!(feature = "f64") { "../results/rapier-f64.json" } else { "../results/rapier.json" });
     std::fs::write(&path, serde_json::to_string_pretty(&out).unwrap() + "\n").expect("write results");
     eprintln!("wrote {}", path.display());
 }
@@ -351,6 +355,6 @@ const NOTES: &[&str] = &[
     "The fly stands at 0.860 mm, not 0.870. The exact height from the protocol's formulas is 0.8696 mm; the other 0.010 mm is the servos giving under the load (joint error 0.013 rad), not the feet sinking (less than 0.001 mm).",
     "Conventions that the protocol leaves open: the start height is the rounded 0.870 + 0.05 = 0.920 mm; the servo target for a step is the protocol's formula at the time at the start of that step; samples are taken after each step; joint error is against the target of the step just taken; tilt is the angle between the body's z axis and the world's; drift is the horizontal distance between the body's centre at the start and at the end (the largest during the run is in extra).",
     "The velocity Rapier reports for a body of a multibody after a step is one substep old: in the free fall of the first 1 ms step the body's reported speed is 7.36 mm/s where g*dt is 9.81, while its position is the right one for four substeps of gravity (seen with the trace command). kinetic_end and the hashes use these reported velocities; the servo torque demand uses the multibody's own joint velocities, which are current. In Rapier's source the multibody's velocities are copied to its bodies at the end of every substep but the last (integrate_multibody_positions), which fits.",
-    "Single precision: rapier3d is f32 (rapier3d-f64 is a separate crate and was not measured). A standard deviation of the height of exactly 0 means every sample of the last second was the same f32.",
+    if cfg!(feature = "f64") { "Double precision: this is rapier3d-f64. The single-precision build is in rapier.json." } else { "Single precision: rapier3d is f32 (rapier3d-f64 is a separate crate and was not measured). A standard deviation of the height of exactly 0 means every sample of the last second was the same f32." },
     "Rapier's speed cap (normalized_max_linear_velocity, 400 mm/s in these units) and its cap on the speed at which penetration is pushed out (3 mm/s) were left at their defaults. Nothing in these tests moves at more than a few tens of mm/s, but a fly falling more than about 8 mm would meet the first.",
 ];

@@ -204,8 +204,9 @@ Three engines on one 24-degree-of-freedom test fly, one thread, Apple M2 Max. Th
 
 | Engine | Microseconds a step, one fly | Longest step that works | Milliseconds for a 20 ms tick |
 |---|---|---|---|
-| Our own, plain Rust | 3.7 to 3.9 | 0.2 ms | 0.37 |
+| Our own, plain Rust | 3.9 to 4.0 | 0.2 ms | 0.39 |
 | MuJoCo 4.0.1 | 15.8 to 17.6 | 1 ms | 0.35 |
-| Rapier 0.36.1 | 221 to 231 (67 with one iteration) | 0.5 ms | 9.0 (2.7) |
+| Rapier 0.36.1, single precision | 219 to 227 (67 with one iteration) | 0.5 ms | 9.0 (2.7) |
+| Rapier 0.36.1, double precision | 232 to 239 (71 with one iteration) | 0.5 ms | 9.5 (2.8) |
 
 The flybody model in MuJoCo (108 degrees of freedom): 77 to 98 microseconds a step at 0.1 ms, 15 to 20 ms for a tick.

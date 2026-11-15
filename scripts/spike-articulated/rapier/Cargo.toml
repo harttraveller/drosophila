@@ -10,9 +10,19 @@ publish = false
 # The repository root is a Cargo workspace that excludes scripts/; keep this crate standalone.
 [workspace]
 
+# Single precision is the usual build. Double precision, which is a crate of
+# its own, is measured with:
+#     cargo run --release --no-default-features --features f64
+# and writes ../results/rapier-f64.json.
+[features]
+default = ["f32"]
+f32 = ["dep:rapier3d"]
+f64 = ["dep:rapier3d-f64"]
+
 [dependencies]
 # `enhanced-determinism` always on; never `simd8`, never `parallel` (single thread).
-rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"] }
+rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"], optional = true }
+rapier3d-f64 = { version = "=0.36.1", features = ["enhanced-determinism"], optional = true }
 serde_json = "1"
 
 [profile.release]

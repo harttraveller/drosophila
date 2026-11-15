@@ -121,15 +121,15 @@ const FLY: Group = Group::GROUP_1;
 const GROUND: Group = Group::GROUP_2;
 
 fn vec(p: [f64; 3]) -> Vector {
-    Vector::new(p[0] as f32, p[1] as f32, p[2] as f32)
+    Vector::new(p[0] as Real, p[1] as Real, p[2] as Real)
 }
 
 fn rot_y(a: f64) -> Rotation {
-    Rotation::from_rotation_y(a as f32)
+    Rotation::from_rotation_y(a as Real)
 }
 
 fn rot_z(a: f64) -> Rotation {
-    Rotation::from_rotation_z(a as f32)
+    Rotation::from_rotation_z(a as Real)
 }
 
 /// Pose of segment `k` of leg `leg` in the body frame at joint angles `q`: origin at the
@@ -191,17 +191,17 @@ fn build_fly(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, at: [f64; 3]) 
             .pose(body_pose)
             .additional_mass_properties(MassProperties::new(
                 Vector::ZERO,
-                spec.body_mass as f32,
+                spec.body_mass as Real,
                 vec(spec.body_inertia),
             ))
             .can_sleep(eng.sleep),
     );
     for (c, r) in &spec.belly {
         world.insert_collider(
-            ColliderBuilder::ball(*r as f32)
+            ColliderBuilder::ball(*r as Real)
                 .translation(vec(*c))
                 .density(0.0)
-                .friction(spec.friction as f32)
+                .friction(spec.friction as Real)
                 .collision_groups(fly_groups),
             Some(body),
         );
@@ -221,17 +221,17 @@ fn build_fly(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, at: [f64; 3]) 
                     .pose(body_pose * segment_pose(spec, leg, k, spec.stand))
                     .additional_mass_properties(MassProperties::new(
                         Vector::ZERO,
-                        m as f32,
+                        m as Real,
                         vec([along, across, across]),
                     ))
                     .can_sleep(eng.sleep),
             );
             if k == 2 {
                 world.insert_collider(
-                    ColliderBuilder::ball(spec.foot_radius as f32)
+                    ColliderBuilder::ball(spec.foot_radius as Real)
                         .translation(vec([0.5 * len, 0.0, 0.0]))
                         .density(0.0)
-                        .friction(spec.friction as f32)
+                        .friction(spec.friction as Real)
                         .collision_groups(fly_groups),
                     Some(link),
                 );
@@ -242,13 +242,13 @@ fn build_fly(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, at: [f64; 3]) 
                 .local_frame2(frame2)
                 .contacts_enabled(false);
             if eng.limits {
-                joint = joint.limits(JointAxis::AngX, [spec.low[k] as f32, spec.high[k] as f32]);
+                joint = joint.limits(JointAxis::AngX, [spec.low[k] as Real, spec.high[k] as Real]);
             }
             if eng.servo == Servo::Motor {
                 joint = joint
                     .motor_model(JointAxis::AngX, MotorModel::ForceBased)
-                    .motor_position(JointAxis::AngX, spec.stand[k] as f32, spec.kp as f32, spec.kd as f32)
-                    .motor_max_force(JointAxis::AngX, spec.torque_limit as f32);
+                    .motor_position(JointAxis::AngX, spec.stand[k] as Real, spec.kp as Real, spec.kd as Real)
+                    .motor_max_force(JointAxis::AngX, spec.torque_limit as Real);
             }
             let handle = world
                 .insert_multibody_joint(parent, link, joint)
@@ -266,7 +266,7 @@ fn build_fly(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, at: [f64; 3]) 
     for leg in 0..6 {
         for k in 0..3 {
             let (mb, id) = world.multibody_joints.get_mut(joints[leg][k]).unwrap();
-            mb.link_mut(id).unwrap().joint.apply_displacement(&[spec.stand[k] as f32]);
+            mb.link_mut(id).unwrap().joint.apply_displacement(&[spec.stand[k] as Real]);
         }
     }
     // Generalized coordinates: the 6 of the free root, then one per hinge.
@@ -289,7 +289,7 @@ fn set_spring_damping(world: &mut PhysicsWorld, spec: &Spec, fly: &Fly) {
         for k in 0..3 {
             let (mb, id) = world.multibody_joints.get_mut(fly.joints[leg][k]).unwrap();
             let dof = mb.link(id).unwrap().assembly_id();
-            mb.damping_mut()[dof] += spec.kd as f32;
+            mb.damping_mut()[dof] += spec.kd as Real;
         }
     }
 }
@@ -300,11 +300,11 @@ pub fn make_world(spec: &Spec, eng: &Engine, dt: f64, origins: &[[f64; 2]]) -> (
     let mut world = PhysicsWorld::new();
     world.gravity = vec(spec.gravity);
     let ip = &mut world.integration_parameters;
-    ip.dt = dt as f32;
+    ip.dt = dt as Real;
     // length_unit stays 1.0: the world is in millimetres and the fly is about one unit long,
     // which is the scale Rapier's normalized tolerances are written for.
-    ip.static_contact_softness.natural_frequency = eng.static_hz as f32;
-    ip.static_contact_softness.damping_ratio = eng.static_zeta as f32;
+    ip.static_contact_softness.natural_frequency = eng.static_hz as Real;
+    ip.static_contact_softness.damping_ratio = eng.static_zeta as Real;
     ip.num_solver_iterations = eng.solver_iters;
     ip.num_internal_pgs_iterations = eng.pgs_iters;
     ip.num_internal_stabilization_iterations = eng.stab_iters;
@@ -313,7 +313,7 @@ pub fn make_world(spec: &Spec, eng: &Engine, dt: f64, origins: &[[f64; 2]]) -> (
     let ground = world.insert_body(RigidBodyBuilder::fixed());
     world.insert_collider(
         ColliderBuilder::new(SharedShape::halfspace(Vector::Z))
-            .friction(spec.friction as f32)
+            .friction(spec.friction as Real)
             .collision_groups(InteractionGroups::new(GROUND, FLY, InteractionTestMode::And)),
         Some(ground),
     );
@@ -336,18 +336,18 @@ pub fn apply_servo(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, fly: &Fl
     for leg in 0..6 {
         let mut parent = fly.body;
         for k in 0..3 {
-            let target = targets[leg][k] as f32;
+            let target = targets[leg][k] as Real;
             let (mb, id) = world.multibody_joints.get_mut(fly.joints[leg][k]).unwrap();
             match eng.servo {
                 Servo::Motor => {
                     let link = mb.link_mut(id).unwrap();
                     link.joint
                         .data
-                        .set_motor_position(JointAxis::AngX, target, spec.kp as f32, spec.kd as f32);
+                        .set_motor_position(JointAxis::AngX, target, spec.kp as Real, spec.kd as Real);
                 }
                 Servo::Spring => {
                     let link = mb.link_mut(id).unwrap();
-                    link.joint.set_spring(JointAxis::AngX as usize, spec.kp as f32, target);
+                    link.joint.set_spring(JointAxis::AngX as usize, spec.kp as Real, target);
                 }
                 Servo::Explicit => {
                     let link = mb.link(id).unwrap();
@@ -359,8 +359,8 @@ pub fn apply_servo(world: &mut PhysicsWorld, spec: &Spec, eng: &Engine, fly: &Fl
                     let axis_local = link.joint.data.local_frame1.rotation * Vector::X;
                     let axis = *world.bodies[parent].rotation() * axis_local;
                     let child = fly.links[leg][k];
-                    world.bodies[child].add_torque(axis * torque as f32, false);
-                    world.bodies[parent].add_torque(-axis * torque as f32, false);
+                    world.bodies[child].add_torque(axis * torque as Real, false);
+                    world.bodies[parent].add_torque(-axis * torque as Real, false);
                 }
             }
             parent = fly.links[leg][k];
@@ -419,7 +419,7 @@ pub fn kinetic_energy(world: &PhysicsWorld, fly: &Fly) -> f64 {
 /// velocity, flies in order, bodies in `Fly::bodies` order.
 pub fn state_hash(world: &PhysicsWorld, flies: &[Fly]) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
-    let mut eat = |v: f32| {
+    let mut eat = |v: Real| {
         for b in v.to_bits().to_le_bytes() {
             h ^= b as u64;
             h = h.wrapping_mul(0x0000_0100_0000_01b3);

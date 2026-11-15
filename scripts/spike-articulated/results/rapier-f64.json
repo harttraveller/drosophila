@@ -1,0 +1,1506 @@
+{
+  "alternatives": [
+    {
+      "dt": 0.001,
+      "flags": "--servo motor",
+      "stand": {
+        "drift": 2.847932,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.979265,
+          "drift_largest_during_run": 2.847932,
+          "foot_sink_max_last_second": 0.0008418148,
+          "servo_torque_demand_max": 6926.217
+        },
+        "failed": false,
+        "height_mean": 0.8528413,
+        "height_sd": 0.001915964,
+        "joint_error_max": 0.04266367,
+        "kinetic_end": 2.109319,
+        "tilt_max": 0.02029882
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 0.366 mm, below 0.45 mm (on its belly), at t = 1.3970 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
+    },
+    {
+      "dt": 0.0005,
+      "flags": "--servo motor",
+      "stand": {
+        "drift": 1.713526,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 4.83062,
+          "drift_largest_during_run": 1.713526,
+          "foot_sink_max_last_second": 0.000861628,
+          "servo_torque_demand_max": 4632.349
+        },
+        "failed": false,
+        "height_mean": 0.8481652,
+        "height_sd": 0.001541393,
+        "joint_error_max": 0.04870743,
+        "kinetic_end": 0.9962438,
+        "tilt_max": 0.01992946
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.817907,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 269,
+          "foot_sink_max": 0.001311328,
+          "fraction_of_commanded_stance_with_foot_down": 0.8857539,
+          "fraction_of_commanded_swing_with_foot_down": 0.1390737,
+          "height_mean": 0.8431892,
+          "joint_error_max": 0.111511,
+          "servo_torque_demand_max": 7654.074,
+          "slip_per_contact_episode": 0.3661726,
+          "slip_per_stance_counting_only_commanded_stance": 0.4070658
+        },
+        "failed": false,
+        "forward": 49.67927,
+        "heading_change": -0.2910968,
+        "height_sd": 0.01230542,
+        "sideways": -2.989058,
+        "slip_per_stance": 0.4974769,
+        "speed": 14.54491,
+        "tilt_max": 0.07655373
+      },
+      "us_per_step_1_first_1000_steps": 265.81,
+      "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
+    },
+    {
+      "dt": 0.0002,
+      "flags": "--servo motor",
+      "stand": {
+        "drift": 0.7750776,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.160228,
+          "drift_largest_during_run": 0.7750776,
+          "foot_sink_max_last_second": 0.0005046573,
+          "servo_torque_demand_max": 3922.31
+        },
+        "failed": false,
+        "height_mean": 0.8506492,
+        "height_sd": 0.0004380233,
+        "joint_error_max": 0.03882184,
+        "kinetic_end": 0.1130355,
+        "tilt_max": 0.01205245
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.813282,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.001016232,
+          "fraction_of_commanded_stance_with_foot_down": 0.988876,
+          "fraction_of_commanded_swing_with_foot_down": 0.1389626,
+          "height_mean": 0.8267403,
+          "joint_error_max": 0.09253868,
+          "servo_torque_demand_max": 5282.113,
+          "slip_per_contact_episode": 0.5281789,
+          "slip_per_stance_counting_only_commanded_stance": 0.4410031
+        },
+        "failed": false,
+        "forward": 45.19025,
+        "heading_change": -0.1810151,
+        "height_sd": 0.009908223,
+        "sideways": -5.539386,
+        "slip_per_stance": 0.5281789,
+        "speed": 13.33203,
+        "tilt_max": 0.04975651
+      },
+      "us_per_step_1_first_1000_steps": 265.23,
+      "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--servo motor",
+      "stand": {
+        "drift": 0.3732064,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.502391,
+          "drift_largest_during_run": 0.3732064,
+          "foot_sink_max_last_second": 0.0004567868,
+          "servo_torque_demand_max": 3965.28
+        },
+        "failed": false,
+        "height_mean": 0.8510712,
+        "height_sd": 0.0005217831,
+        "joint_error_max": 0.03702059,
+        "kinetic_end": 0.02708688,
+        "tilt_max": 0.009197288
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.8025247,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0009719665,
+          "fraction_of_commanded_stance_with_foot_down": 0.9965242,
+          "fraction_of_commanded_swing_with_foot_down": 0.1467561,
+          "height_mean": 0.8218146,
+          "joint_error_max": 0.09023363,
+          "servo_torque_demand_max": 6316.989,
+          "slip_per_contact_episode": 0.5228303,
+          "slip_per_stance_counting_only_commanded_stance": 0.425006
+        },
+        "failed": false,
+        "forward": 44.35451,
+        "heading_change": -0.04525263,
+        "height_sd": 0.01370731,
+        "sideways": -2.575977,
+        "slip_per_stance": 0.5228303,
+        "speed": 13.11806,
+        "tilt_max": 0.04673522
+      },
+      "us_per_step_1_first_1000_steps": 264.97,
+      "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--servo motor --pgs 16",
+      "stand": {
+        "drift": 0.006808998,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 0.004626431,
+          "drift_largest_during_run": 0.006808998,
+          "foot_sink_max_last_second": 0.0003006056,
+          "servo_torque_demand_max": 3589.642
+        },
+        "failed": false,
+        "height_mean": 0.8472855,
+        "height_sd": 0.00002388346,
+        "joint_error_max": 0.02302131,
+        "kinetic_end": 0.00001103604,
+        "tilt_max": 0.001973761
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7966254,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.001037631,
+          "fraction_of_commanded_stance_with_foot_down": 0.9891095,
+          "fraction_of_commanded_swing_with_foot_down": 0.2064098,
+          "height_mean": 0.8141747,
+          "joint_error_max": 0.08723018,
+          "servo_torque_demand_max": 10931.09,
+          "slip_per_contact_episode": 0.7064675,
+          "slip_per_stance_counting_only_commanded_stance": 0.5776608
+        },
+        "failed": false,
+        "forward": 39.45587,
+        "heading_change": 0.01222341,
+        "height_sd": 0.01695182,
+        "sideways": -0.44338,
+        "slip_per_stance": 0.7064675,
+        "speed": 11.70194,
+        "tilt_max": 0.04483125
+      },
+      "us_per_step_1_first_1000_steps": 321.13,
+      "what": "joint motor with 16 PGS iterations per substep"
+    },
+    {
+      "dt": 0.0005,
+      "flags": "--servo motor --pgs 16",
+      "stand": {
+        "drift": 0.0003575988,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 0.0005937358,
+          "drift_largest_during_run": 0.0003575988,
+          "foot_sink_max_last_second": 0.0002961315,
+          "servo_torque_demand_max": 3451.453
+        },
+        "failed": false,
+        "height_mean": 0.8537956,
+        "height_sd": 0.0001518538,
+        "joint_error_max": 0.01719801,
+        "kinetic_end": 1.405676e-7,
+        "tilt_max": 0.000151194
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7947883,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.00104811,
+          "fraction_of_commanded_stance_with_foot_down": 0.9958853,
+          "fraction_of_commanded_swing_with_foot_down": 0.1761389,
+          "height_mean": 0.8157957,
+          "joint_error_max": 0.08911475,
+          "servo_torque_demand_max": 6850.271,
+          "slip_per_contact_episode": 0.6023536,
+          "slip_per_stance_counting_only_commanded_stance": 0.4851588
+        },
+        "failed": false,
+        "forward": 43.21049,
+        "heading_change": 0.00753245,
+        "height_sd": 0.0176709,
+        "sideways": -0.2781171,
+        "slip_per_stance": 0.6023536,
+        "speed": 12.8164,
+        "tilt_max": 0.04439483
+      },
+      "us_per_step_1_first_1000_steps": 321.18,
+      "what": "joint motor with 16 PGS iterations per substep"
+    },
+    {
+      "dt": 0.0002,
+      "flags": "--servo motor --pgs 16",
+      "stand": {
+        "drift": 0.00004000362,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 0.00004824529,
+          "drift_largest_during_run": 0.00004000362,
+          "foot_sink_max_last_second": 0.0002890768,
+          "servo_torque_demand_max": 3678.162
+        },
+        "failed": false,
+        "height_mean": 0.8586966,
+        "height_sd": 0.00001262225,
+        "joint_error_max": 0.01383065,
+        "kinetic_end": 1.117713e-9,
+        "tilt_max": 0.00001098261
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7886021,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0009934907,
+          "fraction_of_commanded_stance_with_foot_down": 0.9988893,
+          "fraction_of_commanded_swing_with_foot_down": 0.1579373,
+          "height_mean": 0.8166458,
+          "joint_error_max": 0.08483942,
+          "servo_torque_demand_max": 7438.957,
+          "slip_per_contact_episode": 0.5629029,
+          "slip_per_stance_counting_only_commanded_stance": 0.4334762
+        },
+        "failed": false,
+        "forward": 46.28064,
+        "heading_change": 0.01048158,
+        "height_sd": 0.0196269,
+        "sideways": -0.01515773,
+        "slip_per_stance": 0.5629029,
+        "speed": 13.72709,
+        "tilt_max": 0.04559886
+      },
+      "us_per_step_1_first_1000_steps": 322.44,
+      "what": "joint motor with 16 PGS iterations per substep"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--servo motor --pgs 16",
+      "stand": {
+        "drift": 1.811702e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.626093e-7,
+          "drift_largest_during_run": 3.241381e-7,
+          "foot_sink_max_last_second": 0.0002860364,
+          "servo_torque_demand_max": 3922.792
+        },
+        "failed": false,
+        "height_mean": 0.8595302,
+        "height_sd": 7.955043e-8,
+        "joint_error_max": 0.01322121,
+        "kinetic_end": 3.378829e-14,
+        "tilt_max": 9.149148e-8
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7885369,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0009761553,
+          "fraction_of_commanded_stance_with_foot_down": 0.9975509,
+          "fraction_of_commanded_swing_with_foot_down": 0.1414264,
+          "height_mean": 0.8184057,
+          "joint_error_max": 0.08432219,
+          "servo_torque_demand_max": 7759.901,
+          "slip_per_contact_episode": 0.5197257,
+          "slip_per_stance_counting_only_commanded_stance": 0.411427
+        },
+        "failed": false,
+        "forward": 46.53738,
+        "heading_change": 0.00568966,
+        "height_sd": 0.01961132,
+        "sideways": -0.1290423,
+        "slip_per_stance": 0.5197257,
+        "speed": 13.79516,
+        "tilt_max": 0.04525502
+      },
+      "us_per_step_1_first_1000_steps": 320.77,
+      "what": "joint motor with 16 PGS iterations per substep"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--servo explicit",
+      "stand": {
+        "failed": true,
+        "why": "body centre at -42.451 mm, below 0.45 mm (on its belly), at t = 0.0070 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at -42.451 mm, below 0.45 mm (on its belly), at t = 0.0070 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "servo as an explicit clamped torque on the two bodies of each joint"
+    },
+    {
+      "dt": 0.0005,
+      "flags": "--servo explicit",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 1258048.169 mm, above 5 mm, at t = 0.0315 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 1258048.169 mm, above 5 mm, at t = 0.0315 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "servo as an explicit clamped torque on the two bodies of each joint"
+    },
+    {
+      "dt": 0.0002,
+      "flags": "--servo explicit",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 0.446 mm, below 0.45 mm (on its belly), at t = 0.0168 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 0.446 mm, below 0.45 mm (on its belly), at t = 0.0168 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "servo as an explicit clamped torque on the two bodies of each joint"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--servo explicit",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 0.447 mm, below 0.45 mm (on its belly), at t = 0.1060 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 0.447 mm, below 0.45 mm (on its belly), at t = 0.1060 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "servo as an explicit clamped torque on the two bodies of each joint"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--iters 1",
+      "stand": {
+        "drift": 0.0006180895,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 6.69268e-14,
+          "drift_largest_during_run": 0.00142081,
+          "foot_sink_max_last_second": 0.00003230481,
+          "servo_torque_demand_max": 2675.158
+        },
+        "failed": false,
+        "height_mean": 0.8487208,
+        "height_sd": 0.0,
+        "joint_error_max": 0.02030787,
+        "kinetic_end": 1.3535809999999998e-27,
+        "tilt_max": 0.00004142633
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7974665,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 330,
+          "foot_sink_max": 0.02517074,
+          "fraction_of_commanded_stance_with_foot_down": 0.9779677,
+          "fraction_of_commanded_swing_with_foot_down": 0.2024673,
+          "height_mean": 0.8127865,
+          "joint_error_max": 0.08618169,
+          "servo_torque_demand_max": 4678.735,
+          "slip_per_contact_episode": 0.3628377,
+          "slip_per_stance_counting_only_commanded_stance": 0.4891484
+        },
+        "failed": false,
+        "forward": 39.65914,
+        "heading_change": -0.009613797,
+        "height_sd": 0.01451817,
+        "sideways": -0.73103,
+        "slip_per_stance": 0.6047296,
+        "speed": 11.76008,
+        "tilt_max": 0.04297214
+      },
+      "us_per_step_1_first_1000_steps": 70.75,
+      "what": "one solver iteration: a single substep of the whole step"
+    },
+    {
+      "dt": 0.0005,
+      "flags": "--iters 1",
+      "stand": {
+        "drift": 0.001073927,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 8.538221e-14,
+          "drift_largest_during_run": 0.001322406,
+          "foot_sink_max_last_second": 0.00004166949,
+          "servo_torque_demand_max": 2709.268
+        },
+        "failed": false,
+        "height_mean": 0.8540901,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01694366,
+        "kinetic_end": 1.4040159999999998e-27,
+        "tilt_max": 0.00003898295
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7927142,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.002965913,
+          "fraction_of_commanded_stance_with_foot_down": 0.9972709,
+          "fraction_of_commanded_swing_with_foot_down": 0.1762022,
+          "height_mean": 0.8133551,
+          "joint_error_max": 0.08864461,
+          "servo_torque_demand_max": 4937.623,
+          "slip_per_contact_episode": 0.5661135,
+          "slip_per_stance_counting_only_commanded_stance": 0.4606754
+        },
+        "failed": false,
+        "forward": 41.44762,
+        "heading_change": 0.004260021,
+        "height_sd": 0.01652707,
+        "sideways": -0.2357061,
+        "slip_per_stance": 0.5661135,
+        "speed": 12.28827,
+        "tilt_max": 0.04452378
+      },
+      "us_per_step_1_first_1000_steps": 70.76,
+      "what": "one solver iteration: a single substep of the whole step"
+    },
+    {
+      "dt": 0.0002,
+      "flags": "--iters 1",
+      "stand": {
+        "drift": 0.0002480711,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.097397e-13,
+          "drift_largest_during_run": 0.0003016911,
+          "foot_sink_max_last_second": 0.00006613247,
+          "servo_torque_demand_max": 3064.205
+        },
+        "failed": false,
+        "height_mean": 0.8577071,
+        "height_sd": 2.414264e-7,
+        "joint_error_max": 0.01456589,
+        "kinetic_end": 3.520809e-28,
+        "tilt_max": 0.00002823766
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7885679,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 197,
+          "foot_sink_max": 0.001002518,
+          "fraction_of_commanded_stance_with_foot_down": 0.9988893,
+          "fraction_of_commanded_swing_with_foot_down": 0.1678921,
+          "height_mean": 0.8141219,
+          "joint_error_max": 0.09125598,
+          "servo_torque_demand_max": 5134.603,
+          "slip_per_contact_episode": 0.5555176,
+          "slip_per_stance_counting_only_commanded_stance": 0.428287
+        },
+        "failed": false,
+        "forward": 43.339,
+        "heading_change": 0.005976528,
+        "height_sd": 0.01846713,
+        "sideways": -0.1982217,
+        "slip_per_stance": 0.5527119,
+        "speed": 12.84783,
+        "tilt_max": 0.04619326
+      },
+      "us_per_step_1_first_1000_steps": 70.7,
+      "what": "one solver iteration: a single substep of the whole step"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--iters 1",
+      "stand": {
+        "drift": 2.323367e-6,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.025112e-13,
+          "drift_largest_during_run": 4.61318e-6,
+          "foot_sink_max_last_second": 0.00009945545,
+          "servo_torque_demand_max": 3438.784
+        },
+        "failed": false,
+        "height_mean": 0.858997,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01366737,
+        "kinetic_end": 9.387553999999999e-28,
+        "tilt_max": 2.097582e-6
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7874899,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.000448043,
+          "fraction_of_commanded_stance_with_foot_down": 1.0,
+          "fraction_of_commanded_swing_with_foot_down": 0.1622905,
+          "height_mean": 0.8149711,
+          "joint_error_max": 0.09153945,
+          "servo_torque_demand_max": 5618.958,
+          "slip_per_contact_episode": 0.5692125,
+          "slip_per_stance_counting_only_commanded_stance": 0.4408109
+        },
+        "failed": false,
+        "forward": 44.52282,
+        "heading_change": 0.01446695,
+        "height_sd": 0.01940298,
+        "sideways": -0.01476919,
+        "slip_per_stance": 0.5692125,
+        "speed": 13.19829,
+        "tilt_max": 0.04652152
+      },
+      "us_per_step_1_first_1000_steps": 70.99,
+      "what": "one solver iteration: a single substep of the whole step"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--iters 8",
+      "stand": {
+        "drift": 2.708875e-6,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.389857e-13,
+          "drift_largest_during_run": 0.00006843732,
+          "foot_sink_max_last_second": 0.00008742475,
+          "servo_torque_demand_max": 2747.651
+        },
+        "failed": false,
+        "height_mean": 0.8588201,
+        "height_sd": 1.429269e-7,
+        "joint_error_max": 0.01378956,
+        "kinetic_end": 1.5934679999999999e-27,
+        "tilt_max": 4.224541e-6
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.8007593,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0009456517,
+          "fraction_of_commanded_stance_with_foot_down": 0.9901148,
+          "fraction_of_commanded_swing_with_foot_down": 0.1603714,
+          "height_mean": 0.8197734,
+          "joint_error_max": 0.07975998,
+          "servo_torque_demand_max": 5997.363,
+          "slip_per_contact_episode": 0.5199754,
+          "slip_per_stance_counting_only_commanded_stance": 0.4350967
+        },
+        "failed": false,
+        "forward": 43.15797,
+        "heading_change": 0.01296855,
+        "height_sd": 0.01538055,
+        "sideways": -0.1148065,
+        "slip_per_stance": 0.5199754,
+        "speed": 12.7897,
+        "tilt_max": 0.03982827
+      },
+      "us_per_step_1_first_1000_steps": 455.49,
+      "what": "eight solver iterations: substeps of dt/8"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--stab 0",
+      "stand": {
+        "drift": 0.00006430964,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.429943e-12,
+          "drift_largest_during_run": 0.0004345955,
+          "foot_sink_max_last_second": 0.000057777,
+          "servo_torque_demand_max": 2824.255
+        },
+        "failed": false,
+        "height_mean": 0.8598497,
+        "height_sd": 0.0,
+        "joint_error_max": 0.0131787,
+        "kinetic_end": 6.473804e-26,
+        "tilt_max": 2.448057e-6
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.785372,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.01013283,
+          "fraction_of_commanded_stance_with_foot_down": 0.9891095,
+          "fraction_of_commanded_swing_with_foot_down": 0.1691466,
+          "height_mean": 0.8137641,
+          "joint_error_max": 0.08834838,
+          "servo_torque_demand_max": 7446.813,
+          "slip_per_contact_episode": 0.5058237,
+          "slip_per_stance_counting_only_commanded_stance": 0.4100471
+        },
+        "failed": false,
+        "forward": 43.59351,
+        "heading_change": 0.009788061,
+        "height_sd": 0.01930165,
+        "sideways": 0.04525234,
+        "slip_per_stance": 0.5058237,
+        "speed": 12.9202,
+        "tilt_max": 0.04830908
+      },
+      "us_per_step_1_first_1000_steps": 233.34,
+      "what": "no stabilization (unbiased) sweep"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--static-hz 60",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 0.449 mm, below 0.45 mm (on its belly), at t = 0.0870 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 0.449 mm, below 0.45 mm (on its belly), at t = 0.0870 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "contact softness left at Rapier's default 60 Hz"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--static-hz 60",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 0.450 mm, below 0.45 mm (on its belly), at t = 0.0824 s"
+      },
+      "step": {
+        "failed": true,
+        "why": "body centre at 0.450 mm, below 0.45 mm (on its belly), at t = 0.0824 s"
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "contact softness left at Rapier's default 60 Hz"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--static-hz 600",
+      "stand": {
+        "drift": 0.08053752,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.184712,
+          "drift_largest_during_run": 0.08207497,
+          "foot_sink_max_last_second": 0.00646315,
+          "servo_torque_demand_max": 2712.602
+        },
+        "failed": false,
+        "height_mean": 0.8312813,
+        "height_sd": 0.0001206967,
+        "joint_error_max": 0.02956272,
+        "kinetic_end": 10.65694,
+        "tilt_max": 0.00287322
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.787596,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.01974997,
+          "fraction_of_commanded_stance_with_foot_down": 0.9998325,
+          "fraction_of_commanded_swing_with_foot_down": 0.1891136,
+          "height_mean": 0.8072356,
+          "joint_error_max": 0.1046097,
+          "servo_torque_demand_max": 6169.086,
+          "slip_per_contact_episode": 0.6069414,
+          "slip_per_stance_counting_only_commanded_stance": 0.5088737
+        },
+        "failed": false,
+        "forward": 37.93044,
+        "heading_change": -0.1936693,
+        "height_sd": 0.01751701,
+        "sideways": -4.113772,
+        "slip_per_stance": 0.6069414,
+        "speed": 11.24504,
+        "tilt_max": 0.04401676
+      },
+      "us_per_step_1_first_1000_steps": 239.0,
+      "what": "contact softness 600 Hz"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--static-hz 600",
+      "stand": {
+        "failed": true,
+        "why": "body centre at 0.450 mm, below 0.45 mm (on its belly), at t = 1.3644 s"
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.6634947,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 132,
+          "foot_sink_max": 0.2419736,
+          "fraction_of_commanded_stance_with_foot_down": 1.0,
+          "fraction_of_commanded_swing_with_foot_down": 0.5441215,
+          "height_mean": 0.7323778,
+          "joint_error_max": 0.1078486,
+          "servo_torque_demand_max": 5446.275,
+          "slip_per_contact_episode": 1.592801,
+          "slip_per_stance_counting_only_commanded_stance": 0.6371155
+        },
+        "failed": false,
+        "forward": 21.05528,
+        "heading_change": 0.1684954,
+        "height_sd": 0.02587453,
+        "sideways": 0.9839147,
+        "slip_per_stance": 1.061867,
+        "speed": 6.337944,
+        "tilt_max": 0.1017766
+      },
+      "us_per_step_1_first_1000_steps": null,
+      "what": "contact softness 600 Hz"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--static-hz 2000",
+      "stand": {
+        "drift": 0.02585163,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.737314,
+          "drift_largest_during_run": 0.03896012,
+          "foot_sink_max_last_second": 0.001174676,
+          "servo_torque_demand_max": 2755.932
+        },
+        "failed": false,
+        "height_mean": 0.8371104,
+        "height_sd": 0.0004869075,
+        "joint_error_max": 0.03054262,
+        "kinetic_end": 8.189513,
+        "tilt_max": 0.002720503
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7934063,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 199,
+          "foot_sink_max": 0.005082049,
+          "fraction_of_commanded_stance_with_foot_down": 0.9920416,
+          "fraction_of_commanded_swing_with_foot_down": 0.1718174,
+          "height_mean": 0.8170187,
+          "joint_error_max": 0.1022793,
+          "servo_torque_demand_max": 5996.382,
+          "slip_per_contact_episode": 0.5598915,
+          "slip_per_stance_counting_only_commanded_stance": 0.482275
+        },
+        "failed": false,
+        "forward": 38.17882,
+        "heading_change": 0.3599076,
+        "height_sd": 0.01446884,
+        "sideways": 8.386885,
+        "slip_per_stance": 0.5627192,
+        "speed": 11.30665,
+        "tilt_max": 0.04524329
+      },
+      "us_per_step_1_first_1000_steps": 239.5,
+      "what": "contact softness 2000 Hz"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--static-hz 2000",
+      "stand": {
+        "drift": 4.933849e-6,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 7.151312e-14,
+          "drift_largest_during_run": 9.367047e-6,
+          "foot_sink_max_last_second": 0.001682913,
+          "servo_torque_demand_max": 4109.489
+        },
+        "failed": false,
+        "height_mean": 0.8592012,
+        "height_sd": 4.079491e-7,
+        "joint_error_max": 0.01253619,
+        "kinetic_end": 2.2645059999999998e-26,
+        "tilt_max": 3.429295e-6
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7859492,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.008358527,
+          "fraction_of_commanded_stance_with_foot_down": 1.0,
+          "fraction_of_commanded_swing_with_foot_down": 0.159411,
+          "height_mean": 0.8138447,
+          "joint_error_max": 0.08334074,
+          "servo_torque_demand_max": 6581.856,
+          "slip_per_contact_episode": 0.5309137,
+          "slip_per_stance_counting_only_commanded_stance": 0.4095011
+        },
+        "failed": false,
+        "forward": 44.8626,
+        "heading_change": 0.01667712,
+        "height_sd": 0.01905958,
+        "sideways": 0.2509964,
+        "slip_per_stance": 0.5309137,
+        "speed": 13.28708,
+        "tilt_max": 0.04505463
+      },
+      "us_per_step_1_first_1000_steps": 235.76,
+      "what": "contact softness 2000 Hz"
+    },
+    {
+      "dt": 0.001,
+      "flags": "--static-hz 20000",
+      "stand": {
+        "drift": 0.3467827,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.598535,
+          "drift_largest_during_run": 0.346895,
+          "foot_sink_max_last_second": 0.001700637,
+          "servo_torque_demand_max": 2795.74
+        },
+        "failed": false,
+        "height_mean": 0.8275729,
+        "height_sd": 0.001066808,
+        "joint_error_max": 0.03639267,
+        "kinetic_end": 13.23338,
+        "tilt_max": 0.00372878
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7958284,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 197,
+          "foot_sink_max": 0.005303593,
+          "fraction_of_commanded_stance_with_foot_down": 0.992628,
+          "fraction_of_commanded_swing_with_foot_down": 0.1727076,
+          "height_mean": 0.8148784,
+          "joint_error_max": 0.09654843,
+          "servo_torque_demand_max": 6460.691,
+          "slip_per_contact_episode": 0.5873455,
+          "slip_per_stance_counting_only_commanded_stance": 0.5001394
+        },
+        "failed": false,
+        "forward": 40.49419,
+        "heading_change": -0.08337606,
+        "height_sd": 0.01530347,
+        "sideways": -3.771706,
+        "slip_per_stance": 0.5843791,
+        "speed": 11.9837,
+        "tilt_max": 0.04381014
+      },
+      "us_per_step_1_first_1000_steps": 240.18,
+      "what": "contact softness 20000 Hz"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--static-hz 20000",
+      "stand": {
+        "drift": 1.371578e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 4.986995e-13,
+          "drift_largest_during_run": 4.626439e-7,
+          "foot_sink_max_last_second": 0.00001686691,
+          "servo_torque_demand_max": 4181.78
+        },
+        "failed": false,
+        "height_mean": 0.8597859,
+        "height_sd": 6.290338e-7,
+        "joint_error_max": 0.01320993,
+        "kinetic_end": 1.7007129999999998e-26,
+        "tilt_max": 6.724323e-8
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7899746,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.00005897061,
+          "fraction_of_commanded_stance_with_foot_down": 0.998847,
+          "fraction_of_commanded_swing_with_foot_down": 0.1489284,
+          "height_mean": 0.8167121,
+          "joint_error_max": 0.0836474,
+          "servo_torque_demand_max": 6673.486,
+          "slip_per_contact_episode": 0.5187743,
+          "slip_per_stance_counting_only_commanded_stance": 0.4085189
+        },
+        "failed": false,
+        "forward": 45.03176,
+        "heading_change": 0.004063042,
+        "height_sd": 0.01840883,
+        "sideways": -0.09511465,
+        "slip_per_stance": 0.5187743,
+        "speed": 13.3432,
+        "tilt_max": 0.04509574
+      },
+      "us_per_step_1_first_1000_steps": 234.68,
+      "what": "contact softness 20000 Hz"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--default-damping true",
+      "stand": {
+        "drift": 5.698573e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 3.662676e-13,
+          "drift_largest_during_run": 1.587606e-6,
+          "foot_sink_max_last_second": 0.0001872941,
+          "servo_torque_demand_max": 4178.56
+        },
+        "failed": false,
+        "height_mean": 0.8597272,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01314052,
+        "kinetic_end": 2.330374e-26,
+        "tilt_max": 3.852545e-7
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7897784,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0006380544,
+          "fraction_of_commanded_stance_with_foot_down": 0.9990658,
+          "fraction_of_commanded_swing_with_foot_down": 0.1488526,
+          "height_mean": 0.8166334,
+          "joint_error_max": 0.08352036,
+          "servo_torque_demand_max": 6632.577,
+          "slip_per_contact_episode": 0.5181593,
+          "slip_per_stance_counting_only_commanded_stance": 0.4080333
+        },
+        "failed": false,
+        "forward": 45.05023,
+        "heading_change": 0.002631906,
+        "height_sd": 0.01838051,
+        "sideways": -0.1908768,
+        "slip_per_stance": 0.5181593,
+        "speed": 13.34728,
+        "tilt_max": 0.04480246
+      },
+      "us_per_step_1_first_1000_steps": 233.82,
+      "what": "Rapier's hard-coded multibody damping of 0.1 kept"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--sleep true",
+      "stand": {
+        "drift": 5.695741e-7,
+        "extra": {
+          "asleep_at_end": true,
+          "body_speed_max_last_second": 0.0,
+          "drift_largest_during_run": 1.586088e-6,
+          "foot_sink_max_last_second": 0.0001873531,
+          "servo_torque_demand_max": 4179.245
+        },
+        "failed": false,
+        "height_mean": 0.8597272,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01314053,
+        "kinetic_end": 0.0,
+        "tilt_max": 3.851008e-7
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7897603,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0006381885,
+          "fraction_of_commanded_stance_with_foot_down": 0.9990322,
+          "fraction_of_commanded_swing_with_foot_down": 0.1486884,
+          "height_mean": 0.8166937,
+          "joint_error_max": 0.08351895,
+          "servo_torque_demand_max": 6648.911,
+          "slip_per_contact_episode": 0.5174428,
+          "slip_per_stance_counting_only_commanded_stance": 0.4078445
+        },
+        "failed": false,
+        "forward": 45.02843,
+        "heading_change": -0.005874415,
+        "height_sd": 0.01829876,
+        "sideways": -0.2105103,
+        "slip_per_stance": 0.5174428,
+        "speed": 13.34134,
+        "tilt_max": 0.04481245
+      },
+      "us_per_step_1_first_1000_steps": 234.32,
+      "what": "sleeping allowed"
+    },
+    {
+      "dt": 0.0001,
+      "flags": "--limits false",
+      "stand": {
+        "drift": 5.695741e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.399808e-13,
+          "drift_largest_during_run": 1.586088e-6,
+          "foot_sink_max_last_second": 0.0001873531,
+          "servo_torque_demand_max": 4179.245
+        },
+        "failed": false,
+        "height_mean": 0.8597272,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01314053,
+        "kinetic_end": 2.620946e-26,
+        "tilt_max": 3.851008e-7
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7897603,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0006381885,
+          "fraction_of_commanded_stance_with_foot_down": 0.9990322,
+          "fraction_of_commanded_swing_with_foot_down": 0.1486884,
+          "height_mean": 0.8166937,
+          "joint_error_max": 0.08351895,
+          "servo_torque_demand_max": 6648.911,
+          "slip_per_contact_episode": 0.5174428,
+          "slip_per_stance_counting_only_commanded_stance": 0.4078445
+        },
+        "failed": false,
+        "forward": 45.02843,
+        "heading_change": -0.005874415,
+        "height_sd": 0.01829876,
+        "sideways": -0.2105103,
+        "slip_per_stance": 0.5174428,
+        "speed": 13.34134,
+        "tilt_max": 0.04481245
+      },
+      "us_per_step_1_first_1000_steps": 204.83,
+      "what": "no joint limits"
+    }
+  ],
+  "checks_before_the_tests": {
+    "body_centre_height_exact_from_formulas": 0.8696451,
+    "body_centre_height_when_feet_touch": 0.8696451,
+    "legs": [
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "LF"
+      },
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "LM"
+      },
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "LH"
+      },
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "RF"
+      },
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "RM"
+      },
+      {
+        "foot_below_hip": 0.6896451,
+        "foot_out_from_hip": 1.312901,
+        "leg": "RH"
+      }
+    ],
+    "signs": [
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "LF",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.09619363
+      },
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "LM",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.1310714
+      },
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "LH",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.1046248
+      },
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "RF",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.09619363
+      },
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "RM",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.1310714
+      },
+      {
+        "flex_plus_0p1_moves_foot_z_by": -0.03467101,
+        "leg": "RH",
+        "lift_plus_0p1_moves_femur_end_z_by": 0.05965185,
+        "protract_plus_0p1_moves_foot_x_by": 0.1046248
+      }
+    ],
+    "stand_pose_largest_difference_from_protocol_formulas_mm": 6.661338e-16,
+    "start_height": 0.92,
+    "total_mass": 0.984
+  },
+  "engine": "Rapier (rapier3d-f64, double precision, 0.36.1, feature enhanced-determinism; no simd8, no parallel)",
+  "host": {
+    "arch": "aarch64",
+    "os": "macos",
+    "uptime_at_end": "3:25  up 28 days, 15:24, 2 users, load averages: 6.03 5.33 4.78"
+  },
+  "how": "Joint model: Rapier's reduced-coordinate multibody, one per fly: a free root (the body) and 18 revolute joints, 24 degrees of freedom. The joint frames are chosen so that Rapier's joint coordinates are the protocol's angles with the protocol's signs; this is checked against the protocol's formulas through Rapier's own forward kinematics before the tests (checks_before_the_tests). World units are mm, mg, s, so the spec's numbers enter unconverted, as f32. Masses and inertias are set from the spec; the colliders are massless. Integrator: Rapier's default solver. Each step is split into num_solver_iterations = 4 substeps of dt/4. In each substep the multibody's mass matrix and its gravity and velocity-dependent forces are rebuilt and the matrix factorised, the velocities are advanced (semi-implicit Euler in the joint coordinates, with joint damping and joint springs implicit through dt*d + dt^2*k on the mass matrix's diagonal), the contact and joint-limit constraints are solved by one projected Gauss-Seidel sweep with the position-error bias and one more without it, and the positions are integrated. Servo: Rapier's implicit joint spring of the multibody (stiffness kp, rest position = the target, set before every step) and its implicit joint damping (kd). That is kp*(target - q) - kd*qdot applied implicitly, WITHOUT the torque limit: Rapier's joint spring cannot be limited. The largest torque the servo law asked for is in each test's extra.servo_torque_demand_max (sampled at the end of every step); it stayed under the limit of 20000 in every reported run, so the limit would not have acted. The servo that does enforce the limit (Rapier's joint motor) is under alternatives. Contacts: six foot spheres and three belly spheres against a half-space at z = 0, friction 1.0 on both sides, no restitution, nothing else collides (collision groups). Rapier's soft contact constraint with Coulomb friction, one contact point per sphere. Joint limits at the spec's low and high (never reached). Overridden, the same at every step length: static_contact_softness.natural_frequency 60 -> 6000 Hz; the damping of 0.1 that Rapier puts on every angular degree of freedom of a multibody set to zero; sleeping off. Everything else is Rapier's default, including length_unit = 1 (one unit is one millimetre) and the iteration counts.",
+  "notes": [
+    "Pass and fail here are the protocol's rule only (a non-finite number, or the body's centre below 0.45 mm or above 5 mm). By that rule stand and step pass at all four step lengths with the settings used. The rule is lenient: read the numbers.",
+    "At 1 ms the standing fly never comes to rest. The body keeps wobbling sideways by a few micrometres at roughly 55 Hz, creeps about 0.1 mm in 2 s, and stands 0.026 mm lower than at the other step lengths (0.833 against 0.859 to 0.860 mm) with more than twice the joint error. At 0.5, 0.2 and 0.1 ms it is at rest (kinetic energy below 1e-7, drift below 1e-5 mm). At 1 ms the walking fly also veers (heading -0.19 rad, 8 mm sideways in 3.5 s) and is slower (11.2 mm/s against 13.4 to 13.6); at the other three it walks straight to within 0.04 rad.",
+    "The trouble at 1 ms is not simply too long a step. With the same 1 ms step the fly stands at rest and walks straight with 8 solver iterations (twice the cost), with 1 solver iteration (0.3 of the cost) or with the stabilization sweep switched off: see alternatives. It is Rapier's default of 4 iterations that goes wrong at 1 ms. The defaults were kept so that one setting covers every step length.",
+    "Step length means something different in Rapier: with the default num_solver_iterations = 4 each step is four substeps with the multibody's dynamics rebuilt in each, so a 1 ms step is integrated at 0.25 ms. Cost per step is proportional to that count (alternatives: about 68 us at 1, 225 at 4, 440 at 8). The alternative with 1 iteration is the one to compare with an engine that takes one step per step: it passes both tests at all four step lengths, at rest when standing, at 11.8 to 13.2 mm/s.",
+    "The servo is Rapier's implicit joint spring and damping, which cannot be limited, so the torque limit of 20000 is not enforced. The largest torque the servo law asked for (sampled at the end of each step) was at most about 4200 standing and about 6800 walking, a third of the limit, so the limit would not have acted. Rapier's joint motor does enforce the limit, but with default iterations the standing fly drifts (0.4 to 2.8 mm in 2 s) and at 1 ms the walking fly ends on its belly; with 16 PGS iterations per substep it stands at rest from 0.2 ms down, at 1.4 times the cost (alternatives). An explicit clamped torque fails at every step length (alternatives); the likely reason, an inference and not something the runs show, is the usual bound for an explicit damper: kd*dt = 0.01 at 0.1 ms is six times the inertia of a free tibia about its knee (0.0016).",
+    "Contact softness had to be raised from Rapier's default 60 Hz to 6000 Hz. At the default the feet sink through the ground and the fly is on its belly within 0.1 s at every step length. Rapier's contact is a spring whose stiffness is scaled by the effective mass at the contact point; a foot is a 0.004 mg link on a compliant servo carrying a sixth of a 0.98 mg fly, so the default spring is far too soft for the load (this explanation is an inference from Rapier's source and from the runs, not a measurement). The needed frequency grows as the step shrinks: 600 Hz stands at 1 ms and sinks to the belly at 0.1 ms. From 2000 Hz up the results at 0.1 ms no longer change by more than about 1 percent (alternatives). With 6000 Hz the feet sink at most 0.0002 mm standing and 0.001 mm walking at 0.5 ms and below, and 0.001 and 0.004 mm at 1 ms.",
+    "Rapier puts a damping of 0.1 (in world units, whatever they are) on every angular degree of freedom of a multibody, the free body included. The spec has no such damping, so it is set to zero; keeping it changes the walk at 0.1 ms by less than 1 percent (alternatives).",
+    "Sleeping is switched off. With it on, the standing fly falls asleep and the kinetic energy at the end is reported as exactly zero (alternatives), which would hide what the solver leaves.",
+    "Joint limits are on and never reached: without them every number is identical bit for bit, and a step costs about 12 percent less (alternatives). In Rapier a limit costs a linear solve per joint per substep even when it is not active.",
+    "Speed: about 225 us per step per fly on one thread of an Apple M2 Max, the same for 1, 10 and 100 flies, in one world or in separate worlds, at every step length, standing or walking. us_per_step_1 times the whole step test; the 10 and 100 fly figures time its first 1000 steps (three runs of the whole test with 100 flies at 0.1 ms would take most of an hour), which is fair because the first half second, standing only, costs the same per step as the whole test (speed.extra). The protocol's keys hold the one-world figures; separate worlds are in speed.extra. The timed loop sets the 18 servo targets and steps; world construction is outside it. Other programs were running on the machine during the timings (host.uptime_at_end).",
+    "Repeat: the three hashes are equal at every step length, and so are the hashes of the measured step run and of the timed runs. Same binary, same machine only; nothing here tests another machine or another build.",
+    "Walking speed is 13.4 to 13.6 mm/s at 0.5 ms and below, not 9. Inference from the gait's geometry, not a measurement: a stance foot sweeps 2*1.313*sin(0.35) = 0.90 mm in the 0.06 s of stance, and since stance is 60 percent of the cycle some tripod is always in stance, so a middle leg that does not slip carries the body at 0.90/0.06 = 15 mm/s; the front and hind legs, at 50 degrees to the body's axis, sweep 0.69 mm along x, which is 11.5 mm/s. 9 mm/s is 0.90 mm times 10 Hz, which counts the stance sweep once per cycle. The measured speed lies between 11.5 and 15.",
+    "Slip is about 0.5 mm per stance at every step length, and most of it is in the gait, not the engine (inference from the geometry): the front and hind feet move on arcs about vertical hip axes, 0.58 mm sideways per stance relative to the body and in opposite directions on the same side, and demand a different forward speed from the middle feet, so the feet of a tripod cannot all stay put. slip_per_stance is the horizontal path of all six foot centres between consecutive samples at both of which the foot is down (centre below 0.04 mm), from starts_at + ramp to the end, divided by the number of commanded stances in that time (198). It includes the start and end of swing, when the foot is still below 0.04 mm (about 15 percent of swing); extra.slip_per_stance_counting_only_commanded_stance leaves those out.",
+    "The fly stands at 0.860 mm, not 0.870. The exact height from the protocol's formulas is 0.8696 mm; the other 0.010 mm is the servos giving under the load (joint error 0.013 rad), not the feet sinking (less than 0.001 mm).",
+    "Conventions that the protocol leaves open: the start height is the rounded 0.870 + 0.05 = 0.920 mm; the servo target for a step is the protocol's formula at the time at the start of that step; samples are taken after each step; joint error is against the target of the step just taken; tilt is the angle between the body's z axis and the world's; drift is the horizontal distance between the body's centre at the start and at the end (the largest during the run is in extra).",
+    "The velocity Rapier reports for a body of a multibody after a step is one substep old: in the free fall of the first 1 ms step the body's reported speed is 7.36 mm/s where g*dt is 9.81, while its position is the right one for four substeps of gravity (seen with the trace command). kinetic_end and the hashes use these reported velocities; the servo torque demand uses the multibody's own joint velocities, which are current. In Rapier's source the multibody's velocities are copied to its bodies at the end of every substep but the last (integrate_multibody_positions), which fits.",
+    "Double precision: this is rapier3d-f64. The single-precision build is in rapier.json.",
+    "Rapier's speed cap (normalized_max_linear_velocity, 400 mm/s in these units) and its cap on the speed at which penetration is pushed out (3 mm/s) were left at their defaults. Nothing in these tests moves at more than a few tens of mm/s, but a fly falling more than about 8 mm would meet the first."
+  ],
+  "reproduce": "cargo run --release   (in scripts/spike-articulated/rapier; one alternative: cargo run --release -- one --dt 0.001 <flags>)",
+  "runs": [
+    {
+      "dt": 0.001,
+      "repeat": {
+        "extra": {
+          "hash_first": "174df158c60f9fd7",
+          "hash_of_measured_step_run": "174df158c60f9fd7",
+          "hash_of_timed_run": "174df158c60f9fd7",
+          "hash_other_process": "174df158c60f9fd7",
+          "hash_second": "174df158c60f9fd7"
+        },
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "extra": {
+          "all_100_up_at_end_one_world": true,
+          "all_100_up_at_end_separate_worlds": true,
+          "all_10_up_at_end_one_world": true,
+          "all_10_up_at_end_separate_worlds": true,
+          "steps_timed_for_10_and_100_flies": 1000,
+          "steps_timed_for_1_fly": 4000,
+          "us_per_step_1_first_half_second": 244.75,
+          "us_per_step_per_fly_100_separate_worlds": 240.82,
+          "us_per_step_per_fly_10_separate_worlds": 244.99
+        },
+        "many_flies_in": "one world",
+        "us_per_step_1": 238.65,
+        "us_per_step_per_fly_10": 245.17,
+        "us_per_step_per_fly_100": 241.59
+      },
+      "stand": {
+        "drift": 0.1190089,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 1.418059,
+          "drift_largest_during_run": 0.1190089,
+          "foot_sink_max_last_second": 0.001206821,
+          "servo_torque_demand_max": 2784.072
+        },
+        "failed": false,
+        "height_mean": 0.8330414,
+        "height_sd": 0.0007383592,
+        "joint_error_max": 0.03398769,
+        "kinetic_end": 16.77636,
+        "tilt_max": 0.004104802
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7919004,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 199,
+          "foot_sink_max": 0.005360032,
+          "fraction_of_commanded_stance_with_foot_down": 0.9928793,
+          "fraction_of_commanded_swing_with_foot_down": 0.1728348,
+          "height_mean": 0.8157018,
+          "joint_error_max": 0.1061055,
+          "servo_torque_demand_max": 6114.812,
+          "slip_per_contact_episode": 0.5690058,
+          "slip_per_stance_counting_only_commanded_stance": 0.4895495
+        },
+        "failed": false,
+        "forward": 38.79344,
+        "heading_change": 0.2740675,
+        "height_sd": 0.01488303,
+        "sideways": 6.230069,
+        "slip_per_stance": 0.5718795,
+        "speed": 11.49447,
+        "tilt_max": 0.04618822
+      }
+    },
+    {
+      "dt": 0.0005,
+      "repeat": {
+        "extra": {
+          "hash_first": "35aa76fba970eb75",
+          "hash_of_measured_step_run": "35aa76fba970eb75",
+          "hash_of_timed_run": "35aa76fba970eb75",
+          "hash_other_process": "35aa76fba970eb75",
+          "hash_second": "35aa76fba970eb75"
+        },
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "extra": {
+          "all_100_up_at_end_one_world": true,
+          "all_100_up_at_end_separate_worlds": true,
+          "all_10_up_at_end_one_world": true,
+          "all_10_up_at_end_separate_worlds": true,
+          "steps_timed_for_10_and_100_flies": 1000,
+          "steps_timed_for_1_fly": 8000,
+          "us_per_step_1_first_half_second": 234.57,
+          "us_per_step_per_fly_100_separate_worlds": 236.38,
+          "us_per_step_per_fly_10_separate_worlds": 236.8
+        },
+        "many_flies_in": "one world",
+        "us_per_step_1": 236.54,
+        "us_per_step_per_fly_10": 235.46,
+        "us_per_step_per_fly_100": 237.81
+      },
+      "stand": {
+        "drift": 2.929211e-6,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.083216e-13,
+          "drift_largest_during_run": 0.00002725773,
+          "foot_sink_max_last_second": 0.00008744395,
+          "servo_torque_demand_max": 3061.941
+        },
+        "failed": false,
+        "height_mean": 0.8587679,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01382208,
+        "kinetic_end": 2.7996269999999998e-27,
+        "tilt_max": 4.200207e-6
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7926657,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.001039133,
+          "fraction_of_commanded_stance_with_foot_down": 0.9972709,
+          "fraction_of_commanded_swing_with_foot_down": 0.1552303,
+          "height_mean": 0.8174881,
+          "joint_error_max": 0.08770298,
+          "servo_torque_demand_max": 6381.242,
+          "slip_per_contact_episode": 0.5432732,
+          "slip_per_stance_counting_only_commanded_stance": 0.4290051
+        },
+        "failed": false,
+        "forward": 45.85438,
+        "heading_change": 0.02360207,
+        "height_sd": 0.01791841,
+        "sideways": 0.1907775,
+        "slip_per_stance": 0.5432732,
+        "speed": 13.58925,
+        "tilt_max": 0.04316395
+      }
+    },
+    {
+      "dt": 0.0002,
+      "repeat": {
+        "extra": {
+          "hash_first": "3ee3ef58b7671874",
+          "hash_of_measured_step_run": "3ee3ef58b7671874",
+          "hash_of_timed_run": "3ee3ef58b7671874",
+          "hash_other_process": "3ee3ef58b7671874",
+          "hash_second": "3ee3ef58b7671874"
+        },
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "extra": {
+          "all_100_up_at_end_one_world": true,
+          "all_100_up_at_end_separate_worlds": true,
+          "all_10_up_at_end_one_world": true,
+          "all_10_up_at_end_separate_worlds": true,
+          "steps_timed_for_10_and_100_flies": 1000,
+          "steps_timed_for_1_fly": 20000,
+          "us_per_step_1_first_half_second": 234.05,
+          "us_per_step_per_fly_100_separate_worlds": 236.62,
+          "us_per_step_per_fly_10_separate_worlds": 234.81
+        },
+        "many_flies_in": "one world",
+        "us_per_step_1": 232.15,
+        "us_per_step_per_fly_10": 235.34,
+        "us_per_step_per_fly_100": 237.26
+      },
+      "stand": {
+        "drift": 7.043914e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.448916e-13,
+          "drift_largest_during_run": 3.465513e-6,
+          "foot_sink_max_last_second": 0.0001424594,
+          "servo_torque_demand_max": 3821.997
+        },
+        "failed": false,
+        "height_mean": 0.8595252,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01330251,
+        "kinetic_end": 3.410838e-27,
+        "tilt_max": 2.356495e-7
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7885019,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 197,
+          "foot_sink_max": 0.0005043018,
+          "fraction_of_commanded_stance_with_foot_down": 0.9974756,
+          "fraction_of_commanded_swing_with_foot_down": 0.1494227,
+          "height_mean": 0.8172645,
+          "joint_error_max": 0.08478102,
+          "servo_torque_demand_max": 6668.012,
+          "slip_per_contact_episode": 0.519568,
+          "slip_per_stance_counting_only_commanded_stance": 0.4090567
+        },
+        "failed": false,
+        "forward": 45.52293,
+        "heading_change": 0.01537274,
+        "height_sd": 0.01848059,
+        "sideways": 0.2207119,
+        "slip_per_stance": 0.516944,
+        "speed": 13.48937,
+        "tilt_max": 0.04616892
+      }
+    },
+    {
+      "dt": 0.0001,
+      "repeat": {
+        "extra": {
+          "hash_first": "9c382a424caefff6",
+          "hash_of_measured_step_run": "9c382a424caefff6",
+          "hash_of_timed_run": "9c382a424caefff6",
+          "hash_other_process": "9c382a424caefff6",
+          "hash_second": "9c382a424caefff6"
+        },
+        "other_process": true,
+        "same_process": true
+      },
+      "speed": {
+        "extra": {
+          "all_100_up_at_end_one_world": true,
+          "all_100_up_at_end_separate_worlds": true,
+          "all_10_up_at_end_one_world": true,
+          "all_10_up_at_end_separate_worlds": true,
+          "steps_timed_for_10_and_100_flies": 1000,
+          "steps_timed_for_1_fly": 40000,
+          "us_per_step_1_first_half_second": 234.77,
+          "us_per_step_per_fly_100_separate_worlds": 236.52,
+          "us_per_step_per_fly_10_separate_worlds": 234.95
+        },
+        "many_flies_in": "one world",
+        "us_per_step_1": 231.91,
+        "us_per_step_per_fly_10": 235.6,
+        "us_per_step_per_fly_100": 236.61
+      },
+      "stand": {
+        "drift": 5.695741e-7,
+        "extra": {
+          "asleep_at_end": false,
+          "body_speed_max_last_second": 2.399808e-13,
+          "drift_largest_during_run": 1.586088e-6,
+          "foot_sink_max_last_second": 0.0001873531,
+          "servo_torque_demand_max": 4179.245
+        },
+        "failed": false,
+        "height_mean": 0.8597272,
+        "height_sd": 0.0,
+        "joint_error_max": 0.01314053,
+        "kinetic_end": 2.620946e-26,
+        "tilt_max": 3.851008e-7
+      },
+      "step": {
+        "extra": {
+          "body_height_min": 0.7897603,
+          "commanded_stances_in_window": 198.0,
+          "contact_episodes_in_window": 198,
+          "foot_sink_max": 0.0006381885,
+          "fraction_of_commanded_stance_with_foot_down": 0.9990322,
+          "fraction_of_commanded_swing_with_foot_down": 0.1486884,
+          "height_mean": 0.8166937,
+          "joint_error_max": 0.08351895,
+          "servo_torque_demand_max": 6648.911,
+          "slip_per_contact_episode": 0.5174428,
+          "slip_per_stance_counting_only_commanded_stance": 0.4078445
+        },
+        "failed": false,
+        "forward": 45.02843,
+        "heading_change": -0.005874415,
+        "height_sd": 0.01829876,
+        "sideways": -0.2105103,
+        "slip_per_stance": 0.5174428,
+        "speed": 13.34134,
+        "tilt_max": 0.04481245
+      }
+    }
+  ],
+  "settings": {
+    "rapier_defaults": {
+      "contact_recycling": true,
+      "joint_limits": true,
+      "multibody_default_damping_0p1_kept": true,
+      "num_internal_pgs_iterations": 1,
+      "num_internal_stabilization_iterations": 1,
+      "num_solver_iterations": 4,
+      "servo": "motor",
+      "sleeping": true,
+      "static_contact_softness_damping_ratio": 10.0,
+      "static_contact_softness_natural_frequency_hz": 60.0
+    },
+    "used": {
+      "contact_recycling": true,
+      "joint_limits": true,
+      "multibody_default_damping_0p1_kept": false,
+      "num_internal_pgs_iterations": 1,
+      "num_internal_stabilization_iterations": 1,
+      "num_solver_iterations": 4,
+      "servo": "spring",
+      "sleeping": false,
+      "static_contact_softness_damping_ratio": 10.0,
+      "static_contact_softness_natural_frequency_hz": 6000.0
+    }
+  },
+  "wall_seconds_for_this_file": 934.0
+}

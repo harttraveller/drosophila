@@ -68,7 +68,7 @@
         "speed": 14.53009,
         "tilt_max": 0.07606926
       },
-      "us_per_step_1_first_1000_steps": 252.33,
+      "us_per_step_1_first_1000_steps": 249.61,
       "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
     },
     {
@@ -113,7 +113,7 @@
         "speed": 13.34725,
         "tilt_max": 0.04982219
       },
-      "us_per_step_1_first_1000_steps": 251.9,
+      "us_per_step_1_first_1000_steps": 249.28,
       "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
     },
     {
@@ -158,7 +158,7 @@
         "speed": 13.08443,
         "tilt_max": 0.04681833
       },
-      "us_per_step_1_first_1000_steps": 251.78,
+      "us_per_step_1_first_1000_steps": 249.07,
       "what": "servo as Rapier's joint motor (force-based, max force = torque limit): the only way that enforces the limit"
     },
     {
@@ -203,7 +203,7 @@
         "speed": 11.70194,
         "tilt_max": 0.04483409
       },
-      "us_per_step_1_first_1000_steps": 306.1,
+      "us_per_step_1_first_1000_steps": 304.71,
       "what": "joint motor with 16 PGS iterations per substep"
     },
     {
@@ -248,7 +248,7 @@
         "speed": 12.81756,
         "tilt_max": 0.04442334
       },
-      "us_per_step_1_first_1000_steps": 305.84,
+      "us_per_step_1_first_1000_steps": 303.1,
       "what": "joint motor with 16 PGS iterations per substep"
     },
     {
@@ -293,7 +293,7 @@
         "speed": 13.73638,
         "tilt_max": 0.04569662
       },
-      "us_per_step_1_first_1000_steps": 305.55,
+      "us_per_step_1_first_1000_steps": 302.16,
       "what": "joint motor with 16 PGS iterations per substep"
     },
     {
@@ -338,7 +338,7 @@
         "speed": 13.82228,
         "tilt_max": 0.04577877
       },
-      "us_per_step_1_first_1000_steps": 305.49,
+      "us_per_step_1_first_1000_steps": 305.81,
       "what": "joint motor with 16 PGS iterations per substep"
     },
     {
@@ -439,7 +439,7 @@
         "speed": 11.76013,
         "tilt_max": 0.04297227
       },
-      "us_per_step_1_first_1000_steps": 67.51,
+      "us_per_step_1_first_1000_steps": 66.86,
       "what": "one solver iteration: a single substep of the whole step"
     },
     {
@@ -484,7 +484,7 @@
         "speed": 12.2884,
         "tilt_max": 0.04452441
       },
-      "us_per_step_1_first_1000_steps": 67.37,
+      "us_per_step_1_first_1000_steps": 66.69,
       "what": "one solver iteration: a single substep of the whole step"
     },
     {
@@ -529,7 +529,7 @@
         "speed": 12.84884,
         "tilt_max": 0.04619523
       },
-      "us_per_step_1_first_1000_steps": 67.35,
+      "us_per_step_1_first_1000_steps": 67.05,
       "what": "one solver iteration: a single substep of the whole step"
     },
     {
@@ -574,7 +574,7 @@
         "speed": 13.19831,
         "tilt_max": 0.04652545
       },
-      "us_per_step_1_first_1000_steps": 67.16,
+      "us_per_step_1_first_1000_steps": 66.43,
       "what": "one solver iteration: a single substep of the whole step"
     },
     {
@@ -619,7 +619,7 @@
         "speed": 12.78743,
         "tilt_max": 0.04010805
       },
-      "us_per_step_1_first_1000_steps": 436.31,
+      "us_per_step_1_first_1000_steps": 432.42,
       "what": "eight solver iterations: substeps of dt/8"
     },
     {
@@ -664,7 +664,7 @@
         "speed": 12.92739,
         "tilt_max": 0.04830487
       },
-      "us_per_step_1_first_1000_steps": 223.15,
+      "us_per_step_1_first_1000_steps": 224.29,
       "what": "no stabilization (unbiased) sweep"
     },
     {
@@ -737,7 +737,7 @@
         "speed": 11.24345,
         "tilt_max": 0.04400102
       },
-      "us_per_step_1_first_1000_steps": 229.14,
+      "us_per_step_1_first_1000_steps": 228.41,
       "what": "contact softness 600 Hz"
     },
     {
@@ -815,7 +815,7 @@
         "speed": 11.18849,
         "tilt_max": 0.04519566
       },
-      "us_per_step_1_first_1000_steps": 228.51,
+      "us_per_step_1_first_1000_steps": 225.42,
       "what": "contact softness 2000 Hz"
     },
     {
@@ -860,7 +860,7 @@
         "speed": 13.29537,
         "tilt_max": 0.04512395
       },
-      "us_per_step_1_first_1000_steps": 223.77,
+      "us_per_step_1_first_1000_steps": 220.99,
       "what": "contact softness 2000 Hz"
     },
     {
@@ -905,7 +905,7 @@
         "speed": 11.84887,
         "tilt_max": 0.04480831
       },
-      "us_per_step_1_first_1000_steps": 228.53,
+      "us_per_step_1_first_1000_steps": 230.32,
       "what": "contact softness 20000 Hz"
     },
     {
@@ -950,7 +950,7 @@
         "speed": 13.35235,
         "tilt_max": 0.04519963
       },
-      "us_per_step_1_first_1000_steps": 239.47,
+      "us_per_step_1_first_1000_steps": 221.59,
       "what": "contact softness 20000 Hz"
     },
     {
@@ -995,7 +995,7 @@
         "speed": 13.35894,
         "tilt_max": 0.04519862
       },
-      "us_per_step_1_first_1000_steps": 220.86,
+      "us_per_step_1_first_1000_steps": 224.27,
       "what": "Rapier's hard-coded multibody damping of 0.1 kept"
     },
     {
@@ -1040,7 +1040,7 @@
         "speed": 13.35607,
         "tilt_max": 0.0448691
       },
-      "us_per_step_1_first_1000_steps": 221.12,
+      "us_per_step_1_first_1000_steps": 226.19,
       "what": "sleeping allowed"
     },
     {
@@ -1085,7 +1085,7 @@
         "speed": 13.35607,
         "tilt_max": 0.0448691
       },
-      "us_per_step_1_first_1000_steps": 192.49,
+      "us_per_step_1_first_1000_steps": 193.89,
       "what": "no joint limits"
     }
   ],
@@ -1166,11 +1166,11 @@
     "start_height": 0.92,
     "total_mass": 0.984
   },
-  "engine": "Rapier (rapier3d 0.36.1, single precision, feature enhanced-determinism; no simd8, no parallel)",
+  "engine": "Rapier (rapier3d, single precision, 0.36.1, feature enhanced-determinism; no simd8, no parallel)",
   "host": {
     "arch": "aarch64",
     "os": "macos",
-    "uptime_at_end": "21:48  up 28 days,  9:48, 2 users, load averages: 4.23 4.59 5.12"
+    "uptime_at_end": "3:40  up 28 days, 15:39, 2 users, load averages: 5.29 5.08 4.95"
   },
   "how": "Joint model: Rapier's reduced-coordinate multibody, one per fly: a free root (the body) and 18 revolute joints, 24 degrees of freedom. The joint frames are chosen so that Rapier's joint coordinates are the protocol's angles with the protocol's signs; this is checked against the protocol's formulas through Rapier's own forward kinematics before the tests (checks_before_the_tests). World units are mm, mg, s, so the spec's numbers enter unconverted, as f32. Masses and inertias are set from the spec; the colliders are massless. Integrator: Rapier's default solver. Each step is split into num_solver_iterations = 4 substeps of dt/4. In each substep the multibody's mass matrix and its gravity and velocity-dependent forces are rebuilt and the matrix factorised, the velocities are advanced (semi-implicit Euler in the joint coordinates, with joint damping and joint springs implicit through dt*d + dt^2*k on the mass matrix's diagonal), the contact and joint-limit constraints are solved by one projected Gauss-Seidel sweep with the position-error bias and one more without it, and the positions are integrated. Servo: Rapier's implicit joint spring of the multibody (stiffness kp, rest position = the target, set before every step) and its implicit joint damping (kd). That is kp*(target - q) - kd*qdot applied implicitly, WITHOUT the torque limit: Rapier's joint spring cannot be limited. The largest torque the servo law asked for is in each test's extra.servo_torque_demand_max (sampled at the end of every step); it stayed under the limit of 20000 in every reported run, so the limit would not have acted. The servo that does enforce the limit (Rapier's joint motor) is under alternatives. Contacts: six foot spheres and three belly spheres against a half-space at z = 0, friction 1.0 on both sides, no restitution, nothing else collides (collision groups). Rapier's soft contact constraint with Coulomb friction, one contact point per sphere. Joint limits at the spec's low and high (never reached). Overridden, the same at every step length: static_contact_softness.natural_frequency 60 -> 6000 Hz; the damping of 0.1 that Rapier puts on every angular degree of freedom of a multibody set to zero; sleeping off. Everything else is Rapier's default, including length_unit = 1 (one unit is one millimetre) and the iteration counts.",
   "notes": [
@@ -1216,14 +1216,14 @@
           "all_10_up_at_end_separate_worlds": true,
           "steps_timed_for_10_and_100_flies": 1000,
           "steps_timed_for_1_fly": 4000,
-          "us_per_step_1_first_half_second": 232.28,
-          "us_per_step_per_fly_100_separate_worlds": 235.73,
-          "us_per_step_per_fly_10_separate_worlds": 233.43
+          "us_per_step_1_first_half_second": 229.29,
+          "us_per_step_per_fly_100_separate_worlds": 228.96,
+          "us_per_step_per_fly_10_separate_worlds": 227.04
         },
         "many_flies_in": "one world",
-        "us_per_step_1": 230.7,
-        "us_per_step_per_fly_10": 228.52,
-        "us_per_step_per_fly_100": 228.09
+        "us_per_step_1": 227.22,
+        "us_per_step_per_fly_10": 227.04,
+        "us_per_step_per_fly_100": 224.79
       },
       "stand": {
         "drift": 0.1053075,
@@ -1286,14 +1286,14 @@
           "all_10_up_at_end_separate_worlds": true,
           "steps_timed_for_10_and_100_flies": 1000,
           "steps_timed_for_1_fly": 8000,
-          "us_per_step_1_first_half_second": 224.21,
-          "us_per_step_per_fly_100_separate_worlds": 225.65,
-          "us_per_step_per_fly_10_separate_worlds": 224.37
+          "us_per_step_1_first_half_second": 221.43,
+          "us_per_step_per_fly_100_separate_worlds": 224.55,
+          "us_per_step_per_fly_10_separate_worlds": 221.96
         },
         "many_flies_in": "one world",
-        "us_per_step_1": 226.23,
-        "us_per_step_per_fly_10": 223.49,
-        "us_per_step_per_fly_100": 220.87
+        "us_per_step_1": 225.58,
+        "us_per_step_per_fly_10": 221.99,
+        "us_per_step_per_fly_100": 222.39
       },
       "stand": {
         "drift": 1.573869e-6,
@@ -1356,14 +1356,14 @@
           "all_10_up_at_end_separate_worlds": true,
           "steps_timed_for_10_and_100_flies": 1000,
           "steps_timed_for_1_fly": 20000,
-          "us_per_step_1_first_half_second": 224.22,
-          "us_per_step_per_fly_100_separate_worlds": 225.55,
-          "us_per_step_per_fly_10_separate_worlds": 225.26
+          "us_per_step_1_first_half_second": 221.94,
+          "us_per_step_per_fly_100_separate_worlds": 227.83,
+          "us_per_step_per_fly_10_separate_worlds": 224.26
         },
         "many_flies_in": "one world",
-        "us_per_step_1": 222.65,
-        "us_per_step_per_fly_10": 223.53,
-        "us_per_step_per_fly_100": 221.06
+        "us_per_step_1": 221.78,
+        "us_per_step_per_fly_10": 223.08,
+        "us_per_step_per_fly_100": 221.55
       },
       "stand": {
         "drift": 3.120681e-6,
@@ -1426,14 +1426,14 @@
           "all_10_up_at_end_separate_worlds": true,
           "steps_timed_for_10_and_100_flies": 1000,
           "steps_timed_for_1_fly": 40000,
-          "us_per_step_1_first_half_second": 224.05,
-          "us_per_step_per_fly_100_separate_worlds": 225.3,
-          "us_per_step_per_fly_10_separate_worlds": 224.12
+          "us_per_step_1_first_half_second": 221.18,
+          "us_per_step_per_fly_100_separate_worlds": 226.47,
+          "us_per_step_per_fly_10_separate_worlds": 222.34
         },
         "many_flies_in": "one world",
-        "us_per_step_1": 221.96,
-        "us_per_step_per_fly_10": 223.46,
-        "us_per_step_per_fly_100": 224.22
+        "us_per_step_1": 219.25,
+        "us_per_step_per_fly_10": 220.33,
+        "us_per_step_per_fly_100": 223.12
       },
       "stand": {
         "drift": 8.901792e-6,
@@ -1502,5 +1502,5 @@
       "static_contact_softness_natural_frequency_hz": 6000.0
     }
   },
-  "wall_seconds_for_this_file": 896.0
+  "wall_seconds_for_this_file": 888.0
 }

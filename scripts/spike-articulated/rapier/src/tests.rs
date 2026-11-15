@@ -336,7 +336,7 @@ pub fn kinematic_checks(spec: &Spec, eng: &Engine) -> Value {
     let far_end = |world: &PhysicsWorld, h: RigidBodyHandle, len: f64| -> [f64; 3] {
         let p = world.bodies[h]
             .position()
-            .transform_point(Vector::new(0.5 * len as f32, 0.0, 0.0));
+            .transform_point(Vector::new(0.5 * len as Real, 0.0, 0.0));
         [p.x as f64, p.y as f64, p.z as f64]
     };
     // 1. Standing geometry, from the formulas and from Rapier.
@@ -384,7 +384,7 @@ pub fn kinematic_checks(spec: &Spec, eng: &Engine) -> Value {
     {
         let (mb, _) = world.multibody_joints.get(fly.joints[0][0]).unwrap();
         let base = if eng.default_damping { 0.1 } else { 0.0 };
-        let kd = if eng.servo == Servo::Spring { spec.kd as f32 } else { 0.0 };
+        let kd = if eng.servo == Servo::Spring { spec.kd as Real } else { 0.0 };
         for (i, d) in mb.damping().iter().enumerate() {
             // Rapier's default is on angular coordinates only: 3..6 of the root, and the hinges.
             let want = if i < 3 { 0.0 } else if i < 6 { base } else { base + kd };
@@ -403,7 +403,7 @@ pub fn kinematic_checks(spec: &Spec, eng: &Engine) -> Value {
         for k in 0..3 {
             let (mut w2, f2) = make_world(spec, eng, 1e-3, &[[0.0, 0.0]]);
             let (mb, id) = w2.multibody_joints.get_mut(f2[0].joints[leg][k]).unwrap();
-            mb.link_mut(id).unwrap().joint.apply_displacement(&[delta as f32]);
+            mb.link_mut(id).unwrap().joint.apply_displacement(&[delta as Real]);
             forward_kinematics(&mut w2, &f2);
             let mut q = spec.stand;
             q[k] += delta;

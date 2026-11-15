@@ -36,9 +36,9 @@
         "same_process": true
       },
       "speed": {
-        "us_per_step_1": 3.685083,
-        "us_per_step_per_fly_10": 3.8650083,
-        "us_per_step_per_fly_100": 3.82996
+        "us_per_step_1": 3.873083,
+        "us_per_step_per_fly_10": 3.9345791999999995,
+        "us_per_step_per_fly_100": 4.00553208
       },
       "stand": {
         "drift": 4.407017684415123e-7,
@@ -71,9 +71,9 @@
         "same_process": true
       },
       "speed": {
-        "us_per_step_1": 3.8452168000000007,
-        "us_per_step_per_fly_10": 3.873395,
-        "us_per_step_per_fly_100": 3.8385595
+        "us_per_step_1": 3.94345,
+        "us_per_step_per_fly_10": 3.9792383599999996,
+        "us_per_step_per_fly_100": 4.008728336
       },
       "stand": {
         "drift": 1.2681168525719754e-7,
@@ -106,9 +106,9 @@
         "same_process": true
       },
       "speed": {
-        "us_per_step_1": 3.8114915999999996,
-        "us_per_step_per_fly_10": 3.83786,
-        "us_per_step_per_fly_100": 3.8785055
+        "us_per_step_1": 4.045666799999999,
+        "us_per_step_per_fly_10": 3.9970825,
+        "us_per_step_per_fly_100": 4.020663668
       },
       "stand": {
         "drift": 7.48265790684946e-8,

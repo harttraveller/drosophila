@@ -20,7 +20,7 @@ Each engine ran the same tests at steps of 1, 0.5, 0.2 and 0.1 ms: stand for 2 s
 | Candidate | What it is | Built by |
 |---|---|---|
 | Our own | Featherstone's articulated-body algorithm in plain Rust, about 500 lines, no dependency. The ground is a spring and damper with a grip that does not creep. The servo is taken at the end of the step, so that it is stable | this session |
-| Rapier 0.36.1 | The Rust physics library measured in phase 0. Its reduced-coordinate multibody joints | a sub-agent, checked by rerunning one setting |
+| Rapier 0.36.1 | The Rust physics library measured in phase 0. Its reduced-coordinate multibody joints. In single precision (`rapier3d`) and in double (`rapier3d-f64`) | a sub-agent, checked by rerunning one setting; the double-precision build and both full reruns by this session |
 | MuJoCo 4.0.1 | The C++ engine the published fly bodies (flybody, NeuroMechFly) are built on. Run from Python for this measurement | a sub-agent, checked by rerunning its quick mode |
 
 The gait is a crude one and no result here is about the fly. With no slip the middle legs would carry the body at 15.0 mm/s and the front and hind legs at 11.5, so the legs disagree and about half a millimetre of slip in each stance is built in.
@@ -29,21 +29,23 @@ The gait is a crude one and no result here is about the fly. With no slip the mi
 
 Apple M2 Max, one thread. "At rest" means the standing fly's kinetic energy falls to nothing.
 
-| | Our own | Rapier | MuJoCo |
-|---|---|---|---|
-| Longest step at which it stands at rest and walks straight | 0.2 ms (at 0.5 ms it stands 0.11 mm low and walks a third slower; at 1 ms it is on its belly) | 0.5 ms with its usual settings (at 1 ms it does not come to rest and veers) | 1 ms |
-| Time for one step of one fly, microseconds | 3.7 to 3.9 | 221 to 231 (67 with one solver iteration, which also passes) | 15.8 to 17.6 in the engine; under 1 more from Python |
-| Time for 20 ms of body at that longest step, milliseconds | 0.37 (100 steps) | 9.0 (40 steps), or 2.7 with one iteration | 0.35 (20 steps) |
-| The same for 100 flies | 100 times as much, on one thread | 100 times as much | 100 times as much, as separate flies; 3.7 times more again if they share one model |
-| Walking speed where it walks well, mm/s | 12.2 to 13.0 | 13.4 to 13.6 | 13.2 to 13.5 (12.3 to 12.5 with its other friction cone) |
-| Slip per stance, mm | 0.58 to 0.70 | 0.51 to 0.54 | 0.50 to 0.52 |
-| Standing height, mm (0.870 with rigid servos) | 0.837 to 0.854 | 0.860 | 0.836 |
-| Repeats bit for bit, same machine, across processes | yes | yes | yes |
-| Numbers | 64-bit | 32-bit (a 64-bit build exists and was not measured) | 64-bit |
-| The servo's torque limit | kept | not kept: the only stable servo cannot be limited (the torque asked for stayed under it in these tests) | kept, but a servo at its limit is integrated explicitly and can throw a light segment |
-| What it took to make it work | The ground's stiffness set from the step length | Contact stiffness 100 times its default; multibody joints; two other defaults | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default |
+| | Our own | MuJoCo | Rapier, single precision | Rapier, double precision |
+|---|---|---|---|---|
+| Longest step at which it stands at rest and walks straight | 0.2 ms (at 0.5 ms it stands 0.11 mm low and walks a third slower; at 1 ms it is on its belly) | 1 ms | 0.5 ms with its usual settings (at 1 ms it does not come to rest and veers) | the same: 0.5 ms |
+| Time for one step of one fly, microseconds | 3.9 to 4.0 | 15.8 to 17.6 in the engine; under 1 more from Python | 219 to 227 (66 to 67 with one solver iteration, which also passes) | 232 to 239 (71 with one iteration) |
+| Time for 20 ms of body at that longest step, milliseconds | 0.39 (100 steps) | 0.35 (20 steps) | 9.0 (40 steps), or 2.7 with one iteration | 9.5, or 2.8 |
+| The same for 100 flies | 100 times as much, on one thread | 100 times as much, as separate flies; 3.7 times more again if they share one model | 100 times as much | 100 times as much |
+| Walking speed where it walks well, mm/s | 12.2 to 13.0 | 13.2 to 13.5 (12.3 to 12.5 with its other friction cone) | 13.4 to 13.6 | 13.3 to 13.6 |
+| Slip per stance, mm | 0.58 to 0.70 | 0.50 to 0.52 | 0.51 to 0.54 | 0.52 to 0.54 |
+| Standing height, mm (0.870 with rigid servos) | 0.837 to 0.854 | 0.836 | 0.860 | 0.860 |
+| Kinetic energy left when standing (mg mm^2/s^2) | 1e-27 | 1e-16 or less | 1e-8 to 1e-10 | 1e-26 or less |
+| Repeats bit for bit, same machine, across processes | yes | yes | yes | yes |
+| The servo's torque limit | kept | kept, but a servo at its limit is integrated explicitly and can throw a light segment | not kept: the only stable servo cannot be limited (the torque asked for stayed under it in these tests) | the same |
+| What it took to make it work | The ground's stiffness set from the step length | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default | Contact stiffness 100 times its default; multibody joints; two other defaults | the same |
 
-For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick (`benchmarks.md`). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%.
+**Double precision changes nothing that matters for Rapier** (measured 2026-11-15 at the user's request, with `rapier3d-f64`, the same code and settings). It is 5 to 6% slower, the fly walks the same to three figures, and it comes fully to rest where single precision leaves a trace of motion. It does not help at 1 ms: the fly still does not come to rest there, and still veers, to the other side (heading change +0.27 rad against -0.19), which says the veer is noise and not a bias. A note on the words: "single precision" is about how many digits a number carries; both builds are ordinary 64-bit programs for this machine.
+
+For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick (`benchmarks.md`). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%, in either precision.
 
 **The three agree.** Walking speed is within 10% across them and standing height within 0.03 mm. The differences are of the size that MuJoCo's own choice of friction model makes (13.5 against 12.4 mm/s). The standing heights differ because how much of the weight the feet's grip carries is not determined by the statics; with its no-slip pass on, MuJoCo stands at 0.848 to 0.857, like the other two. (That reading is an inference.)
 
@@ -51,7 +53,7 @@ For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms 
 
 ## 3. What each would mean for the project
 
-**Rapier is the weakest here.** It is 13 to 60 times slower than the others for the same fly, in single precision, cannot limit a servo's torque stably, hides numbers that have stopped being finite, and its heading was touchy to one setting. Phase 0 reached the same view on cost. Nothing in this measurement speaks for it.
+**Rapier is the weakest here.** It is 13 to 60 times slower than the others for the same fly, in single or double precision, cannot limit a servo's torque stably, hides numbers that have stopped being finite, and its heading was touchy to one setting. Phase 0 reached the same view on cost. Nothing in this measurement speaks for it.
 
 **MuJoCo is the best solver.** It takes the longest step, holds the fly quietest, and brings what a fly body needs later: muscles and tendons as actuators, adhesion, and the two published fly bodies ready to load. A thing can be put into a running simulation and taken out (the model is compiled again in about 0.6 ms, with the state kept). Against it:
 
@@ -86,7 +88,7 @@ What would change this: if the body the research needs turns out to be the full 
 - Nothing about a brain driving the body. A scripted gait never saturates a servo; a brain might.
 - Nothing about flight, about things to bump into, or about a second fly.
 - One machine. No Linux, no x86.
-- The timings were taken while the other arms were running on the same machine (the Rapier arm reports a load of 4 to 6 on 12 cores). The differences between the engines are far larger than that could account for, but the figures are not clean to a few percent.
+- MuJoCo's timings were taken while the other arms were running on the same machine. Ours and both of Rapier's were taken again on 2026-11-15 with nothing else running, and are the ones in the table (Rapier's first, loaded, figures were 221 to 231). The differences between the engines are far larger than the load could account for.
 - The Rapier and MuJoCo arms were built by sub-agents and checked by rerunning one configuration of each, not line by line.
 
 ## 6. How to run it again
@@ -94,7 +96,7 @@ What would change this: if the body the research needs turns out to be the full 
 From `scripts/spike-articulated/`:
 
 - Ours: `cargo run --release --manifest-path own/Cargo.toml` (under a minute).
-- Rapier: `cargo run --release --manifest-path rapier/Cargo.toml` (about 15 minutes).
+- Rapier: `cargo run --release --manifest-path rapier/Cargo.toml` (about 15 minutes). In double precision: the same with `--no-default-features --features f64`, which writes `results/rapier-f64.json`.
 - MuJoCo: in `mujoco/`, `uv run --no-project --with mujoco --with numpy python -I run.py` (about 37 minutes; `--quick` for a few).
 
 Each writes `results/<engine>.json`, which also holds the variants each arm tried and every setting it changed.
