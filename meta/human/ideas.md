@@ -34,3 +34,7 @@ Maybe try and make this an entire scientific research tool, where humans or agen
 ## UI
 
 Add `train` panel, `embody` tabs, which allow for training fly to reach objective, exporting trained graph, and linking fly to robotic system respectively.
+
+Maybe create a vscode extension which plugs into and works well with the python package?
+
+Hell, maybe create a DSL for interacting with the brain data!
