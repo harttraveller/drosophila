@@ -7,6 +7,8 @@
 //! - [`harness`]: a body's channels connected to a brain's neurons, as data.
 //! - [`sim`]: a fly as a whole (brain, harness and clock), with recording and
 //!   replay, its body, its world, and scenarios.
+//! - [`physics`]: rigid-body physics for an articulated body. Standard library
+//!   and serde only; it knows nothing of the fly.
 //! - [`bench`]: experiments on the fly as data. Variants of the model and the
 //!   graph, run side by side over seeds, with what is expected of each.
 
@@ -14,6 +16,7 @@ pub mod bench;
 pub mod data;
 pub mod harness;
 pub mod kernel;
+pub mod physics;
 pub mod sim;
 
 /// The version of this crate, as set in the workspace manifest.
