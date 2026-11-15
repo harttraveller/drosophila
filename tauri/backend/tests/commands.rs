@@ -422,7 +422,12 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     for _ in 0..40 {
         alone.step().unwrap();
     }
-    let described = ask(&backend, json!({"cmd": "session"}));
+    // The description is made again a little after the tick it tells of.
+    let mut described = Value::Null;
+    until("the description tells of tick 50", || {
+        described = ask(&backend, json!({"cmd": "session"}));
+        described["kept"] == json!([0, 50])
+    });
     assert!(described["structure"].as_u64() > opened["structure"].as_u64());
 
     // Every tick made can be looked back at, each read with the things there
@@ -548,18 +553,20 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     ask(&backend, json!({"cmd": "record", "on": false}));
     ask(&backend, json!({"cmd": "step", "ticks": 2}));
     let reached = tick_of(&at_tick(&backend, tick_of(&still) + 2));
-    let described = ask(&backend, json!({"cmd": "session"}));
-    assert_eq!(described["record"], false);
-    assert_eq!(
-        (described["kept"].clone(), described["kept_bytes"].clone()),
-        (Value::Null, json!(0))
-    );
+    // The description is made again a little after the tick it tells of.
+    until("nothing kept, and said so", || {
+        let described = ask(&backend, json!({"cmd": "session"}));
+        described["record"] == false
+            && described["kept"] == Value::Null
+            && described["kept_bytes"] == json!(0)
+    });
     assert!(backend.snapshot_at(10).is_none());
     ask(&backend, json!({"cmd": "record", "on": true}));
     ask(&backend, json!({"cmd": "step", "ticks": 1}));
     at_tick(&backend, reached + 1);
-    let described = ask(&backend, json!({"cmd": "session"}));
-    assert_eq!(described["kept"], json!([reached, reached + 1]));
+    until("kept from where recording was switched on", || {
+        ask(&backend, json!({"cmd": "session"}))["kept"] == json!([reached, reached + 1])
+    });
     assert_eq!(tick_of(&backend.snapshot_at(reached).unwrap()), reached);
 
     // Set to run for a time, it stops there by itself, once.

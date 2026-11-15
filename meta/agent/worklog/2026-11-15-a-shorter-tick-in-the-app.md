@@ -24,3 +24,9 @@ Two simulated seconds of a walking fly through the backend, on this machine: 2.6
 - At 1 ms the snapshots kept to look back at fill in 18 seconds (backlog).
 - What the fly does at 1 ms against 20 ms is not measured (backlog; `limitations.md`, K1). In the one look the walking speed was the same and the path another.
 - Playback is at its experiment's tick.
+
+## Found while doing it
+
+- **The app's test that failed once in the last task failed again and was caught.** The live-simulation test read the session's description as soon as a tick's snapshot was there, and the description is made again a little after. It expected kept ticks `[63, 64]` and read `[63, 63]`. The test now waits for the description to tell of the tick, in three places. Three runs since have passed. The first commit of this work (`ec14801`) was made on a run where it had failed, which I saw only afterwards; the fix is the next commit.
+- **The first timing loop I wrote for the measurement never ended** (it read a field the description does not have), and was stopped.
+

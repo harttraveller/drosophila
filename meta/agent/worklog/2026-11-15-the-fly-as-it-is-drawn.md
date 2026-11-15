@@ -36,3 +36,6 @@ Two things were meant by "the accurate body": what is drawn, and what is simulat
 ## Not done
 
 - What is in `backlog.md`, "The jointed body: what is left", first item.
+
+**Note, 2026-11-15, later.** The test failure that was seen once here and not caught was seen again and caught, while adding the tick choice (`2026-11-15-a-shorter-tick-in-the-app.md`). It is `a_live_simulation_through_commands_is_the_one_made_without_the_app`, at the place where it reads which ticks are kept: `[63, 63]` where it expected `[63, 64]`. The session's description is made again a little after the tick it tells of, and the test read it as soon as the snapshot of that tick was there. It is a race in the test and not in the app. The test now waits for the description at the three places it read it that way. The fixed waits replaced earlier were not the cause.
+
