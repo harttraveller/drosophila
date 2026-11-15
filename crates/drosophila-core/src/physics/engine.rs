@@ -127,6 +127,8 @@ pub struct Engine {
     inertias: Vec<M6>,
     pub gravity: V3,
     pub ground: Ground,
+    /// The height of the floor.
+    pub floor: f64,
     pub stops: Stops,
     /// The root's attitude as a unit quaternion (scalar first), its place,
     /// and its velocity in its own frame: turning, then moving.
@@ -168,6 +170,7 @@ impl Engine {
             inertias,
             gravity: [0.0, 0.0, -9810.0],
             ground: Ground::default(),
+            floor: 0.0,
             stops: Stops::default(),
             orientation: [1.0, 0.0, 0.0, 0.0],
             position: [0.0; 3],
@@ -222,6 +225,17 @@ impl Engine {
         self.pressed.fill([0.0; 3]);
         self.place_bodies();
         Ok(())
+    }
+
+    /// Moves the root to another place and attitude and leaves everything
+    /// else as it is: the joints, and every velocity. For something outside
+    /// that moves the body (a wall it may not pass, a hand). Pads lose their
+    /// hold.
+    pub fn set_root(&mut self, position: V3, orientation: [f64; 4]) {
+        self.position = position;
+        self.orientation = turned(orientation, [0.0; 3]);
+        self.holds.fill(None);
+        self.place_bodies();
     }
 
     /// Sets it moving: the root's turning rate and velocity, both in its own
@@ -308,7 +322,7 @@ impl Engine {
         for (index, pad) in self.mechanism.pads.iter().enumerate() {
             let (axes, origin) = self.placed[pad.body];
             let at = add(origin, mv(&axes, pad.at));
-            let depth = pad.radius - at[2];
+            let depth = self.floor + pad.radius - at[2];
             self.pressed[index] = [0.0; 3];
             if depth <= 0.0 {
                 self.holds[index] = None;

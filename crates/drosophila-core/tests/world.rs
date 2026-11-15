@@ -353,8 +353,11 @@ fn a_live_run_keeps_what_is_done_by_hand_and_is_made_again_exactly() {
     let held: Vec<&str> = live.simulation().inputs().map(|(name, _)| name).collect();
     assert_eq!(held, ["walk_drive"]);
     let body = live.simulation().creatures()[0].body();
-    assert_eq!(body.parts.get("gait"), Some((true, false, None)));
-    assert_eq!(body.parts.get("walk_urge"), Some((false, true, Some(0.4))));
+    assert_eq!(body.parts().get("gait"), Some((true, false, None)));
+    assert_eq!(
+        body.parts().get("walk_urge"),
+        Some((false, true, Some(0.4)))
+    );
     // What cannot be done is refused and changes nothing.
     for wrong in [
         r#"{"part": {"name": "wings", "on": true}}"#,

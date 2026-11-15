@@ -756,7 +756,7 @@ impl Runner {
         let parts: Vec<Value> = drosophila_core::sim::Parts::NAMES
             .iter()
             .filter_map(|name| {
-                let (stand_in, on, value) = body.parts.get(name)?;
+                let (stand_in, on, value) = body.parts().get(name)?;
                 Some(json!({ "name": name, "stand_in": stand_in, "on": on, "value": value }))
             })
             .collect();

@@ -15,7 +15,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use super::SimError;
-use super::body::{Body, ReducedBody};
+use super::body::{Body, BodyKind, FlyBody};
 use super::creature::{Beat, Clock, Creature, Mind};
 use super::eye::Vector;
 use super::live::{Act, Live};
@@ -65,6 +65,10 @@ pub struct Scenario {
     pub seconds: f64,
     #[serde(default)]
     pub world: World,
+    /// The body every fly of it has: `reduced`, or `jointed` for the one
+    /// with legs moved by physics.
+    #[serde(default, skip_serializing_if = "BodyKind::is_reduced")]
+    pub body: BodyKind,
     pub flies: Vec<Start>,
     /// Sensor values the experimenter holds for the whole run, by name:
     /// `walk_drive`, `taste_labellum.sugar`. Each is listed with the results.
@@ -214,7 +218,7 @@ impl Scenario {
         &self,
         minds: Vec<M>,
         seed: u64,
-    ) -> Result<Simulation<M, ReducedBody>, SimError> {
+    ) -> Result<Simulation<M, FlyBody>, SimError> {
         if minds.len() != self.flies.len() {
             return Err(SimError::World(format!(
                 "{} has {} flies and was given {} minds",
@@ -237,7 +241,7 @@ impl Scenario {
                 start.position[2],
             ];
             let yaw = start.yaw + start.swing * (2.0 * swing - 1.0);
-            let body = ReducedBody::new(mind.layout(), position, yaw);
+            let body = FlyBody::new(self.body, mind.layout(), position, yaw);
             let mut creature = Creature::new(mind, body);
             for (channel, on) in &self.hear {
                 creature.hear(channel, *on)?;
@@ -258,7 +262,7 @@ impl Scenario {
         minds: Vec<M>,
         seed: u64,
         hash_every: u64,
-    ) -> Result<(Simulation<M, ReducedBody>, Outcome), SimError> {
+    ) -> Result<(Simulation<M, FlyBody>, Outcome), SimError> {
         self.play_and_watch(minds, seed, hash_every, |_| {})
     }
 
@@ -269,8 +273,8 @@ impl Scenario {
         minds: Vec<M>,
         seed: u64,
         hash_every: u64,
-        mut watch: impl FnMut(&Simulation<M, ReducedBody>),
-    ) -> Result<(Simulation<M, ReducedBody>, Outcome), SimError> {
+        mut watch: impl FnMut(&Simulation<M, FlyBody>),
+    ) -> Result<(Simulation<M, FlyBody>, Outcome), SimError> {
         let mut live = Live::open(self, minds, seed, hash_every)?;
         while !live.ended() {
             live.step()?;
@@ -282,7 +286,7 @@ impl Scenario {
     /// Every score term for the first fly of a run.
     pub fn score<M: Mind + Send>(
         &self,
-        simulation: &Simulation<M, ReducedBody>,
+        simulation: &Simulation<M, FlyBody>,
     ) -> BTreeMap<String, f64> {
         let tally = simulation.tally(0);
         let state = simulation.creatures()[0].body().state();
@@ -399,7 +403,7 @@ impl WorldRecording {
     pub fn replay<M: Mind + Send>(
         &self,
         minds: Vec<M>,
-    ) -> Result<Simulation<M, ReducedBody>, SimError> {
+    ) -> Result<Simulation<M, FlyBody>, SimError> {
         let mut simulation = self.scenario.stage(minds, self.seed)?;
         let mut next = 0;
         let mut next_act = 0;

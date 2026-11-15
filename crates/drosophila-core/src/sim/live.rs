@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, VecDeque};
 use serde::{Deserialize, Serialize};
 
 use super::SimError;
-use super::body::ReducedBody;
+use super::body::FlyBody;
 use super::creature::Mind;
 use super::fly::Fly;
 use super::scenario::{Event, Outcome, Scenario, WorldRecording, from_fly};
@@ -52,7 +52,7 @@ pub enum Act {
 
 /// Does one thing to a simulation.
 pub(super) fn apply<M: Mind + Send>(
-    simulation: &mut Simulation<M, ReducedBody>,
+    simulation: &mut Simulation<M, FlyBody>,
     act: &Act,
 ) -> Result<(), SimError> {
     match act {
@@ -67,11 +67,13 @@ pub(super) fn apply<M: Mind + Send>(
         }
         Act::Part { name, on, value } => {
             // Tried on a copy first, so that a refusal changes no fly.
-            let mut parts = simulation.creatures()[0].body().parts;
+            let mut parts = *simulation.creatures()[0].body().parts();
             parts.set(name, *on, *value).map_err(SimError::World)?;
             for index in 0..simulation.creatures().len() {
                 let body = simulation.creature_mut(index).body_mut();
-                body.parts.set(name, *on, *value).map_err(SimError::World)?;
+                body.parts_mut()
+                    .set(name, *on, *value)
+                    .map_err(SimError::World)?;
             }
             Ok(())
         }
@@ -89,7 +91,7 @@ pub struct Live<M: Mind + Send> {
     /// to flip.
     scenario: Scenario,
     seed: u64,
-    simulation: Simulation<M, ReducedBody>,
+    simulation: Simulation<M, FlyBody>,
     /// The scenario's events, in the order of their times.
     events: Vec<Event>,
     next: usize,
@@ -182,14 +184,14 @@ impl<M: Mind + Send> Live<M> {
         self.seed
     }
 
-    pub fn simulation(&self) -> &Simulation<M, ReducedBody> {
+    pub fn simulation(&self) -> &Simulation<M, FlyBody> {
         &self.simulation
     }
 
     /// The simulation, for what is not part of the run: watching neurons. What
     /// changes the run goes through [`Live::act`], or the recording will not
     /// make the run again.
-    pub fn simulation_mut(&mut self) -> &mut Simulation<M, ReducedBody> {
+    pub fn simulation_mut(&mut self) -> &mut Simulation<M, FlyBody> {
         &mut self.simulation
     }
 
@@ -221,7 +223,7 @@ impl<M: Mind + Send> Live<M> {
     }
 
     /// Ends the run.
-    pub fn finish(self) -> (Simulation<M, ReducedBody>, Outcome) {
+    pub fn finish(self) -> (Simulation<M, FlyBody>, Outcome) {
         let outcome = self.outcome();
         (self.simulation, outcome)
     }

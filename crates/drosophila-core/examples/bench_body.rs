@@ -11,7 +11,10 @@
 
 use std::time::Instant;
 
+use drosophila_core::harness::{Direction, Layout};
 use drosophila_core::physics::{Drive, Engine, Hexapod};
+use drosophila_core::sim::JointedBody;
+use drosophila_core::sim::body::{Body, Flat};
 
 /// The servo targets of the tripod gait of the physics comparison, `since`
 /// seconds into the walk.
@@ -77,4 +80,33 @@ fn main() {
             best * 200.0 / 1000.0
         );
     }
+
+    // The fly's jointed body as the simulation uses it: a 20 ms tick is 200
+    // steps of 0.1 ms, with every muscle group a little driven so that it
+    // stands on its legs.
+    let layout = Layout::new();
+    let mut actuators = vec![0.0; layout.actuator_count()];
+    for (index, name) in layout.names(Direction::Actuator).iter().enumerate() {
+        if name.starts_with("leg_muscle.") {
+            actuators[index] = 0.2;
+        }
+    }
+    let mut best = f64::INFINITY;
+    for _ in 0..5 {
+        let mut body = JointedBody::new(&layout, [0.0; 3], 0.0);
+        let start = Instant::now();
+        for _ in 0..50 {
+            body.act(&actuators, 20.0, &Flat(0.0));
+        }
+        best = best.min(start.elapsed().as_secs_f64() * 1e3 / 50.0);
+    }
+    let joints = JointedBody::new(&layout, [0.0; 3], 0.0)
+        .engine()
+        .mechanism()
+        .links
+        .len();
+    println!(
+        "| the jointed fly | {joints} | {:.2} | | {best:.2} |",
+        best * 1000.0 / 200.0
+    );
 }

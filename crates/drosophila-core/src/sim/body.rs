@@ -634,7 +634,7 @@ impl Slots {
 pub struct ReducedBody {
     pub shape: Shape,
     pub parts: Parts,
-    state: State,
+    pub(super) state: State,
     start: ([f64; 3], f64),
     slots: Slots,
     sensor_count: usize,
@@ -726,7 +726,7 @@ impl ReducedBody {
         }
     }
 
-    fn postures(&mut self, actuators: &[f64]) {
+    pub(super) fn postures(&mut self, actuators: &[f64]) {
         let lag = self.shape.posture_lag;
         let slots = &self.slots;
         let state = &mut self.state;
@@ -917,7 +917,7 @@ impl ReducedBody {
         }
     }
 
-    fn spend(&mut self, lift: f64) {
+    pub(super) fn spend(&mut self, lift: f64) {
         if !self.parts.energy {
             return;
         }
@@ -1175,5 +1175,112 @@ fn share(legs: &[bool; 6], down: &mut [f64; 6], carried: &mut [f64; 6]) {
             down[leg] += 1.0;
             carried[leg] += 1.0 / count as f64;
         }
+    }
+}
+
+/// Which body a fly has.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BodyKind {
+    /// The reduced body: commands such as "walk forwards", carried out by
+    /// rule.
+    #[default]
+    Reduced,
+    /// The body with jointed legs, moved by physics ([`super::JointedBody`]).
+    Jointed,
+}
+
+impl BodyKind {
+    pub fn is_reduced(&self) -> bool {
+        *self == Self::Reduced
+    }
+}
+
+/// A fly's body: one or the other. What a scenario puts a fly in.
+#[derive(Debug, Clone)]
+pub enum FlyBody {
+    Reduced(Box<ReducedBody>),
+    Jointed(Box<super::JointedBody>),
+}
+
+impl FlyBody {
+    /// A body of a kind, standing at a position and facing along `yaw`.
+    pub fn new(kind: BodyKind, layout: &Layout, position: [f64; 3], yaw: f64) -> Self {
+        match kind {
+            BodyKind::Reduced => Self::Reduced(Box::new(ReducedBody::new(layout, position, yaw))),
+            BodyKind::Jointed => {
+                Self::Jointed(Box::new(super::JointedBody::new(layout, position, yaw)))
+            }
+        }
+    }
+
+    pub fn kind(&self) -> BodyKind {
+        match self {
+            Self::Reduced(_) => BodyKind::Reduced,
+            Self::Jointed(_) => BodyKind::Jointed,
+        }
+    }
+
+    /// The parts that can be switched.
+    pub fn parts(&self) -> &Parts {
+        match self {
+            Self::Reduced(body) => &body.parts,
+            Self::Jointed(body) => body.parts(),
+        }
+    }
+
+    pub fn parts_mut(&mut self) -> &mut Parts {
+        match self {
+            Self::Reduced(body) => &mut body.parts,
+            Self::Jointed(body) => body.parts_mut(),
+        }
+    }
+
+    fn inner(&self) -> &dyn Body {
+        match self {
+            Self::Reduced(body) => body.as_ref(),
+            Self::Jointed(body) => body.as_ref(),
+        }
+    }
+
+    fn inner_mut(&mut self) -> &mut dyn Body {
+        match self {
+            Self::Reduced(body) => body.as_mut(),
+            Self::Jointed(body) => body.as_mut(),
+        }
+    }
+}
+
+impl Body for FlyBody {
+    fn act(&mut self, actuators: &[f64], ms: f64, ground: &dyn Ground) {
+        self.inner_mut().act(actuators, ms, ground);
+    }
+
+    fn sense(&self, sensors: &mut [f64]) {
+        self.inner().sense(sensors);
+    }
+
+    fn state(&self) -> &State {
+        self.inner().state()
+    }
+
+    fn state_mut(&mut self) -> &mut State {
+        self.inner_mut().state_mut()
+    }
+
+    fn anatomy(&self) -> Anatomy {
+        self.inner().anatomy()
+    }
+
+    fn reset(&mut self) {
+        self.inner_mut().reset();
+    }
+
+    fn hash(&self) -> u64 {
+        self.inner().hash()
+    }
+
+    fn engineered(&self) -> Vec<String> {
+        self.inner().engineered()
     }
 }
