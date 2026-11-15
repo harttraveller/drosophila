@@ -359,7 +359,7 @@ export interface SessionInfo {
   flies: number;
   /** The body the flies have. */
   body: BodyKind;
-  /** For each fly, how many parts its body is drawn as: none for a body that is one piece.
+  /** For each fly, how many parts its body is drawn as: none for a body that gives none.
    * Their places are in a snapshot's `parts`, one fly's after another's. */
   bodies: number[];
   /** The switches that act on this body. */

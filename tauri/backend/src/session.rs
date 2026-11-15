@@ -836,9 +836,10 @@ impl Runner {
             .collect()
     }
 
-    /// For each fly, how many parts its body is drawn as: none for a body
-    /// that is one piece. Their places are in a snapshot's `parts`, the
-    /// flies' one after another.
+    /// For each fly, how many parts its body is drawn as (the reduced body,
+    /// which has none, gives the picture of its gait stand-in on the jointed
+    /// body's). Their places are in a snapshot's `parts`, the flies' one
+    /// after another.
     fn bodies_told(&self) -> Vec<usize> {
         let mut poses = Vec::new();
         self.live

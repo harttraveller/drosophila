@@ -355,7 +355,8 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
         .last()
         .unwrap()
         .clone();
-    let end = last["offset"].as_u64().unwrap() + 4 * last["count"].as_u64().unwrap();
+    let end = last["offset"].as_u64().unwrap()
+        + 4 * last["count"].as_u64().unwrap() * last["width"].as_u64().unwrap();
     assert_eq!(first.len() as u64, end);
     assert_eq!(section(&opened, &first, "sensed").len(), 3064);
 
@@ -661,13 +662,16 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
         );
     }
 
-    // A body that is one piece has no parts in a snapshot.
+    // The reduced body has no parts. A snapshot has the picture the core
+    // gives of its gait stand-in on the jointed body's: 49 places, standing.
     let plain = ask(&backend, json!({"cmd": "open_session", "seed": 0}));
     assert_eq!(
         (plain["body"].clone(), plain["bodies"].clone()),
-        (json!("reduced"), json!([0]))
+        (json!("reduced"), json!([49]))
     );
-    assert!(section(&plain, &backend.snapshot().unwrap(), "parts").is_empty());
+    let standing = section(&plain, &backend.snapshot().unwrap(), "parts");
+    assert_eq!(standing.len(), 49 * 7);
+    assert_eq!(standing[0..4], [0.0, 0.0, stance.height as f32, 1.0]);
 
     // The same simulation with the jointed body: its 49 parts, standing.
     let opened = ask(

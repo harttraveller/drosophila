@@ -539,7 +539,7 @@ export function Simulate(props: {
               </div>
               <div className="dimmer small">
                 {info.body === "reduced"
-                  ? "One piece. It is drawn standing: this body has no legs to move, and a stand-in carries out the walking commands."
+                  ? "One piece, with no legs: a stand-in carries out the walking commands. The legs drawn are a picture of that stand-in's stepping, not the fly's own leg movements."
                   : undriven
                     ? "Legs with joints, moved by physics. The harness connects no neuron to its muscles, so nothing holds it up: it rests on its joints' stops."
                     : "Legs with joints, moved by physics from the muscle channels the harness reads."}

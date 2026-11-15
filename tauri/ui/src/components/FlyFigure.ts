@@ -2,10 +2,12 @@
 // flybody model, each in the frame of a part of the jointed body), put where
 // the core says each part is.
 //
-// A body with jointed legs says where its root and each of its 48 links are,
-// and they are drawn there. A body that is one piece says only where it is and
-// how it is turned, and is drawn standing as the jointed body stands when it
-// is made: its legs do not move, because that body has none to move.
+// The core says where a body's root and each of its 48 links are, and they
+// are drawn there. For the body with jointed legs that is where the physics
+// has them. The reduced body has no legs: what the core gives for it is a
+// picture of its gait stand-in's stepping on the jointed body's legs. A body
+// that gives no places is drawn standing at its place and heading, as the
+// jointed body stands when it is made.
 //
 // Nothing here works out a pose of its own. The two things it does decide are
 // how to draw two values the core gives: the wings are drawn spread while the
