@@ -218,10 +218,12 @@ From building its first version (2026-11-15; `plan.md`, phase 8). None of it blo
 
 From building it (2026-11-15; `plan.md`, phase 8, step 2; `deviations.md`, section 8).
 
+- **Before the motor neurons are connected (step 3): a front foot can hardly be lifted** with this body's three driven joints at the back of a step (`findings.md`, entry 31; `limitations.md`, H14). The body is not changed yet. Either the legs get the flybody model's three joints at the body first (and channels for the muscles that turn them), or the first run is read knowing that its front legs cannot clear the ground. The user is to choose.
 - **Drawn since 2026-11-15** (`app-design.md`, section 8, "The fly as it is drawn"). What is left of it:
-  - The reduced body is drawn standing and its legs do not move. To show its gait stand-in stepping, the core would have to say where that body's legs are (its feet are fixed points of its frame today), so that the page does not make up a pose.
+  - The reduced body's gait is drawn since 2026-11-15 (`limitations.md`, M7), one picture a tick. At a fast walk a step's cycle is three or four ticks, so slowed down the legs jump from pose to pose on Simulate, and on Playback a swing is a pose or two joined by straight lines. Smooth stepping needs the core to give places within a tick (the reduced body steps every millisecond inside one); the page must not work them out.
+  - The legs are drawn as they stand in the air and while grooming, reaching or kicking: the reduced body keeps numbers for those and the picture does not use them.
   - The wings have two places (folded, spread) and are not drawn beating; the head, antennae, abdomen and halteres are fixed to the root.
-  - A film of a fly with jointed legs carries 343 numbers a tick as text: a minute is about 10 MB. See "A film as binary" under the app.
+  - A film carries 343 numbers a tick as text for each fly, whichever body it has (the reduced body's since its gait is drawn): the six seconds of the escape experiment are 1.2 MB, a minute about 10 MB. See "A film as binary" under the app.
   - The jointed body's muscles are a stand-in with no switch. `Muscles` can be set in code (a strength of nothing is off); a scenario and the app cannot say it.
   - The page's first figure is 0.9 MB of JSON, sent once. Fine on one machine; a binary form if it is ever sent further.
 - **A tether is not supported**: a fly held in place is put back each tick with its legs hanging. It needs the root held by the engine.

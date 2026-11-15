@@ -115,6 +115,8 @@ Sorted 2026-11-14, after the user's rule that nothing outside the nervous system
 | Flight stabiliser: pitch and roll are held at the commanded angles | The reflexes that hold a flying fly's attitude, and the mechanics of the wings | The same, with the haltere and wing sensors connected (plan phase 5, the table of senses) |
 | Energy account: a reserve that falls with time, walking and flight | Metabolism | Measured costs (Q021); it reaches the brain only through slow modulation (plan phase 10) |
 
+**The gait is drawn** (2026-11-15, at the user's request; `crates/drosophila-core/src/sim/stepping.rs`). The reduced body has no legs, and a fly drawn sliding on still legs reads as wrong. So the core gives a picture of the gait stand-in on the jointed body's legs, through `Body::poses`: a foot the stand-in has down stays where it is on the ground while the body goes over it, a foot it has up goes forward along the same line lifted by half a sine of 0.1 mm (**hand-set**), and the three driven joints of the leg are turned, within their ranges, to put the foot there. It is not a further stand-in and decides nothing: nothing in a run reads it (the sensors, the feet the world uses and the state's hash are as before), it is the same for every fly, and it goes with the gait's switch (off, the legs are drawn still). What it is not is in `limitations.md`, M7; what it showed about the stand-in is G7 there.
+
 **Supplied behaviours, off by default.** Each decides something a fly's nervous system decides. They are kept as switches for demonstrations. A run with one on is not a run of the fly alone and says so.
 
 | Part | What it decides for the fly | Why it existed | What to do instead |

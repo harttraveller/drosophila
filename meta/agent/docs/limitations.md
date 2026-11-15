@@ -34,7 +34,7 @@ In the order I would expect them to change results if lifted. This ordering is a
 3. **Every neuron spikes, with the same constants** (B1, B2). More than half of the neurons are in parts of the nervous system that in the fly signal with graded voltages.
 4. **Sight is measured for the fly, not seen by it** (E1 to E4). The path from the photoreceptors is dead in this model.
 5. **Gains and scales in the harness are hand-set** (E10, F2), and several senses are plainly too strong (E5, E6, E8).
-6. **No brain drives the jointed body yet** (H1), and the body it would drive is a reduction of a model of a different animal (A2, H2 to H5).
+6. **No brain drives the jointed body yet** (H1), and the body it would drive is a reduction of a model of a different animal (A2, H2 to H5), in which a front foot can hardly be lifted (H14).
 7. **The tick between brain and body is 20 ms** (K1), which is too long for feedback to hold a leg.
 
 ---
@@ -120,6 +120,7 @@ The body for robotics: a point with a heading that carries out commands. Its sta
 - **G4. The physical constants were not read at their sources**: mass, walking speed, the stepping law, turning rates, jump and flight speeds are quoted from reference projects (Q021).
 - **G5. The head does not move** and the eyes are fixed to the body; the antennae are not moved either.
 - **G6. Four supplied behaviours exist as switches**, off by default: hover, a flight limit, a walking urge, a steered jump. A run with one on is not a run of the fly.
+- **G7. The gait stand-in steps by how fast the body goes and not by how fast it turns.** A body turning on the spot is below the speed at which the stand-in steps, so it turns with every foot down. Walking slowly on a tight curve, the outer legs would need steps twice as long as on a straight line (at 5 mm/s and 3 rad/s, 1.8 mm for the outer middle leg); the picture draws none longer than 1.2 mm, and those feet slide. And the law it uses for the time a foot is down (0.9328 times the speed to the power -1.025, not read at its source: G4) makes a step about 0.9 mm long at any speed; in a fly the step grows with speed (from memory). Found 2026-11-15, when the stepping was drawn.
 
 ## H. The jointed body
 
@@ -138,6 +139,7 @@ The body for research: legs with joints on the project's physics engine (`deviat
 - **H11. Its eyes and mouth are placed by the reduced body's geometry**, not by its own.
 - **H12. Its energy falls with time only**; muscle work costs nothing.
 - **H13. It cannot be tethered.**
+- **H14. The three driven joints can hardly lift a front foot behind where it stands.** With the foot 0.45 mm back, about 0.03 mm or less; where it stands, 0.11 to 0.14 mm; 0.45 mm ahead, about half a millimetre. The middle feet manage 0.11 to 0.23 mm at the first two; the hind feet 0.35 mm or more everywhere. The flybody model's femur stands 0.15 rad from the top of its range (read in its model file), and it has three joints at the body to lift with where this body has one upright axis (H2, H3). Whatever drives the muscle groups cannot give a front leg much of a swing (`findings.md`, entry 31; Q028).
 
 ## I. The physics engine
 
@@ -186,5 +188,6 @@ Not limits of the fly, but they bound what a person can check by looking.
 - **M2. The app shows one fly's senses and gauges**, and several flies cannot be placed from it.
 - **M3. The bench has no measure of a leg**: joint angles, feet down, load.
 - **M4. The jointed body, the engine, the world and the bench have no Python bindings.**
-- **M5. A fly with the reduced body is drawn standing, with legs that do not move**, and the stepping of its gait stand-in is not shown. The drawn fly is the flybody model's size (about 3 mm), whichever body it has (A2).
+- **M5. A fly with the reduced body is drawn standing, with legs that do not move**, and the stepping of its gait stand-in is not shown. The drawn fly is the flybody model's size (about 3 mm), whichever body it has (A2). **Lifted 2026-11-15** as to the legs: they are drawn stepping (M7). The size still holds.
 - **M6. The drawn proboscis and wings are pictures of two numbers**, how far out and whether in the air, using joints of the flybody model that neither body has. The drawn tip of the proboscis is not the point the core tastes with (H11).
+- **M7. The stepping drawn for the reduced body is a picture of its gait stand-in, not of a fly's legs** (`crates/drosophila-core/src/sim/stepping.rs`; `deviations.md`, section 7). That body has no legs. The core places the jointed body's legs from the stand-in's cycle: a foot that is down stays where it is on the ground, a foot that is up goes forward lifted by 0.1 mm (hand-set), and the three driven joints are turned to put the foot there. The joint angles are found for the picture and are nobody's motor output. The drawn feet are not the feet the world tastes and touches with, which are fixed points of the reduced body's own frame. There is one picture a tick: at 20 mm/s a step's cycle is under four ticks, so in slow motion a swing is seen as one or two poses. A front foot is lifted less than is asked at the back of its swing (H14). In the air and standing the legs are drawn as they stand; they do not fold, and a fly that stops is drawn back on its standing feet within a tick.
