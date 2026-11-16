@@ -833,3 +833,145 @@ fn a_simulation_at_a_shorter_tick_is_the_cores_run_at_that_tick() {
     assert_eq!(checked["replays"], "exact");
     ask(&backend, json!({"cmd": "close_session"}));
 }
+
+/// The model a simulation runs under is chosen when it is opened: presets,
+/// and over them constants set by hand. It is the core's fly of that variant,
+/// it says what it runs with, and what is saved of it is made again with it.
+#[test]
+fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
+    let folder = tempfile::tempdir().unwrap();
+    let Some((backend, config)) = backend(folder.path()) else {
+        return;
+    };
+    let constant = |described: &Value, name: &str| -> Value {
+        described["model"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|one| one["name"] == name)
+            .unwrap_or_else(|| panic!("no constant {name}"))
+            .clone()
+    };
+    // The presets the core carries are told with the status.
+    let status = ask(&backend, json!({"cmd": "status"}));
+    let names: Vec<&str> = status["presets"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|preset| preset["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["shiu", "settled"]);
+
+    // The published model: nothing changed.
+    let published = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 0, "base": ["shiu"]}),
+    );
+    assert_eq!(published["base"], json!(["shiu"]));
+    assert_eq!(published["set"], json!({}));
+    assert_eq!(published["model"].as_array().unwrap().len(), 10);
+    let weight = constant(&published, "weight");
+    assert_eq!(
+        (
+            weight["value"].clone(),
+            weight["published"].clone(),
+            weight["unit"].clone()
+        ),
+        (json!(0.275), json!(0.275), json!("mV"))
+    );
+
+    // What cannot be a model is refused, with the reason.
+    let refused = |model: Value| -> String {
+        let request = json!({"cmd": "open_session", "seed": 0, "model": model}).to_string();
+        let reply: Value = serde_json::from_str(&backend.handle(&request)).unwrap();
+        reply["error"]
+            .as_str()
+            .unwrap_or_else(|| panic!("{model} was not refused"))
+            .to_owned()
+    };
+    assert!(refused(json!({"wieght": 0.3})).contains("no constant wieght"));
+    assert!(
+        ask(&backend, json!({"cmd": "session"})).is_null(),
+        "a simulation that could not be opened leaves none open"
+    );
+
+    // Settled, with one constant set by hand over it.
+    let opened = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 2, "model": {"weight": 0.31}}),
+    );
+    assert_eq!(opened["base"], json!(["settled"]));
+    assert_eq!(opened["set"], json!({"weight": 0.31}));
+    let weight = constant(&opened, "weight");
+    assert_eq!(
+        (
+            weight["value"].clone(),
+            weight["preset"].clone(),
+            weight["published"].clone()
+        ),
+        (json!(0.31), json!(0.2), json!(0.275))
+    );
+    assert_eq!(constant(&opened, "tau_synapse")["value"], 5.0);
+    let changes = opened["changes"].to_string();
+    assert!(changes.contains("model: weight = 0.31"), "{changes}");
+
+    // It is the core's fly of that variant.
+    let file = GraphFile::open(&config.graph).unwrap();
+    let harness = Harness::from_json(&std::fs::read_to_string(&config.harness).unwrap()).unwrap();
+    let bench = Bench {
+        file: &file,
+        harness: &harness,
+    };
+    let variant = Variant {
+        extends: vec!["settled".to_owned()],
+        model: [("weight".to_owned(), 0.31)].into_iter().collect(),
+        ..Variant::default()
+    }
+    .resolved(&[])
+    .unwrap();
+    let scenario = Scenario::from_json(OPEN).unwrap();
+    let fly = bench.fly(&variant, TICK_MS, 2).unwrap();
+    let mut alone = Live::open(&scenario, vec![fly], 2, 50).unwrap();
+    ask(
+        &backend,
+        json!({"cmd": "act", "act": {"input": {"name": "walk_drive", "value": 0.5}}}),
+    );
+    alone
+        .act(
+            serde_json::from_value::<Act>(json!({"input": {"name": "walk_drive", "value": 0.5}}))
+                .unwrap(),
+        )
+        .unwrap();
+    for _ in 0..50 {
+        alone.step().unwrap();
+    }
+    ask(&backend, json!({"cmd": "step", "ticks": 50}));
+    let bytes = at_tick(&backend, 50);
+    let state = alone.simulation().creatures()[0].body().state();
+    let flies = section(&opened, &bytes, "flies");
+    assert_eq!(
+        flies[0..4],
+        [
+            state.position[0] as f32,
+            state.position[1] as f32,
+            state.position[2] as f32,
+            state.yaw as f32
+        ]
+    );
+    assert!(
+        state.position[0].hypot(state.position[1]) > 1.0,
+        "it has walked"
+    );
+
+    // Saved, it keeps what was set by hand and is made again with it.
+    let saved = ask(&backend, json!({"cmd": "save_session"}));
+    let run = saved["run"].as_str().unwrap();
+    let meta: Value = serde_json::from_str(
+        &std::fs::read_to_string(folder.path().join(run).join("meta.json")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(meta["model"], json!({"weight": 0.31}));
+    let checked = ask(&backend, json!({"cmd": "check_recording", "run": run}));
+    assert_eq!(checked["replays"], "exact");
+    ask(&backend, json!({"cmd": "close_session"}));
+}

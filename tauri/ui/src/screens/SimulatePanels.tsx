@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Feed } from "../components/LiveViewport";
 import type { Snapshot } from "../snapshot";
-import type { Act, Gauge, LogLine, Pace, SessionInfo } from "../types";
+import type { Act, Gauge, LogLine, Pace, Preset, SessionInfo } from "../types";
 
 /** `info` and `snap` are what is shown: the simulation as it is now, or an
  * earlier tick of it that is being looked back at. */
@@ -223,6 +223,104 @@ function Toggle(props: { on: boolean; violet?: boolean; onChange: (on: boolean) 
     >
       <i />
     </span>
+  );
+}
+
+/** The model the brain runs under: one of the core's presets, and the model's
+ * constants, any of which can be set by hand over the preset. Nothing is
+ * changed in a running simulation: choosing opens it again from its start. */
+export function ModelChoice(props: {
+  info: SessionInfo;
+  presets: Preset[];
+  busy: boolean;
+  onOpen: (base: string[], set: Record<string, number>) => void;
+}) {
+  const { info, presets, busy, onOpen } = props;
+  // What is typed and not yet applied, by constant.
+  const [edits, setEdits] = useState<Record<string, string>>({});
+  const chosen = presets.find((one) => info.base.length === 1 && info.base[0] === one.name);
+  const byHand = Object.keys(info.set).length;
+  // What would be set by hand if what is typed were applied. A constant typed
+  // back to what the preset gives is no longer set by hand.
+  const wanted: Record<string, number> = { ...info.set };
+  let pending = false;
+  let bad = false;
+  for (const constant of info.model) {
+    const text = edits[constant.name];
+    if (text === undefined) continue;
+    const value = Number(text);
+    if (text.trim() === "" || !Number.isFinite(value)) {
+      bad = true;
+      continue;
+    }
+    if (value !== constant.value) pending = true;
+    if (value === constant.preset) delete wanted[constant.name];
+    else wanted[constant.name] = value;
+  }
+  return (
+    <>
+      <div className="switchrow">
+        <span className="dim">Model</span>
+        <div className="switch">
+          {presets.map((preset) => (
+            <span
+              key={preset.name}
+              className={chosen?.name === preset.name ? "on" : ""}
+              title={preset.about}
+              onClick={() => {
+                if (!busy && (chosen?.name !== preset.name || byHand > 0)) onOpen([preset.name], {});
+              }}
+            >
+              {preset.name}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="dimmer small">
+        {chosen ? chosen.about : `Presets: ${info.base.join(", ") || "none, the published model"}.`}
+      </div>
+      <details className="constants">
+        <summary>
+          Constants
+          {byHand > 0 && <span className="byhand"> · {byHand} set by hand</span>}
+        </summary>
+        {info.model.map((constant) => {
+          const set = constant.name in info.set;
+          return (
+            <div className="constant" key={constant.name} title={constant.about}>
+              <span className="mono">{constant.name}</span>
+              <input
+                className="seed number"
+                type="number"
+                step="any"
+                value={edits[constant.name] ?? String(constant.value)}
+                onChange={(event) => setEdits({ ...edits, [constant.name]: event.target.value })}
+              />
+              <span className="dim">{constant.unit}</span>
+              <span className={set ? "byhand small" : "dimmer small"}>
+                {set
+                  ? `by hand, preset ${constant.preset}`
+                  : constant.value !== constant.published
+                    ? `published ${constant.published}`
+                    : ""}
+              </span>
+            </div>
+          );
+        })}
+        <div className="switchrow">
+          <button className="small" disabled={busy || bad || !pending} onClick={() => onOpen(info.base, wanted)}>
+            Apply
+          </button>
+          <button className="small" disabled={busy || byHand === 0} onClick={() => onOpen(info.base, {})}>
+            Back to the preset
+          </button>
+        </div>
+        <div className="dimmer small">
+          Applying opens the simulation again from its start. A constant set by hand is a change to the model:
+          it is listed with the run and saved with it.
+        </div>
+      </details>
+    </>
   );
 }
 

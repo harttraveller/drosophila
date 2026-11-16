@@ -159,6 +159,10 @@ pub enum Command {
         /// model's steps.
         #[serde(default)]
         tick_ms: Option<f64>,
+        /// Constants of the model set by hand, by name (`weight`,
+        /// `tau_synapse`, ...), laid over what the presets of `base` give.
+        #[serde(default)]
+        model: BTreeMap<String, f64>,
     },
     /// The fly as it is drawn: its figure (the surfaces of its parts, from
     /// the core) and how the jointed body stands. It does not change.
@@ -271,6 +275,10 @@ struct Meta {
     /// of it found, once one has been made.
     #[serde(default)]
     base: Vec<String>,
+    /// For a recorded simulation: the constants of the model that were set
+    /// by hand, over those presets.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    model: BTreeMap<String, f64>,
     #[serde(default)]
     replays: Option<String>,
 }
@@ -377,6 +385,7 @@ impl Backend {
                 record,
                 body,
                 tick_ms,
+                model,
             } => self.open_session(
                 path.as_deref(),
                 seed,
@@ -386,6 +395,7 @@ impl Backend {
                 record,
                 body,
                 tick_ms,
+                &model,
             ),
             Command::Figure => Self::figure(),
             Command::RunFor { run_for } => self.live(|session| {
@@ -674,6 +684,7 @@ impl Backend {
                 took: 0.0,
                 fly_seconds: flies as f64 * job.seconds,
                 base: Vec::new(),
+                model: BTreeMap::new(),
                 replays: None,
             };
             (report.to_json(), meta)
@@ -700,6 +711,7 @@ impl Backend {
                 took: 0.0,
                 fly_seconds: flies as f64 * job.seconds,
                 base: Vec::new(),
+                model: BTreeMap::new(),
                 replays: None,
             };
             (report.to_json(), meta)
@@ -909,6 +921,7 @@ impl Backend {
         record: bool,
         body: Option<BodyKind>,
         tick_ms: Option<f64>,
+        model: &BTreeMap<String, f64>,
     ) -> Result<Value, String> {
         let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
         // The one there is ends first: two brains of this size at once are
@@ -925,6 +938,7 @@ impl Backend {
             record,
             body,
             tick_ms,
+            model,
         )?;
         let description = (*session.description()).clone();
         *self.session.lock().expect("no holder panics") = Some(session);
@@ -955,6 +969,8 @@ impl Backend {
         let flies = recording.scenario.flies.len() as u64;
         let base: Vec<String> =
             serde_json::from_value(description["base"].clone()).map_err(failed)?;
+        let model: BTreeMap<String, f64> =
+            serde_json::from_value(description["set"].clone()).map_err(failed)?;
         let meta = Meta {
             kind: "simulation".to_owned(),
             name: name.clone(),
@@ -969,6 +985,7 @@ impl Backend {
             took: 0.0,
             fly_seconds: flies as f64 * recording.ticks as f64 * recording.tick_ms / 1000.0,
             base,
+            model,
             replays: None,
         };
         let run = format!("{when}-{}", slug(&name));
@@ -1024,6 +1041,7 @@ impl Backend {
         let mut meta: Meta = serde_json::from_str(&read("meta.json")?).map_err(failed)?;
         let variant = Variant {
             extends: meta.base.clone(),
+            model: meta.model.clone(),
             ..Variant::default()
         }
         .resolved(&[])

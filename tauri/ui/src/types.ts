@@ -165,7 +165,7 @@ export interface Status {
   harness_name: string;
   senses: number;
   actions: number;
-  presets: { name: string; about: string; changes: string[] }[];
+  presets: Preset[];
   history: string;
 }
 
@@ -186,6 +186,24 @@ export interface Frame {
   /** For each fly whose body has parts, where each is: x, y, z and a turn (w, x, y, z).
    * Absent if no fly's body has parts. */
   parts?: number[][][];
+}
+
+/** One constant of the neuron model: what it is, its value as the simulation runs,
+ * the published value, and the value the presets alone give. */
+export interface ModelConstant {
+  name: string;
+  unit: string;
+  about: string;
+  value: number;
+  published: number;
+  preset: number;
+}
+
+/** A preset of the model: a named set of changes to the published one. */
+export interface Preset {
+  name: string;
+  about: string;
+  changes: string[];
 }
 
 /** Which body a fly has: the reduced one, which is one piece, or the one with jointed legs. */
@@ -344,6 +362,10 @@ export interface SessionInfo {
   kept_bytes: number;
   kept_most: number;
   base: string[];
+  /** The constants of the model set by hand, over the presets of `base`. */
+  set: Record<string, number>;
+  /** Every constant of the model as it runs. */
+  model: ModelConstant[];
   changes: string[];
   scenario: {
     name: string;

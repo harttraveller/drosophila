@@ -247,6 +247,9 @@ export function App() {
             </span>
             <span className="chip">
               model {experiment ? base : session ? session.base.join(", ") || "published" : "–"}
+              {!experiment && session && Object.keys(session.set ?? {}).length > 0 && (
+                <span className="byhand"> + {Object.keys(session.set).length} by hand</span>
+              )}
             </span>
             <span className="chip" title={status.harness}>
               harness {status.harness_name} · {short(status.harness)}
@@ -262,7 +265,15 @@ export function App() {
         </div>
       )}
 
-      {!experiment && <Simulate kept={state} onKeep={change} onFail={fail} onInfo={setSession} />}
+      {!experiment && (
+        <Simulate
+          presets={status?.presets ?? []}
+          kept={state}
+          onKeep={change}
+          onFail={fail}
+          onInfo={setSession}
+        />
+      )}
       {experiment && state.view === "results" && (
         <Results
           library={library}

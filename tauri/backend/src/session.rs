@@ -39,9 +39,10 @@ use std::time::{Duration, Instant};
 use drosophila_core::bench::{Bench, Variant};
 use drosophila_core::data::{GraphFile, Selector};
 use drosophila_core::harness::{Direction, Harness};
+use drosophila_core::kernel::Model;
 use drosophila_core::sim::body::Body;
 use drosophila_core::sim::{
-    Act, BodyKind, Edit, Fly, Gauges, Live, Scenario, Start, WorldRecording,
+    Act, BodyKind, Edit, Fly, Gauges, Live, Scenario, SimError, Start, WorldRecording,
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -270,6 +271,31 @@ pub fn encode(header: &Header, sections: [&[f32]; 6], flies: u32, things: u32) -
     out
 }
 
+/// Every constant of the model a simulation runs with: its name, unit and
+/// meaning, its value, the published one, the one the presets alone give, and
+/// whether it was set by hand.
+fn model_told(presets: &Variant, variant: &Variant) -> Result<Value, SimError> {
+    let published = Model::shiu();
+    let preset = presets.model(published)?;
+    let runs = variant.model(published)?;
+    Ok(Value::Array(
+        Model::NAMES
+            .iter()
+            .enumerate()
+            .map(|(index, name)| {
+                json!({
+                    "name": name,
+                    "unit": Model::UNITS[index],
+                    "about": Model::ABOUT[index],
+                    "value": runs.get(name),
+                    "published": published.get(name),
+                    "preset": preset.get(name),
+                })
+            })
+            .collect(),
+    ))
+}
+
 impl Session {
     /// Stages a scenario, or the open world if no file is given, under the
     /// presets named and starts its thread, paused. Each fly of the scenario
@@ -287,6 +313,7 @@ impl Session {
         record: bool,
         body: Option<BodyKind>,
         tick_ms: Option<f64>,
+        model: &BTreeMap<String, f64>,
     ) -> Result<Self, String> {
         let tick_ms = tick_ms.unwrap_or(TICK_MS);
         if !(TICKS[0]..=TICKS[1]).contains(&tick_ms) {
@@ -308,12 +335,21 @@ impl Session {
         if let Some(body) = body {
             scenario.body = body;
         }
-        let variant = Variant {
+        // The presets, and over them the constants set by hand.
+        let presets = Variant {
             extends: base.to_vec(),
             ..Variant::default()
         }
         .resolved(&[])
         .map_err(|error| wrong(&error))?;
+        let variant = Variant {
+            extends: base.to_vec(),
+            model: model.clone(),
+            ..Variant::default()
+        }
+        .resolved(&[])
+        .map_err(|error| wrong(&error))?;
+        let model_told = model_told(&presets, &variant).map_err(|error| wrong(&error))?;
         let bench = Bench {
             file: file.as_ref(),
             harness,
@@ -377,6 +413,8 @@ impl Session {
             gauges,
             path: path.map(Path::to_path_buf),
             base: base.to_vec(),
+            set: model.clone(),
+            model: model_told,
             changes: variant.changes(),
             log,
             structure: 1,
@@ -546,6 +584,10 @@ struct Runner {
     /// The scenario's file; none for the open world.
     path: Option<PathBuf>,
     base: Vec<String>,
+    /// The constants of the model set by hand, over the presets.
+    set: BTreeMap<String, f64>,
+    /// Every constant of the model as it runs, to tell.
+    model: Value,
     changes: Vec<String>,
     log: Vec<Value>,
     structure: u64,
@@ -807,6 +849,8 @@ impl Runner {
             "structure": self.structure,
             "path": self.path,
             "base": self.base,
+            "set": self.set,
+            "model": self.model,
             "changes": self.changes,
             "scenario": {
                 "name": scenario.name,

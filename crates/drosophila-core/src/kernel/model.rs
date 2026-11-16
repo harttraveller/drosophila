@@ -91,6 +91,41 @@ impl Model {
         "input_weight",
     ];
 
+    /// The unit of each constant, in the order of [`Model::NAMES`].
+    pub const UNITS: [&'static str; 10] =
+        ["ms", "mV", "mV", "mV", "ms", "ms", "ms", "ms", "mV", "mV"];
+
+    /// What each constant is, in the order of [`Model::NAMES`].
+    pub const ABOUT: [&'static str; 10] = [
+        "the length of one step",
+        "the voltage a neuron settles at without input",
+        "the voltage a neuron is set to when it fires",
+        "a neuron fires when its voltage is above this",
+        "the time constant of the voltage",
+        "the time constant of the synaptic variable",
+        "how long a neuron is frozen after it fires",
+        "how long a spike takes to reach its targets",
+        "what one synaptic contact adds to the target's synaptic variable",
+        "what one external input event adds to a neuron's voltage",
+    ];
+
+    /// One constant by its name. `None` if there is no constant of that name.
+    pub fn get(&self, name: &str) -> Option<f64> {
+        Some(match name {
+            "dt" => self.dt,
+            "v_rest" => self.v_rest,
+            "v_reset" => self.v_reset,
+            "v_threshold" => self.v_threshold,
+            "tau_membrane" => self.tau_membrane,
+            "tau_synapse" => self.tau_synapse,
+            "refractory" => self.refractory,
+            "delay" => self.delay,
+            "weight" => self.weight,
+            "input_weight" => self.input_weight,
+            _ => return None,
+        })
+    }
+
     /// Sets one constant by its name. `None` if there is no constant of that
     /// name. Setting `weight` leaves `input_weight` as it is.
     pub fn set(&mut self, name: &str, value: f64) -> Option<()> {

@@ -8,10 +8,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { backend } from "../backend";
 import { LiveViewport, type LiveCamera } from "../components/LiveViewport";
 import { decode, header } from "../snapshot";
-import type { Act, BodyKind, LiveThing, Pace, RunFor, ScenarioEntry, SessionInfo, WatchSpec } from "../types";
+import type {
+  Act,
+  BodyKind,
+  LiveThing,
+  Pace,
+  Preset,
+  RunFor,
+  ScenarioEntry,
+  SessionInfo,
+  WatchSpec,
+} from "../types";
 import {
   Commands,
   Eyes,
+  ModelChoice,
   LiveTransport,
   NotTheFly,
   Senses,
@@ -33,6 +44,10 @@ export interface KeptSimulation {
   body?: BodyKind | null;
   /** The length of a tick, ms; absent or null, the experiments' 20 ms. */
   tick?: number | null;
+  /** The presets of the model; absent or null, `settled`. */
+  base?: string[] | null;
+  /** Constants of the model set by hand over the presets. */
+  model?: Record<string, number> | null;
   camera: LiveCamera;
   watch: WatchSpec[];
   /** Only from the address, for a test or a screenshot: ticks to make on opening. */
@@ -71,12 +86,14 @@ function formOf(thing: LiveThing): string {
 }
 
 export function Simulate(props: {
+  /** The presets of the model the core carries. */
+  presets: Preset[];
   kept: KeptSimulation;
   onKeep: (part: Partial<KeptSimulation>) => void;
   onFail: (error: unknown) => void;
   onInfo: (info: SessionInfo | null) => void;
 }) {
-  const { kept, onKeep, onFail, onInfo } = props;
+  const { kept, onKeep, onFail, onInfo, presets } = props;
   const feed = useRef<LiveFeed>(empty());
   // Counts the simulations opened, and says whether one is being opened: an
   // answer about the one before must not be taken for the new one's.
@@ -131,10 +148,14 @@ export function Simulate(props: {
       runFor?: RunFor,
       body?: BodyKind,
       tick?: number,
+      model?: { base: string[]; set: Record<string, number> },
     ) => {
-      // A body and a tick that were chosen stay chosen, whatever is opened next.
+      // A body, a tick and a model that were chosen stay chosen, whatever is
+      // opened next.
       const given = body ?? kept.body ?? null;
       const tickGiven = tick ?? kept.tick ?? null;
+      const baseGiven = model?.base ?? kept.base ?? null;
+      const setGiven = model?.set ?? kept.model ?? {};
       setOpening(path ?? "");
       busyOpening.current = true;
       setSaved(null);
@@ -154,13 +175,22 @@ export function Simulate(props: {
           kept.record,
           given,
           tickGiven,
+          baseGiven,
+          setGiven,
         )
         .then((found) => {
           generation.current += 1;
           feed.current = empty();
           adopt(found);
           setOpened((count) => count + 1);
-          onKeep({ scenario: path, simSeed: seed, body: given, tick: tickGiven });
+          onKeep({
+            scenario: path,
+            simSeed: seed,
+            body: given,
+            tick: tickGiven,
+            base: baseGiven,
+            model: setGiven,
+          });
           if (steps) return backend.step(steps);
         })
         .catch(onFail)
@@ -169,7 +199,18 @@ export function Simulate(props: {
           setOpening(null);
         });
     },
-    [adopt, kept.body, kept.record, kept.tick, kept.watch, lookAt, onFail, onKeep],
+    [
+      adopt,
+      kept.base,
+      kept.body,
+      kept.model,
+      kept.record,
+      kept.tick,
+      kept.watch,
+      lookAt,
+      onFail,
+      onKeep,
+    ],
   );
 
   // On arriving: the simulation that is open, or the scenario last open, or
@@ -588,6 +629,23 @@ export function Simulate(props: {
                 20 ms. A shorter tick is closer to the fly and stays smooth when slowed down; it is another run,
                 and the fly can do otherwise in it.
               </div>
+              <ModelChoice
+                key={`model:${opened}`}
+                info={info}
+                presets={presets}
+                busy={opening !== null}
+                onOpen={(base, set) =>
+                  open(
+                    info.path,
+                    info.seed,
+                    undefined,
+                    info.limit === null ? "indefinite" : { seconds: info.limit },
+                    undefined,
+                    undefined,
+                    { base, set },
+                  )
+                }
+              />
               <div className="switchrow">
                 <span className="dim">Run for</span>
                 <input

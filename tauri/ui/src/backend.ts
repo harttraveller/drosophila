@@ -94,7 +94,8 @@ export const backend = {
 
   scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
   /** `body` is the body every fly is given; null leaves the one the scenario names.
-   * `tickMs` is the length of a tick; null is the experiments' 20 ms. */
+   * `tickMs` is the length of a tick; null is the experiments' 20 ms. `base` is the
+   * presets of the model; null is `settled`. `model` is constants set by hand over them. */
   openSession: (
     path: string | null,
     seed: number,
@@ -103,6 +104,8 @@ export const backend = {
     record: boolean,
     body: BodyKind | null,
     tickMs: number | null,
+    base: string[] | null,
+    model: Record<string, number>,
   ) =>
     send({
       cmd: "open_session",
@@ -113,6 +116,8 @@ export const backend = {
       record,
       body,
       tick_ms: tickMs,
+      base,
+      model,
     }) as Promise<SessionInfo>,
   runFor: (runFor: RunFor) => send({ cmd: "run_for", run_for: runFor }),
   record: (on: boolean) => send({ cmd: "record", on }),
