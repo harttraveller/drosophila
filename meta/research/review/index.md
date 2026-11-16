@@ -14,23 +14,23 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 - "open" means the search saw a free full text (the PubMed Central number or the server is given). "unknown" means it did not see one, which is not the same as paywalled.
 - "For:" gives the project's question tickets (Q023) and the entries of `meta/agent/docs/limitations.md` (E3) that the source bears on.
 
-**What is missing.** Section 2, on whole-brain models of the fly, the resting brain, and how such models are validated, has no entries. The search for it was stopped by the model's safety filter before it wrote anything, and it has to be run again in a new session (the brief for it is `meta/agent/docs/literature-sources/brief.md`). A few of its sources came in through other sections (they are marked "model" under "For:").
+**Section 2** (whole-brain models, the resting brain, and how such models are validated) was searched in a separate session on the same brief and added later the same day. Its list as that session wrote it is `whole-brain.md` beside this page.
 
-**More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `meta/agent/docs/literature-sources/`.
+**More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `meta/agent/docs/literature-sources/`, and for section 2 in `whole-brain.md`.
 
-**569 sources**: 238 marked A, 304 B, 27 C. 492 articles, 32 preprints, 23 reviews, 14 datasets, 3 databases, 3 code, 1 page, 1 book. 407 are marked open access.
+**600 sources**: 254 marked A, 318 B, 28 C. 508 articles, 39 preprints, 26 reviews, 16 datasets, 6 code, 3 databases, 1 page, 1 book. 434 are marked open access.
 
 ## Contents
 
 - [Start here](#start-here)
 - 1. Connectomes, annotations and data resources (84)
-- 2. Whole-brain models, the resting brain, and validation (not searched)
-- 3. Neurons and synapses: biophysics, transmitters, modulation, timing (72)
-- 4. Sight (103)
-- 5. Legs, walking, the nerve cord and the body (90)
+- 2. Whole-brain models, the resting brain, and validation (62)
+- 3. Neurons and synapses: biophysics, transmitters, modulation, timing (57)
+- 4. Sight (100)
+- 5. Legs, walking, the nerve cord and the body (82)
 - 6. Flight, escape, landing, wings and halteres (72)
-- 7. Taste and feeding, smell, the antenna, touch, grooming (82)
-- 8. Behaviour, internal states, learning, and data to score against (66)
+- 7. Taste and feeding, smell, the antenna, touch, grooming (80)
+- 8. Behaviour, internal states, learning, and data to score against (63)
 - [Not found: can you find these?](#not-found-can-you-find-these)
 
 ## Start here
@@ -53,6 +53,13 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 - **Liu 2022** ([link](https://doi.org/10.1016/j.cub.2021.11.056)): a measured connection strength set beside its synapse count.
 - **Scheffer 2025** ([link](https://doi.org/10.1101/2025.10.16.682869)): synapse counts differ between imaging methods, which bears on carrying one weight per contact from one connectome to another.
 - **Li 2026** ([link](https://doi.org/10.64898/2026.08.21.745055)): a whole-brain model fitted to recorded spontaneous activity (Q016, Q014).
+- **An 2026** ([link](https://consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop)): the published model run in "silent and spontaneously active network states": how a spontaneously active state of that very model was made (Q016).
+- **Pospisil 2024** ([link](https://doi.org/10.1038/s41586-024-07982-0)): a linear model of the whole brain learned from perturbations, with the connectome as a prior: a cheap predictor of which loops dominate (Q014).
+- **Beiran 2025** ([link](https://doi.org/10.1038/s41593-025-02080-4)): when a connectome constrains dynamics, and which neurons would have to be recorded to remove what it leaves open.
+- **Brunton 2026** ([link](https://doi.org/10.64898/2026.03.20.713233)): a worm's connectome made to walk a fly's body: what does and does not count as validation, and the controls that implies.
+- **Aimon 2023 data** ([link](https://doi.org/10.5061/dryad.3bk3j9kpb)): activity by brain region in resting, walking and forced-walking flies (963 MB).
+- **DANDI 000727** ([link](https://doi.org/10.48324/dandi.000727/0.240106.0043)): whole-brain imaging with each fly's walking, the largest open recording found (609.6 GB: say before fetching and it can be narrowed).
+- **Shiu model code** ([link](https://github.com/philshiu/Drosophila_brain_model)): the published model's own code and notebook, for the source of the Giant Fiber figure (Q018) and every constant.
 - **Seki 2010** ([link](https://doi.org/10.1152/jn.00249.2010)): which antennal lobe local neurons are GABAergic (Q012).
 - **Yaksi 2010** ([link](https://doi.org/10.1016/j.neuron.2010.08.041)): excitatory local neurons that act through electrical synapses (Q012).
 
@@ -113,7 +120,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: A1, Q005, Q006, `backlog.md` (presets for a second connectome)
 - [ ] **Schlegel 2024.** Schlegel P et al. Whole-brain annotation and multi-connectome cell typing of Drosophila. *Nature* 634(8032):139-152, 2024. [doi:10.1038/s41586-024-07686-5](https://doi.org/10.1038/s41586-024-07686-5)
   - A · article · open (PMC11446831) · folder `schlegel-2024`
-  - For: A1, A5, Q005, Q006
+  - For: A1, A5, Q005, Q006, A4, Q019
   - Data and code: <https://doi.org/10.5281/zenodo.10877326> (skeletons and NBLAST scores, CC BY 4.0); annotations in the next entry
 - [ ] **flywire_annotations.** flyconnectome. Neuron annotations for the FlyWire 783 release (supplemental files of Schlegel et al. 2024, since extended). *GitHub*, 2024-2026. [github.com/flyconnectome/flywire_annotations](https://github.com/flyconnectome/flywire_annotations)
   - A · dataset · open (the page states no licence) · folder `flywire-annotations`
@@ -167,7 +174,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: A1, E1 to E4, E1, E3, model
 - [ ] **Scheffer 2020.** Scheffer LK et al. A connectome and analysis of the adult Drosophila central brain. *eLife* 9, 2020. [doi:10.7554/elife.57443](https://doi.org/10.7554/eLife.57443)
   - B · article · open (PMC7546738) · folder `scheffer-2020`
-  - For: A1, A5
+  - For: A1, A5, B3
   - Data and code: <https://www.janelia.org/project-team/flyem/hemibrain> (v1.2 adjacency tables at `https://storage.cloud.google.com/hemibrain/v1.2/exported-traced-adjacencies-v1.2.tar.gz`; the page states CC-BY)
 - [ ] **Takemura 2024.** Takemura Shin-ya et al. A Connectome of the Male Drosophila Ventral Nerve Cord. *eLife* (reviewed preprint), 2024. [doi:10.7554/elife.97769](https://doi.org/10.7554/eLife.97769)
   - B · preprint · open (eLife; also bioRxiv doi 10.1101/2023.06.05.543757) · folder `takemura-2024`
@@ -184,7 +191,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 
 - [ ] **Eckstein 2024.** Eckstein N et al. Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster. *Cell* 187(10):2574-2594.e23, 2024. [doi:10.1016/j.cell.2024.03.016](https://doi.org/10.1016/j.cell.2024.03.016)
   - A · article · open (PMC11106717) · folder `eckstein-2024`
-  - For: A3, B5
+  - For: A3, B5, Q012, Q014
   - Data and code: <https://doi.org/10.5281/zenodo.10593546> (CC BY 4.0: synapse-level predictions for FAFB-FlyWire, hemibrain and MANC; `supplemental_data_1.csv`, the ground truth by cell type with the literature source; `supplemental_data_7.csv`, predictions against known transmitters by cell type; the `synister` code)
 - [ ] **Transmitter ground truth.** funkelab / flyconnectome (the page gives no author list). drosophila_neurotransmitters: neurotransmitter ground truth. *GitHub* (the address given in Berg et al.; it now resolves to `flyconnectome/drosophila_neurotransmitters`). [github.com/funkelab/drosophila_neurotransmitters](https://github.com/funkelab/drosophila_neurotransmitters)
   - A · dataset · open (CC-BY-4.0, per the page) · folder `transmitter-ground-truth`
@@ -198,7 +205,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - Data and code: <http://www.opticlobe.com> (named in the abstract; not opened)
 - [ ] **Liu 2013.** Liu WW, Wilson RI. Glutamate is an inhibitory neurotransmitter in the Drosophila olfactory system. *PNAS* 110(25):10294-10299, 2013. [doi:10.1073/pnas.1220560110](https://doi.org/10.1073/pnas.1220560110)
   - A · article · open (PMC3690841) · folder `liu-2013`
-  - For: B5, A3, B4, Q012
+  - For: B5, A3, Q012, B4
 - [ ] **Pantazis 2008.** Pantazis A et al. Distinct roles for two histamine receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008. [doi:10.1523/jneurosci.1654-08.2008](https://doi.org/10.1523/JNEUROSCI.1654-08.2008)
   - A · article · open (PMC6670387) · folder `pantazis-2008`
   - For: A3, B5, Q023, A8, E1 to E4
@@ -228,7 +235,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: B3, B4, model
 - [ ] **Currier 2025.** Currier TA, Clandinin TR. Infrequent strong connections constrain connectomic predictions of neuronal function. *Cell* 188(16):4366-4381.e14, 2025. [doi:10.1016/j.cell.2025.05.007](https://doi.org/10.1016/j.cell.2025.05.007)
   - A · article · unknown · folder `currier-2025`
-  - For: B4, L4, experiment library
+  - For: B4, L4, experiment library, E3
 - [ ] **Scheffer 2025.** Scheffer LK. Synapse Detection Efficiency in EM Drosophila Connectomics. *bioRxiv*, 2025. [doi:10.1101/2025.10.16.682869](https://doi.org/10.1101/2025.10.16.682869)
   - A · preprint · open (bioRxiv) · folder `scheffer-2025`
   - For: B4, A1
@@ -237,12 +244,15 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: B4, B6, B7
 - [ ] **Gouwens 2009.** Gouwens NW, Wilson RI. Signal propagation in Drosophila central neurons. *Journal of Neuroscience* 29(19):6239-6249, 2009. [doi:10.1523/jneurosci.0764-09.2009](https://doi.org/10.1523/JNEUROSCI.0764-09.2009)
   - A · article · open (PMC2709801) · folder `gouwens-2009`
-  - For: B1, B3, B4, model
+  - For: B1, B3, Q030, B4, model
   - Data and code: https://modeldb.science/118662 (the NEURON model, ModelDB accession 118662; page seen in a search result, not opened)
+- [ ] **Turner 2021.** Turner MH, Mann K, Clandinin TR. The connectome predicts resting-state functional connectivity across the Drosophila brain. *Current Biology* 31(11):2386-2394.e3, 2021. [doi:10.1016/j.cub.2021.03.004](https://doi.org/10.1016/j.cub.2021.03.004)
+  - A · article · open (PMC8519013) · folder `turner-2021`
+  - For: B8, Q016, L4, model
 - [ ] **Lappalainen 2024.** Lappalainen JK et al. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* 634(8036):1132-1140, 2024. [doi:10.1038/s41586-024-07939-3](https://doi.org/10.1038/s41586-024-07939-3)
   - A · article · open (PMC11525180) · folder `lappalainen-2024`
-  - For: B1, B2, B4, model, E1 to E4, E1, E3, L3, L4
-  - Data and code: https://github.com/TuragaLab/flyvis (code and trained models; repository seen in a search result, not opened)
+  - For: B1, B2, B4, model, E1, E3, E5, Q009, Q023, E1 to E4, L3, L4
+  - Data and code: https://github.com/TuragaLab/flyvis
 - [ ] **Schlegel 2021.** Schlegel P et al. Information flow, cell types and stereotypy in a full olfactory connectome. *eLife* 10, 2021. [doi:10.7554/elife.66018](https://doi.org/10.7554/eLife.66018)
   - A · article · open (PMC8298098) · folder `schlegel-2021`
   - For: A1, Q006, E (smell), Q012, A5, A4
@@ -252,12 +262,10 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 - [ ] **Barnes 2022.** Barnes CL, Bonnéry D, Cardona A. Synaptic counts approximate synaptic contact area in Drosophila. *PLoS ONE* 17(4):e0266064, 2022. [doi:10.1371/journal.pone.0266064](https://doi.org/10.1371/journal.pone.0266064)
   - B · article · open (PMC8979427) · folder `barnes-2022`
   - For: B4
-- [ ] **Turner 2021.** Turner MH, Mann K, Clandinin TR. The connectome predicts resting-state functional connectivity across the Drosophila brain. *Current Biology* 31(11):2386-2394.e3, 2021. [doi:10.1016/j.cub.2021.03.004](https://doi.org/10.1016/j.cub.2021.03.004)
-  - B · article · open (PMC8519013) · folder `turner-2021`
-  - For: B8, Q016, L4
 - [ ] **Franconville 2018.** Franconville R, Beron C, Jayaraman V. Building a functional connectome of the Drosophila central complex. *eLife* 7, 2018. [doi:10.7554/elife.37017](https://doi.org/10.7554/eLife.37017)
   - B · article · open (PMC6150698) · folder `franconville-2018`
-  - For: B5, experiment library
+  - For: B5, experiment library, A3, L4
+  - Data and code: https://romainfr.github.io/CX-Functional-Website/
 - [ ] **Buhmann 2021.** Buhmann J et al. Automatic detection of synaptic partners in a whole-brain Drosophila electron microscopy data set. *Nature Methods* 18(7):771-774, 2021. [doi:10.1038/s41592-021-01183-7](https://doi.org/10.1038/s41592-021-01183-7)
   - B · article · open (PMC7611460) · folder `buhmann-2021`
   - For: B4, A1
@@ -272,7 +280,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: A1, D (learning)
 - [ ] **Moreno-Sanchez 2024.** Moreno-Sanchez A et al. Morphology and synapse topography optimize linear encoding of synapse numbers in Drosophila looming responsive descending neurons. *bioRxiv*, 2024. [doi:10.1101/2024.04.24.591016](https://doi.org/10.1101/2024.04.24.591016)
   - B · preprint · open (bioRxiv; PMC11071487) · folder `moreno-sanchez-2024`
-  - For: B3, B4, Q008
+  - For: B3, B4, Q008, Q018, Q015
 
 ### 1.4. Matching cell types across datasets, names, and driver lines
 
@@ -292,7 +300,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: A5, Q013, Q019, Q024, F4 to F8, experiment library, harness
 - [ ] **Sterne 2021.** Sterne GR et al. Classification and genetic targeting of cell types in the primary taste and premotor center of the adult Drosophila brain. *eLife* 10, 2021. [doi:10.7554/elife.71679](https://doi.org/10.7554/eLife.71679)
   - B · article · open (PMC8445619) · folder `sterne-2021`
-  - For: Q001, Q019, A5
+  - For: Q001, Q019, A5, L3, experiment library
 - [ ] **Meissner 2025.** Meissner GW et al. A split-GAL4 driver line resource for Drosophila neuron types. *eLife* 13, 2025. [doi:10.7554/elife.98405](https://doi.org/10.7554/eLife.98405)
   - B · article · open (PMC11759409) · folder `meissner-2025`
   - For: A5, Q001, experiment library
@@ -308,14 +316,14 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 
 - [ ] **Ammer 2022.** Ammer G et al. Anatomical distribution and functional roles of electrical synapses in Drosophila. *Current Biology* 32(9):2022-2036.e4, 2022. [doi:10.1016/j.cub.2022.03.040](https://doi.org/10.1016/j.cub.2022.03.040)
   - A · article · unknown · folder `ammer-2022`
-  - For: B6, E1 to E4, experiment library, A3
+  - For: B6, E1 to E4, experiment library, A8, A3
 - [ ] **Hürkey 2023.** Hürkey S et al. Gap junctions desynchronize a neural circuit to stabilize insect flight. *Nature* 618(7963):118-125, 2023. [doi:10.1038/s41586-023-06099-0](https://doi.org/10.1038/s41586-023-06099-0)
   - A · article · open (PMC10232364) · folder `hurkey-2023`
-  - For: B6, Q024, F (flight), model, C5, model (what the graph lacks at the power motor neurons)
+  - For: B6, Q024, F (flight), model, C5, Q015, F7, model (what the graph lacks at the power motor neurons)
   - Data and code: code https://doi.org/10.5281/zenodo.7740678 (five-motoneuron model, recorded spike trains; CC BY-NC 4.0, page opened); other figure data https://doi.org/10.5281/zenodo.7737730 (not opened)
 - [ ] **Yaksi 2010.** Yaksi E, Wilson RI. Electrical coupling between olfactory glomeruli. *Neuron* 67(6):1034-1047, 2010. [doi:10.1016/j.neuron.2010.08.041](https://doi.org/10.1016/j.neuron.2010.08.041)
   - A · article · open (PMC2954501) · folder `yaksi-2010`
-  - For: B6, `references.md` (smell), Q012, C2
+  - For: B6, `references.md` (smell), Q012, C2, B7
 - [ ] **Phelan 2008.** Phelan P et al. Molecular mechanism of rectification at identified electrical synapses in the Drosophila giant fiber system. *Current Biology* 18(24):1955-1960, 2008. [doi:10.1016/j.cub.2008.10.067](https://doi.org/10.1016/j.cub.2008.10.067)
   - B · article · open (PMC2663713) · folder `phelan-2008`
   - For: B6, Q018, Q008, B4, Q030
@@ -388,7 +396,221 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 
 ## 2. Whole-brain models, the resting brain, and validation
 
-Not searched yet: see the note at the top of this page.
+### Whole-brain and whole-nervous-system models built on the adult fly connectomes
+
+- [ ] **Minnick 2026.** Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome. *arXiv*, 2026. [arxiv.org/abs/2610.33881](https://arxiv.org/abs/2610.33881)
+  - A · preprint · open (arXiv; PMC13738919) · folder `minnick-2026`
+  - For: Q014, Q016, Q028, C1, H1, L5, model, experiment library
+- [ ] **Li 2026.** Li Q et al. Connectome-constrained modeling identifies neurons and synapses that sustain spontaneous activity in Drosophila. *bioRxiv*, 2026. [doi:10.64898/2026.08.21.745055](https://doi.org/10.64898/2026.08.21.745055)
+  - A · preprint · open (bioRxiv) · folder `li-2026`
+  - For: Q016, Q014, B8, C4, model, C1, B7
+- [ ] **An 2026.** Donggyu An. How sparse can a fly-brain model be? Connection strength, wiring placement, network state and task jointly determine function-preserving compression of the Drosophila connectome. *bioRxiv*, 2026. [consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop](https://consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop)
+  - A · preprint · open (bioRxiv) · folder `an-2026`
+  - For: Q016, Q014, L3, C3, model, experiment library
+- [ ] **Pugliese 2026.** Pugliese SM et al. Connectome simulations identify a central pattern generator for fly walking. *Nature*, 2026. [doi:10.1038/s41586-026-11195-y](https://doi.org/10.1038/s41586-026-11195-y)
+  - A · article · unknown · folder `pugliese-2026`
+  - For: Q028, G1, H1, D1, model, experiment library, B2, Q011
+  - Data and code: preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387)
+- [ ] **Liessem 2026.** Liessem S, Dahlhoff S, Iqbal FM, Palacios-Muñoz A, Cascino-Milani F, Volk H, Erginkaya M, Diniz AM, Gorostiza EA, Büschges A, et al. Control of walking direction by descending and dopaminergic neurons in Drosophila. *Curr Biol*, 2026. [doi:10.1016/j.cub.2026.06.045](https://doi.org/10.1016/j.cub.2026.06.045)
+  - A · article · unknown · folder `liessem-2026`
+  - For: Q016, Q010, D1, D4, experiment library, Q007, Q030
+- [ ] **Pospisil 2024.** Pospisil DA, Aragon MJ, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC, McKellar CE, Costa M, Eichler K, et al. The fly connectome reveals a path to the effectome. *Nature*, 2024. [doi:10.1038/s41586-024-07982-0](https://doi.org/10.1038/s41586-024-07982-0)
+  - A · article · open (PMC11446844) · folder `pospisil-2024`
+  - For: Q014, B7, L3, model
+- [ ] **Xi 2025.** Wenjie Xi et al. Whole-brain connectomics of Drosophila reveals a robust, distributed architecture for the suppression of feeding during escape. *bioRxiv*, 2025. [consensus.app/papers/details/w:252bbb83-0462-4a0f-9a53-9dc4ca168aaa/?utm_source=claude_desktop](https://consensus.app/papers/details/w:252bbb83-0462-4a0f-9a53-9dc4ca168aaa/?utm_source=claude_desktop)
+  - A · preprint · open (bioRxiv) · folder `xi-2025`
+  - For: Q027, Q018, F9, experiment library
+- [ ] **Ozdil 2026.** Özdil PG et al. Centralized brain networks controlling antennal grooming coordination. *Nat Commun*, 2026. [doi:10.1038/s41467-026-72152-x](https://doi.org/10.1038/s41467-026-72152-x)
+  - A · article · open (PMC13314972) · folder `ozdil-2026`
+  - For: Q007, E7, experiment library, F8, G5, model, findings 5, findings 33
+  - Data and code: code <https://github.com/NeLy-EPFL/antennal-grooming>; data at Harvard Dataverse, doi:10.7910/DVN/N8ITTG (named in the repository's README; the repository page was opened)
+- [ ] **Shiu model code.** philshiu (GitHub account; the code of Shiu et al. 2024). Drosophila_brain_model: activate and silence neurons in a computational model based on the fruit fly connectome (the notebook figures.ipynb holds the calculations; the raw output, several GB, is in an online archive the README links). *GitHub repository*. [github.com/philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model)
+  - A · code · open (GitHub) · folder `shiu-model-code`
+  - For: Q018, L3, B4
+- [ ] **Wang-Chen 2024.** Wang-Chen S et al. NeuroMechFly v2: simulating embodied sensorimotor control in adult Drosophila. *Nat Methods*, 2024. [doi:10.1038/s41592-024-02497-y](https://doi.org/10.1038/s41592-024-02497-y)
+  - A · article · unknown · folder `wang-chen-2024`
+  - For: body, K1, model, E1, E3, G5, H9, E4, Q002
+  - Data and code: code https://github.com/NeLy-EPFL/flygym ; data https://doi.org/10.7910/DVN/3MCEYR ; code snapshot https://doi.org/10.5281/zenodo.12973000
+- [ ] **flyvis.** TuragaLab. flyvis: a connectome-constrained deep mechanistic network model of the fruit fly visual system in PyTorch, with pretrained models. *GitHub repository and PyPI package (flyvis 1.2.0)*. [github.com/TuragaLab/flyvis](https://github.com/TuragaLab/flyvis)
+  - B · code · open (GitHub) · folder `flyvis`
+  - For: E1, E3, Q009, Q023, model
+- [ ] **Higuchi 2022.** Kaoruko Higuchi et al. High performance, large-scale multi-compartment Hodgkin-Huxley simulation of Drosophila’s whole-brain neural circuit model. *bioRxiv*, 2022. [consensus.app/papers/details/w:874245ba-e6fe-43fb-ad69-a5b104c304c5/?utm_source=claude_desktop](https://consensus.app/papers/details/w:874245ba-e6fe-43fb-ad69-a5b104c304c5/?utm_source=claude_desktop)
+  - B · preprint · open (bioRxiv) · folder `higuchi-2022`
+  - For: Q016, B1, B3
+- [ ] **FPGAFly 2026.** Authors not given by the tool (University of Tokyo). FPGAFly: A 166.7k-Neuron Fruit-Fly Connectome on One FPGA via Deferred Spike Expansion and Shared-Codeword States. *arXiv*, 2026. [arxiv.org/abs/2610.38118](https://arxiv.org/abs/2610.38118)
+  - B · preprint · open (arXiv) · folder `fpgafly-2026`
+  - For: Q014, C1, L3
+- [ ] **Asis 2026.** Asis DF. Specific, cumulative and reversible odour learning in a whole-brain connectome model of Drosophila. *arXiv*, 2026. [doi:10.48550/arxiv.2611.09930](https://doi.org/10.48550/arxiv.2611.09930)
+  - B · preprint · open (arXiv) · folder `asis-2026`
+  - For: D3, plan phase 9, model
+  - Data and code: code https://github.com/AllMites/neuroplasticfly ; archive https://doi.org/10.5281/zenodo.23017031 (address from the arXiv page as summarised; not opened)
+- [ ] **Eon fly-brain.** Eon Systems PBC. fly-brain: the Shiu et al. model in Brian2, Brian2CUDA, PyTorch, NEST GPU and Brian2GeNN, with scripts that compare each backend to Brian2 (active-neuron overlap, per-neuron rate correlation, spike-count ratios). *GitHub repository*. [github.com/eonsystemspbc/fly-brain](https://github.com/eonsystemspbc/fly-brain)
+  - B · code · open (GitHub) · folder `eon-fly-brain`
+  - For: L3, Q018, B11
+- [ ] **Kakaria 2017.** Kakaria KS, de Bivort BL. Ring Attractor Dynamics Emerge from a Spiking Model of the Entire Protocerebral Bridge. *Front Behav Neurosci*, 2017. [doi:10.3389/fnbeh.2017.00008](https://doi.org/10.3389/fnbeh.2017.00008)
+  - B · article · open (PMC5306390) · folder `kakaria-2017`
+  - For: B1, B4, Q030, model
+
+### How such models are validated, and what a connectome does not fix
+
+- [ ] **Brunton 2026.** Brunton BW et al. The digital sphinx: Can a worm brain control a fly body?. *bioRxiv*, 2026. [doi:10.64898/2026.03.20.713233](https://doi.org/10.64898/2026.03.20.713233)
+  - A · preprint · open (bioRxiv; PMC13041780) · folder `brunton-2026`
+  - For: L4, L5, model, plan rule on engineered behaviour
+- [ ] **Beiran 2025.** Beiran M, Litwin-Kumar A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat Neurosci*, 2025. [doi:10.1038/s41593-025-02080-4](https://doi.org/10.1038/s41593-025-02080-4)
+  - A · article · open (PMC12648571) · folder `beiran-2025`
+  - For: L4, B1, Q016, model
+- [ ] **Cande 2018.** Cande J et al. Optogenetic dissection of descending behavioral control in [Drosophila]. *Elife*, 2018. [doi:10.7554/elife.34275](https://doi.org/10.7554/eLife.34275)
+  - A · article · open (PMC6031430) · folder `cande-2018`
+  - For: F1, F8, Q008, Q013, experiment library, L3, harness
+  - Data and code: <https://doi.org/10.5061/dryad.fr89c0c> (search result: "Data from: Optogenetic dissection of descending behavioral control in Drosophila", CC0; the one file shown is `opto_movies.zip`, 2.21 GB of videos around each activation; not opened)
+- [ ] **Robie 2017.** Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff W, Rubin GM, Simpson JH, et al. Mapping the Neural Substrates of Behavior. *Cell*, 2017. [doi:10.1016/j.cell.2017.06.032](https://doi.org/10.1016/j.cell.2017.06.032)
+  - A · article · unknown · folder `robie-2017`
+  - For: experiment library, L4, L3
+  - Data and code: see the next entry
+- [ ] **Ceballos 2026.** Ceballos C et al. The Drosophila connectome reveals axo-axonic synapses on descending neurons. *iScience*, 2026. [doi:10.1016/j.isci.2026.115624](https://doi.org/10.1016/j.isci.2026.115624)
+  - B · article · open (PMC13126034) · folder `ceballos-2026`
+  - For: B3, Q018, experiment library
+- [ ] **Real wiring 2026.** Authors not given by the tool (University of Virginia). When Does the Real Wiring Win? Testing connectome structure-function claims against unmeasured physiology. *arXiv*, 2026. [arxiv.org/abs/2611.14508](https://arxiv.org/abs/2611.14508)
+  - B · preprint · open (arXiv) · folder `real-wiring-2026`
+  - For: L5
+- [ ] **Reconstruction differences 2026.** Authors not given by the tool (Wroclaw University of Science and Technology; Comilla University). Reconstruction differences rival individual differences in the fly compass connectome and break trained circuit models. *arXiv*, 2026. [arxiv.org/abs/2610.29205](https://arxiv.org/abs/2610.29205)
+  - B · preprint · open (arXiv) · folder `reconstruction-differences-2026`
+  - For: A1, L1
+- [ ] **Randi 2023.** Randi F et al. Neural signal propagation atlas of Caenorhabditis elegans. *Nature*, 2023. [doi:10.1038/s41586-023-06683-4](https://doi.org/10.1038/s41586-023-06683-4)
+  - B · article · open (PMC10632145) · folder `randi-2023`
+  - For: B6, L4
+- [ ] **Lin 2024.** Lin A, Yang R, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC, McKellar CE, Costa M, Eichler K, et al. Network statistics of the whole-brain connectome of Drosophila. *Nature*, 2024. [doi:10.1038/s41586-024-07968-y](https://doi.org/10.1038/s41586-024-07968-y)
+  - B · article · open (PMC11446825) · folder `lin-2024`
+  - For: Q014, B7, A3
+  - Data and code: https://codex.flywire.ai
+- [ ] **Schuecker 2017.** Schuecker J et al. Fundamental Activity Constraints Lead to Specific Interpretations of the Connectome. *PLoS Comput Biol*, 2017. [doi:10.1371/journal.pcbi.1005179](https://doi.org/10.1371/journal.pcbi.1005179)
+  - B · article · open (PMC5287462) · folder `schuecker-2017`
+  - For: Q014, Q016, C2
+- [ ] **Scheffer 2021.** Scheffer LK, Meinertzhagen IA. A connectome is not enough - what is still needed to understand the brain of Drosophila?. *J Exp Biol*, 2021. [doi:10.1242/jeb.242740](https://doi.org/10.1242/jeb.242740)
+  - B · review · unknown · folder `scheffer-2021`
+  - For: B1, B5, B6, A8
+
+### Signs, transmitters, and signalling the synapse graph leaves out
+
+- [ ] **Chou 2010.** Chou YH et al. Diversity and wiring variability of olfactory local interneurons in the Drosophila antennal lobe. *Nat Neurosci*, 2010. [doi:10.1038/nn.2489](https://doi.org/10.1038/nn.2489)
+  - A · article · open (PMC2847188) · folder `chou-2010`
+  - For: Q012, A1, A3
+- [ ] **Barth-Maron 2023.** Barth-Maron A, D'Alessandro I, Wilson RI. Interactions between specialized gain control mechanisms in olfactory processing. *Curr Biol*, 2023. [doi:10.1016/j.cub.2023.10.041](https://doi.org/10.1016/j.cub.2023.10.041)
+  - A · article · unknown · folder `barth-maron-2023`
+  - For: Q012, B7, C5, B2, model
+- [ ] **Schenk 2023.** Schenk JE, Gaudry Q. Nonspiking Interneurons in the Drosophila Antennal Lobe Exhibit Spatially Restricted Activity. *eNeuro*, 2023. [doi:10.1523/eneuro.0109-22.2022](https://doi.org/10.1523/ENEURO.0109-22.2022)
+  - A · article · open (PMC9884108) · folder `schenk-2023`
+  - For: B2, Q012, B3
+- [ ] **Kazama 2009.** Kazama H, Wilson RI. Origins of correlated activity in an olfactory circuit. *Nat Neurosci*, 2009. [doi:10.1038/nn.2376](https://doi.org/10.1038/nn.2376)
+  - A · article · open (PMC2751859) · folder `kazama-2009`
+  - For: Q015, B9, L2, Q016, B8, C4
+- [ ] **Ravenscroft 2020.** Ravenscroft TA et al. Drosophila Voltage-Gated Sodium Channels Are Only Expressed in Active Neurons and Are Localized to Distal Axonal Initial Segment-like Domains. *J Neurosci*, 2020. [doi:10.1523/jneurosci.0142-20.2020](https://doi.org/10.1523/JNEUROSCI.0142-20.2020)
+  - B · article · open (PMC7574647) · folder `ravenscroft-2020`
+  - For: B2, B3
+
+### The resting and behaving brain: brain-wide recordings
+
+- [ ] **Mann 2017.** Mann K, Gallen CL, Clandinin TR. Whole-Brain Calcium Imaging Reveals an Intrinsic Functional Network in Drosophila. *Curr Biol*, 2017. [doi:10.1016/j.cub.2017.06.076](https://doi.org/10.1016/j.cub.2017.06.076)
+  - A · article · open (PMC5967399) · folder `mann-2017`
+  - For: Q016, C4
+- [ ] **Aimon 2023.** Aimon S et al. Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *Elife*, 2023. [doi:10.7554/elife.85202](https://doi.org/10.7554/eLife.85202)
+  - A · article · open (PMC10168698) · folder `aimon-2023`
+  - For: Q016, D1, C6, C4
+  - Data and code: https://doi.org/10.5061/dryad.3bk3j9kpb ; https://github.com/sophie63/Aimon2022
+- [ ] **Aimon 2023 data.** Authors as for Aimon 2023 (the tool gave none). Data from: Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *Dryad*, 2023 (962.63 MB). [doi:10.5061/dryad.3bk3j9kpb](https://doi.org/10.5061/dryad.3bk3j9kpb)
+  - A · dataset · open (Dryad) · folder `aimon-2023-data`
+  - For: Q016, D1
+- [ ] **Brezovec 2024.** Brezovec BE et al. Mapping the neural dynamics of locomotion across the Drosophila brain. *Curr Biol*, 2024. [doi:10.1016/j.cub.2023.12.063](https://doi.org/10.1016/j.cub.2023.12.063)
+  - A · article · open (PMC13747254) · folder `brezovec-2024`
+  - For: Q016, Q006, D1, C4, C6
+  - Data and code: https://doi.org/10.48324/dandi.000727/0.240106.0043
+- [ ] **DANDI 000727.** Brezovec L et al. Mapping the Neural Dynamics of Locomotion across the Drosophila Brain. *DANDI Archive*, dandiset 000727, 2024 (18 files, 609.6 GB, CC-BY-4.0). [doi:10.48324/dandi.000727/0.240106.0043](https://doi.org/10.48324/dandi.000727/0.240106.0043)
+  - A · dataset · open (DANDI) · folder `dandi-000727`
+  - For: Q016, D1
+- [ ] **Schaffer 2023.** Schaffer ES, Mishra N, Whiteway MR, Li W, Vancura MB, Freedman J, Patel KB, Voleti V, Paninski L, Hillman EMC, et al. The spatial and temporal structure of neural activity across the fly brain. *Nat Commun*, 2023. [doi:10.1038/s41467-023-41261-2](https://doi.org/10.1038/s41467-023-41261-2)
+  - A · article · open (PMC10495430) · folder `schaffer-2023`
+  - For: Q016, C4, C6, C5
+- [ ] **Aimon 2019.** Aimon S et al. Fast near-whole-brain imaging in adult Drosophila during responses to stimuli and behavior. *PLoS Biol*, 2019. [doi:10.1371/journal.pbio.2006732](https://doi.org/10.1371/journal.pbio.2006732)
+  - B · article · open (PMC6395010) · folder `aimon-2019`
+  - For: Q016, C6
+- [ ] **Mann 2021.** Mann K et al. Coupling of activity, metabolism and behaviour across the Drosophila brain. *Nature*, 2021. [doi:10.1038/s41586-021-03497-0](https://doi.org/10.1038/s41586-021-03497-0)
+  - B · article · open (PMC10544789) · folder `mann-2021`
+  - For: Q016, G3, D2
+- [ ] **Future volitional action 2023.** Authors not given by the tool. Neural correlates of future volitional action in Drosophila. *bioRxiv*, 2023. [doi:10.1101/2023.09.08.556917](https://doi.org/10.1101/2023.09.08.556917)
+  - B · preprint · open (bioRxiv) · folder `future-volitional-action-2023`
+  - For: D1, Q016, Q006
+- [ ] **Zucker-Scharff 2026.** Zucker-Scharff I et al. Unique neural activity states predict action selection in response to visual threat. *Curr Biol*, 2026. [doi:10.1016/j.cub.2026.07.077](https://doi.org/10.1016/j.cub.2026.07.077)
+  - B · article · unknown · folder `zucker-scharff-2026`
+  - For: Q008, Q020, L2, experiment library
+- [ ] **Gauthey 2026.** Gauthey W et al. High-speed whole-brain imaging in Drosophila. *Nat Commun*, 2026. [doi:10.1038/s41467-026-72437-1](https://doi.org/10.1038/s41467-026-72437-1)
+  - B · article · open (PMC13328740) · folder `gauthey-2026`
+  - For: Q016, Q030, L8
+- [ ] **Lin 2022.** Albert Lin et al. Imaging whole-brain activity to understand behaviour. *Nature Reviews Physics*, 2022. [consensus.app/papers/details/w:5ab418c9-be02-4551-bfc2-393eed070925/?utm_source=claude_desktop](https://consensus.app/papers/details/w:5ab418c9-be02-4551-bfc2-393eed070925/?utm_source=claude_desktop)
+  - C · review · unknown · folder `lin-2022`
+  - For: Q016
+
+### Sleep, arousal and field potentials
+
+- [ ] **Nitz 2002.** Nitz DA et al. Electrophysiological correlates of rest and activity in Drosophila melanogaster. *Curr Biol*, 2002. [doi:10.1016/s0960-9822(02)01300-3](https://doi.org/10.1016/s0960-9822(02)01300-3)
+  - B · article · unknown · folder `nitz-2002`
+  - For: Q016, D2
+- [ ] **Yap 2017.** Yap MHW et al. Oscillatory brain activity in spontaneous and induced sleep stages in flies. *Nat Commun*, 2017. [doi:10.1038/s41467-017-02024-y](https://doi.org/10.1038/s41467-017-02024-y)
+  - B · article · open (PMC5704022) · folder `yap-2017`
+  - For: Q016, D2
+- [ ] **Tainton-Heap 2020.** Tainton-Heap LAL et al. A Paradoxical Kind of Sleep in Drosophila melanogaster. *Curr Biol*, 2020. [doi:10.1016/j.cub.2020.10.081](https://doi.org/10.1016/j.cub.2020.10.081)
+  - B · article · open (PMC8993047) · folder `tainton-heap-2020`
+  - For: Q016, D2
+
+### Firing of identified neurons at rest and in behaviour
+
+- [ ] **Aymanns 2022.** Aymanns F, Chen CL, Ramdya P. Descending neuron population dynamics during odor-evoked and spontaneous limb-dependent behaviors. *Elife*, 2022. [doi:10.7554/elife.81527](https://doi.org/10.7554/eLife.81527)
+  - A · article · open (PMC9605690) · folder `aymanns-2022`
+  - For: Q016, F1, D1, Q006, Q009, C6, experiment library
+- [ ] **Chen 2023.** Chen CL et al. Ascending neurons convey behavioral state to integrative sensory and action selection brain regions. *Nat Neurosci*, 2023. [doi:10.1038/s41593-023-01281-z](https://doi.org/10.1038/s41593-023-01281-z)
+  - A · article · open (PMC10076225) · folder `chen-2023`
+  - For: E6, E8, Q002, Q016, E4, experiment library
+- [ ] **Babski 2024.** Babski H, Codianni M, Bhandawat V. Octopaminergic descending neurons in Drosophila: Connectivity, tonic activity and relation to locomotion. *Heliyon*, 2024. [doi:10.1016/j.heliyon.2024.e29952](https://doi.org/10.1016/j.heliyon.2024.e29952)
+  - A · article · open (PMC11064449) · folder `babski-2024`
+  - For: Q016, B8, D2, D1, B6, Q020, plan phase 10
+- [ ] **Turner 2007.** Turner GC, Bazhenov M, Laurent G. Olfactory representations by Drosophila mushroom body neurons. *J Neurophysiol*, 2007. [doi:10.1152/jn.01283.2007](https://doi.org/10.1152/jn.01283.2007)
+  - A · article · unknown · folder `turner-2007`
+  - For: B1, Q016, D3, plan phase 9, B (neuron parameters)
+- [ ] **Hallem 2006.** Hallem EA, Carlson JR. Coding of odors by a receptor repertoire. *Cell*, 2006. [doi:10.1016/j.cell.2006.01.050](https://doi.org/10.1016/j.cell.2006.01.050)
+  - A · article · unknown · folder `hallem-2006`
+  - For: Q016, B8, E10, L4, experiment library
+- [ ] **Mamiya 2018.** Mamiya A, Gurung P, Tuthill JC. Neural Coding of Leg Proprioception in Drosophila. *Neuron*, 2018. [doi:10.1016/j.neuron.2018.09.009](https://doi.org/10.1016/j.neuron.2018.09.009)
+  - A · article · open (PMC6481666) · folder `mamiya-2018`
+  - For: E8, Q002, Q016, Q028
+- [ ] **Sheeba 2007.** Sheeba V et al. Circadian- and light-dependent regulation of resting membrane potential and spontaneous action potential firing of Drosophila circadian pacemaker neurons. *J Neurophysiol*, 2007. [doi:10.1152/jn.00930.2007](https://doi.org/10.1152/jn.00930.2007)
+  - A · article · open (PMC2692874) · folder `sheeba-2007`
+  - For: B8, Q016, D2
+- [ ] **Ichinose 2017.** Ichinose T, Tanimoto H, Yamagata N. Behavioral Modulation by Spontaneous Activity of Dopamine Neurons. *Front Syst Neurosci*, 2017. [doi:10.3389/fnsys.2017.00088](https://doi.org/10.3389/fnsys.2017.00088)
+  - B · review · open (PMC5732226) · folder `ichinose-2017`
+  - For: Q016, B8, D2
+- [ ] **Ho 2022.** Ho MCW et al. Sleep need-dependent changes in functional connectivity facilitate transmission of homeostatic sleep drive. *Curr Biol*, 2022. [doi:10.1016/j.cub.2022.09.048](https://doi.org/10.1016/j.cub.2022.09.048)
+  - B · article · open (PMC9691613) · folder `ho-2022`
+  - For: Q016, B4, D2
+
+### Timing inside the nervous system (for the table of delays)
+
+- [ ] **Kadas 2019.** Kadas D, Duch C, Consoulas C. Postnatal Increases in Axonal Conduction Velocity of an Identified Drosophila Interneuron Require Fast Sodium, L-Type Calcium and Shaker Potassium Channels. *eNeuro*, 2019. [doi:10.1523/eneuro.0181-19.2019](https://doi.org/10.1523/ENEURO.0181-19.2019)
+  - A · article · open (PMC6709211) · folder `kadas-2019`
+  - For: Q030, B4, K1, D5
+- [ ] **Augustin 2019.** Augustin H, Zylbertal A, Partridge L. A Computational Model of the Escape Response Latency in the Giant Fiber System of Drosophila melanogaster. *eNeuro*, 2019. [doi:10.1523/eneuro.0423-18.2019](https://doi.org/10.1523/ENEURO.0423-18.2019)
+  - A · article · open (PMC6469880) · folder `augustin-2019`
+  - For: Q030, K1, B6, Q018, model
+- [ ] **von Reyn 2014.** von Reyn CR et al. A spike-timing mechanism for action selection. *Nat Neurosci*, 2014. [doi:10.1038/nn.3741](https://doi.org/10.1038/nn.3741)
+  - A · article · unknown · folder `von-reyn-2014` · cited by the project as von Reyn et al. 2014, on less than its full text
+  - For: F6, Q018, Q015, Q008, experiment library, Q030, B1, findings 29, finding 29, K1, K2
+- [ ] **Ache 2019.** Ache JM et al. Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway. *Curr Biol*, 2019. [doi:10.1016/j.cub.2019.01.079](https://doi.org/10.1016/j.cub.2019.01.079)
+  - A · article · unknown · folder `ache-2019`
+  - For: Q018, E2, Q008, F6, experiment library, model. (Key has a "b" because the project already cites another Ache et al. 2019.)
+- [ ] **von Reyn 2017.** von Reyn CR et al. Feature Integration Drives Probabilistic Behavior in the Drosophila Escape Response. *Neuron*, 2017. [doi:10.1016/j.neuron.2017.05.036](https://doi.org/10.1016/j.neuron.2017.05.036)
+  - A · article · unknown · folder `von-reyn-2017`
+  - For: Q018, E2, F5, F6, L4, experiment library
+- [ ] **Gaudry 2012.** Gaudry Q et al. Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila. *Nature*, 2012. [doi:10.1038/nature11747](https://doi.org/10.1038/nature11747)
+  - B · article · open (PMC3590906) · folder `gaudry-2012`
+  - For: Q030, Q005, K2, B4, A1
 
 ## 3. Neurons and synapses: biophysics, transmitters, modulation, timing
 
@@ -400,9 +622,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Groschner 2022.** Groschner LN et al. A biophysical account of multiplication by a single neuron. *Nature*, 2022. [doi:10.1038/s41586-022-04428-3](https://doi.org/10.1038/s41586-022-04428-3)
   - A · article · open (PMC8891015) · folder `groschner-2022`
   - For: B2, B3, B5, experiment library, B8, E1, Q016, model
-- [ ] **Turner 2008.** Turner GC, Bazhenov M, Laurent G. Olfactory representations by Drosophila mushroom body neurons. *Journal of neurophysiology*, 2008. [doi:10.1152/jn.01283.2007](https://doi.org/10.1152/jn.01283.2007)
-  - A · article · unknown (no PMC id) · folder `turner-2008`
-  - For: B1, D3, plan phase 9, B (neuron parameters), Q016
 - [ ] **Behnia 2014.** Behnia R et al. Processing properties of ON and OFF pathways for Drosophila motion detection. *Nature*, 2014. [doi:10.1038/nature13427](https://doi.org/10.1038/nature13427)
   - A · article · open (PMC4243710) · folder `behnia-2014`
   - For: B2, Q030, E1 to E4, E1, E3, model
@@ -415,15 +634,9 @@ Not searched yet: see the note at the top of this page.
 
 ### Neurons that do not spike: graded transmission and how it is modelled
 
-- [ ] **Schenk 2023.** Schenk JE, Gaudry Q. Nonspiking Interneurons in the Drosophila Antennal Lobe Exhibit Spatially Restricted Activity. *eNeuro*, 2023. [doi:10.1523/eneuro.0109-22.2022](https://doi.org/10.1523/ENEURO.0109-22.2022)
-  - A · article · open (PMC9884108) · folder `schenk-2023`
-  - For: B2, B3, Q012
 - [ ] **Zheng 2006.** Zheng L et al. Feedback network controls photoreceptor output at the layer of first visual synapses in Drosophila. *The Journal of general physiology*, 2006. [doi:10.1085/jgp.200509470](https://doi.org/10.1085/jgp.200509470)
   - A · article · open (PMC2151524) · folder `zheng-2006`
   - For: B2, Q030, E1 to E4, E3, A3, model
-- [ ] **Pugliese 2026.** Pugliese SM et al. Connectome simulations identify a central pattern generator for fly walking. *Nature*, 2026. [doi:10.1038/s41586-026-11195-y](https://doi.org/10.1038/s41586-026-11195-y)
-  - A · article · unknown (no PMC id) · folder `pugliese-2026`
-  - For: B2, Q028, H1, model, experiment library, Q011, D1
 - [ ] **Agrawal 2020.** Agrawal S et al. Central processing of leg proprioception in Drosophila. *eLife*, 2020. [doi:10.7554/elife.60299](https://doi.org/10.7554/eLife.60299)
   - A · article · open (PMC7752136) · folder `agrawal-2020`
   - For: B2, Q028, experiment library, E8, Q002
@@ -442,15 +655,9 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Tanouye 1980.** Tanouye MA, Wyman RJ. Motor outputs of giant nerve fiber in Drosophila. *Journal of neurophysiology*, 1980. [doi:10.1152/jn.1980.44.2.405](https://doi.org/10.1152/jn.1980.44.2.405)
   - A · article · unknown (no PMC id) · folder `tanouye-1980`
   - For: Q030, Q018, K1, F6
-- [ ] **Kadas 2019.** Kadas D, Duch C, Consoulas C. Postnatal Increases in Axonal Conduction Velocity of an Identified Drosophila Interneuron Require Fast Sodium, L-Type Calcium and Shaker Potassium Channels. *eNeuro*, 2019. [doi:10.1523/eneuro.0181-19.2019](https://doi.org/10.1523/ENEURO.0181-19.2019)
-  - A · article · open (PMC6709211) · folder `kadas-2019`
-  - For: Q030, B4, K1
 - [ ] **Karashchuk 2025.** Karashchuk L et al. Sensorimotor delays constrain robust locomotion in a 3D kinematic model of fly walking. *eLife*, 2025. [doi:10.7554/elife.99005](https://doi.org/10.7554/eLife.99005)
   - A · article · open (PMC12081000) · folder `karashchuk-2025`
   - For: Q030, Q028, K1, body, Q028 (H3)
-- [ ] **von Reyn 2014.** von Reyn CR et al. A spike-timing mechanism for action selection. *Nature neuroscience*, 2014. [doi:10.1038/nn.3741](https://doi.org/10.1038/nn.3741)
-  - A · article · unknown (no PMC id) · folder `von-reyn-2014` · cited by the project as von Reyn et al. 2014, on less than its full text
-  - For: Q030, Q008, B1, experiment library, F6, Q018, findings 29, finding 29, K1, K2
 - [ ] **Martelli 2019.** Martelli C, Fiala A. Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila. *eLife*, 2019. [doi:10.7554/elife.43735](https://doi.org/10.7554/eLife.43735)
   - B · article · open (PMC6581506) · folder `martelli-2019`
   - For: B6, B10
@@ -460,9 +667,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Lee 2003.** Lee D, Su H, O'Dowd DK. GABA receptors containing Rdl subunits mediate fast inhibitory synaptic transmission in Drosophila neurons. *The Journal of neuroscience*, 2003. [doi:10.1523/jneurosci.23-11-04625.2003](https://doi.org/10.1523/JNEUROSCI.23-11-04625.2003)
   - B · article · open (PMC6740792) · folder `lee-2003`
   - For: B4, B5
-- [ ] **Augustin 2019.** Augustin H, Zylbertal A, Partridge L. A Computational Model of the Escape Response Latency in the Giant Fiber System of Drosophila melanogaster. *eNeuro*, 2019. [doi:10.1523/eneuro.0423-18.2019](https://doi.org/10.1523/ENEURO.0423-18.2019)
-  - B · article · open (PMC6469880) · folder `augustin-2019`
-  - For: Q030, Q018, model
 
 ### Sign of transmission by receptor, cotransmission, and receptor expression by cell type
 
@@ -565,31 +769,9 @@ Not searched yet: see the note at the top of this page.
 
 ### Intrinsic activity: the resting brain, spontaneously active neurons, clock neurons
 
-- [ ] **Li 2026.** Qianzhu Li et al. Connectome-constrained modeling identifies neurons and synapses that sustain spontaneous activity in Drosophila. *bioRxiv*, 2026. [doi:10.64898/2026.08.21.745055](https://doi.org/10.64898/2026.08.21.745055)
-  - A · preprint · open (bioRxiv; not peer reviewed) · folder `li-2026`
-  - For: Q016, Q014, C1, C4, B7, B8, model
-- [ ] **Brezovec 2024.** Brezovec BE et al. Mapping the neural dynamics of locomotion across the Drosophila brain. *Current biology*, 2024. [doi:10.1016/j.cub.2023.12.063](https://doi.org/10.1016/j.cub.2023.12.063)
-  - A · article · open (PMC13747254) · folder `brezovec-2024`
-  - For: Q016, C4, C6, D1
-  - Data and code: https://dandiarchive.org/dandiset/000727 (the recordings, NWB format, about 610 GB, CC-BY-4.0; seen in a search result, not opened)
-- [ ] **Aimon 2023.** Aimon S et al. Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *eLife*, 2023. [doi:10.7554/elife.85202](https://doi.org/10.7554/eLife.85202)
-  - A · article · open (PMC10168698) · folder `aimon-2023`
-  - For: Q016, D1, C6, C4
-- [ ] **Sheeba 2008.** Sheeba V et al. Circadian- and light-dependent regulation of resting membrane potential and spontaneous action potential firing of Drosophila circadian pacemaker neurons. *Journal of neurophysiology*, 2008. [doi:10.1152/jn.00930.2007](https://doi.org/10.1152/jn.00930.2007)
-  - A · article · open (PMC2692874) · folder `sheeba-2008`
-  - For: B8, D2, Q016
-- [ ] **Schaffer 2023.** Schaffer ES et al. The spatial and temporal structure of neural activity across the fly brain. *Nature communications*, 2023. [doi:10.1038/s41467-023-41261-2](https://doi.org/10.1038/s41467-023-41261-2)
-  - B · article · open (PMC10495430) · folder `schaffer-2023`
-  - For: Q016, C4, C6, C5
 - [ ] **Flourakis 2015.** Flourakis M et al. A Conserved Bicycle Model for Circadian Clock Control of Membrane Excitability. *Cell*, 2015. [doi:10.1016/j.cell.2015.07.036](https://doi.org/10.1016/j.cell.2015.07.036)
   - B · article · open (PMC4537776) · folder `flourakis-2015`
   - For: B8, D2, B1
-- [ ] **Kazama 2009.** Kazama H, Wilson RI. Origins of correlated activity in an olfactory circuit. *Nature neuroscience*, 2009. [doi:10.1038/nn.2376](https://doi.org/10.1038/nn.2376)
-  - B · article · open (PMC2751859) · folder `kazama-2009`
-  - For: B8, Q016, C4
-- [ ] **Babski 2024.** Babski H, Codianni M, Bhandawat V. Octopaminergic descending neurons in Drosophila: Connectivity, tonic activity and relation to locomotion. *Heliyon*, 2024. [doi:10.1016/j.heliyon.2024.e29952](https://doi.org/10.1016/j.heliyon.2024.e29952)
-  - B · article · open (PMC11064449) · folder `babski-2024`
-  - For: Q016, B8, D1, B6, Q020, plan phase 10
 
 ### Intrinsic slow currents, spike-frequency adaptation, and sensory adaptation
 
@@ -632,12 +814,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Huang 2010.** Huang J et al. Functional connectivity and selective odor responses of excitatory local interneurons in Drosophila antennal lobe. *Neuron*, 2010. [doi:10.1016/j.neuron.2010.08.025](https://doi.org/10.1016/j.neuron.2010.08.025)
   - A · article · unknown (no PMC id) · folder `huang-2010`
   - For: Q012, C2, B6
-- [ ] **Chou 2010.** Chou YH et al. Diversity and wiring variability of olfactory local interneurons in the Drosophila antennal lobe. *Nature neuroscience*, 2010. [doi:10.1038/nn.2489](https://doi.org/10.1038/nn.2489)
-  - A · article · open (PMC2847188) · folder `chou-2010`
-  - For: Q012, A1, A3
-- [ ] **Barth-Maron 2023.** Barth-Maron A, D'Alessandro I, Wilson RI. Interactions between specialized gain control mechanisms in olfactory processing. *Current biology*, 2023. [doi:10.1016/j.cub.2023.10.041](https://doi.org/10.1016/j.cub.2023.10.041)
-  - A · article · unknown (no PMC id) · folder `barth-maron-2023`
-  - For: Q012, B2, B7, model
 
 ## 4. Sight
 
@@ -799,17 +975,13 @@ Not searched yet: see the note at the top of this page.
 
 ### 4.6. Connectome-constrained and task-trained models of the visual system
 
-- [ ] **Wang-Chen 2024.** Wang-Chen S et al. NeuroMechFly v2: simulating embodied sensorimotor control in adult Drosophila. *Nature Methods* 21(12):2353-2362, 2024. [doi:10.1038/s41592-024-02497-y](https://doi.org/10.1038/s41592-024-02497-y)
-  - A · article · unknown · folder `wang-chen-2024`
-  - For: E1, E3, G5, model, body, H9, E4, Q002
-  - Data and code: <https://github.com/NeLy-EPFL/flygym> (page opened: the FlyGym library, Apache-2.0, documentation at neuromechfly.org; the README says the body is based on "a micro-CT scan of a real adult female fly"; a new 2.x API since March 2026)
 - [ ] **Cowley 2024.** Cowley BR et al. Mapping model units to visual neurons reveals population code for social behaviour. *Nature* 629(8014):1100-1108, 2024. [doi:10.1038/s41586-024-07451-8](https://doi.org/10.1038/s41586-024-07451-8)
   - B · article · open (PMC11136655) · folder `cowley-2024`
   - For: E2, experiment library, model
 - [ ] **Zhou 2022.** Zhou B et al. Shallow neural networks trained to detect collisions recover features of visual loom-selective neurons. *eLife* 11, 2022. [doi:10.7554/elife.72067](https://doi.org/10.7554/eLife.72067)
   - B · article · open (PMC8849349) · folder `zhou-2022`
   - For: E2, model
-- [ ] **Correig 2026.** Correig E et al. (the index gives only the first author). Structure alone supports efficient visual computation in the Drosophila visual system. *arXiv* 2610.10023, 2026. [www.alphaxiv.org/abs/2610.10023](https://www.alphaxiv.org/abs/2610.10023)
+- [ ] **Correig 2026.** Correig E et al. (the index gives only the first author). Structure alone supports efficient visual computation in the Drosophila visual system. *arXiv* 2610.10023, 2026. [arxiv.org/abs/2610.10023](https://arxiv.org/abs/2610.10023)
   - B · preprint · open (arXiv) · folder `correig-2026`
   - For: E3, L5, model
 
@@ -818,9 +990,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Klapoetke 2017.** Klapoetke NC et al. Ultra-selective looming detection from radial motion opponency. *Nature* 551(7679):237-241, 2017. [doi:10.1038/nature24626](https://doi.org/10.1038/nature24626)
   - A · article · open (PMC7457385) · folder `klapoetke-2017`
   - For: E2, E1, Q018, experiment library
-- [ ] **Ache 2019.** Ache JM et al. Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway. *Current Biology* 29(6):1073-1081.e4, 2019. [doi:10.1016/j.cub.2019.01.079](https://doi.org/10.1016/j.cub.2019.01.079)
-  - A · article · unknown · folder `ache-2019`
-  - For: Q018, E2, F6, experiment library, model. (Key has a "b" because the project already cites another Ache et al. 2019.)
 - [ ] **Card 2008a.** Card G, Dickinson MH. Visually mediated motor planning in the escape response of Drosophila. *Current Biology* 18(17):1300-7, 2008. [doi:10.1016/j.cub.2008.07.094](https://doi.org/10.1016/j.cub.2008.07.094)
   - A · article · unknown · folder `card-2008a`
   - For: Q008, F5, Q030, experiment library. (Key has a "b" because the project already cites another Card et al. 2008.), experiment library, L8
@@ -836,9 +1005,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Williamson 2018.** Williamson WR et al. Tools for Rapid High-Resolution Behavioral Phenotyping of Automatically Isolated Drosophila. *Cell Reports* 25(6):1636-1649.e5, 2018. [doi:10.1016/j.celrep.2018.10.048](https://doi.org/10.1016/j.celrep.2018.10.048)
   - A · article · unknown · folder `williamson-2018`
   - For: Q008, F5, experiment library, arena standards, F6, Q030, plan phase 12
-- [ ] **von Reyn 2017.** von Reyn CR et al. Feature Integration Drives Probabilistic Behavior in the Drosophila Escape Response. *Neuron* 94(6):1190-1204.e6, 2017. [doi:10.1016/j.neuron.2017.05.036](https://doi.org/10.1016/j.neuron.2017.05.036)
-  - A · article · unknown · folder `von-reyn-2017`
-  - For: Q018, F6, E2, L4, experiment library
 - [ ] **Schilling 2015.** Schilling T, Borst A. Local motion detectors are required for the computation of expansion flow-fields. *Biology Open* 4(9):1105-8, 2015. [doi:10.1242/bio.012690](https://doi.org/10.1242/bio.012690)
   - A · article · open (PMC4582123) · folder `schilling-2015`
   - For: E2, experiment library, Q020
@@ -1094,9 +1260,6 @@ Not searched yet: see the note at the top of this page.
 
 ### 5.4. Leg mechanosensation
 
-- [ ] **Mamiya 2018.** Mamiya A, Gurung P, Tuthill JC. Neural Coding of Leg Proprioception in Drosophila. *Neuron* 100(3):636-650.e6, 2018. [doi:10.1016/j.neuron.2018.09.009](https://doi.org/10.1016/j.neuron.2018.09.009)
-  - A · article · open (PMC6481666) · folder `mamiya-2018`
-  - For: E8, Q002, Q028
 - [ ] **Mamiya 2023.** Mamiya A, Sustar A, Siwanowicz I, Qi Y, Lu TC, Gurung P, Chen C, et al. (14 authors; last authors Mhatre N, Tuthill JC). Biomechanical origins of proprioceptor feature selectivity and topographic maps in the Drosophila leg. *Neuron* 111(20):3230-3243.e14, 2023. [doi:10.1016/j.neuron.2023.07.009](https://doi.org/10.1016/j.neuron.2023.07.009)
   - A · article · open (PMC10644877) · folder `mamiya-2023`
   - For: E8, E9, Q028, model
@@ -1161,9 +1324,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Harris 2015.** Harris RM et al. Neuron hemilineages provide the functional ground plan for the Drosophila ventral nervous system. *eLife* 4, 2015. [doi:10.7554/elife.04493](https://doi.org/10.7554/eLife.04493)
   - B · article · open (PMC4525104; eLife) · folder `harris-2015`
   - For: experiment library, model, Q028, L3
-- [ ] **Chen 2023.** Chen CL et al. Ascending neurons convey behavioral state to integrative sensory and action selection brain regions. *Nat Neurosci* 26(4):682-695, 2023. [doi:10.1038/s41593-023-01281-z](https://doi.org/10.1038/s41593-023-01281-z)
-  - B · article · open (PMC10076225) · folder `chen-2023`
-  - For: Q002, E4, experiment library
 - [ ] **Bidaye 2018.** Bidaye SS, Bockemühl T, Büschges A. Six-legged walking in insects: how CPGs, peripheral feedback, and descending signals generate coordinated and adaptive motor rhythms. *J Neurophysiol* 119(2):459-475, 2018. [doi:10.1152/jn.00658.2017](https://doi.org/10.1152/jn.00658.2017)
   - B · review · unknown · folder `bidaye-2018`
   - For: Q028, plan phase 8 step 4
@@ -1191,25 +1351,15 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Feng 2020.** Feng K et al. Distributed control of motor circuits for backward walking in Drosophila. *Nat Commun* 11(1):6166, 2020. [doi:10.1038/s41467-020-19936-x](https://doi.org/10.1038/s41467-020-19936-x)
   - A · article · open (PMC7710706) · folder `feng-2020`
   - For: Q028, experiment library
-- [ ] **Cande 2018.** Cande J et al. Optogenetic dissection of descending behavioral control in Drosophila. *eLife* 7, 2018. [doi:10.7554/elife.34275](https://doi.org/10.7554/eLife.34275)
-  - A · article · open (PMC6031430; eLife) · folder `cande-2018`
-  - For: experiment library, F8, L3, harness
-  - Data and code: <https://doi.org/10.5061/dryad.fr89c0c> (search result: "Data from: Optogenetic dissection of descending behavioral control in Drosophila", CC0; the one file shown is `opto_movies.zip`, 2.21 GB of videos around each activation; not opened)
 - [ ] **Bidaye 2014.** Bidaye SS et al. Neuronal control of Drosophila walking direction. *Science* 344(6179):97-101, 2014. [doi:10.1126/science.1249964](https://doi.org/10.1126/science.1249964)
   - B · article · unknown; no PMC id in PubMed · folder `bidaye-2014`
   - For: experiment library, Q011
-- [ ] **Liessem 2026.** Liessem S, Dahlhoff S, Iqbal FM, Palacios-Muñoz A, Cascino-Milani F, Volk H, Erginkaya M, et al. (12 authors; last authors Clemens J, Ache JM). Control of walking direction by descending and dopaminergic neurons in Drosophila. *Curr Biol* 36(15):3808-3822.e6, 2026. [doi:10.1016/j.cub.2026.06.045](https://doi.org/10.1016/j.cub.2026.06.045)
-  - B · article · unknown; no PMC id in PubMed · folder `liessem-2026`
-  - For: Q007, Q030, experiment library
 - [ ] **Sen 2019.** Sen R, Wang K, Dickson BJ. TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila. *Curr Biol* 29(24):4337-4344.e5, 2019. [doi:10.1016/j.cub.2019.11.004](https://doi.org/10.1016/j.cub.2019.11.004)
   - B · article · unknown; no PMC id in PubMed · folder `sen-2019`
   - For: Q010, experiment library, Q007, findings 5
 - [ ] **Braun 2024.** Braun J et al. Descending networks transform command signals into population motor control. *Nature* 630(8017):686-694, 2024. [doi:10.1038/s41586-024-07523-9](https://doi.org/10.1038/s41586-024-07523-9)
   - B · article · open (PMC11186778) · folder `braun-2024`
   - For: Q011, Q014, experiment library
-- [ ] **Aymanns 2022.** Aymanns F, Chen CL, Ramdya P. Descending neuron population dynamics during odor-evoked and spontaneous limb-dependent behaviors. *eLife* 11, 2022. [doi:10.7554/elife.81527](https://doi.org/10.7554/eLife.81527)
-  - B · article · open (PMC9605690; eLife) · folder `aymanns-2022`
-  - For: Q009, C6, experiment library
 - [ ] **Simpson 2024.** Simpson JH. Descending control of motor sequences in Drosophila. *Curr Opin Neurobiol* 84:102822, 2024. [doi:10.1016/j.conb.2023.102822](https://doi.org/10.1016/j.conb.2023.102822)
   - C · review · open (PMC11215313) · folder `simpson-2024`
   - For: experiment library, F8
@@ -1223,15 +1373,9 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Lobato-Rios 2022.** Lobato-Rios V et al. NeuroMechFly, a neuromechanical model of adult Drosophila melanogaster. *Nat Methods* 19(5):620-627, 2022. [doi:10.1038/s41592-022-01466-7](https://doi.org/10.1038/s41592-022-01466-7)
   - A · article · unknown (no PMC id given) · folder `lobato-rios-2022`
   - For: Q028, H4, H5, H15, body
-- [ ] **Minnick 2026.** Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome. *arXiv* 2610.33881, 2026. [arxiv.org/abs/2610.33881](https://arxiv.org/abs/2610.33881)
-  - A · preprint · open (arXiv) · folder `minnick-2026`
-  - For: Q028, H1, L5, model
 - [ ] **Guan 2026.** Guan I et al. How much of fly walking is written in the wiring? *arXiv* 2609.38665, 2026. [arxiv.org/abs/2609.38665](https://arxiv.org/abs/2609.38665)
   - A · preprint · open (arXiv) · folder `guan-2026`
   - For: Q028, L5, model
-- [ ] **Brunton 2026.** Brunton BW et al. The digital sphinx: Can a worm brain control a fly body? *bioRxiv*, 2026. [doi:10.64898/2026.03.20.713233](https://doi.org/10.64898/2026.03.20.713233)
-  - B · preprint · open (PMC13041780; bioRxiv) · folder `brunton-2026`
-  - For: plan rule on engineered behaviour, L5, model
 - [ ] **Jin 2026.** Jin Z et al. Whole-Brain Connectomic Graph Model Enables Whole-Body Locomotion Control in Fruit Fly. *arXiv* 2602.17997, 2026. [arxiv.org/abs/2602.17997](https://arxiv.org/abs/2602.17997)
   - C · preprint · open (arXiv) · folder `jin-2026`
   - For: model
@@ -1268,10 +1412,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Card 2008b.** Card G, Dickinson M. Performance trade-offs in the flight initiation of Drosophila. *J Exp Biol* 211(Pt 3):341-53, 2008. [doi:10.1242/jeb.012682](https://doi.org/10.1242/jeb.012682)
   - A · article · unknown · folder `card-2008b`
   - For: Q021, F6, G4, and the open item in `references.md`, references.md (the Card et al. 2008 entry)
-- [ ] **Özdil 2026.** Özdil PG et al. Centralized brain networks controlling antennal grooming coordination. *Nat Commun* 17(1), 2026. [doi:10.1038/s41467-026-72152-x](https://doi.org/10.1038/s41467-026-72152-x)
-  - A · article · open (PMC13314972) · folder `ozdil-2026`
-  - For: F8, G5, model, experiment library, Q007, findings 5, findings 33
-  - Data and code: code <https://github.com/NeLy-EPFL/antennal-grooming>; data at Harvard Dataverse, doi:10.7910/DVN/N8ITTG (named in the repository's README; the repository page was opened)
 - [ ] **Hampel 2015.** Hampel S et al. A neural command circuit for grooming movement control. *eLife* 4:e08758, 2015. [doi:10.7554/elife.08758](https://doi.org/10.7554/eLife.08758)
   - A · article · open (PMC4599031; eLife) · folder `hampel-2015`
   - For: A5, experiment library, Q007, findings 5, L8, C5
@@ -1635,9 +1775,6 @@ Not searched yet: see the note at the top of this page.
 
 ### Olfaction at the periphery; humidity and temperature receptors of the antenna
 
-- [ ] **Hallem 2006.** Hallem EA, Carlson JR. Coding of odors by a receptor repertoire. *Cell*, 2006. [doi:10.1016/j.cell.2006.01.050](https://doi.org/10.1016/j.cell.2006.01.050)
-  - A · article · unknown · folder `hallem-2006`
-  - For: E10, L4, experiment library
 - [ ] **Münch 2016.** Münch D, Galizia CG. DoOR 2.0--Comprehensive Mapping of Drosophila melanogaster Odorant Responses. *Scientific reports*, 2016. [doi:10.1038/srep21841](https://doi.org/10.1038/srep21841)
   - A · article · open (PMC4766438) · folder `munch-2016`
   - For: E10, J3
@@ -1710,13 +1847,10 @@ Not searched yet: see the note at the top of this page.
   - B · article · open (PMC7609052) · folder `demir-2020`
   - For: J3, L4
   - Data and code: <https://datadryad.org/dataset/doi:10.5061/dryad.4j0zpc87z> (Dryad; the page was not opened)
-- [ ] **Gaudry 2012.** Gaudry Q et al. Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila. *Nature*, 2012. [doi:10.1038/nature11747](https://doi.org/10.1038/nature11747)
-  - B · article · open (PMC3590906) · folder `gaudry-2012`
-  - For: Q030, B4, A1
 - [ ] **Lazar 2023.** Lazar AA, Liu T, Yeh CH. The functional logic of odor information processing in the Drosophila antennal lobe. *PLoS computational biology*, 2023. [doi:10.1371/journal.pcbi.1011043](https://doi.org/10.1371/journal.pcbi.1011043)
   - B · article · open (PMC10156017) · folder `lazar-2023`
   - For: model, Q012
-- [ ] **Early olfactory system review 2026.** Authors not given by the tool. The Connectome and the Quest for the Functional Logic of the Drosophila Early Olfactory System. *arXiv* 2608.19290, 2026. [www.alphaxiv.org/abs/2608.19290](https://www.alphaxiv.org/abs/2608.19290)
+- [ ] **Early olfactory system review 2026.** Authors not given by the tool. The Connectome and the Quest for the Functional Logic of the Drosophila Early Olfactory System. *arXiv* 2608.19290, 2026. [arxiv.org/abs/2608.19290](https://arxiv.org/abs/2608.19290)
   - B · preprint · open (arXiv) · folder `early-olfactory-system-review-2026`
   - For: model, Q012
 - [ ] **Becher 2012.** Becher et al. Yeast, not fruit volatiles mediate Drosophila melanogaster attraction, oviposition and development. *Functional Ecology*, 2012. [doi:10.1111/j.1365-2435.2012.02006.x](https://doi.org/10.1111/j.1365-2435.2012.02006.x)
@@ -1845,12 +1979,6 @@ Not searched yet: see the note at the top of this page.
   - B · article · open (PMC6312304) · folder `soto-yeber-2018`
   - For: plan phase 12
 
-### The brain at rest and the start of walking
-
-- [ ] **Mann 2017.** Mann K, Gallen CL, Clandinin TR. Whole-Brain Calcium Imaging Reveals an Intrinsic Functional Network in Drosophila. *Curr Biol*, 2017. [doi:10.1016/j.cub.2017.06.076](https://doi.org/10.1016/j.cub.2017.06.076)
-  - B · article · open (PMC5967399) · folder `mann-2017`
-  - For: Q016, C4
-
 ### Action selection and states that outlast a stimulus
 
 - [ ] **Hoopfer 2015.** Hoopfer ED et al. P1 interneurons promote a persistent internal state that enhances inter-male aggression in Drosophila. *Elife*, 2015. [doi:10.7554/elife.11346](https://doi.org/10.7554/eLife.11346)
@@ -1868,10 +1996,6 @@ Not searched yet: see the note at the top of this page.
 
 ### Activation and silencing screens with quantified behaviour
 
-- [ ] **Robie 2017.** Robie AA et al. Mapping the Neural Substrates of Behavior. *Cell*, 2017. [doi:10.1016/j.cell.2017.06.032](https://doi.org/10.1016/j.cell.2017.06.032)
-  - A · article · unknown · folder `robie-2017`
-  - For: experiment library, L3, L4
-  - Data and code: see the next entry
 - [ ] **BABAM and Fly Bowl data.** Branson lab, Janelia. The Browsable Atlas of Behavior-Anatomy Maps (BABAM): user guide, code and data of the Fly Bowl thermogenetic activation screen. *Web page and repository*, year not given. [kristinbranson.github.io/BABAM](https://kristinbranson.github.io/BABAM)
   - A · dataset · open · folder `babam-and-fly-bowl-data`
   - For: experiment library
@@ -1952,10 +2076,6 @@ Not searched yet: see the note at the top of this page.
 - [ ] **Bennett 2021.** Bennett JEM, Philippides A, Nowotny T. Learning with reinforcement prediction errors in a model of the Drosophila mushroom body. *Nat Commun*, 2021. [doi:10.1038/s41467-021-22592-4](https://doi.org/10.1038/s41467-021-22592-4)
   - B · article · open (PMC8105414) · folder `bennett-2021`
   - For: D3, plan phase 9, experiment library
-- [ ] **Asis 2026.** Asis DF. Specific, cumulative and reversible odour learning in a whole-brain connectome model of Drosophila. *arXiv*, 2026. [doi:10.48550/arxiv.2611.09930](https://doi.org/10.48550/arXiv.2611.09930)
-  - B · preprint · open (arXiv) · folder `asis-2026`
-  - For: D3, plan phase 9, model
-  - Data and code: code https://github.com/AllMites/neuroplasticfly ; archive https://doi.org/10.5281/zenodo.23017031 (address from the arXiv page as summarised; not opened)
 - [ ] **Booker 1981.** Booker R, Quinn WG. Conditioning of leg position in normal and mutant Drosophila. *Proc Natl Acad Sci U S A*, 1981. [doi:10.1073/pnas.78.6.3940](https://doi.org/10.1073/pnas.78.6.3940)
   - B · article · open (PMC319689) · folder `booker-1981`
   - For: D3, plan phase 9, Q028
@@ -2068,6 +2188,8 @@ Things the searches looked for and could not reach, or that are remembered and c
 - [ ] Data from the **FlyPEZ take-off experiments** (Williamson 2018, von Reyn 2014, Dombrovski 2023). No repository was seen.
 - [ ] The **videos or behaviour-space data of Berman 2014**, the **Fly-vs-Fly dataset** (Eyjolfsdottir and colleagues, ECCV 2014, [doi:10.1007/978-3-319-10605-2_50](https://doi.org/10.1007/978-3-319-10605-2_50)), and the **Zenodo record of Geissmann 2019**.
 - [ ] Raw **feeding microstructure data** (flyPAD, Expresso, FLIC). No public repository was found for the original articles.
+- [ ] Data deposits for the **whole-brain recordings** of Schaffer 2023, Mann 2017, Turner 2021, Mann 2021 and Gauthey 2026 (section 2). None was seen.
+- [ ] The **archived raw output of the published model** (Shiu et al. 2024), for the Giant Fiber figure of the LC4 experiment (Q018). Its address was not seen.
 - [ ] Data deposits for Mendes 2013, Wosnitza 2013, Bidaye 2020, Yang 2024, Braun 2024, Pugliese 2026 and Karashchuk 2025 (all in section 5) were not looked for.
 
 **Older and classical sources, from memory**
@@ -2089,6 +2211,7 @@ Things the searches looked for and could not reach, or that are remembered and c
 - [ ] van Breugel F and Dickinson MH, "The visual control of landing and obstacle avoidance in the fruit fly Drosophila melanogaster", *Journal of Experimental Biology*, 2012.
 - [ ] Cruz TL, Pérez SM and Chiappe ME, "Motor context coordinates visually guided walking in Drosophila", 2021.
 - [ ] Mussells Pires P and others, "Converting an allocentric goal into an egocentric steering signal", *Nature*, 2024.
+- [ ] DOIs for three preprints found only through an index (An 2026, Higuchi 2022, Xi 2025) and for Lin 2022 (*Nature Reviews Physics*): their links in section 2 are index pages, not the papers.
 - [ ] Aminzare Z, Srivastava V and Holmes P, "Gait transitions in a phase oscillator model of an insect central pattern generator", about 2018.
 
 **Things that seem not to exist**
@@ -2100,6 +2223,7 @@ The searches found none of these, which is itself worth knowing. If you know of 
 - A compilation of measured electrical properties of fly neurons by cell type, or a survey of which cell types spike.
 - A brain-wide table of which cell types are joined by electrical synapses.
 - A measured conduction velocity for any adult axon other than the Giant Fiber, and a measured delay at a central synapse.
+- A brain-wide figure for firing in a resting fly (a mean rate per neuron, or spikes a second for the whole brain). The brain-wide recordings found are calcium imaging or field potentials.
 - A measured mass and leg segment lengths for an adult male, and a body model built from a male.
 - The mechanics (force, speed) of any leg muscle other than the jump muscle, and the adhesion force of the foot.
 - The latency of proboscis extension to sugar, and a wild-type pumping rate and volume per pump, as numbers.

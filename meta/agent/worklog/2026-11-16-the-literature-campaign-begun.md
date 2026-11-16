@@ -25,3 +25,13 @@ Searched `meta/agent/docs`, `meta/agent/questions`, the core's sources and exper
 - About 250 sources the searches found and left off their lists are named at the end of each file of notes.
 - No code changed, so `uv run check` was not run.
 - The index is not to be regenerated: the user ticks boxes in it. Later sources are added by hand.
+
+## Later the same day: the eighth topic
+
+The user had a separate session search the topic that was stopped here (whole-brain models, the resting brain, validation), on the same brief; it wrote `meta/research/review/whole-brain.md` (83 entries) and met no restriction. The user asked for it to be put into the index.
+
+- Parsed and checked with the rest: 791 entries, 744 DOIs, all resolving to the title and first author given.
+- The index was made again (no box had been ticked): **600 sources**, section 2 with 63 of its own (the other 20 were already listed under another section), seven of them added to "Start here", and its unfound items added to the last section. Three sources that had come in under two links were merged.
+- A line under "Tried" in Q014, Q015, Q016, Q018 and Q030 with that search's leads, marked as leads.
+- `literature-sources/README.md`, `backlog.md` and `references.md` no longer say the topic is missing.
+- `whole-brain.md` is the user's file and was not added to a commit; neither was the folder `Claude outputs/` that the other session left at the repository's root.

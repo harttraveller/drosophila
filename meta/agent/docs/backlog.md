@@ -145,9 +145,8 @@ Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are 
 - The user puts each source in a folder of its own under `meta/research/`: a dataset as it is, an article as a PDF and its transcription to Markdown by docling.
 - The measure of the review, in the user's words: a fly "as virtually indistinguishable from a real fly (to the extent modern tech and research allows) such that real connectomics research could be conducted with the tool, and interpretability inferences drawn from the simulated fly carry over to the real thing."
 
-**Step 1 done on 2026-11-16 for seven topics of eight.** 569 sources are in `meta/research/review/index.md`, every DOI checked; the searches' notes are in `literature-sources/` (its `README.md` says how they were made). Still to do:
+**Step 1 done on 2026-11-16.** 600 sources are in `meta/research/review/index.md`, every DOI checked; the searches' notes are in `literature-sources/` (its `README.md` says how they were made) and, for the topic of whole-brain models, in `meta/research/review/whole-brain.md`, which the user had a separate session write after the search here was stopped by the model's safety filter. Still to do:
 
-- **The eighth topic**: whole-brain models of the fly, the resting brain, and how such models are validated. Its search was stopped by the model's safety filter and is to be run in a new session, with the brief the others had.
 - **Datasets** that go with articles of sections 5 and 6 were not all looked for (the index's last section lists them).
 - Each search left out sources it had found and read the abstract of, to keep its list short: about 250 in all, named at the end of each file of notes. A second pass can take them.
 

@@ -23,6 +23,7 @@ Looming, image motion and the walking drive are all given as currents. Their res
 ## Tried
 
 - Nothing yet.
+- 2026-11-16, later: the topic of whole-brain models was searched in a separate session (`meta/research/review/whole-brain.md`, "Notes for the reviewer"). Leads from abstracts as that search read them, none yet read by the project: nothing was found on what a held current does to a driven population against Poisson drive. The abstracts of von Reyn 2014 and Ache 2019 describe the Giant Fiber's part in escape as the timing of a single spike, so the rates compared here (133 Hz and 274 Hz) may both be far from the fly whichever way it is driven.
 
 ## Next step
 

@@ -23,6 +23,7 @@ It is quoted in the fidelity record as agreement, and it is second-hand.
 
 - Nothing yet.
 - 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/4-sight.md`, "Notes for the reviewer"): the source of 130 Hz was not found in the fly literature. The abstract of von Reyn et al. 2014, read by the project on PubMed today, describes the Giant Fiber by the timing of its spike against parallel circuits and gives no rate; Ache 2019 is said to do the same. So a rate may have nothing in the animal to be compared with.
+- 2026-11-16, later: the topic of whole-brain models was searched in a separate session (`meta/research/review/whole-brain.md`, "Notes for the reviewer"). Leads from abstracts as that search read them, none yet read by the project: no article, repository page or search result states the figure. What remains is the authors' notebook and their archived raw output (the model's code is on the list; the archive's address was not seen).
 
 ## Next step
 

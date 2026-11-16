@@ -5,7 +5,7 @@ The first step of the literature campaign (`../backlog.md`, "Resolving the open 
 | File | Topic | Entries |
 |---|---|---|
 | `1-connectomes.md` | Connectomes, annotations and data resources | 84 |
-| (none) | Whole-brain models, the resting brain, and how such models are validated | not searched |
+| `meta/research/review/whole-brain.md` | Whole-brain models, the resting brain, and how such models are validated | 83 |
 | `3-neurons-and-synapses.md` | Biophysics, transmitters and receptors, modulation, timing | 91 |
 | `4-sight.md` | From the optics of the eye to visually guided behaviour | 118 |
 | `5-legs-and-body.md` | Legs, walking, the nerve cord's motor circuits, the body | 110 |
@@ -13,7 +13,7 @@ The first step of the literature campaign (`../backlog.md`, "Resolving the open 
 | `7-chemical-senses-and-touch.md` | Taste and feeding, smell, the antenna, touch, grooming | 102 |
 | `8-behaviour.md` | Behaviour left alone, states, learning, data to score against | 105 |
 
-**The second topic has no file.** Its search was stopped by the model's safety filter before it wrote anything, and the note that came with the stop said not to do that agent's work in the same session. It is to be run in a new session, with the same brief: `brief.md` in this folder holds the brief and that topic's task. Some of its sources came in through the other topics (Lappalainen 2024, Li 2026, Pugliese 2026, Minnick 2026, Guan 2026).
+**The second topic's file is not in this folder.** Its search here was stopped by the model's safety filter before it wrote anything, and the note that came with the stop said not to do that agent's work in the same session. The user ran it in a separate session on the same brief (`brief.md`), which wrote `meta/research/review/whole-brain.md`; that file is the user's and stays where it is. It was merged into the index the same day.
 
 ## What these files are and are not
 
@@ -23,8 +23,8 @@ The first step of the literature campaign (`../backlog.md`, "Resolving the open 
 
 ## What was checked afterwards
 
-- All 708 entries were parsed and every DOI (674 of them) was looked up at Crossref, or at DataCite for datasets and software. Each resolves, and to the title and first author its entry gives. Links without a DOI answered when fetched.
-- 569 distinct sources remain after merging the ones found under more than one topic. They are in `meta/research/review/index.md`, which is the list the user fetches from: one line a source, its link, its kind, whether a free text was seen, a priority and the tickets it bears on.
+- All 791 entries (708 from the seven files here, 83 from the second topic's) were parsed and every DOI (744 of them) was looked up at Crossref, or at DataCite for datasets and software. Each resolves, and to the title and first author its entry gives. Links without a DOI answered when fetched.
+- 600 distinct sources remain after merging the ones found under more than one topic or under two links. They are in `meta/research/review/index.md`, which is the list the user fetches from: one line a source, its link, its kind, whether a free text was seen, a priority and the tickets it bears on.
 - Read by the main session itself, on PubMed, 2026-11-16: the records of Berg et al. (the MaleCNS article) and of von Reyn et al. 2014. Both are now in `../references.md`.
 
 ## Leads that bear on open questions
