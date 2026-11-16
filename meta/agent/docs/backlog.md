@@ -130,7 +130,7 @@ The channel `taste_leg` has one `pheromone` element per leg. The cells are of se
 
 Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
 
-1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. It produces a list with what each is wanted for. It does not download them.
+1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. Among them, asked for by the user on 2026-11-15: the measured delays from sense to muscle, path by path, which are what should stand where the tick stands (Q030). It produces a list with what each is wanted for. It does not download them.
 2. **The user downloads them** into `meta/research/`.
 3. **The PDFs are converted to Markdown** with a tool such as docling with the granite model, so that fewer errors come in at transcription than with plain text extraction. (`pypdf` is in the dev dependencies and was used for the first four articles; its text loses equations and figure content.)
 4. **A detailed literature review**, recorded as the research directive says.

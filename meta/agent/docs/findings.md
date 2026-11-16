@@ -330,3 +330,13 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Why it matters:** it bears on plan phase 8, step 3. Whatever the motor neurons do, the `lift` group of a front leg has almost nothing to give at the back of a step, so a front leg of this body would drag or be pulled forward by the tibia alone. A first run of the brain with this body would show that and it would be the body's doing. It is a reason to give the legs the model's joints at the body before that run, or to read the run with this in mind.
 - **Open question:** Q028.
 - **Note, 2026-11-15, later.** The user chose to give the legs the model's joints, and it was done the same day: three hinges at the body and two at the femur, as the flybody model has them (`deviations.md`, section 8). A front foot 0.45 mm behind where it stands can now be lifted about half a millimetre, and every foot two millimetres or more elsewhere along a step. What is said above is of the body as it was.
+
+## 32. A shorter tick changes where the fly goes and when it leaps, not what the experiments conclude
+
+2026-11-15 (`fidelity.md`, section 22). Asked by the user: does the tick change results.
+
+- **Seen:** the five experiments run at a tick of 1 ms give the same verdict on all 22 expectations as at 20 ms. On the brain alone nothing changes, to the last digit. In a world, rates change by about a hundredth; the fly's heading and so where it ends up change by tens of per cent; the escape comes up to 30 ms sooner.
+- **Might mean:** the experiments so far are open loop where it matters: a stimulus is held and a rate is read over seconds. The tick is the delay round the loop through the body, and little in them goes round that loop but walking. A fly's path is sensitive to everything, so it shows the difference first. The tick has no reason from the fly (it was the prototype rig's), so neither number is the fly's.
+- **Why it matters:** results about rates and about whether a behaviour happens can be trusted across ticks; results about where, how far and how soon cannot, and those are what closed-loop work (the jointed body, steering, pursuit) will measure. A latency read at 20 ms is no finer than 20 ms.
+- **Open question:** Q030.
+

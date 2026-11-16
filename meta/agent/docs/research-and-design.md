@@ -355,7 +355,7 @@ When a signal has an anatomical counterpart (camera, tilt, touch), the port shou
 
 ### 8.4 Timing
 
-Use a fixed tick. The Strandbeest rig runs 20 ms of fly time per tick: read sensors, step the brain 200 times at 0.1 ms, send outputs.
+Use a fixed tick. The Strandbeest rig runs 20 ms of fly time per tick: read sensors, step the brain 200 times at 0.1 ms, send outputs. (That is where the project's 20 ms comes from. It is the rig's number and not the fly's: what should stand in its place is Q030, opened 2026-11-15.)
 
 Two modes are needed:
 
