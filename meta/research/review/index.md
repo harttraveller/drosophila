@@ -158,7 +158,7 @@ The ones the next pieces of work wait on. Each is in its section below with its 
   - For: Q023, A7, `deviations.md` section 4, `crates/drosophila-core/src/sim/eye.rs`, E1, model
   - Data and code: <https://doi.org/10.25378/janelia.29111339.v1> (next entry); code <https://github.com/reiserlab/eyemap_T4>
 - [ ] **Eye map micro-CT data.** Iyer N et al. uCT and confocal data for drosophila eyemap. *Janelia Research Campus (figshare)*, 2025. [doi:10.25378/janelia.29111339.v1](https://doi.org/10.25378/janelia.29111339.v1)
-  - A · dataset · open (CC BY 4.0, per the record) · folder `eye-map-micro-ct-data`
+  - A · dataset · open (CC BY 4.0, per the record) · folder `zhao-2025` (under its `data/`, where it was put on 2026-11-16)
   - For: Q023, A7
 - [ ] **Kind 2021.** Kind E et al. Synaptic targets of photoreceptors specialized to detect color and skylight polarization in Drosophila. *eLife* 10, 2021. [doi:10.7554/elife.71858](https://doi.org/10.7554/eLife.71858)
   - A · article · open (PMC8789284) · folder `kind-2021`
