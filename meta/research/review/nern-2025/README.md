@@ -15,6 +15,12 @@ Fetched: 2026-11-16
 
 ### Data
 
+#### Supplemental
+
+- The supplemental tables are included at data/supplemental-tables/
+- The supplemental Fig. 1 is included at data/supplemental-fig-1.pdf
+    - It does not make sense to run docling on as it is almost entirely comprised of images
+
 #### From the Google Cloud Storage bucket
 
 > For bulk downloads, the meshes of neurons, ROI boundaries and skeletons are provided as Google Cloud Storage buckets at gs://flyem-optic-lobe. In our shared code (see the Code availability section) we provide programmatic access to these files.
