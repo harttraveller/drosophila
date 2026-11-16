@@ -53,7 +53,7 @@ Zhao A et al. Eye structure shapes neuron function in Drosophila motion vision. 
 - A · article · from 1.1. The connectomes and their data releases
 - For: Q023, A7, `deviations.md` section 4, `crates/drosophila-core/src/sim/eye.rs`, E1, model
 
-#### [ ] Nern 2025
+#### [x] Nern 2025
 
 Nern A et al. Connectome-driven neural inventory of a complete visual system. *Nature* 641(8065):1225-1237, 2025.
 
