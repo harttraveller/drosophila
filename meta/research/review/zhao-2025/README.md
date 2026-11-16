@@ -1,5 +1,13 @@
 ## Sources
 
+### Paper
+
+- Link: https://www.nature.com/articles/s41586-025-09276-5
+
+### Repo
+
+- Link: https://github.com/reiserlab/eyemap_T4
+
 ### Data
 
 #### Data generated for this paper
