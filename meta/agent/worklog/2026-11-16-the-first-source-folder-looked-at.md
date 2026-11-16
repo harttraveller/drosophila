@@ -23,3 +23,7 @@ A transcription made with the `vlm` pipeline is good for reading and for numbers
 ## Not done
 
 No code changed; checks not run. The `.RData` and `.mat` files were not opened (they are untrusted data, and R's `load` is not a safe reader for them: a plain parser is wanted). Nothing in the README, `.gitignore` or the user's folders was changed.
+
+## Later the same day: the user's changes, looked at
+
+The user scoped the ignore rules to `meta/research/review/*/data/`, `*/repo/` and `*/paper/` (so nothing of a paper is tracked now, the transcription included), moved the notes on sources to a tracked `zhao-2025/README.md`, renamed the micro-CT folder to ASCII, added the `standard --no-ocr` command to the review README, and made the transcription again with it. Checked: a new file in `crates/drosophila-core/src/data/` is no longer ignored; the transcription is 628 lines with 14 images, no loop and none of the misreadings listed above; both commands in the README parse. Left to the user: the repository's commit (`99d2a43`) and the date fetched are not yet in the source's README, and the spreadsheet from the 2014 mushroom-body paper is still in `data/` described as part of this source.
