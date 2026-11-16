@@ -1,0 +1,54 @@
+## Sources
+
+Fetched: 2026-11-16
+
+### Paper
+
+- Link: https://doi.org/10.1038/s41586-025-08746-0
+- Directory: paper/
+
+### Repo
+
+
+### Data
+
+#### From the Google Cloud Storage bucket
+
+> For bulk downloads, the meshes of neurons, ROI boundaries and skeletons are provided as Google Cloud Storage buckets at gs://flyem-optic-lobe. In our shared code (see the Code availability section) we provide programmatic access to these files.
+
+<!-- NOTE: gsutil resulted in 'Python quit unexpectedly'
+The data was downloaded from google cloud storage with gsutil (`pipx install gsutil`):
+
+```sh title="./nern-2025/data/"
+gsutil -m cp -r "gs://flyem-optic-lobe/v1.1/cross-dataset-comparison" "gs://flyem-optic-lobe/v1.1/optic-lobe-v1.1-neuprint-tables" .
+```
+-->
+
+The data was downloaded from google cloud storage with gcloud, installed as:
+
+```sh
+brew update && brew install --cask gcloud-cli
+gcloud components update
+```
+
+Then downloaded with:
+
+```sg
+CLOUDSDK_AUTH_DISABLE_CREDENTIALS=True gcloud storage cp -r "gs://flyem-optic-lobe/v1.1/cross-dataset-comparison" "gs://flyem-optic-lobe/v1.1/optic-lobe-v1.1-neuprint-tables" .
+```
+
+#### Cell type explorer
+
+- Link: https://doi.org/10.5281/zenodo.10891950
+- Directory: data/reiserlab-male-drosophila-visual-system-connectome-f299a12
+
+> The Cell Type Explorer web resource is available at https://reiserlab.github.io/male-drosophila-visual-system-connectome/index.html and can also be downloaded as a zip file from Zenodo (https://doi.org/10.5281/zenodo.10891950)117.
+
+Downloaded from zenodo.
+
+#### LM-EM Transformation
+
+> The LM–EM transformation vectors from our EM sample to the JRC2018M template brain are available from Figshare (https://doi.org/10.6084/m9.figshare.24002001.v1)118. In that file, the ‘dfield’ transformation vectors map points from EM space to LM template space, and ‘invdfield’ vectors map points in the opposite direction.
+
+Not downloaded, 16 GB file, claude said wasn't needed.
+
