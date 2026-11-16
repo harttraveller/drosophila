@@ -9,8 +9,9 @@ Fetched: 2026-11-16
 
 ### Repo
 
-- Link: git@github.com:reiserlab/male-drosophila-visual-system-connectome-code.git
-- Directory: repo/
+- Link: https://github.com/reiserlab/male-drosophila-visual-system-connectome-code
+- Commit: dbafc73124b5c96e96429cdf2a89d067cae841bc (2025-06-17)
+- Directory: repo/male-drosophila-visual-system-connectome-code/
 
 ### Data
 
@@ -39,6 +40,18 @@ Then downloaded with:
 CLOUDSDK_AUTH_DISABLE_CREDENTIALS=True gcloud storage cp -r "gs://flyem-optic-lobe/v1.1/cross-dataset-comparison" "gs://flyem-optic-lobe/v1.1/optic-lobe-v1.1-neuprint-tables" .
 ```
 
+- Directory: data/cross-dataset-comparison/ (732 files, 10 MB)
+- Directory: data/optic-lobe-v1.1-neuprint-tables/ (63,129 files, 31.28 GB)
+
+gcloud did not bring the 14 files larger than about 40 MB (17.3 GB in all; macOS showed "could not verify" messages while it ran). Those were fetched on 2026-11-16 over https, from `https://storage.googleapis.com/flyem-optic-lobe/<path>`, and the size of every file in `optic-lobe-v1.1-neuprint-tables/` was then compared with the bucket's listing: all 63,129 are present and of the right size.
+
+Not fetched from the bucket (its listing: <https://storage.googleapis.com/flyem-optic-lobe/?delimiter=/>):
+
+- `v1.1/optic-lobe-v1.1-flat-connectome/` (3.47 GB, six feather files: the same connectome as flat tables)
+- `v1.1/neuprint-neo4j-database/` (41 GB: the same tables as a database)
+- `v1.1/segmentation/` (meshes and skeletons), `grayscale-clahe-jpeg/` (the image volume), `rois/`, the per-neuropil column and layer volumes, `v1.0/`
+- `transforms/MaleCNS_JRC2018M.h5` (16 GB: see "LM-EM Transformation" below)
+
 #### Cell type explorer
 
 - Link: https://doi.org/10.5281/zenodo.10891950
@@ -52,5 +65,4 @@ Downloaded from zenodo.
 
 > The LM–EM transformation vectors from our EM sample to the JRC2018M template brain are available from Figshare (https://doi.org/10.6084/m9.figshare.24002001.v1)118. In that file, the ‘dfield’ transformation vectors map points from EM space to LM template space, and ‘invdfield’ vectors map points in the opposite direction.
 
-Not downloaded, 16 GB file, claude said wasn't needed.
-
+Not downloaded, 16 GB file, claude said wasn't needed. The same file (the same number of bytes, 16,177,614,446) is in the bucket above at `transforms/MaleCNS_JRC2018M.h5`.
