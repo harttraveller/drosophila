@@ -2,7 +2,7 @@
 // flybody model, each in the frame of a part of the jointed body), put where
 // the core says each part is.
 //
-// The core says where a body's root and each of its 48 links are, and they
+// The core says where a body's root and each of its 66 links are, and they
 // are drawn there. For the body with jointed legs that is where the physics
 // has them. The reduced body has no legs: what the core gives for it is a
 // picture of its gait stand-in's stepping on the jointed body's legs. A body

@@ -46,7 +46,7 @@ fn selftest(app: AppHandle, report: String) {
         && report.contains("\"drew\":true")
         && report.contains("\"snapshot\":2,")
         && report.contains("\"figure\":true")
-        && report.contains("\"parts\":49,");
+        && report.contains("\"parts\":67,");
     app.exit(i32::from(!passed));
 }
 
@@ -71,7 +71,7 @@ setTimeout(async () => {
   try {
     const ask = async (command) => JSON.parse(await invoke("command", { request: JSON.stringify(command) }));
     const drawn = (await ask({ cmd: "figure" })).ok;
-    figure = drawn.figure.parts.length > 49 && drawn.stance.links.length === 48;
+    figure = drawn.figure.parts.length > 49 && drawn.stance.links.length === 66;
     const scenarios = (await ask({ cmd: "scenarios" })).ok;
     const opened = (await ask({ cmd: "open_session", path: scenarios[0].path, seed: 0, body: "jointed" })).ok;
     parts = opened.snapshot.sections.find((one) => one.name === "parts").count;

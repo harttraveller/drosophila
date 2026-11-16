@@ -59,7 +59,7 @@ const HASH_SECONDS: f64 = 1.0;
 /// The most snapshots made in a second of wall time.
 const SNAPSHOTS: f64 = 60.0;
 /// The most bytes of past snapshots that are kept; the oldest go first. At
-/// 14 kB a tick this is about six minutes of simulated time at a tick of
+/// 15 kB a tick this is about six minutes of simulated time at a tick of
 /// 20 ms, and 18 seconds at a tick of 1 ms.
 const KEPT_BYTES: usize = 256 << 20;
 

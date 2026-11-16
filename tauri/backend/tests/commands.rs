@@ -358,7 +358,7 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     let end = last["offset"].as_u64().unwrap()
         + 4 * last["count"].as_u64().unwrap() * last["width"].as_u64().unwrap();
     assert_eq!(first.len() as u64, end);
-    assert_eq!(section(&opened, &first, "sensed").len(), 3064);
+    assert_eq!(section(&opened, &first, "sensed").len(), 3100);
 
     // The same run made without the app: the same things done at the same
     // ticks.
@@ -657,8 +657,8 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
     let stance = JointedBody::stance();
     assert_eq!(drawn["stance"]["height"], stance.height);
     let links = drawn["stance"]["links"].as_array().unwrap();
-    assert_eq!(links.len(), 48);
-    assert_eq!(links[0]["name"], "LF.protract");
+    assert_eq!(links.len(), 66);
+    assert_eq!(links[0]["name"], "LF.coxa_abduct");
     let surfaces = drawn["figure"]["parts"].as_array().unwrap();
     assert!(surfaces.len() > 49);
     for surface in surfaces {
@@ -670,24 +670,24 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
     }
 
     // The reduced body has no parts. A snapshot has the picture the core
-    // gives of its gait stand-in on the jointed body's: 49 places, standing.
+    // gives of its gait stand-in on the jointed body's: 67 places, standing.
     let plain = ask(&backend, json!({"cmd": "open_session", "seed": 0}));
     assert_eq!(
         (plain["body"].clone(), plain["bodies"].clone()),
-        (json!("reduced"), json!([49]))
+        (json!("reduced"), json!([67]))
     );
     let standing = section(&plain, &backend.snapshot().unwrap(), "parts");
-    assert_eq!(standing.len(), 49 * 7);
+    assert_eq!(standing.len(), 67 * 7);
     assert_eq!(standing[0..4], [0.0, 0.0, stance.height as f32, 1.0]);
 
-    // The same simulation with the jointed body: its 49 parts, standing.
+    // The same simulation with the jointed body: its 67 parts, standing.
     let opened = ask(
         &backend,
         json!({"cmd": "open_session", "seed": 0, "body": "jointed", "run_for": {"seconds": 2.0}}),
     );
     assert_eq!(
         (opened["body"].clone(), opened["bodies"].clone()),
-        (json!("jointed"), json!([49]))
+        (json!("jointed"), json!([67]))
     );
     assert_eq!(opened["names"]["part_fields"].as_array().unwrap().len(), 7);
     let engineered = opened["engineered"].to_string();
@@ -696,7 +696,7 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
         "{engineered}"
     );
     let first = section(&opened, &backend.snapshot().unwrap(), "parts");
-    assert_eq!(first.len(), 49 * 7);
+    assert_eq!(first.len(), 67 * 7);
     assert_eq!(first[0..4], [0.0, 0.0, stance.height as f32, 1.0]);
     for (index, (_, at)) in stance.links.iter().enumerate() {
         let part = &first[(index + 1) * 7..(index + 2) * 7];
