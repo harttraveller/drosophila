@@ -9,6 +9,8 @@ Fetched: 2026-11-16
 
 ### Repo
 
+- Link: git@github.com:reiserlab/male-drosophila-visual-system-connectome-code.git
+- Directory: repo/
 
 ### Data
 
@@ -33,7 +35,7 @@ gcloud components update
 
 Then downloaded with:
 
-```sg
+```sh
 CLOUDSDK_AUTH_DISABLE_CREDENTIALS=True gcloud storage cp -r "gs://flyem-optic-lobe/v1.1/cross-dataset-comparison" "gs://flyem-optic-lobe/v1.1/optic-lobe-v1.1-neuprint-tables" .
 ```
 
