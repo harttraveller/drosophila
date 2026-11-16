@@ -223,3 +223,5 @@ The flybody model in MuJoCo (108 degrees of freedom): 77 to 98 microseconds a st
 A little more a step than the spike it came from (3.9), since the ground and the joints' stops are now taken at the end of the step. Beside the 29 ms a brain takes for the same 20 ms, the body is 2 to 7%.
 
 **The fly's jointed body** (`JointedBody`: 48 joints, 28 pads, 200 steps of 0.1 ms to a 20 ms tick, standing with its muscles a little driven): 11.0 microseconds a step, **2.2 ms for a 20 ms tick**, 8% of what the brain takes.
+
+**The same with the flybody model's eleven hinges to a leg** (2026-11-15; 66 joints, 28 pads, same command): 15.5 microseconds a step, **3.1 ms for a 20 ms tick**, about a tenth of what the brain takes. The test fly's rows are as they were (4.3 and 9.9 microseconds a step).
