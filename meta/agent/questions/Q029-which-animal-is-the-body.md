@@ -33,6 +33,7 @@ Leg lengths, segment masses and the weight the legs carry set what torque a musc
 ## Tried
 
 - 2026-11-15: searched the flybody repository's front page and documents for the sex; read the article's abstract. Neither says.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/5-legs-and-body.md`, "Notes for the reviewer"): this looks answered, and is to be confirmed on the articles before the ticket is closed. The flybody article's text, read through a summarising fetch, is said to give the body as an adult female (w1118 backcrossed to Canton-S, five to six days old), its part masses as weighed on 52 females and summing to 0.983 mg, and its joint limits as set by hand and refined by fitting, not measured. NeuroMechFly is also from a female. The MaleCNS preprint's methods are said to give the animal as a five-day-old male of a Canton S × w1118 cross of which only the dissected nervous system was imaged, so there are no images of its body (H3: no). David 2003 gives female to male length ratios of 1.15 to 1.16. No measured male mass or male leg segment lengths were found.
 
 ## Next step
 

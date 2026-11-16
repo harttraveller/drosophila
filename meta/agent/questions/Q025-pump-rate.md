@@ -25,6 +25,7 @@ Whether the fly "feeds" is scored by what it takes in. If the weak pump is the m
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): no abstract gives a wild-type pumping frequency or a volume per pump. Itskov 2014, Yapici 2016 and Sui 2026 are the ones to read; from memory, Manzo et al. 2012, already held, measures the frequency in its text.
 
 ## Next step
 

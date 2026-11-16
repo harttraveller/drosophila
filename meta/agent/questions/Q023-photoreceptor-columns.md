@@ -28,6 +28,7 @@ The aim is a fly whose vision starts where a fly's does. The feature path does t
 
 - 2026-11-14: counted the annotation table.
 - 2026-11-14: built the path and ran `crates/drosophila-core/experiments/seeing-by-photoreceptors.json`.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/4-sight.md`, "Notes for the reviewer"): step 1 looks answerable. Zhao 2025 mapped the viewing direction of every facet by micro-CT and matched ommatidia one to one to medulla columns in the female brain, with data and code deposited (whether as a table per ommatidium was not confirmed); Nern 2025 says the male optic lobe's hex coordinates correspond one for one to lenses and that the eye's equator was found; Hoeller 2026 analyses visual pathways in the male connectome itself. Step 2 probably cannot be done from this dataset: Nern 2025 says the lamina is not all in the volume and R1-R6 are undercounted, and no dataset with R1-R6 assigned to cartridges was found. For step 3, Lappalainen 2024 is a working graded model from photoreceptors to T4/T5 with code and weights.
 
 ## Next step
 

@@ -28,6 +28,7 @@ It is a motor output with no stimulus of its kind. Either the looming input reac
 ## Tried
 
 - 2026-11-14: seen in playback only.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/4-sight.md`, "Notes for the reviewer"): nothing was found that reports a fly putting its proboscis out to a looming object (a PubMed query for proboscis, looming and *Drosophila* together returned nothing).
 
 ## Next step
 

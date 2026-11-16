@@ -24,6 +24,7 @@ Everything in `fidelity.md`, section 16 that is compared with the article depend
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/1-connectomes.md`, "Notes for the reviewer"): the identifier table of Sapkal et al. 2024 (Supplementary Table 3: FlyWire, FANC and MANC IDs) is in the article's PubMed Central record as a spreadsheet, not opened; Stürner 2025's supplementary files match descending neurons across FAFB, FANC and MANC; Zung 2025 (a preprint) is said to key published descending neuron lines to connectome types.
 
 ## Next step
 

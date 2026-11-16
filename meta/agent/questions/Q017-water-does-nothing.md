@@ -25,6 +25,7 @@ Either the cells typed as water are not the ones, or the response needs a thirst
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): Lin 2014 says thirst turns water avoidance into water seeking, and Jourjine 2016 that four neurons sensing osmolality gate water intake. So water doing nothing may be a fly that is not thirsty (`limitations.md`, D2).
 
 ## Next step
 

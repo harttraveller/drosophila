@@ -311,6 +311,7 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Why it matters:** the escape "works" by the score and does very little in the world. The score counts leaving the ground; it does not ask how far or which way.
 - **How it was found:** by looking. The tables of sections 17 and 19 had been read as a 27 mm jump.
 - **Open questions:** Q008, Q027.
+- **Note, 2026-11-16.** "The reverse of the fly's" may be wrong. By the abstract of von Reyn et al. 2014 the Giant Fiber circuit has a higher activation threshold than the parallel take-off circuits, and its spike can override a take-off already under way to force the short one. So the slow path acting first is not by itself unlike the fly; the body ignoring the later jump is. See `limitations.md`, F6, which was rewritten.
 
 ## 30. Light on the inner photoreceptors goes nowhere
 

@@ -28,6 +28,7 @@ The body of plan phase 5 will report leg contact on every tick. As encoded now, 
 ## Tried
 
 - 2026-11-14: the short runs above. No controls.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/6-flight.md`, "Notes for the reviewer"): the Kuo preprint now has its authors, a DOI and a text in PubMed Central, so it can be read in full. Cheong 2024 describes an ascending circuit carrying the state of the wing motor.
 
 ## Next step
 

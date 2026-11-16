@@ -23,6 +23,7 @@ Tilt, wind and antennal touch are different signals to a fly. The body needs to 
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): Hampel 2020 reports that activating parts of Johnston's organ gives antennal grooming, and for some parts also backward walking or wing flapping; Yorozu 2009 reports that wind suppresses locomotion; Kamikouchi 2006 counts 477 ± 24 neurons in five zones, against 475 here. So `findings.md`, entry 5, may be less of an anomaly than it was recorded as. Özdil 2026 is a connectome-constrained model of antennal grooming with code and data.
 
 ## Next step
 

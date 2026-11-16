@@ -25,6 +25,7 @@ Silencing it is the decisive test of the "feeding stops walking" result: in the 
 ## Tried
 
 - 2026-11-14: searched the `synonyms`, `flywireType` and `hemibrainType` columns for "foxglove". Not there.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/1-connectomes.md`, "Notes for the reviewer"): the identifier table Sapkal et al. 2024 give (their Supplementary Table 3: FlyWire, FANC and MANC IDs) is in the article's PubMed Central record as a spreadsheet, not opened; the text is said to name Foxglove's driver line as SS40909; the supplementary files of Stürner 2025 list the descending neurons of FAFB, FANC and MANC, which may carry those IDs to MaleCNS.
 
 ## Next step
 

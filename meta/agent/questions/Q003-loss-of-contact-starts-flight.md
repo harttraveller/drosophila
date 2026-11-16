@@ -24,6 +24,7 @@ It is used as the reason a brain at rest in a void should not be silent, and it 
 
 - 2026-11-14: PubMed, "Drosophila tarsal contact flight" and a longer form. No results.
 - 2026-11-14: Consensus, one search on tarsal contact and flight. It returned the stopping half only.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/6-flight.md`, "Notes for the reviewer"): nothing was found that says losing ground contact starts flight in *Drosophila* (three PubMed queries, one Consensus search, one web search); only the stopping half came back, as before. From memory, the reflex was described for larger flies in the 1930s.
 
 ## Next step
 

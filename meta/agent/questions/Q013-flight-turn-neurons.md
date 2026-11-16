@@ -24,6 +24,7 @@ The decoder's sign may be wrong, and it is the only rotational control in flight
 ## Tried
 
 - 2026-11-14: abstract only.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/6-flight.md`, "Notes for the reviewer"): PubMed lists the preprint of Ros et al. with a PubMed Central number, so its text can be read for which neuron is which.
 
 ## Next step
 

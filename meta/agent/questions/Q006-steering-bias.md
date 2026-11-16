@@ -22,6 +22,7 @@ The turn decoder carries a slow baseline only to remove this bias. The baseline 
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/1-connectomes.md`, "Notes for the reviewer"): the MaleCNS authors' repository is said to hold a table comparing MaleCNS and FlyWire connection weights with the two sides as separate observations (`mcns_fw_edge_comp.feather`). A second brain-and-cord connectome is published (Bates 2026), which is another animal to look for the bias in.
 
 ## Next step
 

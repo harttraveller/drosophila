@@ -24,6 +24,7 @@ It decides what the default model can be used for, how fast the kernel runs, and
 ## Tried
 
 - See `saturation.md`, section 3.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/1-connectomes.md`, "Notes for the reviewer"): the weight per contact may not carry from one connectome to another. The MaleCNS article's methods are said to scale male connection weights by 0.581 to compare them with FlyWire, and Scheffer 2025 (a preprint) to report over 40% more synapses in volumes imaged as MaleCNS was than in serial sections. The search agent's arithmetic, not a source's: 0.275 mV × 0.581 is about 0.16 mV, below the 0.2 mV of `settled`. An arm at that weight is worth writing. Li 2026 (a preprint) fits a whole-brain model to recorded spontaneous activity and names a sparse set of inhibitory hub neurons as what holds the resting state. The topic of whole-brain models was not searched (`docs/literature-sources/README.md`).
 
 ## Next step
 

@@ -36,6 +36,7 @@ It is the connection between the nervous system and the body that phase 8 exists
 ## Tried
 
 - 2026-11-15: the types counted; the body built and tested with no brain. Nothing connected yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/5-legs-and-body.md`, "Notes for the reviewer"): there is more to draw on than this ticket supposes. Azevedo 2024 has a leg motor neuron atlas with muscle targets for the female cord (the table itself was not seen); Cheong 2026 is an account of the male cord's motor neurons; Özdil 2025 is a leg model with Hill-type muscles built from X-ray scans. The jump muscle is the only leg muscle found with measured mechanics (Eldred 2010, Zumstein 2004). Three groups have simulated leg motor circuits from a connectome: Pugliese 2026 (a three-neuron rhythm circuit, DNg100 its strongest driver), Guan 2026 (rhythm also appears in rewired networks; what is specific to the real wiring is the coordination of antagonist pools, which is a warning for the baseline run and a measure to adopt), and Minnick 2026 (an untuned spiking brain-and-cord connectome moving the legs of a body, with a rewired control). Bidaye 2026 gives matching experiments.
 
 ## Next step
 

@@ -23,6 +23,7 @@ Leg touch is one of the four pathways the plan relies on, and this effect has no
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): nothing was found that says touch on a leg turns the fly towards it. The nearest are Ramdya 2014 and Elabbady 2026.
 
 ## Next step
 

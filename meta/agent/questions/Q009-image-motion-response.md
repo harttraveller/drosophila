@@ -27,6 +27,7 @@ The turn is one of the four pathways the plan relies on. The rest may be artefac
 - 2026-11-14: whole-network activity of a walking fly in a world against a walking brain alone: 676 against 11.5 thousand spikes per second (`findings.md`, entry 28).
 - 2026-11-14: image motion at a tenth of its gain, as an arm: 114 thousand spikes per second, and the walking neurons back near the rate the drive alone gives (`fidelity.md`, section 19, last part). So the gain is the cause.
 - 2026-11-14: seen in playback of a walking fly: the landing command fires once a second, at ticks 6, 56, 106 and so on, on the ground (`fidelity.md`, section 21).
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/4-sight.md`, "Notes for the reviewer"): two results have the opposite sign to the model: walking flies slow down under visual motion (Creamer 2018), and driving the HS cells of both sides slows walking (Busch 2018). On the fly's own movement: it is cancelled in flight saccades and represented in walking (Kim 2015, Fujiwara 2016) and not suppressed during optomotor turns (Fenk 2021), so `limitations.md`, E4, may be partly the fly.
 
 ## Next step
 

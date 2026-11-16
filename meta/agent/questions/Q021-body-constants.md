@@ -32,6 +32,7 @@ The plan's physical checks compare the body with "the real range". If a quoted n
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/5-legs-and-body.md`, "Notes for the reviewer"): the abstract of Strauss and Heisenberg 1990 says step length increases with step frequency and swing duration increases with step period up to about 110 ms. Both are against what the gait stand-in assumes (`limitations.md`, G7).
 
 ## Next step
 

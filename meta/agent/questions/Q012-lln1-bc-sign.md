@@ -25,6 +25,7 @@ It is one of three changes `settled` needs to come back to rest, and it has no s
 ## Tried
 
 - 2026-11-14: abstracts of the two articles above.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/3-neurons-and-synapses.md`, "Notes for the reviewer"): Seki 2010 says the local neurons labelled by one driver, earlier reported as cholinergic, were mostly GABAergic. Yaksi 2010 and Huang 2010 say the excitatory local neurons excite projection neurons through electrical synapses, which the connectome does not hold, and also drive inhibitory local neurons. Schenk 2023 and Barth-Maron 2023 report antennal lobe local neurons that do not spike. Whether `lLN1_bc` is one of these populations was not found; Schlegel 2021 and Barth-Maron 2023 are where to look. Virtual Fly Brain's pages are said to disagree on its transmitter.
 
 ## Next step
 

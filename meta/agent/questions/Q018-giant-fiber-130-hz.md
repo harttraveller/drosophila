@@ -22,6 +22,7 @@ It is quoted in the fidelity record as agreement, and it is second-hand.
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/4-sight.md`, "Notes for the reviewer"): the source of 130 Hz was not found in the fly literature. The abstract of von Reyn et al. 2014, read by the project on PubMed today, describes the Giant Fiber by the timing of its spike against parallel circuits and gives no rate; Ache 2019 is said to do the same. So a rate may have nothing in the animal to be compared with.
 
 ## Next step
 

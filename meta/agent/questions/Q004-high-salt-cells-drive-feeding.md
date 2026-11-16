@@ -27,6 +27,7 @@ It decides what `taste_labellum.high_salt` should drive, and a search rewarded f
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): Jaeger 2018 and McDowell 2022 say the high-salt cells are glutamatergic Ppk23 cells carrying IR7c, that they drive avoidance, and that their effect depends on how much salt the fly has had. If so the label is probably right, and the model's result is about the sign given to glutamate at their targets (`limitations.md`, B5) and a state the model lacks (D2).
 
 ## Next step
 

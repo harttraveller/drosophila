@@ -25,6 +25,7 @@ Whether a fly keeps flying, and when it stops, are decisions of its nervous syst
 ## Tried
 
 - Nothing yet.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/6-flight.md`, "Notes for the reviewer"): the two "from memory" lines here look confirmed by abstracts: the power muscle fires at about 5 Hz against a wingbeat of about 200 Hz (Iyengar 2014), and power follows the common firing rate of the fibres (Gordon 2006). DNg02 is said to set wingbeat amplitude by a population code (Namiki 2022; Palmer 2022), and Erickson 2026 to name DNa10 for lift. On that, the 37 to 190 Hz the model gives the power motor neurons is 7 to 40 times a flight rate.
 
 ## Next step
 
