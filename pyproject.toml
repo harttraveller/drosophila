@@ -5,6 +5,7 @@ description = "Development environment for drosophila project."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "docling>=2.150.1",
     "drosophila",
     "pandas>=3.1.1",
     "polars>=2.1.0",
