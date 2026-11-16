@@ -39,63 +39,63 @@ The ones the next pieces of work wait on. Each is in its section below with its 
 
 **Sight, the first change to the model**
 
-- **Zhao 2025** ([link](https://doi.org/10.1038/s41586-025-09276-5)): where each facet of the eye looks, matched to the columns of the medulla (Q023). Its data deposit and code are wanted with it.
-- **Nern 2025** ([link](https://doi.org/10.1038/s41586-025-08746-0)): the male optic lobe: its column coordinates, and what of the lamina and the outer photoreceptors is missing from the volume.
-- **Hoeller 2026** ([link](https://doi.org/10.1016/j.cell.2026.08.014)): visual pathways traced in the male connectome itself, with a predicted receptive field for each cell type.
-- **Lappalainen 2024** ([link](https://doi.org/10.1038/s41586-024-07939-3)): a working model of the early visual system with graded neurons and constants fitted per cell type, with code and weights.
+- [ ] **Zhao 2025** ([link](https://doi.org/10.1038/s41586-025-09276-5)): where each facet of the eye looks, matched to the columns of the medulla (Q023). Its data deposit and code are wanted with it.
+- [ ] **Nern 2025** ([link](https://doi.org/10.1038/s41586-025-08746-0)): the male optic lobe: its column coordinates, and what of the lamina and the outer photoreceptors is missing from the volume.
+- [ ] **Hoeller 2026** ([link](https://doi.org/10.1016/j.cell.2026.08.014)): visual pathways traced in the male connectome itself, with a predicted receptive field for each cell type.
+- [ ] **Lappalainen 2024** ([link](https://doi.org/10.1038/s41586-024-07939-3)): a working model of the early visual system with graded neurons and constants fitted per cell type, with code and weights.
 
 **The model, its signs and its resting state**
 
-- **Berg 2026** ([link](https://doi.org/10.1016/j.cell.2026.08.015)): the article that describes the MaleCNS connectome. The project has never read it.
-- **2025malecns repository** ([link](https://github.com/flyconnectome/2025malecns)): the same authors' supplementary tables, as a current copy.
-- **Transmitter ground truth** ([link](https://github.com/funkelab/drosophila_neurotransmitters)): transmitters found by experiment, by cell type, matched to MaleCNS: for the 3,177 neurons with no prediction.
-- **Eckstein 2024** ([link](https://doi.org/10.1016/j.cell.2024.03.016)): the method every sign in the model rests on, and how often it is right.
-- **Liu 2022** ([link](https://doi.org/10.1016/j.cub.2021.11.056)): a measured connection strength set beside its synapse count.
-- **Scheffer 2025** ([link](https://doi.org/10.1101/2025.10.16.682869)): synapse counts differ between imaging methods, which bears on carrying one weight per contact from one connectome to another.
-- **Li 2026** ([link](https://doi.org/10.64898/2026.08.21.745055)): a whole-brain model fitted to recorded spontaneous activity (Q016, Q014).
-- **An 2026** ([link](https://consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop)): the published model run in "silent and spontaneously active network states": how a spontaneously active state of that very model was made (Q016).
-- **Pospisil 2024** ([link](https://doi.org/10.1038/s41586-024-07982-0)): a linear model of the whole brain learned from perturbations, with the connectome as a prior: a cheap predictor of which loops dominate (Q014).
-- **Beiran 2025** ([link](https://doi.org/10.1038/s41593-025-02080-4)): when a connectome constrains dynamics, and which neurons would have to be recorded to remove what it leaves open.
-- **Brunton 2026** ([link](https://doi.org/10.64898/2026.03.20.713233)): a worm's connectome made to walk a fly's body: what does and does not count as validation, and the controls that implies.
-- **Aimon 2023 data** ([link](https://doi.org/10.5061/dryad.3bk3j9kpb)): activity by brain region in resting, walking and forced-walking flies (963 MB).
-- **DANDI 000727** ([link](https://doi.org/10.48324/dandi.000727/0.240106.0043)): whole-brain imaging with each fly's walking, the largest open recording found (609.6 GB: say before fetching and it can be narrowed).
-- **Shiu model code** ([link](https://github.com/philshiu/Drosophila_brain_model)): the published model's own code and notebook, for the source of the Giant Fiber figure (Q018) and every constant.
-- **Seki 2010** ([link](https://doi.org/10.1152/jn.00249.2010)): which antennal lobe local neurons are GABAergic (Q012).
-- **Yaksi 2010** ([link](https://doi.org/10.1016/j.neuron.2010.08.041)): excitatory local neurons that act through electrical synapses (Q012).
+- [ ] **Berg 2026** ([link](https://doi.org/10.1016/j.cell.2026.08.015)): the article that describes the MaleCNS connectome. The project has never read it.
+- [ ] **2025malecns repository** ([link](https://github.com/flyconnectome/2025malecns)): the same authors' supplementary tables, as a current copy.
+- [ ] **Transmitter ground truth** ([link](https://github.com/funkelab/drosophila_neurotransmitters)): transmitters found by experiment, by cell type, matched to MaleCNS: for the 3,177 neurons with no prediction.
+- [ ] **Eckstein 2024** ([link](https://doi.org/10.1016/j.cell.2024.03.016)): the method every sign in the model rests on, and how often it is right.
+- [ ] **Liu 2022** ([link](https://doi.org/10.1016/j.cub.2021.11.056)): a measured connection strength set beside its synapse count.
+- [ ] **Scheffer 2025** ([link](https://doi.org/10.1101/2025.10.16.682869)): synapse counts differ between imaging methods, which bears on carrying one weight per contact from one connectome to another.
+- [ ] **Li 2026** ([link](https://doi.org/10.64898/2026.08.21.745055)): a whole-brain model fitted to recorded spontaneous activity (Q016, Q014).
+- [ ] **An 2026** ([link](https://consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop)): the published model run in "silent and spontaneously active network states": how a spontaneously active state of that very model was made (Q016).
+- [ ] **Pospisil 2024** ([link](https://doi.org/10.1038/s41586-024-07982-0)): a linear model of the whole brain learned from perturbations, with the connectome as a prior: a cheap predictor of which loops dominate (Q014).
+- [ ] **Beiran 2025** ([link](https://doi.org/10.1038/s41593-025-02080-4)): when a connectome constrains dynamics, and which neurons would have to be recorded to remove what it leaves open.
+- [ ] **Brunton 2026** ([link](https://doi.org/10.64898/2026.03.20.713233)): a worm's connectome made to walk a fly's body: what does and does not count as validation, and the controls that implies.
+- [ ] **Aimon 2023 data** ([link](https://doi.org/10.5061/dryad.3bk3j9kpb)): activity by brain region in resting, walking and forced-walking flies (963 MB).
+- [ ] **DANDI 000727** ([link](https://doi.org/10.48324/dandi.000727/0.240106.0043)): whole-brain imaging with each fly's walking, the largest open recording found (609.6 GB: say before fetching and it can be narrowed).
+- [ ] **Shiu model code** ([link](https://github.com/philshiu/Drosophila_brain_model)): the published model's own code and notebook, for the source of the Giant Fiber figure (Q018) and every constant.
+- [ ] **Seki 2010** ([link](https://doi.org/10.1152/jn.00249.2010)): which antennal lobe local neurons are GABAergic (Q012).
+- [ ] **Yaksi 2010** ([link](https://doi.org/10.1016/j.neuron.2010.08.041)): excitatory local neurons that act through electrical synapses (Q012).
 
 **The legs, before any motor neuron is connected**
 
-- **Azevedo 2024** ([link](https://doi.org/10.1038/s41586-024-07389-x)): a leg motor neuron atlas with muscle targets, in the female nerve cord (Q028). Its supplementary table is the thing wanted.
-- **Cheong 2026** ([link](https://doi.org/10.7554/eLife.96084)): the male nerve cord's motor neurons.
-- **Stürner 2025** ([link](https://doi.org/10.1038/s41586-025-08925-z)): descending neurons matched across three datasets, to carry published names to MaleCNS (Q001, Q019).
-- **Sapkal 2024, Supplementary Table 3** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)): the identifiers of the halting and walking neurons (Q001, Q019).
-- **Pugliese 2026** ([link](https://doi.org/10.1038/s41586-026-11195-y)): leg rhythm simulated from the nerve cord connectome.
-- **Guan 2026** ([link](https://arxiv.org/abs/2609.38665)): what in such a simulation is specific to the real wiring and what a rewired network also gives.
-- **Minnick 2026** ([link](https://arxiv.org/abs/2610.33881)): an untuned spiking connectome whose motor neurons move the legs of a body: the nearest work to this project that was found.
-- **Özdil 2025** ([link](https://arxiv.org/abs/2509.06426)): a leg model with muscles built from X-ray scans.
-- **Vaxenburg 2025** ([link](https://doi.org/10.1038/s41586-025-09029-4)): the full text of the body model's article: which animal the body is (Q029).
-- **Karashchuk 2025** ([link](https://doi.org/10.7554/eLife.99005)): the delays from sense to muscle that walking tolerates (Q030).
-- **Strauss 1990** ([link](https://doi.org/10.1007/BF00192575)): step length, step frequency and swing duration against walking speed, for the gait stand-in (Q021).
+- [ ] **Azevedo 2024** ([link](https://doi.org/10.1038/s41586-024-07389-x)): a leg motor neuron atlas with muscle targets, in the female nerve cord (Q028). Its supplementary table is the thing wanted.
+- [ ] **Cheong 2026** ([link](https://doi.org/10.7554/eLife.96084)): the male nerve cord's motor neurons.
+- [ ] **Stürner 2025** ([link](https://doi.org/10.1038/s41586-025-08925-z)): descending neurons matched across three datasets, to carry published names to MaleCNS (Q001, Q019).
+- [ ] **Sapkal 2024, Supplementary Table 3** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/)): the identifiers of the halting and walking neurons (Q001, Q019).
+- [ ] **Pugliese 2026** ([link](https://doi.org/10.1038/s41586-026-11195-y)): leg rhythm simulated from the nerve cord connectome.
+- [ ] **Guan 2026** ([link](https://arxiv.org/abs/2609.38665)): what in such a simulation is specific to the real wiring and what a rewired network also gives.
+- [ ] **Minnick 2026** ([link](https://arxiv.org/abs/2610.33881)): an untuned spiking connectome whose motor neurons move the legs of a body: the nearest work to this project that was found.
+- [ ] **Özdil 2025** ([link](https://arxiv.org/abs/2509.06426)): a leg model with muscles built from X-ray scans.
+- [ ] **Vaxenburg 2025** ([link](https://doi.org/10.1038/s41586-025-09029-4)): the full text of the body model's article: which animal the body is (Q029).
+- [ ] **Karashchuk 2025** ([link](https://doi.org/10.7554/eLife.99005)): the delays from sense to muscle that walking tolerates (Q030).
+- [ ] **Strauss 1990** ([link](https://doi.org/10.1007/BF00192575)): step length, step frequency and swing duration against walking speed, for the gait stand-in (Q021).
 
 **Escape and flight**
 
-- **von Reyn 2014** ([link](https://doi.org/10.1038/nn.3741)): the two take-off pathways and which acts first (finding 29, Q018).
-- **Peek 2018** ([link](http://knowledge.uchicago.edu/record/1415)): which descending neurons give a forward and which a backward take-off (Q008).
-- **Namiki 2022** ([link](https://doi.org/10.1016/j.cub.2022.01.008)): the descending neurons that set wingbeat amplitude (Q024).
-- **Iyengar 2014** ([link](https://doi.org/10.3109/01677063.2014.957827)): firing of the power muscles in flight (Q024).
-- **Kuo 2026** ([link](https://doi.org/10.64898/2026.09.14.751322)): leg contact and the end of flight (Q002).
+- [ ] **von Reyn 2014** ([link](https://doi.org/10.1038/nn.3741)): the two take-off pathways and which acts first (finding 29, Q018).
+- [ ] **Peek 2018** ([link](http://knowledge.uchicago.edu/record/1415)): which descending neurons give a forward and which a backward take-off (Q008).
+- [ ] **Namiki 2022** ([link](https://doi.org/10.1016/j.cub.2022.01.008)): the descending neurons that set wingbeat amplitude (Q024).
+- [ ] **Iyengar 2014** ([link](https://doi.org/10.3109/01677063.2014.957827)): firing of the power muscles in flight (Q024).
+- [ ] **Kuo 2026** ([link](https://doi.org/10.64898/2026.09.14.751322)): leg contact and the end of flight (Q002).
 
 **Taste and the antenna**
 
-- **Jaeger 2018** ([link](https://doi.org/10.7554/eLife.37167)): what the high-salt cells are and what they do (Q004).
-- **Lin 2014** ([link](https://doi.org/10.1038/nn.3827)): thirst and the response to water (Q017).
-- **Hampel 2020** ([link](https://doi.org/10.7554/eLife.59976)): what activating each part of Johnston's organ does (Q007).
+- [ ] **Jaeger 2018** ([link](https://doi.org/10.7554/eLife.37167)): what the high-salt cells are and what they do (Q004).
+- [ ] **Lin 2014** ([link](https://doi.org/10.1038/nn.3827)): thirst and the response to water (Q017).
+- [ ] **Hampel 2020** ([link](https://doi.org/10.7554/eLife.59976)): what activating each part of Johnston's organ does (Q007).
 
 **What a real fly does, to score against**
 
-- **McKenzie-Smith 2025** ([link](https://doi.org/10.1371/journal.pcbi.1012753)): 47 flies tracked for up to seven days each: a time budget for a fly left alone. The data deposit is the thing wanted.
-- **Robie 2017** ([link](https://doi.org/10.1016/j.cell.2017.06.032)): the large activation screen with automated behaviour scores.
-- **Dallmann 2026** ([link](https://doi.org/10.64898/2026.01.04.697356)): central brain neurons that start walking (limitation D1).
+- [ ] **McKenzie-Smith 2025** ([link](https://doi.org/10.1371/journal.pcbi.1012753)): 47 flies tracked for up to seven days each: a time budget for a fly left alone. The data deposit is the thing wanted.
+- [ ] **Robie 2017** ([link](https://doi.org/10.1016/j.cell.2017.06.032)): the large activation screen with automated behaviour scores.
+- [ ] **Dallmann 2026** ([link](https://doi.org/10.64898/2026.01.04.697356)): central brain neurons that start walking (limitation D1).
 
 ## 1. Connectomes, annotations and data resources
 
