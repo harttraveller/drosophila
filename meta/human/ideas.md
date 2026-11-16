@@ -38,3 +38,8 @@ Add `train` panel, `embody` tabs, which allow for training fly to reach objectiv
 Maybe create a vscode extension which plugs into and works well with the python package?
 
 Hell, maybe create a DSL for interacting with the brain data!
+
+
+## Larger goal
+
+An IDE and toolkit for neuro-programming and experimentation. Ideally we can make stepping through the moments of the flies brain like stepping through a program in VSCode. If it is high fidelity enough, it could become a really good interpretability/experimentation tool for connectonomics.
