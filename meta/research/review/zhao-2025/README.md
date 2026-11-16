@@ -20,7 +20,7 @@
 ##### µCT and confocal stacks
 
 - Link: https://doi.org/10.25378/janelia.29111339.v1
-- Directory: data/µCT-and-confocal-stacks-29111339/
+- Directory: data/uct-and-confocal-stacks-29111339/
 
 ##### Split-GAL4 line images (FlyLight)
 
