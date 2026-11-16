@@ -138,6 +138,13 @@ Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are 
 4. **A detailed literature review**, recorded as the research directive says.
 5. **Then the tickets**: hypotheses drawn from the review, each tested on the simulation and kept or dropped.
 
+**Begun 2026-11-16**, at the user's word, ahead of step 3 of plan phase 8 (which needs Q028, itself a literature question). Changes to the steps above, from the user:
+
+- The list of step 1 is `meta/research/review/index.md`. The agent fills it, by topic, with a link for each source and what it is wanted for.
+- It is to hold datasets and code as well as articles: repositories, Zenodo records and the like. The user fetches whatever is asked for ("the more the better").
+- The user puts each source in a folder of its own under `meta/research/`: a dataset as it is, an article as a PDF and its transcription to Markdown by docling.
+- The measure of the review, in the user's words: a fly "as virtually indistinguishable from a real fly (to the extent modern tech and research allows) such that real connectomics research could be conducted with the tool, and interpretability inferences drawn from the simulated fly carry over to the real thing."
+
 What must exist before step 5 is worth doing: a simulation general enough that testing a hypothesis is quick. That is the reason to move on with the plan first.
 
 ## The bench: what the first version leaves out
