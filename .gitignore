@@ -1,6 +1,8 @@
 .local
-data
-repo
+
+# literature review assets
+meta/research/review/*/data/
+meta/research/review/*/repo/
 
 # uv
 .python-version
