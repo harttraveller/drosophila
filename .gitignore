@@ -3,6 +3,7 @@
 # literature review assets
 meta/research/review/*/data/
 meta/research/review/*/repo/
+meta/research/review/*/paper/
 
 # uv
 .python-version
