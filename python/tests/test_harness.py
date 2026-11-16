@@ -13,8 +13,8 @@ from drosophila.literal import ConditionName
 
 def test_the_channel_list_is_the_published_vocabulary() -> None:
     channels = rs.channels()
-    assert rs.channels_version() == 3
-    assert len(channels) == 68
+    assert rs.channels_version() == 4
+    assert len(channels) == 71
     names = [channel[0] for channel in channels]
     assert len(set(names)) == len(names)
     by_name = {channel[0]: channel for channel in channels}
@@ -25,8 +25,8 @@ def test_the_channel_list_is_the_published_vocabulary() -> None:
     assert len(by_name["leg_muscle"][2]) == 36
 
     sensor_names, actuator_names = rs.channel_values()
-    assert (len(sensor_names), len(actuator_names)) == (3064, 96)
-    # Versions 2 and 3 added to the end, so nothing that was there has moved.
+    assert (len(sensor_names), len(actuator_names)) == (3100, 144)
+    # Versions 2, 3 and 4 added to the end, so nothing that was there has moved.
     assert (sensor_names[256], sensor_names[3063]) == (
         "ommatidium.left.01_01",
         "ommatidium.right.36_39",
@@ -37,6 +37,15 @@ def test_the_channel_list_is_the_published_vocabulary() -> None:
         "walk_sideways",
         "flight_yaw",
     ]
+    # Version 4: the hinges of a jointed leg that version 1 had no channel for.
+    assert (sensor_names[3064], sensor_names[3099]) == (
+        "leg_hinge_angle.LF.coxa_abduct",
+        "leg_hinge_velocity.RH.femur_twist",
+    )
+    assert (actuator_names[96], actuator_names[143]) == (
+        "leg_hinge_muscle.LF.coxa_abduct_pos",
+        "leg_hinge_muscle.RH.femur_twist_neg",
+    )
     assert sensor_names[:3] == [
         "eye_mean_luminance.left",
         "eye_mean_luminance.right",
@@ -45,11 +54,11 @@ def test_the_channel_list_is_the_published_vocabulary() -> None:
     assert actuator_names[:3] == ["walk_forward", "walk_turn", "walk_halt"]
 
     values = harness.sensors({"flow_yaw.right": 2.5, "airspeed": 1.0})
-    assert len(values) == 3064 and sum(values) == pytest.approx(3.5)
+    assert len(values) == 3100 and sum(values) == pytest.approx(3.5)
     assert values[sensor_names.index("flow_yaw.right")] == pytest.approx(2.5)
     with pytest.raises(KeyError, match="no sensor value 'flow_yaw'"):
         harness.sensors({"flow_yaw": 1.0})
-    assert harness.actuators([0.0] * 95 + [0.5])[actuator_names[-1]] == pytest.approx(0.5)
+    assert harness.actuators([0.0] * 143 + [0.5])[actuator_names[-1]] == pytest.approx(0.5)
 
 
 def test_there_are_ten_conditions_and_five_make_another_graph() -> None:

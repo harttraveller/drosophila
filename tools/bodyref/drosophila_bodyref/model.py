@@ -5,23 +5,26 @@ sizes, masses, inertias and joints from the flybody model of Vaxenburg et al. (2
 whose file is read here as data with MuJoCo, in its default, standing pose. Nothing of
 flybody's code is run. The repository must be cloned at `.local/reference/flybody`.
 
-What is taken as it is: every leg segment's mass, centre and inertia; where each leg
-joint is; the axes, ranges, springs and dampers of the hinges from the femur outwards;
-the place of each claw; the shapes that stand in for the body's underside.
+What is taken as it is: every leg segment's mass, centre and inertia; every one of a
+leg's eleven hinges, with where it is, its axis, range, spring and damper; the place of
+each claw; the shapes that stand in for the body's underside.
 
 What is changed, and why (the core's `sim/jointed.rs` and `deviations.md` say more):
 
 - Everything that is not a leg (thorax, head, abdomen, wings, mouthparts) is one rigid
   part, since this body is about legs.
-- The joint at the body has one axis, upright, where the fly's and flybody's have three.
-  The core's channels have one pair of muscle groups for it (protract, retract).
-- The femur turns on the coxa about one axis, flybody's `femur` hinge. Flybody's second
-  hinge there, `femur_twist`, is left out: the core's channels have one pair of muscle
-  groups for that joint (lift, depress).
-- The hinges are turned so that a positive angle is the movement the core's channels
-  name: at the femur, lifting; at the tibia, flexing.
+- Flybody puts three hinges on the coxa and two on the femur. The core's engine has one
+  hinge to a link, so each such joint is a chain of links at one place: the first ones
+  are only joints, with no mass, and the last carries the segment. The hinges are in
+  flybody's order, which is the order MuJoCo turns them in. That the chain puts every
+  part where MuJoCo does is checked here at poses drawn at random, each time this runs.
+- Two hinges are turned so that a positive angle is the movement the core's first
+  channels name: at the femur, lifting; at the tibia, flexing. The others keep flybody's
+  sign.
 - The joint between tibia and tarsus has no muscle in the core's channels. It is held by
   a spring as stiff as the servo flybody drives it with.
+- The four joints of the tarsus beyond it are four sprung hinges. Flybody drives them
+  together through a tendon; the core's channels have nothing for them.
 - No inertia is added to any joint (flybody adds 1e-6 g cm^2 to each).
 
     uv run body-model            # writes the file again
@@ -58,23 +61,29 @@ LEGS = {
     "RM": "T2_right",
     "RH": "T3_right",
 }
-# A leg's parts outwards, with the flybody hinge that the core's joint is made from.
-PARTS = (
-    ("protract", "coxa", "coxa"),
-    ("lift", "femur", "femur"),
-    ("flex", "tibia", "tibia"),
-    ("tarsus", "tarsus", "tarsus"),
-    ("tarsus2", "tarsus2", "tarsus2"),
-    ("tarsus3", "tarsus3", "tarsus3"),
-    ("tarsus4", "tarsus4", "tarsus4"),
-    ("tarsus5", "claw", "tarsus5"),
+# A leg's links outwards: the flybody hinge each is made from, which is its name, and the
+# flybody body it carries. A link that carries none is only a joint.
+PARTS: tuple[tuple[str, str | None], ...] = (
+    ("coxa_abduct", None),
+    ("coxa_twist", None),
+    ("coxa", "coxa"),
+    ("femur_twist", None),
+    ("femur", "femur"),
+    ("tibia", "tibia"),
+    ("tarsus", "tarsus"),
+    ("tarsus2", "tarsus2"),
+    ("tarsus3", "tarsus3"),
+    ("tarsus4", "tarsus4"),
+    ("tarsus5", "claw"),
 )
 # flybody is in centimetres and grams; the core in millimetres and milligrams.
 MM = 10.0
 MG = 1000.0
 INERTIA = MG * MM * MM
-# How far the joint at the body may swing either way, rad. Hand-set.
-SWING = 0.8
+# How many poses the chain of links is checked against MuJoCo at, and how near it must
+# come, mm. The file's numbers have twelve figures.
+POSES = 20
+NEAR = 1e-8
 
 
 def rounded(values: Array) -> list[Any]:
@@ -94,10 +103,12 @@ def frames(model: MjModel, data: MjData) -> tuple[list[int], Array, dict[int, tu
     """
     links: dict[int, tuple[str, Array]] = {}
     for leg, theirs in LEGS.items():
-        for name, part, hinge in PARTS:
+        for hinge, part in PARTS:
+            if part is None:
+                continue
             index = int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"{part}_{theirs}"))
             which = int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, f"{hinge}_{theirs}"))
-            links[index] = (f"{leg}.{name}", np.array(data.xanchor[which], dtype=float))
+            links[index] = (f"{leg}.{hinge}", np.array(data.xanchor[which], dtype=float))
     rest = [index for index in range(1, model.nbody) if index not in links]
     mass = float(sum(model.body_mass[index] for index in rest))
     centre: Array = np.asarray(
@@ -106,7 +117,8 @@ def frames(model: MjModel, data: MjData) -> tuple[list[int], Array, dict[int, tu
     return rest, centre, links
 
 
-def build(path: Path) -> Json:
+def build(path: Path) -> tuple[Json, float]:
+    """The body, and how far its links are at most from where MuJoCo puts the model's parts, mm."""
     model: MjModel = mujoco.MjModel.from_xml_path(str(path))
     data: MjData = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
@@ -137,13 +149,13 @@ def build(path: Path) -> Json:
 
     links: list[Json] = []
     pads: list[Json] = []
+    # For each link, the flybody hinge it is and whether its sign is turned.
+    made_from: list[tuple[int, float]] = []
     for leg, theirs in LEGS.items():
-        side = 1.0 if theirs.endswith("left") else -1.0
-        anchors = [data.xanchor[joint(f"{hinge}_{theirs}")] for _, _, hinge in PARTS]
+        anchors = [data.xanchor[joint(f"{hinge}_{theirs}")] for hinge, _ in PARTS]
         before = centre
-        for place, (name, part, hinge) in enumerate(PARTS):
-            index = body(f"{part}_{theirs}")
-            which = joint(f"{hinge}_{theirs}")
+        for place, (name, part) in enumerate(PARTS):
+            which = joint(f"{name}_{theirs}")
             anchor = anchors[place]
             axis = np.array(data.xaxis[which], dtype=float)
             low, high = (float(value) for value in model.jnt_range[which])
@@ -151,15 +163,12 @@ def build(path: Path) -> Json:
             damper = float(model.dof_damping[model.jnt_dofadr[which]]) * INERTIA
             rest_angle = float(model.qpos_spring[model.jnt_qposadr[which]])
             turn = 1.0
-            if name == "protract":
-                # One upright axis for the joint at the body; positive swings the leg forwards.
-                axis, low, high, rest_angle = np.array([0.0, 0.0, -side]), -SWING, SWING, 0.0
-            elif name == "lift":
+            if name == "femur":
                 # Positive raises the femur's far end.
                 turn = 1.0 if np.cross(axis, anchors[place + 1] - anchor)[2] > 0.0 else -1.0
-            elif name == "flex":
+            elif name == "tibia":
                 # Positive brings the tarsus towards the femur's near end.
-                tibia, femur = anchors[place + 1] - anchor, anchors[place - 1] - anchor
+                tibia, femur = anchors[place + 1] - anchor, anchors[place - 2] - anchor
                 turn = 1.0 if np.cross(axis, tibia) @ femur > 0.0 else -1.0
             elif name == "tarsus":
                 # No muscle group for this joint: a spring as stiff as flybody's servo for it.
@@ -173,7 +182,8 @@ def build(path: Path) -> Json:
                 spring += servo
             if turn < 0.0:
                 axis, low, high, rest_angle = -axis, -high, -low, -rest_angle
-            links.append({
+            made_from.append((which, turn))
+            link: Json = {
                 "name": f"{leg}.{name}",
                 "parent": 0 if place == 0 else len(links),
                 "joint": {
@@ -185,10 +195,18 @@ def build(path: Path) -> Json:
                     "damper": rounded(np.array(damper)),
                     "armature": 0.0,
                 },
-                "mass": rounded(np.array(model.body_mass[index] * MG)),
-                "centre": rounded((data.xipos[index] - anchor) * MM),
-                "inertia": rounded(inertia_of(index) * INERTIA),
-            })
+            }
+            if part is None:
+                # Only a joint: the segment is on the last hinge of its joint.
+                link |= {"mass": 0.0, "centre": [0.0, 0.0, 0.0], "inertia": [[0.0] * 3] * 3}
+            else:
+                index = body(f"{part}_{theirs}")
+                link |= {
+                    "mass": rounded(np.array(model.body_mass[index] * MG)),
+                    "centre": rounded((data.xipos[index] - anchor) * MM),
+                    "inertia": rounded(inertia_of(index) * INERTIA),
+                }
+            links.append(link)
             before = anchor
         # The foot: a small sphere at the claw's far end, where its collision shape ends.
         claw = body(f"claw_{theirs}")
@@ -224,18 +242,74 @@ def build(path: Path) -> Json:
             "radius": rounded(np.array(min(sizes) * MM)),
         })
 
-    return {
+    made: Json = {
         "name": "fly legs",
         "about": (
-            "A fly with jointed legs: eight parts to a leg, three of them driven. Sizes, masses, inertias and joints "
+            "A fly with jointed legs: eleven hinges to a leg, six of them driven. Sizes, masses, inertias and joints "
             "are those of the flybody model (Vaxenburg et al. 2025; Apache-2.0) in its standing pose, with everything "
-            "but the legs as one rigid part and one upright axis for the joint at the body. Written by "
-            "`uv run body-model`; never edit by hand. See bodies/NOTICE.md."
+            "but the legs as one rigid part. A joint of several hinges is a chain of links at one place, of which all "
+            "but the last are only joints, with no mass. Written by `uv run body-model`; never edit by hand. "
+            "See bodies/NOTICE.md."
         ),
         "root": {"mass": rounded(np.array(mass * MG)), "inertia": rounded(inertia * INERTIA)},
         "links": links,
         "pads": pads,
     }
+    return made, compare(made, model, centre, made_from)
+
+
+def turned(axis: Array, angle: float) -> Array:
+    """The rotation by an angle about a unit axis."""
+    cross = np.array([[0.0, -axis[2], axis[1]], [axis[2], 0.0, -axis[0]], [-axis[1], axis[0], 0.0]])
+    return np.eye(3) + np.sin(angle) * cross + (1.0 - np.cos(angle)) * (cross @ cross)
+
+
+def compare(made: Json, model: MjModel, centre: Array, made_from: list[tuple[int, float]]) -> float:
+    """How far the links, placed as the core's engine places them, are from where MuJoCo has them, mm.
+
+    At poses drawn at random within the hinges' ranges, each link that carries a segment must
+    have its centre of mass where MuJoCo puts that segment's, and each foot its claw's end.
+    This is what shows that a chain of hinges turns in the order MuJoCo turns a body's hinges.
+    Stops if they are not within `NEAR`.
+    """
+    links = made["links"]
+    carried = {
+        f"{leg}.{hinge}": f"{part}_{theirs}"
+        for leg, theirs in LEGS.items()
+        for hinge, part in PARTS
+        if part is not None
+    }
+    random = np.random.default_rng(0)
+    worst = 0.0
+    for _ in range(POSES):
+        angles = [random.uniform(*link["joint"]["range"]) for link in links]
+        posed: MjData = mujoco.MjData(model)
+        for (which, turn), angle in zip(made_from, angles, strict=True):
+            posed.qpos[model.jnt_qposadr[which]] = turn * angle
+        mujoco.mj_kinematics(model, posed)
+        mujoco.mj_comPos(model, posed)
+        # The core's placing: a link's axes are its parent's turned about its hinge.
+        placed: list[tuple[Array, Array]] = [(np.eye(3), np.zeros(3))]
+        for link, angle in zip(links, angles, strict=True):
+            axes, origin = placed[link["parent"]]
+            hinge = link["joint"]
+            placed.append((
+                axes @ turned(np.array(hinge["axis"]), angle),
+                origin + axes @ np.array(hinge["at"]),
+            ))
+        for number, link in enumerate(links):
+            if link["name"] not in carried:
+                continue
+            axes, origin = placed[number + 1]
+            ours = origin + axes @ np.array(link["centre"])
+            index = int(mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, carried[link["name"]]))
+            theirs = (np.array(posed.xipos[index]) - centre) * MM
+            worst = max(worst, float(np.linalg.norm(ours - theirs)))
+    if worst > NEAR:
+        raise SystemExit(
+            f"body-model: the links are up to {worst:.3g} mm from where MuJoCo puts the model's parts"
+        )
+    return worst
 
 
 def main() -> None:
@@ -248,7 +322,7 @@ def main() -> None:
     source = root / SOURCE
     if not source.is_file():
         raise SystemExit(f"body-model: {SOURCE} is not there: clone flybody into .local/reference/")
-    made = build(source)
+    made, worst = build(source)
     text = json.dumps(made, indent=1) + "\n"
     path = root / OUTPUT
     if args.check:
@@ -259,7 +333,10 @@ def main() -> None:
         return
     path.write_text(text)
     mass = made["root"]["mass"] + sum(link["mass"] for link in made["links"])
-    print(f"wrote {OUTPUT}: {len(made['links'])} joints, {len(made['pads'])} pads, {mass:.4f} mg")
+    print(
+        f"wrote {OUTPUT}: {len(made['links'])} joints, {len(made['pads'])} pads, {mass:.4f} mg; "
+        f"at {POSES} poses its parts are within {worst:.1g} mm of where MuJoCo puts them"
+    )
 
 
 if __name__ == "__main__":

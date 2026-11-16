@@ -303,6 +303,120 @@ fn pendulum(joint: Hinge) -> Engine {
     engine
 }
 
+/// A part on a joint that turns two ways: two hinges at one place, the first
+/// with a link of this mass and inertia about each axis, the second carrying
+/// the part.
+fn two_way(between: f64) -> Mechanism {
+    let hinge = |axis: [f64; 3]| Hinge {
+        at: [0.0; 3],
+        axis,
+        range: None,
+        spring: 0.0,
+        rest: 0.0,
+        damper: 0.0,
+        armature: 0.0,
+    };
+    let first = Link {
+        name: "first".to_owned(),
+        parent: 0,
+        joint: Hinge {
+            at: [0.2, 0.0, 0.0],
+            ..hinge([0.0, 0.0, 1.0])
+        },
+        mass: between,
+        centre: [0.0; 3],
+        inertia: scaled(between),
+    };
+    let arm = Link {
+        name: "arm".to_owned(),
+        parent: 1,
+        joint: hinge([0.0, 1.0, 0.0]),
+        mass: 0.01,
+        centre: [0.5, 0.1, -0.2],
+        inertia: scaled(0.001),
+    };
+    Mechanism {
+        name: "two-way".to_owned(),
+        about: String::new(),
+        root: Root {
+            mass: 1.0,
+            inertia: scaled(0.5),
+        },
+        links: vec![first, arm],
+        pads: Vec::new(),
+    }
+}
+
+#[test]
+fn a_joint_of_two_hinges_needs_no_part_between_them() {
+    // The jointed fly's joints of several hinges are hinges one after
+    // another at one place, and the links between them are only joints: no
+    // mass, no inertia. Thrown, tumbling and swinging freely, such a body
+    // keeps its energy as well as any other, and moves as the same body does
+    // with a part of next to no mass between the hinges.
+    let thrown = |mechanism: Mechanism, dt: f64| {
+        let mut engine = Engine::new(mechanism).unwrap();
+        // With no weight, so that the energy is all in the swinging.
+        engine.gravity = [0.0; 3];
+        engine
+            .place([0.0, 0.0, 100.0], [1.0, 0.0, 0.0, 0.0], &[0.3, -0.4])
+            .unwrap();
+        engine
+            .set_moving([2.0, -3.0, 1.0], [5.0, 0.0, 10.0], &[30.0, -20.0])
+            .unwrap();
+        let (kinetic, potential) = engine.energy();
+        let free = [Drive::default(); 2];
+        let mut worst = 0.0_f64;
+        for _ in 0..(0.1 / dt).round() as u64 {
+            engine.step(dt, &free);
+            let (k, p) = engine.energy();
+            worst = worst.max((k + p - kinetic - potential).abs());
+        }
+        assert!(engine.sound());
+        (worst / kinetic, engine.angles().to_vec(), engine.position())
+    };
+    let (coarse, angles, place) = thrown(two_way(0.0), 1e-4);
+    let (fine, _, _) = thrown(two_way(0.0), 5e-5);
+    // First order: half the step, half the error.
+    assert!((1.6..2.6).contains(&(coarse / fine)), "{coarse} {fine}");
+    // (Measured: 2.7 parts in ten thousand at a step of 0.1 ms, 1.3 at half.)
+    assert!(fine < 1e-3, "{fine}");
+    // Both hinges have swung from where they started (0.3 and -0.4), and to
+    // where they swing with a part of a billionth of a milligram between
+    // them.
+    assert!(
+        (angles[0] - 0.3).abs() > 1.0 && (angles[1] + 0.4).abs() > 0.2,
+        "{angles:?}"
+    );
+    let (_, light, light_place) = thrown(two_way(1e-9), 1e-4);
+    for joint in 0..2 {
+        assert!(
+            (angles[joint] - light[joint]).abs() < 1e-5,
+            "{angles:?} {light:?}"
+        );
+    }
+    for axis in 0..3 {
+        assert!((place[axis] - light_place[axis]).abs() < 1e-6);
+    }
+
+    // A link with no mass is a joint only if something hangs from it, and
+    // only if it has no inertia either.
+    let mut bare = two_way(0.0);
+    bare.links.pop();
+    assert!(
+        bare.check()
+            .unwrap_err()
+            .to_string()
+            .contains("only a joint")
+    );
+    let mut odd = two_way(0.0);
+    odd.links[0].inertia = scaled(0.001);
+    assert!(odd.check().is_err());
+    assert!(two_way(0.0).check().is_ok());
+    let again = Mechanism::from_json(&two_way(0.0).to_json()).unwrap();
+    assert_eq!(again, two_way(0.0));
+}
+
 #[test]
 fn a_joint_pushed_past_its_range_is_held_by_its_stop() {
     let hinge = Hinge {

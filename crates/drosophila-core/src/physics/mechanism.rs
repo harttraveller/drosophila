@@ -8,6 +8,11 @@
 //! Bodies are numbered: 0 is the root, and link `i` is body `i + 1`. A link's
 //! frame has its origin at its joint and, with the joint at zero, the same
 //! axes as its parent's frame.
+//!
+//! A joint that turns about more than one axis is made of hinges one after
+//! another at one place. The links between them are **only joints**: they
+//! have no mass and no rotational inertia, and the part that turns is the
+//! link at the end of them. Such a link must have a link hanging from it.
 
 use std::fmt;
 
@@ -124,8 +129,9 @@ impl Mechanism {
     }
 
     /// Whether it is something an engine can move: every part has mass and a
-    /// rotational inertia, every link hangs from a body before it, every axis
-    /// is a unit vector, every pad is on a body there is.
+    /// rotational inertia (or is only a joint, with a link hanging from it),
+    /// every link hangs from a body before it, every axis is a unit vector,
+    /// every pad is on a body there is.
     pub fn check(&self) -> Result<(), PhysicsError> {
         let wrong = |what: String| Err(PhysicsError(format!("{}: {what}", self.name)));
         let solid = |mass: f64, inertia: &M3| {
@@ -137,9 +143,14 @@ impl Mechanism {
             return wrong("the root needs a mass and a rotational inertia".to_owned());
         }
         for (index, link) in self.links.iter().enumerate() {
-            if !solid(link.mass, &link.inertia) {
+            // A link that is only a joint has neither mass nor inertia, and
+            // something hangs from it.
+            let only_a_joint = link.mass == 0.0
+                && link.inertia.iter().flatten().all(|&value| value == 0.0)
+                && self.links.iter().any(|other| other.parent == index + 1);
+            if !only_a_joint && !solid(link.mass, &link.inertia) {
                 return wrong(format!(
-                    "{} needs a mass and a rotational inertia",
+                    "{} needs a mass and a rotational inertia, or to be only a joint with a link hanging from it",
                     link.name
                 ));
             }

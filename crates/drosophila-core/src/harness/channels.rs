@@ -18,7 +18,7 @@
 //! there as well, for a body with joints.
 
 /// The version of the list. It goes up when channels are added.
-pub const VERSION: u32 = 3;
+pub const VERSION: u32 = 4;
 
 /// Which way a channel carries its signal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,6 +50,8 @@ pub struct Channel {
 const SIDES: [&str; 2] = ["left", "right"];
 const LEGS: [&str; 6] = ["LF", "LM", "LH", "RF", "RM", "RH"];
 const AXES: [&str; 3] = ["x", "y", "z"];
+/// The hinges of a leg added in version 4.
+const HINGES: [&str; 3] = ["coxa_abduct", "coxa_twist", "femur_twist"];
 
 /// The glomeruli of the antennal lobe that MaleCNS names receptor neurons for.
 pub const GLOMERULI: [&str; 53] = [
@@ -429,6 +431,47 @@ pub fn channels() -> Vec<Channel> {
             "relative radiance at one ommatidium",
             unit,
         ),
+        // Version 4. The hinges of a jointed leg that version 1 had no
+        // channel for: two more where the coxa meets the body, and the
+        // femur's turning about its own length. They are named as the
+        // flybody model names them, and a positive angle is that model's.
+        // `leg_joint_angle`, `leg_joint_velocity` and `leg_muscle` go on
+        // carrying the coxa's third hinge, the femur and the tibia.
+        sensor(
+            "leg_hinge_angle",
+            grid(&LEGS, &HINGES),
+            "rad",
+            (-turn, turn),
+        ),
+        sensor(
+            "leg_hinge_velocity",
+            grid(&LEGS, &HINGES),
+            "rad/s",
+            (-200.0, 200.0),
+        ),
+        // One pair of muscle groups for each hinge `leg_muscle` has none for.
+        // `_pos` turns the hinge its positive way and `_neg` turns it back.
+        // The pair of the coxa's third hinge is here too, under the hinge's
+        // own name: what that hinge does differs between the three pairs of
+        // legs, and only in the front legs is it protraction.
+        actuator(
+            "leg_hinge_muscle",
+            grid(
+                &LEGS,
+                &[
+                    "coxa_abduct_pos",
+                    "coxa_abduct_neg",
+                    "coxa_twist_pos",
+                    "coxa_twist_neg",
+                    "coxa_pos",
+                    "coxa_neg",
+                    "femur_twist_pos",
+                    "femur_twist_neg",
+                ],
+            ),
+            "drive to one muscle group of one leg",
+            unit,
+        ),
     ];
     list
 }
@@ -596,9 +639,6 @@ mod tests {
     #[test]
     fn the_third_version_is_pinned() {
         let layout = Layout::new();
-        assert_eq!(VERSION, 3);
-        assert_eq!(layout.channels().len(), 68);
-        assert_eq!((layout.sensor_count(), layout.actuator_count()), (3064, 96));
         let (index, channel) = layout.channel("ommatidium").unwrap();
         assert_eq!((index, channel.elements.len()), (67, 2808));
         assert_eq!(layout.slot("ommatidium", "left.01_01"), Some(256));
@@ -612,6 +652,47 @@ mod tests {
             layout.slot("ommatidium", "right.12_07")
         );
         assert_eq!(ommatidium(12, 7), "12_07");
+    }
+
+    /// Version 4 added three channels to the end, for the hinges of a jointed
+    /// leg the list had none for: 36 sensor values and 48 actuator values.
+    #[test]
+    fn the_fourth_version_is_pinned() {
+        let layout = Layout::new();
+        assert_eq!(VERSION, 4);
+        assert_eq!(layout.channels().len(), 71);
+        assert_eq!(
+            (layout.sensor_count(), layout.actuator_count()),
+            (3100, 144)
+        );
+        assert_eq!(layout.channel("leg_hinge_angle").unwrap().0, 68);
+        assert_eq!(layout.slot("leg_hinge_angle", "LF.coxa_abduct"), Some(3064));
+        assert_eq!(
+            layout.slot("leg_hinge_velocity", "LF.coxa_abduct"),
+            Some(3082)
+        );
+        assert_eq!(
+            layout.slot("leg_hinge_velocity", "RH.femur_twist"),
+            Some(3099)
+        );
+        let (index, channel) = layout.channel("leg_hinge_muscle").unwrap();
+        assert_eq!((index, channel.elements.len()), (70, 48));
+        assert_eq!(
+            layout.slot("leg_hinge_muscle", "LF.coxa_abduct_pos"),
+            Some(96)
+        );
+        assert_eq!(
+            layout.slot("leg_hinge_muscle", "RH.femur_twist_neg"),
+            Some(143)
+        );
+        assert_eq!(
+            layout.mirrored_slot("leg_hinge_muscle", "LM.coxa_twist_pos"),
+            layout.slot("leg_hinge_muscle", "RM.coxa_twist_pos")
+        );
+        assert_eq!(
+            layout.mirrored_slot("leg_hinge_angle", "LH.femur_twist"),
+            layout.slot("leg_hinge_angle", "RH.femur_twist")
+        );
     }
 
     #[test]

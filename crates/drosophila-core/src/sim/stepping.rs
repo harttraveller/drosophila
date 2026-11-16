@@ -23,12 +23,11 @@
 //!   speed.
 //! - **A foot that is up goes forward along the same line at an even rate**,
 //!   lifted by half a sine of [`LIFT`]. The lift is hand-set.
-//! - **The three joints of a leg that the jointed body drives are turned to
-//!   put the foot there**, within their ranges, and the joints of the tarsus
-//!   are left as they stand. Where the ranges do not let the foot reach, it
-//!   is drawn as near as they allow. In the model's standing pose the femur
-//!   of a front or middle leg is within 0.15 rad of the top of its range, so
-//!   a front foot is lifted less than is asked.
+//! - **The six hinges of a leg that the jointed body drives are turned to put
+//!   the foot there**, within their ranges, and the joints of the tarsus are
+//!   left as they stand. Six hinges can put a foot in one place in many
+//!   ways; the one drawn is the one a search from the standing pose comes to
+//!   by the smallest turns. It is nobody's motor output.
 //! - **No step is drawn longer than [`REACH`].** The stand-in sets one
 //!   stepping rate from how fast the body goes and not from how fast it
 //!   turns, so a slow body turning fast would need steps no leg can take;
@@ -44,9 +43,11 @@ use std::sync::OnceLock;
 
 use super::body::{State, TRIPOD};
 use super::eye::rotation;
-use super::jointed::FLY;
-use crate::physics::spatial::{ID3, M3, V3, add, cross, dot, mm, mv, rotation as turned, sub};
-use crate::physics::{JOINTS, LEGS, Mechanism, quaternion_of, sin_cos};
+use super::jointed::{DRIVEN, FLY, HINGES};
+use crate::physics::spatial::{
+    ID3, M3, V3, add, cross, dot, mm, mv, rotation as turned, solve6, sub,
+};
+use crate::physics::{LEGS, Mechanism, quaternion_of, sin_cos};
 
 /// How high a foot is lifted in the middle of its swing, mm. Hand-set, and
 /// part of the picture only.
@@ -57,9 +58,9 @@ pub const REACH: f64 = 1.2;
 /// One leg, as the picture needs it.
 #[derive(Debug)]
 struct Leg {
-    /// The links of its three driven joints, outwards.
-    links: [usize; 3],
-    /// The middle of its foot's pad in the frame of the third of them, with
+    /// The links of its driven hinges, outwards.
+    links: [usize; DRIVEN],
+    /// The middle of its foot's pad in the frame of the last of them, with
     /// the joints beyond at zero.
     foot: V3,
     /// Where the foot is in the root's frame with every joint at zero.
@@ -75,18 +76,6 @@ struct Legs {
     legs: [Leg; 6],
 }
 
-/// The solution of a system of three equations.
-fn solve(a: &M3, b: V3) -> V3 {
-    let column = |index: usize| [a[0][index], a[1][index], a[2][index]];
-    let (c0, c1, c2) = (column(0), column(1), column(2));
-    let det = dot(c0, cross(c1, c2));
-    [
-        dot(b, cross(c1, c2)) / det,
-        dot(c0, cross(b, c2)) / det,
-        dot(c0, cross(c1, b)) / det,
-    ]
-}
-
 impl Legs {
     fn new() -> Self {
         let mechanism = Mechanism::from_json(FLY).expect("the body in the crate is sound");
@@ -98,16 +87,16 @@ impl Legs {
         );
         let mut height = f64::NEG_INFINITY;
         let legs = std::array::from_fn(|leg| {
-            let links: [usize; 3] = std::array::from_fn(|joint| {
+            let links: [usize; DRIVEN] = std::array::from_fn(|joint| {
                 mechanism
-                    .link(&format!("{}.{}", LEGS[leg], JOINTS[joint]))
-                    .expect("every leg has its three driven joints")
+                    .link(&format!("{}.{}", LEGS[leg], HINGES[joint]))
+                    .expect("every leg has its driven hinges")
             });
             assert!(
                 mechanism.links[links[0]].parent == 0
-                    && mechanism.links[links[1]].parent == links[0] + 1
-                    && mechanism.links[links[2]].parent == links[1] + 1,
-                "a leg's driven joints follow one another from the body"
+                    && (1..DRIVEN)
+                        .all(|joint| mechanism.links[links[joint]].parent == links[joint - 1] + 1),
+                "a leg's driven hinges follow one another from the body"
             );
             let pad = mechanism
                 .pads
@@ -119,7 +108,7 @@ impl Legs {
             height = height.max(pad.radius - rest[2]);
             Leg {
                 links,
-                foot: sub(rest, placed[links[2] + 1].1),
+                foot: sub(rest, placed[links[DRIVEN - 1] + 1].1),
                 rest,
             }
         });
@@ -130,12 +119,12 @@ impl Legs {
         }
     }
 
-    /// Where a leg's foot is in the root's frame with its three driven
-    /// joints at these angles, and each joint's axis and place there.
-    fn foot(&self, leg: &Leg, angles: [f64; 3]) -> (V3, [V3; 3], [V3; 3]) {
+    /// Where a leg's foot is in the root's frame with its driven hinges at
+    /// these angles, and each hinge's axis and place there.
+    fn foot(&self, leg: &Leg, angles: [f64; DRIVEN]) -> (V3, [V3; DRIVEN], [V3; DRIVEN]) {
         let (mut axes, mut origin) = (ID3, [0.0; 3]);
-        let (mut about, mut at) = ([[0.0; 3]; 3], [[0.0; 3]; 3]);
-        for joint in 0..3 {
+        let (mut about, mut at) = ([[0.0; 3]; DRIVEN], [[0.0; 3]; DRIVEN]);
+        for joint in 0..DRIVEN {
             let hinge = &self.mechanism.links[leg.links[joint]].joint;
             origin = add(origin, mv(&axes, hinge.at));
             about[joint] = mv(&axes, hinge.axis);
@@ -145,15 +134,15 @@ impl Legs {
         (add(origin, mv(&axes, leg.foot)), about, at)
     }
 
-    /// The angles of a leg's three driven joints that put its foot at a
-    /// place in the root's frame, or as near to it as their ranges allow.
-    /// Found from the standing pose, so the same place always gives the same
-    /// angles.
-    fn reach(&self, leg: &Leg, target: V3) -> [f64; 3] {
-        /// What keeps a step finite where the joints cannot move the foot
-        /// the way that is asked.
+    /// The angles of a leg's driven hinges that put its foot at a place in
+    /// the root's frame, or as near to it as their ranges allow. Found from
+    /// the standing pose, so the same place always gives the same angles.
+    fn reach(&self, leg: &Leg, target: V3) -> [f64; DRIVEN] {
+        /// What keeps a step finite where the hinges cannot move the foot
+        /// the way that is asked, and picks the smallest turns among the
+        /// many that would.
         const DAMPING: f64 = 1.0e-4;
-        /// The most a joint is turned in one round, rad.
+        /// The most a hinge is turned in one round, rad.
         const MOST: f64 = 0.3;
         let range = |joint: usize| {
             self.mechanism.links[leg.links[joint]]
@@ -161,42 +150,42 @@ impl Legs {
                 .range
                 .unwrap_or([f64::NEG_INFINITY, f64::INFINITY])
         };
-        let mut angles = [0.0; 3];
-        for _ in 0..30 {
+        let mut angles = [0.0; DRIVEN];
+        for _ in 0..40 {
             let (foot, about, at) = self.foot(leg, angles);
             let short = sub(target, foot);
             if dot(short, short) < 1.0e-18 {
                 break;
             }
-            // How the foot moves as each joint turns.
-            let moves: [V3; 3] =
+            // How the foot moves as each hinge turns.
+            let moves: [V3; DRIVEN] =
                 std::array::from_fn(|joint| cross(about[joint], sub(foot, at[joint])));
-            // A joint at a stop that the step would push through is held, and
+            // A hinge at a stop that the step would push through is held, and
             // the step is found again with the others.
-            let mut free = [true; 3];
+            let mut free = [true; DRIVEN];
             let step = loop {
-                let mut a = [[0.0; 3]; 3];
-                let mut b = [0.0; 3];
-                for row in 0..3 {
+                let mut a = [[0.0; DRIVEN]; DRIVEN];
+                let mut b = [0.0; DRIVEN];
+                for row in 0..DRIVEN {
                     if !free[row] {
                         a[row][row] = 1.0;
                         continue;
                     }
                     b[row] = dot(moves[row], short);
-                    for column in 0..3 {
+                    for column in 0..DRIVEN {
                         if free[column] {
                             a[row][column] = dot(moves[row], moves[column]);
                         }
                     }
                     a[row][row] += DAMPING;
                 }
-                let mut step = solve(&a, b);
+                let mut step = solve6(&a, &b);
                 let largest = step.iter().fold(0.0_f64, |most, turn| most.max(turn.abs()));
                 if largest > MOST {
                     step = step.map(|turn| turn * MOST / largest);
                 }
                 let mut held = false;
-                for joint in 0..3 {
+                for joint in 0..DRIVEN {
                     let [low, high] = range(joint);
                     let next = angles[joint] + step[joint];
                     if free[joint]
@@ -211,7 +200,7 @@ impl Legs {
                     break step;
                 }
             };
-            for joint in 0..3 {
+            for joint in 0..DRIVEN {
                 let [low, high] = range(joint);
                 angles[joint] = (angles[joint] + step[joint]).clamp(low, high);
             }
@@ -262,7 +251,7 @@ pub(super) fn poses(state: &State, stepping: Option<(f64, f64)>, out: &mut Vec<[
             }
             let phase = (state.leg_phase + TRIPOD[index]).fract();
             let found = legs.reach(leg, add(leg.rest, footing(phase, duty, step)));
-            for joint in 0..3 {
+            for joint in 0..DRIVEN {
                 angles[leg.links[joint]] = found[joint];
             }
         }
@@ -295,7 +284,7 @@ mod tests {
     fn a_foot_that_is_down_is_where_the_step_puts_it() {
         let legs = legs();
         for (index, leg) in legs.legs.iter().enumerate() {
-            let (foot, _, _) = legs.foot(leg, [0.0; 3]);
+            let (foot, _, _) = legs.foot(leg, [0.0; DRIVEN]);
             assert!(sub(foot, leg.rest).iter().all(|part| part.abs() < 1e-12));
             // The whole of a step of the length the stand-in gives, straight
             // and to the side: the foot is on its line and on the ground.
@@ -335,18 +324,38 @@ mod tests {
                 }
             }
         }
-        // The middle and hind feet are lifted as asked. A front foot is not:
-        // its femur stands near the top of its range.
-        for leg in [1, 2, 4, 5] {
+        // Every foot is lifted as asked.
+        for leg in 0..6 {
             assert!(worst[leg] < 1e-6, "{}: {}", LEGS[leg], worst[leg]);
         }
-        for leg in [0, 3] {
-            assert!(
-                worst[leg] > 0.01 && worst[leg] < 0.04,
-                "{}: {}",
-                LEGS[leg],
-                worst[leg]
-            );
+    }
+
+    /// With the three hinges the body had at first (one upright axis at the
+    /// body, the femur, the tibia) a front foot behind where it stands could
+    /// be lifted by 0.03 mm at most (`findings.md`, entry 31). With the
+    /// flybody model's hinges every foot can be lifted well clear anywhere
+    /// along a step.
+    #[test]
+    fn every_foot_can_be_lifted_anywhere_along_its_step() {
+        let legs = legs();
+        for (index, leg) in legs.legs.iter().enumerate() {
+            let mut least = f64::INFINITY;
+            for along in [-0.45, 0.0, 0.45] {
+                // The most it can be lifted there, to a hundredth of a
+                // millimetre, by this search from the standing pose.
+                let (mut low, mut high) = (0.0, 2.0);
+                while high - low > 0.01 {
+                    let middle = 0.5 * (low + high);
+                    if short(legs, leg, [along, 0.0, middle]) < 1e-4 {
+                        low = middle;
+                    } else {
+                        high = middle;
+                    }
+                }
+                println!("{} at {along}: lifted {low:.2} mm", LEGS[index]);
+                least = least.min(low);
+            }
+            assert!(least > 0.3, "{}: {least}", LEGS[index]);
         }
     }
 

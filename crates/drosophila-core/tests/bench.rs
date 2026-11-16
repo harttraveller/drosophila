@@ -769,15 +769,15 @@ fn one_fly_can_be_simulated_again_as_a_film_and_a_run_can_be_watched() {
     assert_eq!(cut.changes.len(), 1);
     assert!(bench.film(&experiment, "nobody", 0).is_err());
     // The reduced body has no parts, and is filmed with the picture of its
-    // gait stand-in on the jointed body's: 49 places at every tick.
+    // gait stand-in on the jointed body's: 67 places at every tick.
     assert!(
         cut.frames
             .iter()
-            .all(|frame| frame.parts.len() == 1 && frame.parts[0].len() == 49)
+            .all(|frame| frame.parts.len() == 1 && frame.parts[0].len() == 67)
     );
 
     // A fly with jointed legs is filmed with where each of its parts is: the
-    // root and its 48 links at every tick. Nothing drives its muscles, so
+    // root and its 66 links at every tick. Nothing drives its muscles, so
     // its root sinks.
     std::fs::write(
         folder.path().join("limp.json"),
@@ -799,7 +799,7 @@ fn one_fly_can_be_simulated_again_as_a_film_and_a_run_can_be_watched() {
     assert!(
         film.frames
             .iter()
-            .all(|frame| frame.parts.len() == 1 && frame.parts[0].len() == 49)
+            .all(|frame| frame.parts.len() == 1 && frame.parts[0].len() == 67)
     );
     let height = |frame: usize| film.frames[frame].parts[0][0][2];
     assert!(

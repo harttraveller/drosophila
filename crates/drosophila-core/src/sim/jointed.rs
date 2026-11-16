@@ -7,16 +7,28 @@
 //! research on the motor system; the reduced body remains what a robot is
 //! driven through. Neither replaces the other.
 //!
-//! **The legs.** Eight parts to a leg, with the sizes, masses and joints of
-//! the flybody model (`bodies/fly-legs.json`, written by `uv run body-model`).
-//! Three joints of each leg are driven, each by a pair of the muscle groups
-//! the channel list names:
+//! **The legs.** A leg has the flybody model's eleven hinges, sizes and masses
+//! (`bodies/fly-legs.json`, written by `uv run body-model`): three hinges
+//! where the coxa meets the body, two where the femur meets the coxa, one at
+//! the tibia, one at the tarsus and four along it. The first six are driven,
+//! each by a pair of muscle groups of the channel list:
 //!
-//! | Joint | Positive drive | Negative drive | Read back as |
+//! | Hinge (the model's name) | Positive drive | Negative drive | Read back as |
 //! |---|---|---|---|
-//! | body to coxa, about an upright axis | `protract` | `retract` | `coxa` |
-//! | coxa to femur | `lift` | `depress` | `femur` |
-//! | femur to tibia | `flex` | `extend` | `tibia` |
+//! | `coxa_abduct` | `leg_hinge_muscle` `coxa_abduct_pos` | `coxa_abduct_neg` | `leg_hinge_angle` `coxa_abduct` |
+//! | `coxa_twist` | `leg_hinge_muscle` `coxa_twist_pos` | `coxa_twist_neg` | `leg_hinge_angle` `coxa_twist` |
+//! | `coxa` | `leg_hinge_muscle` `coxa_pos` | `coxa_neg` | `leg_joint_angle` `coxa` |
+//! | `femur_twist` | `leg_hinge_muscle` `femur_twist_pos` | `femur_twist_neg` | `leg_hinge_angle` `femur_twist` |
+//! | `femur` | `leg_muscle` `lift` | `depress` | `leg_joint_angle` `femur` |
+//! | `tibia` | `leg_muscle` `flex` | `extend` | `leg_joint_angle` `tibia` |
+//!
+//! A positive angle is the model's, but at the femur and the tibia, which
+//! are turned so that positive is the movement the first channels name
+//! (lifting, flexing). What a hinge of the coxa does to the foot differs
+//! between the three pairs of legs: in the front legs `coxa` swings the foot
+//! forwards and up, in the middle legs it is `coxa_twist` that swings it
+//! forwards. So those hinges have no movement's name, and `leg_muscle`'s
+//! `protract` and `retract` are not read by this body.
 //!
 //! The five joints of the tarsus are sprung and not driven.
 //!
@@ -27,12 +39,13 @@
 //!   moves its way. This is the plainest reduction of what a muscle does
 //!   ([`Muscles`]). It has no stiffness of its own: nothing here holds a
 //!   posture. With every motor neuron silent the joints give until something
-//!   stops them, and the body settles a third of a millimetre lower, on the
-//!   stops at the ends of its leg joints' ranges and on the tip of its
-//!   abdomen.
-//! - **The joint at the body has one axis** where a fly's has three.
-//! - **The femur turns on the coxa about one axis**: the flybody model's second hinge
-//!   there (`femur_twist`) is left out.
+//!   stops them, and the body settles on the stops at the ends of its leg
+//!   joints' ranges and on its underside.
+//! - **Each hinge has a pair of muscle groups of its own.** A fly's muscles
+//!   pull across a joint, not about one axis of a model of it.
+//! - **A joint of several hinges is hinges one after another**, as the
+//!   flybody model has it: three for the joint at the body, which in the fly
+//!   is one joint that turns three ways.
 //! - **Everything that is not a leg is one rigid part.** The proboscis, the
 //!   wings' postures, the reserves and what else the reduced body keeps are
 //!   kept here by the same code.
@@ -52,13 +65,77 @@ pub(super) const FLY: &str = include_str!("../../bodies/fly-legs.json");
 pub const PHYSICS_STEP: f64 = 1.0e-4;
 
 const LEGS: [&str; 6] = ["LF", "LM", "LH", "RF", "RM", "RH"];
-/// The driven joints of a leg, outwards, with the muscle group that turns
-/// each its positive way and the one that turns it back, and the name its
-/// angle is read back under.
-const JOINTS: [(&str, &str, &str, &str); 3] = [
-    ("protract", "protract", "retract", "coxa"),
-    ("lift", "lift", "depress", "femur"),
-    ("flex", "flex", "extend", "tibia"),
+/// A driven hinge of a leg: its link's name; the channel and the elements of
+/// the muscle group that turns it its positive way and of the one that turns
+/// it back; and the channels and the element its angle and speed are read
+/// back under.
+struct Driven {
+    hinge: &'static str,
+    muscle: (&'static str, &'static str, &'static str),
+    sense: (&'static str, &'static str, &'static str),
+}
+
+const fn hinge(
+    hinge: &'static str,
+    muscle: (&'static str, &'static str, &'static str),
+    sense: (&'static str, &'static str, &'static str),
+) -> Driven {
+    Driven {
+        hinge,
+        muscle,
+        sense,
+    }
+}
+
+const MORE: (&str, &str) = ("leg_hinge_angle", "leg_hinge_velocity");
+const FIRST: (&str, &str) = ("leg_joint_angle", "leg_joint_velocity");
+
+/// The driven hinges of a leg, outwards.
+const JOINTS: [Driven; DRIVEN] = [
+    hinge(
+        "coxa_abduct",
+        ("leg_hinge_muscle", "coxa_abduct_pos", "coxa_abduct_neg"),
+        (MORE.0, MORE.1, "coxa_abduct"),
+    ),
+    hinge(
+        "coxa_twist",
+        ("leg_hinge_muscle", "coxa_twist_pos", "coxa_twist_neg"),
+        (MORE.0, MORE.1, "coxa_twist"),
+    ),
+    hinge(
+        "coxa",
+        ("leg_hinge_muscle", "coxa_pos", "coxa_neg"),
+        (FIRST.0, FIRST.1, "coxa"),
+    ),
+    hinge(
+        "femur_twist",
+        ("leg_hinge_muscle", "femur_twist_pos", "femur_twist_neg"),
+        (MORE.0, MORE.1, "femur_twist"),
+    ),
+    hinge(
+        "femur",
+        ("leg_muscle", "lift", "depress"),
+        (FIRST.0, FIRST.1, "femur"),
+    ),
+    hinge(
+        "tibia",
+        ("leg_muscle", "flex", "extend"),
+        (FIRST.0, FIRST.1, "tibia"),
+    ),
+];
+
+/// How many hinges of a leg are driven.
+pub const DRIVEN: usize = 6;
+
+/// The names of a leg's driven hinges, outwards: with a leg's name and a
+/// full stop before it, each is a link of the body's description.
+pub const HINGES: [&str; DRIVEN] = [
+    JOINTS[0].hinge,
+    JOINTS[1].hinge,
+    JOINTS[2].hinge,
+    JOINTS[3].hinge,
+    JOINTS[4].hinge,
+    JOINTS[5].hinge,
 ];
 
 /// What a muscle group does with its drive. A stand-in: see the module's
@@ -88,9 +165,9 @@ impl Default for Muscles {
 struct Slots {
     /// For each leg and driven joint: the muscle group that turns it its
     /// positive way and the one that turns it back.
-    muscle: [[(usize, usize); 3]; 6],
-    angle: [[usize; 3]; 6],
-    speed: [[usize; 3]; 6],
+    muscle: [[(usize, usize); DRIVEN]; 6],
+    angle: [[usize; DRIVEN]; 6],
+    speed: [[usize; DRIVEN]; 6],
     phase: [usize; 6],
 }
 
@@ -103,7 +180,7 @@ pub struct JointedBody {
     engine: Engine,
     pub muscles: Muscles,
     /// For each leg and driven joint, its link.
-    driven: [[usize; 3]; 6],
+    driven: [[usize; DRIVEN]; 6],
     /// How high the root's centre is above the floor when the fly stands in
     /// the pose it is made in.
     standing: f64,
@@ -151,7 +228,7 @@ impl JointedBody {
         ),
         (
             "jointed legs",
-            "with one axis at the body and no muscle at the tarsus",
+            "with a pair of muscle groups to each hinge and no muscle at the tarsus",
         ),
     ];
     /// Of the reduced body's parts, the ones that act on this body.
@@ -168,8 +245,8 @@ impl JointedBody {
         let mechanism = Mechanism::from_json(FLY).expect("the body in the crate is sound");
         let link = |leg: usize, joint: usize| {
             mechanism
-                .link(&format!("{}.{}", LEGS[leg], JOINTS[joint].0))
-                .expect("every leg has its three driven joints")
+                .link(&format!("{}.{}", LEGS[leg], JOINTS[joint].hinge))
+                .expect("every leg has its driven hinges")
         };
         let driven = std::array::from_fn(|leg| std::array::from_fn(|joint| link(leg, joint)));
         let slot = |channel: &str, element: String| {
@@ -180,27 +257,23 @@ impl JointedBody {
         let slots = Slots {
             muscle: std::array::from_fn(|leg| {
                 std::array::from_fn(|joint| {
-                    let (_, with, against, _) = JOINTS[joint];
+                    let (channel, with, against) = JOINTS[joint].muscle;
                     (
-                        slot("leg_muscle", format!("{}.{with}", LEGS[leg])),
-                        slot("leg_muscle", format!("{}.{against}", LEGS[leg])),
+                        slot(channel, format!("{}.{with}", LEGS[leg])),
+                        slot(channel, format!("{}.{against}", LEGS[leg])),
                     )
                 })
             }),
             angle: std::array::from_fn(|leg| {
                 std::array::from_fn(|joint| {
-                    slot(
-                        "leg_joint_angle",
-                        format!("{}.{}", LEGS[leg], JOINTS[joint].3),
-                    )
+                    let (channel, _, element) = JOINTS[joint].sense;
+                    slot(channel, format!("{}.{element}", LEGS[leg]))
                 })
             }),
             speed: std::array::from_fn(|leg| {
                 std::array::from_fn(|joint| {
-                    slot(
-                        "leg_joint_velocity",
-                        format!("{}.{}", LEGS[leg], JOINTS[joint].3),
-                    )
+                    let (_, channel, element) = JOINTS[joint].sense;
+                    slot(channel, format!("{}.{element}", LEGS[leg]))
                 })
             }),
             phase: std::array::from_fn(|leg| slot("leg_phase", LEGS[leg].to_owned())),
@@ -357,7 +430,7 @@ impl Body for JointedBody {
             top_speed,
         } = self.muscles;
         for leg in 0..6 {
-            for joint in 0..3 {
+            for joint in 0..DRIVEN {
                 let (with, against) = self.slots.muscle[leg][joint];
                 let with = actuators[with].clamp(0.0, 1.0);
                 let against = actuators[against].clamp(0.0, 1.0);
@@ -396,7 +469,7 @@ impl Body for JointedBody {
         for leg in 0..6 {
             // This body has no stepping cycle of its own to report.
             sensors[self.slots.phase[leg]] = 0.0;
-            for joint in 0..3 {
+            for joint in 0..DRIVEN {
                 let link = self.driven[leg][joint];
                 sensors[self.slots.angle[leg][joint]] = angles[link];
                 sensors[self.slots.speed[leg][joint]] = speeds[link];
@@ -442,7 +515,7 @@ impl Body for JointedBody {
     fn engineered(&self) -> Vec<String> {
         let mut out = vec![
             "stand-in: muscles, each group a torque in proportion to its drive that falls off with speed".to_owned(),
-            "stand-in: jointed legs with one axis at the body and no muscle at the tarsus".to_owned(),
+            "stand-in: jointed legs with a pair of muscle groups to each hinge and no muscle at the tarsus".to_owned(),
             "this body does not carry out the walking commands, a jump, a take-off, a landing or flight".to_owned(),
         ];
         // Of the reduced body's parts, the reserve and the urge it may report

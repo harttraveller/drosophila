@@ -11,14 +11,24 @@ use drosophila_core::sim::body::{Body, Flat};
 use drosophila_core::sim::{BodyKind, Clock, Figure, FlyBody, JointedBody, ReducedBody, Scenario};
 
 const LEGS: [&str; 6] = ["LF", "LM", "LH", "RF", "RM", "RH"];
-/// A muscle group, the joint whose angle it changes, and which way.
-const GROUPS: [(&str, &str, f64); 6] = [
-    ("protract", "coxa", 1.0),
-    ("retract", "coxa", -1.0),
-    ("lift", "femur", 1.0),
-    ("depress", "femur", -1.0),
-    ("flex", "tibia", 1.0),
-    ("extend", "tibia", -1.0),
+/// A muscle group (its channel and its name), the hinge whose angle it
+/// changes (the channel that is read back on, and its name), and which way.
+type Group = (&'static str, &'static str, &'static str, &'static str, f64);
+const MORE: (&str, &str) = ("leg_hinge_muscle", "leg_hinge_angle");
+const FIRST: (&str, &str) = ("leg_muscle", "leg_joint_angle");
+const GROUPS: [Group; 12] = [
+    (MORE.0, "coxa_abduct_pos", MORE.1, "coxa_abduct", 1.0),
+    (MORE.0, "coxa_abduct_neg", MORE.1, "coxa_abduct", -1.0),
+    (MORE.0, "coxa_twist_pos", MORE.1, "coxa_twist", 1.0),
+    (MORE.0, "coxa_twist_neg", MORE.1, "coxa_twist", -1.0),
+    (MORE.0, "coxa_pos", FIRST.1, "coxa", 1.0),
+    (MORE.0, "coxa_neg", FIRST.1, "coxa", -1.0),
+    (MORE.0, "femur_twist_pos", MORE.1, "femur_twist", 1.0),
+    (MORE.0, "femur_twist_neg", MORE.1, "femur_twist", -1.0),
+    (FIRST.0, "lift", FIRST.1, "femur", 1.0),
+    (FIRST.0, "depress", FIRST.1, "femur", -1.0),
+    (FIRST.0, "flex", FIRST.1, "tibia", 1.0),
+    (FIRST.0, "extend", FIRST.1, "tibia", -1.0),
 ];
 
 struct Rig {
@@ -37,10 +47,10 @@ impl Rig {
         }
     }
 
-    fn drive(&mut self, leg: &str, group: &str, value: f64) {
+    fn drive(&mut self, channel: &str, leg: &str, group: &str, value: f64) {
         let slot = self
             .layout
-            .slot("leg_muscle", &format!("{leg}.{group}"))
+            .slot(channel, &format!("{leg}.{group}"))
             .unwrap();
         self.actuators[slot] = value;
     }
@@ -63,7 +73,18 @@ fn it_is_the_flybody_models_legs_standing() {
     let rig = Rig::new();
     let body = JointedBody::new(&rig.layout, [3.0, -2.0, 0.0], 0.5);
     let mechanism = body.engine().mechanism();
-    assert_eq!((mechanism.links.len(), mechanism.pads.len()), (48, 28));
+    // Eleven hinges to a leg, of which five are only joints: the first two
+    // of the three where the coxa meets the body and the first of the two
+    // where the femur meets the coxa have no part of their own.
+    assert_eq!((mechanism.links.len(), mechanism.pads.len()), (66, 28));
+    assert_eq!(
+        mechanism
+            .links
+            .iter()
+            .filter(|link| link.mass == 0.0)
+            .count(),
+        18
+    );
     // The whole fly weighs what the flybody model's does.
     assert!(
         (mechanism.mass() - 0.9846).abs() < 1e-4,
@@ -75,6 +96,7 @@ fn it_is_the_flybody_models_legs_standing() {
         .links
         .iter()
         .map(|link| link.mass)
+        .filter(|mass| *mass > 0.0)
         .fold(f64::INFINITY, f64::min);
     assert!((4.0e-5..6.0e-5).contains(&lightest), "{lightest}");
     assert!(
@@ -118,15 +140,18 @@ fn it_is_the_flybody_models_legs_standing() {
 fn with_no_muscle_driven_it_settles_on_its_joints_stops_and_its_abdomen() {
     let mut rig = Rig::new();
     let mut body = JointedBody::new(&rig.layout, [0.0; 3], 0.0);
-    rig.run(&mut body, 2.0, 500);
-    // A second on it has sunk by a third of a millimetre and lies still, tail
-    // down. Nothing holds its joints, so they have given until something
-    // stopped them: its legs carry most of it on the stops at the ends of
-    // their joints' ranges and on their springs, and the tip of its abdomen
-    // carries the rest. (Measured: 0.29 mm; legs 0.74 of its weight.)
+    rig.run(&mut body, 2.0, 1500);
+    // Three seconds on it has sunk by half a millimetre and all but lies
+    // still, tail down. Nothing holds its joints, so they have given until
+    // something stopped them: its front legs carry over half of it, on the
+    // stops at the ends of their joints' ranges and on their springs, and
+    // the tip of its abdomen carries the rest. (Measured: 0.45 mm after one
+    // second, 0.52 after three, 0.54 after six, still creeping at a few
+    // thousandths of a millimetre a second and leaning to its right; its
+    // legs carry 0.60 of its weight, the front pair 0.55.)
     let state = body.state().clone();
     assert!(
-        (-0.4..-0.2).contains(&state.position[2]),
+        (-0.6..-0.45).contains(&state.position[2]),
         "{}",
         state.position[2]
     );
@@ -138,7 +163,7 @@ fn with_no_muscle_driven_it_settles_on_its_joints_stops_and_its_abdomen() {
     );
     let carried: f64 = state.load.iter().sum();
     assert!(
-        (0.6..0.9).contains(&carried),
+        (0.5..0.7).contains(&carried),
         "its legs carry {carried} of its weight"
     );
     let on_the_floor: Vec<&str> = (6..28)
@@ -155,7 +180,7 @@ fn with_no_muscle_driven_it_settles_on_its_joints_stops_and_its_abdomen() {
 #[test]
 fn each_muscle_group_turns_its_joint_the_way_it_is_named() {
     for leg in LEGS {
-        for (group, joint, way) in GROUPS {
+        for (channel, group, read_on, joint, way) in GROUPS {
             // Held up clear of the floor, so that nothing but the muscle
             // moves the leg in the hundredth of a second it is driven for.
             // It is compared with the same fly with nothing driven, whose
@@ -165,18 +190,16 @@ fn each_muscle_group_turns_its_joint_the_way_it_is_named() {
             let mut limp = body.clone();
             let foot = LEGS.iter().position(|name| *name == leg).unwrap();
             Rig::new().run(&mut limp, 2.0, 5);
-            rig.drive(leg, group, 1.0);
+            rig.drive(channel, leg, group, 1.0);
             rig.run(&mut body, 2.0, 5);
-            let read = |rig: &mut Rig, body: &JointedBody, channel: &str, leg: &str| {
-                rig.sensed(body, channel, &format!("{leg}.{joint}"))
+            let read = |rig: &mut Rig, body: &JointedBody, leg: &str| {
+                rig.sensed(body, read_on, &format!("{leg}.{joint}"))
             };
-            let angle = read(&mut rig, &body, "leg_joint_angle", leg)
-                - read(&mut rig, &limp, "leg_joint_angle", leg);
+            let angle = read(&mut rig, &body, leg) - read(&mut rig, &limp, leg);
             assert!(angle * way > 0.05, "{leg} {group}: {angle}");
             // The other legs' joints have not been driven.
             for other in LEGS.iter().filter(|other| **other != leg) {
-                let theirs = read(&mut rig, &body, "leg_joint_angle", other)
-                    - read(&mut rig, &limp, "leg_joint_angle", other);
+                let theirs = read(&mut rig, &body, other) - read(&mut rig, &limp, other);
                 assert!(theirs.abs() < 0.01, "{leg} {group} moved {other}: {theirs}");
             }
             // What the names mean for the foot, seen from the body.
@@ -191,14 +214,24 @@ fn each_muscle_group_turns_its_joint_the_way_it_is_named() {
             let (driven, undriven) = (from_body(&body), from_body(&limp));
             let moved: [f64; 3] = std::array::from_fn(|axis| driven[axis] - undriven[axis]);
             match group {
-                "protract" => assert!(moved[0] > 0.02, "{leg}: {moved:?}"),
-                "retract" => assert!(moved[0] < -0.02, "{leg}: {moved:?}"),
                 "lift" => assert!(moved[2] > 0.02, "{leg}: {moved:?}"),
                 "depress" => assert!(moved[2] < -0.02, "{leg}: {moved:?}"),
                 _ => {}
             }
         }
     }
+    // The first channels' `protract` and `retract` are of no one hinge of
+    // this body, and it does not read them.
+    let mut rig = Rig::new();
+    let mut body = JointedBody::new(&rig.layout, [0.0, 0.0, 5.0], 0.0);
+    let mut limp = body.clone();
+    Rig::new().run(&mut limp, 2.0, 5);
+    for leg in LEGS {
+        rig.drive("leg_muscle", leg, "protract", 1.0);
+        rig.drive("leg_muscle", leg, "retract", 0.5);
+    }
+    rig.run(&mut body, 2.0, 5);
+    assert_eq!(body.hash(), limp.hash());
 }
 
 #[test]
@@ -214,19 +247,20 @@ fn a_reflex_on_its_own_senses_holds_it_standing() {
         body.sense(&mut rig.sensors);
         for leg in LEGS {
             for pair in GROUPS.chunks(2) {
-                let (with, joint, _) = pair[0];
-                let against = pair[1].0;
-                let angle = rig.sensors[rig
-                    .layout
-                    .slot("leg_joint_angle", &format!("{leg}.{joint}"))
-                    .unwrap()];
+                let (channel, with, read_on, joint, _) = pair[0];
+                let against = pair[1].1;
+                let angle =
+                    rig.sensors[rig.layout.slot(read_on, &format!("{leg}.{joint}")).unwrap()];
                 let speed = rig.sensors[rig
                     .layout
-                    .slot("leg_joint_velocity", &format!("{leg}.{joint}"))
+                    .slot(
+                        &read_on.replace("angle", "velocity"),
+                        &format!("{leg}.{joint}"),
+                    )
                     .unwrap()];
                 let push = -1.5 * angle - 0.01 * speed;
-                rig.drive(leg, with, (0.2 + push).clamp(0.0, 1.0));
-                rig.drive(leg, against, (0.2 - push).clamp(0.0, 1.0));
+                rig.drive(channel, leg, with, (0.2 + push).clamp(0.0, 1.0));
+                rig.drive(channel, leg, against, (0.2 - push).clamp(0.0, 1.0));
             }
         }
         body.act(&rig.actuators, 2.0, &Flat(0.0));
@@ -333,7 +367,7 @@ fn turn(q: [f64; 4], v: [f64; 3]) -> [f64; 3] {
 fn the_figure_is_drawn_on_this_bodys_parts() {
     let figure = Figure::fly();
     let stance = JointedBody::stance();
-    assert_eq!(stance.links.len(), 48);
+    assert_eq!(stance.links.len(), 66);
     // Every surface is on the root or on a link the body has, and is sound.
     let mut lowest = f64::INFINITY;
     let mut drawn = std::collections::BTreeSet::new();
@@ -385,7 +419,8 @@ fn the_figure_is_drawn_on_this_bodys_parts() {
             }
         }
     }
-    // Every link is drawn, and the root.
+    // Every link that carries a segment is drawn, and the root. The links
+    // that are only joints have nothing to draw.
     assert_eq!(drawn.len(), 49);
     assert!(
         triangles > 20_000 && triangles < 80_000,
@@ -467,7 +502,7 @@ fn a_body_says_where_its_parts_are_for_a_picture() {
     for (one, other) in drawn.iter().zip(&poses) {
         assert!(one.iter().zip(other).all(|(a, b)| (a - b).abs() < 1e-12));
     }
-    assert_eq!(poses.len(), 49);
+    assert_eq!(poses.len(), 67);
     assert!((poses[0][0] - 3.0).abs() < 1e-12 && (poses[0][1] + 2.0).abs() < 1e-12);
     assert!((poses[0][2] - stance.height).abs() < 1e-12);
     for (pose, (name, at)) in poses[1..].iter().zip(&stance.links) {
@@ -514,7 +549,7 @@ fn a_body_says_where_its_parts_are_for_a_picture() {
     let lift = stance
         .links
         .iter()
-        .position(|(name, _)| name == "LF.lift")
+        .position(|(name, _)| name == "LF.femur")
         .unwrap()
         + 1;
     assert!(
@@ -570,7 +605,7 @@ fn the_reduced_bodys_gait_is_drawn_with_feet_that_stay_where_they_are_put() {
             body.act(&actuators, 1.0, &Flat(0.0));
             poses.clear();
             body.poses(&mut poses);
-            assert_eq!(poses.len(), 49);
+            assert_eq!(poses.len(), 67);
             let feet = feet_of(&poses, &pads);
             for foot in 0..6 {
                 let under = feet[foot][2] - pads[foot].2;
