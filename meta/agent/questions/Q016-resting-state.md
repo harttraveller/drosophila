@@ -24,7 +24,7 @@ Silence between stimuli is what makes `settled` look unlike a brain, and it is t
 
 ## Tried
 
-- Nothing yet.
+- 2026-11-15: not an attempt at the question, an observation that bears on it (`findings.md`, entry 33). The user finds the fly under `shiu` more like a fly than under `settled`. Measured: with the walking drive held, `settled` walks and does nothing else; `shiu` does not walk and commands grooming and song without end, in its saturated state, yet still answers a looming ball once and at no other time. Each preset shows one of the model's two states; neither is rest.
 
 ## Next step
 
