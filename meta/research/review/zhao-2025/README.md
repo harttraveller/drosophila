@@ -1,12 +1,17 @@
 ## Sources
 
+Fetched: 2026-11-16
+
 ### Paper
 
-- Link: https://www.nature.com/articles/s41586-025-09276-5
+- Link: https://doi.org/10.1038/s41586-025-09276-5
+- Directory: paper/
 
 ### Repo
 
 - Link: https://github.com/reiserlab/eyemap_T4
+- Commit: 99d2a43123db636cedb55af9ff31a59657e7d17e (2025-07-09)
+- Directory: repo/eyemap_T4/
 
 ### Data
 
@@ -15,6 +20,7 @@
 ##### Electrophysiological recordings
 
 - Link: https://doi.org/10.25378/janelia.28462100.v1
+- Page: https://janelia.figshare.com/articles/dataset/H2_recordings_data_And_Plot_Script/28462100
 - Directory: data/electrophysical-recordings-28462100/
 
 ##### µCT and confocal stacks
@@ -25,20 +31,7 @@
 ##### Split-GAL4 line images (FlyLight)
 
 - Link: https://splitgal4.janelia.org/cgi-bin/splitgal4.cgi
-
-This data was not wholly downloaded as the associated link does not allow a download, but instead instructions for syncing from an s3 bucket:
-
-s3://janelia-flylight-imagery.s3.amazonaws.com
-
-using cyberduck.
-
-There was however a link to a smaller dataset:
-
-> List of split-GAL4 driver lines for the neurons in the mushroom body:
-> elife-04577-supp1-v1.xlsx
-> For each driver line, the source of the enhancer fragments used to make the p65ADZp and ZpGAL4DBD constructs are given. Most enhancer fragments are from the collection of GAL4 lines described in Jenett et al. (2012). All ZpGAL4DBD constructs are inserted into attP2; the insertion sites of the p65ADZp constructs are indicated by the letter at the end of the driver name as follows: A, su(Hw)attP8; B, attP40; C, VK00027. The cell types in which expression is seen with each driver are indicated in the matrix; the level of expression in each cell type is indicated by the gray scale (see "Materials and methods"). Note that observed expression depends to some extent on the reporter construct used (see Figure 2-figure supplement 1 for an example). The data in this matrix were based on imaging with pJFRC225-5xUAS-IVS-myr::smGFP-FLAG in VK00005. The VK00005 insertion site supports high-expression levels (Pfeiffer et al., 2012); many of the split-GAL4 drivers show more cell type specificity using reporters in attP18 (see the accompanying paper for examples) (Aso et al., 2014). 
-
-Which is included as data/elife-04577-supp1-v1.xlsx
+- Not fetched: pictures of driver lines, not needed for the review.
 
 #### Existing datasets the paper used
 

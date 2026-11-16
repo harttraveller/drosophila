@@ -6,9 +6,11 @@ This directory serves as a repository for relevant literature for research purpo
 
 - Each subdirectory has an author-year (E.G. `zhao-2025`).
 - Each directory has up to three subdirectories:
-    - `paper`: For the original paper, and the markdown transcription.
+    - `paper`: For the original paper, and the markdown transcription (gitignored).
     - `data`: Any datasets associated with the paper (gitignored).
     - `repo`: Any repositories associated with the paper (gitignored).
+
+- Each directory has a `README.md` (tracked) that says where each thing came from: the date fetched, the paper's DOI link, each repository's link and commit, each dataset's link and directory, and what was left out and why. `zhao-2025/README.md` is the pattern.
 
 The research is listed in the `index.md` file.
 
