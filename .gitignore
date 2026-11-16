@@ -1,4 +1,6 @@
 .local
+data
+repo
 
 # uv
 .python-version
