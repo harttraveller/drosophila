@@ -56,3 +56,8 @@ An IDE and toolkit for neuro-programming and experimentation. Ideally we can mak
 - Need to create really comprehensive docs, with wiki, transparently documented design decisions, research reference, decisions made, etc. Open in obsidian locally, but publish via quartz on web.
     - eventually compile into research paper, versioned for 0.1.0
     - try to make it accessible to connectonomics researchers (and of course, try and make it real enough that it is useful for research - though document caveats and limitations strongly)
+
+
+## Review
+
+- https://www.youtube.com/watch?v=3n3YHf4_Qtk
