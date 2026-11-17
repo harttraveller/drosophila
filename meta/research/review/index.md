@@ -158,12 +158,13 @@ Li Q et al. Connectome-constrained modeling identifies neurons and synapses that
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q016, Q014, B8, C4, model, C1, B7
 
-#### [ ] An 2026
+#### [x] An 2026
 
 Donggyu An. How sparse can a fly-brain model be? Connection strength, wiring placement, network state and task jointly determine function-preserving compression of the Drosophila connectome. *bioRxiv*, 2026.
 
 - **Why first:** The published model run in "silent and spontaneously active network states": how a spontaneously active state of that very model was made (Q016).
 - **Link:** [doi:10.64898/2026.09.19.752860](https://doi.org/10.64898/2026.09.19.752860) · open (bioRxiv; the DOI found through Europe PMC by the title, 2026-11-17)
+- **Data and code:** <https://github.com/aikian/flylite> (MIT: the code and its result tables)
 - **Folder:** `an-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q016, Q014, L3, C3, model, experiment library
@@ -179,22 +180,24 @@ Pospisil DA, Aragon MJ, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q014, B7, L3, model
 
-#### [ ] Beiran 2025
+#### [x] Beiran 2025
 
 Beiran M, Litwin-Kumar A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat Neurosci*, 2025.
 
 - **Why first:** When a connectome constrains dynamics, and which neurons would have to be recorded to remove what it leaves open.
 - **Link:** [doi:10.1038/s41593-025-02080-4](https://doi.org/10.1038/s41593-025-02080-4) · subscribers only at the journal; the authors' manuscript is free at PMC12648571, in a browser
+- **Data and code:** <https://doi.org/10.5281/zenodo.16618353> (CC BY 4.0: data and figure code, 238 MB); <https://github.com/emebeiran/connconstr>
 - **Folder:** `beiran-2025`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: L4, B1, Q016, model
 
-#### [ ] Brunton 2026
+#### [x] Brunton 2026
 
 Brunton BW et al. The digital sphinx: Can a worm brain control a fly body?. *bioRxiv*, 2026.
 
 - **Why first:** A worm's connectome made to walk a fly's body: what does and does not count as validation, and the controls that implies.
 - **Link:** [doi:10.64898/2026.03.20.713233](https://doi.org/10.64898/2026.03.20.713233) · open (bioRxiv; PMC13041780)
+- **Data and code:** <https://github.com/Brunton-Lab/DigitalSphinx2026> (GPL-3.0: code, results, pretrained weights)
 - **Folder:** `brunton-2026`
 - A · preprint · from section 2: How such models are validated, and what a connectome does not fix
 - For: L4, L5, model, plan rule on engineered behaviour

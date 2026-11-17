@@ -85,7 +85,7 @@ def _maths_that_does_not_parse(markdown: str) -> list[str]:
 
 def report(pdf: Path, markdown: str) -> None:
     pages = textlayer.page_texts(pdf)
-    text = textlayer.joined(pages)
+    text = textlayer.without_line_numbers(textlayer.joined(pages))
     empty = [str(i + 1) for i, page in enumerate(pages) if len(page.strip()) < 50]
     print(
         f"pages: {len(pages)}; characters of text: {len(text)}; lines of Markdown: {markdown.count(chr(10)) + 1}"
@@ -138,11 +138,13 @@ def report(pdf: Path, markdown: str) -> None:
 def transcribe_pdf(pdf: Path) -> None:
     out = pdf.with_suffix(".md")
     _docling(pdf, "--pipeline", "standard", "--no-ocr", "--image-export-mode", "referenced")
-    markdown, restored = dashes.restore(
-        textlayer.joined(textlayer.page_texts(pdf)), out.read_text()
-    )
+    text = textlayer.without_line_numbers(textlayer.joined(textlayer.page_texts(pdf)))
+    markdown, numbers = textlayer.without_number_lines(out.read_text())
+    markdown, restored = dashes.restore(text, markdown)
     out.write_text(markdown)
     print(f"wrote {out}")
+    if numbers:
+        print(f"lines holding only a line number of the manuscript, taken out: {numbers}")
     _show(
         "dashes put back", [f"{r.joined} -> {r.restored} ({r.times})" for r in restored], limit=60
     )

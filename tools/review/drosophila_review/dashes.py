@@ -11,7 +11,8 @@ from dataclasses import dataclass
 
 # What pdfium writes for a hyphen at a line end, besides the hyphen and the en dash themselves.
 _BREAKS = "\ufffe\u0002\u00ad"
-_TOKEN = "[A-Za-z0-9α-ω]+"
+# A number keeps its decimal point or its comma: "0.59–" before "1.24" is 0.59 to 1.24.
+_TOKEN = r"(?:\d+(?:[.,]\d+)*|[A-Za-z0-9α-ω]+)"
 _PAIR = re.compile(f"({_TOKEN})(\u2013\n|-\n|[{_BREAKS}]\n?)({_TOKEN})")
 
 

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
-from drosophila_review import checks, dashes, jats
+from drosophila_review import checks, dashes, jats, textlayer
 from drosophila_review.mathml import Converter
 
 MML = 'xmlns="http://www.w3.org/1998/Math/MathML"'
@@ -195,3 +195,32 @@ def test_a_power_of_ten_with_no_gap_is_listed() -> None:
     )
     assert len(found.power_of_ten) == 3
     assert checks.suspects("about $1.5 \\times 10^{7}$ and 10^-3").power_of_ten == []
+
+
+def test_the_numbers_of_a_line_numbered_manuscript_are_taken_off() -> None:
+    text = "1 A title\n2 with ratios of 0.59\u2013\n3 1.24, and held\ufffe4 out data\n5 and 12 flies\n6 end"
+    plain = textlayer.without_line_numbers(text)
+    assert (
+        plain
+        == "A title\nwith ratios of 0.59\u2013\n1.24, and held\ufffeout data\nand 12 flies\nend"
+    )
+    markdown, _ = dashes.restore(plain, "with ratios of 0.591.24, and heldout data")
+    assert markdown == "with ratios of 0.59-1.24, and heldout data"
+
+
+def test_a_text_that_is_not_line_numbered_is_left_alone() -> None:
+    text = "12 flies were used\nin 3 groups\nof 4"
+    assert textlayer.without_line_numbers(text) == text
+
+
+def test_runs_of_line_numbers_in_the_markdown_are_taken_out() -> None:
+    markdown = "1\n\n2\n\n3\n\n4\n\n5\n\n## Title\n\nText with 7 flies.\n\n42\n\nMore."
+    cleaned, gone = textlayer.without_number_lines(markdown)
+    assert cleaned == "## Title\n\nText with 7 flies.\n\n42\n\nMore."
+    assert gone == 5
+
+
+def test_a_range_of_decimal_numbers_is_put_back_whole() -> None:
+    text = "ratios of 0.59\u2013\n1.24, and 591 elsewhere"
+    markdown, _ = dashes.restore(text, "ratios of 0.591.24, and 591 elsewhere")
+    assert markdown == "ratios of 0.59-1.24, and 591 elsewhere"
