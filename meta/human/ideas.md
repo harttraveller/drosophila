@@ -51,6 +51,7 @@ An IDE and toolkit for neuro-programming and experimentation. Ideally we can mak
 - issue: there is such a massive amount of literature that claude might fixate on just a few papers and not actually integrate all research. need to find a way to make sure that all relevant information and research is factored into design decisions
     - maybe convert literature review into research graph/repository where all claims are linked, data is linked, can be traversed (use dendritic project? claude can probably do fine on own)
         - competing claims, indexed search, etc - would be useful for structured organization, traversal, and IR over research - also claude notes, questions, etc, could go inline, and aspects of codebase could be linked and referenced
+    - if obsidian vault is in the root of the repository, can directly link non-markdown files and code in graph, thus enabling research references to specific code
 
 ## Docs
 

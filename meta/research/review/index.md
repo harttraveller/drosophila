@@ -57,7 +57,7 @@ Zhao A et al. Eye structure shapes neuron function in Drosophila motion vision. 
 #### [x] Nern 2025
 
 Nern A et al. Connectome-driven neural inventory of a complete visual system. *Nature* 641(8065):1225-1237, 2025.
-
+ d
 - **Why first:** The male optic lobe: its column coordinates, and what of the lamina and the outer photoreceptors is missing from the volume.
 - **Link:** [doi:10.1038/s41586-025-08746-0](https://doi.org/10.1038/s41586-025-08746-0) · open (PMC12119369)
 - **Data and code:** neuPrint dataset `optic-lobe:v1.1`; <https://github.com/reiserlab/male-drosophila-visual-system-connectome-code> (GPL-3.0); cell type explorer <https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/>
