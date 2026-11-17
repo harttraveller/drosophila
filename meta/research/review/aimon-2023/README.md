@@ -19,7 +19,7 @@ Fetched: 2026-11-17
 #### Time series of regional activity (Dryad)
 
 - Link: https://doi.org/10.5061/dryad.3bk3j9kpb (CC0; five files, 963 MB: `Additional_data.zip` 599 MB, `Walk_anatomical_regions.zip` 176 MB, `Walk_components.zip` 187 MB, `GoodICsdf.pkl`, `README.md`)
-- Fetched by the user in a browser, 2026-11-17 (Dryad's file downloads answer "Unauthorized, must have current bearer token" to a fetch without an account), and unpacked.
+- Fetched by the user in a browser, 2026-11-17 (Dryad's API answers "Unauthorized, must have current bearer token" to a plain fetch, and the site's own download goes through a browser's check; no account is needed in a browser), and unpacked.
 - Directory: data/dryad-3bk3j9kpb/ (1.5 GB unpacked; the three zips themselves were not kept, so no checksum was compared):
     - `Walk_anatomical_regions/`: 314 files (313 `.npy`, one `.txt`), the ΔF/F time series by brain region with the walk and turn regressors, by the dataset's README the data of Figs. 1 to 3;
     - `Walk_components/`: 260 `.npy` files, the time series of the PCA/ICA components (Figs. 4 to 7);

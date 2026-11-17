@@ -209,7 +209,7 @@ Aimon S et al. Global change in brain state during spontaneous and forced walk i
 
 - **Why first:** Its data: activity by brain region in resting, walking and forced-walking flies (963 MB).
 - **Link:** [doi:10.7554/elife.85202](https://doi.org/10.7554/eLife.85202) · open (PMC10168698)
-- **Data and code:** <https://github.com/sophie63/Aimon2022> (code and small processed tables); <https://github.com/sophie63/FlyLFM> (the imaging pipeline, BSD-2-Clause); both cloned 2026-11-17. The Dryad record needs an account to download, so the user fetched it in a browser; it is in the folder (2026-11-17)
+- **Data and code:** <https://github.com/sophie63/Aimon2022> (code and small processed tables); <https://github.com/sophie63/FlyLFM> (the imaging pipeline, BSD-2-Clause); both cloned 2026-11-17. Dryad gives its files to a browser and not to a plain fetch, so the user fetched the record; it is in the folder (2026-11-17)
 - **Also fetch, into the same folder:** **Aimon 2023 data.** Authors as for Aimon 2023 (the tool gave none). Data from: Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *Dryad*, 2023 (962.63 MB). [doi:10.5061/dryad.3bk3j9kpb](https://doi.org/10.5061/dryad.3bk3j9kpb)
   - A · dataset · open (Dryad)
   - For: Q016, D1
@@ -242,12 +242,13 @@ philshiu (GitHub account; the code of Shiu et al. 2024). Drosophila_brain_model:
 - A · code · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q018, L3, B4
 
-#### [ ] Seki 2010
+#### [x] Seki 2010
 
 Seki Y et al. Physiological and morphological characterization of local interneurons in the Drosophila antennal lobe. *Journal of neurophysiology*, 2010.
 
 - **Why first:** Which antennal lobe local neurons are GABAergic (Q012).
 - **Link:** [doi:10.1152/jn.00249.2010](https://doi.org/10.1152/jn.00249.2010) · unknown (no PMC id)
+- **Data and code:** none deposited; Supplemental Figs. 1 to 4 (one PDF on the article page) are in the folder
 - **Folder:** `seki-2010`
 - A · article · from section 3: The antennal lobe's local neurons (ticket Q012)
 - For: Q012, C2, B1
@@ -3252,7 +3253,7 @@ Mendes CS et al. Quantification of gait parameters in freely walking wild type a
 DeAngelis BD, Zavatone-Veth JA, Clark DA. The manifold structure of limb coordination in walking Drosophila. *eLife* 8, 2019.
 
 - **Link:** [doi:10.7554/elife.46409](https://doi.org/10.7554/eLife.46409) · open (PMC6598772; eLife)
-- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (Dryad, CC0, 8.33 GB: the walking flies' limb and body kinematics; needs an account, so it is the user's to fetch); <https://github.com/ClarkLabCode/GaitPaperCode> (GPL-3.0). The article and the code were fetched 2026-11-17 in place of Strauss 1990.
+- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (Dryad, CC0, 8.33 GB: the walking flies' limb and body kinematics; Dryad gives files to a browser and not to a plain fetch, so it is the user's to fetch; being fetched 2026-11-17); <https://github.com/ClarkLabCode/GaitPaperCode> (GPL-3.0). The article and the code were fetched 2026-11-17 in place of Strauss 1990.
 - **Folder:** `deangelis-2019`
 - A · article
 - For: Q021, G1, G4, G7

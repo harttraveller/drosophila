@@ -25,5 +25,9 @@ Fetched: 2026-11-17
 
 ### Supplemental
 
-- **Not in the folder.** The article says "The online version of this article contains supplemental data" and cites Supplemental Figs. S1 to S4 (S1: further recordings of each class). The journal's site refuses a plain fetch (HTTP 403), so whether its page still offers the supplement could not be looked at from here. Wanted, if the page has it: the supplemental file or files, into `data/`.
-- Two files put in `data/` earlier on 2026-11-17 (`document-s1.pdf`, `document-s2.pdf`) were byte for byte the supplemental files of Brezovec 2024, and the user took them out again the same day.
+- `data/suppfigs.pdf`: Supplemental Figs. 1 to 4 with their legends (8 pages), fetched by the user from the article page, 2026-11-17, with a transcription beside it (`uv run transcribe pdf`; one dash restored; every number in it is in the PDF's text; the tool lists nothing to settle). The four legends are text; the figures, and the table that is panel A of Supplemental Fig. 2, are pictures.
+    - Supplemental Fig. 1: further firing traces of each of the four classes.
+    - Supplemental Fig. 2: the NP2426 neurons that could not be put in a class.
+    - Supplemental Fig. 3: a cluster analysis of the three non-bursting classes by their physiological properties.
+    - Supplemental Fig. 4: **GABA and ChAT immunostaining of the Krasavietz neurons**, the figure behind the article's counts of GABA-positive and ChAT-positive cells.
+- This is all the supplemental data the article cites.

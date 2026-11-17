@@ -42,3 +42,9 @@ Both were silent: the report of `transcribe jats` was clean and whole figure leg
 - **Seki 2010**: the four files the user fetched are the article's own Figures 1 to 4, not Supplemental Figs. S1 to S4 (each was looked at against its legend). The journal's site refuses a plain fetch, so whether the supplement is still offered is the user's to see. Not ticked.
 - **Strauss 1990 cannot be had** (the user: paywalled, no open copy). The index now has a third mark, `[-]`, for a source that could not be had, and its entry says what stands in. Two open articles of the index's section 5.3 with the same measurements (step length, frequency and swing duration against speed) were fetched in its place: **Mendes 2013** (ticked) and **DeAngelis 2019** (article and code in place; its Dryad dataset of walking kinematics, 8.3 GB, needs the user). Q021 has a dated note; nothing else in the project cited Strauss 1990 (searched).
 - 28 boxes ticked, one marked not obtainable.
+
+## Later still: Seki 2010 closed; what Dryad asks for
+
+- The user found Seki 2010's supplement at the foot of the article page: one PDF, Supplemental Figs. 1 to 4 (8 pages), transcribed. Supplemental Fig. 4 is the GABA and ChAT staining behind the article's counts (Q012). Ticked: 29 boxes.
+- **Corrected: Dryad does not need an account.** The user showed the request a browser makes; the site hands files out through that request, behind a check a plain fetch does not pass, and only the API wants a token. Every README and index line that said "account" was changed. The download stays the user's: the browser's cookies and tokens were not replayed.
+- The user's request lists the six files of DeAngelis 2019's dataset with their sizes, which sum to the record's 8,329,531,331 bytes; they are in that folder's README, to check the zip against when it arrives.

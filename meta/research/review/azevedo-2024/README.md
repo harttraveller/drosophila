@@ -42,5 +42,5 @@ Fetched: 2026-11-17
 
 ### Named and not fetched
 
-- The confocal images of legs, on Dryad: https://doi.org/10.5061/dryad.k0p2ngfg0 (named in the Supplementary Methods). Dryad gives files only to an account. Not asked for here: they are pictures of GFP in legs, the evidence behind the atlas and not the atlas.
+- The confocal images of legs, on Dryad: https://doi.org/10.5061/dryad.k0p2ngfg0 (named in the Supplementary Methods). Dryad gives files to a browser, not to a plain fetch. Not asked for here: they are pictures of GFP in legs, the evidence behind the atlas and not the atlas.
 - The reconstruction itself: by the index, the latest is open only to members of the FANC community, through CAVE.
