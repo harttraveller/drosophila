@@ -26,6 +26,8 @@ uv add 'docling[vlm]'
 
 ### Conversion
 
+Hint: add `--enrich-formula` arg: if formulas are in the paper.
+
 #### Text layer
 
 If the PDF has a text layer, use:
@@ -33,6 +35,7 @@ If the PDF has a text layer, use:
 ```sh
 docling convert --pipeline standard --no-ocr --to md --image-export-mode referenced paper.pdf
 ```
+
 
 #### No text layer
 
