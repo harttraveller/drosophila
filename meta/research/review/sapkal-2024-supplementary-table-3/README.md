@@ -41,9 +41,5 @@ The index entry is for one table of this article, Supplementary Table 3. The art
 ### Data: the article's figure data on Edmond
 
 - Link: https://doi.org/10.17617/3.OIX8RZ (CC0; version 2 of 2024-08-10; eight zip files, 210.9 GB)
-- **One of the eight was taken**: `spiking_neural_network_model-1.0.0_(Fig-3,Fig-5,Ext_Fig_9,Ext_Fig_10).zip` (5,683,155,498 bytes), the paper's simulations with the connectome model, into `data/edmond-3.OIX8RZ/spiking_neural_network_model-1.0.0.zip`. Status: see the end of this file.
+- **One of the eight was taken**: `spiking_neural_network_model-1.0.0_(Fig-3,Fig-5,Ext_Fig_9,Ext_Fig_10).zip` (5,683,155,498 bytes), the paper's simulations with the connectome model, into `data/edmond-3.OIX8RZ/spiking_neural_network_model-1.0.0.zip`. Fetched 2026-11-17; its md5 is the one Edmond gives, `1d89c55f992dc5aad054dd2e7486df1f`. Not unpacked. By its listing: 3,615 entries, 7.9 GB unpacked; the model (`model.py`, notebooks, `environment.yml`), the connectivity and completeness tables of FlyWire version 630, 1,698 `.parquet` files of results and 1,684 `.pickle` files. The `.pickle` files are not to be opened with `pickle.load`, which runs code from the file.
 - Not taken, 205 GB: `Figure-1.zip` (1.6 GB), `Figure-2.zip` (3.8 GB), `Figure-3.zip` (13.2 GB), `Figure-4.zip` (33.0 GB), `Figure-5.zip` (9.7 GB), `Figure-6.zip` (97.7 GB) and `Extended_Data_Figs.zip` (46.2 GB): the recordings and videos behind the figures. They are served to a plain fetch (`https://edmond.mpg.de/api/access/datafile/<id>`), so any of them can be had on request.
-
-### Status of the Edmond file
-
-- Being fetched (started 2026-11-17); the md5 Edmond gives for it is `1d89c55f992dc5aad054dd2e7486df1f`.

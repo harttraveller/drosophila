@@ -299,13 +299,13 @@ Stürner T et al. Comparative connectomics of Drosophila descending and ascendin
 - A · article · from 1.4. Matching cell types across datasets, names, and driver lines
 - For: A5, Q001, Q013, Q019
 
-#### [ ] Sapkal 2024, Supplementary Table 3
+#### [x] Sapkal 2024, Supplementary Table 3
 
 Sapkal N, Mancini N, Kumar DS, et al. Supplementary Table 3 of "Neural circuit mechanisms underlying context-specific halting in Drosophila": connectome identities (FlyWire, FANC and MANC IDs, cell types, names). *Nature* (supplement), 2024.
 
 - **Why first:** The identifiers of the halting and walking neurons (Q001, Q019).
 - **Link:** [pmc.ncbi.nlm.nih.gov/articles/PMC11446846/](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446846/) · open (PMC11446846; the file is listed there as `41586_2024_7854_MOESM4_ESM.xlsx`, 25 KB)
-- **Data and code:** <https://doi.org/10.17617/3.OIX8RZ> (the article's figure data, Edmond, CC0); <https://github.com/bidaye-lab/Sapkal_et_al_2024> (code; not opened)
+- **Data and code:** <https://doi.org/10.17617/3.OIX8RZ> (the article's figure data, Edmond, CC0); <https://github.com/bidaye-lab/Sapkal_et_al_2024> (code; not opened). In the folder (2026-11-17): the table, the article, Supplementary Tables 1 and 2, the source data, the repository, and of the Edmond record (211 GB) the archive of the connectome-model simulations (5.7 GB)
 - **Folder:** `sapkal-2024-supplementary-table-3`
 - A · dataset · from 1.4. Matching cell types across datasets, names, and driver lines
 - For: Q019, Q001, A5
