@@ -60,7 +60,7 @@ def _docling(source: Path, *options: str) -> None:
         text=True,
         check=False,
     )
-    if done.returncode != 0:
+    if done.returncode != 0 or not source.with_suffix(".md").is_file():
         raise SystemExit(f"transcribe: docling failed on {source}\n{done.stderr[-2000:]}")
 
 
@@ -127,6 +127,10 @@ def report(pdf: Path, markdown: str) -> None:
     _show(
         "    a unit written with m or U (a mu or an omega, in a misread symbol font)",
         found.unit_with_m_or_u,
+    )
+    _show(
+        "    a ligature or sign of a LaTeX font given as an arrow or a pencil (ff, ffl, ×)",
+        found.tex_font_symbol,
     )
     _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(markdown))
 

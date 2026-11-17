@@ -162,17 +162,18 @@ Li Q et al. Connectome-constrained modeling identifies neurons and synapses that
 Donggyu An. How sparse can a fly-brain model be? Connection strength, wiring placement, network state and task jointly determine function-preserving compression of the Drosophila connectome. *bioRxiv*, 2026.
 
 - **Why first:** The published model run in "silent and spontaneously active network states": how a spontaneously active state of that very model was made (Q016).
-- **Link:** [consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop](https://consensus.app/papers/details/w:59f4e77f-2693-4688-bc8d-8f8158683627/?utm_source=claude_desktop) · open (bioRxiv)
+- **Link:** [doi:10.64898/2026.09.19.752860](https://doi.org/10.64898/2026.09.19.752860) · open (bioRxiv; the DOI found through Europe PMC by the title, 2026-11-17)
 - **Folder:** `an-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q016, Q014, L3, C3, model, experiment library
 
-#### [ ] Pospisil 2024
+#### [x] Pospisil 2024
 
 Pospisil DA, Aragon MJ, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC, McKellar CE, Costa M, Eichler K, et al. The fly connectome reveals a path to the effectome. *Nature*, 2024.
 
 - **Why first:** A linear model of the whole brain learned from perturbations, with the connectome as a prior: a cheap predictor of which loops dominate (Q014).
 - **Link:** [doi:10.1038/s41586-024-07982-0](https://doi.org/10.1038/s41586-024-07982-0) · open (PMC11446844)
+- **Data and code:** <https://github.com/dp4846/conn2eff> (code; no licence stated); Supplementary Information on the article page (fetched 2026-11-17)
 - **Folder:** `pospisil-2024`
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q014, B7, L3, model
@@ -182,7 +183,7 @@ Pospisil DA, Aragon MJ, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC
 Beiran M, Litwin-Kumar A. Prediction of neural activity in connectome-constrained recurrent networks. *Nat Neurosci*, 2025.
 
 - **Why first:** When a connectome constrains dynamics, and which neurons would have to be recorded to remove what it leaves open.
-- **Link:** [doi:10.1038/s41593-025-02080-4](https://doi.org/10.1038/s41593-025-02080-4) · open (PMC12648571)
+- **Link:** [doi:10.1038/s41593-025-02080-4](https://doi.org/10.1038/s41593-025-02080-4) · subscribers only at the journal; the authors' manuscript is free at PMC12648571, in a browser
 - **Folder:** `beiran-2025`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: L4, B1, Q016, model
@@ -203,7 +204,7 @@ Aimon S et al. Global change in brain state during spontaneous and forced walk i
 
 - **Why first:** Its data: activity by brain region in resting, walking and forced-walking flies (963 MB).
 - **Link:** [doi:10.7554/elife.85202](https://doi.org/10.7554/eLife.85202) · open (PMC10168698)
-- **Data and code:** <https://github.com/sophie63/Aimon2022> (code)
+- **Data and code:** <https://github.com/sophie63/Aimon2022> (code and small processed tables); <https://github.com/sophie63/FlyLFM> (the imaging pipeline, BSD-2-Clause); both cloned 2026-11-17. The Dryad record needs an account to download: a browser
 - **Also fetch, into the same folder:** **Aimon 2023 data.** Authors as for Aimon 2023 (the tool gave none). Data from: Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *Dryad*, 2023 (962.63 MB). [doi:10.5061/dryad.3bk3j9kpb](https://doi.org/10.5061/dryad.3bk3j9kpb)
   - A · dataset · open (Dryad)
   - For: Q016, D1

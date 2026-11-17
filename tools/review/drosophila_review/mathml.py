@@ -64,6 +64,9 @@ _SYMBOL = {
     "⌊": r"\lfloor ", "⌋": r"\rfloor ", "∧": r"\wedge ", "∨": r"\vee ", "↦": r"\mapsto ",
     "⇒": r"\Rightarrow ", "⇔": r"\Leftrightarrow ", "∅": r"\emptyset ", "ℏ": r"\hbar ",
     "†": r"\dagger ", "∙": r"\bullet ",
+    "∆": r"\Delta ", "∓": r"\mp ", "⊥": r"\perp ", "∠": r"\angle ", "≃": r"\simeq ",
+    "≅": r"\cong ", "⊇": r"\supseteq ", "⊃": r"\supset ", "↔": r"\leftrightarrow ",
+    "⟶": r"\longrightarrow ", "≜": r"\triangleq ", "≔": ":=", "★": r"\star ",
 }  # fmt: skip
 _ACCENT = {
     "ˆ": r"\hat", "^": r"\hat", "˜": r"\tilde", "~": r"\tilde", "¯": r"\bar", "‾": r"\bar",
@@ -191,7 +194,10 @@ class Converter:
                 return base + "_{" + self._tex(k[1]) + "}^{" + self._tex(k[2]) + "}"
             under = r"\underset{" + self._tex(k[1]) + "}{" + base + "}"
             return r"\overset{" + self._tex(k[2]) + "}{" + under + "}"
-        mark = (k[1].text or "").strip() if k[1].tag == MATHML + "mo" else ""
+        accent = k[1]
+        while accent.tag == MATHML + "mrow" and len(accent) == 1:
+            accent = accent[0]  # the mark is often wrapped in a row of its own
+        mark = (accent.text or "").strip() if accent.tag == MATHML + "mo" else ""
         marks = _UNDER if tag == "munder" else _ACCENT
         if mark in marks:
             return marks[mark] + "{" + base + "}"

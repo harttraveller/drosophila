@@ -16,6 +16,19 @@ from defusedxml.ElementTree import fromstring
 
 from drosophila_review.mathml import MATHML, Converter
 
+_SCRIPT = {"sub": ("ZZSUBAZZ", "ZZSUBBZZ"), "sup": ("ZZSUPAZZ", "ZZSUPBZZ")}
+_SCRIPT_TAGS = {
+    "ZZSUBAZZ": "<sub>",
+    "ZZSUBBZZ": "</sub>",
+    "ZZSUPAZZ": "<sup>",
+    "ZZSUPBZZ": "</sup>",
+}
+
+_DOCTYPE = (
+    b'<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange '
+    b'DTD v1.4 20241031//EN" "JATS-archivearticle1-4.dtd">\n'
+)
+
 
 @dataclass(frozen=True)
 class Converted:
@@ -48,6 +61,16 @@ def convert(xml: Path, work: Path, to_markdown: Callable[[Path], str]) -> Conver
             for child in list(e):
                 e.remove(child)
             e.text = f"[{number}]"
+    # docling drops the tags of subscripts and superscripts, which joins "r" and "t", "10" and
+    # "−6", "cm" and "2". They are carried through as tokens and written as HTML tags.
+    for e in root.iter():
+        if e.tag in _SCRIPT and not re.fullmatch(r"[\s,;\u2013-]*", "".join(e.itertext())):
+            opening, closing = _SCRIPT[e.tag]
+            e.text = opening + (e.text or "")
+            if len(e):
+                e[-1].tail = (e[-1].tail or "") + closing
+            else:
+                e.text += closing
     converter = Converter()
     formulas: list[tuple[str, str]] = []
     for e in list(root.iter()):
@@ -73,6 +96,15 @@ def convert(xml: Path, work: Path, to_markdown: Callable[[Path], str]) -> Conver
             formulas.append((token, f"${body}$"))
         p = parent[e]
         i = list(p).index(e)
+        if e.tag == "disp-formula" and p.tag != "p":
+            # Set between paragraphs, as Nature's files have it: loose text there would be
+            # dropped, so the token gets a paragraph of its own.
+            holder = ET.Element("p")
+            holder.text = token
+            holder.tail = e.tail
+            p[i] = holder
+            parent[holder] = p
+            continue
         text = token + (e.tail or "")
         if i == 0:
             p.text = (p.text or "") + text
@@ -82,11 +114,16 @@ def convert(xml: Path, work: Path, to_markdown: Callable[[Path], str]) -> Conver
     ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     ET.register_namespace("mml", "http://www.w3.org/1998/Math/MathML")
     copy = work / "article.xml"
+    if b"<!DOCTYPE" not in head:
+        # Some files (Nature's, from Europe PMC) have none, and docling knows JATS by it.
+        head += _DOCTYPE
     copy.write_bytes(head + ET.tostring(root, encoding="utf-8"))
     markdown = to_markdown(copy)
     lost = [token for token, _ in formulas if markdown.count(token) != 1]
     for token, body in formulas:
         markdown = markdown.replace(token, body)
+    for token, tag in _SCRIPT_TAGS.items():
+        markdown = markdown.replace(token, tag)
     return Converted(
         markdown=re.sub(r"\n{3,}", "\n\n", markdown),
         formulas=len(formulas),

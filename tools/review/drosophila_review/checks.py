@@ -57,6 +57,7 @@ class Suspects:
     lost_character: list[str] = field(default_factory=list)
     three_for_times: list[str] = field(default_factory=list)
     unit_with_m_or_u: list[str] = field(default_factory=list)
+    tex_font_symbol: list[str] = field(default_factory=list)
 
     def total(self) -> int:
         return (
@@ -69,6 +70,7 @@ class Suspects:
             + len(self.lost_character)
             + len(self.three_for_times)
             + len(self.unit_with_m_or_u)
+            + len(self.tex_font_symbol)
         )
 
 
@@ -91,6 +93,9 @@ def suspects(markdown: str) -> Suspects:
     minus sign or a tilde as a character with no meaning ("set to \ufffd55mV" for −55 mV), a
     multiplication sign as a 3 ("3.3 3 10"), a mu as an m ("0.6 mF/cm 2" for 0.6 μF/cm²) and an
     omega as a U ("17.2 kU cm 2" for 17.2 kΩ cm²). A millimetre is a real unit too.
+
+    Seen in a PDF made by LaTeX (a supplementary file): the ligature ff as "↵" ("e↵ect"), ffl
+    as "✏" ("shu✏ed"), and a multiplication sign as "⇥".
     """
     body = "\n".join(
         line
@@ -110,6 +115,7 @@ def suspects(markdown: str) -> Suspects:
         unit_with_m_or_u=_contexts(
             r"(?<![A-Za-z])m[mFLlgA](?![A-Za-z])|(?<=\d )[kMG]?U(?![A-Za-z.])", body
         ),
+        tex_font_symbol=_contexts("[↵✏⇥⇡]", body),
     )
 
 

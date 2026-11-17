@@ -140,3 +140,50 @@ def test_a_jats_file_that_declares_entities_is_refused(tmp_path: Path) -> None:
         assert "entities" in str(error)
     else:
         raise AssertionError("an entity declaration was accepted")
+
+
+def test_a_jats_file_with_no_doctype_is_given_one(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><article><body><p>text</p></body></article>'
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    jats.convert(article, work, lambda copy: copy.read_text())
+    assert "<!DOCTYPE article PUBLIC" in (work / "article.xml").read_text()
+
+
+def test_a_formula_set_between_paragraphs_is_kept(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<article xmlns:mml="http://www.w3.org/1998/Math/MathML"><body><sec><p>before</p>'
+        '<disp-formula id="Equ1"><label>1</label><mml:math><mml:mover accent="true"><mml:mrow>'
+        "<mml:mi>X</mml:mi></mml:mrow><mml:mrow><mml:mo>ˆ</mml:mo></mml:mrow></mml:mover>"
+        "</mml:math></disp-formula><p>after</p></sec></body></article>"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    done = jats.convert(article, work, lambda copy: re.sub(r"<[^>]+>", " ", copy.read_text()))
+    assert r"$$\hat{X} \tag{1}$$" in done.markdown
+    assert (done.tokens_lost, done.unknown) == ([], [])
+
+
+def test_subscripts_and_superscripts_of_the_text_are_kept(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        "<article><body><p>below 10<sup>\u22126</sup> at <italic>r</italic><sub><italic>t</italic>"
+        '</sub> in cm<sup>2</sup>, as shown<xref ref-type="bibr" rid="b1"><sup>1</sup></xref>'
+        '<sup>,</sup><xref ref-type="bibr" rid="b2"><sup>2</sup></xref></p></body></article>'
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    done = jats.convert(article, work, lambda copy: re.sub(r"<[^>]+>", "", copy.read_text()))
+    assert (
+        "below 10<sup>\u22126</sup> at r<sub>t</sub> in cm<sup>2</sup>, as shown[1],[2]"
+        in done.markdown
+    )
+
+
+def test_the_ligatures_of_a_latex_font_are_listed() -> None:
+    found = checks.suspects("the e↵ectome, shu✏ed, of a D ⇥ D matrix")
+    assert len(found.tex_font_symbol) == 3
