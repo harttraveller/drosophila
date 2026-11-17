@@ -137,7 +137,7 @@ Liu TX et al. Connectomic features underlying diverse synaptic connection streng
 - A · article · from 1.3. Synapse counts, physiological strength, error and variability
 - For: B3, B4, model
 
-#### [ ] Scheffer 2025
+#### [x] Scheffer 2025
 
 Scheffer LK. Synapse Detection Efficiency in EM Drosophila Connectomics. *bioRxiv*, 2025.
 
