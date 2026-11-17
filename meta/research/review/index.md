@@ -250,12 +250,13 @@ Seki Y et al. Physiological and morphological characterization of local interneu
 - A · article · from section 3: The antennal lobe's local neurons (ticket Q012)
 - For: Q012, C2, B1
 
-#### [ ] Yaksi 2010
+#### [x] Yaksi 2010
 
 Yaksi E, Wilson RI. Electrical coupling between olfactory glomeruli. *Neuron* 67(6):1034-1047, 2010.
 
 - **Why first:** Excitatory local neurons that act through electrical synapses (Q012).
 - **Link:** [doi:10.1016/j.neuron.2010.08.041](https://doi.org/10.1016/j.neuron.2010.08.041) · open (PMC2954501)
+- **Data and code:** none deposited; the supplemental figures (S1 to S5) are in the folder, in the version the erratum corrected
 - **Folder:** `yaksi-2010`
 - A · article · from 1.5. Gap junctions and electrical synapses
 - For: B6, `references.md` (smell), Q012, C2, B7
