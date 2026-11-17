@@ -229,12 +229,13 @@ Brezovec BE et al. Mapping the neural dynamics of locomotion across the Drosophi
 - A · article · from section 2: The resting and behaving brain: brain-wide recordings
 - For: Q016, Q006, D1, C4, C6
 
-#### [ ] Shiu model code
+#### [x] Shiu model code
 
 philshiu (GitHub account; the code of Shiu et al. 2024). Drosophila_brain_model: activate and silence neurons in a computational model based on the fruit fly connectome (the notebook figures.ipynb holds the calculations; the raw output, several GB, is in an online archive the README links). *GitHub repository*.
 
 - **Why first:** The published model's own code and notebook, for the source of the Giant Fiber figure (Q018) and every constant.
 - **Link:** [github.com/philshiu/Drosophila_brain_model](https://github.com/philshiu/Drosophila_brain_model) · open (GitHub)
+- **Data and code:** the raw output of the paper's simulations, <https://doi.org/10.17617/3.CZODIW> (Edmond, MIT, `results.zip` 4.5 GB; fetched 2026-11-17)
 - **Folder:** `shiu-model-code`
 - A · code · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q018, L3, B4

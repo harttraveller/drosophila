@@ -33,3 +33,7 @@ Found by using it on these files; each has a test.
 - Pospisil 2024's Supplementary Information has nine displayed formulas not transcribed and inline maths as its PDF's text gives it.
 - Aimon 2023: 35 of 334 sentences of the XML's Markdown are not found letter for letter in the PDF's text; not looked into.
 - Beiran 2025's Supplementary Information is not transcribed (waits for the article).
+
+## Later the same day
+
+The archive of the Shiu model's raw output came down whole after one break: Edmond's transfer stopped at 3.8 of 4.5 GB (curl's exit 18), and `curl -C -` took it up from there; the md5 is the record's and the zip tests sound. Shiu model code is ticked: fifteen boxes.

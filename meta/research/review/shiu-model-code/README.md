@@ -16,5 +16,5 @@ This source is the code of the published model (Shiu et al. 2024); the article i
 
 - Link: https://doi.org/10.17617/3.CZODIW (Edmond, the Max Planck Society's repository; version 3, 2023-09-20, MIT)
 - Directory: data/edmond-3.CZODIW/
-    - `results.zip` (4,499,610,373 bytes; md5 f6f2e314821fa6a4196214e3b2b14bc4 by the record): the output the README says is too large for the repository.
+    - `results.zip` (4,499,610,373 bytes; its md5 is the record's, f6f2e314821fa6a4196214e3b2b14bc4, and the archive tests sound): the output the README says is too large for the repository. 11,157 files, 4.5 GB unpacked: 11,012 `.parquet`, 142 `.csv`, three `.pickle`. Not unpacked. The transfer broke once at 3.8 GB and was resumed from there.
 - The record's other nine files are copies of files in the repository and were not fetched.
