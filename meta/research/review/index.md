@@ -483,13 +483,13 @@ Hampel S et al. Distinct subpopulations of mechanosensory chordotonal organ neur
 
 ### What a real fly does, to score against
 
-#### [ ] McKenzie-Smith 2025
+#### [x] McKenzie-Smith 2025
 
 McKenzie-Smith GC et al. Capturing continuous, long timescale behavioral changes in Drosophila melanogaster postural data. *PLoS Comput Biol*, 2025.
 
 - **Why first:** 47 flies tracked for up to seven days each: a time budget for a fly left alone. The data deposit is the thing wanted.
 - **Link:** [doi:10.1371/journal.pcbi.1012753](https://doi.org/10.1371/journal.pcbi.1012753) · open (PMC11813078)
-- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis; the article, its supplementary files and the code are in the folder (2026-11-17); of the data deposit, which is handed out file by file through Globus, three flies of 47 are in the folder; only the behaviour labels (under 2 MB a fly) are needed for a time budget
+- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis; the article, its supplementary files and the code are in the folder (2026-11-17); of the data deposit, which is handed out file by file through Globus, the user fetched 18 flies of 47 (57 GB, 2,170 hours of labelled behaviour) and stopped there
 - **Folder:** `mckenzie-smith-2025`
 - A · article · from section 8: Spontaneous behaviour of a fly left alone: time budget, bouts, behaviour maps, datasets
 - For: Q016, D1, D2, C4, finding 33, experiment library, plan phase 12 (empty arena)

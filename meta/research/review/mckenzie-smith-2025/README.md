@@ -28,7 +28,12 @@ Fetched: 2026-11-17
 
 - Link: https://doi.org/10.34770/1sab-8845 (Princeton's data repository; by the index, one HDF5 file per fly with tracked body parts, behaviour labels, temperature, humidity and lights, and cropped videos, for 47 flies of up to seven days each)
 - The repository's page answers a plain fetch with a check for a browser ("Verifying connection"), and its files are handed out one by one through Globus, so the fetching is the user's. By the user, the per-fly `.h5` files alone are 100 GB or more.
-- **Being fetched by the user, file by file (2026-11-17)**, into `data/princeton-1sab-8845/`, one `.h5` file a fly, named `<date>_cam<n>_flid<n>.h5` and of 2 to 4.5 GB each. The files are listed and checked here when the fetching is done.
+- **Fetched in part by the user, file by file, 2026-11-17: 18 flies of the paper's 47.** The user stopped there (about half of the `.h5` files, the rest being as much again). In `data/princeton-1sab-8845/`, one file a fly:
+    - `20220217_cam1_flid1.h5` to `flid4.h5`, `20220217_cam2_flid5.h5` to `flid8.h5`, `20220217_cam3_flid9.h5` to `flid12.h5`, `20220217_cam4_flid13.h5` to `flid15.h5` (the fifteen flies of the first experiment), and `20220313_cam3_flid16.h5` to `flid18.h5` (three of the second);
+    - 56.9 GB together, 2.0 to 4.5 GB each; the recordings run from 75 to 187 hours a fly, 2,170 hours in all.
+    - Each of the 18 was opened and its labels and tracks read at their first and last frames, so none is cut short. No checksum was to be had.
+- **Five more files in the folder are cut short and cannot be opened** (`20220313_cam3_flid19.h5` and `20220313_cam4_flid20.h5` to `flid23.h5`, 0.2 to 1.3 GB): downloads that were stopped part way. They are to be deleted or fetched again; they were left for the user.
+- Not fetched: the files of the other flies and the videos. The repository's `data/data-index-per-fly.csv` (in `repo/`) lists every fly with its file, well and time of death (68 rows).
 - What a file holds, from `20220217_cam1_flid2.h5` (80 hours at 99.96 frames a second, 28,788,480 frames):
     - `behaviors` (one label a frame; 0.7 MB stored) and `behavior_names`: unstereotyped, idle, proboscis extension, fore groom, hind groom, wing groom, altered locomotion, locomotion, on edge;
     - `on_edge`, `temperature`, `relative_humidity` (a value a frame; about 1 MB together);
@@ -36,4 +41,3 @@ Fetched: 2026-11-17
     - `tracks` (x and y of 14 body points a frame; 2.0 GB) and `node_names`;
     - attributes: frame rate, start time, lights on and off, arena centre, video quadrant.
 - **The time budget the index wants needs only the labels**, under 2 MB a fly; the body-point tracks are nearly all of each file. The tracks are kept as they come; they are not needed for the time budget.
-- The repository's `data/data-index-per-fly.csv` (in `repo/`) lists every fly with its file, well and time of death.
