@@ -32,7 +32,13 @@ The usual way is the project's tool, which runs the first command below, repairs
 uv run transcribe pdf paper/<name>.pdf     # a PDF with a text layer
 uv run transcribe jats paper/<id>.xml      # JATS XML (from Europe PMC), formulas as LaTeX
 uv run transcribe check paper/<name>.pdf   # report on the transcription already there
+uv run transcribe tex paper/source/unpacked/main.tex --bbl <file.bbl> --out paper/<id>.source.md   # LaTeX source (arXiv)
+uv run transcribe tables paper/<name>.pdf  # compare the tables of the transcription with the PDF's lines
 ```
+
+For an arXiv paper, fetch the authors' LaTeX source as well as the PDF (`https://arxiv.org/e-print/<id>`, a gzipped tar: unpack it into `paper/source/unpacked/` with the `data` filter, and run nothing of it). `transcribe tex` turns it into Markdown with the authors' own inline maths, equations and tables, the citations as the bibliography's numbers and the figures, tables and equations numbered as in the PDF; that file is the one to read for maths and tables, and the transcription of the PDF is kept beside it.
+
+`transcribe tables` is for a transcription made from a PDF: the converter can run neighbouring rows of a table together or drop one. It lists the rows whose words are not together on a line of the PDF. Settle each on the page; a long table of plain rows is better rebuilt from the PDF's text lines than mended.
 
 The XML of an open-access article in PMC is at `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`. It carries the formulas properly, which a PDF's text does not (Cell's PDFs give a decimal point in maths as a colon, a slash as an equals sign), so use it when it exists. The PDF is still wanted for the figures.
 

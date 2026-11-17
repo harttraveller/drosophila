@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
-from drosophila_review import checks, dashes, jats, textlayer
+from drosophila_review import checks, dashes, jats, tables, tex, textlayer
 from drosophila_review.mathml import Converter
 
 MML = 'xmlns="http://www.w3.org/1998/Math/MathML"'
@@ -292,3 +292,125 @@ def test_a_figure_inside_a_figure_is_set_after_it(tmp_path: Path) -> None:
     assert done.captions_missing == []
     order = [done.markdown.index(word) for word in ("parent", "first", "second", "after")]
     assert order == sorted(order)
+
+
+def test_latex_floats_are_numbered_through_a_supplement() -> None:
+    source = (
+        r"\begin{figure}\caption{One.}\label{fig:a}\end{figure}"
+        r"\begin{equation}x=1\label{eq:a}\end{equation}"
+        r"\appendix\setcounter{figure}{0}\setcounter{equation}{0}"
+        r"\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\theequation}{S\arabic{equation}}"
+        r"\captionsetup[figure]{name=Supplementary Fig.,labelsep=bar}"
+        r"\begin{figure}\caption{Two.}\label{fig:b}\end{figure}"
+        r"\begin{equation}y=2\label{eq:b}\end{equation}"
+        r"\begin{table}\caption*{\textbf{Supplementary Table 3.} Written by hand.}\end{table}"
+    )
+    numbering = tex.number_floats(source)
+    assert numbering.labels == {
+        "fig:a": ("figure", "1"),
+        "eq:a": ("equation", "1"),
+        "fig:b": ("figure", "S1"),
+        "eq:b": ("equation", "S1"),
+    }
+    assert numbering.figures == ["Figure 1", "Supplementary Fig. S1"]
+    assert numbering.equations == ["1", "S1"]
+    assert numbering.tables == [""]
+
+
+def test_latex_citations_and_references_become_numbers() -> None:
+    numbering = tex.Numbering(labels={"fig:b": ("figure", "S1"), "eq:a": ("equation", "2")})
+    numbers = tex.bibliography_numbers([
+        (r"\bibitem{smith} A. \bibitem[x]{jones} B.", ""),
+        (r"\bibitem{lee} C.", "S"),
+    ])
+    assert numbers == {"smith": "1", "jones": "2", "lee": "S1"}
+    prepared, citations, missing, references = tex.prepare(
+        r"As shown~\citep{jones,lee} and \cite{nobody} in \autoref{fig:b}B and \eqref{eq:a}, "
+        r"\resizebox{\textwidth}{!}{%"
+        "\n"
+        r"\begin{tabular}{l}a\end{tabular}}",
+        numbers,
+        numbering,
+    )
+    assert "As shown [2, S1] and [?nobody] in Figure S1B and (2)," in prepared
+    assert (citations, missing, references) == (2, ["nobody"], 2)
+    assert r"\resizebox" not in prepared and prepared.rstrip().endswith(r"\end{tabular}")
+
+
+def test_pandoc_output_is_finished_with_the_numbers() -> None:
+    numbering = tex.Numbering(
+        equations=["S1"], figures=["Fig. 2"], tables=["Supplementary Table 1", ""]
+    )
+    markdown = (
+        "Text $`x_i`$ with a citation \\[3, S1\\].\n\n"
+        "\\begin{equation}\n\\label{eq:a} F = m a\n\\end{equation}\n\n"
+        '<figure id="fig:x">\n<img src="figures/a.png" />\n'
+        "<figcaption><strong>A title.</strong> And <em>more</em>.</figcaption>\n</figure>\n\n"
+        "| a | b |\n|---|---|\n| 1 | 2 |\n\nA caption that pandoc sets after its table.\n\n"
+        "<table>\n<caption><strong>Supplementary Table 9.</strong> By hand.</caption>\n"
+        "<tr><td>1</td></tr>\n</table>\n\nThe text goes on.\n"
+    )
+    done = tex.finish(markdown, numbering)
+    assert "Text $x_i$ with a citation [3, S1]." in done
+    assert r"$$F = m a \tag{S1}$$" in done
+    assert "![Fig. 2](figures/a.png)\n\nFig. 2: **A title.** And *more*." in done
+    assert "Supplementary Table 1: A caption that pandoc sets after its table." in done
+    assert "<caption><strong>Supplementary Table 9.</strong> By hand.</caption>" in done
+    assert "\n\nThe text goes on.\n" in done
+
+
+def test_a_table_row_is_found_on_a_line_of_the_pdf_or_listed() -> None:
+    lines = [
+        tables.Line(1, "Driver line Cells Pairs"),
+        tables.Line(1, "SS01562 DNg02 12"),
+        tables.Line(1, "R42B02 DNg02, DNg03 36*"),
+        tables.Line(1, "SS02624 DNg02 8"),
+        tables.Line(1, "A caption that wraps over"),
+        tables.Line(1, "two lines 7"),
+    ]
+    markdown = (
+        "| Driver line | Cells | Pairs |\n|---|---|---|\n"
+        "| SS01562 R42B02 | DNg02 DNg02, DNg03 | 12 36* |\n"
+        "| SS02624 | DNg02 | 8 |\n"
+        "| A caption that wraps over two lines | | 7 |\n"
+    )
+    (report,) = tables.compare(lines, markdown)
+    assert report.rows == 4
+    # the merged row is still "found" over two lines; the check that catches it is by count
+    assert [r.markdown_line for r in report.not_found] == []
+    good = "| SS01562 | DNg02 | 12 |\n| SS02625 | DNg02 | 8 |\n"
+    (report,) = tables.compare(lines, good)
+    assert [(r.markdown_line, round(r.found, 2)) for r in report.not_found] == [(2, 0.67)]
+    assert [line.text for line in report.unaccounted] == []
+
+
+def test_a_line_of_the_pdf_that_no_row_accounts_for_is_listed() -> None:
+    lines = [
+        tables.Line(2, "alpha 1 2"),
+        tables.Line(2, "beta 3 4"),
+        tables.Line(2, "gamma 5 6"),
+    ]
+    (report,) = tables.compare(lines, "| alpha | 1 | 2 |\n| gamma | 5 | 6 |\n")
+    assert report.not_found == []
+    assert [line.text for line in report.unaccounted] == ["beta 3 4"]
+
+
+def test_a_latex_article_keeps_its_title_and_abstract(tmp_path: Path) -> None:
+    main = tmp_path / "main.tex"
+    main.write_text(
+        r"\title{How much of \textit{fly} walking?}\begin{document}\maketitle"
+        r"\begin{abstract}Short.\end{abstract}Body~\cite{a}."
+        r"\begin{thebibliography}{9}\bibitem{a} A.\end{thebibliography}\end{document}"
+    )
+    seen: list[str] = []
+
+    def fake_pandoc(latex: str) -> str:
+        seen.append(latex)
+        return "# Abstract\n\nShort.\n\nBody \\[1\\].\n"
+
+    done = tex.convert(main, [], fake_pandoc)
+    assert r"\section*{Abstract}Short." in seen[0] and "Body [1]." in seen[0]
+    assert done.markdown.startswith(
+        "# How much of fly walking?\n\n# Abstract\n\nShort.\n\nBody [1]."
+    )
+    assert (done.citations, done.keys_missing) == (1, [])

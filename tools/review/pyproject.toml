@@ -1,12 +1,13 @@
 [project]
 name = "drosophila-review"
 version = "0.1.0"
-description = "Turns an article (a PDF, or JATS XML) into Markdown for the literature review and checks the result against the source."
+description = "Turns an article (a PDF, JATS XML, or LaTeX source) into Markdown for the literature review and checks the result against the source."
 requires-python = ">=3.13"
 dependencies = [
     "defusedxml>=0.7.1",
     "docling>=2.150.1",
     "latex2mathml>=3.81.1",
+    "pypandoc-binary>=1.15",
     "pypdfium2>=5.15.2",
 ]
 

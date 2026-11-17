@@ -3,6 +3,8 @@
     transcribe pdf PAPER.pdf      write PAPER.md beside the PDF, repair it, and report
     transcribe jats ARTICLE.xml   write ARTICLE.md beside the XML, formulas as LaTeX, and report
     transcribe check PAPER.pdf    report on the PAPER.md that is already there
+    transcribe tex MAIN.tex       write MAIN.md beside the LaTeX source (--out for another place)
+    transcribe tables PAPER.pdf   compare the tables of PAPER.md with the lines of the PDF
 
 A PDF is converted by docling's standard pipeline without OCR, which takes the PDF's own text:
 use it only for a PDF that has a text layer. The repair puts back the dashes the converter drops
@@ -13,12 +15,21 @@ compare the Markdown with the PDF's text, so they cannot see what that text itse
 A JATS file (for instance the full text Europe PMC serves for an open-access article) carries
 its formulas as MathML, and nothing of the above applies to it.
 
+A LaTeX source (arXiv serves one for most of its papers) carries the authors' own maths and
+tables. It is converted by pandoc, which reads it as text and runs nothing of it; give each
+bibliography file with --bbl FILE, or --bbl FILE:S for one whose numbers carry a prefix.
+
+`tables` lists, for each table of the Markdown, the rows whose words are not together on a line
+of the PDF, and lines of the PDF inside the table that no row accounts for: a list of places to
+look at on the page, which includes harmless ones (a cell that wraps, a header).
+
 The exit code is 0 unless the conversion itself failed: what the report lists is for a reader,
 not a failed check.
 """
 
 import argparse
 import inspect
+import os
 import re
 import shutil
 import subprocess
@@ -29,7 +40,7 @@ from pathlib import Path
 import latex2mathml.exceptions
 from latex2mathml.converter import convert as parse_latex
 
-from drosophila_review import checks, dashes, jats, textlayer
+from drosophila_review import checks, dashes, jats, tables, tex, textlayer
 
 # The parser's errors have no common base class of their own.
 _PARSE_ERRORS: tuple[type[Exception], ...] = (
@@ -175,12 +186,71 @@ def transcribe_jats(xml: Path) -> None:
     _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(done.markdown))
 
 
+def _pandoc(latex: str) -> str:
+    import pypandoc
+
+    return pypandoc.convert_text(
+        latex, "gfm+tex_math_dollars", format="latex", extra_args=["--wrap=none"]
+    )
+
+
+def transcribe_tex(main_file: Path, bibliographies: list[str], out: Path | None) -> None:
+    pairs: list[tuple[Path, str]] = []
+    for spec in bibliographies:
+        name, _, prefix = spec.partition(":")
+        pairs.append((Path(name), prefix))
+    done = tex.convert(main_file, pairs, _pandoc)
+    target = out or main_file.with_suffix(".md")
+    markdown = done.markdown
+    if target.parent.resolve() != main_file.parent.resolve():
+        # The source names its pictures relative to itself.
+        there = os.path.relpath(main_file.parent.resolve(), target.parent.resolve())
+        markdown = re.sub(
+            r'(\]\(|<(?:img|embed) src=")(?![a-z]+:|/)', lambda m: f"{m.group(1)}{there}/", markdown
+        )
+    target.write_text(markdown)
+    print(f"wrote {target}")
+    print(f"citations written as numbers: {done.citations}")
+    _show("citation keys that no bibliography has", done.keys_missing)
+    numbering = done.numbering
+    print(f"references to figures, tables and equations written as numbers: {done.references}")
+    print(
+        f"figures: {len(numbering.figures)}; tables: {len(numbering.tables)}; "
+        f"numbered equations: {len(numbering.equations)}"
+    )
+    print(f"HTML left in the Markdown (tables with spanning cells): {markdown.count('<table')}")
+    _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(markdown))
+
+
+def report_tables(pdf: Path, markdown: str) -> None:
+    lines = tables.visual_lines(pdf)
+    reports = tables.compare(lines, markdown)
+    rows = sum(r.rows for r in reports)
+    missing = sum(len(r.not_found) for r in reports)
+    print(f"tables: {len(reports)}; rows: {rows}; rows not found on a line of the PDF: {missing}")
+    for n, r in enumerate(reports, 1):
+        if not r.not_found and not r.unaccounted:
+            print(f"table {n} (line {r.markdown_line}, {r.rows} rows): every row found")
+            continue
+        print(
+            f"table {n} (line {r.markdown_line}, {r.rows} rows): {len(r.not_found)} rows not "
+            f"found, {len(r.unaccounted)} lines of the PDF unaccounted"
+        )
+        for row in r.not_found[:12]:
+            print(f"    line {row.markdown_line} ({row.found:.0%}): {row.row[:150]}")
+            print(f"        nearest, page {row.page}: {row.nearest[:150]}")
+        for line in r.unaccounted[:8]:
+            print(f"    unaccounted, page {line.page}: {line.text[:110]}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="transcribe", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("what", choices=["pdf", "jats", "check"])
+    parser.add_argument("what", choices=["pdf", "jats", "check", "tex", "tables"])
     parser.add_argument("file", type=Path)
+    parser.add_argument("--bbl", action="append", default=[], metavar="FILE[:PREFIX]")
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
     source: Path = args.file
     if not source.is_file():
@@ -189,11 +259,16 @@ def main() -> None:
         transcribe_pdf(source)
     elif args.what == "jats":
         transcribe_jats(source)
+    elif args.what == "tex":
+        transcribe_tex(source, args.bbl, args.out)
     else:
         markdown = source.with_suffix(".md")
         if not markdown.is_file():
             raise SystemExit(f"transcribe: no transcription beside it: {markdown}")
-        report(source, markdown.read_text())
+        if args.what == "tables":
+            report_tables(source, markdown.read_text())
+        else:
+            report(source, markdown.read_text())
 
 
 if __name__ == "__main__":
