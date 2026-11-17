@@ -7,6 +7,7 @@ Fetched: 2026-11-16
 - Link: https://doi.org/10.1016/j.cell.2026.08.014
 - Directory: paper/
 - The transcription was made with the standard pipeline (the PDF has a text layer). Where a line of the PDF ended on a dash, the converter dropped the dash ("20–30 Hz" came out as "2030 Hz"); 25 of these were put back from the PDF's own text (as a hyphen, which is how the converter writes every dash): eight number ranges, three DOIs, one range of figure panels and thirteen hyphenated terms. Seven joined words that could not be settled were left ("nearinteger", "fieldpotential", "colorblind", "visualpathway", "neuronrendering", "Singlecell", "ofmass").
+- Corrected on 2026-11-17 from pictures of the pages: the maths. The text this journal's PDFs carry gives the maths font wrongly (a point as a colon, a comma as a semicolon, a slash as an equals sign, a root sign after its argument), and the transcription had copied it: "p = 4:4× 10- 55" for p = 4.4 × 10^-55, "πab 3 =2" for πab√3/2, "SSres=SStot" for SS_res/SS_tot. 62 places were corrected (p-values and effect sizes in the text and legends, the powers of ten, and the formulas of the Methods) and written as maths. A marker at the head of the Methods says so.
 - The PDF is the article and its STAR Methods (30 pages). Figures S1 to S14 are not in it.
 
 ### Repo

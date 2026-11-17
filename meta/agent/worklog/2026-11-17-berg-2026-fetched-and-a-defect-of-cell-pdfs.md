@@ -37,3 +37,14 @@ The standard pipeline copies the text layer, so the transcription has these too,
 For the tool: after a Cell paper is transcribed, list every `digit:digit`, every `;` and `=` between symbols and every overline run, and settle each against the page.
 
 No code changed; checks not run.
+
+## Later the same day: Hoeller 2026's maths corrected
+
+Nine places on pages 5, 11, 22, 26, 27, 28 and 30 of Hoeller 2026 were cut out as pictures and read. Every one bore the rule out, the two that had only been seen in the text included: the comma ("(i = 1,…,8)", "(h0, v0)", "(a, b)") and the slash ("v = y/√3", "πab√3/2", "R² = 1 − SS_res/SS_tot", "σ_i = FWHM_i/(2√(2 log 2))").
+
+- **62 places corrected** in the transcription, each written as maths: 26 by exact match, once each (the coordinate definitions, the sums for the feature vector and for N_eff, the fit parameters, the area of a receptive field, R², the conversion from a width at half maximum, the medians and effect size of the Mann-Whitney test, the saturation value in a legend), and 36 by pattern (eight p-values with a power of ten of which one was in the exact matches, three "p = 0.0039", ten thresholds such as 5 × 10^-4, seven 10^-6, nine R²). Each pattern's matches were printed in context and read before and after.
+- After it, no `digit:digit`, no overline run, no stray root sign and no "10- n" is left in the file, and `latex2mathml` parses all the maths spans.
+- Not every p-value was looked at on its page: two were (pages 11 and 30), and the rest follow the same rule.
+- What this changes for the review: the numbers of this paper that the earlier transcription gave with a colon were wrong as text though recognisable; the formula for the size of a receptive field was unrecognisable.
+- The supplemental figures' transcription (a PDF made by another program) has no such places.
+
