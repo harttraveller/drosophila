@@ -270,28 +270,29 @@ Azevedo A et al. Connectomic reconstruction of a female Drosophila ventral nerve
 
 - **Why first:** A leg motor neuron atlas with muscle targets, in the female nerve cord (Q028). Its supplementary table is the thing wanted.
 - **Link:** [doi:10.1038/s41586-024-07389-x](https://doi.org/10.1038/s41586-024-07389-x) · open (PMC11348827)
-- **Data and code:** <https://github.com/htem/FANC_auto_recon> (the `fanc` package, GPL-3.0; the page says the latest reconstruction is restricted to authorised members of the FANC community, through CAVE)
+- **Data and code:** <https://github.com/htem/FANC_auto_recon> (the `fanc` package, GPL-3.0; the page says the latest reconstruction is restricted to authorised members of the FANC community, through CAVE); <https://github.com/EllenLesser/Azevedo_Lesser_Phelps_Mark_2023> (the scene files the supplementary tables link to, one per muscle, and the paper's tables and scripts; found through those links, 2026-11-17); the Supplementary Information (Supplementary Tables 1 and 2 and the methods of the motor neuron atlas) is in the folder, the article is not yet
 - **Folder:** `azevedo-2024`
 - A · article · from 1.1. The connectomes and their data releases
 - For: A9, Q028, A1, H5, body, F7, F8, finding 29
 
-#### [ ] Cheong 2026
+#### [x] Cheong 2026
 
 Cheong HSJ, Eichler K, Stürner T, Asinof SK, Champion AS, Marin EC, Oram TB, Sumathipala M, et al. (16 authors; last: FlyEM Project Team, Jefferis GSXE, Card GM). Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome. *eLife* 13, 2026.
 
 - **Why first:** The male nerve cord's motor neurons.
 - **Link:** [doi:10.7554/elife.96084](https://doi.org/10.7554/eLife.96084) · open (PMC13384506)
+- **Data and code:** <https://github.com/gmcard/Cheong_et_al_2024_eLife> (CC-BY-4.0); Supplementary files 1 to 8 on the article page (fetched 2026-11-17; file 3 is the motor neurons with their light-level matches)
 - **Folder:** `cheong-2026`
 - A · article · from 1.1. The connectomes and their data releases
 - For: A5, A9, Q013, Q028, Q011, Q024, Q008, F4 to F8
 
-#### [ ] Stürner 2025
+#### [x] Stürner 2025
 
 Stürner T et al. Comparative connectomics of Drosophila descending and ascending neurons. *Nature* 643(8070):158-172, 2025.
 
 - **Why first:** Descending neurons matched across three datasets, to carry published names to MaleCNS (Q001, Q019).
 - **Link:** [doi:10.1038/s41586-025-08925-z](https://doi.org/10.1038/s41586-025-08925-z) · open (PMC12222017)
-- **Data and code:** <https://github.com/flyconnectome/2023neckconnective> (15 tab-separated supplemental files: DNs and ANs of FAFB, FANC and MANC, the identification of DNs against driver-line images, MANC to FANC matching, dimorphic DNs and ANs; no licence stated)
+- **Data and code:** <https://github.com/flyconnectome/2023neckconnective> (15 tab-separated supplemental files: DNs and ANs of FAFB, FANC and MANC, the identification of DNs against driver-line images, MANC to FANC matching, dimorphic DNs and ANs; no licence stated); the journal's Supplementary Files 1 to 16 (fetched 2026-11-17)
 - **Folder:** `sturner-2025`
 - A · article · from 1.4. Matching cell types across datasets, names, and driver lines
 - For: A5, Q001, Q013, Q019
@@ -313,37 +314,40 @@ Pugliese SM et al. Connectome simulations identify a central pattern generator f
 
 - **Why first:** Leg rhythm simulated from the nerve cord connectome.
 - **Link:** [doi:10.1038/s41586-026-11195-y](https://doi.org/10.1038/s41586-026-11195-y) · unknown
-- **Data and code:** preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387)
+- **Data and code:** preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387); <https://github.com/smpuglie/Pugliese_cpg_2025> (now `smpuglie/Pugliese_2026`; code and results of the simulations); the journal's Supplementary Information is in the folder, the journal's article is not yet
 - **Folder:** `pugliese-2026`
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q028, G1, H1, D1, model, experiment library, B2, Q011
 
-#### [ ] Guan 2026
+#### [x] Guan 2026
 
 Guan I et al. How much of fly walking is written in the wiring? *arXiv* 2609.38665, 2026.
 
 - **Why first:** What in such a simulation is specific to the real wiring and what a rewired network also gives.
 - **Link:** [arxiv.org/abs/2609.38665](https://arxiv.org/abs/2609.38665) · open (arXiv)
+- **Data and code:** none out yet (to be deposited "upon publication"); the authors' TeX source from arXiv is in the folder
 - **Folder:** `guan-2026`
 - A · preprint · from 5.7. Whole-body models and embodied simulation
 - For: Q028, L5, model
 
-#### [ ] Minnick 2026
+#### [x] Minnick 2026
 
 Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome. *arXiv*, 2026.
 
 - **Why first:** An untuned spiking connectome whose motor neurons move the legs of a body: the nearest work to this project that was found.
 - **Link:** [arxiv.org/abs/2610.33881](https://arxiv.org/abs/2610.33881) · open (arXiv; PMC13738919)
+- **Data and code:** none named in the paper; the authors' TeX source from arXiv is in the folder
 - **Folder:** `minnick-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q014, Q016, Q028, C1, H1, L5, model, experiment library
 
-#### [ ] Özdil 2025
+#### [x] Özdil 2025
 
 Özdil PG et al. Musculoskeletal simulation of limb movement biomechanics in Drosophila melanogaster. *arXiv* 2509.06426, 2025 (a search result lists it at ICLR 2026).
 
 - **Why first:** A leg model with muscles built from X-ray scans.
 - **Link:** [arxiv.org/abs/2509.06426](https://arxiv.org/abs/2509.06426) · open (arXiv)
+- **Data and code:** none named in the paper; the authors' TeX source from arXiv is in the folder
 - **Folder:** `ozdil-2025`
 - A · preprint · from 5.1. Leg muscles and motor neurons
 - For: Q028, H4, H5, body
@@ -360,12 +364,13 @@ Vaxenburg R et al. Whole-body physics simulation of fruit fly locomotion. *Natur
 - For: Q029, Q021, A2, H7, H9, I3
 - Cited by the project as Vaxenburg et al. 2025, on less than its full text
 
-#### [ ] Karashchuk 2025
+#### [x] Karashchuk 2025
 
 Karashchuk L et al. Sensorimotor delays constrain robust locomotion in a 3D kinematic model of fly walking. *eLife*, 2025.
 
 - **Why first:** The delays from sense to muscle that walking tolerates (Q030).
 - **Link:** [doi:10.7554/elife.99005](https://doi.org/10.7554/eLife.99005) · open (PMC12081000)
+- **Data and code:** <https://github.com/lambdaloop/layered-walking> (code; no data: a computational study)
 - **Folder:** `karashchuk-2025`
 - A · article · from section 3: Synaptic physiology, electrical synapses, and delays
 - For: Q030, Q028, K1, body, Q028 (H3)
