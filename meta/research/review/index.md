@@ -509,12 +509,13 @@ Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff 
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: experiment library, L4, L3
 
-#### [ ] Dallmann 2026
+#### [x] Dallmann 2026
 
 Dallmann CJ et al. A dedicated brain circuit controls forward walking in Drosophila. *bioRxiv*, 2026.
 
 - **Why first:** Central brain neurons that start walking (limitation D1).
 - **Link:** [doi:10.64898/2026.01.04.697356](https://doi.org/10.64898/2026.01.04.697356) · open (bioRxiv)
+- **Data and code:** <https://github.com/chrisjdallmann/roadrunner> (code of the figures); three supplementary tables on the preprint's page, the first being the circuit's neurons with their connectome identifiers (fetched by the user, 2026-11-17); the recordings are promised "at the time of publication"
 - **Folder:** `dallmann-2026`
 - A · preprint · from 5.6. Descending control of walking
 - For: D1, Q016, Q011, D4, experiment library

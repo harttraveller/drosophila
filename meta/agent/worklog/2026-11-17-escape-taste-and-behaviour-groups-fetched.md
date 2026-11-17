@@ -30,3 +30,9 @@ The user asked to move on while a download ran. Everything a plain fetch could g
 - **Robie 2017** is the worst text layer met so far, and the one where it mattered most: **a multiplication sign read as "3" turned "100× more than control" into "1003 more"**, ≤ came out as "%", ≥ as "R", μ as "m". About 110 places were corrected and the 23 displayed formulas of the Methods typed from the pages. The tool listed the lost characters and the units, but not "1003 more" or "FDR % 0.1": those were found by reading. Ticked.
 - For the tool, not done: a pattern for a number ending in 3 before "more", "less", "fold" or a unit, and for "%" or "R" between a word and a number.
 - 41 boxes ticked; only Dallmann 2026 is open under "Start here".
+
+## "Start here" is complete
+
+- **Dallmann 2026**: the preprint's PDF and its three supplementary tables came from the user; the transcription needed no correction; the code was cloned. Ticked.
+- Every source under "Start here" is now in its folder: 40 ticked and one, Strauss 1990, marked as not to be had, with Mendes 2013 and DeAngelis 2019 (section 5.3) fetched in its place. 42 boxes are ticked in the index as a whole.
+- What stays open in those folders is written in each README: tables not compared with their pages, inline maths left as the PDF's text gives it in several papers, the nine displayed formulas of Pospisil 2024's Supplementary Information, and the journal's own article for Pugliese 2026.
