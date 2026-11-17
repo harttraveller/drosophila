@@ -6,6 +6,7 @@ Fetched: 2026-11-16
 
 - Link: https://doi.org/10.1038/s41586-025-08746-0
 - Directory: paper/
+- The transcription is by the standard pipeline (the PDF has a text layer). On 2026-11-17 the six dashes that the converter had dropped at a line end were put back from the PDF's own text ("LMEM" for LM-EM, "splitGAL4" for split-GAL4), and `uv run transcribe check` was run on it: no formula is left out, and the colons between digits in it are ratios.
 
 ### Repo
 

@@ -26,6 +26,18 @@ uv add 'docling[vlm]'
 
 ### Conversion
 
+The usual way is the project's tool, which runs the first command below, repairs what it can and reports what is left to check by eye:
+
+```sh
+uv run transcribe pdf paper/<name>.pdf     # a PDF with a text layer
+uv run transcribe jats paper/<id>.xml      # JATS XML (from Europe PMC), formulas as LaTeX
+uv run transcribe check paper/<name>.pdf   # report on the transcription already there
+```
+
+The XML of an open-access article in PMC is at `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`. It carries the formulas properly, which a PDF's text does not (Cell's PDFs give a decimal point in maths as a colon, a slash as an equals sign), so use it when it exists. The PDF is still wanted for the figures.
+
+The commands the tool rests on:
+
 Hint: add `--enrich-formula` arg: if formulas are in the paper.
 
 #### Text layer

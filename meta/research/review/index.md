@@ -105,7 +105,7 @@ Berg S et al. Sexual dimorphism in the complete Drosophila male central nervous 
 - A · article · from 1.1. The connectomes and their data releases
 - For: A1, A2, A3, A5, A6, B4, Q005, Q006, Q023, Q029, `references.md`, L6, and the open item in `references.md`
 
-#### [ ] Transmitter ground truth
+#### [x] Transmitter ground truth
 
 funkelab / flyconnectome (the page gives no author list). drosophila_neurotransmitters: neurotransmitter ground truth. *GitHub* (the address given in Berg et al.; it now resolves to `flyconnectome/drosophila_neurotransmitters`).
 
@@ -120,7 +120,7 @@ funkelab / flyconnectome (the page gives no author list). drosophila_neurotransm
 Eckstein N et al. Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster. *Cell* 187(10):2574-2594.e23, 2024.
 
 - **Why first:** The method every sign in the model rests on, and how often it is right.
-- **Link:** [doi:10.1016/j.cell.2024.03.016](https://doi.org/10.1016/j.cell.2024.03.016) · open (PMC11106717)
+- **Link:** [doi:10.1016/j.cell.2024.03.016](https://doi.org/10.1016/j.cell.2024.03.016) · open (PMC11106717; CC BY; the full text as XML is at Europe PMC and was fetched 2026-11-17; the PDF needs a browser)
 - **Data and code:** <https://doi.org/10.5281/zenodo.10593546> (CC BY 4.0: synapse-level predictions for FAFB-FlyWire, hemibrain and MANC; `supplemental_data_1.csv`, the ground truth by cell type with the literature source; `supplemental_data_7.csv`, predictions against known transmitters by cell type; the `synister` code)
 - **Folder:** `eckstein-2024`
 - A · article · from 1.2. Neurotransmitter prediction and its correction
@@ -131,7 +131,7 @@ Eckstein N et al. Neurotransmitter classification from electron microscopy image
 Liu TX et al. Connectomic features underlying diverse synaptic connection strengths and subcellular computation. *Current Biology* 32(3):559-569.e5, 2022.
 
 - **Why first:** A measured connection strength set beside its synapse count.
-- **Link:** [doi:10.1016/j.cub.2021.11.056](https://doi.org/10.1016/j.cub.2021.11.056) · open (PMC8825683)
+- **Link:** [doi:10.1016/j.cub.2021.11.056](https://doi.org/10.1016/j.cub.2021.11.056) · needs a browser (PMC8825683 is the authors' manuscript, not under an open licence: no XML from Europe PMC, and the PDF is refused to a plain fetch)
 - **Folder:** `liu-2022`
 - A · article · from 1.3. Synapse counts, physiological strength, error and variability
 - For: B3, B4, model
