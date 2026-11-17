@@ -494,7 +494,7 @@ McKenzie-Smith GC et al. Capturing continuous, long timescale behavioral changes
 - A · article · from section 8: Spontaneous behaviour of a fly left alone: time budget, bouts, behaviour maps, datasets
 - For: Q016, D1, D2, C4, finding 33, experiment library, plan phase 12 (empty arena)
 
-#### [ ] Robie 2017
+#### [x] Robie 2017
 
 Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff W, Rubin GM, Simpson JH, et al. Mapping the Neural Substrates of Behavior. *Cell*, 2017.
 
@@ -504,7 +504,7 @@ Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff 
   - A · dataset · open
   - For: experiment library
   - Data and code: http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/BehaviorData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/SupervoxelClusteringData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/AverageAnatomyData.zip ; code https://github.com/kristinbranson/BABAM ; list of statistics https://research.janelia.org/bransonlab/FlyBowl/BehaviorResults/behaviorlist.html
-- **Data and code:** the two `.mat` files, the anatomy archive (26 GB) and the repository are in the folder (2026-11-17); the article needs the user
+- **Data and code:** the two `.mat` files, the anatomy archive (26 GB) and the repository are in the folder (2026-11-17), and so are the article, Tables S1 to S7 and Data S1 to S3, fetched by the user
 - **Folder:** `robie-2017`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: experiment library, L4, L3
