@@ -21,12 +21,13 @@ Fetched: 2026-11-17, in place of Strauss 1990, which could not be had (see `stra
 ### Data (Dryad)
 
 - Link: https://doi.org/10.5061/dryad.3p9h20r ("Data from: The manifold structure of limb coordination in walking Drosophila"; CC0; 8.33 GB by Dryad's record)
-- **Being fetched by the user in a browser (2026-11-17)**, as one zip, `doi_10_5061_dryad_3p9h20r__v20190628.zip`: Dryad's site hands files out through a browser's own request, behind a check that a plain fetch does not pass, and its API wants a token; no account is needed in a browser. Wanted in: data/dryad-3p9h20r/.
-- What the zip should hold, from the request the user's browser made (six MATLAB files, 8,329,531,331 bytes together, which is the size Dryad's record gives):
+- Fetched by the user in a browser, 2026-11-17, and unpacked (Dryad's site hands files out through a browser's own request, behind a check that a plain fetch does not pass, and its API wants a token; no account is needed in a browser). The zip was not kept and Dryad's record gives no checksum for a plain reader, so the check made is by name and size.
+- Directory: data/dryad-3p9h20r/. **All six files are there, each with exactly the size the browser's request named**; together 8,329,531,331 bytes, which is the size Dryad's record gives:
     - `Tripod-gait.mat`, 173,301 bytes;
     - `step_aspect_ratio_model_integrated_20181031-MatchExpDataFormat.mat`, 120,668,894;
     - `20181126_CanonicalGaits-DataTable.mat`, 1,396,598,137;
     - `20181025_VisualStimulus-isod1_50ms_random_dots_20180126-merged_down_downcam_Steps(_down_cam).mat`, 1,507,863,650;
     - `20181025_20180530-20180614_IsoD1_Glass_MaskedModel_1000PCs_amplitude_phase_down_downcam_Steps(_down_cam).mat`, 2,341,425,021;
     - `20181025_20180501-20180511_Moonwalker-8ms_Glass_MaskedModel_1000PCs_amplitude_phase_down_downcam_Steps(_down_cam).mat`, 2,962,802,328.
+- By their headers, the three files of 2018-10-25 and 2018-11-26 named `…Steps(_down_cam).mat` are MATLAB 7.3 files (HDF5 inside, readable with an HDF5 reader) and the other three are MATLAB 5.0 files. None was opened beyond its header line.
 - It is the limb and body kinematics of the walking flies the article measures, so it is the part a simulated walk would be scored against.

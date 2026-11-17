@@ -3248,12 +3248,12 @@ Mendes CS et al. Quantification of gait parameters in freely walking wild type a
 - A · article
 - For: Q021, G4, G7, E8, experiment library
 
-#### [ ] DeAngelis 2019
+#### [x] DeAngelis 2019
 
 DeAngelis BD, Zavatone-Veth JA, Clark DA. The manifold structure of limb coordination in walking Drosophila. *eLife* 8, 2019.
 
 - **Link:** [doi:10.7554/elife.46409](https://doi.org/10.7554/eLife.46409) · open (PMC6598772; eLife)
-- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (Dryad, CC0, 8.33 GB: the walking flies' limb and body kinematics; Dryad gives files to a browser and not to a plain fetch, so it is the user's to fetch; being fetched 2026-11-17); <https://github.com/ClarkLabCode/GaitPaperCode> (GPL-3.0). The article and the code were fetched 2026-11-17 in place of Strauss 1990.
+- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (Dryad, CC0, 8.33 GB: the walking flies' limb and body kinematics; Dryad gives files to a browser and not to a plain fetch, so the user fetched it; in the folder, 2026-11-17, six files with the sizes Dryad names); <https://github.com/ClarkLabCode/GaitPaperCode> (GPL-3.0). The article and the code were fetched 2026-11-17 in place of Strauss 1990.
 - **Folder:** `deangelis-2019`
 - A · article
 - For: Q021, G1, G4, G7
