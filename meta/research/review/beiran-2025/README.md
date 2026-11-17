@@ -8,11 +8,13 @@ Fetched: 2026-11-17
 - Directory: paper/
 - Fetched by the user in a browser. **It is the authors' manuscript as PMC holds it** (PMC12648571; every page is headed "Author Manuscript"; 45 pages), not the journal's typeset article, which is behind a subscription. The wording and numbering of the journal's version may differ.
 - The transcription was made with `uv run transcribe pdf` (eight dashes put back). The six colons between digits that the report lists are volume and issue numbers in the reference list.
-- **Its 30 displayed formulas are not transcribed**: each is a line `<!-- formula-not-decoded -->`. Inline maths is as the PDF's text gives it. Read both from the PDF. (They were not typed by hand, as was done for Lappalainen 2024 and Li 2026: left for the review of this paper.)
+- **Its 31 numbered equations were typed by hand** from pictures of pages 3, 9, 10, 16 to 19 and 21 to 26, on 2026-11-17 (the converter had left 30 out, and had kept equation (3) as a picture with its number three lines further on). Each has a comment line saying so, and its number as the paper gives it. `latex2mathml` parses all of them; they were read once against the page while typing and not a second time.
+- Written as printed. One thing a reader may trip on: equation (21) ends with a second transpose, "(b_0 − b*)^T", where a column vector would be expected.
+- Inline maths is still as the PDF's text gives it, with subscripts on the line ("xi t", "bf - b0").
 
 ### Supplementary
 
-- `data/supplementary/41593_2025_2080_MOESM1_ESM.pdf`: Supplementary Information (4 pages), from the journal's public file server, with a transcription beside it. Its eight displayed formulas are not transcribed either, and the PDF's text has characters that stand for nothing where matrices are written: read it from the PDF.
+- `data/supplementary/41593_2025_2080_MOESM1_ESM.pdf`: Supplementary Information (4 pages), from the journal's public file server, with a transcription beside it. Its eight numbered equations (the state-space system, the observability and controllability matrices, the system split into recorded and unrecorded neurons) were typed by hand from its pages the same day; two had been set down together ahead of the words between them and were put in their place. Inline maths is as the PDF's text gives it. As printed, one figure reference in it is broken ("Fig. ??D").
 - Not fetched: the Reporting Summary.
 
 ### Code and data

@@ -24,3 +24,15 @@ An 2026 is set that way, as many preprints are. Two things went wrong, and the t
 - Fourteen boxes ticked.
 
 `uv run check python` run after the changes to the tool.
+
+## Later: Beiran 2025's equations typed after all
+
+The user confirmed that the PMC manuscript is the only version to be had, and asked for the equations now, "otherwise it will be forgotten". Done.
+
+- A band of each page around every equation number was cut out as a picture (found by the number standing on a line of its own in the PDF's text) and read: 18 pictures for the article, 5 for the supplement.
+- **Article: 31 numbered equations**, where the transcription had 30 placeholders. The thirty-first was equation (3), which the converter had kept as a picture; its number stood on a line of its own after the following sentence. All typed, each with its number as a tag.
+- **Supplementary information: 8 numbered equations**, of which two matrices had been set down together before the words that separate them.
+- `latex2mathml` parses all 40 maths spans. Each was read against the page as it was typed, once.
+- As printed, and left so: equation (21) has a transpose on its last factor; the supplement has a broken figure reference.
+- Not done: the inline maths of both files, which has its subscripts on the line.
+
