@@ -8,7 +8,7 @@ Fetched: 2026-11-17
 - Fetched from: https://www.nature.com/articles/s41586-024-07939-3.pdf (the journal's own PDF, open access; 26 pages, the Extended Data figures included)
 - Directory: paper/
 - The transcription was made with the standard pipeline (the PDF has a text layer). Nine hyphenated terms that lost their hyphen at a line end were put back from the PDF's own text. Every number of two or more characters in it is in the PDF's text.
-- The 21 displayed equations were added by a second run with `--enrich-formula` (12 minutes), which reads each equation from its picture with a model. They give the shape of each equation and are not to be trusted for a symbol or an index: the same subscript "central" comes out spelled five ways, and the resting potential's superscript "rest" once as "test". Each is marked with a comment line in the Markdown. Read an equation against the PDF (Methods, from "Neuronal dynamics" on) before using it.
+- The 21 displayed equations were added by a second run with `--enrich-formula` (12 minutes), which reads each equation from its picture with a model. They give the shape of each equation and are not to be trusted for a symbol or an index: the same subscript "central" comes out spelled eight ways, and the resting potential's superscript "rest" once as "test". Each is marked with a comment line in the Markdown. Read an equation against the PDF (Methods, from "Neuronal dynamics" on) before using it.
 
 ### Repo
 
