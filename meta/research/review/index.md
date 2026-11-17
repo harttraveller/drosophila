@@ -115,7 +115,7 @@ funkelab / flyconnectome (the page gives no author list). drosophila_neurotransm
 - A · dataset · from 1.2. Neurotransmitter prediction and its correction
 - For: A3, B5, plan phase 10
 
-#### [ ] Eckstein 2024
+#### [x] Eckstein 2024
 
 Eckstein N et al. Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster. *Cell* 187(10):2574-2594.e23, 2024.
 
