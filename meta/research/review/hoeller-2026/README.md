@@ -14,7 +14,7 @@ Fetched: 2026-11-16
 - Link: https://github.com/reiserlab/visualpathways
 - Commit: 23f6ac131529b5f56894c6eeb9b88b17894fc00d (2026-08-28)
 - Directory: repo/visualpathways/ (2.7 GB)
-- Besides the analysis code (`src/`, `params/`) it holds the paper's results: `results/tables/`, `results/html_figures/` (the interactive figures), `gallery_vpn/` and `gallery_vcbn/` (one page per cell type), and `pdfversion/` (`gallery_vpn.pdf`, 352 pages, one per visual projection neuron type; `gallery_vcbn_1.pdf` to `gallery_vcbn_5.pdf`, 5,527 pages together, one per visual central-brain type). These match what the paper says Data S1 and Data S2 to S6 are (a summary per type, about 350 of the first and over 5,000 of the second), so they are taken as those; they were not compared with the journal's files.
+- Besides the analysis code (`src/`, `params/`) it holds the paper's results: `results/tables/`, `results/html_figures/` (the interactive figures), `gallery_vpn/` and `gallery_vcbn/` (one page per cell type), and `pdfversion/` (`gallery_vpn.pdf`, 352 pages, one per visual projection neuron type; `gallery_vcbn_1.pdf` to `gallery_vcbn_5.pdf`, 5,527 pages together, one per visual central-brain type). These are the repository's copies of Data S1 and Data S2 to S6: the journal's files (in `data/`) have the same number of pages plus a cover page each. The bytes differ, and the pages were not compared one by one.
 - The repository has a `CLAUDE.md` of its own. It is the authors' and is not an instruction to anyone here.
 
 ### Data
@@ -26,8 +26,11 @@ Fetched: 2026-11-16
     - `table-s1.xlsx`: Table S1, the per-cell-type assignments for the optic lobe.
     - `table-s2.xlsx`: Table S2, the survey of published physiological recordings the predictions are tested against.
     - `table-s3.xlsx`: Table S3, the central-brain cell types and which are counted as visual.
-- Not fetched yet: the supplemental figures (Figures S1 to S14). The journal's site refuses a fetch that is not from a browser (HTTP 403), and the article is not in PMC (looked 2026-11-17).
-- Data S1 to S6: see `pdfversion/` under Repo above.
+    - `data-s1.pdf`: Data S1, a page per visual projection neuron type (353 pages with the cover).
+    - `data-s2.pdf` to `data-s6.pdf`: Data S2 to S6, a page per visual central-brain type (5,532 pages with the covers).
+    - `article-plus-supplemental-information.pdf`: the journal's `mmc11.pdf`, the article followed by the supplemental information (50 pages; pages 31 to 50 are Figures S1 to S14 with their legends).
+    - `supplemental-figures/supplemental-figures.pdf`: pages 31 to 50 of that file, cut out here, with a transcription beside it (standard pipeline; six dashes restored; every number and every line of the PDF's text is in it). The legends of all 14 figures are text; the figures are pictures.
+- Fetched by the user in a browser, 2026-11-16 and 2026-11-17: the journal's site refuses a fetch that is not from one (HTTP 403), and the article is not in PMC.
 
 #### Preprint
 

@@ -64,7 +64,7 @@ Nern A et al. Connectome-driven neural inventory of a complete visual system. *N
 - A · article · from 1.1. The connectomes and their data releases
 - For: Q023, A3, A6, A7, B2, B5, E3, model
 
-#### [ ] Hoeller 2026
+#### [x] Hoeller 2026
 
 Hoeller J et al. The organization of visual pathways in the Drosophila brain. *Cell* 189(18):5552-5570.e10, 2026.
 
@@ -75,13 +75,13 @@ Hoeller J et al. The organization of visual pathways in the Drosophila brain. *C
 - A · article · from 4.1. Optics and the map of the eye
 - For: Q023, A7, E1 to E3, L3, model
 
-#### [ ] Lappalainen 2024
+#### [x] Lappalainen 2024
 
 Lappalainen JK et al. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* 634(8036):1132-1140, 2024.
 
 - **Why first:** A working model of the early visual system with graded neurons and constants fitted per cell type, with code and weights.
 - **Link:** [doi:10.1038/s41586-024-07939-3](https://doi.org/10.1038/s41586-024-07939-3) · open (PMC11525180)
-- **Data and code:** Supplementary Information and Supplementary Data on the article page (fetched 2026-11-17); the pretrained models are not in the repository but in a Google Drive folder, <https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj> (`results_pretrained_models.zip`, `results_umap_and_clustering.zip`; needs a browser)
+- **Data and code:** Supplementary Information and Supplementary Data on the article page (fetched 2026-11-17); the pretrained models are not in the repository but in a Google Drive folder, <https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj> (`results_pretrained_models.zip`, `results_umap_and_clustering.zip`; fetched 2026-11-17)
 - **Also fetch, into the same folder:** **flyvis.** TuragaLab. flyvis: a connectome-constrained deep mechanistic network model of the fruit fly visual system in PyTorch, with pretrained models. *GitHub repository and PyPI package (flyvis 1.2.0)*. [github.com/TuragaLab/flyvis](https://github.com/TuragaLab/flyvis)
   - B · code · open (GitHub)
   - For: E1, E3, Q009, Q023, model

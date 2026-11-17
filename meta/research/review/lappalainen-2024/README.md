@@ -30,7 +30,11 @@ Fetched: 2026-11-17
 
 #### Pretrained models
 
-- Not fetched yet. The repository does not hold them: its command `flyvis download-pretrained` takes two files from a Google Drive folder, https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj
+- Link: https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj (a Google Drive folder; the repository does not hold the models, its command `flyvis download-pretrained` takes them from here)
+- Fetched by the user in a browser, 2026-11-17, and unpacked. Both zips have the sha256 the repository's `flyvis_cli/download_pretrained_models.py` gives (that file was read, not run), and the unpacked folders hold the same file names and sizes as the zips.
     - `results_pretrained_models.zip`, sha256 `71c78d4070556a536b13b23ee3139cd2788aa2a9d07d430a223b4edead281db1`
+        - Directory: data/results_pretrained_models/flow/0000/ (50 models, `000` to `049`: for each a `_meta.yaml`, two `.h5` files and two checkpoints; 250 files, 5.3 MB)
     - `results_umap_and_clustering.zip`, sha256 `6300ec1e678cde4d95300ac88e697b75fda32f6404ebe9a50f71e9f653aa9b19`
-- Wanted in: data/pretrained/ (the two files as they are; the checksums are from the repository's `flyvis_cli/download_pretrained_models.py`, which was read and not run).
+        - Directory: data/results_umap_and_clustering/flow/0000/umap_and_clustering/ (65 `.pickle` files, one per cell type)
+- Inside the zips the top folder is `results/`; here it is named after the zip.
+- The checkpoints and the `.pickle` files are not to be opened with `torch.load` or `pickle.load` as they are: both run code from the file. Read them with a loader that does not (`weights_only`), or a plain parser.
