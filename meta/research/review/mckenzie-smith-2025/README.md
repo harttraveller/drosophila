@@ -32,7 +32,7 @@ Fetched: 2026-11-17
     - `20220217_cam1_flid1.h5` to `flid4.h5`, `20220217_cam2_flid5.h5` to `flid8.h5`, `20220217_cam3_flid9.h5` to `flid12.h5`, `20220217_cam4_flid13.h5` to `flid15.h5` (the fifteen flies of the first experiment), and `20220313_cam3_flid16.h5` to `flid18.h5` (three of the second);
     - 56.9 GB together, 2.0 to 4.5 GB each; the recordings run from 75 to 187 hours a fly, 2,170 hours in all.
     - Each of the 18 was opened and its labels and tracks read at their first and last frames, so none is cut short. No checksum was to be had.
-- **Five more files in the folder are cut short and cannot be opened** (`20220313_cam3_flid19.h5` and `20220313_cam4_flid20.h5` to `flid23.h5`, 0.2 to 1.3 GB): downloads that were stopped part way. They are to be deleted or fetched again; they were left for the user.
+- Five more files that had been cut short by stopped downloads (flies 19 to 23 of the second experiment, which could not be opened) were deleted on 2026-11-17 at the user's word. The folder holds the 18 whole files and nothing else.
 - Not fetched: the files of the other flies and the videos. The repository's `data/data-index-per-fly.csv` (in `repo/`) lists every fly with its file, well and time of death (68 rows).
 - What a file holds, from `20220217_cam1_flid2.h5` (80 hours at 99.96 frames a second, 28,788,480 frames):
     - `behaviors` (one label a frame; 0.7 MB stored) and `behavior_names`: unstereotyped, idle, proboscis extension, fore groom, hind groom, wing groom, altered locomotion, locomotion, on edge;
