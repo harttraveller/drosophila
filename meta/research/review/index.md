@@ -7,6 +7,7 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 **How to use it.**
 
 - Each source is one heading with one box, and is on this page once. Tick the box (`[x]`) when the source is in `meta/research/review/<folder>/`.
+- A box marked `[-]` is a source that could not be had (behind a paywall with no open copy, or gone). Its entry says who found that and when, and what stands in for it. It is not to be cited for more than the search saw of it.
 - Each entry names a folder (`zhao-2025`). Using that name lets the review find the source again without asking.
 - An article: the PDF and its transcription by docling. If it has supplementary tables, those are often the part that is wanted; the entry says so under "Data and code" where the search saw them.
 - A dataset or a repository: as it comes. If it is very large, say so and it can be narrowed to the files that are needed. One that belongs to an article is inside that article's entry, under "Also fetch", and goes in the article's folder (`data/` or `repo/`), as in `zhao-2025`.
@@ -264,13 +265,13 @@ Yaksi E, Wilson RI. Electrical coupling between olfactory glomeruli. *Neuron* 67
 
 ### The legs, before any motor neuron is connected
 
-#### [ ] Azevedo 2024
+#### [x] Azevedo 2024
 
 Azevedo A et al. Connectomic reconstruction of a female Drosophila ventral nerve cord. *Nature* 631(8020):360-368, 2024.
 
 - **Why first:** A leg motor neuron atlas with muscle targets, in the female nerve cord (Q028). Its supplementary table is the thing wanted.
 - **Link:** [doi:10.1038/s41586-024-07389-x](https://doi.org/10.1038/s41586-024-07389-x) · open (PMC11348827)
-- **Data and code:** <https://github.com/htem/FANC_auto_recon> (the `fanc` package, GPL-3.0; the page says the latest reconstruction is restricted to authorised members of the FANC community, through CAVE); <https://github.com/EllenLesser/Azevedo_Lesser_Phelps_Mark_2023> (the scene files the supplementary tables link to, one per muscle, and the paper's tables and scripts; found through those links, 2026-11-17); the Supplementary Information (Supplementary Tables 1 and 2 and the methods of the motor neuron atlas) is in the folder, the article is not yet
+- **Data and code:** <https://github.com/htem/FANC_auto_recon> (the `fanc` package, GPL-3.0; the page says the latest reconstruction is restricted to authorised members of the FANC community, through CAVE); <https://github.com/EllenLesser/Azevedo_Lesser_Phelps_Mark_2023> (the scene files the supplementary tables link to, one per muscle, and the paper's tables and scripts; found through those links, 2026-11-17); the Supplementary Information (Supplementary Tables 1 and 2 and the methods of the motor neuron atlas) is in the folder; the article in the folder is the authors' manuscript from PMC (fetched by the user, 2026-11-17)
 - **Folder:** `azevedo-2024`
 - A · article · from 1.1. The connectomes and their data releases
 - For: A9, Q028, A1, H5, body, F7, F8, finding 29
@@ -308,13 +309,13 @@ Sapkal N, Mancini N, Kumar DS, et al. Supplementary Table 3 of "Neural circuit m
 - A · dataset · from 1.4. Matching cell types across datasets, names, and driver lines
 - For: Q019, Q001, A5
 
-#### [ ] Pugliese 2026
+#### [x] Pugliese 2026
 
 Pugliese SM et al. Connectome simulations identify a central pattern generator for fly walking. *Nature*, 2026.
 
 - **Why first:** Leg rhythm simulated from the nerve cord connectome.
 - **Link:** [doi:10.1038/s41586-026-11195-y](https://doi.org/10.1038/s41586-026-11195-y) · unknown
-- **Data and code:** preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387); <https://github.com/smpuglie/Pugliese_cpg_2025> (now `smpuglie/Pugliese_2026`; code and results of the simulations); the journal's Supplementary Information is in the folder, the journal's article is not yet
+- **Data and code:** preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387); <https://github.com/smpuglie/Pugliese_cpg_2025> (now `smpuglie/Pugliese_2026`; code and results of the simulations); the journal's Supplementary Information is in the folder; the text in the folder is the preprint's version 2 (PMC), whose abstract is the journal's but for two words; the journal's typeset article is for subscribers and is not in the folder (2026-11-17)
 - **Folder:** `pugliese-2026`
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q028, G1, H1, D1, model, experiment library, B2, Q011
@@ -375,12 +376,13 @@ Karashchuk L et al. Sensorimotor delays constrain robust locomotion in a 3D kine
 - A · article · from section 3: Synaptic physiology, electrical synapses, and delays
 - For: Q030, Q028, K1, body, Q028 (H3)
 
-#### [ ] Strauss 1990
+#### [-] Strauss 1990
 
 Strauss R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. *J Comp Physiol A* 167(3):403-12, 1990.
 
 - **Why first:** Step length, step frequency and swing duration against walking speed, for the gait stand-in (Q021).
 - **Link:** [doi:10.1007/bf00192575](https://doi.org/10.1007/BF00192575) · unknown; no PMC id in PubMed
+- **Not obtainable** (the user, 2026-11-17): behind the publisher's paywall, and no open copy was found. Mendes 2013 and DeAngelis 2019 (section 5.3) were fetched in its place for the same measurements.
 - **Folder:** `strauss-1990`
 - A · article · from 5.3. Walking behaviour, quantified
 - For: Q021, G1, G4, G7
@@ -3235,11 +3237,12 @@ Wang-Chen S et al. Precise kinematic and muscle recording in freely behaving fli
 
 *Listed elsewhere on this page: Strauss 1990 (under Start here).*
 
-#### [ ] Mendes 2013
+#### [x] Mendes 2013
 
 Mendes CS et al. Quantification of gait parameters in freely walking wild type and sensory deprived Drosophila melanogaster. *eLife* 2:e00231, 2013.
 
 - **Link:** [doi:10.7554/elife.00231](https://doi.org/10.7554/eLife.00231) · open (PMC3545443; eLife)
+- **Data and code:** none deposited; three videos on the article page (not fetched); the tracking program FlyWalker at a laboratory address (not fetched). Fetched 2026-11-17 in place of Strauss 1990.
 - **Folder:** `mendes-2013`
 - A · article
 - For: Q021, G4, G7, E8, experiment library
@@ -3249,7 +3252,7 @@ Mendes CS et al. Quantification of gait parameters in freely walking wild type a
 DeAngelis BD, Zavatone-Veth JA, Clark DA. The manifold structure of limb coordination in walking Drosophila. *eLife* 8, 2019.
 
 - **Link:** [doi:10.7554/elife.46409](https://doi.org/10.7554/eLife.46409) · open (PMC6598772; eLife)
-- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (search result: "Data from: The manifold structure of limb coordination in walking Drosophila"; not opened)
+- **Data and code:** <https://doi.org/10.5061/dryad.3p9h20r> (Dryad, CC0, 8.33 GB: the walking flies' limb and body kinematics; needs an account, so it is the user's to fetch); <https://github.com/ClarkLabCode/GaitPaperCode> (GPL-3.0). The article and the code were fetched 2026-11-17 in place of Strauss 1990.
 - **Folder:** `deangelis-2019`
 - A · article
 - For: Q021, G1, G4, G7

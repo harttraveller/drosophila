@@ -19,7 +19,11 @@ Fetched: 2026-11-17
 - Left as printed: "Images were obtained at 0.45-46 μm intervals for ×63" (so on the page; 0.45-0.46 is probably meant, which is a guess).
 - Not compared with the pages: the reference list, and the figure legends beyond the places above.
 
+### Figures
+
+- `data/fig-1.jpeg` to `fig-4.jpeg`: the article's own Figures 1 to 4 as the journal's page shows them (the preparation; the firing of the four classes; their morphology; the branching trees), fetched by the user, 2026-11-17. They are the figures of the PDF, not the supplement; each was looked at and matches its legend in the article.
+
 ### Supplemental
 
-- **Not in the folder yet: it needs the user.** The article says "The online version of this article contains supplemental data" and cites Supplemental Figs. S1 to S4. Wanted from the article page: those figures (one file or several).
-- `data/` is empty. Two files put there on 2026-11-17 (`document-s1.pdf`, `document-s2.pdf`) were byte for byte the supplemental files of Brezovec 2024 (the same SHA-256 as that folder's), and the user took them out again the same day.
+- **Not in the folder.** The article says "The online version of this article contains supplemental data" and cites Supplemental Figs. S1 to S4 (S1: further recordings of each class). The journal's site refuses a plain fetch (HTTP 403), so whether its page still offers the supplement could not be looked at from here. Wanted, if the page has it: the supplemental file or files, into `data/`.
+- Two files put in `data/` earlier on 2026-11-17 (`document-s1.pdf`, `document-s2.pdf`) were byte for byte the supplemental files of Brezovec 2024, and the user took them out again the same day.

@@ -6,7 +6,9 @@ Fetched: 2026-11-17
 
 - Link: https://doi.org/10.1038/s41586-024-07389-x
 - Directory: paper/
-- **Not fetched yet: it needs the user.** The journal gives the PDF to subscribers only (a plain fetch of its address returns the article's web page, which offers "Buy or subscribe"), and what PMC holds (PMC11348827) is the authors' manuscript, which Europe PMC does not serve as XML. Wanted: the article's PDF, the journal's or the manuscript from PMC.
+- `connectomic-reconstruction-of-a-female-drosophila-ventral-nerve-cord.pdf`: the authors' manuscript from PMC (PMC11348827; "HHS Public Access", "published in final edited form as" the Nature article), fetched by the user in a browser, 2026-11-17. 32 pages. The journal's own PDF is for subscribers and is not here.
+- The transcription was made with `uv run transcribe pdf`. Four dashes dropped at a line end were put back; two exponents written on the line were corrected ("p < 10 -7" is p < 10^-7, seen on the page; "10 -22" is 10^-22, by the same rule). Every number in it is in the PDF's text. It has no displayed formulas.
+- Not compared with the pages: the legends and the reference list.
 
 ### Supplementary files (the journal's)
 

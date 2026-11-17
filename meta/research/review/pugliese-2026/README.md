@@ -5,17 +5,22 @@ Fetched: 2026-11-17
 ### Paper, the journal's version
 
 - Link: https://doi.org/10.1038/s41586-026-11195-y
-- Directory: paper/
-- **Not fetched yet: it needs the user.** The journal gives the PDF to subscribers only (a plain fetch of its address returns the article's web page, which offers "Buy or subscribe"). Wanted: the article's PDF.
+- **Not in the folder, and not to be had without a subscription** (a plain fetch of the PDF's address returns the article's web page, which offers "Buy or subscribe").
+- The journal's abstract, which its page shows to all, is word for word that of the preprint's version 2 below but for two changes ("the strongest driver" for "the top driver"; "(VNC)" left out). On that ground version 2 is read as the text nearest the journal's. The article's body was not compared, because it is not here.
 
-### Paper, the preprint
+### Paper, the preprint, version 2
 
-- Link: https://doi.org/10.1101/2025.09.12.675944 (bioRxiv; in PMC as PMC13142387, CC BY-NC-ND). The index says it has the same content as the journal's version; that was not checked, and cannot be until the journal's version is here.
+- Link: https://doi.org/10.1101/2025.09.12.675944 (bioRxiv; in PMC as PMC13142387, which holds version 2, dated 30 April 2026 in the file; CC BY-NC-ND)
 - Directory: paper/
     - `PMC13142387.xml`: the full text as JATS XML, from Europe PMC.
-    - `PMC13142387.md`: **the transcription to read until the journal's version is in**, made from that XML with `uv run transcribe jats`: 205 formulas (one displayed), one table, the legends of 15 figures; no pictures.
+    - `PMC13142387.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`: 205 formulas (one displayed), one table, the legends of 15 figures; no pictures.
 - In this file the five main figures stand apart from the text (in a `floats-group`), and the converter passes that part over: the first conversion lacked their five legends and the 18 formulas in them. `transcribe jats` now moves such figures to the end of the text, under the heading "Figures and tables (set apart from the text in the source file)", **which is not the paper's**, and looks for every caption in the result; none is missing. The file also gives its accents as identifiers, which the tool now reads as accents.
-- No PDF of the preprint: bioRxiv refuses a plain fetch.
+
+### Paper, an earlier manuscript
+
+- `paper/connectome-simulations-identify-a-central-pattern-generator-circuit-for-fly-walking.pdf` (31 pages), fetched by the user in a browser, 2026-11-17, with a transcription beside it (`uv run transcribe pdf`; four dashes restored; its one displayed formula typed by hand from the page).
+- **It is not the journal's article and not version 2**: it has no journal's or server's mark on it, its abstract and its Methods are worded differently from version 2's ("We used a computational activation screen…" where version 2 and the journal have "A computational activation screen of descending neurons…"; the rate equation written with a rectifying bracket where version 2 writes a maximum), and it carries the preprint's title. It is taken to be the first version of the preprint, which is a guess from those differences.
+- Kept for its figures as pictures, which the XML does not have. **Where the two transcriptions differ, version 2 is the later text.**
 
 ### Supplementary files (the journal's)
 
