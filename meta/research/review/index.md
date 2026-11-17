@@ -91,13 +91,13 @@ Lappalainen JK et al. Connectome-constrained networks predict neural activity ac
 
 ### The model, its signs and its resting state
 
-#### [ ] Berg 2026
+#### [x] Berg 2026
 
 Berg S et al. Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526.e15, 2026.
 
 - **Why first:** The article that describes the MaleCNS connectome. The project has never read it. With it: the same authors' supplementary tables, as a current copy.
-- **Link:** [doi:10.1016/j.cell.2026.08.015](https://doi.org/10.1016/j.cell.2026.08.015) · open (the preprint, PMC12636603)
-- **Data and code:** <https://male-cns.janelia.org/> (landing page); <https://github.com/funkelab/synister_malecns> (transmitter training and inference code, as given in the preprint; not opened)
+- **Link:** [doi:10.1016/j.cell.2026.08.015](https://doi.org/10.1016/j.cell.2026.08.015) · open (CC BY, by the PDF; not in PMC, and the journal's site needs a browser)
+- **Data and code:** <https://male-cns.janelia.org/> (landing page); the release bucket `gs://flyem-male-cns`, read at <https://storage.googleapis.com/flyem-male-cns/> (the v1.0 flat connectome, 31 GB, and smaller tables fetched; what was left is in the folder's README); <https://github.com/funkelab/synister_malecns> (transmitter training and inference code, as given in the preprint)
 - **Also fetch, into the same folder:** **2025malecns repository.** flyconnectome. Supplemental data for Berg et al. (2025). *GitHub*, 2025-2026. [github.com/flyconnectome/2025malecns](https://github.com/flyconnectome/2025malecns)
   - A · dataset · open (the page states no licence)
   - For: A1, Q005, Q006, L3

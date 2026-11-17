@@ -32,6 +32,11 @@ Fetched: 2026-11-16
     - `supplemental-figures/supplemental-figures.pdf`: pages 31 to 50 of that file, cut out here, with a transcription beside it (standard pipeline; six dashes restored; every number and every line of the PDF's text is in it). The legends of all 14 figures are text; the figures are pictures.
 - Fetched by the user in a browser, 2026-11-16 and 2026-11-17: the journal's site refuses a fetch that is not from one (HTTP 403), and the article is not in PMC.
 
+#### From the MaleCNS release bucket
+
+- Link: https://storage.googleapis.com/flyem-male-cns/auxiliary-data/retinotopy-tbars/ (the paper's "Interactive Neuroglancer view of ARF-center-annotated VCBN presynapses" reads from here)
+- Directory: data/retinotopy-tbars/ (`retinotopy_tbar_olr-2026-06-26.feather`, 106.5 MB, and the scene file `retinotopy-tbars.json`; fetched 2026-11-17, sizes as the bucket lists them). The folder `retinotopy_tbar_olr-2026-06-26.precomputed/` beside them, the same points in the viewer's format, was not fetched.
+
 #### Preprint
 
 - Link: https://doi.org/10.64898/2025.12.22.696097 (bioRxiv, two versions, 2025-12-25 and 2025-12-26, CC BY)
