@@ -1,0 +1,26 @@
+# Hoeller 2026 finished off, and Lappalainen 2024 fetched without the user (2026-11-17)
+
+The user confirmed the division of work: "wherever you can identify an operation that I would otherwise have to do you should do it… we'll get the literature down the fastest if I am only doing the things that I am needed to do." They asked what is left for Hoeller 2026 and what is next. Nothing was reviewed.
+
+## Hoeller 2026
+
+- **Data S1 to S6 are in the repository already.** `pdfversion/gallery_vpn.pdf` has 352 pages, one per visual projection neuron type, and `gallery_vcbn_1.pdf` to `_5.pdf` have 5,527 together, one per central-brain type; the paper describes Data S1 as a summary per projection neuron type (about 350) and Data S2 to S6 as summaries for all the central-brain types (over 5,000). Taken as those; not compared with the journal's files.
+- **Figures S1 to S14 still need the user.** cell.com answers a fetch that is not from a browser with 403; the article is not in PMC (Europe PMC: not open access there, no supplementary files); the bioRxiv preprint (doi:10.64898/2025.12.22.696097, two versions, December 2025) answers 429, and is the text before the revision anyway.
+- The folder's README and the index edits of yesterday are committed now, under the user's word that such steps are mine to do.
+
+## Lappalainen 2024, done without the user except for one thing
+
+- **What can be fetched without a browser, found by trying:** the journal's PDF at `https://www.nature.com/articles/<id>.pdf`; the article page itself, which lists the supplementary files; and those files at `static-content.springer.com`. Europe PMC's PDF render answered 403, and its supplementary-files call returned a file that is not a readable zip.
+- Fetched: the PDF (26 pages, Extended Data included), Supplementary Information (17 pages) and the Supplementary Data zip (eight files, unpacked after checking that no name leaves the folder). Left: the Reporting Summary and the Peer Review File.
+- `TuragaLab/flyvis` cloned at commit `0a69fa2` (2026-10-13), 226 MB, MIT. None of its code was run.
+- **The pretrained models are not in the repository.** Its download script (read, not run) takes two zips from a public Google Drive folder with a key of the authors' written in the script. The key was not used: it is theirs, and the folder is a browser download for the user. The folder's link and the two checksums are in the README.
+- **Transcription:** standard pipeline, 7 seconds. Nine hyphens restored; every number of two or more characters is in the PDF's text. Of 1,342 lines of the PDF's text of 25 characters or more, 47 are not in the transcription: running heads, labels inside figures, and the equations.
+- **Equations are not transcribed by the standard pipeline**: 21 lines of `<!-- formula-not-decoded -->`. For a paper whose point is a model, that is the part most wanted. A second run with `--enrich-formula` was started into the scratch folder; it had not finished after ten minutes (the first paper took 7 seconds without it) and its result is not in the folder. The README says to read the equations from the PDF. The three transcriptions made before this one have no such placeholder.
+
+## Left
+
+- Hoeller 2026: Figures S1 to S14 (user). Lappalainen 2024: the two Drive files (user); the equations.
+- The scripts are still in the scratch folder; not yet a tool.
+- Neither box is ticked.
+
+No code changed; checks not run.

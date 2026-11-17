@@ -81,6 +81,7 @@ Lappalainen JK et al. Connectome-constrained networks predict neural activity ac
 
 - **Why first:** A working model of the early visual system with graded neurons and constants fitted per cell type, with code and weights.
 - **Link:** [doi:10.1038/s41586-024-07939-3](https://doi.org/10.1038/s41586-024-07939-3) · open (PMC11525180)
+- **Data and code:** Supplementary Information and Supplementary Data on the article page (fetched 2026-11-17); the pretrained models are not in the repository but in a Google Drive folder, <https://drive.google.com/drive/folders/15_8gPaVVJV6wGAspwkrdN8r-2NxMY4Kj> (`results_pretrained_models.zip`, `results_umap_and_clustering.zip`; needs a browser)
 - **Also fetch, into the same folder:** **flyvis.** TuragaLab. flyvis: a connectome-constrained deep mechanistic network model of the fruit fly visual system in PyTorch, with pretrained models. *GitHub repository and PyPI package (flyvis 1.2.0)*. [github.com/TuragaLab/flyvis](https://github.com/TuragaLab/flyvis)
   - B · code · open (GitHub)
   - For: E1, E3, Q009, Q023, model
