@@ -396,17 +396,19 @@ von Reyn CR et al. A spike-timing mechanism for action selection. *Nat Neurosci*
 
 - **Why first:** The two take-off pathways and which acts first (finding 29, Q018).
 - **Link:** [doi:10.1038/nn.3741](https://doi.org/10.1038/nn.3741) · unknown
+- **Data and code:** the journal's Supplementary Information is in the folder (2026-11-17); the article is for subscribers and needs the user
 - **Folder:** `von-reyn-2014`
 - A · article · from section 2: Timing inside the nervous system (for the table of delays)
 - For: F6, Q018, Q015, Q008, experiment library, Q030, B1, findings 29, finding 29, K1, K2
 - Cited by the project as von Reyn et al. 2014, on less than its full text
 
-#### [ ] Peek 2018
+#### [x] Peek 2018
 
 Martin Y. Peek. Control of Escape Behavior by Descending Neurons in Drosophila Melanogaster. Doctoral thesis, University of Chicago, 2018.
 
 - **Why first:** Which descending neurons give a forward and which a backward take-off (Q008).
 - **Link:** [knowledge.uchicago.edu/record/1415](http://knowledge.uchicago.edu/record/1415) · unknown
+- **Data and code:** the thesis PDF is served by the university's repository (fetched 2026-11-17); the FlyPEZ designs and software are in a Dropbox folder named in the thesis (not fetched)
 - **Folder:** `peek-2018`
 - A · book · from 6.2. Flight initiation and escape
 - For: Q008, F5, F6
@@ -417,6 +419,7 @@ Namiki S et al. A population of descending neurons that regulates the flight mot
 
 - **Why first:** The descending neurons that set wingbeat amplitude (Q024).
 - **Link:** [doi:10.1016/j.cub.2022.01.008](https://doi.org/10.1016/j.cub.2022.01.008) · open (PMC9206711)
+- **Data and code:** <https://doi.org/10.17632/7g984jm2zc.1> (Mendeley Data, CC BY 4.0: all data and analysis code; needs the user). The text is in the folder from PMC's XML (2026-11-17); the PDF and the supplemental file need the user
 - **Folder:** `namiki-2022`
 - A · article · from 6.5. Steering in flight
 - For: Q024, F7, F4
@@ -427,48 +430,53 @@ Iyengar A, Wu CF. Flight and seizure motor patterns in Drosophila mutants: simul
 
 - **Why first:** Firing of the power muscles in flight (Q024).
 - **Link:** [doi:10.3109/01677063.2014.957827](https://doi.org/10.3109/01677063.2014.957827) · open (PMC5555410)
+- **Data and code:** none seen; the article needs the user (PMC's copy is not given to a plain fetch)
 - **Folder:** `iyengar-2014`
 - A · article · from 6.1. The wing motor system: power muscles, steering muscles, the hinge, and the nerve cord circuits
 - For: Q024, C5, finding 13
 
-#### [ ] Kuo 2026
+#### [x] Kuo 2026
 
 Kuo TW et al. Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing. *bioRxiv*, 2026.
 
 - **Why first:** Leg contact and the end of flight (Q002).
 - **Link:** [doi:10.64898/2026.09.14.751322](https://doi.org/10.64898/2026.09.14.751322) · open (PMC13596260; bioRxiv)
+- **Data and code:** <https://github.com/agrawallab3-hue/Kuo_landing_2026> (notebooks and data of the figures; no licence); figures, four videos and the supplementary text from Europe PMC's bundle (fetched 2026-11-17)
 - **Folder:** `kuo-2026`
 - A · preprint · from 5.5. Nerve cord circuits for walking
 - For: Q002, Q003, Q020, E6, references.md
 
 ### Taste and the antenna
 
-#### [ ] Jaeger 2018
+#### [x] Jaeger 2018
 
 Jaeger AH et al. A complex peripheral code for salt taste in [Drosophila]. *eLife*, 2018.
 
 - **Why first:** What the high-salt cells are and what they do (Q004).
 - **Link:** [doi:10.7554/elife.37167](https://doi.org/10.7554/eLife.37167) · open (PMC6181562)
+- **Data and code:** the source data of Figures 2 to 6 on the article page (fetched 2026-11-17)
 - **Folder:** `jaeger-2018`
 - A · article · from section 7: Taste receptor neurons: classes, tuning, molecular identity
 - For: Q004, A4, B5, D2
 
-#### [ ] Lin 2014
+#### [x] Lin 2014
 
 Lin S et al. Neural correlates of water reward in thirsty Drosophila. *Nature neuroscience*, 2014.
 
 - **Why first:** Thirst and the response to water (Q017).
 - **Link:** [doi:10.1038/nn.3827](https://doi.org/10.1038/nn.3827) · open (PMC4213141)
+- **Data and code:** none deposited; Supplementary Figures 1 to 9 and Supplementary Table 1 are in the folder (2026-11-17)
 - **Folder:** `lin-2014`
 - A · article · from section 7: Feeding circuits and motor programme
 - For: Q017, D2
 
-#### [ ] Hampel 2020
+#### [x] Hampel 2020
 
 Hampel S et al. Distinct subpopulations of mechanosensory chordotonal organ neurons elicit grooming of the fruit fly antennae. *eLife*, 2020.
 
 - **Why first:** What activating each part of Johnston's organ does (Q007).
 - **Link:** [doi:10.7554/elife.59976](https://doi.org/10.7554/eLife.59976) · open (PMC7652415)
+- **Data and code:** Supplementary files 1 and 2 on the article page (the traced Johnston's organ neurons and their all-to-all connectivity; fetched 2026-11-17)
 - **Folder:** `hampel-2020`
 - A · article · from section 7: Johnston's organ and the antenna's mechanics: sound, wind, gravity
 - For: Q007, findings 5, experiment library
@@ -481,7 +489,7 @@ McKenzie-Smith GC et al. Capturing continuous, long timescale behavioral changes
 
 - **Why first:** 47 flies tracked for up to seven days each: a time budget for a fly left alone. The data deposit is the thing wanted.
 - **Link:** [doi:10.1371/journal.pcbi.1012753](https://doi.org/10.1371/journal.pcbi.1012753) · open (PMC11813078)
-- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis
+- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis; the article, its supplementary files and the code are in the folder (2026-11-17); the data deposit answers a plain fetch with a browser check and needs the user
 - **Folder:** `mckenzie-smith-2025`
 - A · article · from section 8: Spontaneous behaviour of a fly left alone: time budget, bouts, behaviour maps, datasets
 - For: Q016, D1, D2, C4, finding 33, experiment library, plan phase 12 (empty arena)
@@ -496,6 +504,7 @@ Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff 
   - A · dataset · open
   - For: experiment library
   - Data and code: http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/BehaviorData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/SupervoxelClusteringData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/AverageAnatomyData.zip ; code https://github.com/kristinbranson/BABAM ; list of statistics https://research.janelia.org/bransonlab/FlyBowl/BehaviorResults/behaviorlist.html
+- **Data and code:** the two `.mat` files and the repository are in the folder and the anatomy archive (26 GB) is being fetched (2026-11-17); the article needs the user
 - **Folder:** `robie-2017`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: experiment library, L4, L3
