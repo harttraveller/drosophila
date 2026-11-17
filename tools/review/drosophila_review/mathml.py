@@ -67,6 +67,7 @@ _SYMBOL = {
     "∆": r"\Delta ", "∓": r"\mp ", "⊥": r"\perp ", "∠": r"\angle ", "≃": r"\simeq ",
     "≅": r"\cong ", "⊇": r"\supseteq ", "⊃": r"\supset ", "↔": r"\leftrightarrow ",
     "⟶": r"\longrightarrow ", "≜": r"\triangleq ", "≔": ":=", "★": r"\star ",
+    "⋆": r"\star ", "⟂": r"\perp ",
 }  # fmt: skip
 _ACCENT = {
     "ˆ": r"\hat", "^": r"\hat", "˜": r"\tilde", "~": r"\tilde", "¯": r"\bar", "‾": r"\bar",
@@ -197,7 +198,9 @@ class Converter:
         accent = k[1]
         while accent.tag == MATHML + "mrow" and len(accent) == 1:
             accent = accent[0]  # the mark is often wrapped in a row of its own
-        mark = (accent.text or "").strip() if accent.tag == MATHML + "mo" else ""
+        # Some files give the mark as an identifier (<mi>ˆ</mi>), not as an operator.
+        is_mark = accent.tag in {MATHML + "mo", MATHML + "mi"} and not len(accent)
+        mark = (accent.text or "").strip() if is_mark else ""
         marks = _UNDER if tag == "munder" else _ACCENT
         if mark in marks:
             return marks[mark] + "{" + base + "}"

@@ -127,6 +127,7 @@ def test_a_jats_article_keeps_its_formulas_and_brackets_its_citations(tmp_path: 
     assert "with value $x_i$ as:" in done.markdown
     assert r"$$y=2 \tag{Equation 1}$$" in done.markdown
     assert (done.formulas, done.displayed, done.tokens_lost, done.unknown) == (2, 1, [], [])
+    assert (done.floats_moved, done.captions_missing) == (0, [])
 
 
 def test_a_jats_file_that_declares_entities_is_refused(tmp_path: Path) -> None:
@@ -224,3 +225,70 @@ def test_a_range_of_decimal_numbers_is_put_back_whole() -> None:
     text = "ratios of 0.59\u2013\n1.24, and 591 elsewhere"
     markdown, _ = dashes.restore(text, "ratios of 0.591.24, and 591 elsewhere")
     assert markdown == "ratios of 0.59-1.24, and 591 elsewhere"
+
+
+def test_figures_set_apart_from_the_text_are_moved_into_it(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<article xmlns:mml="http://www.w3.org/1998/Math/MathML"><body><p>text</p></body>'
+        '<floats-group><fig id="F1"><label>Figure 1:</label><caption><p>Direct numerical '
+        "simulations of the nerve cord at <inline-formula><mml:math><mml:mi>n</mml:mi></mml:math>"
+        "</inline-formula> = 3.</p></caption></fig></floats-group></article>"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+
+    def body_only(copy: Path) -> str:
+        text = copy.read_text()
+        return re.sub(r"<[^>]+>", " ", text[text.index("<body>") : text.index("</body>")])
+
+    done = jats.convert(article, work, body_only)
+    assert jats.FLOATS_TITLE in done.markdown
+    assert "simulations of the nerve cord at $n$ = 3." in done.markdown
+    assert (done.floats_moved, done.captions_missing, done.tokens_lost) == (1, [], [])
+
+
+def test_a_caption_that_does_not_come_through_is_listed(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<article><body><p>text</p><fig id="F2"><label>Fig. 2</label><caption><p>A legend the '
+        "converter passes over entirely.</p></caption></fig></body></article>"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    done = jats.convert(article, work, lambda copy: "text")
+    assert done.captions_missing == ["Fig. 2"]
+
+
+def test_an_accent_given_as_an_identifier_is_an_accent() -> None:
+    math = fromstring(
+        f"<math {MML}><mover><mrow><mi>w</mi></mrow><mi>ˆ</mi></mover><mo>⟂</mo><mi>v</mi></math>"
+    )
+    converter = Converter()
+    assert converter.latex(math) == r"\hat{w}\perp v"
+    assert converter.unknown == set()
+
+
+def test_a_figure_inside_a_figure_is_set_after_it(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<article><body><sec><fig id="f1"><label>Figure 1.</label><caption><p>The parent legend '
+        'of the figure.</p></caption><p><fig id="f1s1"><label>Figure 1-figure supplement 1.</label>'
+        "<caption><p>The first supplement of the figure.</p></caption></fig>"
+        '<fig id="f1s2"><label>Figure 1-figure supplement 2.</label><caption><p>The second '
+        "supplement of the figure.</p></caption></fig></p></fig><p>after</p></sec></body></article>"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+
+    def top_level_only(copy: Path) -> str:
+        root = fromstring(copy.read_text())
+        section = root.find("body/sec")
+        assert section is not None
+        return " | ".join("".join(child.itertext()) for child in section)
+
+    done = jats.convert(article, work, top_level_only)
+    assert done.figures_unnested == 2
+    assert done.captions_missing == []
+    order = [done.markdown.index(word) for word in ("parent", "first", "second", "after")]
+    assert order == sorted(order)

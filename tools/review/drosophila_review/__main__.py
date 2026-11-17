@@ -163,6 +163,14 @@ def transcribe_jats(xml: Path) -> None:
     print(f"wrote {out}")
     print(f"formulas: {done.formulas}, of which displayed: {done.displayed}")
     _show("formulas lost in the conversion", done.tokens_lost)
+    if done.figures_unnested:
+        print(f"figures set inside another figure, set after it: {done.figures_unnested}")
+    if done.floats_moved:
+        print(
+            f"figures and tables set apart from the text in the file, moved to its end: "
+            f'{done.floats_moved} (under the heading "{jats.FLOATS_TITLE}")'
+        )
+    _show("figures and tables whose caption is not in the Markdown", done.captions_missing)
     _show("MathML with no LaTeX", done.unknown)
     _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(done.markdown))
 
