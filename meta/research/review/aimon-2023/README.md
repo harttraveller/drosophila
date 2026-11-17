@@ -19,7 +19,13 @@ Fetched: 2026-11-17
 #### Time series of regional activity (Dryad)
 
 - Link: https://doi.org/10.5061/dryad.3bk3j9kpb (CC0; five files, 963 MB: `Additional_data.zip` 599 MB, `Walk_anatomical_regions.zip` 176 MB, `Walk_components.zip` 187 MB, `GoodICsdf.pkl`, `README.md`)
-- **Not fetched yet: it needs the user.** Dryad's file downloads answer "Unauthorized, must have current bearer token" to a fetch without an account (tried 2026-11-17). Wanted in: data/dryad-3bk3j9kpb/
+- Fetched by the user in a browser, 2026-11-17 (Dryad's file downloads answer "Unauthorized, must have current bearer token" to a fetch without an account), and unpacked.
+- Directory: data/dryad-3bk3j9kpb/ (1.5 GB unpacked; the three zips themselves were not kept, so no checksum was compared):
+    - `Walk_anatomical_regions/`: 314 files (313 `.npy`, one `.txt`), the ΔF/F time series by brain region with the walk and turn regressors, by the dataset's README the data of Figs. 1 to 3;
+    - `Walk_components/`: 260 `.npy` files, the time series of the PCA/ICA components (Figs. 4 to 7);
+    - `Additional_data/`: 771 files (706 `.mat`, 63 `.npy`, one `.nii`, one `.png`) in four folders, which the README calls less well curated;
+    - `GoodICsdf.pkl`, the table of component identities, and the dataset's own `README.md`.
+- The files are named "GAL4 line _ GCaMP version _ frame rate _ experiment ID". None was opened. `GoodICsdf.pkl` is a pickled pandas table: it is not to be opened with `pickle.load` or `pandas.read_pickle` as it is, since both run code from the file; the `.npy` files are to be loaded with `allow_pickle=False`.
 - The paper says the original recordings are tens of terabytes and are had by asking the authors.
 
 ### Repos

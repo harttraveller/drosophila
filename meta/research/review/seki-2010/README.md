@@ -22,4 +22,4 @@ Fetched: 2026-11-17
 ### Supplemental
 
 - **Not in the folder yet: it needs the user.** The article says "The online version of this article contains supplemental data" and cites Supplemental Figs. S1 to S4. Wanted from the article page: those figures (one file or several).
-- The two files that were in `data/` on 2026-11-17 (`document-s1.pdf`, `document-s2.pdf`) are not this paper's: they are byte for byte the two supplemental files of Brezovec 2024 (the same SHA-256 as `brezovec-2024/data/document-s1.pdf` and `document-s2.pdf`). They were left where they were.
+- `data/` is empty. Two files put there on 2026-11-17 (`document-s1.pdf`, `document-s2.pdf`) were byte for byte the supplemental files of Brezovec 2024 (the same SHA-256 as that folder's), and the user took them out again the same day.
