@@ -30,6 +30,7 @@ dev = [
     "drosophila-bodyref",
     "drosophila-check",
     "drosophila-golden",
+    "drosophila-review",
     "drosophila-validate",
     "drosophila-verify",
     "ipykernel>=7.4.0",
@@ -43,6 +44,7 @@ drosophila = {workspace = true}
 drosophila-bodyref = {workspace = true}
 drosophila-check = {workspace = true}
 drosophila-golden = {workspace = true}
+drosophila-review = {workspace = true}
 drosophila-validate = {workspace = true}
 drosophila-verify = {workspace = true}
 

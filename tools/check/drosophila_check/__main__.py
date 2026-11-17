@@ -37,7 +37,7 @@ PYTHON_PATHS = ["python", "tools", "scripts"]
 APP = "tauri/Cargo.toml"
 
 # Every directory of Python tests: the package's own, then each tool's.
-TEST_PATHS = ["python/tests", "tools/verify/tests"]
+TEST_PATHS = ["python/tests", "tools/verify/tests", "tools/review/tests"]
 
 
 @dataclass(frozen=True)
