@@ -216,7 +216,7 @@ Aimon S et al. Global change in brain state during spontaneous and forced walk i
 - A · article · from section 2: The resting and behaving brain: brain-wide recordings
 - For: Q016, D1, C6, C4
 
-#### [ ] Brezovec 2024
+#### [x] Brezovec 2024
 
 Brezovec BE et al. Mapping the neural dynamics of locomotion across the Drosophila brain. *Curr Biol*, 2024.
 
@@ -225,6 +225,7 @@ Brezovec BE et al. Mapping the neural dynamics of locomotion across the Drosophi
 - **Also fetch, into the same folder:** **DANDI 000727.** Brezovec L et al. Mapping the Neural Dynamics of Locomotion across the Drosophila Brain. *DANDI Archive*, dandiset 000727, 2024 (18 files, 609.6 GB, CC-BY-4.0). [doi:10.48324/dandi.000727/0.240106.0043](https://doi.org/10.48324/dandi.000727/0.240106.0043)
   - A · dataset · open (DANDI)
   - For: Q016, D1
+- **Data and code:** <https://doi.org/10.48324/dandi.000727/0.240106.0043> (DANDI, CC BY 4.0, 609.6 GB; taken in part on 2026-11-17: for each of the nine flies the processed functional recording and the behaviour, 154 GB together); <https://github.com/bellabrez/brezovec_topography> (code)
 - **Folder:** `brezovec-2024`
 - A · article · from section 2: The resting and behaving brain: brain-wide recordings
 - For: Q016, Q006, D1, C4, C6

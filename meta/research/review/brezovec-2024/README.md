@@ -44,4 +44,13 @@ Fetched: 2026-11-17
 ### What of the DANDI files is in the folder
 
 - sub-fly-087: behaviour and the processed recording (17,428,787,115 bytes of stored chunks, equal to the source's count; 5,733 chunks).
-- sub-fly-089, 094, 097, 098, 099, 100, 101, 105: behaviour; the processed recording of each is being fetched (started 2026-11-17).
+- sub-fly-089: the same, 17,631,367,732 bytes.
+- sub-fly-094: the same, 16,847,623,449 bytes.
+- sub-fly-097: the same, 15,970,884,120 bytes.
+- sub-fly-098: the same, 16,556,548,743 bytes.
+- sub-fly-099: the same, 17,212,579,948 bytes.
+- sub-fly-100: the same, 17,545,820,513 bytes.
+- sub-fly-101: the same, 16,756,147,055 bytes.
+- sub-fly-105: the same, 18,295,922,570 bytes.
+
+Fetched 2026-11-17. For every fly the bytes of stored chunks written equal the count the source reports, and the count of chunks is 5,733. Each file was then opened: the recording has the shape 3,384 × 314 × 146 × 91 (32-bit floats), the first and the last volume read, and the behaviour group holds 30 datasets. The nine files are 154.4 GB together.
