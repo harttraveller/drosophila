@@ -390,13 +390,13 @@ Strauss R, Heisenberg M. Coordination of legs during straight walking and turnin
 
 ### Escape and flight
 
-#### [ ] von Reyn 2014
+#### [x] von Reyn 2014
 
 von Reyn CR et al. A spike-timing mechanism for action selection. *Nat Neurosci*, 2014.
 
 - **Why first:** The two take-off pathways and which acts first (finding 29, Q018).
 - **Link:** [doi:10.1038/nn.3741](https://doi.org/10.1038/nn.3741) · unknown
-- **Data and code:** the journal's Supplementary Information is in the folder (2026-11-17); the article is for subscribers and needs the user
+- **Data and code:** none deposited; the journal's Supplementary Information and the article (fetched by the user) are in the folder (2026-11-17)
 - **Folder:** `von-reyn-2014`
 - A · article · from section 2: Timing inside the nervous system (for the table of delays)
 - For: F6, Q018, Q015, Q008, experiment library, Q030, B1, findings 29, finding 29, K1, K2
@@ -419,7 +419,7 @@ Namiki S et al. A population of descending neurons that regulates the flight mot
 
 - **Why first:** The descending neurons that set wingbeat amplitude (Q024).
 - **Link:** [doi:10.1016/j.cub.2022.01.008](https://doi.org/10.1016/j.cub.2022.01.008) · open (PMC9206711)
-- **Data and code:** <https://doi.org/10.17632/7g984jm2zc.1> (Mendeley Data, CC BY 4.0: all data and analysis code; needs the user). The text is in the folder from PMC's XML (2026-11-17); the PDF and the supplemental file need the user
+- **Data and code:** <https://doi.org/10.17632/7g984jm2zc.1> (Mendeley Data, CC BY 4.0: all data and analysis code; fetched by the user, in the folder). The text from PMC's XML and the journal's PDF are in the folder (2026-11-17); the supplemental file (Figures S1 to S4, Table S1) still needs the user
 - **Folder:** `namiki-2022`
 - A · article · from 6.5. Steering in flight
 - For: Q024, F7, F4
@@ -430,7 +430,7 @@ Iyengar A, Wu CF. Flight and seizure motor patterns in Drosophila mutants: simul
 
 - **Why first:** Firing of the power muscles in flight (Q024).
 - **Link:** [doi:10.3109/01677063.2014.957827](https://doi.org/10.3109/01677063.2014.957827) · open (PMC5555410)
-- **Data and code:** none seen; the article needs the user (PMC's copy is not given to a plain fetch)
+- **Data and code:** none seen; the authors' manuscript from PMC is in the folder (fetched by the user, 2026-11-17); the supplementary material on its PMC page still needs the user
 - **Folder:** `iyengar-2014`
 - A · article · from 6.1. The wing motor system: power muscles, steering muscles, the hinge, and the nerve cord circuits
 - For: Q024, C5, finding 13
@@ -489,7 +489,7 @@ McKenzie-Smith GC et al. Capturing continuous, long timescale behavioral changes
 
 - **Why first:** 47 flies tracked for up to seven days each: a time budget for a fly left alone. The data deposit is the thing wanted.
 - **Link:** [doi:10.1371/journal.pcbi.1012753](https://doi.org/10.1371/journal.pcbi.1012753) · open (PMC11813078)
-- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis; the article, its supplementary files and the code are in the folder (2026-11-17); the data deposit answers a plain fetch with a browser check and needs the user
+- **Data and code:** https://doi.org/10.34770/1sab-8845 (one HDF5 file per fly: tracked body parts, behaviour labels, temperature, humidity, lights on and off; cropped videos); code https://github.com/shaevitz-lab/long-timescale-analysis; the article, its supplementary files and the code are in the folder (2026-11-17); of the data deposit, which is handed out file by file through Globus, three flies of 47 are in the folder; only the behaviour labels (under 2 MB a fly) are needed for a time budget
 - **Folder:** `mckenzie-smith-2025`
 - A · article · from section 8: Spontaneous behaviour of a fly left alone: time budget, bouts, behaviour maps, datasets
 - For: Q016, D1, D2, C4, finding 33, experiment library, plan phase 12 (empty arena)

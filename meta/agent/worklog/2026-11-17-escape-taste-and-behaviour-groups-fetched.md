@@ -15,3 +15,10 @@ The user asked to move on while a download ran. Everything a plain fetch could g
 - **In place but for something the user must fetch:** Namiki 2022 (text from XML; the PDF, the supplemental file and the Mendeley dataset are wanted), McKenzie-Smith 2025 (article, supplement and code in; the data deposit, which is the thing wanted, is behind a browser check), von Reyn 2014 (the journal's Supplementary Information in; the article is for subscribers), Robie 2017 (the BABAM data files and repository in, the 26 GB anatomy archive being fetched; the article is wanted).
 - **Nothing to be had by a plain fetch:** Iyengar 2014, Dallmann 2026.
 - 35 boxes ticked, one marked not obtainable.
+
+## Later: what the user fetched
+
+- **von Reyn 2014**: the journal's PDF. Its eight displayed formulas (the looming stimulus, the threshold model) were typed by hand from the pages. Ticked: 36 boxes.
+- **Iyengar 2014**: the authors' manuscript from PMC, transcribed, clean. It refers to supplementary material on its PMC page, which is not in the folder. Not ticked.
+- **Namiki 2022**: the journal's PDF and the Mendeley dataset. The PDF's text has the symbol-font defect of its journal, and the transcription from PMC's XML does not, so the PDF is kept for its figures only and its own transcription was not kept. The supplemental file is still wanted. Not ticked.
+- **McKenzie-Smith 2025**: the deposit is handed out file by file through Globus and is over 100 GB. The user asked what it is wanted for. One of the three files that had arrived was opened: the behaviour labels, which are what a time budget needs, are 0.7 MB of a 2.15 GB file; the rest is the body-point tracks. The user was advised to stop at three flies, and asked for one file's download address to try reading the labels of the others remotely. For the record of that first look only (one fly, 80 hours, not a result): idle 37%, locomotion 13%, fore-leg grooming 15%.
