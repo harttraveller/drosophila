@@ -208,7 +208,7 @@ Aimon S et al. Global change in brain state during spontaneous and forced walk i
 
 - **Why first:** Its data: activity by brain region in resting, walking and forced-walking flies (963 MB).
 - **Link:** [doi:10.7554/elife.85202](https://doi.org/10.7554/eLife.85202) · open (PMC10168698)
-- **Data and code:** <https://github.com/sophie63/Aimon2022> (code and small processed tables); <https://github.com/sophie63/FlyLFM> (the imaging pipeline, BSD-2-Clause); both cloned 2026-11-17. The Dryad record needs an account to download: a browser (Dryad dataset fetched by the user and in the folder, 2026-11-17)
+- **Data and code:** <https://github.com/sophie63/Aimon2022> (code and small processed tables); <https://github.com/sophie63/FlyLFM> (the imaging pipeline, BSD-2-Clause); both cloned 2026-11-17. The Dryad record needs an account to download, so the user fetched it in a browser; it is in the folder (2026-11-17)
 - **Also fetch, into the same folder:** **Aimon 2023 data.** Authors as for Aimon 2023 (the tool gave none). Data from: Global change in brain state during spontaneous and forced walk in Drosophila is composed of combined activity patterns of different neuron classes. *Dryad*, 2023 (962.63 MB). [doi:10.5061/dryad.3bk3j9kpb](https://doi.org/10.5061/dryad.3bk3j9kpb)
   - A · dataset · open (Dryad)
   - For: Q016, D1
