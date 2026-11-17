@@ -126,12 +126,13 @@ Eckstein N et al. Neurotransmitter classification from electron microscopy image
 - A · article · from 1.2. Neurotransmitter prediction and its correction
 - For: A3, B5, Q012, Q014
 
-#### [ ] Liu 2022
+#### [x] Liu 2022
 
 Liu TX et al. Connectomic features underlying diverse synaptic connection strengths and subcellular computation. *Current Biology* 32(3):559-569.e5, 2022.
 
 - **Why first:** A measured connection strength set beside its synapse count.
 - **Link:** [doi:10.1016/j.cub.2021.11.056](https://doi.org/10.1016/j.cub.2021.11.056) · needs a browser (PMC8825683 is the authors' manuscript, not under an open licence: no XML from Europe PMC, and the PDF is refused to a plain fetch)
+- **Data and code:** Data S1 to S4 and Table S2 on the article page; <https://github.com/txzliu/connectome_to_function> (MIT: the NEURON models); Zenodo <https://doi.org/10.5281/zenodo.5716323>, <https://doi.org/10.5281/zenodo.5716321>, <https://doi.org/10.5281/zenodo.5711439> (all fetched 2026-11-17)
 - **Folder:** `liu-2022`
 - A · article · from 1.3. Synapse counts, physiological strength, error and variability
 - For: B3, B4, model

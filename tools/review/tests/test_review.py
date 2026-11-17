@@ -1,8 +1,10 @@
 """The repairs and conversions of the review tool, on small made-up inputs."""
 
+import re
+from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
-from drosophila_review import checks, dashes
+from drosophila_review import checks, dashes, jats
 from drosophila_review.mathml import Converter
 
 MML = 'xmlns="http://www.w3.org/1998/Math/MathML"'
@@ -69,6 +71,21 @@ def test_the_signs_of_a_misread_maths_font_are_listed() -> None:
     assert len(found.power_of_ten) == 1
 
 
+def test_the_signs_of_a_misread_symbol_font_are_listed() -> None:
+    found = checks.suspects(
+        "p = 3.3 3 10 \ufffd13 ), set to \ufffd55mV, capacitance (0.6 mF/cm 2 ), "
+        "resistance (17.2 kU cm 2 ), resistivity (350 U cm), about \x1860 mm away."
+    )
+    assert len(found.lost_character) == 3
+    assert len(found.three_for_times) == 1
+    assert len(found.unit_with_m_or_u) == 4
+    assert checks.suspects("Pech, U., Kreft, L. measured 3 ms and 5 mV in U.S. labs").total() == 0
+
+
+def test_a_character_of_the_pdf_that_stands_for_nothing_is_reported() -> None:
+    assert len(checks.unreadable_in_pdf("spanned an \x0110-fold range, lumi\ufffenance")) == 1
+
+
 def test_maths_already_written_as_latex_is_not_a_suspect() -> None:
     assert checks.suspects("the ratio $a=b$ and a link https://x.org/a=b").total() == 0
 
@@ -90,3 +107,36 @@ def test_mathml_it_cannot_write_is_kept_as_unknown() -> None:
     converter = Converter()
     converter.latex(fromstring(f"<math {MML}><mglyph/><mi>ⅇ</mi></math>"))
     assert converter.unknown == {"<mglyph>", "ⅇ"}
+
+
+def test_a_jats_article_keeps_its_formulas_and_brackets_its_citations(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<!DOCTYPE article PUBLIC "-//NLM//DTD JATS//EN" "JATS.dtd">\n'
+        '<article xmlns:mml="http://www.w3.org/1998/Math/MathML"><body><p>about 53 hormones'
+        '<xref ref-type="bibr" rid="b24"><sup>24</sup></xref> with value <inline-formula>'
+        "<mml:math><mml:msub><mml:mi>x</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math>"
+        '</inline-formula> as:<disp-formula id="fd1"><label>(Equation 1)</label><mml:math>'
+        "<mml:mi>y</mml:mi><mml:mo>=</mml:mo><mml:mn>2</mml:mn></mml:math></disp-formula></p>"
+        "</body></article>"
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    done = jats.convert(article, work, lambda copy: re.sub(r"<[^>]+>", "", copy.read_text()))
+    assert "hormones[24]" in done.markdown
+    assert "with value $x_i$ as:" in done.markdown
+    assert r"$$y=2 \tag{Equation 1}$$" in done.markdown
+    assert (done.formulas, done.displayed, done.tokens_lost, done.unknown) == (2, 1, [], [])
+
+
+def test_a_jats_file_that_declares_entities_is_refused(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<!DOCTYPE article [<!ENTITY x "y">]>\n<article><body><p>&x;</p></body></article>'
+    )
+    try:
+        jats.convert(article, tmp_path, lambda copy: copy.read_text())
+    except ValueError as error:
+        assert "entities" in str(error)
+    else:
+        raise AssertionError("an entity declaration was accepted")

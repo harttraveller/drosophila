@@ -54,6 +54,9 @@ class Suspects:
     power_of_ten: list[str] = field(default_factory=list)
     equals_between_letters: list[str] = field(default_factory=list)
     semicolon_in_brackets: list[str] = field(default_factory=list)
+    lost_character: list[str] = field(default_factory=list)
+    three_for_times: list[str] = field(default_factory=list)
+    unit_with_m_or_u: list[str] = field(default_factory=list)
 
     def total(self) -> int:
         return (
@@ -63,6 +66,9 @@ class Suspects:
             + len(self.power_of_ten)
             + len(self.equals_between_letters)
             + len(self.semicolon_in_brackets)
+            + len(self.lost_character)
+            + len(self.three_for_times)
+            + len(self.unit_with_m_or_u)
         )
 
 
@@ -80,6 +86,11 @@ def suspects(markdown: str) -> Suspects:
     ("(h0; v0)"), a slash as an equals sign ("SSres=SStot"), a root sign after its argument with
     a run of overlines, and a power of ten on the line ("10- 6"). A real ratio ("1:200") has a
     real colon, so each place is for a reader to settle, not for a replacement.
+
+    Seen in an older Cell Press PDF (Current Biology, 2022), where a symbol font is misread: a
+    minus sign or a tilde as a character with no meaning ("set to \ufffd55mV" for −55 mV), a
+    multiplication sign as a 3 ("3.3 3 10"), a mu as an m ("0.6 mF/cm 2" for 0.6 μF/cm²) and an
+    omega as a U ("17.2 kU cm 2" for 17.2 kΩ cm²). A millimetre is a real unit too.
     """
     body = "\n".join(
         line
@@ -94,4 +105,24 @@ def suspects(markdown: str) -> Suspects:
         power_of_ten=_contexts(r"10 ?- \d|10 -\d", body),
         equals_between_letters=_contexts(r"[A-Za-z)]=[A-Za-z(√]", body),
         semicolon_in_brackets=_contexts(r"\([A-Za-z0-9]{1,4} ?; ?[A-Za-z0-9…]{1,4}[;)]", body),
+        lost_character=_contexts(_UNREADABLE, body),
+        three_for_times=_contexts(r"\d 3 10(?!\d)", body),
+        unit_with_m_or_u=_contexts(
+            r"(?<![A-Za-z])m[mFLlgA](?![A-Za-z])|(?<=\d )[kMG]?U(?![A-Za-z.])", body
+        ),
     )
+
+
+# Characters that stand for nothing: the replacement character and the control characters
+# other than line ends and tabs.
+_UNREADABLE = "[\ufffd\x00-\x08\x0b\x0c\x0e-\x1f]"
+
+
+def unreadable_in_pdf(text: str) -> list[str]:
+    """Places where the PDF's own text has a character that stands for nothing.
+
+    A converter may drop such a character without a trace ("an ∼10-fold range" becomes "an
+    10-fold range"), so these are found in the PDF's text, not in the Markdown. pdfium's own
+    mark for a hyphen at a line end is not one of them.
+    """
+    return _contexts(_UNREADABLE, text.replace("\u0002", ""))

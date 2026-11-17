@@ -44,12 +44,18 @@ _PARSE_ERRORS: tuple[type[Exception], ...] = (
 )
 
 
-def _docling(source: Path, out: Path, *options: str) -> None:
+def _docling(source: Path, *options: str) -> None:
+    """Convert `source` to Markdown beside it.
+
+    docling writes the links to its image files relative to the folder it runs in and to the
+    output folder it is given, so it is run in the file's own folder with "." as the output.
+    """
     program = shutil.which("docling")
     if program is None:
         raise SystemExit("transcribe: docling is not installed in this environment")
     done = subprocess.run(
-        [program, "convert", *options, "--to", "md", str(source), "--output", str(out)],
+        [program, "convert", *options, "--to", "md", source.name, "--output", "."],
+        cwd=source.parent,
         capture_output=True,
         text=True,
         check=False,
@@ -90,6 +96,10 @@ def report(pdf: Path, markdown: str) -> None:
         "numbers in the Markdown that the PDF's text lacks", checks.numbers_absent(text, markdown)
     )
     _show("lines of the PDF's text that the Markdown lacks", checks.lines_missing(text, markdown))
+    _show(
+        "characters in the PDF's text that stand for nothing (a lost sign)",
+        checks.unreadable_in_pdf(text),
+    )
     found = checks.suspects(markdown)
     print(f"places to settle against the page: {found.total()}")
     print(f"    formulas left out by the converter: {found.formulas_left_out}")
@@ -107,14 +117,23 @@ def report(pdf: Path, markdown: str) -> None:
         "    a semicolon inside brackets (a comma, in a misread maths font)",
         found.semicolon_in_brackets,
     )
+    _show(
+        "    a character that stands for nothing (a minus sign or a tilde, lost)",
+        found.lost_character,
+    )
+    _show(
+        "    a 3 between a number and a power of ten (a multiplication sign)", found.three_for_times
+    )
+    _show(
+        "    a unit written with m or U (a mu or an omega, in a misread symbol font)",
+        found.unit_with_m_or_u,
+    )
     _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(markdown))
 
 
 def transcribe_pdf(pdf: Path) -> None:
     out = pdf.with_suffix(".md")
-    _docling(
-        pdf, pdf.parent, "--pipeline", "standard", "--no-ocr", "--image-export-mode", "referenced"
-    )
+    _docling(pdf, "--pipeline", "standard", "--no-ocr", "--image-export-mode", "referenced")
     markdown, restored = dashes.restore(
         textlayer.joined(textlayer.page_texts(pdf)), out.read_text()
     )
@@ -128,7 +147,7 @@ def transcribe_pdf(pdf: Path) -> None:
 
 def transcribe_jats(xml: Path) -> None:
     def to_markdown(copy: Path) -> str:
-        _docling(copy, copy.parent, "--from", "xml_jats", "--image-export-mode", "placeholder")
+        _docling(copy, "--from", "xml_jats", "--image-export-mode", "placeholder")
         return copy.with_suffix(".md").read_text()
 
     with tempfile.TemporaryDirectory() as work:

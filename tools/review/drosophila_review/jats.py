@@ -2,7 +2,7 @@
 
 docling reads JATS and leaves the formulas out. So each formula is first replaced, in a copy of
 the XML, by a token; docling converts the copy; and each token is then replaced by LaTeX made
-from the formula's MathML. The file is parsed by defusedxml, which refuses entity declarations
+from the formula's MathML. Citation numbers are put in square brackets on the way. The file is parsed by defusedxml, which refuses entity declarations
 and external references.
 """
 
@@ -40,6 +40,14 @@ def convert(xml: Path, work: Path, to_markdown: Callable[[Path], str]) -> Conver
         raise ValueError(f"{xml}: the file declares entities or has an internal DTD subset")
     root: ET.Element = fromstring(raw)
     parent = {child: p for p in root.iter() for child in p}
+    # A citation is a superscript number in the XML and would come out set against the word
+    # or the number before it ("hormones24,25" for hormones [24],[25]).
+    for e in root.iter("xref"):
+        if e.attrib.get("ref-type") == "bibr":
+            number = "".join(e.itertext()).strip()
+            for child in list(e):
+                e.remove(child)
+            e.text = f"[{number}]"
     converter = Converter()
     formulas: list[tuple[str, str]] = []
     for e in list(root.iter()):
