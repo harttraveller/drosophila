@@ -504,7 +504,7 @@ Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff 
   - A · dataset · open
   - For: experiment library
   - Data and code: http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/BehaviorData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/SupervoxelClusteringData.mat ; http://research.janelia.org/bransonlab/FlyBowl/BABAMMATFiles/current/AverageAnatomyData.zip ; code https://github.com/kristinbranson/BABAM ; list of statistics https://research.janelia.org/bransonlab/FlyBowl/BehaviorResults/behaviorlist.html
-- **Data and code:** the two `.mat` files and the repository are in the folder and the anatomy archive (26 GB) is being fetched (2026-11-17); the article needs the user
+- **Data and code:** the two `.mat` files, the anatomy archive (26 GB) and the repository are in the folder (2026-11-17); the article needs the user
 - **Folder:** `robie-2017`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
 - For: experiment library, L4, L3
