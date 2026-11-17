@@ -147,7 +147,7 @@ Scheffer LK. Synapse Detection Efficiency in EM Drosophila Connectomics. *bioRxi
 - A · preprint · from 1.3. Synapse counts, physiological strength, error and variability
 - For: B4, A1
 
-#### [ ] Li 2026
+#### [x] Li 2026
 
 Li Q et al. Connectome-constrained modeling identifies neurons and synapses that sustain spontaneous activity in Drosophila. *bioRxiv*, 2026.
 

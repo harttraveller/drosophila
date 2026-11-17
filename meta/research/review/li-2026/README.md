@@ -12,7 +12,15 @@ Fetched: 2026-11-17
     - **powers of ten**. This PDF's text gives an exponent with no gap: "1.5 × 107" is 1.5 × 10^7, "1016" is 10^16, "10-3" is 10^-3. 38 were written with a caret: 26 after a multiplication sign (the p-values and counts), and twelve that stand alone (10^-300, 10^21–10^22, 10^16 twice, ∼10^2, ∼10^3, 10^-1 four times, the learning rate 10^-3, the range 10^-3–10^-5). Seen on the page: 1.5 × 10^7, 10^16, λ ≈ 10^-1, the learning rate, and the range; the rest follow from the rule;
     - the symbols with a hat, a superscript and a subscript that had come apart ("ˆ Fk(t)", "W out i", "nsyn i,k") were written as maths.
 - Still as the PDF's text gives it: plain subscripts in the running text ("ck(t)", "ri(t)", "τCa" for c_k(t), r_i(t), τ_Ca).
-- **Not fetched yet: the supplementary material, which needs the user.** The paper cites Supplementary Figs. 1 to 13, Supplementary Tables 1 to 3 and Supplementary Notes 1 to 4 (the baselines, the avalanche analysis, the abbreviations); none of it is in this PDF. It is on the preprint's page.
+
+### Supplementary
+
+- Link: the preprint's page, as above. Fetched by the user in a browser.
+- Directory: data/
+    - `supplementary.pdf` (26 pages): Supplementary Figs. 1 to 13, Supplementary Tables 1 to 3 and Supplementary Notes 1 to 4, in one file, with a transcription beside it (`supplementary.md`, made with `uv run transcribe pdf`; eight dashes put back).
+    - Its seven numbered equations (the baseline's loss, the avalanche definitions, the likelihood-ratio statistic) had been left out and were typed by hand from pages 19, 20 and 22; two had been set down after the sentence that follows them and were put back in their place.
+    - Fourteen powers of ten written with no gap were corrected, as in the article ("1.5 × 107", "10-308").
+    - The tables came through as tables; they were not compared with the page.
 
 ### Data and code
 
