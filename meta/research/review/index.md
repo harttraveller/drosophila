@@ -153,6 +153,7 @@ Li Q et al. Connectome-constrained modeling identifies neurons and synapses that
 
 - **Why first:** A whole-brain model fitted to recorded spontaneous activity (Q016, Q014).
 - **Link:** [doi:10.64898/2026.08.21.745055](https://doi.org/10.64898/2026.08.21.745055) · open (bioRxiv)
+- **Data and code:** none of its own yet ("upon acceptance"); built on <https://github.com/chaobrain/brainx> (Apache-2.0, cloned 2026-11-17); fitted to the recordings of Turner 2021 (figshare, fetched into `turner-2021`). Supplementary Figs. 1 to 13, Tables 1 to 3 and Notes 1 to 4 are on the preprint's page
 - **Folder:** `li-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
 - For: Q016, Q014, B8, C4, model, C1, B7
@@ -782,7 +783,8 @@ Gouwens NW, Wilson RI. Signal propagation in Drosophila central neurons. *Journa
 
 Turner MH, Mann K, Clandinin TR. The connectome predicts resting-state functional connectivity across the Drosophila brain. *Current Biology* 31(11):2386-2394.e3, 2021.
 
-- **Link:** [doi:10.1016/j.cub.2021.03.004](https://doi.org/10.1016/j.cub.2021.03.004) · open (PMC8519013)
+- **Link:** [doi:10.1016/j.cub.2021.03.004](https://doi.org/10.1016/j.cub.2021.03.004) · needs a browser (PMC8519013 is the authors' manuscript)
+- **Data and code:** <https://doi.org/10.6084/m9.figshare.13349282> (MIT: regional fluorescence of each fly at 1.2 Hz in two atlases, with the structural connectivity from the hemibrain; 252 MB, fetched 2026-11-17); <https://github.com/mhturner/SC-FC> (MIT, cloned)
 - **Folder:** `turner-2021`
 - A · article
 - For: B8, Q016, L4, model
@@ -5705,7 +5707,7 @@ Things the searches looked for and could not reach, or that are remembered and c
 - [ ] Data from the **FlyPEZ take-off experiments** (Williamson 2018, von Reyn 2014, Dombrovski 2023). No repository was seen.
 - [ ] The **videos or behaviour-space data of Berman 2014**, the **Fly-vs-Fly dataset** (Eyjolfsdottir and colleagues, ECCV 2014, [doi:10.1007/978-3-319-10605-2_50](https://doi.org/10.1007/978-3-319-10605-2_50)), and the **Zenodo record of Geissmann 2019**.
 - [ ] Raw **feeding microstructure data** (flyPAD, Expresso, FLIC). No public repository was found for the original articles.
-- [ ] Data deposits for the **whole-brain recordings** of Schaffer 2023, Mann 2017, Turner 2021, Mann 2021 and Gauthey 2026 (section 2). None was seen.
+- [ ] Data deposits for the **whole-brain recordings** of Schaffer 2023, Mann 2017, Turner 2021, Mann 2021 and Gauthey 2026 (section 2). None was seen. *2026-11-17: Turner 2021's was found through Li 2026's data statement (figshare, doi:10.6084/m9.figshare.13349282) and fetched; the other four are still not seen.*
 - [ ] The **archived raw output of the published model** (Shiu et al. 2024), for the Giant Fiber figure of the LC4 experiment (Q018). Its address was not seen.
 - [ ] Data deposits for Mendes 2013, Wosnitza 2013, Bidaye 2020, Yang 2024, Braun 2024, Pugliese 2026 and Karashchuk 2025 (all in section 5) were not looked for.
 

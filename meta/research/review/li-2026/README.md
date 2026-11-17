@@ -1,7 +1,27 @@
 ## Sources
 
+Fetched: 2026-11-17
+
 ### Paper
 
 - Link: https://doi.org/10.64898/2026.08.21.745055 (bioRxiv, one version, 2026-08-25, CC BY-NC-ND)
 - Directory: paper/
-- **Not fetched yet: it needs the user.** bioRxiv refuses a fetch that is not from a browser. Wanted: the PDF, and any supplementary files the preprint's page lists.
+- Fetched by the user in a browser (bioRxiv refuses a plain fetch). 32 pages: the article and its Methods.
+- The transcription was made with `uv run transcribe pdf` (11 dashes put back). Corrected from pictures of the pages:
+    - the twelve numbered equations of the Methods, which the converter had left out, were typed by hand from pages 20, 21, 22, 24, 25 and 28 (equation (3), two lines, had been two placeholders);
+    - **powers of ten**. This PDF's text gives an exponent with no gap: "1.5 × 107" is 1.5 × 10^7, "1016" is 10^16, "10-3" is 10^-3. 38 were written with a caret: 26 after a multiplication sign (the p-values and counts), and twelve that stand alone (10^-300, 10^21–10^22, 10^16 twice, ∼10^2, ∼10^3, 10^-1 four times, the learning rate 10^-3, the range 10^-3–10^-5). Seen on the page: 1.5 × 10^7, 10^16, λ ≈ 10^-1, the learning rate, and the range; the rest follow from the rule;
+    - the symbols with a hat, a superscript and a subscript that had come apart ("ˆ Fk(t)", "W out i", "nsyn i,k") were written as maths.
+- Still as the PDF's text gives it: plain subscripts in the running text ("ck(t)", "ri(t)", "τCa" for c_k(t), r_i(t), τ_Ca).
+- **Not fetched yet: the supplementary material, which needs the user.** The paper cites Supplementary Figs. 1 to 13, Supplementary Tables 1 to 3 and Supplementary Notes 1 to 4 (the baselines, the avalanche analysis, the abbreviations); none of it is in this PDF. It is on the preprint's page.
+
+### Data and code
+
+- The paper's own preprocessed data, trained weights and figure code: "will be made available upon acceptance of the manuscript". Nothing to fetch yet.
+- The recordings it is fitted to are those of Turner, Mann and Clandinin: https://doi.org/10.6084/m9.figshare.13349282, fetched into `turner-2021/data/` (their own source in the index).
+
+### Repo
+
+- Link: https://github.com/chaobrain/brainx
+- Commit: 4547f6f3956dcbb31a65de892255a58f82e3fb6d (2026-11-08)
+- Directory: repo/brainx/ (36 MB)
+- Licence: Apache-2.0. This is the simulation framework the paper says its code is built on, not the paper's code. Not run.

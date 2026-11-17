@@ -86,7 +86,9 @@ def suspects(markdown: str) -> Suspects:
 
     Seen in Cell Press PDFs: a decimal point as a colon ("p ≤ 0:1"), a comma as a semicolon
     ("(h0; v0)"), a slash as an equals sign ("SSres=SStot"), a root sign after its argument with
-    a run of overlines, and a power of ten on the line ("10- 6"). A real ratio ("1:200") has a
+    a run of overlines, and a power of ten on the line ("10- 6"). A PDF made by LaTeX may give it
+    with no gap at all ("1.5 × 107" for 1.5 × 10⁷, "10-3" for 10⁻³, "1016" for 10¹⁶): the first
+    two are listed, the third cannot be told from a number. A real ratio ("1:200") has a
     real colon, so each place is for a reader to settle, not for a replacement.
 
     Seen in an older Cell Press PDF (Current Biology, 2022), where a symbol font is misread: a
@@ -107,7 +109,10 @@ def suspects(markdown: str) -> Suspects:
         formulas_left_out=markdown.count("<!-- formula-not-decoded -->"),
         colon_between_digits=_contexts(r"\d:\d", body),
         overline_or_root=_contexts(r"[\u0305\u0303\u0361]+|√", body),
-        power_of_ten=_contexts(r"10 ?- \d|10 -\d", body),
+        power_of_ten=_contexts(
+            r"10 ?- \d|10 -\d|× ?10[-−]?\d|(?<![\d.,^–-])10[-−]\d+(?![\d.,%]| ?(?:fold|[mμµ]?[VsAm]|Hz|min))",
+            body,
+        ),
         equals_between_letters=_contexts(r"[A-Za-z)]=[A-Za-z(√]", body),
         semicolon_in_brackets=_contexts(r"\([A-Za-z0-9]{1,4} ?; ?[A-Za-z0-9…]{1,4}[;)]", body),
         lost_character=_contexts(_UNREADABLE, body),

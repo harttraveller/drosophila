@@ -187,3 +187,11 @@ def test_subscripts_and_superscripts_of_the_text_are_kept(tmp_path: Path) -> Non
 def test_the_ligatures_of_a_latex_font_are_listed() -> None:
     found = checks.suspects("the e↵ectome, shu✏ed, of a D ⇥ D matrix")
     assert len(found.tex_font_symbol) == 3
+
+
+def test_a_power_of_ten_with_no_gap_is_listed() -> None:
+    found = checks.suspects(
+        "about 1.5 × 107 synapses, p = 2 × 10-3, a rate of 10-3 and 10-15 mV, 10-20%"
+    )
+    assert len(found.power_of_ten) == 3
+    assert checks.suspects("about $1.5 \\times 10^{7}$ and 10^-3").power_of_ten == []
