@@ -44,3 +44,9 @@ The converter's usual faults, in about half the tables looked at: a table that c
 - An 2026, Zhao 2025 and one formula of Brezovec 2024 print their maths as plain text on the page; nothing to restore.
 - Azevedo 2024's Table A2 is three pictures; not transcribed.
 - Genotype superscripts in Lin 2014's table are written with a space.
+
+## Later: Robie 2017's Tables S2 to S5 and S7
+
+- The helper agent finished. Table S2 (116 feature definitions): 95 entries had been run together inside code fences; all are separate, with 100 equations as LaTeX and the names' underscores back. Tables S3 to S5 compared, S4's second page and S5 mended. Table S7, printed sideways, rebuilt.
+- Checked afterwards: Tables S1 and S6 are as they were rebuilt; every formula parses; each of S7's rows agrees with the PDF's text in its name and its last cell.
+- **Several of Table S2's equations are printed with what look like slips**, and are typed as printed. The one looked at again: the speed of the body's centre, `velmag_ctr`, is printed as the root of a *difference* of two squares. If these definitions are ever used, take the sum.
