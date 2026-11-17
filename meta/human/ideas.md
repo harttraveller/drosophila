@@ -45,3 +45,10 @@ Hell, maybe create a DSL for interacting with the brain data!
 An IDE and toolkit for neuro-programming and experimentation. Ideally we can make stepping through the moments of the flies brain like stepping through a program in VSCode. If it is high fidelity enough, it could become a really good interpretability/experimentation tool for connectonomics.
 
 **It looks like given so much of the fly simulation will depend on published research, there is going to be a significant amount of bias in the construction of the simulation. It would be difficult to create a perfect simulation, but we should still aim for that, just we should additionally thoroughly document all limitations, and places where decisions were made because no data/research was available, and all other ways that the simulated fly might differ from a real fly - transparency/clear limitations won't set unrealistic expectations about the generalizability of inference drawn from connectome experiments.**
+
+
+## Docs
+
+- Need to create really comprehensive docs, with wiki, transparently documented design decisions, research reference, decisions made, etc. Open in obsidian locally, but publish via quartz on web.
+    - eventually compile into research paper, versioned for 0.1.0
+    - try to make it accessible to connectonomics researchers (and of course, try and make it real enough that it is useful for research - though document caveats and limitations strongly)
