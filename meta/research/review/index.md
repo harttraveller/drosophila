@@ -413,24 +413,24 @@ Martin Y. Peek. Control of Escape Behavior by Descending Neurons in Drosophila M
 - A · book · from 6.2. Flight initiation and escape
 - For: Q008, F5, F6
 
-#### [ ] Namiki 2022
+#### [x] Namiki 2022
 
 Namiki S et al. A population of descending neurons that regulates the flight motor of Drosophila. *Current biology : CB* 32:1189-1196.e6, 2022. PMID 35090590.
 
 - **Why first:** The descending neurons that set wingbeat amplitude (Q024).
 - **Link:** [doi:10.1016/j.cub.2022.01.008](https://doi.org/10.1016/j.cub.2022.01.008) · open (PMC9206711)
-- **Data and code:** <https://doi.org/10.17632/7g984jm2zc.1> (Mendeley Data, CC BY 4.0: all data and analysis code; fetched by the user, in the folder). The text from PMC's XML and the journal's PDF are in the folder (2026-11-17); the supplemental file (Figures S1 to S4, Table S1) still needs the user
+- **Data and code:** <https://doi.org/10.17632/7g984jm2zc.1> (Mendeley Data, CC BY 4.0: all data and analysis code; fetched by the user, in the folder). The text from PMC's XML and the journal's PDF are in the folder (2026-11-17); the supplemental file (Figures S1 to S4, Table S1) was fetched by the user and is in the folder
 - **Folder:** `namiki-2022`
 - A · article · from 6.5. Steering in flight
 - For: Q024, F7, F4
 
-#### [ ] Iyengar 2014
+#### [x] Iyengar 2014
 
 Iyengar A, Wu CF. Flight and seizure motor patterns in Drosophila mutants: simultaneous acoustic and electrophysiological recordings of wing beats and flight muscle activity. *Journal of neurogenetics* 28:316-28, 2014. PMID 25159538.
 
 - **Why first:** Firing of the power muscles in flight (Q024).
 - **Link:** [doi:10.3109/01677063.2014.957827](https://doi.org/10.3109/01677063.2014.957827) · open (PMC5555410)
-- **Data and code:** none seen; the authors' manuscript from PMC is in the folder (fetched by the user, 2026-11-17); the supplementary material on its PMC page still needs the user
+- **Data and code:** none seen; the authors' manuscript from PMC is in the folder (fetched by the user, 2026-11-17); so is the supplementary material from its PMC page
 - **Folder:** `iyengar-2014`
 - A · article · from 6.1. The wing motor system: power muscles, steering muscles, the hinge, and the nerve cord circuits
 - For: Q024, C5, finding 13

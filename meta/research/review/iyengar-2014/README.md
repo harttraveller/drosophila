@@ -10,4 +10,5 @@
 
 ### Supplementary material
 
-- **Not in the folder: it needs the user.** The manuscript says "Refer to Web version on PubMed Central for supplementary material". Europe PMC gives no bundle for this article. Wanted from the PMC page (PMC5555410): whatever its "Supplementary Material" section holds, into `data/`.
+- `data/supplementary-material.pdf`: the supplementary material from the article's PMC page (2 pages: Supplementary Figures 1 to 3 with their legends), fetched by the user in a browser, 2026-11-17, with a transcription beside it.
+- The PDF's plain text loses the signs of its two lines of statistics; the transcription has them ("p > 0.05, N = 24 and 18", seen on the page; "R² = 0.028, p = 0.44" and "R² = 0.0049, p = 0.75", by the converter's reading and not looked at).

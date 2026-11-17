@@ -9,7 +9,14 @@ Fetched: 2026-11-17
     - `PMC9206711.xml`: the authors' manuscript as JATS XML, from Europe PMC (CC BY).
     - `PMC9206711.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`: ten formulas (three displayed), the legends of four figures, the key resources table. The file keeps its figures apart from the text, so they stand at the end of the transcription under the heading "Figures and tables (set apart from the text in the source file)", which is not the paper's. Every caption of the XML is in it.
 - `a-population-o-descending-neurons-that-regulates-the-flight-motor-of-drosophila.pdf`: the journal's PDF (15 pages: the report and its STAR Methods; open access, CC BY), fetched by the user in a browser, 2026-11-17. **For the figures only.** Its text layer has the symbol-font defect of this journal's PDFs (degree signs, tildes and minus signs lost: "spatial frequency = 36" for 36°, "200 W kg 1" for ~200 W kg⁻¹), which the XML does not have, so the transcription made from the PDF was not kept.
-- **The supplemental file is not in the folder yet: it needs the user.** The article cites Figures S1 to S4 and Table S1. Wanted from the article page: the supplemental information PDF ("Document S1"), into `data/`.
+
+### Supplemental
+
+- Link: the article page, as above. Fetched by the user in a browser, 2026-11-17, as `mmc1.pdf` and `mmc2.pdf`, and copied here from the user's downloads under the names used for this journal's files elsewhere in the review.
+- Directory: data/
+    - `document-s1.pdf`: the Supplemental Information (6 pages: Table S1, the anatomy of the 50 driver lines of the activation screen with the cells each targets, and Figures S1 to S4 with their legends), with a transcription beside it (`uv run transcribe pdf`; every number in it is in the PDF's text; nothing listed to settle). Table S1 came through as a table of 50 rows; it was not compared with the page row by row.
+    - `document-s2.pdf`: the article followed by the supplemental information (21 pages). Not transcribed again.
+- Two files of 6 kB that had been saved into `paper/` under these names were not PDFs but the site's "Just a moment..." page; they were removed.
 
 ### Data (Mendeley Data)
 
