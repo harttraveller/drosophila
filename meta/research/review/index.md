@@ -69,7 +69,8 @@ Nern A et al. Connectome-driven neural inventory of a complete visual system. *N
 Hoeller J et al. The organization of visual pathways in the Drosophila brain. *Cell* 189(18):5552-5570.e10, 2026.
 
 - **Why first:** Visual pathways traced in the male connectome itself, with a predicted receptive field for each cell type.
-- **Link:** [doi:10.1016/j.cell.2026.08.014](https://doi.org/10.1016/j.cell.2026.08.014) · unknown
+- **Link:** [doi:10.1016/j.cell.2026.08.014](https://doi.org/10.1016/j.cell.2026.08.014) · open (CC BY, by the PDF)
+- **Data and code:** <https://github.com/reiserlab/visualpathways> (GPL-3.0: analysis code, result tables, the per-cell-type galleries); Tables S1 to S3, Figures S1 to S14 and Data S1 to S6 on the article page
 - **Folder:** `hoeller-2026`
 - A · article · from 4.1. Optics and the map of the eye
 - For: Q023, A7, E1 to E3, L3, model
@@ -750,6 +751,7 @@ Yu SC et al. New Synapse Detection in the Whole-Brain Connectome of Drosophila. 
 Currier TA, Clandinin TR. Infrequent strong connections constrain connectomic predictions of neuronal function. *Cell* 188(16):4366-4381.e14, 2025.
 
 - **Link:** [doi:10.1016/j.cell.2025.05.007](https://doi.org/10.1016/j.cell.2025.05.007) · unknown
+- **Data and code:** <https://doi.org/10.5061/dryad.pg4f4qs1j> (Dryad: "physiological receptive-field data and analysis code", as given in the key resources table of Hoeller 2026; not opened)
 - **Folder:** `currier-2025`
 - A · article
 - For: B4, L4, experiment library, E3
