@@ -34,8 +34,5 @@ Fetched: 2026-11-17
 
 - Link: https://doi.org/10.25378/janelia.25309105 (version 4, 2025-05-07; GPL 3.0+ by the record). Named in a footnote of the Supplementary Information as its "Supplementary data"; the index did not have it.
 - Directory: data/figshare-25309105/, seven files, 4.33 GB: `dataset_fly-confocal-stack.zip` (1.24 GB, the confocal images the body was built from), `datasets_walking-imitation.zip` (3.02 GB), `datasets_flight-imitation.zip` (12.9 MB), `dataset_fly-grooming-poses.zip`, `trained-fly-policies.zip`, `flight-controller-reuse-checkpoints.zip`, `videos_fly-anatomy.zip`.
-- Status: see the end of this file. Not unpacked. The policy and checkpoint archives hold trained networks: do not open them with a loader that runs code from the file.
-
-### Status of the figshare files
-
-- Being fetched (started 2026-11-17), each to be compared with the md5 figshare gives.
+- Fetched 2026-11-17; each file has the md5 figshare gives for it. Not unpacked; by their listings: the confocal stack is 14 `.tif` files (4.2 GB unpacked), the walking data two `.hdf5` files (6.5 GB unpacked), the flight data one `.hdf5` and one `.npy`, the anatomy videos 12 `.avi`, and the two archives of trained networks are TensorFlow checkpoints.
+- `dataset_fly-grooming-poses.zip` holds one `.pkl` file: it is not to be opened with `pickle.load`, which runs code from the file.

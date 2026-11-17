@@ -352,13 +352,13 @@ Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord 
 - A · preprint · from 5.1. Leg muscles and motor neurons
 - For: Q028, H4, H5, body
 
-#### [ ] Vaxenburg 2025
+#### [x] Vaxenburg 2025
 
 Vaxenburg R et al. Whole-body physics simulation of fruit fly locomotion. *Nature* 643(8074):1312-1320, 2025.
 
 - **Why first:** The full text of the body model's article: which animal the body is (Q029).
 - **Link:** [doi:10.1038/s41586-025-09029-4](https://doi.org/10.1038/s41586-025-09029-4) · open (PMC12310536)
-- **Data and code:** <https://github.com/TuragaLab/flybody> (page opened: Apache-2.0; the front page gives no data deposit and does not state the sex)
+- **Data and code:** <https://github.com/TuragaLab/flybody> (page opened: Apache-2.0; the front page gives no data deposit and does not state the sex); the model's datasets, <https://doi.org/10.25378/janelia.25309105> (Janelia's figshare, GPL 3.0+, 4.3 GB: the confocal stack the body was built from, the walking and flight reference data, trained policies; named in a footnote of the Supplementary Information; fetched 2026-11-17)
 - **Folder:** `vaxenburg-2025`
 - A · article · from 5.7. Whole-body models and embodied simulation
 - For: Q029, Q021, A2, H7, H9, I3
