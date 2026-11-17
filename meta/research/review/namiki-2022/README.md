@@ -14,7 +14,7 @@ Fetched: 2026-11-17
 
 - Link: the article page, as above. Fetched by the user in a browser, 2026-11-17, as `mmc1.pdf` and `mmc2.pdf`, and copied here from the user's downloads under the names used for this journal's files elsewhere in the review.
 - Directory: data/
-    - `document-s1.pdf`: the Supplemental Information (6 pages: Table S1, the anatomy of the 50 driver lines of the activation screen with the cells each targets, and Figures S1 to S4 with their legends), with a transcription beside it (`uv run transcribe pdf`; every number in it is in the PDF's text; nothing listed to settle). Table S1 came through as a table of 50 rows; it was not compared with the page row by row.
+    - `document-s1.pdf`: the Supplemental Information (6 pages: Table S1, the anatomy of the 50 driver lines of the activation screen with the cells each targets, and Figures S1 to S4 with their legends), with a transcription beside it (`uv run transcribe pdf`; every number in it is in the PDF's text; nothing listed to settle). Table S1 had rows run together near its end and was rebuilt from the PDF's own text, one line to a row: 50 rows, holding the same cells as the converter's table; the last eight rows were compared with the page.
     - `document-s2.pdf`: the article followed by the supplemental information (21 pages). Not transcribed again.
 - Two files of 6 kB that had been saved into `paper/` under these names were not PDFs but the site's "Just a moment..." page; they were removed.
 
