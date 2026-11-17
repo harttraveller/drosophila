@@ -44,3 +44,9 @@ Each file's md5 was compared with the record's. All CC BY 4.0, published 2021-11
 
 - Hemibrain connectome v1.1, through neuPrint.
 - The recordings analysed are those of Jeanne et al. (the paper's reference 25).
+
+### Tables, compared later (2026-11-17)
+
+- By a helper agent, every row looked at on the page; edits checked (only table rows changed), and the comparison by program then finds every row of Table S1 on a line of the PDF.
+- The article's key resources table: four web addresses that wrap had a space in them.
+- `data/document-s1.md`: **Table S1 (66 rows) and Table S3 (156 rows: 13 cell types by 12 projection neurons) were rebuilt.** Each had been cut at the page breaks, with a data row turned into a header, and had rows run together: nine rows of Table S1 and 31 of Table S3 were typed again from the page; the other rows agreed with the page cell for cell. In eleven rows of Table S3 the PDF's text glues a density to the zero after it ("0.00180"); the page has two cells, as the table does.

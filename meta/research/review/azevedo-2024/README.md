@@ -44,3 +44,7 @@ Fetched: 2026-11-17
 
 - The confocal images of legs, on Dryad: https://doi.org/10.5061/dryad.k0p2ngfg0 (named in the Supplementary Methods). Dryad gives files to a browser, not to a plain fetch. Not asked for here: they are pictures of GFP in legs, the evidence behind the atlas and not the atlas.
 - The reconstruction itself: by the index, the latest is open only to members of the FANC community, through CAVE.
+
+### Tables, compared later (2026-11-17)
+
+- The Supplementary Information's tables were compared with the pages, cell by cell, by a helper agent (edits checked: only table rows changed). Supplementary Table 1 matches. In Supplementary Table 2 the text of two cells that span two columns had been written in both. Tables A1 and A4, which continue over pages, had been cut into pieces with a data row as a header, and are whole again (21 and 19 rows). Table A3 had its first row as a header. Table A2, the matrix of driver lines by motor neurons, is three pictures in the transcription and was not transcribed. Two margin line numbers that stood in a heading and at the head of a paragraph were taken off.

@@ -17,7 +17,7 @@ Fetched: 2026-11-17
 
 - Link: the article page, as above. Fetched by the user in a browser.
 - Directory: data/
-    - `document-s1.pdf`: the supplemental figures and Table S1 (12 pages), with a transcription beside it. Table S1, the names and hemibrain body IDs of the neurons of the "turning" network (59) and the "forward" network (54), had come through with cells of neighbouring rows run together; it was rebuilt from the PDF's text, each entry put in its column by where it stands on the page, and holds the same 112 distinct IDs as before.
+    - `document-s1.pdf`: the supplemental figures and Table S1 (12 pages), with a transcription beside it. Table S1, the names and hemibrain body IDs of the neurons of the "turning" network (59) and the "forward" network (54), had come through with cells of neighbouring rows run together; it was rebuilt from the PDF's text, each entry put in its column by where it stands on the page, and holds the same 112 distinct IDs as before. On 2026-11-17 every row was compared by a program with the lines of the PDF's text: all 113 are there. Five names stand in the PDF's text without their underscore ("PS016R"); the page has it, as the table does (looked at).
     - `document-s2.pdf`: the article followed by the supplemental information (34 pages). Not transcribed again.
 
 ### Repos
@@ -54,3 +54,7 @@ Fetched: 2026-11-17
 - sub-fly-105: the same, 18,295,922,570 bytes.
 
 Fetched 2026-11-17. For every fly the bytes of stored chunks written equal the count the source reports, and the count of chunks is 5,733. Each file was then opened: the recording has the shape 3,384 × 314 × 146 × 91 (32-bit floats), the first and the last volume read, and the behaviour group holds 30 datasets. The nine files are 154.4 GB together.
+
+### Tables, compared later (2026-11-17)
+
+- The key resources table of the article matches the page (compared cell by cell by a helper agent). "DF/F" in the Methods was a misread ΔF/F and is corrected; the formula it stands in is printed flat on the page ("(1-e-t/4)*(-e-t/8)") and is left so.

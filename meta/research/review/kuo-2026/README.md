@@ -15,7 +15,7 @@ Fetched: 2026-11-17
 - From `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13596260/supplementaryFiles` (one zip, kept as `data/PMC13596260-supplementary.zip`), unpacked in `data/europepmc-bundle/`:
     - the six figures, each as `.gif` and `.webp`;
     - `media-1.mp4` to `media-4.mp4`: the four supplementary videos;
-    - `media-5.pdf`: the supplementary text (6 pages: the legends of the videos and the supplementary tables), with a transcription beside it (one dash restored; every number in it is in the PDF's text). Its tables were not compared with the pages.
+    - `media-5.pdf`: the supplementary text (6 pages: the legends of the videos and the supplementary tables), with a transcription beside it (one dash restored; every number in it is in the PDF's text). Its tables were compared with the pages on 2026-11-17, cell by cell, by a helper agent (edits checked): two tables that continue over a page were put together again, and one cell that had lost its end was completed ("Δy = -0.15229"); twelve tables, all matching the page now.
 
 ### Repo
 

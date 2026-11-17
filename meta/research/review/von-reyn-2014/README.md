@@ -11,6 +11,7 @@ Fetched: 2026-11-17
 - **The eight displayed formulas of the Online Methods were typed by hand from pictures of pages 10 and 11**: the looming stimulus (1), the pixel correction (2), the regression of take-off time on r/v (3), the angular threshold and its spread (4) to (6), and the damselfly's expansion (7), (8). Each has a comment line saying so. The word "using" between (5) and (6), which the converter had dropped, was put back.
 - Three exponents written on the line were corrected ("mW cm -2", twice, is mW cm^-2, seen on the page; "ms -1" is ms^-1, by rule).
 - The PDF's plain text loses 29 signs, all of them in page furniture and in the labels inside figures; the running text has its Greek letters and units (µ, θ, χ², ms) right in the lines a scan for units and signs listed, which were read.
+- The symbols of the running text that stood on the line were written as maths on 2026-11-17, in the notation of the formulas read from pages 10 and 11 (θ_thresh, θ_mod, θ_exp, T_ttc, W_ttc, D_0: 20 places), and χ² and R² given their superscripts. By rule from those formulas; the places were not each looked at.
 - Not compared with the pages: the figure legends' statistics and the reference list.
 
 ### Supplementary files (the journal's)

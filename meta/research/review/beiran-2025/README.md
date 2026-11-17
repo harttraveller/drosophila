@@ -10,7 +10,7 @@ Fetched: 2026-11-17
 - The transcription was made with `uv run transcribe pdf` (eight dashes put back). The six colons between digits that the report lists are volume and issue numbers in the reference list.
 - **Its 31 numbered equations were typed by hand** from pictures of pages 3, 9, 10, 16 to 19 and 21 to 26, on 2026-11-17 (the converter had left 30 out, and had kept equation (3) as a picture with its number three lines further on). Each has a comment line saying so, and its number as the paper gives it. `latex2mathml` parses all of them; they were read once against the page while typing and not a second time.
 - Written as printed. One thing a reader may trip on: equation (21) ends with a second transpose, "(b_0 − b*)^T", where a column vector would be expected.
-- Inline maths is still as the PDF's text gives it, with subscripts on the line ("xi t", "bf - b0").
+- **The inline maths was typed on 2026-11-17** by a helper agent reading pictures of the pages, whose edits were then checked: the prose is word for word what it was, and a LaTeX parser reads every span: 302 spans in the article (Results, Discussion, Methods, the figure and Extended Data legends) and 86 in the supplementary note. Every page from 3 to 26 and every legend page was looked at. Found on the way, and put right from the page: three square roots the text had lost ("variance 2.4/ N" is 2.4/√N, and so 1.7/√N and 1.4/√N), and sums and brackets lost in eight places. Typed as printed, though they look like slips of the authors: "g₁* = 1.2 and g₁* = 1.5" (line 308), A^(t) where (l) is expected (line 426), "D > M = 10 and D < M = 160" (line 693). The displayed equations write vectors upright bold where the page has bold italic; the inline maths follows the page.
 
 ### Supplementary
 

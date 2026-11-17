@@ -55,3 +55,7 @@ Fetched: 2026-11-16
 - Visual projection neuron gallery: https://reiserlab.github.io/visualpathways/gallery_vpn/
 - Visual central brain neuron gallery: https://reiserlab.github.io/visualpathways/gallery_vcbn/
 - Neuroglancer view of the presynapses with receptive-field centres: `gs://flyem-male-cns/auxiliary-data/retinotopy-tbars/retinotopy-tbars.json`
+
+### Tables, compared later (2026-11-17)
+
+- The key resources table was compared with the page, cell by cell, by a helper agent (edits checked: only table rows changed). Rows and columns match; nine web addresses that wrap on the page had spaces in them, among them three with commit hashes, which were read character by character, and one accented name was joined.

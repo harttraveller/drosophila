@@ -5,7 +5,7 @@ Fetched: 2026-11-17
 ### Paper, the journal's version
 
 - Link: https://doi.org/10.1038/s41586-026-11195-y
-- **Not in the folder, and not to be had without a subscription** (a plain fetch of the PDF's address returns the article's web page, which offers "Buy or subscribe").
+- **Not in the folder, and not to be had without a subscription; the user looked for an open copy and found none but the preprint (2026-11-17), so the preprint is what the review reads.** (a plain fetch of the PDF's address returns the article's web page, which offers "Buy or subscribe").
 - The journal's abstract, which its page shows to all, is word for word that of the preprint's version 2 below but for two changes ("the strongest driver" for "the top driver"; "(VNC)" left out). On that ground version 2 is read as the text nearest the journal's. The article's body was not compared, because it is not here.
 
 ### Paper, the preprint, version 2
@@ -26,7 +26,7 @@ Fetched: 2026-11-17
 
 - Page: https://www.nature.com/articles/s41586-026-11195-y (the files themselves are served to a plain fetch)
 - Directory: data/supplementary/
-    - `41586_2026_11195_MOESM1_ESM.pdf`: Supplementary Information (11 pages; by the article page, "Supplementary Discussion and Tables 1–11"), with a transcription beside it (`uv run transcribe pdf`; one dash restored; every number in it is in the PDF's text; the tool lists nothing to settle). Its tables were not compared with the pages.
+    - `41586_2026_11195_MOESM1_ESM.pdf`: Supplementary Information (11 pages; by the article page, "Supplementary Discussion and Tables 1–11"), with a transcription beside it (`uv run transcribe pdf`; one dash restored; every number in it is in the PDF's text). **Its eleven tables were compared with the pages on 2026-11-17**, cell by cell, by a helper agent (edits checked: only table rows changed): Tables 2 to 8 matched; Tables 1 and 10 had an empty third column and, in Table 10, rows merged and shifted from one point on; in Table 9 six rows had been run into five and two stood in the wrong order. Each rebuilt table holds exactly the words it held before, and every row of Table 9 is on a line of the PDF's text.
     - `41586_2026_11195_MOESM2_ESM.pdf`: the Reporting Summary (3 pages). Not transcribed.
     - `41586_2026_11195_MOESM3_ESM.pdf`: the Peer Review File (61 pages). Not transcribed.
 - Not fetched: Supplementary Videos 1 and 2 (`MOESM4`, `MOESM5`).

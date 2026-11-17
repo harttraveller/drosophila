@@ -7,6 +7,7 @@ Fetched: 2026-11-16
 - Link: https://doi.org/10.1038/s41586-025-08746-0
 - Directory: paper/
 - The transcription is by the standard pipeline (the PDF has a text layer). On 2026-11-17 the six dashes that the converter had dropped at a line end were put back from the PDF's own text ("LMEM" for LM-EM, "splitGAL4" for split-GAL4), and `uv run transcribe check` was run on it: no formula is left out, and the colons between digits in it are ratios.
+- `PMC12119369.xml` and `PMC12119369.md`, added 2026-11-17: the publisher's full text as JATS XML, from Europe PMC (open access, CC BY), and the transcription made from it with `uv run transcribe jats`. **This is now the transcription to read for the text and its maths**: its 11 formulas are LaTeX written from the publisher's MathML, where the PDF's text has them flattened and out of order ("∑ σ l = i i lat 2" for σ_lat = √(Σ_i l_i²), in the method that assigns the eye's columns). Every caption of the XML is in it; it has no pictures. The transcription from the PDF is kept beside it, with its page order and its pictures.
 
 ### Repo
 

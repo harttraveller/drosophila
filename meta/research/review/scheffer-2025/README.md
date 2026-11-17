@@ -10,7 +10,7 @@ Fetched: 2026-11-17
 - The transcription was made with `uv run transcribe pdf` (one dash put back). Its report lists nothing to settle, and the lines that carry numbers with units were read once by eye. The three tables that carry the paper's results were compared with pictures of pages 8, 9 and 25:
     - the two tables of ratios between data sets agree with the page, cell for cell. In the second (the size comparison) the header reads "FANC, BANC, …" while the rows run "BANC, FANC, …": that is how the paper prints it, not a slip of the transcription;
     - in the table of bands by angle, the last row had been split over two lines; it was put on one.
-  The other tables were not compared with the page.
+  The other tables were compared with the page on 2026-11-17 by a helper agent (edits checked: only table rows changed): all ten match, but for a dagger given as another sign in Table 1 and its caption, an underscore lost in a file name of Table 6, and the underscores of the 20 region names of Table 10 (`AMNp_L`, `mVAC_T1_L`).
 - The paper says nothing of supplementary files, and has no data or code of its own.
 
 ### Existing data the paper used

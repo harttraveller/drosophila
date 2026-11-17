@@ -7,6 +7,7 @@ Fetched: 2026-11-16
 - Link: https://doi.org/10.1038/s41586-025-09276-5
 - Directory: paper/
 - The transcription is by the standard pipeline (the PDF has a text layer). On 2026-11-17 the five dashes that the converter had dropped at a line end were put back from the PDF's own text ("LOP1LOP4" for LOP1-LOP4, "19F01LexA" for 19F01-LexA), and `uv run transcribe check` was run on it: no formula is left out, and the colons between digits in it are ratios.
+- `PMC12488493.xml` and `PMC12488493.md`, added 2026-11-17: the publisher's full text as JATS XML, from Europe PMC (open access, CC BY), and the transcription made from it with `uv run transcribe jats`. **This is now the transcription to read for the text and its maths**: its one formula and its subscripts and superscripts are the publisher's, where the PDF's text has them on the line. Every caption of the XML is in it; it has no pictures. The transcription from the PDF is kept beside it, with its page order and its pictures. The inter-ommatidial angles are printed on the page as plain text ("mean(|v2v6|, |v3v5|)"), in both.
 
 ### Repo
 

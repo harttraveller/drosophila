@@ -76,3 +76,7 @@ All of it is from the release's public bucket, `gs://flyem-male-cns`, read over 
 - The volumes: `em/`, `v1.0/segmentation/`, `v1.0/supervoxels/`, nuclei, masks, `rois/`, meshes, `micro-ct/`, and the earlier releases `v0.9/`, `v0.11/`, `v0.13/`.
 - `versions-special/` (segmentations and tables for those who build segmentation algorithms).
 - `fruitless-clones/`, `dsx-clones/`, and the `…2mcns_meshes/` folders: not looked into.
+
+### Tables, compared later (2026-11-17)
+
+- The article's four tables were compared with the pages, cell by cell, by a helper agent (edits checked: only table rows changed). All match; two web addresses of the key resources table that wrap on the page had a space in them, taken out. Table 1 repeats its region in both of a region's rows and has its two-line header flattened; the content is the page's.

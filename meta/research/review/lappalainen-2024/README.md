@@ -9,6 +9,7 @@ Fetched: 2026-11-17
 - Directory: paper/
 - The transcription was made with the standard pipeline (the PDF has a text layer). Nine hyphenated terms that lost their hyphen at a line end were put back from the PDF's own text. Every number of two or more characters in it is in the PDF's text.
 - The 21 displayed equations of the Methods were typed by hand from the pages of the PDF on 2026-11-17, and so were 49 pieces of inline maths that the PDF's text gives out of order (subscripts after their symbols, as in "Nt t ΔuΔv i j"). They are written as printed and each displayed one has a comment line saying so. A LaTeX parser reads all of them; they were not rendered and compared as pictures. A first attempt with docling's `--enrich-formula` (12 minutes) gave equations of the right shape with wrong symbols and is not what is in the file.
+- `PMC11525180.xml` and `PMC11525180.md`, added 2026-11-17: the publisher's full text as JATS XML from Europe PMC (open access, CC BY) and the transcription made from it with `uv run transcribe jats`, with all 121 formulas (21 displayed) as LaTeX from the publisher's MathML. **It is now the transcription to read for the maths.** The 21 equations typed by hand were compared with it one by one: after spacing, font commands and the order of sub- and superscripts are set aside, all 21 are the same.
 
 ### Repo
 
