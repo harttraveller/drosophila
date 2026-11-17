@@ -30,3 +30,17 @@ No code changed; checks not run.
 The run with `--enrich-formula` finished: 705 seconds against 7, and the rest of the Markdown is line for line the same as the first run, with a LaTeX equation where each of the 21 placeholders was. The equations have the right shape and wrong details: the subscript "central" is spelled eight ways across the equations ("contral", "cortarl", "contris", "octral", "ortral", "cetral", "certar", and "central" in only three places), the superscript "rest" comes out once as "test", one loss term has lost the hat on its second argument, and one equation has grown the word "Identively". So they are like the `vlm` pipeline's text: good for the form, not for a symbol. They are in the folder's transcription now, each under a comment line that says it was read from a picture by a model and is not checked; the README says the same. None was corrected by hand: reading the 21 against the PDF belongs to the review of this paper.
 
 For the tool: run the formula option only when the first run leaves placeholders, and mark every equation it gives.
+
+## Later still: the equations typed by hand
+
+The user asked for the equations to be read and corrected by hand. Pages 10 to 14 of the PDF (the Methods) were rendered as pictures of half a column each and read; one line and one legend were looked at again at twice the size.
+
+- **All 21 displayed equations replaced** with LaTeX typed from the page. The machine-read ones are gone from the file; a copy of the transcription as it was is in the scratch folder only.
+- **49 pieces of inline maths replaced** as well: 48 in the Methods and the t statistic in one Extended Data legend. The PDF's text layer gives these with the subscripts and superscripts out of order ("τ τ Δt = max( , ) i i" for τ_i = max(τ_i, Δt)), and that is what the converter had copied. Every replacement was made by exact match, once.
+- **Checks:** braces, `\left`/`\right` and environments balance in all 113 maths spans of the Methods; `latex2mathml` parses every one; the displayed ones were printed back as plain text and read against the pages again. They were not rendered as pictures.
+- **Written as printed, including three things a reader may trip on.** None was changed; they are for the review of this paper:
+  - the inline "simple dynamics" on page 10 is printed τ_i V_i = −V_i + Σ_j w_ij f(V_j) + V_i^rest, with no dot over the V on the left, where equation (1) has one;
+  - "QP + 2T = 55,185" with Q = 604, P = 91, T = 65: 604 × 91 + 130 is 55,094, and 55,185 is what Q = 605 gives. The other three counts on that page come out as printed;
+  - in the definition of d*, the sum runs over θ* and the exponential is printed with θ.
+- Maths outside the Methods (the main text and the other legends) was searched for the same disorder and only the one legend was found; it was not read against the pages.
+
