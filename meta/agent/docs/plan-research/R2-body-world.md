@@ -130,6 +130,7 @@ Per-muscle driving of an articulated body from leg motor neurons failed where tr
 - Tripod: L1, R2, L3 at phase 0; R1, L2, R3 at phase 0.5.
 - Stance duration `tau_st = 0.9328 s * (v / 1 mm/s)^-1.025` (cited to DeAngelis 2019 Fig 1E, R^2 0.59).
 - Swing duration constant 30 ms (cited to Mendes 2013; bracket 30 to 50 ms).
+- *Note, 2026-11-17: the two lines above were set against the articles (`vault/decision/D001-the-stepping-law.md`). The stance law is DeAngelis 2019's, for females at 34 °C. The 30 ms swing is not in Mendes 2013, whose fit is 36 ms less 0.13 ms for each mm/s.*
 - Step frequency `f = 1 / (tau_st + tau_sw)`; stance fraction floored at 0.5; standing below 0.5 mm/s.
 - Stance path `v * tau_st` is about 0.93 mm at every speed.
 - Turning: per-leg ground speed `v_i = v +/- yaw_rate * half_width`, `half_width = 1.0 mm`, flagged "APPROXIMATE, not measured".

@@ -268,7 +268,9 @@ pub struct Shape {
     pub turn_lag: f64,
     /// Below this speed the body stands.
     pub stand_below: f64,
-    /// The time a leg is in the air in each step. Constant with speed.
+    /// The time a leg is in the air in each step. Constant with speed. The 30 ms is
+    /// quoted from a reference project and is not in the article it was traced to
+    /// (`vault/decision/D001-the-stepping-law.md`).
     pub swing: f64,
     /// An escape jump: the push, the speed and the angle it leaves at.
     pub jump_push: f64,
@@ -677,8 +679,11 @@ impl ReducedBody {
         self
     }
 
-    /// The time a leg spends on the ground in each step at a walking speed, from
-    /// the measured law (stance falls with speed; swing does not change).
+    /// The time a leg spends on the ground in each step at a walking speed: the
+    /// power law DeAngelis et al. 2019 fitted, 932.8 ms times the speed in mm/s to
+    /// the power -1.025. Theirs are females at 34 degrees, and their stance is a leg
+    /// moving slower than 20 mm/s, not a foot on the ground
+    /// (`vault/decision/D001-the-stepping-law.md`).
     pub fn stance(&self, speed: f64) -> f64 {
         0.9328 * speed.max(self.shape.stand_below).powf(-1.025)
     }
