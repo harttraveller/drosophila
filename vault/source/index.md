@@ -1262,12 +1262,11 @@ Authors not given by the tool (University of Tokyo). FPGAFly: A 166.7k-Neuron Fr
 - B · preprint
 - For: [[Q014 cause of runaway|Q014]], [[limitations#^C1|C1]], [[limitations#^L3|L3]]
 
-#### [ ] Asis 2026
+#### [x] Asis 2026
 
 Asis DF. Specific, cumulative and reversible odour learning in a whole-brain connectome model of Drosophila. *arXiv*, 2026.
 
 - **Link:** [doi:10.48550/arxiv.2611.09930](https://doi.org/10.48550/arxiv.2611.09930) · open (arXiv)
-- **Still wanted (2026-11-18, after an unattended fetch):** the article itself (https://doi.org/10.48550/arxiv.2611.09930): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
 - **Data and code:** code https://github.com/AllMites/neuroplasticfly ; archive https://doi.org/10.5281/zenodo.23017031 (address from the arXiv page as summarised; not opened)
 - **Folder:** `asis-2026` · [[Asis 2026]]
 - B · preprint

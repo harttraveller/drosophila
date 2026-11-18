@@ -216,7 +216,9 @@ def note_name(name: str) -> str:
 def pdf_addresses(doi: str, link: str) -> list[str]:
     """Where a publisher that serves a plain fetch would have the article's PDF."""
     prefix, _, rest = doi.partition("/")
-    arxiv = re.search(r"arxiv\.org/abs/([\w.]+)", link) or re.match(r"arXiv\.([\w.]+)$", rest)
+    arxiv = re.search(r"arxiv\.org/abs/([\w.]+)", link) or re.match(
+        r"arXiv\.([\w.]+)$", rest, re.IGNORECASE
+    )
     if arxiv:
         return [f"https://arxiv.org/pdf/{arxiv.group(1)}"]
     if not doi and urlparse(link).path.lower().endswith(".pdf"):

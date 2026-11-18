@@ -491,6 +491,9 @@ def test_where_a_pdf_is_served_and_what_an_archive_may_hold(tmp_path: Path) -> N
         "https://www.nature.com/articles/s41586-024-07558-y.pdf"
     ]
     assert intake.pdf_addresses("10.1016/j.cell.2026.08.016", "") == []
+    assert intake.pdf_addresses("10.48550/arxiv.2611.09930", "") == [
+        "https://arxiv.org/pdf/2611.09930"
+    ]
     good = tmp_path / "good.zip"
     with zipfile.ZipFile(good, "w") as made:
         made.writestr("figures/fig1.jpg", b"picture")
