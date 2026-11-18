@@ -10,6 +10,9 @@ vault/source/*/paper/
 vault/.obsidian/workspace*.json
 vault/.trash/
 
+# scratch files of the project: not kept
+tmp/
+
 # uv
 .python-version
 uv.lock
