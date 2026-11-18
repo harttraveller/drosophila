@@ -13,7 +13,7 @@
 - Ours: run by me; the ground's stiffness scanned to find where it stops being stable.
 - Rapier: its result file read, and one setting rerun (13.59 mm/s at 0.5 ms, as reported).
 - MuJoCo: its result file read, and its quick mode rerun (13.51, 13.24, 13.49, 13.44 mm/s, as reported).
-- The three agree on walking speed within 10% and on standing height within 0.03 mm, which is the check that matters most: three codes written apart from one description.
+- The three agree on [[walking speed]] within 10% and on standing height within 0.03 mm, which is the check that matters most: three codes written apart from one description.
 
 ## A mistake of mine
 

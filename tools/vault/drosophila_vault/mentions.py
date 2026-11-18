@@ -38,8 +38,15 @@ _FOLDER = re.compile(r"^(?:[\w.-]+/)*([a-z0-9-]+)/$")
 _LOCATOR = re.compile(
     r",? (section|sections|entry|entries) (\d+(?:(?:, | and | to )\d+)*)(?![\w.])"
 )
-_MARKS = re.compile(r",? ((?:[A-H]\d{1,2})(?:(?:, | and )[A-H]\d{1,2})*)(?!\w)")
-_MARK = re.compile(r"(?<![\w#^|*-])([A-H]\d{1,2})(?![\w-])")
+_MARKS = re.compile(r",? ((?:[A-M]\d{1,2})(?:(?:, | and )[A-M]\d{1,2})*)(?!\w)")
+_NAMED_MARKS = re.compile(
+    r"\blimitations? ((?:[A-M]\d{1,2})(?:(?:, | and | to )[A-M]\d{1,2})*)(?!\w)", re.IGNORECASE
+)
+_A_COMPUTER = re.compile(r"\bM\d(?= (?:Max|Pro|Ultra|chip|Mac))|(?<=Apple )M\d\b")
+_NOT_A_MARK = re.compile(
+    r"\b(?:Tables?|Figures?|Figs?\.?|Algorithm|Appendix|Sections?|sections?|Videos?) ([A-M]\d{1,2})\b"
+)
+_MARK = re.compile(r"(?<![\w#^|*-])([A-M]\d{1,2})(?![\w-])")
 _OF_A_QUESTION = re.compile(r"Q\d{3}`? (\([^)\n]*\))")
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9_]{1,24}")
 _ID = re.compile(r"(?<![\w#^|-])([QD]\d{3})(?![\w-])")
@@ -64,6 +71,8 @@ class Mention:
     kind: str
     """file, id, cite, type, mark or name."""
     sure: bool
+    context: str = ""
+    """A few words either side, links taken off: how a mention is known again after edits."""
 
 
 @dataclass
@@ -123,7 +132,7 @@ class _Targets:
                 self.files[old] = new
         limitations = self.notes.get("limitations")
         if limitations is not None:
-            self.marks = set(re.findall(r" \^([A-H]\d{1,2})\s*$", limitations.body, re.MULTILINE))
+            self.marks = set(re.findall(r" \^([A-M]\d{1,2})\s*$", limitations.body, re.MULTILINE))
         self.types.sort(key=len, reverse=True)
 
     def file(self, folders: str, stem: str) -> str | None:
@@ -141,6 +150,12 @@ def _written(target: str, anchor: str, shown: str, dated: bool, table: bool) -> 
     if not anchor and shown == target:
         return f"[[{target}]]"
     return f"[[{place}{bar}{shown}]]"
+
+
+def _bare(text: str) -> str:
+    """Text with its links and code marks taken off, so that it reads the same after linking."""
+    text = re.sub(r"\[\[(?:[^\]|]*?\\?\|)?([^\]|]*)\]\]", r"\1", text)
+    return re.sub(r"\s+", " ", text.replace("`", ""))
 
 
 def _lines(note: Note) -> list[tuple[int, str]]:
@@ -172,6 +187,8 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
         table = line.lstrip().startswith("|")
         taken: list[tuple[int, int]] = [m.span() for m in _PROTECTED.finditer(line)]
         taken += [m.span(1) for m in _OF_A_QUESTION.finditer(line)]
+        taken += [m.span(1) for m in _NOT_A_MARK.finditer(line)]
+        taken += [m.span() for m in _A_COMPUTER.finditer(line)]
 
         def free(start: int, end: int, taken: list[tuple[int, int]] = taken) -> bool:
             return all(end <= a or start >= b for a, b in taken)
@@ -195,8 +212,10 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
                 taken.append((start, end))  # itself; or `[x, y]`, where a link would read `[[[x`
                 return
             link = _written(target, anchor, shown, dated, table)
+            around = f"{_bare(line[:start])[-30:]}|{_bare(line[end:])[:30]}"
+            words = line[start:end]
             found.mentions.append(
-                Mention(note.path, number, start, end, line[start:end], target, link, kind, sure)
+                Mention(note.path, number, start, end, words, target, link, kind, sure, around)
             )
             taken.append((start, end))
 
@@ -212,7 +231,7 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
                         add(*at, target, heading, digits.group(0), "file", True)
             marks = _MARKS.match(line, end) if target == "limitations" else None
             if marks:
-                for mark in re.finditer(r"[A-H]\d{1,2}", marks.group(1)):
+                for mark in re.finditer(r"[A-M]\d{1,2}", marks.group(1)):
                     at = marks.start(1) + mark.start(), marks.start(1) + mark.end()
                     if mark.group(0) in targets.marks and free(*at):
                         add(*at, "limitations", f"^{mark.group(0)}", mark.group(0), "mark", True)
@@ -273,15 +292,19 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
                 if free(*typed.span()):
                     add(*typed.span(), name, "", name, "type", True)
 
-        # A letter and a number is a limitation where the line says so, or lists what a source
-        # is for. H is left to a reader: tickets and `saturation` number their hypotheses H1, H2.
-        listed = re.match(r"\s*- For:", line) or "Bears on:" in line
-        beside = "limitation" in line.casefold() or bool(listed) or note.name == "limitations"
+        # A letter and a number is a limitation where it is called one ("limitations H2 and
+        # H7"), in a list of what a source is for or bears on, and inside `limitations` itself.
+        # Elsewhere a line that speaks of limitations makes it one, but for H: tickets and
+        # `saturation` number their hypotheses H1, H2. The rest is left to a reader.
+        named = [m.span(1) for m in _NAMED_MARKS.finditer(line)]
+        listed = bool(re.match(r"\s*- For:", line)) or "Bears on:" in line
+        listed = listed or note.name == "limitations"
+        spoken = "limitation" in _bare(line).casefold()  # in the words, not inside a link
         for mark in _MARK.finditer(line):
             if mark.group(1) in targets.marks and free(*mark.span()):
-                anchor = f"^{mark.group(1)}"
-                sure = beside and not mark.group(1).startswith("H")
-                add(*mark.span(), "limitations", anchor, mark.group(1), "mark", sure)
+                called = any(a <= mark.start() < b for a, b in named)
+                sure = called or listed or (spoken and not mark.group(1).startswith("H"))
+                add(*mark.span(), "limitations", f"^{mark.group(1)}", mark.group(1), "mark", sure)
 
         lowered = line.casefold()
         for key, target in targets.names.items():
@@ -296,8 +319,21 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
                 at = lowered.find(key, end)
 
 
-def find(notes: list[Note]) -> Found:
-    """Every mention in the vault that is not a link, in the order of the notes."""
+DISMISSED = Path("agent") / "workflow" / "vault linking dismissed.tsv"
+
+
+def dismissal(mention: Mention, root: Path) -> str:
+    """How a mention judged not to be one is written down, to be passed over next time."""
+    path = mention.path.relative_to(root)
+    return f"{path}\t{mention.text}\t{mention.target}\t{mention.context}"
+
+
+def find(notes: list[Note], root: Path | None = None) -> Found:
+    """Every mention in the vault that is not a link, in the order of the notes.
+
+    With the vault's `root`, the doubtful mentions a reader has already turned down (the file
+    `DISMISSED` there) are left out.
+    """
     targets = _Targets(notes)
     found = Found([], Counter(), Counter(), Counter())
     for note in notes:
@@ -305,7 +341,23 @@ def find(notes: list[Note]) -> Found:
         if note.path.parent.name != "vault" and note.kind != "workflow":
             _in_note(note, targets, found)
     found.mentions.sort(key=lambda m: (str(m.path), m.line, m.start))
+    record = root / DISMISSED if root is not None else None
+    if root is not None and record is not None and record.is_file():
+        turned_down = set(record.read_text(encoding="utf-8").split("\n"))
+        found.mentions = [
+            m for m in found.mentions if m.sure or dismissal(m, root) not in turned_down
+        ]
     return found
+
+
+def dismiss(mentions: list[Mention], root: Path) -> int:
+    """Write these doubtful mentions down as turned down. How many are now on record."""
+    record = root / DISMISSED
+    known = set(record.read_text(encoding="utf-8").split("\n")) if record.is_file() else set[str]()
+    known |= {dismissal(mention, root) for mention in mentions}
+    known.discard("")
+    record.write_text("\n".join(sorted(known)) + "\n", encoding="utf-8")
+    return len(known)
 
 
 def key(mention: Mention, root: Path) -> str:

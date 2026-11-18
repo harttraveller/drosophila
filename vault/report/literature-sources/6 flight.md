@@ -64,7 +64,7 @@
   - link: https://doi.org/10.1242/jeb.199.8.1711
   - kind: article
   - access: unknown
-  - wanted for: In fixed flight, the optomotor responses of three pairs of steering muscles (b1, b2, I1) in Drosophila, each with its own preferred direction of pattern motion; said to explain most wingbeat amplitude responses. An experiment that can be encoded muscle by muscle. Bears on: [[limitations#^F8|F8]], experiment library.
+  - wanted for: In fixed flight, the optomotor responses of three pairs of steering muscles (b1, b2, [[limitations#^I1|I1]]) in Drosophila, each with its own preferred direction of pattern motion; said to explain most wingbeat amplitude responses. An experiment that can be encoded muscle by muscle. Bears on: [[limitations#^F8|F8]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -282,7 +282,7 @@
   - link: https://doi.org/10.1038/s41467-018-05875-1
   - kind: article
   - access: open (PMC6135764)
-  - wanted for: What a fly does instead of taking off: in a closed arena looming gives freezing or fleeing, chosen by walking speed at the moment of threat; silencing [[DNp09]] removes freezing and leaves fleeing, activating it gives running or freezing by state. Bears on: experiment library, [[Q020 alarm and landing|Q020]].
+  - wanted for: What a fly does instead of taking off: in a closed arena looming gives freezing or fleeing, chosen by [[walking speed]] at the moment of threat; silencing [[DNp09]] removes freezing and leaves fleeing, activating it gives running or freezing by state. Bears on: experiment library, [[Q020 alarm and landing|Q020]].
   - priority: C
   - read: abstract; found with: PubMed
 
@@ -635,7 +635,7 @@
   - link: https://doi.org/10.1098/rsif.2015.0075
   - kind: article
   - access: open (PMC4387536)
-  - wanted for: Roll: flies correct perturbations of up to 100 degrees within 30 ± 7 ms by a stroke-amplitude asymmetry fitted by a proportional-integral controller, and start to respond within 5 ms. Roll is the most unstable axis. Numbers for the stand-in that now holds roll, and for the timing table. Bears on: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], K1.
+  - wanted for: Roll: flies correct perturbations of up to 100 degrees within 30 ± 7 ms by a stroke-amplitude asymmetry fitted by a proportional-integral controller, and start to respond within 5 ms. Roll is the most unstable axis. Numbers for the stand-in that now holds roll, and for the timing table. Bears on: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], [[limitations#^K1|K1]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -653,7 +653,7 @@
   - link: https://doi.org/10.1126/science.284.5422.1954
   - kind: article
   - access: unknown
-  - wanted for: The three mechanisms of force production measured on a robotic wing with Drosophila kinematics: delayed stall, rotational circulation, wake capture. The base of every quasi-steady model of the fly. Bears on: I3, body.
+  - wanted for: The three mechanisms of force production measured on a robotic wing with Drosophila kinematics: delayed stall, rotational circulation, wake capture. The base of every quasi-steady model of the fly. Bears on: [[limitations#^I3|I3]], body.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -661,7 +661,7 @@
   - link: https://doi.org/10.1242/jeb.205.8.1087
   - kind: article
   - access: unknown
-  - wanted for: The revised quasi-steady model: translational and rotational force coefficients and added mass, tested against measured force time courses for several kinematic patterns. The equations a wing force model would be written from. Bears on: I3, body.
+  - wanted for: The revised quasi-steady model: translational and rotational force coefficients and added mass, tested against measured force time courses for several kinematic patterns. The equations a wing force model would be written from. Bears on: [[limitations#^I3|I3]], body.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -669,7 +669,7 @@
   - link: https://doi.org/10.1242/jeb.01612
   - kind: article
   - access: unknown
-  - wanted for: Wing and body kinematics of hovering and slow forward flight in free-flying D. melanogaster, replayed on a robotic wing: forces through the stroke, quasi-steady mechanisms account for nearly all of the mean force, and flight cost estimates. The reference kinematics for hovering. Bears on: I3, [[limitations#^G3|G3]], body.
+  - wanted for: Wing and body kinematics of hovering and slow forward flight in free-flying D. melanogaster, replayed on a robotic wing: forces through the stroke, quasi-steady mechanisms account for nearly all of the mean force, and flight cost estimates. The reference kinematics for hovering. Bears on: [[limitations#^I3|I3]], [[limitations#^G3|G3]], body.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -693,7 +693,7 @@
   - link: https://www.github.com/TuragaLab/flybody
   - kind: code
   - access: open
-  - wanted for: Already the source of the project's jointed body; listed for its flight side: the phenomenological fluid model and the flight imitation task. A web search found no separate flight trajectory data set; the preprint is doi 10.1101/2024.03.11.584515. Bears on: I3, H10, body.
+  - wanted for: Already the source of the project's jointed body; listed for its flight side: the phenomenological fluid model and the flight imitation task. A web search found no separate flight trajectory data set; the preprint is doi 10.1101/2024.03.11.584515. Bears on: [[limitations#^I3|I3]], [[limitations#^H10|H10]], body.
   - priority: B
   - read: page; found with: WebSearch
 
@@ -709,7 +709,7 @@
   - link: https://doi.org/10.1098/rsif.2013.0237
   - kind: article
   - access: open (PMC4043156)
-  - wanted for: Theory and experiment for pitch: the growth rate of the pitch instability from flapping aerodynamics, the reaction time needed for active control, and passive stability with added drag. Says how fast a controller must be for a fly not to tumble. Bears on: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], K1.
+  - wanted for: Theory and experiment for pitch: the growth rate of the pitch instability from flapping aerodynamics, the reaction time needed for active control, and passive stability with added drag. Says how fast a controller must be for a fly not to tumble. Bears on: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], [[limitations#^K1|K1]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -743,7 +743,7 @@
   - link: https://doi.org/10.1242/jeb.200.7.1133
   - kind: article
   - access: unknown
-  - wanted for: Limits of performance in tethered flight: about 80 W per kg of muscle sustained at 24 C, forces to about 150 per cent of body weight, muscle efficiency rising to 10 per cent, with metabolic power measured by respirometry. The cost of flight as a function of force. Bears on: [[limitations#^G3|G3]], H12, [[Q021 body constants|Q021]].
+  - wanted for: Limits of performance in tethered flight: about 80 W per kg of muscle sustained at 24 C, forces to about 150 per cent of body weight, muscle efficiency rising to 10 per cent, with metabolic power measured by respirometry. The cost of flight as a function of force. Bears on: [[limitations#^G3|G3]], [[limitations#^H12|H12]], [[Q021 body constants|Q021]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -759,7 +759,7 @@
   - link: https://doi.org/10.1016/s0300-9629(97)00030-3
   - kind: article
   - access: unknown
-  - wanted for: Metabolic rate of adult males against temperature and activity, with an estimate of the minimum cost of transport while walking (about 34 to 38 ml O2 per g per km, with large errors). The only number found for the cost of walking. Bears on: [[limitations#^G3|G3]], H12.
+  - wanted for: Metabolic rate of adult males against temperature and activity, with an estimate of the minimum cost of transport while walking (about 34 to 38 ml O2 per g per km, with large errors). The only number found for the cost of walking. Bears on: [[limitations#^G3|G3]], [[limitations#^H12|H12]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -769,7 +769,7 @@
   - link: https://doi.org/10.1098/rspb.2020.1774
   - kind: review
   - access: open (PMC7779504)
-  - wanted for: Review of timing in fly flight control: descending visual commands use a rate code, wing and haltere feedback acts by spike timing at the steering motor neurons, with sub-millisecond control of steering muscles. A guide to every latency in this topic. Bears on: [[Q030 the tick|Q030]], K1, K2.
+  - wanted for: Review of timing in fly flight control: descending visual commands use a rate code, wing and haltere feedback acts by spike timing at the steering motor neurons, with sub-millisecond control of steering muscles. A guide to every latency in this topic. Bears on: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^K2|K2]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -793,7 +793,7 @@
   - link: https://doi.org/10.1098/rsif.2011.0699
   - kind: article
   - access: open (PMC3367806)
-  - wanted for: Yaw turns on a robotic fly with real-time feedback and an imposed sensor delay: how delay limits stability; a fast haltere inner loop damping a slower visual loop fits the data. Bears on: [[Q030 the tick|Q030]], K1, [[limitations#^G2|G2]].
+  - wanted for: Yaw turns on a robotic fly with real-time feedback and an imposed sensor delay: how delay limits stability; a fast haltere inner loop damping a slower visual loop fits the data. Bears on: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^G2|G2]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -801,7 +801,7 @@
   - link: https://doi.org/10.1073/pnas.1314738111
   - kind: article
   - access: open (PMC4128102)
-  - wanted for: A free-flight simulation with a discrete-time pitch controller: predicts that flies sense their state every wingbeat to stay stable, and proposes the haltere to first basalar motor neuron arc. A published simulator of fly flight and a bound on the tick for flight. Bears on: K1, [[Q030 the tick|Q030]], model.
+  - wanted for: A free-flight simulation with a discrete-time pitch controller: predicts that flies sense their state every wingbeat to stay stable, and proposes the haltere to first basalar motor neuron arc. A published simulator of fly flight and a bound on the tick for flight. Bears on: [[limitations#^K1|K1]], [[Q030 the tick|Q030]], model.
   - priority: A
   - read: abstract; found with: PubMed
 

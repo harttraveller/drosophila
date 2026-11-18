@@ -392,7 +392,7 @@ Note (2026-11-13): superseded by the channel list and literature harness in [[pl
 | IMU tilt | Johnston's organ gravity cells (JO-CE) | Used in the Strandbeest rig. Treat as proposed; expect antennal grooming as a side effect (see note) |
 | Wheel or joint speeds | Leg chordotonal neurons | Used in the Strandbeest rig |
 | Turn rate command | [[DNa02]], left minus right | Used in the Strandbeest rig and several others |
-| Forward speed command | [[DNg100]] and [[DNg97]], with [[DNp09]] optional. Not leg motor pools (see note) | Weak in the Strandbeest rig |
+| [[walking speed\|Forward speed]] command | [[DNg100]] and [[DNg97]], with [[DNp09]] optional. Not leg motor pools (see note) | Weak in the Strandbeest rig |
 | Reverse command | MDN | Used in several projects |
 | Discrete "startle" event | Giant Fiber | Responds strongly in the Strandbeest rig. Needs an event detector (see note) |
 | Discrete "feed" event | [[MN9]] proboscis motor neuron | The Shiu validation pathway |
@@ -405,7 +405,7 @@ Note (2026-11-13): superseded by the channel list and literature harness in [[pl
 Note on the table: three rows were corrected. (Corrected 2026-11-13; see [[reference review|reference-review.md]] sections 3.3, 3.6 and 3.7.)
 
 - Tilt: MaleCNS has no `JO-CE` type (the selector is `subclass == 'wind_gravity'`), and driving these cells drives the antennal grooming circuit.
-- Forward speed: the row first read "[[DNp09]] and related descending neurons, or leg motor pools". [[DNp09]] is a poor forward neuron, and leg motor pools read the nerve cord's own background activity.
+- [[walking speed|Forward speed]]: the row first read "[[DNp09]] and related descending neurons, or leg motor pools". [[DNp09]] is a poor forward neuron, and leg motor pools read the nerve cord's own background activity.
 - Startle: a sustained strong Giant Fiber response is a sign of an over-strong encoder. Working projects add a threshold, a refractory period and a lock-out.
 - The turn row is unchanged but needs the baseline and silence gate described in section 7.
 

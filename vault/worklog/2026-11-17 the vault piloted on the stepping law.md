@@ -53,7 +53,7 @@ Searched the repository for "Mendes", "DeAngelis", "0.9328", "1.025" and "swing"
 ## Left unverified, and not done
 
 - [[DeAngelis 2019]]'s figures were not looked at; its swing durations, step lengths and turning rates are in them.
-- What [[DeAngelis 2019]] means by step length, and which way its model's coupling runs where its prose and equations disagree: to be settled in the authors' code (in the folder, not read).
+- What [[DeAngelis 2019]] means by [[step length]], and which way its model's coupling runs where its prose and equations disagree: to be settled in the authors' code (in the folder, not read).
 - Which cells *VT-050660-Gal4* labels (Bidaye et al. 2014, not read).
 - The source index (`vault/source/index.md`) and the other 42 fetched sources have no front matter and no claims yet.
 - The remaining documents of `meta/agent/docs/` are outside the vault and are linked by path.

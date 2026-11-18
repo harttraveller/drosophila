@@ -36,19 +36,19 @@ Apple M2 Max, one thread. "At rest" means the standing fly's kinetic energy fall
 | Time for one step of one fly, microseconds | 3.9 to 4.0 | 15.8 to 17.6 in the engine; under 1 more from Python | 219 to 227 (66 to 67 with one solver iteration, which also passes) | 232 to 239 (71 with one iteration) |
 | Time for 20 ms of body at that longest step, milliseconds | 0.39 (100 steps) | 0.35 (20 steps) | 9.0 (40 steps), or 2.7 with one iteration | 9.5, or 2.8 |
 | The same for 100 flies | 100 times as much, on one thread | 100 times as much, as separate flies; 3.7 times more again if they share one model | 100 times as much | 100 times as much |
-| Walking speed where it walks well, mm/s | 12.2 to 13.0 | 13.2 to 13.5 (12.3 to 12.5 with its other friction cone) | 13.4 to 13.6 | 13.3 to 13.6 |
+| [[walking speed\|Walking speed]] where it walks well, mm/s | 12.2 to 13.0 | 13.2 to 13.5 (12.3 to 12.5 with its other friction cone) | 13.4 to 13.6 | 13.3 to 13.6 |
 | Slip per stance, mm | 0.58 to 0.70 | 0.50 to 0.52 | 0.51 to 0.54 | 0.52 to 0.54 |
 | Standing height, mm (0.870 with rigid servos) | 0.837 to 0.854 | 0.836 | 0.860 | 0.860 |
 | Kinetic energy left when standing (mg mm^2/s^2) | 1e-27 | 1e-16 or less | 1e-8 to 1e-10 | 1e-26 or less |
 | Repeats bit for bit, same machine, across processes | yes | yes | yes | yes |
 | The servo's torque limit | kept | kept, but a servo at its limit is integrated explicitly and can throw a light segment | not kept: the only stable servo cannot be limited (the torque asked for stayed under it in these tests) | the same |
-| What it took to make it work | The ground's stiffness set from the step length | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default | Contact stiffness 100 times its default; multibody joints; two other defaults | the same |
+| What it took to make it work | The ground's stiffness set from the [[step length]] | An integrator added two months ago (`discrete`); contact time constant a hundredth of its default | Contact stiffness 100 times its default; multibody joints; two other defaults | the same |
 
 **Double precision changes nothing that matters for Rapier** (measured 2026-11-15 at the user's request, with `rapier3d-f64`, the same code and settings). It is 5 to 6% slower, the fly walks the same to three figures, and it comes fully to rest where single precision leaves a trace of motion. It does not help at 1 ms: the fly still does not come to rest there, and still veers, to the other side (heading change +0.27 rad against -0.19), which says the veer is noise and not a bias. A note on the words: "single precision" is about how many digits a number carries; both builds are ordinary 64-bit programs for this machine. (Found later by reading Rapier's source: its double-precision crate also switches on a `block-solver` feature by default that the single-precision one leaves off, so the two columns differ in that as well as in digits. Not measured apart.)
 
 For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick ([[benchmarks|benchmarks.md]]). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%, in either precision.
 
-**The three agree.** Walking speed is within 10% across them and standing height within 0.03 mm. The differences are of the size that MuJoCo's own choice of friction model makes (13.5 against 12.4 mm/s). The standing heights differ because how much of the weight the feet's grip carries is not determined by the statics; with its no-slip pass on, MuJoCo stands at 0.848 to 0.857, like the other two. (That reading is an inference.)
+**The three agree.** [[walking speed|Walking speed]] is within 10% across them and standing height within 0.03 mm. The differences are of the size that MuJoCo's own choice of friction model makes (13.5 against 12.4 mm/s). The standing heights differ because how much of the weight the feet's grip carries is not determined by the statics; with its no-slip pass on, MuJoCo stands at 0.848 to 0.857, like the other two. (That reading is an inference.)
 
 **A fly body in full detail is much dearer.** The flybody model (67 bodies, 108 degrees of freedom, 78 actuators) takes 77 to 98 microseconds a step in MuJoCo at its own 0.1 ms step: 15 to 20 ms for a 20 ms tick, about real time by itself.
 
@@ -65,7 +65,7 @@ For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms 
 
 **Our own is the cheapest per step, the simplest to build and ship, and entirely the project's.** It costs the same as MuJoCo for a tick, since it needs five times as many steps and each is a fifth of the price. Against it:
 
-- The ground's softness depends on the step length, so results change with the step (12.2 mm/s at 0.2 ms, 13.0 at 0.1 ms). A fixed, physical stiffness with a step of 0.1 ms would remove that, at twice the cost.
+- The ground's softness depends on the [[step length]], so results change with the step (12.2 mm/s at 0.2 ms, 13.0 at 0.1 ms). A fixed, physical stiffness with a step of 0.1 ms would remove that, at twice the cost.
 - It solves no constraint. Joint limits, a foot's adhesion, things to bump into and other flies would each be written by hand, and each is a place to be wrong.
 - Its sines and cosines come from the machine's library. For the same bits on another machine it needs the exact functions the kernel already has for the exponential.
 - It has been checked against two other engines on one fly and one gait, and nothing more.
@@ -106,7 +106,7 @@ Each writes `results/<engine>.json`, which also holds the variants each arm trie
 
 2026-11-15, measured while making the reference for the engine in the core (`tools/bodyref`). The test fly with four tarsal segments of 0.00005 mg on each leg (42 joints; the body 18,000 times its lightest part), standing half a second and walking two with the same gait, in MuJoCo 4.0.1 with nothing changed but what the row says. No inertia added to any joint unless stated.
 
-| MuJoCo's settings | Standing height, mm | Walking speed, mm/s |
+| MuJoCo's settings | Standing height, mm | [[walking speed\|Walking speed]], mm/s |
 |---|---|---|
 | `implicitfast`, step 0.1 ms, contact time constant 0.2 ms | 0.862 | 6.4 |
 | the same, step 0.05 ms | 0.862 | 6.8 |

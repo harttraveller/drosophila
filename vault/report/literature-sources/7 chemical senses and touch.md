@@ -6,7 +6,7 @@
   - link: <https://doi.org/10.1016/j.neuron.2007.10.024>
   - kind: article
   - access: open (PMC2096712)
-  - wanted for: Defines by recording the response spectrum, concentration dependence and temporal dynamics of the labellum's sugar neurons, and shows that Gr5a and Gr64a cover complementary sets of sugars. The measured dose-response and time course to put in place of the sweet channel's hand-set rate (the numbers are in the figures, not the abstract). Bears on: [[limitations#^E10|E10]], [[limitations#^B10|B10]], [[limitations#^A4|A4]], L4.
+  - wanted for: Defines by recording the response spectrum, concentration dependence and temporal dynamics of the labellum's sugar neurons, and shows that Gr5a and Gr64a cover complementary sets of sugars. The measured dose-response and time course to put in place of the sweet channel's hand-set rate (the numbers are in the figures, not the abstract). Bears on: [[limitations#^E10|E10]], [[limitations#^B10|B10]], [[limitations#^A4|A4]], [[limitations#^L4|L4]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -14,7 +14,7 @@
   - link: <https://doi.org/10.1002/neu.20063>
   - kind: article
   - access: unknown
-  - wanted for: States the four-cell scheme of a taste hair (water W, sugar S, low salt L1, high salt L2) and shows that in i-type hairs one cell answers sugar and low salt (10 to 50 mM NaCl) and the other bitter compounds and high salt (over 400 mM), neither answering water. A recorded account of what low-salt and high-salt cells are, against which the labels on [[LB3b]] and [[LB3d]] can be read. Bears on: [[Q004 high salt cells drive feeding|Q004]], [[Q017 water does nothing|Q017]], [[limitations#^A4|A4]].
+  - wanted for: States the four-cell scheme of a taste hair (water W, sugar S, low salt [[limitations#^L1|L1]], high salt [[limitations#^L2|L2]]) and shows that in i-type hairs one cell answers sugar and low salt (10 to 50 mM NaCl) and the other bitter compounds and high salt (over 400 mM), neither answering water. A recorded account of what low-salt and high-salt cells are, against which the labels on [[LB3b]] and [[LB3d]] can be read. Bears on: [[Q004 high salt cells drive feeding|Q004]], [[Q017 water does nothing|Q017]], [[limitations#^A4|A4]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -78,7 +78,7 @@
   - link: <https://doi.org/10.1016/j.cell.2012.03.045>
   - kind: article
   - access: open (PMC3365544)
-  - wanted for: ppk23 and ppk29 mark fruitless-positive neurons of the legs that answer cuticular hydrocarbons, different cells answering male or female pheromones; they are necessary and sufficient to inhibit courtship toward males and promote it toward females. The functional split that the single pheromone element per leg hides. Bears on: [[limitations#^E11|E11]], J4, experiment library.
+  - wanted for: ppk23 and ppk29 mark fruitless-positive neurons of the legs that answer cuticular hydrocarbons, different cells answering male or female pheromones; they are necessary and sufficient to inhibit courtship toward males and promote it toward females. The functional split that the single pheromone element per leg hides. Bears on: [[limitations#^E11|E11]], [[limitations#^J4|J4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -128,7 +128,7 @@
   - link: <https://doi.org/10.7554/eLife.54978>
   - kind: article
   - access: open (PMC7316511)
-  - wanted for: Anatomy of every proboscis motor neuron, muscle and joint, driver lines for each muscle's motor neurons, and a model of each joint's action. The map from motor neuron to muscle to movement that the proboscis and ingestion decoders rest on. Bears on: [[Q025 pump rate|Q025]], [[limitations#^F1|F1]], [[limitations#^F2|F2]], M6, body.
+  - wanted for: Anatomy of every proboscis motor neuron, muscle and joint, driver lines for each muscle's motor neurons, and a model of each joint's action. The map from motor neuron to muscle to movement that the proboscis and ingestion decoders rest on. Bears on: [[Q025 pump rate|Q025]], [[limitations#^F1|F1]], [[limitations#^F2|F2]], [[limitations#^M6|M6]], body.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -136,7 +136,7 @@
   - link: <https://doi.org/10.7554/eLife.19892>
   - kind: article
   - access: open (PMC5315463)
-  - wanted for: Identifies, by activation and silencing, the motor neurons of the five sequential steps of proboscis extension and retraction. The order of the motor programme, to check against the order in which the model's motor neurons fire. Bears on: [[Q025 pump rate|Q025]], L8, experiment library.
+  - wanted for: Identifies, by activation and silencing, the motor neurons of the five sequential steps of proboscis extension and retraction. The order of the motor programme, to check against the order in which the model's motor neurons fire. Bears on: [[Q025 pump rate|Q025]], [[limitations#^L8|L8]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -160,7 +160,7 @@
   - link: <https://doi.org/10.1038/ncomms5560>
   - kind: article
   - access: open (PMC4143931)
-  - wanted for: The flyPAD capacitance method: the volume ingested in single sips, and feeding as rhythmic proboscis extension at a frequency that internal state does not change, while hunger and satiety change the microstructure of feeding. The numbers for sip rate and sip volume against which the pump's full scale and the body's intake rate can be set. Bears on: [[Q025 pump rate|Q025]], [[limitations#^F2|F2]], [[limitations#^D2|D2]], L4.
+  - wanted for: The flyPAD capacitance method: the volume ingested in single sips, and feeding as rhythmic proboscis extension at a frequency that internal state does not change, while hunger and satiety change the microstructure of feeding. The numbers for sip rate and sip volume against which the pump's full scale and the body's intake rate can be set. Bears on: [[Q025 pump rate|Q025]], [[limitations#^F2|F2]], [[limitations#^D2|D2]], [[limitations#^L4|L4]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -258,7 +258,7 @@
   - link: <https://doi.org/10.1016/j.cell.2006.01.050>
   - kind: article
   - access: unknown
-  - wanted for: Responses of the antenna's odorant receptor repertoire to over 100 odours, including inhibition, concentration and time course. The measured firing-rate table behind a gain for each olfactory glomerulus (the table is supplementary; the DoOR database also holds it). Bears on: [[limitations#^E10|E10]], L4, experiment library.
+  - wanted for: Responses of the antenna's odorant receptor repertoire to over 100 odours, including inhibition, concentration and time course. The measured firing-rate table behind a gain for each olfactory glomerulus (the table is supplementary; the DoOR database also holds it). Bears on: [[limitations#^E10|E10]], [[limitations#^L4|L4]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -266,7 +266,7 @@
   - link: <https://doi.org/10.1038/srep21841>
   - kind: article
   - access: open (PMC4766438)
-  - wanted for: DoOR 2.0: one consensus matrix of odorant responses for the receptor neuron classes, merged from all published recordings, with code. With a receptor-to-glomerulus table it turns a named odour into a rate for each glomerulus channel, in place of hand-set gains. Bears on: [[limitations#^E10|E10]], J3.
+  - wanted for: DoOR 2.0: one consensus matrix of odorant responses for the receptor neuron classes, merged from all published recordings, with code. With a receptor-to-glomerulus table it turns a named odour into a rate for each glomerulus channel, in place of hand-set gains. Bears on: [[limitations#^E10|E10]], [[limitations#^J3|J3]].
   - data: <https://github.com/ropensci/DoOR.data> (see the entry below); web interface at <http://neuro.uni.kn/DoOR>
   - priority: A
   - read: abstract; found with: PubMed
@@ -323,7 +323,7 @@
   - link: <https://doi.org/10.1016/j.isci.2018.05.009>
   - kind: article
   - access: open (PMC6147046)
-  - wanted for: First-spike latencies of receptor neurons down to 3 ms after the odorant arrives, with a standard deviation below 1 ms. The latency from stimulus to receptor spike for smell. Bears on: [[Q030 the tick|Q030]], K2.
+  - wanted for: First-spike latencies of receptor neurons down to 3 ms after the odorant arrives, with a standard deviation below 1 ms. The latency from stimulus to receptor spike for smell. Bears on: [[Q030 the tick|Q030]], [[limitations#^K2|K2]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -339,7 +339,7 @@
   - link: <https://doi.org/10.1016/j.cub.2016.03.049>
   - kind: article
   - access: open (PMC5305172)
-  - wanted for: IR40a, IR93a and IR25a are needed for humidity preference, shown with a behavioural assay; IR40a is selective for humidity and the other two also serve temperature preference. Receptors and a behaviour for a humidity channel (the abstract as read does not give the cells' position; the article may). Bears on: [[limitations#^E9|E9]], J6.
+  - wanted for: IR40a, IR93a and IR25a are needed for humidity preference, shown with a behavioural assay; IR40a is selective for humidity and the other two also serve temperature preference. Receptors and a behaviour for a humidity channel (the abstract as read does not give the cells' position; the article may). Bears on: [[limitations#^E9|E9]], [[limitations#^J6|J6]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -347,7 +347,7 @@
   - link: <https://doi.org/10.7554/eLife.26654>
   - kind: article
   - access: open (PMC5495567)
-  - wanted for: Dry cells need IR25a, IR93a and IR40a; moist cells need IR25a, IR93a and IR68a; both drive hygrosensory behaviour, dry-seeking in hydrated flies and moist-seeking in dehydrated ones. Two opposed cell classes for the humidity channel, with a behaviour that depends on the fly's water state. Bears on: [[limitations#^E9|E9]], [[limitations#^D2|D2]], J6.
+  - wanted for: Dry cells need IR25a, IR93a and IR40a; moist cells need IR25a, IR93a and IR68a; both drive hygrosensory behaviour, dry-seeking in hydrated flies and moist-seeking in dehydrated ones. Two opposed cell classes for the humidity channel, with a behaviour that depends on the fly's water state. Bears on: [[limitations#^E9|E9]], [[limitations#^D2|D2]], [[limitations#^J6|J6]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -397,7 +397,7 @@
   - link: <https://doi.org/10.1016/j.neuron.2010.04.009>
   - kind: article
   - access: open (PMC2866644)
-  - wanted for: Projection neuron responses follow a model with two variables, the glomerulus's own input and the total receptor neuron activity that divides it. A quantitative input-output relation to compare the model's projection neurons with. Bears on: [[Q012 lln1 bc sign|Q012]], L4, model.
+  - wanted for: Projection neuron responses follow a model with two variables, the glomerulus's own input and the total receptor neuron activity that divides it. A quantitative input-output relation to compare the model's projection neurons with. Bears on: [[Q012 lln1 bc sign|Q012]], [[limitations#^L4|L4]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -405,7 +405,7 @@
   - link: <https://doi.org/10.1038/nn1976>
   - kind: article
   - access: open (PMC2838615)
-  - wanted for: Input and output spike trains of seven identified glomeruli: projection neurons respond more reliably than their receptor neurons, rise and accommodate quickly, and amplify weak inputs but not strong ones. Measured receptor neuron and projection neuron responses to the same odours. Bears on: L4, [[limitations#^E10|E10]], [[Q030 the tick|Q030]].
+  - wanted for: Input and output spike trains of seven identified glomeruli: projection neurons respond more reliably than their receptor neurons, rise and accommodate quickly, and amplify weak inputs but not strong ones. Measured receptor neuron and projection neuron responses to the same odours. Bears on: [[limitations#^L4|L4]], [[limitations#^E10|E10]], [[Q030 the tick|Q030]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -461,7 +461,7 @@
   - link: <https://doi.org/10.1016/j.celrep.2012.03.002>
   - kind: article
   - access: unknown
-  - wanted for: The innate valence of 110 odorants from a behavioural screen, with the activity patterns of the antennal lobe's output for attractive and aversive ones. A table of which odours attract and which repel, to score the model's odour-guided behaviour against. Bears on: L4, experiment library.
+  - wanted for: The innate valence of 110 odorants from a behavioural screen, with the activity patterns of the antennal lobe's output for attractive and aversive ones. A table of which odours attract and which repel, to score the model's odour-guided behaviour against. Bears on: [[limitations#^L4|L4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -469,7 +469,7 @@
   - link: <https://doi.org/10.1016/j.neuron.2016.06.011>
   - kind: article
   - access: open (PMC5217404)
-  - wanted for: Optogenetic activation of single receptor neuron types in freely walking flies: most give attraction, the fly walking upwind at onset and reversing at offset; pairs of types sum or take the larger. Activation experiments on named receptor neuron types with a stated behavioural outcome. Bears on: experiment library, J3.
+  - wanted for: Optogenetic activation of single receptor neuron types in freely walking flies: most give attraction, the fly walking upwind at onset and reversing at offset; pairs of types sum or take the larger. Activation experiments on named receptor neuron types with a stated behavioural outcome. Bears on: experiment library, [[limitations#^J3|J3]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -485,7 +485,7 @@
   - link: <https://doi.org/10.7554/eLife.37815>
   - kind: article
   - access: open (PMC6103744)
-  - wanted for: Walking flies run upwind during an odour and search locally at its offset; orienting to wind needs the antenna's mechanoreceptors; the dependence on odour intensity and history is measured and a navigation model fitted. Quantified odour-and-wind behaviour with a model and the tracked data. Bears on: J3, [[limitations#^E7|E7]], L4, model.
+  - wanted for: Walking flies run upwind during an odour and search locally at its offset; orienting to wind needs the antenna's mechanoreceptors; the dependence on odour intensity and history is measured and a navigation model fitted. Quantified odour-and-wind behaviour with a model and the tracked data. Bears on: [[limitations#^J3|J3]], [[limitations#^E7|E7]], [[limitations#^L4|L4]], model.
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.g27mq71> (Dryad, about 9.5 GB by the search tool's account)
   - priority: B
   - read: abstract; found with: PubMed
@@ -494,7 +494,7 @@
   - link: <https://doi.org/10.7554/eLife.57524>
   - kind: article
   - access: open (PMC7609052)
-  - wanted for: Walking flies in complex plumes imaged together with the odour: turns are stochastic with their direction biased upwind by the timing of odour encounters, and the same timing sets the rates of starting and stopping. Tracked behaviour in a measured plume. Bears on: J3, L4.
+  - wanted for: Walking flies in complex plumes imaged together with the odour: turns are stochastic with their direction biased upwind by the timing of odour encounters, and the same timing sets the rates of starting and stopping. Tracked behaviour in a measured plume. Bears on: [[limitations#^J3|J3]], [[limitations#^L4|L4]].
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.4j0zpc87z> (Dryad; the page was not opened)
   - priority: B
   - read: abstract; found with: PubMed
@@ -503,7 +503,7 @@
   - link: <https://doi.org/10.1016/j.cub.2013.12.023>
   - kind: article
   - access: unknown
-  - wanted for: Free flight, over 70 hours of data: flies speed up and turn upwind 190 ± 75 ms after meeting a plume, and begin casting 450 ± 165 ms after losing it. Behavioural latencies and the reflexes of plume tracking in flight. Bears on: [[Q030 the tick|Q030]], J3, experiment library.
+  - wanted for: Free flight, over 70 hours of data: flies speed up and turn upwind 190 ± 75 ms after meeting a plume, and begin casting 450 ± 165 ms after losing it. Behavioural latencies and the reflexes of plume tracking in flight. Bears on: [[Q030 the tick|Q030]], [[limitations#^J3|J3]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -543,7 +543,7 @@
   - link: <https://doi.org/10.1111/j.1365-2435.2012.02006.x>
   - kind: article
   - access: unknown
-  - wanted for: By the search tool's summary: fermenting yeast alone attracts flies and supports egg-laying and development, with fruit secondary. For what a food source in the simulated world should smell of. Only the first author was given. Bears on: J3, world.
+  - wanted for: By the search tool's summary: fermenting yeast alone attracts flies and supports egg-laying and development, with fruit secondary. For what a food source in the simulated world should smell of. Only the first author was given. Bears on: [[limitations#^J3|J3]], world.
   - priority: B
   - read: title; found with: WebSearch
 
@@ -561,7 +561,7 @@
   - link: <https://doi.org/10.1038/nature07810>
   - kind: article
   - access: unknown
-  - wanted for: Sound-sensitive and gravity-sensitive neurons are separate clusters of Johnston's organ with different response characteristics and different central projections; only the sound-sensitive ones express NompC. Which subgroups to drive for sound and which for gravity. Bears on: [[Q007 antennal mechanosensory subtypes|Q007]], [[limitations#^E7|E7]], [[limitations#^E9|E9]], J6.
+  - wanted for: Sound-sensitive and gravity-sensitive neurons are separate clusters of Johnston's organ with different response characteristics and different central projections; only the sound-sensitive ones express NompC. Which subgroups to drive for sound and which for gravity. Bears on: [[Q007 antennal mechanosensory subtypes|Q007]], [[limitations#^E7|E7]], [[limitations#^E9|E9]], [[limitations#^J6|J6]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -707,7 +707,7 @@
   - link: <https://doi.org/10.1038/s41467-021-22322-w>
   - kind: article
   - access: open (PMC8024383)
-  - wanted for: The antenna's hot receptor neurons and Gr28B.d are needed for escape turns away from heat; in steep gradients the direction of a turn is set by a difference of 0.1 to 1 °C between the antennae; a two-sensor vehicle model is fitted and where flies depart from it is described. Quantified heat avoidance with a minimal model. Bears on: [[limitations#^E9|E9]], J6, model.
+  - wanted for: The antenna's hot receptor neurons and Gr28B.d are needed for escape turns away from heat; in steep gradients the direction of a turn is set by a difference of 0.1 to 1 °C between the antennae; a two-sensor vehicle model is fitted and where flies depart from it is described. Quantified heat avoidance with a minimal model. Bears on: [[limitations#^E9|E9]], [[limitations#^J6|J6]], model.
   - priority: B
   - read: abstract; found with: Consensus, PubMed
 
@@ -797,7 +797,7 @@
   - link: <https://doi.org/10.7554/eLife.71508>
   - kind: article
   - access: open (PMC8694699)
-  - wanted for: Leg sweeps and rubs repeat at 5 to 7 Hz, and bouts of head sweeping and leg rubbing alternate at 0.3 to 0.6 Hz; both speed up with temperature. The rhythm and bout timing of grooming to compare with. Bears on: L8, [[limitations#^D5|D5]], [[limitations#^F8|F8]].
+  - wanted for: Leg sweeps and rubs repeat at 5 to 7 Hz, and bouts of head sweeping and leg rubbing alternate at 0.3 to 0.6 Hz; both speed up with temperature. The rhythm and bout timing of grooming to compare with. Bears on: [[limitations#^L8|L8]], [[limitations#^D5|D5]], [[limitations#^F8|F8]].
   - data: <https://datadryad.org/dataset/doi:10.25349/D9QW4J> (Dryad: ethograms of dusted flies and sample videos, by the search tool's account)
   - priority: B
   - read: abstract; found with: Consensus, PubMed
@@ -806,7 +806,7 @@
   - link: <https://doi.org/10.1371/journal.pcbi.1007105>
   - kind: article
   - access: open (PMC6594582)
-  - wanted for: Markov models of the grooming of dusted flies: transitions between actions, bout durations, and the drift from anterior cleaning to walking and posterior cleaning. Sequence statistics to compare with. Bears on: L8, [[limitations#^F8|F8]].
+  - wanted for: Markov models of the grooming of dusted flies: transitions between actions, bout durations, and the drift from anterior cleaning to walking and posterior cleaning. Sequence statistics to compare with. Bears on: [[limitations#^L8|L8]], [[limitations#^F8|F8]].
   - priority: B
   - read: abstract; found with: Consensus, PubMed
 
@@ -851,16 +851,16 @@
 
 ### Notes for the reviewer
 
-- [[Q004 high salt cells drive feeding|Q004]] looks largely answered by two abstracts. [[Jaeger 2018]] and McDowell 2022: the high-salt cells are glutamatergic Ppk23 cells that carry IR7c, they drive avoidance, and their effect depends on prior salt consumption. So the label on [[LB3d]] is probably right and the model's result is about the sign of glutamate at their targets (B5) and a missing state (D2).
+- [[Q004 high salt cells drive feeding|Q004]] looks largely answered by two abstracts. [[Jaeger 2018]] and McDowell 2022: the high-salt cells are glutamatergic Ppk23 cells that carry IR7c, they drive avoidance, and their effect depends on prior salt consumption. So the label on [[LB3d]] is probably right and the model's result is about the sign of glutamate at their targets ([[limitations#^B5|B5]]) and a missing state ([[limitations#^D2|D2]]).
 - [[Q017 water does nothing|Q017]]: [[Lin 2014]] says thirst converts water avoidance into water seeking, and Jourjine 2016 that four neurons sensing osmolality gate water intake. The model's silence on water may be an unthirsty fly's. Cameron 2010 has the cells and the drinking result.
 - [[Q007 antennal mechanosensory subtypes|Q007]] and findings entry 5: [[Hampel 2020]] reports that activating Johnston's organ subpopulations elicits antennal grooming, and for some also backward locomotion or wing flapping; Yorozu 2009 that wind suppresses locomotion. Grooming and backing up on driving these cells may be what the fly does and less of an anomaly than the entry says. Kamikouchi 2006 counts 477 ± 24 neurons, against the connectome's 475.
 - [[Q012 lln1 bc sign|Q012]] is not answered by any abstract. What was found: excitatory local neurons excite projection neurons through gap junctions and also drive inhibitory local neurons ([[Yaksi 2010]]); cholinergic excitatory local neurons exist (Huang 2010); the type name comes from the hemibrain (Schlegel 2021); Virtual Fly Brain pages disagree on the transmitter. The override may stand in for a missing electrical and self-limiting connection.
 - [[Q026 leg sugar goes nowhere|Q026]]: three sources bear on hypothesis H4 and on leg contact. Pool 2014 (a standing GABAergic gate on the feeding motor neurons), Mann 2013 (mechanosensory input inhibits feeding initiation through nerve cord interneurons) and Jacobs 2024 (connectome simulations of how the sugar circuit divides into feeding and stopping).
 - [[Q025 pump rate|Q025]]: Itskov 2014 (sip volume and rhythm), Yapici 2016 (meal bouts in nanolitres) and Sui 2026 (recordings from the feeding motor neurons) are the three to read; none gives the number in its abstract.
 - Timing ([[Q030 the tick|Q030]]), by sense, as far as abstracts go. Smell: receptor first spike 3 ms (Egea-Weiss 2018); flight response about 85 ms (Bhandawat 2010); upwind surge 190 ± 75 ms and casting 450 ± 165 ms in free flight (van Breugel 2014); turning to an odour within a stride (Gaudry 2012). Heat pain: latency depends on intensity (Xu 2006). Grooming: 5 to 7 Hz movements, bouts at 0.3 to 0.6 Hz (Ravbar 2021). Taste, hearing and touch: no latency in any abstract read; Sui 2026, Lehnert 2013 and Devineni 2021 may have them.
-- Stages that do not spike, for B2: auditory neurons of the first relay (Tootoonian 2012) and some antennal lobe local neurons (Schenk 2023).
+- Stages that do not spike, for [[limitations#^B2|B2]]: auditory neurons of the first relay (Tootoonian 2012) and some antennal lobe local neurons (Schenk 2023).
 - [[references|references.md]] cites the MaleCNS article as 'Berg et al. 2025' with no details. PubMed now has it: Berg S, Beckett IR, Costa M, et al. (111 authors), Sexual dimorphism in the complete Drosophila male central nervous system connectome, Cell, 2026, doi:10.1016/j.cell.2026.08.015 (PMID 42691995; preprint doi:10.1101/2025.10.09.680999). It is not an entry here because it is not this topic's.
-- Sex and animal: Ling 2014 maps the taste hairs of the female leg, and Grabe 2016 reports sex differences in receptor neuron counts. The connectome is a male (A2).
+- Sex and animal: Ling 2014 maps the taste hairs of the female leg, and Grabe 2016 reports sex differences in receptor neuron counts. The connectome is a male ([[limitations#^A2|A2]]).
 - PubMed's records drop italic words from titles. Where a title was plainly cut, the missing word is restored in square brackets; in each case the full title was also seen in another tool result or is the species name.
 - Thin places: adult nociceptors (one 2025 preprint, Jones 2025); numbers for the pump; latencies for taste and touch; what real food sources emit (Becher 2012 and Semmelhack 2009 only). No model of the taste-to-motor path beyond those built on the Shiu model was found.
 - Found and confirmed in PubMed this session but left off the list to keep it short; ask if wanted. Taste: Chen 2010 (ppk28, J Neurosci), Koh 2014 (IR20a clade), Kallman 2015 (pheromone pathways), Raad 2016 (wing taste), Steck 2018 (yeast taste), Shanbhag 2001 and Stocker 1994 (sensillum anatomy and counts), Scott 2018 and Montell 2021 (reviews), Snell 2022, Wang 2004, Song 2026. Feeding: Flood 2013 (Fdg), Gordon 2009, Ja 2007 (CAFE), Deshpande 2014, Ro 2014 (FLIC), Wang 2020 (crop Piezo), Li 2025, Giakoumas 2026 (pharyngeal and gut sensory connectome), Zhou 2019, Sterne 2021, French 2015, Gonzalez Segarra 2023, Landayan 2021, Corfas 2019. Smell: de Bruyne 2001, Hallem 2004, Martelli 2013, Gorur-Shandilya 2017, Su 2012 and Zhang 2019 (ephaptic), Jones 2007 and Suh 2004 (carbon dioxide), Kurtovic 2007 and Taisz 2023 (cVA), Frank 2017, Ni 2013, Bates 2020, Kazama 2008, [[Seki 2010]], Lai 2008, Frechter 2019 and Dolan 2019 (lateral horn), Jeanne 2018, Badel 2016, Kadakia 2022 (with Dryad data, doi:10.5061/dryad.1ns1rn8xd), Matheson 2022, Stupski 2024, Stensmyr 2012, Mansourian 2015. Antenna: Mamiya 2015, Azevedo 2017, Ishikawa 2017, Okubo 2020, Clemens 2015, Fuller 2014, Sun 2009, Gopfert 2002. Touch and temperature: Walker 2000, Li 2016 (wing margin bristles), Frank 2015, Hamada 2008, Alpert 2020 and 2022. Grooming: Syed 2026, Ladd 2025, Qiao 2018 (with Dryad data, doi:10.5061/dryad.94082), Phillis 1993.

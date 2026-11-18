@@ -126,8 +126,8 @@ Per-muscle driving of an articulated body from leg motor neurons failed where tr
 `flyverse/body.py:224-300`, read by me [S]:
 
 - Tripod: L1, R2, L3 at phase 0; R1, L2, R3 at phase 0.5.
-- Stance duration `tau_st = 0.9328 s * (v / 1 mm/s)^-1.025` (cited to [[DeAngelis 2019]] Fig 1E, R^2 0.59).
-- Swing duration constant 30 ms (cited to [[Mendes 2013]]; bracket 30 to 50 ms).
+- [[stance duration|Stance duration]] `tau_st = 0.9328 s * (v / 1 mm/s)^-1.025` (cited to [[DeAngelis 2019]] Fig 1E, R^2 0.59).
+- [[swing duration|Swing duration]] constant 30 ms (cited to [[Mendes 2013]]; bracket 30 to 50 ms).
 - *Note, 2026-11-17: the two lines above were set against the articles ([[D001 the stepping law of the gait stand-in|vault/decision/D001 the stepping law of the gait stand-in.md]]). The stance law is [[DeAngelis 2019]]'s, for females at 34 °C. The 30 ms swing is not in [[Mendes 2013]], whose fit is 36 ms less 0.13 ms for each mm/s.*
 - Step frequency `f = 1 / (tau_st + tau_sw)`; stance fraction floored at 0.5; standing below 0.5 mm/s.
 - Stance path `v * tau_st` is about 0.93 mm at every speed.
@@ -152,9 +152,9 @@ Check [I]: at 17.5 mm/s the law gives stance about 50 ms and a step frequency of
 ### 2.4 What a cheap kinematic walker needs to look right [I, from the above]
 
 - Body speed and yaw rate as the authoritative state; feet follow.
-- Tripod phases with constant swing time and speed-dependent stance time (2.2).
+- Tripod phases with constant [[swing duration|swing time]] and speed-dependent [[stance duration|stance time]] (2.2).
 - Stance feet pinned to the ground in world space, swing feet interpolated to the next footfall; outer legs take longer steps in a turn.
-- A pivot-turn mode at near-zero forward speed (Lulzx).
+- A pivot-turn mode at near-zero [[walking speed|forward speed]] (Lulzx).
 - Response lag of 80 to 150 ms between command and motion.
 - Saccade-like turns: 5 to 25 degrees over about 90 ms (section 7).
 - Adhesion reduced to a rule: the fly stays on whatever surface it stands on unless it takes off. flyverse does this with axis-aligned faces and had to blend orientation over edges, because "a sudden 90 degree swing over an edge fired the giant fibre" [S*] (`flyverse/body.py:54-61`).
@@ -328,13 +328,13 @@ All are [P]: quoted by a repository with a citation; I did not check the papers.
 | Unsteady share of lift | 30 to 40% | Dickinson 1999 | `flight.js:33-34` [S] |
 | Jump speed | 0.5 to 1 m/s | none given | `flyverse/body.py:449` [S] |
 | Escape jump duration | about 30 ms | Cande 2018 | `fly-brain-minecraft/docs/research/dn-behavior.md:380` [S] |
-| Walking speed | -1.3 to 30.4 mm/s (2.5 to 97.5 percentile), peaks at 0 and about 17.5 mm/s | [[DeAngelis 2019]] | `dn-behavior.md:376` [S] |
+| [[walking speed\|Walking speed]] | -1.3 to 30.4 mm/s (2.5 to 97.5 percentile), peaks at 0 and about 17.5 mm/s | [[DeAngelis 2019]] | `dn-behavior.md:376` [S] |
 | Walking, another data set | median 9.5 Hz stepping, 1.7 cm/s | FlySuite recordings | `Lulzx .../docs/13-gait.md:24` [S] |
 | Rotational velocity range | plus or minus 800 deg/s | Rayshubskiy | `dn-behavior.md:377` [S] |
 | Descending neuron to behaviour lag | 150 ms | Yang 2024; Rayshubskiy | `dn-behavior.md:378` [S] |
 | Walking saccade | mean 15 degrees, 40 to 120 ms (median 90), detection threshold 200 deg/s | Geurten 2014 | `desktop-fly/FlyModel.swift:30-41` [S] |
-| Swing duration | about 30 to 35 ms, constant with speed | [[Mendes 2013]] | `FlyModel.swift:43-46`; `flyverse/body.py:238-242` [S] |
-| Stance duration law | `932.8 ms * (v / 1 mm/s)^-1.025` | [[DeAngelis 2019]] | `flyverse/body.py:237` [S] |
+| [[swing duration\|Swing duration]] | about 30 to 35 ms, constant with speed | [[Mendes 2013]] | `FlyModel.swift:43-46`; `flyverse/body.py:238-242` [S] |
+| [[stance duration\|Stance duration]] law | `932.8 ms * (v / 1 mm/s)^-1.025` | [[DeAngelis 2019]] | `flyverse/body.py:237` [S] |
 | Song | pulse interval about 35 ms; sine 150 to 160 Hz | von Philipsborn 2011; Arthur 2013 | `dn-behavior.md:381-382` [S] |
 | ORN rates | spontaneous 8 to 20 Hz; up to about 250 Hz | Hallem and Carlson | `flyverse/olfaction.py:41-42` [S] |
 | Inter-ommatidial angle | 4.6 degrees; "4.5 to 5" | none given | `flyverse/retina.py:16`; `Jhongdlp .../fly/ojo.py:31` [S*] |
@@ -475,7 +475,7 @@ That is about 26 scalar actuator channels plus the optional 36, and about 20 sen
 
 ### (d) What must be labelled as engineered
 
-- Gait rhythm, leg coordination and foot placement (no rhythm generator in the model).
+- Gait rhythm, leg coordination and [[foot placement]] (no rhythm generator in the model).
 - All flight: force law, attitude stabiliser, flight duration, cruise speed and altitude, landing sequence. The wing motor pools do not distinguish flight from standing.
 - The viewing direction of every eye column.
 - Optic flow, loom and small-target features, and their injection at motion or loom cells rather than photoreceptors.

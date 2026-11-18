@@ -11,7 +11,7 @@ How fast the body moves over the ground while the fly walks, in mm/s. Sources di
 
 - **The two ranges are of different things.** [[Mendes 2013#^c01]]: the average speed of each of 71 chosen straight walks, 7.2 to 44.7 mm/s, most often 28. [[DeAngelis 2019#^c03]]: every frame of free walking, stopped flies included, −1.3 to 30.4 mm/s for the middle 95%, with peaks at 0 and about 17.5 mm/s ([[DeAngelis 2019#^c04]]), at 34 °C. Mendes found speeds near 20 mm/s rare among its walks ([[Mendes 2013#^c02]]).
 - Within each step the body's speed, heading and sideways velocity rise and fall ([[Mendes 2013#^c20]], [[DeAngelis 2019#^c02]]), by up to 30 mm/s in fast walking.
-- Speed is changed through stance duration, alike in all legs ([[stance duration]]); DeAngelis concludes one descending signal would be enough to set it ([[DeAngelis 2019#^c91]]).
+- Speed is changed through [[stance duration]], alike in all legs ([[stance duration]]); DeAngelis concludes one descending signal would be enough to set it ([[DeAngelis 2019#^c91]]).
 
 ## In the project
 

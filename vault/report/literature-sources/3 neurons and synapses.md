@@ -106,7 +106,7 @@
   - link: <https://doi.org/10.1038/s41586-026-11195-y>
   - kind: article
   - access: unknown (no PMC id)
-  - wanted for: Simulation of the nerve cord connectome as a rate model, chosen in part because many nerve cord neurons, premotor ones included, do not spike (from the preprint's text as returned by a web search; each model neuron has four biophysical parameters). Finds a three-neuron circuit sufficient for leg rhythm and a descending pathway (DNb08) confirmed by optogenetics. Bears on: [[limitations#^B2|B2]], [[Q028 leg motor neurons|Q028]], H1, model, experiment library.
+  - wanted for: Simulation of the nerve cord connectome as a rate model, chosen in part because many nerve cord neurons, premotor ones included, do not spike (from the preprint's text as returned by a web search; each model neuron has four biophysical parameters). Finds a three-neuron circuit sufficient for leg rhythm and a descending pathway (DNb08) confirmed by optogenetics. Bears on: [[limitations#^B2|B2]], [[Q028 leg motor neurons|Q028]], [[limitations#^H1|H1]], model, experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -196,7 +196,7 @@
   - link: <https://doi.org/10.1152/jn.1980.44.2.405>
   - kind: article
   - access: unknown (no PMC id)
-  - wanted for: The classic measurement of the Giant Fiber's motor outputs; may have the latencies from brain stimulation to the jump and flight muscles that [[Q030 the tick|Q030]] quotes from memory. No abstract was available. Bears on: [[Q030 the tick|Q030]], [[Q018 giant fiber 130 hz|Q018]], K1.
+  - wanted for: The classic measurement of the Giant Fiber's motor outputs; may have the latencies from brain stimulation to the jump and flight muscles that [[Q030 the tick|Q030]] quotes from memory. No abstract was available. Bears on: [[Q030 the tick|Q030]], [[Q018 giant fiber 130 hz|Q018]], [[limitations#^K1|K1]].
   - priority: A
   - read: title; found with: PubMed
 
@@ -204,7 +204,7 @@
   - link: <https://doi.org/10.1523/ENEURO.0181-19.2019>
   - kind: article
   - access: open (PMC6709211)
-  - wanted for: Axonal conduction velocity of the Giant Fiber measured, its rise of 80% in the first day of adult life, and the channels it depends on; the mature axon is still 20 to 60 times slower than fast vertebrate axons. The only measured conduction velocity found for an identified adult fly axon. Bears on: [[Q030 the tick|Q030]], [[limitations#^B4|B4]], K1.
+  - wanted for: Axonal conduction velocity of the Giant Fiber measured, its rise of 80% in the first day of adult life, and the channels it depends on; the mature axon is still 20 to 60 times slower than fast vertebrate axons. The only measured conduction velocity found for an identified adult fly axon. Bears on: [[Q030 the tick|Q030]], [[limitations#^B4|B4]], [[limitations#^K1|K1]].
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -220,7 +220,7 @@
   - link: <https://doi.org/10.7554/eLife.99005>
   - kind: article
   - access: open (PMC12081000)
-  - wanted for: A model of fly walking with sensory and motor delays as parameters: walking stays robust only while the delays are within the physiological range (a figure caption returned by a web search gives a summed delay of about 45 ms as the limit). Gathers the delay estimates for the leg loop that [[Q030 the tick|Q030]] asks for. Bears on: [[Q030 the tick|Q030]], [[Q028 leg motor neurons|Q028]], K1, body.
+  - wanted for: A model of fly walking with sensory and motor delays as parameters: walking stays robust only while the delays are within the physiological range (a figure caption returned by a web search gives a summed delay of about 45 ms as the limit). Gathers the delay estimates for the leg loop that [[Q030 the tick|Q030]] asks for. Bears on: [[Q030 the tick|Q030]], [[Q028 leg motor neurons|Q028]], [[limitations#^K1|K1]], body.
   - priority: A
   - read: abstract; found with: WebSearch
 
@@ -246,7 +246,7 @@
   - link: <https://doi.org/10.7554/eLife.49373>
   - kind: article
   - access: open (PMC6845231)
-  - wanted for: The glutamatergic lamina neuron L1 drives the ON pathway through GluClalpha inhibition, together with GABAergic inhibition: targets lose all responses in GluClalpha mutants, yet resist loss of the receptor from one cell type alone. Sign by receptor at the entry to motion vision. Bears on: [[limitations#^B5|B5]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], experiment library.
+  - wanted for: The glutamatergic lamina neuron [[limitations#^L1|L1]] drives the ON pathway through GluClalpha inhibition, together with GABAergic inhibition: targets lose all responses in GluClalpha mutants, yet resist loss of the receptor from one cell type alone. Sign by receptor at the entry to motion vision. Bears on: [[limitations#^B5|B5]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -442,7 +442,7 @@
   - link: <https://doi.org/10.1016/j.cub.2019.10.042>
   - kind: article
   - access: open (PMC6935052)
-  - wanted for: The serotonergic system (from memory, the serotonin neurons of the nerve cord) modulates walking speed in many contexts and the response to sudden changes, through receptors with different actions and expression. A slow modulator acting on the walking circuit itself. Bears on: [[limitations#^B6|B6]], [[limitations#^D1|D1]], experiment library.
+  - wanted for: The serotonergic system (from memory, the serotonin neurons of the nerve cord) modulates [[walking speed]] in many contexts and the response to sudden changes, through receptors with different actions and expression. A slow modulator acting on the walking circuit itself. Bears on: [[limitations#^B6|B6]], [[limitations#^D1|D1]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -769,7 +769,7 @@
 
 ### Notes for the reviewer
 
-- **[[Q012 lln1 bc sign|Q012]] looks largely answerable from three abstracts.** [[Seki 2010]]: the local neurons labelled by the krasavietz line, "previously reported as cholinergic LNs, were mostly GABAergic". [[Yaksi 2010]] and Huang 2010: the excitatory local neurons (krasavietz-labelled in Huang 2010; from memory, the population Shang et al. 2007 described with the same line) excite projection neurons through electrical synapses (Huang 2010 adds dendrodendritic cholinergic synapses), and by [[Yaksi 2010]] they also drive inhibitory local neurons, so that with strong input their net effect is to recruit inhibition. The three do not fully agree on what the krasavietz line labels, which is itself worth a paragraph in the ticket. So even if [[lLN1_bc]] is cholinergic, the fly's lateral excitation runs largely through gap junctions that the connectome does not contain (B6), and what restrains it is the inhibition it recruits plus presynaptic inhibition (Olsen 2008). Separately, Schenk 2023 and Barth-Maron 2023 report local neurons that do not spike and act only locally; if [[lLN1_bc]] is one of these, its 323 Hz is a product of B2 and B3 and not of its sign. From memory, not checked: the `lLN1` types of the hemibrain are the "patchy" local neurons, which is the morphology Schenk 2023 describes for its non-spiking cells. Schlegel 2021 and Barth-Maron 2023 are where to check this. Liu 2013 adds that a third of the lobe's local neurons are glutamatergic and inhibitory, so a local neuron type's transmitter prediction has three live possibilities, not two.
+- **[[Q012 lln1 bc sign|Q012]] looks largely answerable from three abstracts.** [[Seki 2010]]: the local neurons labelled by the krasavietz line, "previously reported as cholinergic LNs, were mostly GABAergic". [[Yaksi 2010]] and Huang 2010: the excitatory local neurons (krasavietz-labelled in Huang 2010; from memory, the population Shang et al. 2007 described with the same line) excite projection neurons through electrical synapses (Huang 2010 adds dendrodendritic cholinergic synapses), and by [[Yaksi 2010]] they also drive inhibitory local neurons, so that with strong input their net effect is to recruit inhibition. The three do not fully agree on what the krasavietz line labels, which is itself worth a paragraph in the ticket. So even if [[lLN1_bc]] is cholinergic, the fly's lateral excitation runs largely through gap junctions that the connectome does not contain ([[limitations#^B6|B6]]), and what restrains it is the inhibition it recruits plus presynaptic inhibition (Olsen 2008). Separately, Schenk 2023 and Barth-Maron 2023 report local neurons that do not spike and act only locally; if [[lLN1_bc]] is one of these, its 323 Hz is a product of [[limitations#^B2|B2]] and [[limitations#^B3|B3]] and not of its sign. From memory, not checked: the `lLN1` types of the hemibrain are the "patchy" local neurons, which is the morphology Schenk 2023 describes for its non-spiking cells. Schlegel 2021 and Barth-Maron 2023 are where to check this. Liu 2013 adds that a third of the lobe's local neurons are glutamatergic and inhibitory, so a local neuron type's transmitter prediction has three live possibilities, not two.
 - **Plan phase 10's survey of experimentally identified transmitters, and of neuropeptides, already exists as data.** `flyconnectome/drosophila_neurotransmitters` (`gt_data.csv`: per cell type and study, the method, a confidence score, ten transmitters, cross-matched to the connectomes including MaleCNS; CC-BY-4.0) and its companion for neuropeptides (`gt_np_data.csv`). The first thing to do is to join the first table to the 3,177 neurons with no usable prediction and to the 541 amine neurons.
 - **"Glutamate excites some targets" ([[limitations#^B5|B5]], "from memory" in [[limitations|limitations.md]]) has thin support in the adult central nervous system as far as abstracts go.** The measured cases found are inhibitory through GluClalpha: antennal lobe (Liu 2013), ON pathway (Molina-Obando 2019), T4 (Groschner 2022), clock neurons (McCarthy 2011), nerve cord (Fan et al. 2025, *Neuroscience Bulletin*, doi:10.1007/s12264-025-01397-1, abstract read). The one excitatory case found is Dm8 to Tm5c through a kainate receptor (Karuppudurai 2014). A sign policy from the survey would be "glutamate inhibits, with a short list of named exceptions", and the list has to be built from receptor expression (Davis 2020, Kondo 2020, Deng 2019), not assumed.
 - **Two published models have already replaced identical spiking units with per-type graded ones**, and say why: [[Lappalainen 2024]] (the single-neuron and synapse parameters of 64 cell types fitted by training; from memory, a time constant and resting potential per type, with graded units) and [[Pugliese 2026]] (a rate model of the nerve cord, because many of its neurons do not spike). The preprint [[Li 2026]] fits a whole-brain model to recorded spontaneous activity and names inhibitory hub neurons as what sustains the resting state: read it for [[Q016 resting state|Q016]] and [[Q014 cause of runaway|Q014]] before designing a resting state by hand.

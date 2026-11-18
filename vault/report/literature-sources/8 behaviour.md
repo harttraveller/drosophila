@@ -15,7 +15,7 @@
   - link: https://doi.org/10.1098/rsif.2014.0672
   - kind: article
   - access: open (PMC4233753)
-  - wanted for: The unsupervised behaviour map: flies on the ground perform stereotyped actions about 50% of the time, in over 100 distinguishable states including several modes of locomotion and grooming, with sex differences. The method behind Cande 2018 and Overman 2022; a way to compare a simulated fly's movements with a real one's without naming behaviours first. Bears on: [[limitations#^D1|D1]], finding 33, experiment library, L4.
+  - wanted for: The unsupervised behaviour map: flies on the ground perform stereotyped actions about 50% of the time, in over 100 distinguishable states including several modes of locomotion and grooming, with sex differences. The method behind Cande 2018 and Overman 2022; a way to compare a simulated fly's movements with a real one's without naming behaviours first. Bears on: [[limitations#^D1|D1]], finding 33, experiment library, [[limitations#^L4|L4]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -56,7 +56,7 @@
   - link: https://doi.org/10.7554/eLife.64988
   - kind: article
   - access: open (PMC8526060)
-  - wanted for: Hundreds of inbred flies each put through a pipeline of many assays: how much individuals of one genotype differ, and that the differences have many independent dimensions. The spread between real flies to set beside the spread between simulated flies, which at present is nil for flies given only currents. Bears on: L1, L2.
+  - wanted for: Hundreds of inbred flies each put through a pipeline of many assays: how much individuals of one genotype differ, and that the differences have many independent dimensions. The spread between real flies to set beside the spread between simulated flies, which at present is nil for flies given only currents. Bears on: [[limitations#^L1|L1]], [[limitations#^L2|L2]].
   - data: https://zenodo.org/records/4081667 (data and analysis scripts, about 2.8 GB; the search result says a newer version exists); companion page https://lab.debivort.org/structure-of-behavioral-variability
   - priority: B
   - read: abstract; found with: PubMed
@@ -65,7 +65,7 @@
   - link: https://doi.org/10.22002/rdsa8-rde65
   - kind: dataset
   - access: open (Caltech data repository; the paper is arXiv:2207.10553)
-  - wanted for: A benchmark for behaviour classification that includes groups of interacting flies with 4.4 million frames of pose tracking and labelled tasks. A ready test of whether tracks from the simulated fly are told apart from real ones by a classifier trained on real flies. Bears on: experiment library, L4.
+  - wanted for: A benchmark for behaviour classification that includes groups of interacting flies with 4.4 million frames of pose tracking and labelled tasks. A ready test of whether tracks from the simulated fly are told apart from real ones by a classifier trained on real flies. Bears on: experiment library, [[limitations#^L4|L4]].
   - priority: B
   - read: title (search result summary of the record; the record page was not opened); found with: WebSearch
 
@@ -141,7 +141,7 @@
   - link: https://doi.org/10.7554/eLife.08758
   - kind: article
   - access: open (PMC4599031)
-  - wanted for: The layered circuit for antennal grooming: neurons in each layer are enough to bring on antennal grooming, and the layers differ in how long the grooming lasts after activation. The article behind "Hampel 2015" in the MaleCNS authors' table, which [[references|references.md]] lists as not looked up; durations after activation are a time course to compare. Bears on: experiment library, L8, [[limitations#^C5|C5]].
+  - wanted for: The layered circuit for antennal grooming: neurons in each layer are enough to bring on antennal grooming, and the layers differ in how long the grooming lasts after activation. The article behind "Hampel 2015" in the MaleCNS authors' table, which [[references|references.md]] lists as not looked up; durations after activation are a time course to compare. Bears on: experiment library, [[limitations#^L8|L8]], [[limitations#^C5|C5]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -165,7 +165,7 @@
   - link: https://doi.org/10.1038/s41467-018-05875-1
   - kind: article
   - access: open (PMC6135764)
-  - wanted for: Flies shown looming stimuli in a closed arena either freeze or flee, and which they do depends on their walking speed at the time. Silencing [[DNp09]] disrupts freezing and not fleeing; activating both [[DNp09]] neurons gives running or freezing according to state. [[DNp09]] is the P9 neuron the project already drives for walking, so this is a second published outcome for the same neuron. Bears on: experiment library, [[Q008 escape direction|Q008]], [[limitations#^D1|D1]].
+  - wanted for: Flies shown looming stimuli in a closed arena either freeze or flee, and which they do depends on their [[walking speed]] at the time. Silencing [[DNp09]] disrupts freezing and not fleeing; activating both [[DNp09]] neurons gives running or freezing according to state. [[DNp09]] is the P9 neuron the project already drives for walking, so this is a second published outcome for the same neuron. Bears on: experiment library, [[Q008 escape direction|Q008]], [[limitations#^D1|D1]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -199,7 +199,7 @@
   - link: https://doi.org/10.1016/j.cell.2017.06.032
   - kind: article
   - access: unknown
-  - wanted for: The large thermogenetic screen: 2,204 GAL4 lines activated, videos of 400,000 flies, locomotion and social behaviours scored by machine vision, and maps relating brain regions to behaviours. The largest table of "line, activation, behaviour, effect" there is. The lines are broad GAL4 lines and not cell types, so using it needs the expression of each line related to MaleCNS types. Bears on: experiment library, L3, L4.
+  - wanted for: The large thermogenetic screen: 2,204 GAL4 lines activated, videos of 400,000 flies, locomotion and social behaviours scored by machine vision, and maps relating brain regions to behaviours. The largest table of "line, activation, behaviour, effect" there is. The lines are broad GAL4 lines and not cell types, so using it needs the expression of each line related to MaleCNS types. Bears on: experiment library, [[limitations#^L3|L3]], [[limitations#^L4|L4]].
   - data: see the next entry
   - priority: A
   - read: abstract; found with: PubMed
@@ -217,7 +217,7 @@
   - link: https://doi.org/10.7554/eLife.34275
   - kind: article
   - access: open (PMC6031430)
-  - wanted for: The descending neuron screen: a large collection of lines for single descending neuron types activated in freely behaving flies, each placed in a two-dimensional behaviour space by where activation sends the fly. Most descending neurons drove stereotyped behaviours, several drove similar ones, and the effect often depended on what the fly was doing before. Cell type to behaviour, for the neurons the harness reads actions from. Bears on: experiment library, L3, harness.
+  - wanted for: The descending neuron screen: a large collection of lines for single descending neuron types activated in freely behaving flies, each placed in a two-dimensional behaviour space by where activation sends the fly. Most descending neurons drove stereotyped behaviours, several drove similar ones, and the effect often depended on what the fly was doing before. Cell type to behaviour, for the neurons the harness reads actions from. Bears on: experiment library, [[limitations#^L3|L3]], harness.
   - data: https://doi.org/10.5061/dryad.fr89c0c (one file, `opto_movies.zip`, 2.21 GB: movies from one second before to one second after activation, for experimental and control flies; no table of effects was found in the deposit)
   - priority: A
   - read: abstract; the deposit from a search result summary; found with: PubMed
@@ -242,7 +242,7 @@
   - link: https://doi.org/10.7554/eLife.04493
   - kind: article
   - access: open (PMC4525104)
-  - wanted for: Each of most of the 33 hemilineages of the nerve cord activated with a heat-sensitive channel: some give leg movements without coordination between legs, some coordinated behaviours such as walking, some complex behaviours such as take-off. A table of "group of nerve cord neurons, activation, behaviour" for the half of the connectome the published model was not validated on. Bears on: experiment library, [[Q028 leg motor neurons|Q028]], L3.
+  - wanted for: Each of most of the 33 hemilineages of the nerve cord activated with a heat-sensitive channel: some give leg movements without coordination between legs, some coordinated behaviours such as walking, some complex behaviours such as take-off. A table of "group of nerve cord neurons, activation, behaviour" for the half of the connectome the published model was not validated on. Bears on: experiment library, [[Q028 leg motor neurons|Q028]], [[limitations#^L3|L3]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -365,7 +365,7 @@
   - link: https://doi.org/10.1016/j.celrep.2024.114782
   - kind: article
   - access: unknown
-  - wanted for: How one sweet taste drives feeding, the suppression of walking, place preference and learning through circuits that part at the second and third layers; connectome-based simulations predict that bitter overrides sugar at third- and fourth-order neurons, optogenetics agrees, and hunger and diet act earlier. Experiments with outcomes for the sugar pathways the project already tests, and another use of a connectome simulation checked against the fly. Bears on: experiment library, [[Q026 leg sugar goes nowhere|Q026]], [[Q005 one sided sugar response|Q005]], L3, [[limitations#^D2|D2]].
+  - wanted for: How one sweet taste drives feeding, the suppression of walking, place preference and learning through circuits that part at the second and third layers; connectome-based simulations predict that bitter overrides sugar at third- and fourth-order neurons, optogenetics agrees, and hunger and diet act earlier. Experiments with outcomes for the sugar pathways the project already tests, and another use of a connectome simulation checked against the fly. Bears on: experiment library, [[Q026 leg sugar goes nowhere|Q026]], [[Q005 one sided sugar response|Q005]], [[limitations#^L3|L3]], [[limitations#^D2|D2]].
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -399,7 +399,7 @@
   - link: https://doi.org/10.1126/sciadv.aau9253
   - kind: article
   - access: open (PMC6382397)
-  - wanted for: A high-throughput analysis of sleep in single flies by video tracking, with lifelong sleep restriction: some wild-type flies are virtually sleepless at baseline, forced sleep restriction is not necessarily lethal, and circadian drive more than homeostatic regulation sets sleep pressure. It should have the distribution of daily sleep across individuals; it gives a reason to tie a first sleep variable to the clock. Bears on: [[limitations#^D2|D2]], L1, plan phase 10.
+  - wanted for: A high-throughput analysis of sleep in single flies by video tracking, with lifelong sleep restriction: some wild-type flies are virtually sleepless at baseline, forced sleep restriction is not necessarily lethal, and circadian drive more than homeostatic regulation sets sleep pressure. It should have the distribution of daily sleep across individuals; it gives a reason to tie a first sleep variable to the clock. Bears on: [[limitations#^D2|D2]], [[limitations#^L1|L1]], plan phase 10.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -572,7 +572,7 @@
   - link: https://doi.org/10.1101/2025.10.09.680999
   - kind: preprint
   - access: open (PMC12636603; bioRxiv)
-  - wanted for: The article that describes MaleCNS, which [[references|references.md]] cites by name only: 166,691 neurons of brain and nerve cord, proofread and annotated with fruitless and doublesex expression and 11,691 types, and the first comparison of male and female brains at synaptic resolution (7,205 types the same in both, 114 dimorphic, 262 male-specific, by the part of the abstract read). Says which neurons of the simulated fly are the male's own, where courtship and aggression experiments apply. Not peer reviewed. Bears on: A (the animal), L6, experiment library.
+  - wanted for: The article that describes MaleCNS, which [[references|references.md]] cites by name only: 166,691 neurons of brain and nerve cord, proofread and annotated with fruitless and doublesex expression and 11,691 types, and the first comparison of male and female brains at synaptic resolution (7,205 types the same in both, 114 dimorphic, 262 male-specific, by the part of the abstract read). Says which neurons of the simulated fly are the male's own, where courtship and aggression experiments apply. Not peer reviewed. Bears on: A (the animal), [[limitations#^L6|L6]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -596,7 +596,7 @@
   - link: https://doi.org/10.1038/nature13131
   - kind: article
   - access: unknown
-  - wanted for: Much of the variation in a male's song (when pulse, when sine) is explained by what he senses moment to moment, chiefly fast changes in visual and self-motion signals, shown with a quantitative assay, a model and circuit manipulations. A quantified rule from sensed variables to song choice that a simulated male with a simulated female could be scored on. Bears on: experiment library, L4, plan phase 12 (chamber for two flies).
+  - wanted for: Much of the variation in a male's song (when pulse, when sine) is explained by what he senses moment to moment, chiefly fast changes in visual and self-motion signals, shown with a quantitative assay, a model and circuit manipulations. A quantified rule from sensed variables to song choice that a simulated male with a simulated female could be scored on. Bears on: experiment library, [[limitations#^L4|L4]], plan phase 12 (chamber for two flies).
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -604,7 +604,7 @@
   - link: https://doi.org/10.1038/s41593-019-0533-x
   - kind: article
   - access: open (PMC7819718)
-  - wanted for: A model that finds three hidden states in a courting male, each with its own mapping from the female's cues to song, and predicts song choice moment to moment; activating a pair of neurons thought to be song command neurons switches the state. A statistical description of an internal state from behaviour alone, and its data. Bears on: [[limitations#^D2|D2]], experiment library, L4.
+  - wanted for: A model that finds three hidden states in a courting male, each with its own mapping from the female's cues to song, and predicts song choice moment to moment; activating a pair of neurons thought to be song command neurons switches the state. A statistical description of an internal state from behaviour alone, and its data. Bears on: [[limitations#^D2|D2]], experiment library, [[limitations#^L4|L4]].
   - data: https://doi.org/10.34770/1zrh-7p66 (Princeton data repository, CC BY 4.0, with a README; contents not opened)
   - priority: B
   - read: abstract; the deposit from a search result summary; found with: PubMed
@@ -703,7 +703,7 @@
   - link: https://doi.org/10.7554/eLife.37815
   - kind: article
   - access: open (PMC6103744)
-  - wanted for: A wind tunnel assay for walking flies with controlled odour: odour gives an upwind run while it lasts and a local search when it ends; wind orientation needs the antennal mechanoreceptors; the dependence on odour intensity and history is measured, and a navigation model reproduces the paths. An apparatus to copy, the response functions and a model to compare. Bears on: plan phase 12 (wind tunnel), experiment library, L4.
+  - wanted for: A wind tunnel assay for walking flies with controlled odour: odour gives an upwind run while it lasts and a local search when it ends; wind orientation needs the antennal mechanoreceptors; the dependence on odour intensity and history is measured, and a navigation model reproduces the paths. An apparatus to copy, the response functions and a model to compare. Bears on: plan phase 12 (wind tunnel), experiment library, [[limitations#^L4|L4]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -771,7 +771,7 @@
   - link: https://doi.org/10.1242/jeb.174151
   - kind: article
   - access: unknown
-  - wanted for: Walking speed against temperature in an arena where temperature is changed quickly: in wild-type flies speed follows models of enzyme kinetics, yet mutants of a thermosensory receptor in the brain do not respond at all, so the change is a response and not only physiology. The curve an experimenter must match to compare speeds measured at different temperatures. Bears on: [[limitations#^D5|D5]], G (reduced body speed).
+  - wanted for: [[walking speed|Walking speed]] against temperature in an arena where temperature is changed quickly: in wild-type flies speed follows models of enzyme kinetics, yet mutants of a thermosensory receptor in the brain do not respond at all, so the change is a response and not only physiology. The curve an experimenter must match to compare speeds measured at different temperatures. Bears on: [[limitations#^D5|D5]], G (reduced body speed).
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -789,7 +789,7 @@
   - link: https://doi.org/10.1016/j.cub.2008.07.094
   - kind: article
   - access: unknown
-  - wanted for: High-speed film of escapes from a looming stimulus: about 200 ms before take-off the fly begins postural adjustments that set the direction of the jump away from the stimulus, and these depend on its starting posture. A time course of a whole behaviour (not the article of the same authors and year already in [[references|references.md]]), and the measured basis of escape direction. Bears on: [[Q030 the tick|Q030]], [[Q008 escape direction|Q008]], L8.
+  - wanted for: High-speed film of escapes from a looming stimulus: about 200 ms before take-off the fly begins postural adjustments that set the direction of the jump away from the stimulus, and these depend on its starting posture. A time course of a whole behaviour (not the article of the same authors and year already in [[references|references.md]]), and the measured basis of escape direction. Bears on: [[Q030 the tick|Q030]], [[Q008 escape direction|Q008]], [[limitations#^L8|L8]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -797,7 +797,7 @@
   - link: https://doi.org/10.1038/nn.3741
   - kind: article
   - access: unknown
-  - wanted for: A looming stimulus gives either a long escape sequence that starts stable flight or a short one that gives up stability for speed, and which one is decided by when the giant fiber spikes relative to the parallel pathways, recorded in the fly. Durations of both sequences (it should have them in the text) and a rule that depends on timing finer than a 20 ms tick. Bears on: [[Q030 the tick|Q030]], K1, K2, [[Q018 giant fiber 130 hz|Q018]], experiment library.
+  - wanted for: A looming stimulus gives either a long escape sequence that starts stable flight or a short one that gives up stability for speed, and which one is decided by when the giant fiber spikes relative to the parallel pathways, recorded in the fly. Durations of both sequences (it should have them in the text) and a rule that depends on timing finer than a 20 ms tick. Bears on: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^K2|K2]], [[Q018 giant fiber 130 hz|Q018]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -813,7 +813,7 @@
   - link: https://doi.org/10.1038/nmeth.2973
   - kind: article
   - access: unknown
-  - wanted for: Neurons of a freely walking fly activated or silenced within seconds or fractions of a second by a targeted laser; shown on neurons for locomotion, vision and courtship, and used to find different timing between activation and song for two cell types linked to song. It should have latencies from activation of named neurons to the start of the behaviour. Bears on: [[Q030 the tick|Q030]], L8, experiment library.
+  - wanted for: Neurons of a freely walking fly activated or silenced within seconds or fractions of a second by a targeted laser; shown on neurons for locomotion, vision and courtship, and used to find different timing between activation and song for two cell types linked to song. It should have latencies from activation of named neurons to the start of the behaviour. Bears on: [[Q030 the tick|Q030]], [[limitations#^L8|L8]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -821,7 +821,7 @@
   - link: https://doi.org/10.1242/jeb.040402
   - kind: article
   - access: open (PMC2956223)
-  - wanted for: In tethered flight an odour raises wingbeat frequency and turns the fly upwind; the change can begin within about 85 ms of the start of olfactory transduction, and a handful of spikes in one receptor neuron type is enough. A behavioural latency for smell and the number of spikes that suffices. Bears on: [[Q030 the tick|Q030]], L4, experiment library.
+  - wanted for: In tethered flight an odour raises wingbeat frequency and turns the fly upwind; the change can begin within about 85 ms of the start of olfactory transduction, and a handful of spikes in one receptor neuron type is enough. A behavioural latency for smell and the number of spikes that suffices. Bears on: [[Q030 the tick|Q030]], [[limitations#^L4|L4]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -837,7 +837,7 @@
   - link: https://doi.org/10.7554/eLife.54183
   - kind: article
   - access: open (PMC7198233)
-  - wanted for: Brief optogenetic activation of touch bristle neurons or sweet taste neurons on a single leg or body region of a walking fly, with the change in walking and limb coordination that follows; the two have opposite effects on turning. The stimulus is one the harness can give (one leg's cells), and the response is a time course. Bears on: [[Q030 the tick|Q030]], [[Q010 touch turns the fly|Q010]], [[Q005 one sided sugar response|Q005]], experiment library.
+  - wanted for: Brief optogenetic activation of touch bristle neurons or sweet taste neurons on a single leg or body region of a walking fly, with the change in walking and [[interleg coordination|limb coordination]] that follows; the two have opposite effects on turning. The stimulus is one the harness can give (one leg's cells), and the response is a time course. Bears on: [[Q030 the tick|Q030]], [[Q010 touch turns the fly|Q010]], [[Q005 one sided sugar response|Q005]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 

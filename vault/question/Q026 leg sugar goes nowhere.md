@@ -14,7 +14,7 @@ It is what stands between the fly and feeding by itself, which is one third of t
 
 ## What is known
 
-- Fly: on a floor of sugar, flies all but stop walking (Thoma et al. 2016, text read). Leg sugar cells that end in the cord suppress walking; those that ascend start feeding (the same, abstract).
+- Fly: on a floor of sugar, flies all but stop walking (Thoma et al. 2016, text read). [[leg sugar cells|Leg sugar cells]] that end in the cord suppress walking; those that ascend start feeding (the same, abstract).
 - Fly, traced in MaleCNS: from [[LgLG4]] through [[AN01B004]] to Bract I and II and on to [[MN9]]; to Foxglove, which suppresses forward walking; through [[AN05B106]] to the pump's [[MN11D]] (Tastekin et al. 2026, text read).
 - Model, the bare brain ([[fidelity]], section [[fidelity#18. Sugar on the legs|18]]; `uv run validate legs`): the first relays fire as traced. [[LgLG4]] drives [[AN01B004]] at 49 Hz, [[AN05B106]] at 80 Hz, Dandelion at 63 Hz and [[DNg103]] at 121 Hz; [[LgLG3]] drives Dandelion at 265 Hz; [[LgAG2]] drives [[DNg103]] at 92 Hz. Beyond them, nothing: [[MN9]] 2 Hz from [[LgLG4]] alone and 0 from the three together, [[MN11D]] 0. Sugar at the proboscis gives [[MN9]] 22 Hz in the same run.
 - Model, in a world ([[fidelity]], section [[fidelity#18. Sugar on the legs|18]]): on a floor of sugar the fly walks 198 mm in 10 s, against 194 mm on a plain floor. Its proboscis does not move. A fly that is not driven to walk starts walking when it stands on sugar.

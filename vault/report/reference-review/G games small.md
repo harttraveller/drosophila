@@ -285,7 +285,7 @@ What it is: Rust port of DesktopFly (Swift). A desktop pet on Wayland driven by 
 |---|---|---|---|---|
 | Looming | cursor approach: `clamp(6 * approach / dist) * clamp(1 - dist/800) + 0.5 * clamp((130 - dist)/130)`, 0 to 1 (`crates/gnat/src/app.rs:409-432`) | [[LC4]] + [[LPLC2]] (162 left, 152 right) | `v += loom * 0.30 * sensory_gate` every ms (`crates/gnat-sim/src/lif.rs:25,398-409`) | weight `clamp(0.5 ± 0.5 * cross, 0.12, 1)` by bearing relative to heading (`app.rs:434-442`) |
 | Air puff / vibration | cursor speed near the fly, `clamp(speed/1500) * clamp(1 - dist/500)`; typing activity x 0.30 | 16 partner neurons of super class `sensory` | `v += puff * 0.12 * gate` (`lif.rs:418-423`) | none |
-| Leg proprioception | walking intensity and gait phase from the body | 27 `ascending` partners | `v += gait_drive * 0.09 * (0.5 + 0.5 * sin(2 pi phase + phi_k))`, a random fixed phase per neuron (`lif.rs:410-417`) | none |
+| [[leg proprioception\|Leg proprioception]] | walking intensity and gait phase from the body | 27 `ascending` partners | `v += gait_drive * 0.09 * (0.5 + 0.5 * sin(2 pi phase + phi_k))`, a random fixed phase per neuron (`lif.rs:410-417`) | none |
 | Circadian / sleep | activity multiplier from local hour (`crates/gnat-body/src/circadian.rs:5-16`) | all neurons | scales every baseline and the noise rate: `1 - (1 - a) * 0.35`, x 0.75 asleep (`app.rs:478-481`, `lif.rs:381,390`) | |
 | Sensory gate | asleep or awake | loom and puff inputs | x 0.55 when asleep (`app.rs:481`) | |
 | Click stimulation | pick a cluster in the brain view | any index set | `stimulate(indices, strength, duration_ms)`, queue bounded at 8 (`lif.rs:341-355`) | |

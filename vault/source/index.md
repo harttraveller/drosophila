@@ -74,7 +74,7 @@ Hoeller J et al. The organization of visual pathways in the Drosophila brain. *C
 - **Data and code:** <https://github.com/reiserlab/visualpathways> (GPL-3.0: analysis code, result tables, the per-cell-type galleries); Tables S1 to S3, Figures S1 to S14 and Data S1 to S6 on the article page
 - **Folder:** `hoeller-2026`
 - A · article · from 4.1. Optics and the map of the eye
-- For: [[Q023 photoreceptor columns|Q023]], [[limitations#^A7|A7]], [[limitations#^E1|E1]] to [[limitations#^E3|E3]], L3, model
+- For: [[Q023 photoreceptor columns|Q023]], [[limitations#^A7|A7]], [[limitations#^E1|E1]] to [[limitations#^E3|E3]], [[limitations#^L3|L3]], model
 
 #### [x] Lappalainen 2024
 
@@ -88,7 +88,7 @@ Lappalainen JK et al. Connectome-constrained networks predict neural activity ac
   - For: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[Q009 image motion response|Q009]], [[Q023 photoreceptor columns|Q023]], model
 - **Folder:** `lappalainen-2024`
 - A · article · from 1.3. Synapse counts, physiological strength, error and variability
-- For: [[limitations#^B1|B1]], [[limitations#^B2|B2]], [[limitations#^B4|B4]], model, [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^E5|E5]], [[Q009 image motion response|Q009]], [[Q023 photoreceptor columns|Q023]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], L3, L4
+- For: [[limitations#^B1|B1]], [[limitations#^B2|B2]], [[limitations#^B4|B4]], model, [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^E5|E5]], [[Q009 image motion response|Q009]], [[Q023 photoreceptor columns|Q023]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], [[limitations#^L3|L3]], [[limitations#^L4|L4]]
 
 ### The model, its signs and its resting state
 
@@ -101,10 +101,10 @@ Berg S et al. Sexual dimorphism in the complete Drosophila male central nervous 
 - **Data and code:** <https://male-cns.janelia.org/> (landing page); the release bucket `gs://flyem-male-cns`, read at <https://storage.googleapis.com/flyem-male-cns/> (the v1.0 flat connectome, 31 GB, and smaller tables fetched; what was left is in the folder's README); <https://github.com/funkelab/synister_malecns> (transmitter training and inference code, as given in the preprint)
 - **Also fetch, into the same folder:** **2025malecns repository.** flyconnectome. Supplemental data for Berg et al. (2025). *GitHub*, 2025-2026. [github.com/flyconnectome/2025malecns](https://github.com/flyconnectome/2025malecns)
   - A · dataset · open (the page states no licence)
-  - For: [[limitations#^A1|A1]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], L3
+  - For: [[limitations#^A1|A1]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[limitations#^L3|L3]]
 - **Folder:** `berg-2026`
 - A · article · from 1.1. The connectomes and their data releases
-- For: [[limitations#^A1|A1]], [[limitations#^A2|A2]], [[limitations#^A3|A3]], [[limitations#^A5|A5]], [[limitations#^A6|A6]], [[limitations#^B4|B4]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[Q023 photoreceptor columns|Q023]], [[Q029 which animal is the body|Q029]], [[references]], L6, and the open item in [[references]]
+- For: [[limitations#^A1|A1]], [[limitations#^A2|A2]], [[limitations#^A3|A3]], [[limitations#^A5|A5]], [[limitations#^A6|A6]], [[limitations#^B4|B4]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[Q023 photoreceptor columns|Q023]], [[Q029 which animal is the body|Q029]], [[references]], [[limitations#^L6|L6]], and the open item in [[references]]
 
 #### [x] Transmitter ground truth
 
@@ -168,7 +168,7 @@ Donggyu An. How sparse can a fly-brain model be? Connection strength, wiring pla
 - **Data and code:** <https://github.com/aikian/flylite> (MIT: the code and its result tables)
 - **Folder:** `an-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
-- For: [[Q016 resting state|Q016]], [[Q014 cause of runaway|Q014]], L3, [[limitations#^C3|C3]], model, experiment library
+- For: [[Q016 resting state|Q016]], [[Q014 cause of runaway|Q014]], [[limitations#^L3|L3]], [[limitations#^C3|C3]], model, experiment library
 
 #### [x] Pospisil 2024
 
@@ -179,7 +179,7 @@ Pospisil DA, Aragon MJ, Dorkenwald S, Matsliah A, Sterling AR, Schlegel P, Yu SC
 - **Data and code:** <https://github.com/dp4846/conn2eff> (code; no licence stated); Supplementary Information on the article page (fetched 2026-11-17)
 - **Folder:** `pospisil-2024`
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
-- For: [[Q014 cause of runaway|Q014]], [[limitations#^B7|B7]], L3, model
+- For: [[Q014 cause of runaway|Q014]], [[limitations#^B7|B7]], [[limitations#^L3|L3]], model
 
 #### [x] Beiran 2025
 
@@ -190,7 +190,7 @@ Beiran M, Litwin-Kumar A. Prediction of neural activity in connectome-constraine
 - **Data and code:** <https://doi.org/10.5281/zenodo.16618353> (CC BY 4.0: data and figure code, 238 MB); <https://github.com/emebeiran/connconstr>
 - **Folder:** `beiran-2025`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
-- For: L4, [[limitations#^B1|B1]], [[Q016 resting state|Q016]], model
+- For: [[limitations#^L4|L4]], [[limitations#^B1|B1]], [[Q016 resting state|Q016]], model
 
 #### [x] Brunton 2026
 
@@ -201,7 +201,7 @@ Brunton BW et al. The digital sphinx: Can a worm brain control a fly body?. *bio
 - **Data and code:** <https://github.com/Brunton-Lab/DigitalSphinx2026> (GPL-3.0: code, results, pretrained weights)
 - **Folder:** `brunton-2026`
 - A · preprint · from section 2: How such models are validated, and what a connectome does not fix
-- For: L4, L5, model, plan rule on engineered behaviour
+- For: [[limitations#^L4|L4]], [[limitations#^L5|L5]], model, plan rule on engineered behaviour
 
 #### [x] Aimon 2023
 
@@ -240,7 +240,7 @@ philshiu (GitHub account; the code of Shiu et al. 2024). Drosophila_brain_model:
 - **Data and code:** the raw output of the paper's simulations, <https://doi.org/10.17617/3.CZODIW> (Edmond, MIT, `results.zip` 4.5 GB; fetched 2026-11-17)
 - **Folder:** `shiu-model-code`
 - A · code · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
-- For: [[Q018 giant fiber 130 hz|Q018]], L3, [[limitations#^B4|B4]]
+- For: [[Q018 giant fiber 130 hz|Q018]], [[limitations#^L3|L3]], [[limitations#^B4|B4]]
 
 #### [x] Seki 2010
 
@@ -275,7 +275,7 @@ Azevedo A et al. Connectomic reconstruction of a female Drosophila ventral nerve
 - **Data and code:** <https://github.com/htem/FANC_auto_recon> (the `fanc` package, GPL-3.0; the page says the latest reconstruction is restricted to authorised members of the FANC community, through CAVE); <https://github.com/EllenLesser/Azevedo_Lesser_Phelps_Mark_2023> (the scene files the supplementary tables link to, one per muscle, and the paper's tables and scripts; found through those links, 2026-11-17); the Supplementary Information (Supplementary Tables 1 and 2 and the methods of the motor neuron atlas) is in the folder; the article in the folder is the authors' manuscript from PMC (fetched by the user, 2026-11-17)
 - **Folder:** `azevedo-2024`
 - A · article · from 1.1. The connectomes and their data releases
-- For: [[limitations#^A9|A9]], [[Q028 leg motor neurons|Q028]], [[limitations#^A1|A1]], H5, body, [[limitations#^F7|F7]], [[limitations#^F8|F8]], finding 29
+- For: [[limitations#^A9|A9]], [[Q028 leg motor neurons|Q028]], [[limitations#^A1|A1]], [[limitations#^H5|H5]], body, [[limitations#^F7|F7]], [[limitations#^F8|F8]], finding 29
 
 #### [x] Cheong 2026
 
@@ -319,7 +319,7 @@ Pugliese SM et al. Connectome simulations identify a central pattern generator f
 - **Data and code:** preprint with the same content, open: https://doi.org/10.1101/2025.09.12.675944 (PMC13142387); <https://github.com/smpuglie/Pugliese_cpg_2025> (now `smpuglie/Pugliese_2026`; code and results of the simulations); the journal's Supplementary Information is in the folder; the text in the folder is the preprint's version 2 (PMC), whose abstract is the journal's but for two words; the journal's typeset article is for subscribers and is not in the folder (2026-11-17)
 - **Folder:** `pugliese-2026`
 - A · article · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
-- For: [[Q028 leg motor neurons|Q028]], [[limitations#^G1|G1]], H1, [[limitations#^D1|D1]], model, experiment library, [[limitations#^B2|B2]], [[Q011 walking pathways coupled|Q011]]
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^G1|G1]], [[limitations#^H1|H1]], [[limitations#^D1|D1]], model, experiment library, [[limitations#^B2|B2]], [[Q011 walking pathways coupled|Q011]]
 
 #### [x] Guan 2026
 
@@ -330,7 +330,7 @@ Guan I et al. How much of fly walking is written in the wiring? *arXiv* 2609.386
 - **Data and code:** none out yet (to be deposited "upon publication"); the authors' TeX source from arXiv is in the folder
 - **Folder:** `guan-2026`
 - A · preprint · from 5.7. Whole-body models and embodied simulation
-- For: [[Q028 leg motor neurons|Q028]], L5, model
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^L5|L5]], model
 
 #### [x] Minnick 2026
 
@@ -341,7 +341,7 @@ Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord 
 - **Data and code:** none named in the paper; the authors' TeX source from arXiv is in the folder
 - **Folder:** `minnick-2026`
 - A · preprint · from section 2: Whole-brain and whole-nervous-system models built on the adult fly connectomes
-- For: [[Q014 cause of runaway|Q014]], [[Q016 resting state|Q016]], [[Q028 leg motor neurons|Q028]], [[limitations#^C1|C1]], H1, L5, model, experiment library
+- For: [[Q014 cause of runaway|Q014]], [[Q016 resting state|Q016]], [[Q028 leg motor neurons|Q028]], [[limitations#^C1|C1]], [[limitations#^H1|H1]], [[limitations#^L5|L5]], model, experiment library
 
 #### [x] Özdil 2025
 
@@ -352,7 +352,7 @@ Minnick JR et al. Sensorimotor behaviour from an untrained brain-and-nerve-cord 
 - **Data and code:** none named in the paper; the authors' TeX source from arXiv is in the folder
 - **Folder:** `ozdil-2025`
 - A · preprint · from 5.1. Leg muscles and motor neurons
-- For: [[Q028 leg motor neurons|Q028]], H4, H5, body
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]], [[limitations#^H5|H5]], body
 
 #### [x] Vaxenburg 2025
 
@@ -363,7 +363,7 @@ Vaxenburg R et al. Whole-body physics simulation of fruit fly locomotion. *Natur
 - **Data and code:** <https://github.com/TuragaLab/flybody> (page opened: Apache-2.0; the front page gives no data deposit and does not state the sex); the model's datasets, <https://doi.org/10.25378/janelia.25309105> (Janelia's figshare, GPL 3.0+, 4.3 GB: the confocal stack the body was built from, the walking and flight reference data, trained policies; named in a footnote of the Supplementary Information; fetched 2026-11-17)
 - **Folder:** `vaxenburg-2025`
 - A · article · from 5.7. Whole-body models and embodied simulation
-- For: [[Q029 which animal is the body|Q029]], [[Q021 body constants|Q021]], [[limitations#^A2|A2]], H7, H9, I3
+- For: [[Q029 which animal is the body|Q029]], [[Q021 body constants|Q021]], [[limitations#^A2|A2]], [[limitations#^H7|H7]], [[limitations#^H9|H9]], [[limitations#^I3|I3]]
 - Cited by the project as [[Vaxenburg 2025|Vaxenburg et al. 2025]], on less than its full text
 
 #### [x] Karashchuk 2025
@@ -375,13 +375,13 @@ Karashchuk L et al. Sensorimotor delays constrain robust locomotion in a 3D kine
 - **Data and code:** <https://github.com/lambdaloop/layered-walking> (code; no data: a computational study)
 - **Folder:** `karashchuk-2025`
 - A · article · from section 3: Synaptic physiology, electrical synapses, and delays
-- For: [[Q030 the tick|Q030]], [[Q028 leg motor neurons|Q028]], K1, body, [[Q028 leg motor neurons|Q028]] (H3)
+- For: [[Q030 the tick|Q030]], [[Q028 leg motor neurons|Q028]], [[limitations#^K1|K1]], body, [[Q028 leg motor neurons|Q028]] ([[limitations#^H3|H3]])
 
 #### [-] Strauss 1990
 
 Strauss R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. *J Comp Physiol A* 167(3):403-12, 1990.
 
-- **Why first:** Step length, step frequency and swing duration against walking speed, for the gait stand-in ([[Q021 body constants|Q021]]).
+- **Why first:** [[step length|Step length]], step frequency and [[swing duration]] against [[walking speed]], for the gait stand-in ([[Q021 body constants|Q021]]).
 - **Link:** [doi:10.1007/bf00192575](https://doi.org/10.1007/BF00192575) · unknown; no PMC id in PubMed
 - **Not obtainable** (the user, 2026-11-17): behind the publisher's paywall, and no open copy was found. [[Mendes 2013]] and [[DeAngelis 2019]] (section 5.3) were fetched in its place for the same measurements.
 - **Folder:** `strauss-1990`
@@ -399,7 +399,7 @@ von Reyn CR et al. A spike-timing mechanism for action selection. *Nat Neurosci*
 - **Data and code:** none deposited; the journal's Supplementary Information and the article (fetched by the user) are in the folder (2026-11-17)
 - **Folder:** `von-reyn-2014`
 - A · article · from section 2: Timing inside the nervous system (for the table of delays)
-- For: [[limitations#^F6|F6]], [[Q018 giant fiber 130 hz|Q018]], [[Q015 currents in step|Q015]], [[Q008 escape direction|Q008]], experiment library, [[Q030 the tick|Q030]], [[limitations#^B1|B1]], findings 29, finding 29, K1, K2
+- For: [[limitations#^F6|F6]], [[Q018 giant fiber 130 hz|Q018]], [[Q015 currents in step|Q015]], [[Q008 escape direction|Q008]], experiment library, [[Q030 the tick|Q030]], [[limitations#^B1|B1]], findings 29, finding 29, [[limitations#^K1|K1]], [[limitations#^K2|K2]]
 - Cited by the project as [[von Reyn 2014|von Reyn et al. 2014]], on less than its full text
 
 #### [x] Peek 2018
@@ -507,7 +507,7 @@ Robie AA, Hirokawa J, Edwards AW, Umayam LA, Lee A, Phillips ML, Card GM, Korff 
 - **Data and code:** the two `.mat` files, the anatomy archive (26 GB) and the repository are in the folder (2026-11-17), and so are the article, Tables S1 to S7 and Data S1 to S3, fetched by the user
 - **Folder:** `robie-2017`
 - A · article · from section 2: How such models are validated, and what a connectome does not fix
-- For: experiment library, L4, L3
+- For: experiment library, [[limitations#^L4|L4]], [[limitations#^L3|L3]]
 
 #### [x] Dallmann 2026
 
@@ -545,7 +545,7 @@ Dorkenwald S et al. Neuronal wiring diagram of an adult brain. *Nature* 634(8032
   - For: [[limitations#^A1|A1]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[backlog]] (presets for a second connectome)
 - **Folder:** `dorkenwald-2024`
 - A · article
-- For: [[limitations#^A1|A1]], [[limitations#^B4|B4]], L3, [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]]
+- For: [[limitations#^A1|A1]], [[limitations#^B4|B4]], [[limitations#^L3|L3]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]]
 
 #### [ ] Schlegel 2024
 
@@ -590,7 +590,7 @@ Bates AS, Phelps JS, Kim M, Yang HH, Matsliah A, Ajabi Z, Perlman E, Delgado KM,
   - For: [[limitations#^A1|A1]], [[backlog]] (a second connectome)
 - **Folder:** `bates-2026`
 - A · article
-- For: [[limitations#^A1|A1]], L1, L3, [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[Q028 leg motor neurons|Q028]]
+- For: [[limitations#^A1|A1]], [[limitations#^L1|L1]], [[limitations#^L3|L3]], [[Q005 one sided sugar response|Q005]], [[Q006 steering bias|Q006]], [[Q028 leg motor neurons|Q028]]
 
 #### [ ] Compiled connectome tables
 
@@ -655,7 +655,7 @@ Takemura Shin-ya et al. A Connectome of the Male Drosophila Ventral Nerve Cord. 
 - **Data and code:** <https://www.janelia.org/project-team/flyem/manc-connectome> (flat files in the Google bucket `flyem-manc-exports`; neuPrint `manc:v1.2.1`; the page states CC-BY)
 - **Folder:** `takemura-2024`
 - B · preprint
-- For: [[limitations#^A1|A1]], [[limitations#^A9|A9]], [[Q028 leg motor neurons|Q028]], [[Q029 which animal is the body|Q029]] (H3)
+- For: [[limitations#^A1|A1]], [[limitations#^A9|A9]], [[Q028 leg motor neurons|Q028]], [[Q029 which animal is the body|Q029]] ([[limitations#^H3|H3]])
 
 #### [ ] Phelps 2021
 
@@ -782,7 +782,7 @@ Currier TA, Clandinin TR. Infrequent strong connections constrain connectomic pr
 - **Data and code:** <https://doi.org/10.5061/dryad.pg4f4qs1j> (Dryad: "physiological receptive-field data and analysis code", as given in the key resources table of [[Hoeller 2026]]; not opened)
 - **Folder:** `currier-2025`
 - A · article
-- For: [[limitations#^B4|B4]], L4, experiment library, [[limitations#^E3|E3]]
+- For: [[limitations#^B4|B4]], [[limitations#^L4|L4]], experiment library, [[limitations#^E3|E3]]
 
 #### [ ] Kazama 2008
 
@@ -811,7 +811,7 @@ Turner MH, Mann K, Clandinin TR. The connectome predicts resting-state functiona
 - **Data and code:** <https://doi.org/10.6084/m9.figshare.13349282> (MIT: regional fluorescence of each fly at 1.2 Hz in two atlases, with the structural connectivity from the hemibrain; 252 MB, fetched 2026-11-17); <https://github.com/mhturner/SC-FC> (MIT, cloned)
 - **Folder:** `turner-2021`
 - A · article
-- For: [[limitations#^B8|B8]], [[Q016 resting state|Q016]], L4, model
+- For: [[limitations#^B8|B8]], [[Q016 resting state|Q016]], [[limitations#^L4|L4]], model
 
 #### [ ] Schlegel 2021
 
@@ -848,7 +848,7 @@ Franconville R, Beron C, Jayaraman V. Building a functional connectome of the Dr
 - **Data and code:** https://romainfr.github.io/CX-Functional-Website/
 - **Folder:** `franconville-2018`
 - B · article
-- For: [[limitations#^B5|B5]], experiment library, [[limitations#^A3|A3]], L4
+- For: [[limitations#^B5|B5]], experiment library, [[limitations#^A3|A3]], [[limitations#^L4|L4]]
 
 #### [ ] Buhmann 2021
 
@@ -924,7 +924,7 @@ Sterne GR et al. Classification and genetic targeting of cell types in the prima
 - **Link:** [doi:10.7554/elife.71679](https://doi.org/10.7554/eLife.71679) · open (PMC8445619)
 - **Folder:** `sterne-2021`
 - B · article
-- For: [[Q001 find foxglove|Q001]], [[Q019 sapkal name correspondence|Q019]], [[limitations#^A5|A5]], L3, experiment library
+- For: [[Q001 find foxglove|Q001]], [[Q019 sapkal name correspondence|Q019]], [[limitations#^A5|A5]], [[limitations#^L3|L3]], experiment library
 
 #### [ ] Meissner 2025
 
@@ -1206,7 +1206,7 @@ Wang-Chen S et al. NeuroMechFly v2: simulating embodied sensorimotor control in 
 - **Data and code:** code https://github.com/NeLy-EPFL/flygym ; data https://doi.org/10.7910/DVN/3MCEYR ; code snapshot https://doi.org/10.5281/zenodo.12973000
 - **Folder:** `wang-chen-2024`
 - A · article
-- For: body, K1, model, [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^G5|G5]], H9, [[limitations#^E4|E4]], [[Q002 leg contact and flight|Q002]]
+- For: body, [[limitations#^K1|K1]], model, [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^G5|G5]], [[limitations#^H9|H9]], [[limitations#^E4|E4]], [[Q002 leg contact and flight|Q002]]
 
 #### [ ] Higuchi 2022
 
@@ -1224,7 +1224,7 @@ Authors not given by the tool (University of Tokyo). FPGAFly: A 166.7k-Neuron Fr
 - **Link:** [arxiv.org/abs/2610.38118](https://arxiv.org/abs/2610.38118) · open (arXiv)
 - **Folder:** `fpgafly-2026`
 - B · preprint
-- For: [[Q014 cause of runaway|Q014]], [[limitations#^C1|C1]], L3
+- For: [[Q014 cause of runaway|Q014]], [[limitations#^C1|C1]], [[limitations#^L3|L3]]
 
 #### [ ] Asis 2026
 
@@ -1243,7 +1243,7 @@ Eon Systems PBC. fly-brain: the Shiu et al. model in Brian2, Brian2CUDA, PyTorch
 - **Link:** [github.com/eonsystemspbc/fly-brain](https://github.com/eonsystemspbc/fly-brain) · open (GitHub)
 - **Folder:** `eon-fly-brain`
 - B · code
-- For: L3, [[Q018 giant fiber 130 hz|Q018]], [[limitations#^B11|B11]]
+- For: [[limitations#^L3|L3]], [[Q018 giant fiber 130 hz|Q018]], [[limitations#^B11|B11]]
 
 #### [ ] Kakaria 2017
 
@@ -1266,7 +1266,7 @@ Cande J et al. Optogenetic dissection of descending behavioral control in [Droso
 - **Data and code:** <https://doi.org/10.5061/dryad.fr89c0c> (search result: "Data from: Optogenetic dissection of descending behavioral control in Drosophila", CC0; the one file shown is `opto_movies.zip`, 2.21 GB of videos around each activation; not opened)
 - **Folder:** `cande-2018`
 - A · article
-- For: [[limitations#^F1|F1]], [[limitations#^F8|F8]], [[Q008 escape direction|Q008]], [[Q013 flight turn neurons|Q013]], experiment library, L3, harness
+- For: [[limitations#^F1|F1]], [[limitations#^F8|F8]], [[Q008 escape direction|Q008]], [[Q013 flight turn neurons|Q013]], experiment library, [[limitations#^L3|L3]], harness
 
 #### [ ] Ceballos 2026
 
@@ -1284,7 +1284,7 @@ Authors not given by the tool (University of Virginia). When Does the Real Wirin
 - **Link:** [arxiv.org/abs/2611.14508](https://arxiv.org/abs/2611.14508) · open (arXiv)
 - **Folder:** `real-wiring-2026`
 - B · preprint
-- For: L5
+- For: [[limitations#^L5|L5]]
 
 #### [ ] Reconstruction differences 2026
 
@@ -1293,7 +1293,7 @@ Authors not given by the tool (Wroclaw University of Science and Technology; Com
 - **Link:** [arxiv.org/abs/2610.29205](https://arxiv.org/abs/2610.29205) · open (arXiv)
 - **Folder:** `reconstruction-differences-2026`
 - B · preprint
-- For: [[limitations#^A1|A1]], L1
+- For: [[limitations#^A1|A1]], [[limitations#^L1|L1]]
 
 #### [ ] Randi 2023
 
@@ -1302,7 +1302,7 @@ Randi F et al. Neural signal propagation atlas of Caenorhabditis elegans. *Natur
 - **Link:** [doi:10.1038/s41586-023-06683-4](https://doi.org/10.1038/s41586-023-06683-4) · open (PMC10632145)
 - **Folder:** `randi-2023`
 - B · article
-- For: [[limitations#^B6|B6]], L4
+- For: [[limitations#^B6|B6]], [[limitations#^L4|L4]]
 
 #### [ ] Lin 2024
 
@@ -1368,7 +1368,7 @@ Kazama H, Wilson RI. Origins of correlated activity in an olfactory circuit. *Na
 - **Link:** [doi:10.1038/nn.2376](https://doi.org/10.1038/nn.2376) · open (PMC2751859)
 - **Folder:** `kazama-2009`
 - A · article
-- For: [[Q015 currents in step|Q015]], [[limitations#^B9|B9]], L2, [[Q016 resting state|Q016]], [[limitations#^B8|B8]], [[limitations#^C4|C4]]
+- For: [[Q015 currents in step|Q015]], [[limitations#^B9|B9]], [[limitations#^L2|L2]], [[Q016 resting state|Q016]], [[limitations#^B8|B8]], [[limitations#^C4|C4]]
 
 #### [ ] Ravenscroft 2020
 
@@ -1435,7 +1435,7 @@ Zucker-Scharff I et al. Unique neural activity states predict action selection i
 - **Link:** [doi:10.1016/j.cub.2026.07.077](https://doi.org/10.1016/j.cub.2026.07.077) · unknown
 - **Folder:** `zucker-scharff-2026`
 - B · article
-- For: [[Q008 escape direction|Q008]], [[Q020 alarm and landing|Q020]], L2, experiment library
+- For: [[Q008 escape direction|Q008]], [[Q020 alarm and landing|Q020]], [[limitations#^L2|L2]], experiment library
 
 #### [ ] Gauthey 2026
 
@@ -1444,7 +1444,7 @@ Gauthey W et al. High-speed whole-brain imaging in Drosophila. *Nat Commun*, 202
 - **Link:** [doi:10.1038/s41467-026-72437-1](https://doi.org/10.1038/s41467-026-72437-1) · open (PMC13328740)
 - **Folder:** `gauthey-2026`
 - B · article
-- For: [[Q016 resting state|Q016]], [[Q030 the tick|Q030]], L8
+- For: [[Q016 resting state|Q016]], [[Q030 the tick|Q030]], [[limitations#^L8|L8]]
 
 #### [ ] Lin 2022
 
@@ -1529,7 +1529,7 @@ Hallem EA, Carlson JR. Coding of odors by a receptor repertoire. *Cell*, 2006.
 - **Link:** [doi:10.1016/j.cell.2006.01.050](https://doi.org/10.1016/j.cell.2006.01.050) · unknown
 - **Folder:** `hallem-2006`
 - A · article
-- For: [[Q016 resting state|Q016]], [[limitations#^B8|B8]], [[limitations#^E10|E10]], L4, experiment library
+- For: [[Q016 resting state|Q016]], [[limitations#^B8|B8]], [[limitations#^E10|E10]], [[limitations#^L4|L4]], experiment library
 
 #### [ ] Mamiya 2018
 
@@ -1578,7 +1578,7 @@ Kadas D, Duch C, Consoulas C. Postnatal Increases in Axonal Conduction Velocity 
 - **Link:** [doi:10.1523/eneuro.0181-19.2019](https://doi.org/10.1523/ENEURO.0181-19.2019) · open (PMC6709211)
 - **Folder:** `kadas-2019`
 - A · article
-- For: [[Q030 the tick|Q030]], [[limitations#^B4|B4]], K1, [[limitations#^D5|D5]]
+- For: [[Q030 the tick|Q030]], [[limitations#^B4|B4]], [[limitations#^K1|K1]], [[limitations#^D5|D5]]
 
 #### [ ] Augustin 2019
 
@@ -1587,7 +1587,7 @@ Augustin H, Zylbertal A, Partridge L. A Computational Model of the Escape Respon
 - **Link:** [doi:10.1523/eneuro.0423-18.2019](https://doi.org/10.1523/ENEURO.0423-18.2019) · open (PMC6469880)
 - **Folder:** `augustin-2019`
 - A · article
-- For: [[Q030 the tick|Q030]], K1, [[limitations#^B6|B6]], [[Q018 giant fiber 130 hz|Q018]], model
+- For: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^B6|B6]], [[Q018 giant fiber 130 hz|Q018]], model
 
 #### [ ] Ache 2019
 
@@ -1605,7 +1605,7 @@ von Reyn CR et al. Feature Integration Drives Probabilistic Behavior in the Dros
 - **Link:** [doi:10.1016/j.neuron.2017.05.036](https://doi.org/10.1016/j.neuron.2017.05.036) · unknown
 - **Folder:** `von-reyn-2017`
 - A · article
-- For: [[Q018 giant fiber 130 hz|Q018]], [[limitations#^E2|E2]], [[limitations#^F5|F5]], [[limitations#^F6|F6]], L4, experiment library
+- For: [[Q018 giant fiber 130 hz|Q018]], [[limitations#^E2|E2]], [[limitations#^F5|F5]], [[limitations#^F6|F6]], [[limitations#^L4|L4]], experiment library
 
 #### [ ] Gaudry 2012
 
@@ -1614,7 +1614,7 @@ Gaudry Q et al. Asymmetric neurotransmitter release enables rapid odour laterali
 - **Link:** [doi:10.1038/nature11747](https://doi.org/10.1038/nature11747) · open (PMC3590906)
 - **Folder:** `gaudry-2012`
 - B · article
-- For: [[Q030 the tick|Q030]], [[Q005 one sided sugar response|Q005]], K2, [[limitations#^B4|B4]], [[limitations#^A1|A1]]
+- For: [[Q030 the tick|Q030]], [[Q005 one sided sugar response|Q005]], [[limitations#^K2|K2]], [[limitations#^B4|B4]], [[limitations#^A1|A1]]
 
 ## 3. Neurons and synapses: biophysics, transmitters, modulation, timing
 
@@ -1627,7 +1627,7 @@ Azevedo AW et al. A size principle for recruitment of Drosophila leg motor neuro
 - **Link:** [doi:10.7554/elife.56754](https://doi.org/10.7554/eLife.56754) · open (PMC7347388)
 - **Folder:** `azevedo-2020`
 - A · article
-- For: [[limitations#^B1|B1]], [[Q028 leg motor neurons|Q028]], [[Q016 resting state|Q016]], body, [[Q030 the tick|Q030]], H4, experiment library
+- For: [[limitations#^B1|B1]], [[Q028 leg motor neurons|Q028]], [[Q016 resting state|Q016]], body, [[Q030 the tick|Q030]], [[limitations#^H4|H4]], experiment library
 
 #### [ ] Groschner 2022
 
@@ -1723,7 +1723,7 @@ Tanouye MA, Wyman RJ. Motor outputs of giant nerve fiber in Drosophila. *Journal
 - **Link:** [doi:10.1152/jn.1980.44.2.405](https://doi.org/10.1152/jn.1980.44.2.405) · unknown (no PMC id)
 - **Folder:** `tanouye-1980`
 - A · article
-- For: [[Q030 the tick|Q030]], [[Q018 giant fiber 130 hz|Q018]], K1, [[limitations#^F6|F6]]
+- For: [[Q030 the tick|Q030]], [[Q018 giant fiber 130 hz|Q018]], [[limitations#^K1|K1]], [[limitations#^F6|F6]]
 
 #### [ ] Martelli 2019
 
@@ -2592,7 +2592,7 @@ Correig E et al. (the index gives only the first author). Structure alone suppor
 - **Link:** [arxiv.org/abs/2610.10023](https://arxiv.org/abs/2610.10023) · open (arXiv)
 - **Folder:** `correig-2026`
 - B · preprint
-- For: [[limitations#^E3|E3]], L5, model
+- For: [[limitations#^E3|E3]], [[limitations#^L5|L5]], model
 
 ### 4.7. Visual projection neurons, features and escape
 
@@ -2612,7 +2612,7 @@ Card G, Dickinson MH. Visually mediated motor planning in the escape response of
 - **Link:** [doi:10.1016/j.cub.2008.07.094](https://doi.org/10.1016/j.cub.2008.07.094) · unknown
 - **Folder:** `card-2008a`
 - A · article
-- For: [[Q008 escape direction|Q008]], [[limitations#^F5|F5]], [[Q030 the tick|Q030]], experiment library. (Key has a "b" because the project already cites another Card et al. 2008.), experiment library, L8
+- For: [[Q008 escape direction|Q008]], [[limitations#^F5|F5]], [[Q030 the tick|Q030]], experiment library. (Key has a "b" because the project already cites another Card et al. 2008.), experiment library, [[limitations#^L8|L8]]
 
 #### [ ] Fotowat 2009
 
@@ -2750,7 +2750,7 @@ Duistermars BJ et al. The spatial, temporal and contrast properties of expansion
 - **Link:** [doi:10.1242/jeb.007807](https://doi.org/10.1242/jeb.007807) · unknown
 - **Folder:** `duistermars-2007`
 - A · article
-- For: [[Q009 image motion response|Q009]], [[limitations#^E1|E1]], [[limitations#^E5|E5]], L4, experiment library
+- For: [[Q009 image motion response|Q009]], [[limitations#^E1|E1]], [[limitations#^E5|E5]], [[limitations#^L4|L4]], experiment library
 
 #### [ ] Creamer 2018
 
@@ -2804,7 +2804,7 @@ Theobald JC, Ringach DL, Frye MA. Dynamics of optomotor responses in Drosophila 
 - **Link:** [doi:10.1242/jeb.037945](https://doi.org/10.1242/jeb.037945) · open (PMC2846167)
 - **Folder:** `theobald-2010`
 - A · article
-- For: [[Q009 image motion response|Q009]], [[Q030 the tick|Q030]], L8, experiment library
+- For: [[Q009 image motion response|Q009]], [[Q030 the tick|Q030]], [[limitations#^L8|L8]], experiment library
 
 #### [ ] Cellini 2020
 
@@ -2885,7 +2885,7 @@ Ofstad TA, Zuker CS, Reiser MB. Visual place learning in Drosophila melanogaster
 - **Link:** [doi:10.1038/nature10131](https://doi.org/10.1038/nature10131) · open (PMC3169673)
 - **Folder:** `ofstad-2011`
 - B · article
-- For: [[limitations#^D3|D3]], experiment library, J1, plan phase 9, plan phase 12
+- For: [[limitations#^D3|D3]], experiment library, [[limitations#^J1|J1]], plan phase 9, plan phase 12
 
 #### [ ] Giraldo 2018
 
@@ -3076,7 +3076,7 @@ Soler C et al. Coordinated development of muscles and tendons of the Drosophila 
 - **Link:** [doi:10.1242/dev.01527](https://doi.org/10.1242/dev.01527) · unknown
 - **Folder:** `soler-2004`
 - A · article
-- For: [[Q028 leg motor neurons|Q028]], H5, body
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H5|H5]], body
 
 #### [ ] Brierley 2012
 
@@ -3094,7 +3094,7 @@ Kuan AT, Phelps JS, Thomas LA, Nguyen TM, Han J, Chen CL, Azevedo AW, et al. (12
 - **Link:** [doi:10.1038/s41593-020-0704-9](https://doi.org/10.1038/s41593-020-0704-9) · open (PMC8354006)
 - **Folder:** `kuan-2020`
 - B · article
-- For: [[Q028 leg motor neurons|Q028]], H5, [[limitations#^E8|E8]]
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H5|H5]], [[limitations#^E8|E8]]
 
 #### [ ] Sustar 2026
 
@@ -3103,7 +3103,7 @@ Sustar A et al. Glutamate receptor composition at Drosophila neuromuscular junct
 - **Link:** [doi:10.7554/elife.111371](https://doi.org/10.7554/eLife.111371) · open (PMC13722416; eLife)
 - **Folder:** `sustar-2026`
 - B · article
-- For: [[Q028 leg motor neurons|Q028]], H4
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]]
 
 #### [ ] Hooper 2009
 
@@ -3112,7 +3112,7 @@ Hooper SL et al. Neural control of unloaded leg posture and of leg swing in stic
 - **Link:** [doi:10.1523/jneurosci.5510-08.2009](https://doi.org/10.1523/JNEUROSCI.5510-08.2009) · open (PMC6665391)
 - **Folder:** `hooper-2009`
 - B · article
-- For: H4, H8, I1, body
+- For: [[limitations#^H4|H4]], [[limitations#^H8|H8]], [[limitations#^I1|I1]], body
 
 #### [ ] Ache 2013
 
@@ -3121,7 +3121,7 @@ Ache JM, Matheson T. Passive joint forces are tuned to limb use in insects and d
 - **Link:** [doi:10.1016/j.cub.2013.06.024](https://doi.org/10.1016/j.cub.2013.06.024) · open (PMC3739007)
 - **Folder:** `ache-2013`
 - B · article
-- For: H7, H8, body
+- For: [[limitations#^H7|H7]], [[limitations#^H8|H8]], body
 
 #### [ ] Guschlbauer 2007
 
@@ -3130,7 +3130,7 @@ Guschlbauer C, Scharstein H, Büschges A. The extensor tibiae muscle of the stic
 - **Link:** [doi:10.1242/jeb.02729](https://doi.org/10.1242/jeb.02729) · unknown
 - **Folder:** `guschlbauer-2007`
 - B · article
-- For: [[Q028 leg motor neurons|Q028]], H4
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]]
 
 #### [ ] Enriquez 2015
 
@@ -3150,7 +3150,7 @@ Ispizua JI, Abe ETT, Yan J, Othayoth R, Sawtelle S, Atkins F, Shiozaki HM, et al
 - **Link:** [doi:10.64898/2026.05.03.722293](https://doi.org/10.64898/2026.05.03.722293) · open (PMC13174342; bioRxiv)
 - **Folder:** `ispizua-2026`
 - A · preprint
-- For: [[Q028 leg motor neurons|Q028]], [[Q029 which animal is the body|Q029]], H7, M3, body
+- For: [[Q028 leg motor neurons|Q028]], [[Q029 which animal is the body|Q029]], [[limitations#^H7|H7]], [[limitations#^M3|M3]], body
 
 #### [ ] Karashchuk 2021
 
@@ -3160,7 +3160,7 @@ Karashchuk P et al. Anipose: A toolkit for robust markerless 3D pose estimation.
 - **Data and code:** <https://datadryad.org/dataset/doi:10.5061/dryad.nzs7h44s4> (search result: "Fly and mouse tracking models and kinematics related to Anipose toolkit paper", with `flyangles-dataset.zip`, 3D kinematics from 39 wild-type Berlin flies; not opened)
 - **Folder:** `karashchuk-2021`
 - A · article
-- For: [[Q028 leg motor neurons|Q028]], H5, H15, body
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H5|H5]], [[limitations#^H15|H15]], body
 
 #### [ ] Pratt 2024
 
@@ -3179,7 +3179,7 @@ Haustein M et al. A leg model based on anatomical landmarks to study 3D joint ki
 - **Link:** [doi:10.3389/fbioe.2024.1357598](https://doi.org/10.3389/fbioe.2024.1357598) · open (PMC11233710)
 - **Folder:** `haustein-2024`
 - A · article
-- For: [[Q028 leg motor neurons|Q028]], H2, H7, H15, body
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H2|H2]], [[limitations#^H7|H7]], [[limitations#^H15|H15]], body
 
 #### [ ] Ono 2025
 
@@ -3188,7 +3188,7 @@ Nozomi Ono et al. Bi-Axial Micro Force Plate Utilizing Dual Laser Displacement M
 - **Link:** [consensus.app/papers/details/w:bc83c714-dc03-4ca1-abe3-1f44e2396299/?utm_source=claude_desktop](https://consensus.app/papers/details/w:bc83c714-dc03-4ca1-abe3-1f44e2396299/?utm_source=claude_desktop) · unknown
 - **Folder:** `ono-2025`
 - A · article
-- For: I1, H8, M3, body
+- For: [[limitations#^I1|I1]], [[limitations#^H8|H8]], [[limitations#^M3|M3]], body
 
 #### [ ] Ono 2026a
 
@@ -3197,7 +3197,7 @@ Nozomi Ono et al. Ground reaction force measurement of fruit flies using a tilt-
 - **Link:** [consensus.app/papers/details/w:04ad66c7-84bb-4f65-ad36-10aa447c2d09/?utm_source=claude_desktop](https://consensus.app/papers/details/w:04ad66c7-84bb-4f65-ad36-10aa447c2d09/?utm_source=claude_desktop) · unknown
 - **Folder:** `ono-2026a`
 - B · article
-- For: H9, I1, body
+- For: [[limitations#^H9|H9]], [[limitations#^I1|I1]], body
 
 #### [ ] Sugimoto 2022
 
@@ -3215,7 +3215,7 @@ Ramdya P et al. Climbing favours the tripod gait over alternative faster insect 
 - **Link:** [doi:10.1038/ncomms14494](https://doi.org/10.1038/ncomms14494) · open (PMC5321742)
 - **Folder:** `ramdya-2017`
 - B · article
-- For: H9, [[limitations#^G1|G1]], experiment library, body
+- For: [[limitations#^H9|H9]], [[limitations#^G1|G1]], experiment library, body
 
 #### [ ] Hüsken 2015
 
@@ -3224,7 +3224,7 @@ Hüsken M, Hufnagel K, Mende K, Appel E, Meyer H, Peisker H, Tögel M, et al. (1
 - **Link:** [doi:10.1242/jeb.108332](https://doi.org/10.1242/jeb.108332) · unknown
 - **Folder:** `husken-2015`
 - B · article
-- For: H9, body
+- For: [[limitations#^H9|H9]], body
 
 #### [ ] Chun 2021
 
@@ -3233,7 +3233,7 @@ Chun C, Biswas T, Bhandawat V. Drosophila uses a tripod gait across all walking 
 - **Link:** [doi:10.7554/elife.65878](https://doi.org/10.7554/eLife.65878) · open (PMC7932689; eLife)
 - **Folder:** `chun-2021`
 - B · article
-- For: [[limitations#^G1|G1]], [[limitations#^G7|G7]], H8, body
+- For: [[limitations#^G1|G1]], [[limitations#^G7|G7]], [[limitations#^H8|H8]], body
 
 #### [ ] Wang-Chen 2026a
 
@@ -3242,7 +3242,7 @@ Wang-Chen S et al. Precise kinematic and muscle recording in freely behaving fli
 - **Link:** [www.epfl.ch/labs/ramdya-lab/wp-content/uploads/2026/03/WangChen_Spotlight_bioRxiv_v1.pdf](https://www.epfl.ch/labs/ramdya-lab/wp-content/uploads/2026/03/WangChen_Spotlight_bioRxiv_v1.pdf) · open (laboratory page; no DOI was returned by any tool)
 - **Folder:** `wang-chen-2026a`
 - B · preprint
-- For: [[Q028 leg motor neurons|Q028]], H5, H6
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H5|H5]], [[limitations#^H6|H6]]
 
 ### 5.3. Walking behaviour, quantified
 
@@ -3293,7 +3293,7 @@ Godesberg V, Bockemühl T, Büschges A. Natural variability and individuality of
 - **Link:** [doi:10.1242/jeb.247878](https://doi.org/10.1242/jeb.247878) · open (PMC11607691)
 - **Folder:** `godesberg-2024`
 - B · article
-- For: L1, L2, body
+- For: [[limitations#^L1|L1]], [[limitations#^L2|L2]], body
 
 #### [ ] York 2022
 
@@ -3451,7 +3451,7 @@ Höltje M, Hustert R. Rapid mechano-sensory pathways code leg impact and elicit 
 - **Link:** [doi:10.1242/jeb.00492](https://doi.org/10.1242/jeb.00492) · unknown
 - **Folder:** `holtje-2003`
 - B · article
-- For: [[Q030 the tick|Q030]], K1, [[Q028 leg motor neurons|Q028]]
+- For: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[Q028 leg motor neurons|Q028]]
 
 #### [ ] Tuthill 2016
 
@@ -3509,7 +3509,7 @@ Harris RM et al. Neuron hemilineages provide the functional ground plan for the 
 - **Link:** [doi:10.7554/elife.04493](https://doi.org/10.7554/eLife.04493) · open (PMC4525104; eLife)
 - **Folder:** `harris-2015`
 - B · article
-- For: experiment library, model, [[Q028 leg motor neurons|Q028]], L3
+- For: experiment library, model, [[Q028 leg motor neurons|Q028]], [[limitations#^L3|L3]]
 
 #### [ ] Bidaye 2018
 
@@ -3625,7 +3625,7 @@ Lobato-Rios V et al. NeuroMechFly, a neuromechanical model of adult Drosophila m
 - **Link:** [doi:10.1038/s41592-022-01466-7](https://doi.org/10.1038/s41592-022-01466-7) · unknown (no PMC id given)
 - **Folder:** `lobato-rios-2022`
 - A · article
-- For: [[Q028 leg motor neurons|Q028]], H4, H5, H15, body
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]], [[limitations#^H5|H5]], [[limitations#^H15|H15]], body
 
 #### [ ] Jin 2026
 
@@ -3654,7 +3654,7 @@ David JR et al. Genetic variability of sexual size dimorphism in a natural popul
 - **Link:** [doi:10.1007/bf02715810](https://doi.org/10.1007/BF02715810) · unknown
 - **Folder:** `david-2003`
 - A · article
-- For: [[Q029 which animal is the body|Q029]] (H1, H2), [[limitations#^A2|A2]]
+- For: [[Q029 which animal is the body|Q029]] ([[limitations#^H1|H1]], [[limitations#^H2|H2]]), [[limitations#^A2|A2]]
 
 #### [ ] Rossoni 2025
 
@@ -3701,7 +3701,7 @@ Zumstein N et al. Distance and force production during jumping in wild-type and 
 - **Link:** [doi:10.1242/jeb.01181](https://doi.org/10.1242/jeb.01181) · unknown
 - **Folder:** `zumstein-2004`
 - A · article
-- For: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^F6|F6]], H4, [[Q028 leg motor neurons|Q028]], body
+- For: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^F6|F6]], [[limitations#^H4|H4]], [[Q028 leg motor neurons|Q028]], body
 
 #### [ ] Eldred 2010
 
@@ -3710,7 +3710,7 @@ Eldred CC et al. The mechanical properties of Drosophila jump muscle expressing 
 - **Link:** [doi:10.1016/j.bpj.2009.11.051](https://doi.org/10.1016/j.bpj.2009.11.051) · open (PMC2849092)
 - **Folder:** `eldred-2010`
 - A · article
-- For: [[Q028 leg motor neurons|Q028]], H4
+- For: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]]
 
 #### [ ] Card 2008b
 
@@ -3728,7 +3728,7 @@ Hampel S et al. A neural command circuit for grooming movement control. *eLife* 
 - **Link:** [doi:10.7554/elife.08758](https://doi.org/10.7554/eLife.08758) · open (PMC4599031; eLife)
 - **Folder:** `hampel-2015`
 - A · article
-- For: [[limitations#^A5|A5]], experiment library, [[Q007 antennal mechanosensory subtypes|Q007]], findings 5, L8, [[limitations#^C5|C5]]
+- For: [[limitations#^A5|A5]], experiment library, [[Q007 antennal mechanosensory subtypes|Q007]], findings 5, [[limitations#^L8|L8]], [[limitations#^C5|C5]]
 
 #### [ ] Trimarchi 1993
 
@@ -3747,7 +3747,7 @@ Ravbar P, Zhang N, Simpson JH. Behavioral evidence for nested central pattern ge
 - **Data and code:** <https://datadryad.org/dataset/doi:10.25349/D9QW4J> (Dryad: ethograms of dusted flies and sample videos, by the search tool's account)
 - **Folder:** `ravbar-2021`
 - B · article
-- For: [[limitations#^F8|F8]], experiment library, body, L8, [[limitations#^D5|D5]]
+- For: [[limitations#^F8|F8]], experiment library, body, [[limitations#^L8|L8]], [[limitations#^D5|D5]]
 
 #### [ ] Seeds 2014
 
@@ -3774,7 +3774,7 @@ Kohatsu S, Koganezawa M, Yamamoto D. Female contact activates male-specific inte
 - **Link:** [doi:10.1016/j.neuron.2010.12.017](https://doi.org/10.1016/j.neuron.2010.12.017) · unknown
 - **Folder:** `kohatsu-2011`
 - B · article
-- For: J4, [[limitations#^E11|E11]], experiment library, [[limitations#^D2|D2]]
+- For: [[limitations#^J4|J4]], [[limitations#^E11|E11]], experiment library, [[limitations#^D2|D2]]
 
 ## 6. Flight, escape, landing, wings and halteres
 
@@ -4173,7 +4173,7 @@ Beatus T, Guckenheimer JM, Cohen I. Controlling roll perturbations in fruit flie
 - **Link:** [doi:10.1098/rsif.2015.0075](https://doi.org/10.1098/rsif.2015.0075) · open (PMC4387536)
 - **Folder:** `beatus-2015`
 - A · article
-- For: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], K1
+- For: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], [[limitations#^K1|K1]]
 
 #### [ ] Dickerson 2019
 
@@ -4256,7 +4256,7 @@ Sane SP, Dickinson MH. The aerodynamic effects of wing rotation and a revised qu
 - **Link:** [doi:10.1242/jeb.205.8.1087](https://doi.org/10.1242/jeb.205.8.1087) · unknown
 - **Folder:** `sane-2002`
 - A · article
-- For: I3, body
+- For: [[limitations#^I3|I3]], body
 
 #### [ ] Fry 2005
 
@@ -4265,7 +4265,7 @@ Fry SN, Sayaman R, Dickinson MH. The aerodynamics of hovering flight in Drosophi
 - **Link:** [doi:10.1242/jeb.01612](https://doi.org/10.1242/jeb.01612) · unknown
 - **Folder:** `fry-2005`
 - A · article
-- For: I3, [[limitations#^G3|G3]], body
+- For: [[limitations#^I3|I3]], [[limitations#^G3|G3]], body
 
 #### [ ] Lehmann 1998
 
@@ -4292,7 +4292,7 @@ Dickinson MH, Lehmann FO, Sane SP. Wing rotation and the aerodynamic basis of in
 - **Link:** [doi:10.1126/science.284.5422.1954](https://doi.org/10.1126/science.284.5422.1954) · unknown
 - **Folder:** `dickinson-1999b`
 - B · article
-- For: I3, body
+- For: [[limitations#^I3|I3]], body
 
 #### [ ] flybody
 
@@ -4301,7 +4301,7 @@ Vaxenburg et al. (see [[references]]). flybody: an anatomically detailed fruit f
 - **Link:** [www.github.com/TuragaLab/flybody](https://www.github.com/TuragaLab/flybody) · open
 - **Folder:** `flybody`
 - B · code
-- For: I3, H10, body
+- For: [[limitations#^I3|I3]], [[limitations#^H10|H10]], body
 
 #### [ ] Cheng 2010
 
@@ -4319,7 +4319,7 @@ Ristroph L et al. Active and passive stabilization of body pitch in insect fligh
 - **Link:** [doi:10.1098/rsif.2013.0237](https://doi.org/10.1098/rsif.2013.0237) · open (PMC4043156)
 - **Folder:** `ristroph-2013`
 - B · article
-- For: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], K1
+- For: [[limitations#^G2|G2]], [[Q030 the tick|Q030]], [[limitations#^K1|K1]]
 
 #### [ ] David 1978
 
@@ -4357,7 +4357,7 @@ Lehmann FO, Dickinson MH. The changes in power requirements and muscle efficienc
 - **Link:** [doi:10.1242/jeb.200.7.1133](https://doi.org/10.1242/jeb.200.7.1133) · unknown
 - **Folder:** `lehmann-1997`
 - A · article
-- For: [[limitations#^G3|G3]], H12, [[Q021 body constants|Q021]]
+- For: [[limitations#^G3|G3]], [[limitations#^H12|H12]], [[Q021 body constants|Q021]]
 
 #### [ ] Wigglesworth 1949
 
@@ -4375,7 +4375,7 @@ Berrigan D, Partridge L. Influence of temperature and activity on the metabolic 
 - **Link:** [doi:10.1016/s0300-9629(97)00030-3](https://doi.org/10.1016/s0300-9629(97)00030-3) · unknown
 - **Folder:** `berrigan-1997`
 - A · article
-- For: [[limitations#^G3|G3]], H12
+- For: [[limitations#^G3|G3]], [[limitations#^H12|H12]]
 
 ### 6.9. Timing
 
@@ -4386,7 +4386,7 @@ Dickerson BH. Timing precision in fly flight control: integrating mechanosensory
 - **Link:** [doi:10.1098/rspb.2020.1774](https://doi.org/10.1098/rspb.2020.1774) · open (PMC7779504)
 - **Folder:** `dickerson-2020`
 - A · review
-- For: [[Q030 the tick|Q030]], K1, K2
+- For: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^K2|K2]]
 
 #### [ ] Fuller 2014
 
@@ -4404,7 +4404,7 @@ Chang S, Wang ZJ. Predicting fruit fly's sensing rate with insect flight simulat
 - **Link:** [doi:10.1073/pnas.1314738111](https://doi.org/10.1073/pnas.1314738111) · open (PMC4128102)
 - **Folder:** `chang-2014`
 - A · article
-- For: K1, [[Q030 the tick|Q030]], model
+- For: [[limitations#^K1|K1]], [[Q030 the tick|Q030]], model
 
 #### [ ] Augustin 2011
 
@@ -4422,7 +4422,7 @@ Elzinga MJ, Dickson WB, Dickinson MH. The influence of sensory delay on the yaw 
 - **Link:** [doi:10.1098/rsif.2011.0699](https://doi.org/10.1098/rsif.2011.0699) · open (PMC3367806)
 - **Folder:** `elzinga-2012`
 - B · article
-- For: [[Q030 the tick|Q030]], K1, [[limitations#^G2|G2]]
+- For: [[Q030 the tick|Q030]], [[limitations#^K1|K1]], [[limitations#^G2|G2]]
 
 ## 7. Taste and feeding, smell, the antenna, touch, grooming
 
@@ -4437,7 +4437,7 @@ Dahanukar A et al. Two Gr genes underlie sugar reception in Drosophila. *Neuron*
 - **Link:** [doi:10.1016/j.neuron.2007.10.024](https://doi.org/10.1016/j.neuron.2007.10.024) · open (PMC2096712)
 - **Folder:** `dahanukar-2007`
 - A · article
-- For: [[limitations#^E10|E10]], [[limitations#^B10|B10]], [[limitations#^A4|A4]], L4
+- For: [[limitations#^E10|E10]], [[limitations#^B10|B10]], [[limitations#^A4|A4]], [[limitations#^L4|L4]]
 
 #### [ ] Hiroi 2004
 
@@ -4518,7 +4518,7 @@ Thistle R et al. Contact chemoreceptors mediate male-male repulsion and male-fem
 - **Link:** [doi:10.1016/j.cell.2012.03.045](https://doi.org/10.1016/j.cell.2012.03.045) · open (PMC3365544)
 - **Folder:** `thistle-2012`
 - B · article
-- For: [[limitations#^E11|E11]], J4, experiment library
+- For: [[limitations#^E11|E11]], [[limitations#^J4|J4]], experiment library
 
 #### [ ] Devineni 2021
 
@@ -4567,7 +4567,7 @@ McKellar CE et al. Controlling motor neurons of every muscle for fly proboscis r
 - **Link:** [doi:10.7554/elife.54978](https://doi.org/10.7554/eLife.54978) · open (PMC7316511)
 - **Folder:** `mckellar-2020`
 - A · article
-- For: [[Q025 pump rate|Q025]], [[limitations#^F1|F1]], [[limitations#^F2|F2]], M6, body
+- For: [[Q025 pump rate|Q025]], [[limitations#^F1|F1]], [[limitations#^F2|F2]], [[limitations#^M6|M6]], body
 
 #### [ ] Sui 2026
 
@@ -4594,7 +4594,7 @@ Itskov PM et al. Automated monitoring and quantitative analysis of feeding behav
 - **Link:** [doi:10.1038/ncomms5560](https://doi.org/10.1038/ncomms5560) · open (PMC4143931)
 - **Folder:** `itskov-2014`
 - A · article
-- For: [[Q025 pump rate|Q025]], [[limitations#^F2|F2]], [[limitations#^D2|D2]], L4, experiment library
+- For: [[Q025 pump rate|Q025]], [[limitations#^F2|F2]], [[limitations#^D2|D2]], [[limitations#^L4|L4]], experiment library
 
 #### [ ] Yapici 2016
 
@@ -4612,7 +4612,7 @@ Jacobs RV et al. Overlap and divergence of neural circuits mediating distinct be
 - **Link:** [doi:10.1016/j.celrep.2024.114782](https://doi.org/10.1016/j.celrep.2024.114782) · unknown
 - **Folder:** `jacobs-2024`
 - A · article
-- For: [[Q026 leg sugar goes nowhere|Q026]], [[Q001 find foxglove|Q001]], findings 6, model, experiment library, [[Q005 one sided sugar response|Q005]], L3, [[limitations#^D2|D2]]
+- For: [[Q026 leg sugar goes nowhere|Q026]], [[Q001 find foxglove|Q001]], findings 6, model, experiment library, [[Q005 one sided sugar response|Q005]], [[limitations#^L3|L3]], [[limitations#^D2|D2]]
 
 #### [ ] Pool 2014
 
@@ -4639,7 +4639,7 @@ Schwarz O et al. Motor control of [Drosophila] feeding behavior. *eLife*, 2017.
 - **Link:** [doi:10.7554/elife.19892](https://doi.org/10.7554/eLife.19892) · open (PMC5315463)
 - **Folder:** `schwarz-2017`
 - B · article
-- For: [[Q025 pump rate|Q025]], L8, experiment library
+- For: [[Q025 pump rate|Q025]], [[limitations#^L8|L8]], experiment library
 
 #### [ ] Walker 2025
 
@@ -4690,7 +4690,7 @@ Münch D, Galizia CG. DoOR 2.0--Comprehensive Mapping of Drosophila melanogaster
   - For: [[limitations#^E10|E10]]
 - **Folder:** `munch-2016`
 - A · article
-- For: [[limitations#^E10|E10]], J3
+- For: [[limitations#^E10|E10]], [[limitations#^J3|J3]]
 
 #### [ ] Couto 2005
 
@@ -4708,7 +4708,7 @@ Egea-Weiss A et al. High Precision of Spike Timing across Olfactory Receptor Neu
 - **Link:** [doi:10.1016/j.isci.2018.05.009](https://doi.org/10.1016/j.isci.2018.05.009) · open (PMC6147046)
 - **Folder:** `egea-weiss-2018`
 - A · article
-- For: [[Q030 the tick|Q030]], K2
+- For: [[Q030 the tick|Q030]], [[limitations#^K2|K2]]
 
 #### [ ] Knecht 2017
 
@@ -4717,7 +4717,7 @@ Knecht ZA et al. Ionotropic Receptor-dependent moist and dry cells control hygro
 - **Link:** [doi:10.7554/elife.26654](https://doi.org/10.7554/eLife.26654) · open (PMC5495567)
 - **Folder:** `knecht-2017`
 - A · article
-- For: [[limitations#^E9|E9]], [[limitations#^D2|D2]], J6
+- For: [[limitations#^E9|E9]], [[limitations#^D2|D2]], [[limitations#^J6|J6]]
 
 #### [ ] Marin 2020
 
@@ -4771,7 +4771,7 @@ Enjin A et al. Humidity Sensing in Drosophila. *Current biology*, 2016.
 - **Link:** [doi:10.1016/j.cub.2016.03.049](https://doi.org/10.1016/j.cub.2016.03.049) · open (PMC5305172)
 - **Folder:** `enjin-2016`
 - B · article
-- For: [[limitations#^E9|E9]], J6
+- For: [[limitations#^E9|E9]], [[limitations#^J6|J6]]
 
 #### [ ] Budelli 2019
 
@@ -4800,7 +4800,7 @@ van Breugel F, Dickinson MH. Plume-tracking behavior of flying Drosophila emerge
 - **Link:** [doi:10.1016/j.cub.2013.12.023](https://doi.org/10.1016/j.cub.2013.12.023) · unknown
 - **Folder:** `van-breugel-2014`
 - A · article
-- For: [[Q030 the tick|Q030]], J3, experiment library, plan phase 12 (wind tunnel)
+- For: [[Q030 the tick|Q030]], [[limitations#^J3|J3]], experiment library, plan phase 12 (wind tunnel)
 
 #### [ ] Bhandawat 2010
 
@@ -4809,7 +4809,7 @@ Bhandawat V et al. Olfactory modulation of flight in Drosophila is sensitive, se
 - **Link:** [doi:10.1242/jeb.040402](https://doi.org/10.1242/jeb.040402) · open (PMC2956223)
 - **Folder:** `bhandawat-2010`
 - A · article
-- For: [[Q030 the tick|Q030]], [[limitations#^E7|E7]], L4, experiment library
+- For: [[Q030 the tick|Q030]], [[limitations#^E7|E7]], [[limitations#^L4|L4]], experiment library
 
 #### [ ] Olsen 2010
 
@@ -4818,7 +4818,7 @@ Olsen SR, Bhandawat V, Wilson RI. Divisive normalization in olfactory population
 - **Link:** [doi:10.1016/j.neuron.2010.04.009](https://doi.org/10.1016/j.neuron.2010.04.009) · open (PMC2866644)
 - **Folder:** `olsen-2010`
 - B · article
-- For: [[Q012 lln1 bc sign|Q012]], L4, model
+- For: [[Q012 lln1 bc sign|Q012]], [[limitations#^L4|L4]], model
 
 #### [ ] Bhandawat 2007
 
@@ -4827,7 +4827,7 @@ Bhandawat V et al. Sensory processing in the Drosophila antennal lobe increases 
 - **Link:** [doi:10.1038/nn1976](https://doi.org/10.1038/nn1976) · open (PMC2838615)
 - **Folder:** `bhandawat-2007`
 - B · article
-- For: L4, [[limitations#^E10|E10]], [[Q030 the tick|Q030]]
+- For: [[limitations#^L4|L4]], [[limitations#^E10|E10]], [[Q030 the tick|Q030]]
 
 #### [ ] Knaden 2012
 
@@ -4836,7 +4836,7 @@ Knaden M et al. Spatial representation of odorant valence in an insect brain. *C
 - **Link:** [doi:10.1016/j.celrep.2012.03.002](https://doi.org/10.1016/j.celrep.2012.03.002) · unknown
 - **Folder:** `knaden-2012`
 - B · article
-- For: L4, experiment library
+- For: [[limitations#^L4|L4]], experiment library
 
 #### [ ] Bell 2016
 
@@ -4845,7 +4845,7 @@ Bell JS, Wilson RI. Behavior Reveals Selective Summation and Max Pooling among O
 - **Link:** [doi:10.1016/j.neuron.2016.06.011](https://doi.org/10.1016/j.neuron.2016.06.011) · open (PMC5217404)
 - **Folder:** `bell-2016`
 - B · article
-- For: experiment library, J3
+- For: experiment library, [[limitations#^J3|J3]]
 
 #### [ ] Semmelhack 2009
 
@@ -4864,7 +4864,7 @@ Semmelhack JL, Wang JW. Select Drosophila glomeruli mediate innate olfactory att
 - **Data and code:** <https://datadryad.org/dataset/doi:10.5061/dryad.g27mq71> (Dryad, about 9.5 GB by the search tool's account)
 - **Folder:** `alvarez-salvado-2018`
 - B · article
-- For: J3, [[limitations#^E7|E7]], L4, model, plan phase 12 (wind tunnel), experiment library
+- For: [[limitations#^J3|J3]], [[limitations#^E7|E7]], [[limitations#^L4|L4]], model, plan phase 12 (wind tunnel), experiment library
 
 #### [ ] Demir 2020
 
@@ -4874,7 +4874,7 @@ Demir M et al. Walking [Drosophila] navigate complex plumes using stochastic dec
 - **Data and code:** <https://datadryad.org/dataset/doi:10.5061/dryad.4j0zpc87z> (Dryad; the page was not opened)
 - **Folder:** `demir-2020`
 - B · article
-- For: J3, L4
+- For: [[limitations#^J3|J3]], [[limitations#^L4|L4]]
 
 #### [ ] Lazar 2023
 
@@ -4901,7 +4901,7 @@ Becher et al. Yeast, not fruit volatiles mediate Drosophila melanogaster attract
 - **Link:** [doi:10.1111/j.1365-2435.2012.02006.x](https://doi.org/10.1111/j.1365-2435.2012.02006.x) · unknown
 - **Folder:** `becher-2012`
 - B · article
-- For: J3, world
+- For: [[limitations#^J3|J3]], world
 
 ### Johnston's organ and the antenna's mechanics: sound, wind, gravity
 
@@ -4923,7 +4923,7 @@ Kamikouchi A et al. The neural basis of Drosophila gravity-sensing and hearing. 
 - **Link:** [doi:10.1038/nature07810](https://doi.org/10.1038/nature07810) · unknown
 - **Folder:** `kamikouchi-2009`
 - A · article
-- For: [[Q007 antennal mechanosensory subtypes|Q007]], [[limitations#^E7|E7]], [[limitations#^E9|E9]], J6
+- For: [[Q007 antennal mechanosensory subtypes|Q007]], [[limitations#^E7|E7]], [[limitations#^E9|E9]], [[limitations#^J6|J6]]
 
 #### [ ] Yorozu 2009
 
@@ -5051,7 +5051,7 @@ Simões JM et al. Robustness and plasticity in Drosophila heat avoidance. *Natur
 - **Link:** [doi:10.1038/s41467-021-22322-w](https://doi.org/10.1038/s41467-021-22322-w) · open (PMC8024383)
 - **Folder:** `simoes-2021`
 - B · article
-- For: [[limitations#^E9|E9]], J6, model, plan phase 12, experiment library
+- For: [[limitations#^E9|E9]], [[limitations#^J6|J6]], model, plan phase 12, experiment library
 
 #### [ ] Liu 2015
 
@@ -5134,7 +5134,7 @@ Mueller JM et al. Drosophila melanogaster grooming possesses syntax with distinc
 - **Link:** [doi:10.1371/journal.pcbi.1007105](https://doi.org/10.1371/journal.pcbi.1007105) · open (PMC6594582)
 - **Folder:** `mueller-2019`
 - B · article
-- For: L8, [[limitations#^F8|F8]]
+- For: [[limitations#^L8|L8]], [[limitations#^F8|F8]]
 
 ## 8. Behaviour, internal states, learning, and data to score against
 
@@ -5149,7 +5149,7 @@ Berman GJ et al. Mapping the stereotyped behaviour of freely moving fruit flies.
 - **Link:** [doi:10.1098/rsif.2014.0672](https://doi.org/10.1098/rsif.2014.0672) · open (PMC4233753)
 - **Folder:** `berman-2014`
 - A · article
-- For: [[limitations#^D1|D1]], finding 33, experiment library, L4
+- For: [[limitations#^D1|D1]], finding 33, experiment library, [[limitations#^L4|L4]]
 
 #### [ ] Martin 1999
 
@@ -5196,7 +5196,7 @@ Werkhoven Z et al. The structure of behavioral variation within a genotype. *Eli
 - **Data and code:** https://zenodo.org/records/4081667 (data and analysis scripts, about 2.8 GB; the search result says a newer version exists); companion page https://lab.debivort.org/structure-of-behavioral-variability
 - **Folder:** `werkhoven-2021`
 - B · article
-- For: L1, L2
+- For: [[limitations#^L1|L1]], [[limitations#^L2|L2]]
 
 #### [ ] MABe22 dataset
 
@@ -5205,7 +5205,7 @@ Authors not given by the search result. MABe22: A Multi-Species Multi-Task Bench
 - **Link:** [doi:10.22002/rdsa8-rde65](https://doi.org/10.22002/rdsa8-rde65) · open (Caltech data repository; the paper is arXiv:2207.10553)
 - **Folder:** `mabe22-dataset`
 - B · dataset
-- For: experiment library, L4
+- For: experiment library, [[limitations#^L4|L4]]
 
 #### [ ] Soto-Yéber 2018
 
@@ -5378,7 +5378,7 @@ Geissmann Q, Beckwith EJ, Gilestro GF. Most sleep does not serve a vital functio
 - **Link:** [doi:10.1126/sciadv.aau9253](https://doi.org/10.1126/sciadv.aau9253) · open (PMC6382397)
 - **Folder:** `geissmann-2019`
 - B · article
-- For: [[limitations#^D2|D2]], L1, plan phase 10
+- For: [[limitations#^D2|D2]], [[limitations#^L1|L1]], plan phase 10
 
 #### [ ] Liu 2016
 
@@ -5508,7 +5508,7 @@ Berg S et al. Sexual dimorphism in the complete connectome of the Drosophila mal
 - **Link:** [doi:10.1101/2025.10.09.680999](https://doi.org/10.1101/2025.10.09.680999) · open (PMC12636603; bioRxiv)
 - **Folder:** `berg-2025`
 - A · preprint
-- For: A (the animal), L6, experiment library
+- For: A (the animal), [[limitations#^L6|L6]], experiment library
 - Cited by the project as Berg et al. 2025, on less than its full text
 
 #### [ ] von Philipsborn 2011
@@ -5527,7 +5527,7 @@ Coen P et al. Dynamic sensory cues shape song structure in Drosophila. *Nature*,
 - **Link:** [doi:10.1038/nature13131](https://doi.org/10.1038/nature13131) · unknown
 - **Folder:** `coen-2014`
 - B · article
-- For: experiment library, L4, plan phase 12 (chamber for two flies)
+- For: experiment library, [[limitations#^L4|L4]], plan phase 12 (chamber for two flies)
 
 #### [ ] Calhoun 2019
 
@@ -5537,7 +5537,7 @@ Calhoun AJ, Pillow JW, Murthy M. Unsupervised identification of the internal sta
 - **Data and code:** https://doi.org/10.34770/1zrh-7p66 (Princeton data repository, CC BY 4.0, with a README; contents not opened)
 - **Folder:** `calhoun-2019`
 - B · article
-- For: [[limitations#^D2|D2]], experiment library, L4
+- For: [[limitations#^D2|D2]], experiment library, [[limitations#^L4|L4]]
 
 #### [ ] Arthur 2013
 
@@ -5698,7 +5698,7 @@ Bath DE et al. FlyMAD: rapid thermogenetic control of neuronal activity in freel
 - **Link:** [doi:10.1038/nmeth.2973](https://doi.org/10.1038/nmeth.2973) · unknown
 - **Folder:** `bath-2014`
 - A · article
-- For: [[Q030 the tick|Q030]], L8, experiment library
+- For: [[Q030 the tick|Q030]], [[limitations#^L8|L8]], experiment library
 
 #### [ ] DeAngelis 2020
 

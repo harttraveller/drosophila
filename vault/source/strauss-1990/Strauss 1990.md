@@ -8,4 +8,4 @@
 
 ### What stands in for it
 
-- The index wanted it for step length, step frequency and swing duration against walking speed ([[Q021 body constants|Q021]], the gait stand-in). The same measurements are in open articles of the index's section 5.3, fetched in its place on 2026-11-17: [[Mendes 2013]] (`mendes-2013`) and [[DeAngelis 2019]] (`deangelis-2019`). Also listed there and not yet fetched: Wosnitza 2013, Chun 2021.
+- The index wanted it for [[step length]], step frequency and [[swing duration]] against [[walking speed]] ([[Q021 body constants|Q021]], the gait stand-in). The same measurements are in open articles of the index's section 5.3, fetched in its place on 2026-11-17: [[Mendes 2013]] (`mendes-2013`) and [[DeAngelis 2019]] (`deangelis-2019`). Also listed there and not yet fetched: Wosnitza 2013, Chun 2021.

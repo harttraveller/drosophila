@@ -28,8 +28,8 @@ This makes the next step harder, and says why: a promotor or a rotator of the fl
 ## Not done, and said
 
 - **No run of this body is compared with MuJoCo.** The golden files are of the test fly, whose joints are single hinges. Kinematics is checked against MuJoCo; dynamics with links of no mass rests on the test above ([[limitations|limitations.md]], [[limitations#^H16|H16]]; backlog).
-- **The tarsus's four outer joints** are four sprung hinges; the model drives them together through a tendon (H17).
-- **Each hinge has a pair of muscle groups of its own**, which is not how a fly's muscles pull (H5; backlog).
+- **The tarsus's four outer joints** are four sprung hinges; the model drives them together through a tendon ([[limitations#^H17|H17]]).
+- **Each hinge has a pair of muscle groups of its own**, which is not how a fly's muscles pull ([[limitations#^H5|H5]]; backlog).
 - **Nothing is connected to the new muscle channels.** Plan phase 8, step 3, is next, and has not been started.
 
 ## Checks

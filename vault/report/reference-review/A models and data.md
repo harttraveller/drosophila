@@ -169,7 +169,7 @@ What it is: a benchmark harness, not an embodiment project. The Shiu model on Fl
 
   | Name in notebook | FlyWire ID | Annotation `cell_type` | Stated use |
   |---|---|---|---|
-  | P9_oDN1 left / right | `720575940626730883` / `720575940620300308` | [[DNg97]] (MaleCNS synonym "Sapkal 2024: oDN1") | forward velocity |
+  | P9_oDN1 left / right | `720575940626730883` / `720575940620300308` | [[DNg97]] (MaleCNS synonym "Sapkal 2024: oDN1") | [[walking speed\|forward velocity]] |
   | P9 left / right | `720575940627652358` / `720575940635872101` | [[DNp09]] | driven at 100 Hz as the "walking" baseline |
   | [[DNa01]] right / left | `720575940627787609` / `720575940644438551` | [[DNa01]] | turning |
   | [[DNa02]] right / left | `720575940629327659` / `720575940604737708` | [[DNa02]] | turning |
@@ -178,7 +178,7 @@ What it is: a benchmark harness, not an embodiment project. The Shiu model on Fl
   | [[MN9]] left / right | `720575940660219265` / `720575940618238523` | CB0701 | feeding |
   | aDN1 right / left | `720575940616185531` / `720575940624319124` | DNg62 | antennal grooming |
 
-  Note that forward velocity is read from **oDN1 ([[DNg97]])**, while **P9 ([[DNp09]]) is an input**, not an output. The prototype reads [[DNp09]] as part of `walk` (`core.py:405-413`).
+  Note that [[walking speed|forward velocity]] is read from **oDN1 ([[DNg97]])**, while **P9 ([[DNp09]]) is an input**, not an output. The prototype reads [[DNp09]] as part of `walk` (`core.py:405-413`).
 - Stimulus sets in that notebook that the prototype has no channel for `[code]`: 39 Or56a olfactory receptor neurons at 250 Hz, "Olfaction: Aversive → Repulsion" (cells 33-35); 42 bitter GRNs at 200 Hz (cell 15); Johnston's organ JO-E and JO-C subgroups at 300 Hz with the note "JO-CEs are vibration/touch sensitive neurons that trigger grooming when moved" (cells 26-29).
 - Lifecycle features present here that the prototype lacks `[code]`: a fixed spike-file schema (`time_ms`, `trial`, `neuron_index`, `flywire_id`, `exp_name`; `README.md:93-95`), a per-run manifest plus SHA-256 checksums (`code/benchmark.py:158-163`, `data/results/nature_2026_07/checksums.sha256`), batching of independent trials on one GPU (`code/run_genn.py:228`, `code/run_pytorch.py:337`), and a switch that disables spike recording for timing runs (`code/benchmark.py:33-39`).
 

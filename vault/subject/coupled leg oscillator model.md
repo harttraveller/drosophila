@@ -2,7 +2,7 @@
 kind: subject
 type: model
 ---
-A model in [[DeAngelis 2019]]: each leg is a phase, the legs of one side are coupled from back to front, the two sides are held half a cycle apart, swing lasts a fixed time, and stance duration is the one thing varied. It is the authors' model of the fly's coordination, not a measurement of the fly.
+A model in [[DeAngelis 2019]]: each leg is a phase, the legs of one side are coupled from back to front, the two sides are held half a cycle apart, swing lasts a fixed time, and [[stance duration]] is the one thing varied. It is the authors' model of the fly's coordination, not a measurement of the fly.
 
 ## What the sources say
 

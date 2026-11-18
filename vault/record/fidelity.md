@@ -612,7 +612,7 @@ Costs are in [[benchmarks]].
 | oDN1, Hz | 13.5 | 0.8 ± 0.9 | 0 | 0 |
 | Forward command | 0.508 | 0.011 ± 0.011 | 0 | 0 |
 
-**Sugar on the legs** (Tastekin et al. 2026; Thoma et al. 2016): 4 of 6 met. The arms from the fourth on are the hypotheses of [[Q026 leg sugar goes nowhere|Q026]], each with the leg sugar cells driven at 150 events per second.
+**Sugar on the legs** (Tastekin et al. 2026; Thoma et al. 2016): 4 of 6 met. The arms from the fourth on are the hypotheses of [[Q026 leg sugar goes nowhere|Q026]], each with the [[leg sugar cells]] driven at 150 events per second.
 
 | Measure | Sugar | H1: unpredicted neurons excite | H1: monoamines excite | H2: 0.275 mV | H3: [[DNg103]] silenced | H2 and H3 | The published model |
 |---|---|---|---|---|---|---|---|
@@ -629,13 +629,13 @@ Costs are in [[benchmarks]].
 
 **Numb legs on sugar** (Thoma et al. 2016), in a world: 0 of 1 met.
 
-| Measure | Intact | Leg sugar cells silenced |
+| Measure | Intact | [[leg sugar cells\|Leg sugar cells]] silenced |
 |---|---|---|
 | Path in 10 s, mm | 199 ± 3 | 194 ± 10 |
 | BDN2, Hz | 55.4 ± 0.9 | 59.1 ± 1.2 |
 | Whole network, thousand spikes/s | 676 ± 4 | 642 ± 29 |
 
-- In a world the fly walks as far on sugar with its leg sugar cells as without them.
+- In a world the fly walks as far on sugar with its [[leg sugar cells]] as without them.
 - **In a world the brain fires 676 thousand spikes per second**, against 11.5 thousand for a walking brain alone. BDN2 fires at 55 Hz where the walking drive alone gives 24.
 
 **Escape without the Giant Fiber**, in a world: 3 of 3 met.
@@ -657,7 +657,7 @@ Costs are in [[benchmarks]].
 
 *Numb legs on sugar*, with three more arms. 6 seeds, 10 s in a world. 0 of 3 expectations met.
 
-| Measure | Intact | Leg sugar cells silenced | Plain floor | Faint eyes | Faint eyes, leg sugar cells silenced |
+| Measure | Intact | [[leg sugar cells\|Leg sugar cells]] silenced | Plain floor | Faint eyes | Faint eyes, [[leg sugar cells]] silenced |
 |---|---|---|---|---|---|
 | Path in 10 s, mm | 199 ± 3 | 194 ± 10 | 194 ± 10 | 183 ± 2 | 199 ± 4 |
 | BDN2, Hz | 55.4 ± 0.9 | 59.1 ± 1.2 | 59.1 ± 1.2 | 27.1 ± 1.0 | 34.9 ± 1.0 |
@@ -667,9 +667,9 @@ Costs are in [[benchmarks]].
 - "Faint eyes" is the harness with image motion (`flow_yaw`, `flow_pitch`) at a tenth of its gain. "Plain floor" is the same world with the sugar taken out.
 - **The eyes are what makes the brain busy in a world**: at a tenth of the gain the whole network falls from 676 to 114 thousand spikes per second, and the walking neurons to about the rate the drive alone gives.
 - **With faint eyes the sugar does slow the fly, a little**: 183 mm against 199 mm, and BDN2 at 27 against 35 Hz. The direction is the fly's; the size is far from it.
-- Silencing the leg sugar cells and taking the sugar away give the same walk, as they should.
+- Silencing the [[leg sugar cells]] and taking the sugar away give the same walk, as they should.
 
-*Which unpredicted neurons carry sugar from the legs.* `flybench screen crates/drosophila-core/screens/unpredicted-relays-of-leg-sugar.json`: from the `sugar` arm, each of 60 cell types with no transmitter prediction given its excitation back in turn; the types are those with the most neurons on paths of at most five connections of five contacts or more from the leg sugar cells to [[MN9]]. 2 seeds, 9 s.
+*Which unpredicted neurons carry sugar from the legs.* `flybench screen crates/drosophila-core/screens/unpredicted-relays-of-leg-sugar.json`: from the `sugar` arm, each of 60 cell types with no transmitter prediction given its excitation back in turn; the types are those with the most neurons on paths of at most five connections of five contacts or more from the [[leg sugar cells]] to [[MN9]]. 2 seeds, 9 s.
 
 - **No single type restores the path.** The most any gives [[MN9]] is 0.5 Hz ([[GNG141]], [[GNG157]]), against 64 Hz when all the unpredicted neurons excite. So the path needs several of these types at once, or types outside the 60.
 

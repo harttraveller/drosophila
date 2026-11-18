@@ -49,6 +49,11 @@ def main() -> None:
     mention_parser.add_argument("--judge", action="store_true", help="list the ones to be judged")
     mention_parser.add_argument("--accept", type=Path, help="link the listed ones a reader kept")
     mention_parser.add_argument(
+        "--dismiss",
+        action="store_true",
+        help="record the doubtful ones still listed as not mentions",
+    )
+    mention_parser.add_argument(
         "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
     )
     args = parser.parse_args()
@@ -93,7 +98,7 @@ def main() -> None:
         sys.exit(0 if len(found) == len(set(args.names)) else 1)
 
     if args.command == "mentions":
-        found = mentions.find(read)
+        found = mentions.find(read, root)
         sure = [m for m in found.mentions if m.sure]
         judged = [m for m in found.mentions if not m.sure]
         if args.judge:
@@ -109,6 +114,10 @@ def main() -> None:
                     kept[line] -= 1
                     chosen.append(mention)
             print(f"{len(chosen)} links written in {mentions.write(chosen)} notes")
+            return
+        if args.dismiss:
+            total = mentions.dismiss(judged, root)
+            print(f"{len(judged)} turned down; {total} on record in vault/{mentions.DISMISSED}")
             return
         if args.write:
             print(f"{len(sure)} links written in {mentions.write(sure)} notes")

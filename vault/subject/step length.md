@@ -9,7 +9,7 @@ How far a step carries. **Sources do not all define it**: [[Mendes 2013]] takes 
 
 *2026-11-17, from two sources.*
 
-- **They agree** that step length grows about in a straight line with walking speed ([[Mendes 2013#^c07]], [[DeAngelis 2019#^c09]]).
+- **They agree** that step length grows about in a straight line with [[walking speed]] ([[Mendes 2013#^c07]], [[DeAngelis 2019#^c09]]).
 - Only Mendes gives numbers: 747 µm at zero speed and 47.2 µm more for each mm/s, for the ground between two footprints of one leg ([[Mendes 2013#^c08]]). DeAngelis does not say what its step length is taken between ([[DeAngelis 2019#^c08]]), and its values are in a figure that was not looked at.
 - Steps are longer with the leg sense organs disabled ([[Mendes 2013#^c30]], [[Mendes 2013#^c32]]). In a turn the outside legs lengthen their steps and the inside middle and hind legs shorten theirs ([[DeAngelis 2019#^c66]]).
 
