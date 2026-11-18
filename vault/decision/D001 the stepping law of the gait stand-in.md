@@ -8,7 +8,6 @@ subjects:
   - "[[step-period]]"
   - "[[interleg-coordination]]"
 ---
-# D001: The stepping law of the gait stand-in
 
 How the reduced body steps its legs. The legs are a stand-in ([[deviations#7. The reduced body: stand-ins and supplied behaviours|deviations, section 7]]; [[limitations#^G1|limitation G1]]): the brain's command is read as a speed, and the steps follow from the speed by four numbers.
 
