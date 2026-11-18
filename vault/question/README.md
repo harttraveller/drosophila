@@ -9,7 +9,7 @@ One file per open research question, so that everything known about a question i
 ## Rules
 
 - **A question lives here and nowhere else.** Other documents refer to it by number ("see Q007") and do not restate it.
-- **One screen.** A ticket says what is asked, why it matters, what is known with citations, what was tried with dates, the next step, and the places to update when it is answered. Long evidence stays in `meta/agent/docs/fidelity.md` or its own page and is linked.
+- **One screen.** A ticket says what is asked, why it matters, what is known with citations, what was tried with dates, the next step, and the places to update when it is answered. Long evidence stays in `vault/record/fidelity.md` or its own page and is linked.
 - **"When answered, update" is filled in when the question is opened**, while it is clear where the claim appears. It is the list the research directive (`meta/agent/directives/research.md`) asks for.
 - **Opening one:** take the next number, copy the layout below, add a line to the table.
 - **Working on one:** add a dated line under "Tried" for each attempt, including the ones that found nothing.

@@ -283,7 +283,7 @@ class Model:
     def shiu(cls) -> Model:
         """Shiu et al. 2024, applied literally: GABA and glutamate inhibit and every
         other neuron excites, histamine included. On MaleCNS this model does not
-        come back to rest after an input (`meta/agent/docs/fidelity.md`)."""
+        come back to rest after an input (`vault/record/fidelity.md`)."""
         return cls(signs=Signs(histamine=+1))
 
     @classmethod

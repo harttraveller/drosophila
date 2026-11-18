@@ -19,7 +19,7 @@ use crate::kernel::hash::StateHasher;
 ///
 /// - `leg_contact` floods the brain as the literature harness encodes it: six
 ///   legs on the ground give half a million spikes a second
-///   (`meta/agent/docs/findings.md`, entry 12; open question Q002). It stays
+///   (`vault/record/findings.md`, entry 12; open question Q002). It stays
 ///   off until that is settled.
 /// - `ommatidium` is the light on single ommatidia, for the photoreceptors. The
 ///   eye reaches the brain in two ways, by measured features and by this, and

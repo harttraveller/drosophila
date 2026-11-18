@@ -419,7 +419,7 @@ Work:
   - Do 32-bit and 64-bit state agree in population statistics over 10 s?
 - A Shiu-compatible entry point (`run_exp`), so the upstream validation runs on our kernel unchanged.
 
-Done when: the FlyWire numbers fall inside Shiu's reported spread, and `meta/agent/docs/fidelity.md` records each answer and the default model preset chosen from them.
+Done when: the FlyWire numbers fall inside Shiu's reported spread, and `vault/record/fidelity.md` records each answer and the default model preset chosen from them.
 
 If the network runs away at rest on MaleCNS: pick a fix, declare it as an addition with an off switch, and record what it changes. Do not start phase 4 on an unstable resting state.
 
@@ -872,7 +872,7 @@ There is no "done when". A first milestone: five environments, six things to dro
 - **A test threshold is never loosened to make it pass.** A failing fidelity test changes the code or is recorded in `fidelity.md` as a known difference with its size.
 - **Every benchmark figure carries the result hash of the run it timed**, the hardware, the dataset and the condition. One project retracted a 213-fold speed claim that came from extrapolating a short run.
 - **Seeds**: every statistical test fixes its seeds, uses at least 12 for a comparison, and reports the spread.
-- **Two living records** hold results: `meta/agent/docs/fidelity.md` and `meta/agent/docs/benchmarks.md`. No other write-ups unless you ask.
+- **Two living records** hold results: `vault/record/fidelity.md` and `meta/agent/docs/benchmarks.md`. No other write-ups unless you ask.
 - **Each phase** starts by checking `meta/agent/directives/`, ends with a worklog entry and an update to the status column here, and stops at its "done when" for you to look before the next begins.
 - **Readability**: your roadmap has you reimplementing this to learn it. The dense kernel and the oracle are kept short and plain for that reason, and speed work goes in the lazy kernel beside them.
 

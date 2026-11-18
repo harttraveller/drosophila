@@ -10,7 +10,7 @@
 //!   object, per eye. These go to the cells that carry such features. The eye
 //!   of the fly computes them with its own neurons; here they are computed from
 //!   the geometry of the scene, which is a departure from the fly
-//!   (`meta/agent/docs/deviations.md`, section 4).
+//!   (`vault/record/deviations.md`, section 4).
 //!
 //! Angles are radians. In the head's frame x is forwards, y is to the left and
 //! z is up. Azimuth is measured from straight ahead, positive to the left;

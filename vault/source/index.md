@@ -13,7 +13,7 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 - A dataset or a repository: as it comes. If it is very large, say so and it can be narrowed to the files that are needed. One that belongs to an article is inside that article's entry, under "Also fetch", and goes in the article's folder (`data/` or `repo/`), as in `zhao-2025`.
 - **A, B, C**: A answers an open question of the project or supplies a measurement it has none of. B is for the experiment library, or widens an A. C is background. Fetch the A's first; "Start here" below is the part of them that the next work waits on. Those are listed there in full and not again in their section; the section says which they are.
 - "open" means the search saw a free full text (the PubMed Central number or the server is given). "unknown" means it did not see one, which is not the same as paywalled.
-- "For:" gives the project's question tickets (Q023) and the entries of `meta/agent/docs/limitations.md` (E3) that the source bears on.
+- "For:" gives the project's question tickets (Q023) and the entries of `vault/record/limitations.md` (E3) that the source bears on.
 
 **Section 2** (whole-brain models, the resting brain, and how such models are validated) was searched in a separate session on the same brief and added later the same day. Its list as that session wrote it is `whole-brain.md` beside this page.
 

@@ -8,7 +8,7 @@ A simulation of the adult *Drosophila melanogaster* nervous system: the MaleCNS 
 
 The aim: a simulated fly as near to indistinguishable from a real one as present research allows, so that connectomics research can be done on it and what is learned about a neuron in the simulation carries over to the animal. So the project wants, for every part of the fly: what the real thing does, measured, with numbers; which neurons do it; and data to compare against.
 
-Where the simulated fly is known not to be the fly is listed in `meta/agent/docs/limitations.md` (read the sections named in your task). Open questions are tickets in `vault/question/` (read the ones named in your task: each has a "Next step" that says what literature it needs). What the project has already cited, and how far each was read, is `meta/agent/docs/references.md`: read it, so that you do not spend entries on these (it is fine to list one again only to add a dataset or code link).
+Where the simulated fly is known not to be the fly is listed in `vault/record/limitations.md` (read the sections named in your task). Open questions are tickets in `vault/question/` (read the ones named in your task: each has a "Next step" that says what literature it needs). What the project has already cited, and how far each was read, is `meta/agent/docs/references.md`: read it, so that you do not spend entries on these (it is fine to list one again only to add a dataset or code link).
 
 Read-only for the repository: do not change any file in it. Do not read or run anything under `.local/reference/`.
 

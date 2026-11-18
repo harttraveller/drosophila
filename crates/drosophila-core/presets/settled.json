@@ -1,6 +1,6 @@
 {
   "name": "settled",
-  "about": "The published model with the fewest changes found under which MaleCNS responds to sugar and to a looming object and falls silent again when the input ends. Stated as changes to the published graph: histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; neurons with no usable transmitter prediction have no effect; two cell types are made inhibitory; and a contact weighs 0.2 mV. The evidence for each is in meta/agent/docs/fidelity.md, section 11.",
+  "about": "The published model with the fewest changes found under which MaleCNS responds to sugar and to a looming object and falls silent again when the input ends. Stated as changes to the published graph: histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; neurons with no usable transmitter prediction have no effect; two cell types are made inhibitory; and a contact weighs 0.2 mV. The evidence for each is in vault/record/fidelity.md, section 11.",
   "model": {"weight": 0.2},
   "signs": [
     {"where": {"transmitter": ["histamine"]}, "sign": -1},

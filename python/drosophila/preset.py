@@ -2,7 +2,7 @@
 
 The published model of Shiu et al. was fitted to the FlyWire brain. On MaleCNS,
 which adds the nerve cord and transmitter classes their data did not have, it does
-not come back to rest after an input (`meta/agent/docs/fidelity.md`). A preset is
+not come back to rest after an input (`vault/record/fidelity.md`). A preset is
 the published model plus a list of additions, each of which says what it changes,
 what goes wrong without it and where that was measured, and each of which can be
 left out on its own.
@@ -87,7 +87,7 @@ class Preset:
         return replace(self, name=self.name + suffix, additions=kept)
 
 
-_FIDELITY = "meta/agent/docs/fidelity.md"
+_FIDELITY = "vault/record/fidelity.md"
 
 SHIU = Preset(
     name="shiu",
