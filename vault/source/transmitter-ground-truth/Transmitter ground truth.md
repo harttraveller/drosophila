@@ -6,7 +6,7 @@ This source is a repository; there is no paper of its own. Its `CITATIONS.md` an
 
 ### Repo
 
-- Link: https://github.com/flyconnectome/drosophila_neurotransmitters (the address Berg 2026 gives, `funkelab/drosophila_neurotransmitters`, redirects here)
+- Link: https://github.com/flyconnectome/drosophila_neurotransmitters (the address [[Berg 2026]] gives, `funkelab/drosophila_neurotransmitters`, redirects here)
 - Commit: a9417412c8a70fcc9f80a65ca5bc6064eba07be3 (2026-06-23)
 - Directory: repo/drosophila_neurotransmitters/ (119 MB)
 - Licence: CC BY 4.0 (the repository's `LICENSE`).

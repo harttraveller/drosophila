@@ -30,7 +30,7 @@ Three corrections to the brief:
 | flybody | Wingbeat-resolved. Articulated MuJoCo body, 3 joints per wing, MuJoCo ellipsoid fluid model on each wing | 6 wing torques (residuals) + 1 wingbeat-frequency scalar + head 3 + abdomen 2, from a trained RL policy | No brain. Policy trained to imitate real flight trajectories |
 | Lulzx--fly-brain | Stroke-averaged force on a full articulated flybody body in MuJoCo | One scalar `turn` from the brain; everything else from an engineered velocity/height/attitude controller | Flight start, duration, speed, altitude, landing all engineered; only yaw steering is read from descending neurons |
 | flyverse-core | Point mass with first-order drag, kinematic attitude | `power` (Hz), `steer_L`, `steer_R` (Hz) from motor-neuron rates; `gf` for take-off | Motor rates from the connectome; all gains hand-set |
-| closed-loop-fly | Planar cartoon: yaw, forward speed, sideslip; altitude fixed | left and right wing amplitude 0 to 1 | Turn read from DNa02 (labelled deviation); thrust constant |
+| closed-loop-fly | Planar cartoon: yaw, forward speed, sideslip; altitude fixed | left and right wing amplitude 0 to 1 | Turn read from [[DNa02]] (labelled deviation); thrust constant |
 | erojasoficial-byte--fly-brain | External force on the FlyGym thorax, orientation locked | Giant Fiber for take-off, P9 for thrust | Engineered; orientation torques "cause spinning" so attitude is frozen |
 | fly-brain-minecraft, neurocraft, gnat, desktop-fly | Scripted hover or smoothstep path | mode switch | Engineered animation |
 | fly-brain-drone | MuJoCo quadrotor, not a fly | yaw rate; forward on/off | "FORWARD/UP are NOT grounded in any verified pathway" (`src/control/motor_decoder.py:16-20`, via `meta/agent/docs/reference-review/G-games-small.md:46`) |
@@ -65,13 +65,13 @@ All from `src/sim/flight.js`, which I read in full [S].
 - **Phases** (`:159-162`): climb 250 ms, cruise for a lognormal time (median 1.5 s, log-sd 0.6), land (sink up to 4 cm/s, forward 2 cm/s tapering), touchdown 80 ms of weight transfer, then end.
 - **Guards**: speed capped at 40 cm/s and angular speed at 3000 rad/s every step (`:156-157`).
 - **Determinism hazard**: the constructor defaults to `rand = Math.random` (`:41`) [S].
-- **Take-off triggers** (`src/sim/motor.js:19`, `:30`) [S]: escape = `DNp01`, at least 4 spikes in 50 ms; loom take-off = `DNp02` + `DNp04` above 70 Hz and above 3 times a 3 s slow baseline; voluntary take-off from the engineered bout scheduler. Jump program: 30 ms crouch then 20 ms push with the middle legs [S*] (`src/sim/scaffold/plugins/escapeJump.js:13,40-55`).
+- **Take-off triggers** (`src/sim/motor.js:19`, `:30`) [S]: escape = [[DNp01]], at least 4 spikes in 50 ms; loom take-off = [[DNp02]] + [[DNp04]] above 70 Hz and above 3 times a 3 s slow baseline; voluntary take-off from the engineered bout scheduler. Jump program: 30 ms crouch then 20 ms push with the middle legs [S*] (`src/sim/scaffold/plugins/escapeJump.js:13,40-55`).
 
 **What failed here** (`docs/24-flight.md`) [P, read by me]:
 
 - Resolving the stroke inside each physics step "produced violent tumbling"; a degree/radian bug and a reversed drag sign were also present (`:117-123`).
 - **Wing motor neurons carry nothing useful.** Power pool 101.7 Hz on the ground, 107.3 Hz in flight; left-right asymmetry against commanded turn `|r| <= 0.14` in every pool (`:62-76`).
-- A search over all 480 descending types found DNa08 and DNg02_a as the best wing-biased commands, but in the embodied model those 27 cells fire 2.35 Hz on the ground and 1.98 Hz in flight; 90.4% of drive onto the power pool is nerve-cord interneurons (IN19B043, IN19B067, IN19B040) (`:94-106`).
+- A search over all 480 descending types found [[DNa08]] and DNg02_a as the best wing-biased commands, but in the embodied model those 27 cells fire 2.35 Hz on the ground and 1.98 Hz in flight; 90.4% of drive onto the power pool is nerve-cord interneurons (IN19B043, IN19B067, IN19B040) (`:94-106`).
 
 ### 1.4 flyverse-core (the cheapest model that still reads motor neurons)
 
@@ -81,7 +81,7 @@ All from `src/sim/flight.js`, which I read in full [S].
 - In the air: `a_xy = k_thrust * power * forward - 2.5 * v`, `a_z = k_lift * (power - 20) - 3.0 - 2.5 * v_z`, with `k_thrust = 0.8/60` and `k_lift = 1.5/40`. Gravity is deliberately 3 m/s^2 "reduced: a fly's terminal velocity is low".
 - Yaw rate `= -k_yaw * (steer_R - steer_L)`, 600 deg/s per 30 Hz, cap 900 deg/s, lag 40 ms. Roll `= -0.12 * yaw_rate + k_roll * (steer_L - steer_R)` clipped at 60 degrees; pitch follows half the flight-path angle; both settle with 120 ms.
 - Landing: on the first surface the path crosses; 20% of momentum kept on a flat plane.
-- Neuron selectors (`flyverse/motor.py:84-85`, `:116-125`) [S]: power = types matching `^(DLMn|DVMn)`; steering = `superclass vnc_motor`, `subclass wm`, type matching `^(b[123]|i[12]|iii[13]|hg[1-4]|ps[12]|tp[12]|tpn) MN$`, split by side; Giant Fiber = `DNp01`; jump muscle = `TTMn`; haltere motor = `subclass hm` (16 cells).
+- Neuron selectors (`flyverse/motor.py:84-85`, `:116-125`) [S]: power = types matching `^(DLMn|DVMn)`; steering = `superclass vnc_motor`, `subclass wm`, type matching `^(b[123]|i[12]|iii[13]|hg[1-4]|ps[12]|tp[12]|tpn) MN$`, split by side; Giant Fiber = [[DNp01]]; jump muscle = [[TTMn]]; haltere motor = `subclass hm` (16 cells).
 
 ### 1.5 closed-loop-fly
 
@@ -97,7 +97,7 @@ All from `src/sim/flight.js`, which I read in full [S].
 | Sensor | What exists | Verdict |
 |---|---|---|
 | Halteres | `closed-loop-fly`: yaw rate to 205 afferents, runaway spin. `Lulzx`: `10 * abs(omega)` above 2 rad/s [S*]. `flyverse`: haltere channel proportional to haltere motor rate, Coriolis term "a stop-gap" [S*] | No working haltere loop in any repository |
-| Optic flow | HS cells to DNa02 is the one pathway shown to steer (`meta/agent/docs/reference-review.md:205`) | Usable for yaw only |
+| Optic flow | HS cells to [[DNa02]] is the one pathway shown to steer (`meta/agent/docs/reference-review.md:205`) | Usable for yaw only |
 | Antennae / wind | `Lulzx`: `20 * abs(wind - v)` [S*]; `flyverse`: signed deflection per antenna [S*] | Body-side signal is easy; brain-side effect unproven |
 | Ocelli | No sensor model anywhere. `flyverse-core/docs/audits/receptor_sources_central.md:555`: "ocellar photoreceptors are not in the MaleCNS node set" [S] | Cannot be connected |
 
@@ -126,9 +126,9 @@ Per-muscle driving of an articulated body from leg motor neurons failed where tr
 `flyverse/body.py:224-300`, read by me [S]:
 
 - Tripod: L1, R2, L3 at phase 0; R1, L2, R3 at phase 0.5.
-- Stance duration `tau_st = 0.9328 s * (v / 1 mm/s)^-1.025` (cited to DeAngelis 2019 Fig 1E, R^2 0.59).
-- Swing duration constant 30 ms (cited to Mendes 2013; bracket 30 to 50 ms).
-- *Note, 2026-11-17: the two lines above were set against the articles (`vault/decision/D001 the stepping law of the gait stand-in.md`). The stance law is DeAngelis 2019's, for females at 34 °C. The 30 ms swing is not in Mendes 2013, whose fit is 36 ms less 0.13 ms for each mm/s.*
+- Stance duration `tau_st = 0.9328 s * (v / 1 mm/s)^-1.025` (cited to [[DeAngelis 2019]] Fig 1E, R^2 0.59).
+- Swing duration constant 30 ms (cited to [[Mendes 2013]]; bracket 30 to 50 ms).
+- *Note, 2026-11-17: the two lines above were set against the articles ([[D001 the stepping law of the gait stand-in|vault/decision/D001 the stepping law of the gait stand-in.md]]). The stance law is [[DeAngelis 2019]]'s, for females at 34 °C. The 30 ms swing is not in [[Mendes 2013]], whose fit is 36 ms less 0.13 ms for each mm/s.*
 - Step frequency `f = 1 / (tau_st + tau_sw)`; stance fraction floored at 0.5; standing below 0.5 mm/s.
 - Stance path `v * tau_st` is about 0.93 mm at every speed.
 - Turning: per-leg ground speed `v_i = v +/- yaw_rate * half_width`, `half_width = 1.0 mm`, flagged "APPROXIMATE, not measured".
@@ -177,8 +177,8 @@ Check [I]: at 17.5 mm/s the law gives stance about 50 ms and a step frequency of
 
 **Column data for retinotopic mapping to MaleCNS:**
 
-- `2025malecns/supplemental_data/optic-column-type-assignments-v1.0.xlsx` has sheets "Right OL" and "Left OL" [S]. I counted 892 right and 880 left column rows, named `ME_R_col_HH_HH` and `ME_L_col_HH_HH`, with columns `column, L1, R7, R7_type, R8, R8_type, aMe12_branch, Tm5a_branch, column_type, Notes` and types pale, yellow, edge, DRA, unclear [S]. This is the only both-eyes column table in the references. It has no viewing directions and nothing for T4/T5, LC4 or LPLC2 [I].
-- `male-drosophila-visual-system-connectome-code/results/eyemap/ME_pindata.csv`: 892 right-eye medulla columns as 3D pins in tissue space, hex1 1..36, hex2 1..39; `results/exchange/ME_assigned_columns.csv`: 13,267 rows assigning 15 cell types (L1, L2, L3, L5, C2, C3, Mi1, Mi4, Mi9, T1, Tm1, Tm2, Tm4, Tm9, Tm20) to columns; `params/Pale-Yellow_column-assignment.xlsx` [S*]. Right side only. No hex-to-angle function, no lens or micro-CT eye data [S*].
+- `2025malecns/supplemental_data/optic-column-type-assignments-v1.0.xlsx` has sheets "Right OL" and "Left OL" [S]. I counted 892 right and 880 left column rows, named `ME_R_col_HH_HH` and `ME_L_col_HH_HH`, with columns `column, L1, R7, R7_type, R8, R8_type, aMe12_branch, Tm5a_branch, column_type, Notes` and types pale, yellow, edge, DRA, unclear [S]. This is the only both-eyes column table in the references. It has no viewing directions and nothing for T4/T5, [[LC4]] or [[LPLC2]] [I].
+- `male-drosophila-visual-system-connectome-code/results/eyemap/ME_pindata.csv`: 892 right-eye medulla columns as 3D pins in tissue space, hex1 1..36, hex2 1..39; `results/exchange/ME_assigned_columns.csv`: 13,267 rows assigning 15 cell types (L1, L2, L3, L5, C2, C3, [[Mi1]], Mi4, Mi9, T1, Tm1, Tm2, Tm4, Tm9, Tm20) to columns; `params/Pale-Yellow_column-assignment.xlsx` [S*]. Right side only. No hex-to-angle function, no lens or micro-CT eye data [S*].
 - neuPrint annotation columns `assignedOlHex1`, `assignedOlHex2` cover both sides for about 12 to 15 medulla types (`meta/agent/docs/reference-review.md:257`).
 - Engineered direction rules in use: flyverse `X = h1 - h2/2`, `Y = h2 * sqrt(3)/2`, 4.6 degrees per column, azimuth `+/-(55 - ap)` [S*] (`flyverse/retina.py:141-160`); closed-loop-fly `src/eye/columns.json` with az/el "calibrated from the wiring (T4 Mi9 to Mi4 offsets)" [P]; Lulzx sphere fit to lamina entry points [S*] (`scripts/prep_bodymap.py:103-152`).
 - Columns for non-columnar cells: flyverse gives each photoreceptor the column of its strongest hexed partner [S*] (`flyverse/connectome.py:709-742`); Jhongdlp derives T4/T5 columns by averaging synaptic neighbours over 4 rounds [S*] (`fly/ojo.py:108-141`).
@@ -189,7 +189,7 @@ Check [I]: at 17.5 mm/s the law gives stance about 50 ms and a step frequency of
 |---|---|---|
 | Loom, geometric | angular size `theta = 2 atan(r/d)`; expansion by finite difference | minecraft `WorldSenses.java:233-245` [S*] |
 | Loom rate | `d theta/dt = 2 r v / d^2` summed over approaching objects | Jhongdlp `engine/src/vision.rs:13-61` [S*] |
-| Loom to LPLC2 | `100 Hz * min(1, theta/0.8) * min(1, (d theta/dt)/0.08)` | xhoxe2 `src/finger.ts:94-100` [S*] |
+| Loom to [[LPLC2]] | `100 Hz * min(1, theta/0.8) * min(1, (d theta/dt)/0.08)` | xhoxe2 `src/finger.ts:94-100` [S*] |
 | Loom, temporal contrast | drive only on the rise above a leaky mean: `m = 7/8 m + 1/8 raw` | neurocraft [P] |
 | Optic flow | T4/T5 population differences from a fitted network (flyvis) | fly-brain-drone (`meta/.../G-games-small.md:32`) |
 | Target bearing | angle and area of a coloured blob | webgpu-fly `src/room.ts:223-258` [S*] |
@@ -236,21 +236,21 @@ Two rate-bridging rules exist: hold last sample, or average over the tick. flybo
 
 | Actuator | Interface | Neurons read | Source |
 |---|---|---|---|
-| Walk forward | scalar; mm/s after gain | DNg100, DNg97, DNp09 (weight 1) plus down-weighted others | Lulzx `src/sim/motor.js:14` [S] |
-| Turn | scalar, left minus right | DNa02 1.0, DNa01 0.6, DNp09 0.5 | `motor.js:16` [S] |
+| Walk forward | scalar; mm/s after gain | [[DNg100]], [[DNg97]], [[DNp09]] (weight 1) plus down-weighted others | Lulzx `src/sim/motor.js:14` [S] |
+| Turn | scalar, left minus right | [[DNa02]] 1.0, [[DNa01]] 0.6, [[DNp09]] 0.5 | `motor.js:16` [S] |
 | Backward | scalar | MDN | `motor.js:15` [S] |
-| Halt | mode | DNg60, AN19A018 | function table (`meta/agent/docs/reference-review.md:390`) |
-| Escape jump | event; "4 spikes in 50 ms" or 33 Hz smoothed | DNp01 | `motor.js:18,30`; flyverse `body.py:469` [S] |
-| Loom take-off | event | DNp02, DNp04 | `motor.js:19` [S] |
+| Halt | mode | DNg60, [[AN19A018]] | function table (`meta/agent/docs/reference-review.md:390`) |
+| Escape jump | event; "4 spikes in 50 ms" or 33 Hz smoothed | [[DNp01]] | `motor.js:18,30`; flyverse `body.py:469` [S] |
+| Loom take-off | event | [[DNp02]], [[DNp04]] | `motor.js:19` [S] |
 | Landing | (no project reads it) | DNp07, DNp10 | function table |
 | Flight power | scalar Hz | DLMn, DVMn | flyverse `motor.py:85` [S] |
-| Flight steering | left/right Hz | b1-b3, i1-i2, iii1/iii3, hg1-4, ps, tp MNs; or DNg02, DNa08 | flyverse `motor.py:84`; Lulzx `motor.js:28` [S] |
+| Flight steering | left/right Hz | b1-b3, i1-i2, iii1/iii3, hg1-4, ps, tp MNs; or DNg02, [[DNa08]] | flyverse `motor.py:84`; Lulzx `motor.js:28` [S] |
 | Wingbeat frequency | [-1, 1], plus or minus 5% of 218 Hz | none (policy) | flybody [S] |
-| Proboscis | 0..1 extension | MN9; or MN9 rostrum, MN11D/V + MN12D haustellum, MN6-8 labella, MN1-5 retraction | xhoxe2 `src/embodiment.ts:120-128` [S*]; Lulzx `docs/09-bodymap.md:21-24` [S] |
+| Proboscis | 0..1 extension | [[MN9]]; or [[MN9]] rostrum, [[MN11D]]/V + MN12D haustellum, MN6-8 labella, MN1-5 retraction | xhoxe2 `src/embodiment.ts:120-128` [S*]; Lulzx `docs/09-bodymap.md:21-24` [S] |
 | Ingestion (pump) | 0..1 | pharyngeal pump MNs "grouped separately" | Lulzx `docs/09-bodymap.md:26`; `fly.js:236-246` [S*] |
 | Grooming | scalar plus target | DNg07, DNg08, DNg12 (Lulzx); DNg62, DNge078, DNg12_a-h, DNg11 (function table) | `motor.js:17` [S] |
-| Courtship song | wing extension side, pulse or sine | pIP10; pMP2 | `motor.js:20`; `src/sim/song.js:17-26` [S*] |
-| Courtship pursuit | scalar | DNp13 | `motor.js:21` [S] |
+| Courtship song | wing extension side, pulse or sine | [[pIP10]]; [[pMP2]] | `motor.js:20`; `src/sim/song.js:17-26` [S*] |
+| Courtship pursuit | scalar | [[DNp13]] | `motor.js:21` [S] |
 | Rejection kick (female) | 45 ms hind-leg program | | Lulzx `motor.js:184-191` [S*] |
 | Per-leg muscles | 6 x 6 activations in [0, 1] | leg MN pools by muscle name | desktop-fly `Locomotor.swift:202-213` [S] |
 | Per-joint muscles | 7 to 8 joints per leg | 439 MNs in 170 muscle groups | Lulzx `docs/09-bodymap.md:6-24` [S] |
@@ -328,19 +328,19 @@ All are [P]: quoted by a repository with a citation; I did not check the papers.
 | Unsteady share of lift | 30 to 40% | Dickinson 1999 | `flight.js:33-34` [S] |
 | Jump speed | 0.5 to 1 m/s | none given | `flyverse/body.py:449` [S] |
 | Escape jump duration | about 30 ms | Cande 2018 | `fly-brain-minecraft/docs/research/dn-behavior.md:380` [S] |
-| Walking speed | -1.3 to 30.4 mm/s (2.5 to 97.5 percentile), peaks at 0 and about 17.5 mm/s | DeAngelis 2019 | `dn-behavior.md:376` [S] |
+| Walking speed | -1.3 to 30.4 mm/s (2.5 to 97.5 percentile), peaks at 0 and about 17.5 mm/s | [[DeAngelis 2019]] | `dn-behavior.md:376` [S] |
 | Walking, another data set | median 9.5 Hz stepping, 1.7 cm/s | FlySuite recordings | `Lulzx .../docs/13-gait.md:24` [S] |
 | Rotational velocity range | plus or minus 800 deg/s | Rayshubskiy | `dn-behavior.md:377` [S] |
 | Descending neuron to behaviour lag | 150 ms | Yang 2024; Rayshubskiy | `dn-behavior.md:378` [S] |
 | Walking saccade | mean 15 degrees, 40 to 120 ms (median 90), detection threshold 200 deg/s | Geurten 2014 | `desktop-fly/FlyModel.swift:30-41` [S] |
-| Swing duration | about 30 to 35 ms, constant with speed | Mendes 2013 | `FlyModel.swift:43-46`; `flyverse/body.py:238-242` [S] |
-| Stance duration law | `932.8 ms * (v / 1 mm/s)^-1.025` | DeAngelis 2019 | `flyverse/body.py:237` [S] |
+| Swing duration | about 30 to 35 ms, constant with speed | [[Mendes 2013]] | `FlyModel.swift:43-46`; `flyverse/body.py:238-242` [S] |
+| Stance duration law | `932.8 ms * (v / 1 mm/s)^-1.025` | [[DeAngelis 2019]] | `flyverse/body.py:237` [S] |
 | Song | pulse interval about 35 ms; sine 150 to 160 Hz | von Philipsborn 2011; Arthur 2013 | `dn-behavior.md:381-382` [S] |
 | ORN rates | spontaneous 8 to 20 Hz; up to about 250 Hz | Hallem and Carlson | `flyverse/olfaction.py:41-42` [S] |
 | Inter-ommatidial angle | 4.6 degrees; "4.5 to 5" | none given | `flyverse/retina.py:16`; `Jhongdlp .../fly/ojo.py:31` [S*] |
 | Acceptance angle | 4.5 degrees | none given | `flyverse/retina.py:55` [S*] |
 | Medulla columns | 892 right, 880 left (my row count) | MaleCNS supplement | section 3.1 [S] |
-| Pale fraction | 0.28 | Nern 2025 code | `male-drosophila-visual-system-connectome-code/src/pale_yellow/plot_pale_yellow.py:59-66` [S*] |
+| Pale fraction | 0.28 | [[Nern 2025]] code | `male-drosophila-visual-system-connectome-code/src/pale_yellow/plot_pale_yellow.py:59-66` [S*] |
 
 Not found with a citation anywhere: flicker fusion frequency, binocular overlap, male/female ommatidia counts, olfactory detection range, starvation time, meal size.
 
@@ -435,19 +435,19 @@ If a physically derived `F_hover` is wanted, the blade-element formulas in secti
 
 | Channel | Range | Meaning | Candidate neurons (from sources above) |
 |---|---|---|---|
-| `walk_forward` | -1..1 | fraction of 30 mm/s | DNg100, DNg97, DNp09; MDN for negative |
-| `walk_turn` | -1..1 | fraction of max yaw rate | DNa02, DNa01, DNg13 |
-| `walk_halt` | 0..1 | brake | DNg60, AN19A018 |
-| `jump` | event | escape launch | DNp01 |
-| `takeoff` | event | voluntary or loom take-off | DNp02, DNp04 |
+| `walk_forward` | -1..1 | fraction of 30 mm/s | [[DNg100]], [[DNg97]], [[DNp09]]; MDN for negative |
+| `walk_turn` | -1..1 | fraction of max yaw rate | [[DNa02]], [[DNa01]], [[DNg13]] |
+| `walk_halt` | 0..1 | brake | DNg60, [[AN19A018]] |
+| `jump` | event | escape launch | [[DNp01]] |
+| `takeoff` | event | voluntary or loom take-off | [[DNp02]], [[DNp04]] |
 | `land` | event | begin descent | DNp07, DNp10 |
-| `wing_amplitude_l`, `wing_amplitude_r` | 0..1.8 | stroke amplitude, 1 = hover | DNg02 types, DNa08; or steering MNs |
+| `wing_amplitude_l`, `wing_amplitude_r` | 0..1.8 | stroke amplitude, 1 = hover | DNg02 types, [[DNa08]]; or steering MNs |
 | `wing_frequency` | -1..1 | plus or minus 5% of 218 Hz | power MNs (DLMn, DVMn) |
 | `flight_pitch`, `flight_roll` | -1..1 | attitude targets | none established |
-| `proboscis_extend` | 0..1 | | MN9 (and MN11, MN12 groups) |
+| `proboscis_extend` | 0..1 | | [[MN9]] (and MN11, MN12 groups) |
 | `ingest` | 0..1 | pump rate | pharyngeal pump MNs |
 | `groom_antenna`, `groom_head`, `groom_front_legs`, `groom_abdomen`, `groom_wings` | 0..1 each | scripted program strength | DNg62, DNge078, DNg12 types, DNg11 |
-| `wing_extend_l`, `wing_extend_r` | 0..1 | courtship posture | pIP10, pMP2 |
+| `wing_extend_l`, `wing_extend_r` | 0..1 | courtship posture | [[pIP10]], [[pMP2]] |
 | `song_pulse`, `song_sine` | 0..1 | sound emitted | same |
 | `abdomen_bend` | -1..1 | | none mapped |
 | `head_yaw`, `head_pitch`, `head_roll` | -1..1 | gaze | none mapped (DNp20 noted for head roll/pitch) |

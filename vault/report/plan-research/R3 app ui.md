@@ -25,7 +25,7 @@ Paths are relative to `.local/reference/`.
 
 - `Jhongdlp--FlyBrain`'s Rust engine is a 2D arena game world, not the brain. The brain is offline Python (`fly/red.py:17-18`, `fly/cerebro.py:31`) and the browser only replays recordings [S]. Its value to us is the engine boundary and replay discipline.
 - `Connectome-OS` contains a README and screenshots only. It claims a Rust `ui_server` streaming Server-Sent Events to a Vite page (`README.md:139,234-235`) [P].
-- `neuroterrarium`'s telemetry sequence numbers and dropped counts are a design note, not code (`docs/FULL_SCALE_DESIGN.md:21`) [S✓]. `reference-review.md` section 4.4 reads as if they were implemented.
+- `neuroterrarium`'s telemetry sequence numbers and dropped counts are a design note, not code (`docs/FULL_SCALE_DESIGN.md:21`) [S✓]. [[reference review|reference-review.md]] section 4.4 reads as if they were implemented.
 - flybody's meshes are Apache-2.0 in the repository. I found no CC-BY wording anywhere in `flybody/` [S✓].
 
 ---
@@ -134,7 +134,7 @@ Pattern: three.js on WebGL is the renderer in 11 projects (10 browser pages and 
 | Raster | `doomfly` (128 fixed sampled cells), `neuroterrarium` (48 cells), `Connectome-OS` (screenshot) | `neuroterrarium`'s raster is "sampled at display snapshots", so it omits ticks (`src/App.tsx:70-93`) [S] |
 | Eye view | `Lulzx--fly-brain` (721 dots per eye), `closed-loop-fly` (879 + 892), `flyverse-core`, `doomfly`, `Jhongdlp--FlyBrain`, `fly-brain-minecraft` | all draw ommatidia as dots at their viewing direction |
 | Decoded outputs | all | text or bars |
-| Engineered-part switches | `Lulzx--fly-brain` (one checkbox per scaffold plugin, live, `arena.js:277-290`) [S]; `webgpu-fly` ("honest mode", 3 flags; its own `LIMITATIONS.md` lists 14 shortcuts) [S/P]; `closed-loop-fly` (`mute` by class) | |
+| Engineered-part switches | `Lulzx--fly-brain` (one checkbox per scaffold plugin, live, `arena.js:277-290`) [S]; `webgpu-fly` ("honest mode", 3 flags; its own [[limitations\|LIMITATIONS.md]] lists 14 shortcuts) [S/P]; `closed-loop-fly` (`mute` by class) | |
 | "Who is driving" tag | `fly-brain-minecraft` `[REFLEX]` and `[NO BRAIN]` (`docs/notes/neuroscope-hud.md:43-44`) [P✓]; `doomfly` neuron-to-button labels | |
 | Click to stimulate | `gnat`, `desktop-fly` (about 60 nearest neurons for 400 ms, region label), `webgpu-fly` (single neuron) | |
 | Pathway or route view | `neuroterrarium` (routes light only for real source spikes), `neurocraft-fly-public` (128-neuron 2D layout), `price-of-thought` (neuropil shell + 37k wires) | none at whole-brain scale |

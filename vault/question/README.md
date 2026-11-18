@@ -1,19 +1,19 @@
 # Open questions
 
-One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in `vault/plan/backlog.md` instead.
+One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in [[backlog]] instead.
 
-**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test (`vault/plan/backlog.md`, "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
+**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test ([[backlog]], "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
 
-**2026-11-17.** This folder was `meta/agent/questions/` and is now `vault/question/`. The folder of sources, `meta/research/review/`, is now `vault/source/`, and each source's `README.md` is now a note named as the source is cited (`vault/source/seki-2010/Seki 2010.md`). Every note's file is now named as a title, with spaces (`Q021 body constants.md`). Dated lines in the tickets keep the path they were written with.
+**2026-11-17.** This folder was `meta/agent/questions/` and is now `vault/question/`. The folder of sources, `meta/research/review/`, is now `vault/source/`, and each source's `README.md` is now a note named as the source is cited ([[Seki 2010]]). Every note's file is now named as a title, with spaces ([[Q021 body constants]]). Dated lines in the tickets keep the path they were written with.
 
 ## Rules
 
-- **A question lives here and nowhere else.** Other documents refer to it by number ("see Q007") and do not restate it.
-- **One screen.** A ticket says what is asked, why it matters, what is known with citations, what was tried with dates, the next step, and the places to update when it is answered. Long evidence stays in `vault/record/fidelity.md` or its own page and is linked.
-- **"When answered, update" is filled in when the question is opened**, while it is clear where the claim appears. It is the list the research directive (`vault/agent/research and claims.md`) asks for.
-- **Opening one:** take the next number, copy the layout below, add a line to the table. The file is named with the number and a few plain words (`Q021 body constants.md`); the question itself is the `title` in the front matter, and the note has no heading of the first level (`vault/README.md`, "Names, titles and front matter").
+- **A question lives here and nowhere else.** Other documents refer to it by number ("see [[Q007 antennal mechanosensory subtypes|Q007]]") and do not restate it.
+- **One screen.** A ticket says what is asked, why it matters, what is known with citations, what was tried with dates, the next step, and the places to update when it is answered. Long evidence stays in [[fidelity]] or its own page and is linked.
+- **"When answered, update" is filled in when the question is opened**, while it is clear where the claim appears. It is the list the research directive ([[research and claims]]) asks for.
+- **Opening one:** take the next number, copy the layout below, add a line to the table. The file is named with the number and a few plain words ([[Q021 body constants]]); the question itself is the `title` in the front matter, and the note has no heading of the first level (`vault/README.md`, "Names, titles and front matter").
 - **Working on one:** add a dated line under "Tried" for each attempt, including the ones that found nothing.
-- **Closing one:** write the answer in two or three lines at the top under a heading "Answer", with the date; move the results where they belong (measurements to `fidelity.md`, articles to `references.md`, corrections to every place under "When answered, update"); set `status: answered`; move the file to `answered/`; change its line in the table. A question that stops mattering is closed the same way with `status: dropped` and the reason.
+- **Closing one:** write the answer in two or three lines at the top under a heading "Answer", with the date; move the results where they belong (measurements to [[fidelity]], articles to [[references]], corrections to every place under "When answered, update"); set `status: answered`; move the file to `answered/`; change its line in the table. A question that stops mattering is closed the same way with `status: dropped` and the reason.
 - **Hypotheses carry who raised them** (`raised-by: user` or `agent`).
 
 To list the open ones: search this folder for `status: open`.
@@ -54,13 +54,13 @@ Two or three sentences that say what is not known.
 | [[Q009 image motion response\|Q009]] | How much of the response to image motion survives a weaker stimulus and a flight state? | open | experiment | agent |
 | [[Q010 touch turns the fly\|Q010]] | Does touch on a leg turn the fly towards it? | open | experiment | agent |
 | [[Q011 walking pathways coupled\|Q011]] | Are the two walking pathways coupled in the model, and what is dMS9 doing? | open | experiment | agent |
-| [[Q012 lln1 bc sign\|Q012]] | Is `lLN1_bc` excitatory or inhibitory in the fly? | open | literature | agent |
+| [[Q012 lln1 bc sign\|Q012]] | Is [[lLN1_bc]] excitatory or inhibitory in the fly? | open | literature | agent |
 | [[Q013 flight turn neurons\|Q013]] | Which neurons make a left turn in flight? | open | literature | agent |
 | [[Q014 cause of runaway\|Q014]] | What makes MaleCNS run away under the published model? | open | both | agent |
 | [[Q015 currents in step\|Q015]] | Do neurons held by one current overstate what they drive? | open | experiment | agent |
 | [[Q016 resting state\|Q016]] | What is a realistic resting state for the model? | open | both | user |
 | [[Q017 water does nothing\|Q017]] | Why does water on the proboscis do nothing? | open | experiment | agent |
-| [[Q018 giant fiber 130 hz\|Q018]] | Is 130 Hz the published Giant Fiber rate for the LC4 experiment on FlyWire? | open | literature | agent |
+| [[Q018 giant fiber 130 hz\|Q018]] | Is 130 Hz the published Giant Fiber rate for the [[LC4]] experiment on FlyWire? | open | literature | agent |
 | [[Q019 sapkal name correspondence\|Q019]] | Do the MaleCNS types match the neurons named in Sapkal et al. 2024? | open | literature | agent |
 | [[Q020 alarm and landing\|Q020]] | Is there a fading alarm that ends a flight? | open | both | user |
 | [[Q021 body constants\|Q021]] | Are the reduced body's physical constants right at their sources? | open | literature | agent |

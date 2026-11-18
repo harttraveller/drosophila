@@ -2,29 +2,29 @@
 
 ### 1. Optics and the map of the eye
 
-- [ ] **Zhao 2025.** Zhao A, Gruntman E, Nern A, Iyer N, Rogers EM, Koskela S, Siwanowicz I, Dreher M, Flynn MA, Laughland C, Ludwig H, Thomson A, Moran C, Gezahegn B, Bock DD, Reiser MB. Eye structure shapes neuron function in Drosophila motion vision. *Nature* 646(8083):135-142, 2025.
+- [ ] **[[Zhao 2025]].** Zhao A, Gruntman E, Nern A, Iyer N, Rogers EM, Koskela S, Siwanowicz I, Dreher M, Flynn MA, Laughland C, Ludwig H, Thomson A, Moran C, Gezahegn B, Bock DD, Reiser MB. Eye structure shapes neuron function in Drosophila motion vision. *Nature* 646(8083):135-142, 2025.
   - link: https://doi.org/10.1038/s41586-025-09276-5
   - kind: article
   - access: open (PMC12488493)
-  - wanted for: The abstract says whole-head micro-CT scans were used "to map the viewing directions of all compound eye facets", finding a non-uniform sampling of visual space, and that this was tied to T4 neurons reconstructed in the full adult fly brain EM volume. This is the published map from eye facet (and so medulla column) to direction in visual space that Q023's first next step asks for; it may also settle which end of the horizontal hex axis is the front, the interommatidial angle across the eye and the binocular overlap. How it was read: PubMed abstract, and the PubMed Central text through a summarising fetch: the binocular overlap is given as less than 20 degrees and the posterior blind spot as about 50 degrees, the interommatidial angle is smallest at the front near the equator, the micro-CT flies were female, and ommatidia were matched one to one to medulla columns, defined as Mi1 arbours in layer M10, from the centre outwards using the equator. Bears on: Q023, A7, E1, model.
+  - wanted for: The abstract says whole-head micro-CT scans were used "to map the viewing directions of all compound eye facets", finding a non-uniform sampling of visual space, and that this was tied to T4 neurons reconstructed in the full adult fly brain EM volume. This is the published map from eye facet (and so medulla column) to direction in visual space that [[Q023 photoreceptor columns|Q023]]'s first next step asks for; it may also settle which end of the horizontal hex axis is the front, the interommatidial angle across the eye and the binocular overlap. How it was read: PubMed abstract, and the PubMed Central text through a summarising fetch: the binocular overlap is given as less than 20 degrees and the posterior blind spot as about 50 degrees, the interommatidial angle is smallest at the front near the equator, the micro-CT flies were female, and ommatidia were matched one to one to medulla columns, defined as [[Mi1]] arbours in layer M10, from the centre outwards using the equator. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A7|A7]], [[limitations#^E1|E1]], model.
   - data: https://doi.org/10.25378/janelia.29111339.v1 (micro-CT and confocal stacks) and https://github.com/reiserlab/eyemap_T4 (analysis code in R, with `data` folders; opened, the page does not say whether a table of viewing directions per column is among them); the recordings are a separate deposit, 10.25378/janelia.28462100.v1. All three are from the article's data and code availability statements as returned by a fetch of its PubMed Central page.
   - priority: A
   - read: page; found with: PubMed
 
-- [ ] **Nern 2025.** Nern A, Loesche F, Takemura SY, Burnett LE, Dreher M, Gruntman E, Hoeller J, Huang GB, Januszewski M, Klapoetke NC, Koskela S, Longden KD, Lu Z, Preibisch S, Qiu W, Rogers EM, Seenivasan P, Zhao A, et al., Berg S, Rubin GM, Reiser MB. Connectome-driven neural inventory of a complete visual system. *Nature* 641(8065):1225-1237, 2025.
+- [ ] **[[Nern 2025]].** Nern A, Loesche F, Takemura SY, Burnett LE, Dreher M, Gruntman E, Hoeller J, Huang GB, Januszewski M, Klapoetke NC, Koskela S, Longden KD, Lu Z, Preibisch S, Qiu W, Rogers EM, Seenivasan P, Zhao A, et al., Berg S, Rubin GM, Reiser MB. Connectome-driven neural inventory of a complete visual system. *Nature* 641(8065):1225-1237, 2025.
   - link: https://doi.org/10.1038/s41586-025-08746-0
   - kind: article
   - access: open (PMC12119369)
-  - wanted for: The connectome of the right optic lobe of a male fly, part of the male CNS volume: about 53,000 neurons in 732 types, with a framework that quantifies the anatomy of visual neurons. From the first part of the text (the Methods were not reached): the dataset holds every optic lobe neuropil whole "except for the most peripheral neuropil, the lamina"; R1-6 "are undercounted in the data set", with an estimated 2,777 lamina cells and 459 R7 and R8 photoreceptors missing; the medulla's hexagonal coordinates were built from 15 columnar cell types and "correspond one-for-one to lenses on the compound eye (except for some lenses on the edge)"; and the eye's equator was identified as an anatomical reference. So this is the source for why the outer photoreceptors have no column (the lamina is not all there), for the column coordinates, and, through the equator, for tying the lattice to the eye map of Zhao 2025. Its Methods and Extended Data Fig. 5 (the limits of the R7 and R8 data) are what to read. How it was read: PubMed abstract, and the first 100,000 characters of the PubMed Central text through a summarising fetch. Bears on: Q023, A6, A7, E3, model.
-  - data: https://neuprint.janelia.org/?dataset=optic-lobe:v1.1 (the address given in the data availability statement of Zhao 2025; not opened)
+  - wanted for: The connectome of the right optic lobe of a male fly, part of the male CNS volume: about 53,000 neurons in 732 types, with a framework that quantifies the anatomy of visual neurons. From the first part of the text (the Methods were not reached): the dataset holds every optic lobe neuropil whole "except for the most peripheral neuropil, the lamina"; R1-6 "are undercounted in the data set", with an estimated 2,777 lamina cells and 459 R7 and R8 photoreceptors missing; the medulla's hexagonal coordinates were built from 15 columnar cell types and "correspond one-for-one to lenses on the compound eye (except for some lenses on the edge)"; and the eye's equator was identified as an anatomical reference. So this is the source for why the outer photoreceptors have no column (the lamina is not all there), for the column coordinates, and, through the equator, for tying the lattice to the eye map of [[Zhao 2025]]. Its Methods and Extended Data Fig. 5 (the limits of the R7 and R8 data) are what to read. How it was read: PubMed abstract, and the first 100,000 characters of the PubMed Central text through a summarising fetch. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A6|A6]], [[limitations#^A7|A7]], [[limitations#^E3|E3]], model.
+  - data: https://neuprint.janelia.org/?dataset=optic-lobe:v1.1 (the address given in the data availability statement of [[Zhao 2025]]; not opened)
   - priority: A
   - read: page; found with: PubMed
 
-- [ ] **Hoeller 2026.** Hoeller J, Zhao A, Nern A, Rogers EM, Romani S, Reiser MB. The organization of visual pathways in the Drosophila brain. *Cell* 189(18):5552-5570.e10, 2026.
+- [ ] **[[Hoeller 2026]].** Hoeller J, Zhao A, Nern A, Rogers EM, Romani S, Reiser MB. The organization of visual pathways in the Drosophila brain. *Cell* 189(18):5552-5570.e10, 2026.
   - link: https://doi.org/10.1016/j.cell.2026.08.014
   - kind: article
   - access: unknown
-  - wanted for: Using the male connectome (the abstract's words), signals are traced from the photoreceptors through the optic lobes and on into the central brain; network analyses give classes of pathway with distinct mixtures of input, and predictions of receptive-field structure that agree with physiological data and extend to thousands of uncharacterised types. Its keywords include "eye maps". This is the analysis of sight in the very dataset the project runs: it may hold the map from this animal's columns to directions in visual space, and it gives a predicted receptive field per cell type to compare a simulated eye against. A web search found a Janelia page that lists a preprint of it. Bears on: Q023, A7, E1 to E3, L3, model.
+  - wanted for: Using the male connectome (the abstract's words), signals are traced from the photoreceptors through the optic lobes and on into the central brain; network analyses give classes of pathway with distinct mixtures of input, and predictions of receptive-field structure that agree with physiological data and extend to thousands of uncharacterised types. Its keywords include "eye maps". This is the analysis of sight in the very dataset the project runs: it may hold the map from this animal's columns to directions in visual space, and it gives a predicted receptive field per cell type to compare a simulated eye against. A web search found a Janelia page that lists a preprint of it. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A7|A7]], [[limitations#^E1|E1]] to [[limitations#^E3|E3]], L3, model.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -32,7 +32,7 @@
   - link: https://doi.org/10.1038/s41586-024-07981-1
   - kind: article
   - access: open (PMC11446827)
-  - wanted for: The complete list of cell types intrinsic to the optic lobe in the FlyWire (female) connectome and the rules of connection between them, with hypotheses of each type's role in motion, object and colour vision. A second animal for the optic lobe (limitation A1) and the type-level wiring diagram to check a staged model of the medulla against. Bears on: A1, E1, E3, model.
+  - wanted for: The complete list of cell types intrinsic to the optic lobe in the FlyWire (female) connectome and the rules of connection between them, with hypotheses of each type's role in motion, object and colour vision. A second animal for the optic lobe (limitation [[limitations#^A1|A1]]) and the type-level wiring diagram to check a staged model of the medulla against. Bears on: [[limitations#^A1|A1]], [[limitations#^E1|E1]], [[limitations#^E3|E3]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -40,7 +40,7 @@
   - link: https://doi.org/10.1073/pnas.1014438108
   - kind: article
   - access: open (PMC3054003)
-  - wanted for: In vivo intracellular recordings and EM of Drosophila photoreceptors compared with the killer fly's: lens and optical properties, spatial resolution and rate of information transfer. May have the measured acceptance angle and interommatidial angle of Drosophila (the abstract gives only the ratio between the species). Bears on: A7, Q023, E3.
+  - wanted for: In vivo intracellular recordings and EM of Drosophila photoreceptors compared with the killer fly's: lens and optical properties, spatial resolution and rate of information transfer. May have the measured acceptance angle and interommatidial angle of Drosophila (the abstract gives only the ratio between the species). Bears on: [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]], [[limitations#^E3|E3]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -48,7 +48,7 @@
   - link: https://doi.org/10.1007/s00359-003-0390-6
   - kind: article
   - access: unknown
-  - wanted for: A wave-optical model of the facet lens and rhabdomere that gives the angular sensitivity (a Gaussian, as a function of F-number and wavelength) of the slender R7/R8 rhabdomeres and the wider R1-6 rhabdomeres of Drosophila. The source for the acceptance function to put on each simulated ommatidium in place of one ray. Bears on: A7, E3, Q023.
+  - wanted for: A wave-optical model of the facet lens and rhabdomere that gives the angular sensitivity (a Gaussian, as a function of F-number and wavelength) of the slender R7/R8 rhabdomeres and the wider R1-6 rhabdomeres of Drosophila. The source for the acceptance function to put on each simulated ommatidium in place of one ray. Bears on: [[limitations#^A7|A7]], [[limitations#^E3|E3]], [[Q023 photoreceptor columns|Q023]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -56,7 +56,7 @@
   - link: https://doi.org/10.1016/j.cub.2019.07.020
   - kind: article
   - access: unknown
-  - wanted for: The medulla columns behind the dorsal rim area: only there do both R7 and R8 end in the R7 layer, on two cell types found nowhere else (Dm-DRA1 from R7, Dm-DRA2 from R8). A way to recognise dorsal rim columns in the connectome by their wiring, which checks the "up" of the simulated eye's lattice, and the first stage of the polarised light pathway. Bears on: A7, Q023, E3.
+  - wanted for: The medulla columns behind the dorsal rim area: only there do both R7 and R8 end in the R7 layer, on two cell types found nowhere else (Dm-DRA1 from R7, Dm-DRA2 from R8). A way to recognise dorsal rim columns in the connectome by their wiring, which checks the "up" of the simulated eye's lattice, and the first stage of the polarised light pathway. Bears on: [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]], [[limitations#^E3|E3]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -64,7 +64,7 @@
   - link: https://doi.org/10.1007/BF00288561
   - kind: article
   - access: unknown
-  - wanted for: The classic measurement of the eye's optics from the optomotor torque of fixed-flight flies to rotating striped drums of different period and speed: an interommatidial angle of 4.6 degrees and an acceptance angle of 3.5 degrees (from the English summary in the Consensus record; PubMed holds no abstract), a maximum torque of about 0.04 dyn cm, and the remark that the interommatidial angle is not the same across the eye. The source for the two numbers the simulated eye needs first (it uses 5 degrees and one ray), and the original optomotor tuning data. Note on the citation: In German. How it was read: Consensus. Bears on: A7, Q023, Q009, E1.
+  - wanted for: The classic measurement of the eye's optics from the optomotor torque of fixed-flight flies to rotating striped drums of different period and speed: an interommatidial angle of 4.6 degrees and an acceptance angle of 3.5 degrees (from the English summary in the Consensus record; PubMed holds no abstract), a maximum torque of about 0.04 dyn cm, and the remark that the interommatidial angle is not the same across the eye. The source for the two numbers the simulated eye needs first (it uses 5 degrees and one ray), and the original optomotor tuning data. Note on the citation: In German. How it was read: Consensus. Bears on: [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]], [[Q009 image motion response|Q009]], [[limitations#^E1|E1]].
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -72,7 +72,7 @@
   - link: https://doi.org/10.1038/s42003-023-04575-x
   - kind: article
   - access: open (PMC9992655)
-  - wanted for: Two open-source programs: one counts ommatidia and measures their diameter in 2D images, the other takes a micro-CT scan and calculates anatomical acuity, sensitivity and field of view across the eye; validated on fruit flies among others. May have a full map of interommatidial angle and field of view for a Drosophila eye, and is the tool to derive one from a scan. Bears on: A7, Q023.
+  - wanted for: Two open-source programs: one counts ommatidia and measures their diameter in 2D images, the other takes a micro-CT scan and calculates anatomical acuity, sensitivity and field of view across the eye; validated on fruit flies among others. May have a full map of interommatidial angle and field of view for a Drosophila eye, and is the tool to derive one from a scan. Bears on: [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]].
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -80,7 +80,7 @@
   - link: https://doi.org/10.1186/s12862-014-0240-x
   - kind: article
   - access: open (PMC4268811)
-  - wanted for: The frequency and distribution of ommatidium types (pale, yellow, dorsal rim) by rhodopsin expression in both sexes of several strains: the number of dorsal rim ommatidia does not vary, females have larger eyes, and Rh3-expressing ommatidia are more frequent in females. The male against female difference in the eye and in the pale to yellow ratio, for an eye that belongs to a male. Bears on: A2, A7, E3, Q023.
+  - wanted for: The frequency and distribution of ommatidium types (pale, yellow, dorsal rim) by rhodopsin expression in both sexes of several strains: the number of dorsal rim ommatidia does not vary, females have larger eyes, and Rh3-expressing ommatidia are more frequent in females. The male against female difference in the eye and in the pale to yellow ratio, for an eye that belongs to a male. Bears on: [[limitations#^A2|A2]], [[limitations#^A7|A7]], [[limitations#^E3|E3]], [[Q023 photoreceptor columns|Q023]].
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -88,7 +88,7 @@
   - link: https://doi.org/10.3109/01677068909066203
   - kind: article
   - access: unknown
-  - wanted for: The three ocelli by electron microscopy: about 80 photoreceptors each, with open rhabdomeres, whose axons end on 4 giant interneurons per ganglion that project to the brain, with feedback synapses onto the receptor terminals. The count and wiring of a light sense that the project's list of senses does not mention. Bears on: E9, model.
+  - wanted for: The three ocelli by electron microscopy: about 80 photoreceptors each, with open rhabdomeres, whose axons end on 4 giant interneurons per ganglion that project to the brain, with feedback synapses onto the receptor terminals. The count and wiring of a light sense that the project's list of senses does not mention. Bears on: [[limitations#^E9|E9]], model.
   - priority: C
   - read: abstract; found with: Consensus
 
@@ -96,7 +96,7 @@
   - link: https://doi.org/10.1038/s41586-022-05317-5
   - kind: article
   - access: open (PMC10103069)
-  - wanted for: Flies move their retinas under the fixed lenses with muscles: smooth tracking of visual motion, small saccades when the scene is still, and vergence movements when crossing gaps; when the retina moves, visual receptive fields shift with it, and impairing the retinal motor neurons changes gap crossing. Shows that where an ommatidium looks is not fixed to the head, names an action (retinal movement, with its motor neurons) that is not among the actions the project's documents list, and bounds how exact a static eye map can be. Bears on: A7, G5, F8, Q023.
+  - wanted for: Flies move their retinas under the fixed lenses with muscles: smooth tracking of visual motion, small saccades when the scene is still, and vergence movements when crossing gaps; when the retina moves, visual receptive fields shift with it, and impairing the retinal motor neurons changes gap crossing. Shows that where an ommatidium looks is not fixed to the head, names an action (retinal movement, with its motor neurons) that is not among the actions the project's documents list, and bounds how exact a static eye map can be. Bears on: [[limitations#^A7|A7]], [[limitations#^G5|G5]], [[limitations#^F8|F8]], [[Q023 photoreceptor columns|Q023]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -106,7 +106,7 @@
   - link: https://doi.org/10.1085/jgp.117.1.3
   - kind: article
   - access: open (PMC2232468)
-  - wanted for: Voltage responses of Drosophila photoreceptors in vivo to fluctuating contrast and to injected current over a 4 log unit range of adapting light: how responses become larger and faster with light level, bump latency distribution, signal-to-noise ratio, and an information capacity that saturates near 200 bits/s. The primary numbers for a graded photoreceptor (gain, speed and latency against light level). Bears on: E3, B2, B10, Q023 (step 3), Q030.
+  - wanted for: Voltage responses of Drosophila photoreceptors in vivo to fluctuating contrast and to injected current over a 4 log unit range of adapting light: how responses become larger and faster with light level, bump latency distribution, signal-to-noise ratio, and an information capacity that saturates near 200 bits/s. The primary numbers for a graded photoreceptor (gain, speed and latency against light level). Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], [[Q023 photoreceptor columns|Q023]] (step 3), [[Q030 the tick|Q030]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -114,7 +114,7 @@
   - link: https://doi.org/10.1016/j.cub.2012.05.047
   - kind: article
   - access: open (PMC3420010)
-  - wanted for: A biophysically realistic model of the Drosophila photoreceptor (30,000 microvilli, each giving quantum bumps and then refractory for about 100 to 200 ms) compared with single cell recordings; reproduces adaptation and contrast encoding of natural light changes. The candidate photoreceptor model for the stage before the lamina. Bears on: E3, B2, B10, model.
+  - wanted for: A biophysically realistic model of the Drosophila photoreceptor (30,000 microvilli, each giving quantum bumps and then refractory for about 100 to 200 ms) compared with single cell recordings; reproduces adaptation and contrast encoding of natural light changes. The candidate photoreceptor model for the stage before the lamina. Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -122,7 +122,7 @@
   - link: https://doi.org/10.7554/eLife.26117
   - kind: article
   - access: open (PMC5584993)
-  - wanted for: Electrophysiology, optics and behaviour showing that R1-R6 encoding is best for fast high-contrast bursts, and that refractory phototransduction with rapid photomechanical contractions of the photoreceptors sharpens the image of moving objects beyond the optical limit. Says what a static-optics eye model leaves out; may have receptive field widths and contraction time courses. Bears on: E3, A7, model.
+  - wanted for: Electrophysiology, optics and behaviour showing that R1-R6 encoding is best for fast high-contrast bursts, and that refractory phototransduction with rapid photomechanical contractions of the photoreceptors sharpens the image of moving objects beyond the optical limit. Says what a static-optics eye model leaves out; may have receptive field widths and contraction time courses. Bears on: [[limitations#^E3|E3]], [[limitations#^A7|A7]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -130,7 +130,7 @@
   - link: https://doi.org/10.3389/fncir.2016.00019
   - kind: article
   - access: open (PMC4801898)
-  - wanted for: R1-R6 recordings in a mutant with no histamine: without the inhibitory histamine input the interneurons are depolarised and their excitatory feedback depolarises the photoreceptors. Evidence, with voltages, that the photoreceptor's output is shaped by feedback from the lamina, and an experiment (no histamine) that could be encoded as a test. Bears on: E3, A3, B2, experiment library.
+  - wanted for: R1-R6 recordings in a mutant with no histamine: without the inhibitory histamine input the interneurons are depolarised and their excitatory feedback depolarises the photoreceptors. Evidence, with voltages, that the photoreceptor's output is shaped by feedback from the lamina, and an experiment (no histamine) that could be encoded as a test. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -138,7 +138,7 @@
   - link: https://doi.org/10.1111/j.1469-7793.2000.00179.x
   - kind: article
   - access: open (PMC2269851)
-  - wanted for: Quantum bumps under whole-cell voltage clamp of dissociated ommatidia, analysed for amplitude, rise and decay times and latency: about 10 pA at -70 mV, half-width about 20 ms, about 15 channels; the response to flashes of up to 750 photons is the linear sum of bumps convolved with their latency dispersion. The elementary response and the latency distribution from which a photoreceptor impulse response is built. Bears on: E3, B2, Q030, model.
+  - wanted for: Quantum bumps under whole-cell voltage clamp of dissociated ommatidia, analysed for amplitude, rise and decay times and latency: about 10 pA at -70 mV, half-width about 20 ms, about 15 channels; the response to flashes of up to 750 photons is the linear sum of bumps convolved with their latency dispersion. The elementary response and the latency distribution from which a photoreceptor impulse response is built. Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[Q030 the tick|Q030]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -146,7 +146,7 @@
   - link: https://doi.org/10.1016/j.conb.2015.01.008
   - kind: review
   - access: unknown
-  - wanted for: A review of the transduction cascade (PLC, TRP and TRPL channels) and of the molecularly explicit models that account for single photon responses 10 to 100 times faster than vertebrate rods and for signalling in full sunlight. The way into the photoreceptor models and their parameters. Bears on: E3, B2, model.
+  - wanted for: A review of the transduction cascade (PLC, TRP and TRPL channels) and of the molecularly explicit models that account for single photon responses 10 to 100 times faster than vertebrate rods and for signalling in full sunlight. The way into the photoreceptor models and their parameters. Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -154,7 +154,7 @@
   - link: https://doi.org/10.1038/s41598-020-74742-1
   - kind: article
   - access: open (PMC7588446)
-  - wanted for: Spectral sensitivities of the photoreceptor classes measured in vivo, with the effect of screening pigment and ocular pigments; all classes shifted from earlier measurements (the Rh6 peak from 508 to 600 nm in the red-eyed fly). The spectral sensitivity curves to turn a light spectrum in the world into drive on R1-6, R7 and R8 subtypes. Bears on: E3 (colour reaches nothing), Q023, model.
+  - wanted for: Spectral sensitivities of the photoreceptor classes measured in vivo, with the effect of screening pigment and ocular pigments; all classes shifted from earlier measurements (the Rh6 peak from 508 to 600 nm in the red-eyed fly). The spectral sensitivity curves to turn a light spectrum in the world into drive on R1-6, R7 and R8 subtypes. Bears on: [[limitations#^E3|E3]] (colour reaches nothing), [[Q023 photoreceptor columns|Q023]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -162,7 +162,7 @@
   - link: https://doi.org/10.1113/JP273614
   - kind: review
   - access: open (PMC5556150)
-  - wanted for: A review of the computational R1-R6 photoreceptor model and its four quantal sampling factors: the number of microvilli (30,000), the quantum bump waveform, the latency distribution between photon arrival and bump, and the refractory period distribution. The shortest statement of what a photoreceptor model needs as parameters, including the latency; code for the model was not found by search (see Not found). Bears on: E3, B10, Q030, model.
+  - wanted for: A review of the computational R1-R6 photoreceptor model and its four quantal sampling factors: the number of microvilli (30,000), the quantum bump waveform, the latency distribution between photon arrival and bump, and the refractory period distribution. The shortest statement of what a photoreceptor model needs as parameters, including the latency; code for the model was not found by search (see Not found). Bears on: [[limitations#^E3|E3]], [[limitations#^B10|B10]], [[Q030 the tick|Q030]], model.
   - priority: B
   - read: abstract; found with: WebSearch
 
@@ -170,7 +170,7 @@
   - link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4699074/
   - kind: article
   - access: open (PMC4699074)
-  - wanted for: By the search summary, a full-scale simulation of the fly retina that was linked to a lamina model in the Neurokernel environment. May be a ready description of how to go from a scene to the inputs of every photoreceptor of both eyes (ommatidial optics, photoreceptor model), which is the stage the project has to build; a Neurokernel design document on it is on Zenodo by the same search (zenodo.org/records/30036). Bears on: E3, A7, model.
+  - wanted for: By the search summary, a full-scale simulation of the fly retina that was linked to a lamina model in the Neurokernel environment. May be a ready description of how to go from a scene to the inputs of every photoreceptor of both eyes (ommatidial optics, photoreceptor model), which is the stage the project has to build; a Neurokernel design document on it is on Zenodo by the same search (zenodo.org/records/30036). Bears on: [[limitations#^E3|E3]], [[limitations#^A7|A7]], model.
   - priority: B
   - read: title; found with: WebSearch
 
@@ -180,7 +180,7 @@
   - link: https://doi.org/10.1002/cne.903050206
   - kind: article
   - access: unknown
-  - wanted for: One lamina cartridge of a female fly reconstructed through its whole depth from serial EM, with a complete catalogue of the synapses among its 12 neuron types (R1-R6 terminals, R7, R8, L1 to L5, C2, C3, T1, the amacrine cell) and the L4 connections between neighbouring cartridges. The reference wiring of a cartridge to check an inferred R1-R6 column assignment against. Bears on: Q023 (step 2), A6, model.
+  - wanted for: One lamina cartridge of a female fly reconstructed through its whole depth from serial EM, with a complete catalogue of the synapses among its 12 neuron types (R1-R6 terminals, R7, R8, L1 to L5, [[limitations#^C2|C2]], [[limitations#^C3|C3]], T1, the amacrine cell) and the L4 connections between neighbouring cartridges. The reference wiring of a cartridge to check an inferred R1-R6 column assignment against. Bears on: [[Q023 photoreceptor columns|Q023]] (step 2), [[limitations#^A6|A6]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -188,15 +188,15 @@
   - link: https://doi.org/10.7554/eLife.71858
   - kind: article
   - access: open (PMC8789284)
-  - wanted for: The synaptic targets of the R7 and R8 photoreceptors, including those of the polarisation-sensitive dorsal rim area, reconstructed from EM and followed to the optic lobes and central brain; dorsal rim photoreceptors target fewer cell types and lack strong connections to the lobula. Says what R7 and R8 (the only photoreceptors the simulated eye can drive today) should reach, pale against yellow against dorsal rim. Bears on: E3, Q023, findings 30, experiment library.
+  - wanted for: The synaptic targets of the R7 and R8 photoreceptors, including those of the polarisation-sensitive dorsal rim area, reconstructed from EM and followed to the optic lobes and central brain; dorsal rim photoreceptors target fewer cell types and lack strong connections to the lobula. Says what R7 and R8 (the only photoreceptors the simulated eye can drive today) should reach, pale against yellow against dorsal rim. Bears on: [[limitations#^E3|E3]], [[Q023 photoreceptor columns|Q023]], findings 30, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Berg 2026.** Berg S, Beckett IR, Costa M, Schlegel P, Januszewski M, Marin EC, Nern A, Preibisch S, Qiu W, Takemura SY, et al., Card GM, Ribeiro C, Reiser MB, Hess HF, Rubin GM, Jefferis GS. Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526, 2026.
+- [ ] **[[Berg 2026]].** Berg S, Beckett IR, Costa M, Schlegel P, Januszewski M, Marin EC, Nern A, Preibisch S, Qiu W, Takemura SY, et al., Card GM, Ribeiro C, Reiser MB, Hess HF, Rubin GM, Jefferis GS. Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526, 2026.
   - link: https://doi.org/10.1016/j.cell.2026.08.015
   - kind: article
   - access: open (the preprint, PMC12636603)
-  - wanted for: The article that describes the connectome the project runs (166,700 neurons and 11,710 types by the journal abstract), which `references.md` cites as "Berg et al. 2025" by the name of its data repository only. Wanted here for what it says of the photoreceptors and lamina of this animal (how many R1-R6 terminals are in the volume and why they have no column), which the abstract does not give; it says the sensory periphery is largely the same in the two sexes. How the citation was put together: the author list is PubMed's for the preprint (bioRxiv 2025, doi 10.1101/2025.10.09.680999, PubMed record 41279223, titled "Sexual dimorphism in the complete connectome of the Drosophila male central nervous system"); the journal title and year are from the Consensus record, the volume and pages from a Janelia listing returned by a web search, and the journal DOI from that search, confirmed as present in PubMed (record 42691995). Bears on: Q023, A6, A1, L6.
+  - wanted for: The article that describes the connectome the project runs (166,700 neurons and 11,710 types by the journal abstract), which [[references|references.md]] cites as "Berg et al. 2025" by the name of its data repository only. Wanted here for what it says of the photoreceptors and lamina of this animal (how many R1-R6 terminals are in the volume and why they have no column), which the abstract does not give; it says the sensory periphery is largely the same in the two sexes. How the citation was put together: the author list is PubMed's for the preprint (bioRxiv 2025, doi 10.1101/2025.10.09.680999, PubMed record 41279223, titled "Sexual dimorphism in the complete connectome of the Drosophila male central nervous system"); the journal title and year are from the Consensus record, the volume and pages from a Janelia listing returned by a web search, and the journal DOI from that search, confirmed as present in PubMed (record 42691995). Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A6|A6]], [[limitations#^A1|A1]], L6.
   - priority: A
   - read: abstract; found with: WebSearch
 
@@ -204,7 +204,7 @@
   - link: https://doi.org/10.1073/pnas.1509820112
   - kind: article
   - access: open (PMC4640747)
-  - wanted for: The synaptic circuits of seven neighbouring medulla columns reconstructed and compared: how much the number of synapses and the partners vary from column to column, with fewer than 1% of contacts outside the consensus circuit. The measure of how alike columns are, which says how far an inference from a column's strongest partners (the proposed way to give R1-R6 a column) can be trusted. Bears on: Q023 (step 2), A1, model.
+  - wanted for: The synaptic circuits of seven neighbouring medulla columns reconstructed and compared: how much the number of synapses and the partners vary from column to column, with fewer than 1% of contacts outside the consensus circuit. The measure of how alike columns are, which says how far an inference from a column's strongest partners (the proposed way to give R1-R6 a column) can be trusted. Bears on: [[Q023 photoreceptor columns|Q023]] (step 2), [[limitations#^A1|A1]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -212,7 +212,7 @@
   - link: https://doi.org/10.1016/j.cell.2015.05.055
   - kind: article
   - access: open (PMC4646663)
-  - wanted for: Imaging of growth cones in the pupa and a computational model: three simple rules are enough to produce the neural superposition wiring by which R1-R6 axons from different ommatidia are sorted into cartridges. May give, as a geometric rule on the lattice, which neighbouring ommatidia's R1 to R6 end in a given cartridge, which is what an assignment of R1-R6 to columns needs when the terminals themselves cannot be followed. Bears on: Q023 (step 2), A6.
+  - wanted for: Imaging of growth cones in the pupa and a computational model: three simple rules are enough to produce the neural superposition wiring by which R1-R6 axons from different ommatidia are sorted into cartridges. May give, as a geometric rule on the lattice, which neighbouring ommatidia's R1 to R6 end in a given cartridge, which is what an assignment of R1-R6 to columns needs when the terminals themselves cannot be followed. Bears on: [[Q023 photoreceptor columns|Q023]] (step 2), [[limitations#^A6|A6]].
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -220,7 +220,7 @@
   - link: https://www.alphaxiv.org/abs/10.64898/2026.07.28.741303
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: A computational model of fly eye optics joined to a lamina model: the optical axes of the photoreceptors that pool in one cartridge are not parallel but converge 3 to 4 mm in front of the eye, so that lamina monopolar cell responses carry a component that depends on distance. A worked model of neural superposition optics (which receptors of which ommatidia, with what axes) that a simulated eye with R1-R6 would have to reproduce. Note on the citation: not peer reviewed. How it was read: Consensus record. Bears on: Q023, A6, A7, model.
+  - wanted for: A computational model of fly eye optics joined to a lamina model: the optical axes of the photoreceptors that pool in one cartridge are not parallel but converge 3 to 4 mm in front of the eye, so that lamina monopolar cell responses carry a component that depends on distance. A worked model of neural superposition optics (which receptors of which ommatidia, with what axes) that a simulated eye with R1-R6 would have to reproduce. Note on the citation: not peer reviewed. How it was read: Consensus record. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A6|A6]], [[limitations#^A7|A7]], model.
   - priority: B
   - read: abstract; found with: alphaXiv
 
@@ -230,7 +230,7 @@
   - link: https://doi.org/10.1074/jbc.M207133200
   - kind: article
   - access: unknown
-  - wanted for: Shows that the channel needed for transmission from photoreceptors to the lamina neurons L1/L2 is the histamine-gated chloride channel encoded by ort; ort mutants lose the on and off transients of the electroretinogram. The source for the sign of the first synapse (histamine opens a chloride channel), which the published sign rule does not cover. Bears on: A3, E3, B5, findings 30.
+  - wanted for: Shows that the channel needed for transmission from photoreceptors to the lamina neurons L1/L2 is the histamine-gated chloride channel encoded by ort; ort mutants lose the on and off transients of the electroretinogram. The source for the sign of the first synapse (histamine opens a chloride channel), which the published sign rule does not cover. Bears on: [[limitations#^A3|A3]], [[limitations#^E3|E3]], [[limitations#^B5|B5]], findings 30.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -238,7 +238,7 @@
   - link: https://doi.org/10.1016/j.neuron.2013.05.024
   - kind: article
   - access: open (PMC3806040)
-  - wanted for: Each of the 12 lamina neuron classes depolarised and hyperpolarised in turn, with the fly's behavioural responses to a set of motion stimuli quantified; L2, L4, C2 and C3 are required for normal detection of directional motion. Twenty-four silence-or-activate experiments on named cell types with a stated behavioural outcome. Bears on: experiment library, E1, Q009.
+  - wanted for: Each of the 12 lamina neuron classes depolarised and hyperpolarised in turn, with the fly's behavioural responses to a set of motion stimuli quantified; L2, L4, [[limitations#^C2|C2]] and [[limitations#^C3|C3]] are required for normal detection of directional motion. Twenty-four silence-or-activate experiments on named cell types with a stated behavioural outcome. Bears on: experiment library, [[limitations#^E1|E1]], [[Q009 image motion response|Q009]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -246,7 +246,7 @@
   - link: https://doi.org/10.1038/nature13427
   - kind: article
   - access: open (PMC4243710)
-  - wanted for: In vivo patch-clamp recordings of Mi1, Tm3, Tm1 and Tm2: Mi1 and Tm3 respond to brightness increments with Mi1 delayed relative to Tm3; Tm1 and Tm2 to decrements with Tm1 delayed relative to Tm2. Measured voltage filters of four medulla cell types, and a correlator model constrained by them. Bears on: E1, E3, B2, Q030, model.
+  - wanted for: In vivo patch-clamp recordings of [[Mi1]], Tm3, Tm1 and Tm2: [[Mi1]] and Tm3 respond to brightness increments with [[Mi1]] delayed relative to Tm3; Tm1 and Tm2 to decrements with Tm1 delayed relative to Tm2. Measured voltage filters of four medulla cell types, and a correlator model constrained by them. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[Q030 the tick|Q030]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -254,7 +254,7 @@
   - link: https://doi.org/10.1016/j.cub.2017.01.051
   - kind: article
   - access: unknown
-  - wanted for: The spatiotemporal response properties of all columnar input elements of T4 and T5, by two-photon calcium imaging, with large differences in temporal dynamics among them; and the shift of T4/T5 temporal tuning to higher frequencies under octopamine receptor activation, explained by the speeding of the inputs. The table of receptive fields and time constants per medulla cell type, and the state dependence of it. Bears on: E1, E3, D4, Q009, model.
+  - wanted for: The spatiotemporal response properties of all columnar input elements of T4 and T5, by two-photon calcium imaging, with large differences in temporal dynamics among them; and the shift of T4/T5 temporal tuning to higher frequencies under octopamine receptor activation, explained by the speeding of the inputs. The table of receptive fields and time constants per medulla cell type, and the state dependence of it. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -262,7 +262,7 @@
   - link: https://doi.org/10.1016/j.neuron.2016.01.006
   - kind: article
   - access: unknown
-  - wanted for: Calcium imaging of Tm1, Tm2, Tm4 and Tm9 (an array of spatiotemporal filters onto T5), showing T5 is the first direction-selective stage of the OFF pathway, and silencing of the four in combinations with the effect on OFF motion detection. Bears on: E1, experiment library, model.
+  - wanted for: Calcium imaging of Tm1, Tm2, Tm4 and Tm9 (an array of spatiotemporal filters onto T5), showing T5 is the first direction-selective stage of the OFF pathway, and silencing of the four in combinations with the effect on OFF motion detection. Bears on: [[limitations#^E1|E1]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -270,7 +270,7 @@
   - link: https://doi.org/10.1016/j.cell.2016.05.031
   - kind: article
   - access: open (PMC5606228)
-  - wanted for: Voltage and calcium imaging in the visual system with subcellular resolution: across synapses the kinetics, amplitude and sign of voltage responses to light change, and ON and OFF selectivity arises in the step from voltage to calcium. Evidence for where the sign inversion and rectification happen in graded neurons, which a spiking point model cannot express. Bears on: B2, B3, E3, model.
+  - wanted for: Voltage and calcium imaging in the visual system with subcellular resolution: across synapses the kinetics, amplitude and sign of voltage responses to light change, and ON and OFF selectivity arises in the step from voltage to calcium. Evidence for where the sign inversion and rectification happen in graded neurons, which a spiking point model cannot express. Bears on: [[limitations#^B2|B2]], [[limitations#^B3|B3]], [[limitations#^E3|E3]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -278,7 +278,7 @@
   - link: https://doi.org/10.1016/j.cub.2019.12.038
   - kind: article
   - access: unknown
-  - wanted for: Two-photon imaging and behaviour showing that distinct OFF-pathway inputs carry contrast and luminance, and that the luminance pathway through L3 is required for behaviour when light falls suddenly. Says what L3 does as against L1 and L2, and gives a behavioural test of it. Bears on: E3, experiment library, model.
+  - wanted for: Two-photon imaging and behaviour showing that distinct OFF-pathway inputs carry contrast and luminance, and that the luminance pathway through L3 is required for behaviour when light falls suddenly. Says what L3 does as against L1 and L2, and gives a behavioural test of it. Bears on: [[limitations#^E3|E3]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -286,7 +286,7 @@
   - link: https://doi.org/10.1016/j.cub.2019.10.035
   - kind: article
   - access: unknown
-  - wanted for: An exhaustive map of functional properties of the neurons of the motion circuit, showing that local responses are compressed by surround contrast through fast, spatially integrating neural feedback; convolutional networks trained to estimate velocity of natural scenes need this compression to match the fly. The measurement of contrast normalisation the project would need for motion responses to scale with contrast as a fly's do. Bears on: E1, E5, Q009, model.
+  - wanted for: An exhaustive map of functional properties of the neurons of the motion circuit, showing that local responses are compressed by surround contrast through fast, spatially integrating neural feedback; convolutional networks trained to estimate velocity of natural scenes need this compression to match the fly. The measurement of contrast normalisation the project would need for motion responses to scale with contrast as a fly's do. Bears on: [[limitations#^E1|E1]], [[limitations#^E5|E5]], [[Q009 image motion response|Q009]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -294,7 +294,7 @@
   - link: https://doi.org/10.7554/eLife.50901
   - kind: article
   - access: open (PMC7034979)
-  - wanted for: Transcriptomes of 67 cell types of the visual system (100 driver lines), used to identify each type's neurotransmitter (with cases of apparent co-release) and its receptors. An experimental source for the transmitter and the receptor of photoreceptors, lamina and medulla cells, in place of predictions, and so for the sign of each connection in the early visual system. Bears on: A3, B5, E3, model.
+  - wanted for: Transcriptomes of 67 cell types of the visual system (100 driver lines), used to identify each type's neurotransmitter (with cases of apparent co-release) and its receptors. An experimental source for the transmitter and the receptor of photoreceptors, lamina and medulla cells, in place of predictions, and so for the sign of each connection in the early visual system. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^E3|E3]], model.
   - data: http://www.opticlobe.com (named in the abstract; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -303,7 +303,7 @@
   - link: https://doi.org/10.1016/j.cell.2017.12.018
   - kind: article
   - access: unknown
-  - wanted for: Colour opponency is already present in the terminals of R7 and R8: the R7 and R8 of one ommatidium inhibit each other directly through HisCl1 histamine receptors and get further feedback inhibition that needs Ort. For the only photoreceptors the simulated eye drives, this gives the first connection (R7 to R8 and back), its sign and its receptor, and a measurable outcome (opponent responses in the terminals) that needs graded cells. Bears on: E3, A3, B2, findings 30, experiment library.
+  - wanted for: Colour opponency is already present in the terminals of R7 and R8: the R7 and R8 of one ommatidium inhibit each other directly through HisCl1 histamine receptors and get further feedback inhibition that needs Ort. For the only photoreceptors the simulated eye drives, this gives the first connection (R7 to R8 and back), its sign and its receptor, and a measurable outcome (opponent responses in the terminals) that needs graded cells. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], findings 30, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -311,7 +311,7 @@
   - link: https://doi.org/10.1085/jgp.200509470
   - kind: article
   - access: open (PMC2151524)
-  - wanted for: Intracellular responses of photoreceptors and of the large monopolar cells of the lamina, in wild type and in synaptic mutants, to light pulses, current pulses and naturalistic stimuli: the lamina interneurons feed back on the photoreceptor terminals in a negative loop that sets the speed and amplitude of the photoreceptor response. Voltage recordings on both sides of the first synapse (the transfer from R1-R6 to L1/L2, with sign and time course), which is the stage the project's model loses. Bears on: E3, B2, A3, Q030, model.
+  - wanted for: Intracellular responses of photoreceptors and of the large monopolar cells of the lamina, in wild type and in synaptic mutants, to light pulses, current pulses and naturalistic stimuli: the lamina interneurons feed back on the photoreceptor terminals in a negative loop that sets the speed and amplitude of the photoreceptor response. Voltage recordings on both sides of the first synapse (the transfer from R1-R6 to L1/L2, with sign and time course), which is the stage the project's model loses. Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[limitations#^A3|A3]], [[Q030 the tick|Q030]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -319,7 +319,7 @@
   - link: https://doi.org/10.1016/j.cub.2024.11.064
   - kind: article
   - access: open (PMC11769683)
-  - wanted for: Two-photon voltage imaging of L1 and L2: biphasic responses to brief flashes with a second phase often larger than the first, shaped by recurrent circuitry, and a dynamical model informed by genetic dissection and tested on moving natural images. Measured temporal filters of the first interneurons after the photoreceptors, with a fitted model. Bears on: E3, B2, B6, model.
+  - wanted for: Two-photon voltage imaging of L1 and L2: biphasic responses to brief flashes with a second phase often larger than the first, shaped by recurrent circuitry, and a dynamical model informed by genetic dissection and tested on moving natural images. Measured temporal filters of the first interneurons after the photoreceptors, with a fitted model. Bears on: [[limitations#^E3|E3]], [[limitations#^B2|B2]], [[limitations#^B6|B6]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -327,7 +327,7 @@
   - link: https://doi.org/10.1016/j.neuron.2011.05.023
   - kind: article
   - access: open (PMC3121538)
-  - wanted for: Cell-type-specific silencing, minimal motion stimuli and calcium imaging of two input pathways of the motion detector, which respond preferentially to light and to dark moving edges, with a numerical model of the edge preferences. Silencing experiments on the lamina output pathways with behavioural outcomes by edge polarity. Bears on: E1, experiment library, model.
+  - wanted for: Cell-type-specific silencing, minimal motion stimuli and calcium imaging of two input pathways of the motion detector, which respond preferentially to light and to dark moving edges, with a numerical model of the edge preferences. Silencing experiments on the lamina output pathways with behavioural outcomes by edge polarity. Bears on: [[limitations#^E1|E1]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -335,7 +335,7 @@
   - link: https://doi.org/10.1016/j.cub.2015.11.018
   - kind: article
   - access: unknown
-  - wanted for: Tm9 takes functional input from L3 and L1 and passes it to T5; its spatial receptive field is large and its responses sustained, a tonic signal about the light pattern; silencing Tm9 strongly reduces T5 responses and motion-evoked behaviour. A cell whose job is a sustained, graded signal, and a silencing experiment with outcomes in T5 and in behaviour. Bears on: B2, B8, E1, experiment library.
+  - wanted for: Tm9 takes functional input from L3 and L1 and passes it to T5; its spatial receptive field is large and its responses sustained, a tonic signal about the light pattern; silencing Tm9 strongly reduces T5 responses and motion-evoked behaviour. A cell whose job is a sustained, graded signal, and a silencing experiment with outcomes in T5 and in behaviour. Bears on: [[limitations#^B2|B2]], [[limitations#^B8|B8]], [[limitations#^E1|E1]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -343,7 +343,7 @@
   - link: https://doi.org/10.1016/j.cub.2019.11.077
   - kind: article
   - access: open (PMC7003801)
-  - wanted for: Temporal contrast adaptation measured in neurons across the motion circuit: strong in several ON-pathway cells, almost complete and fast in Mi1, and passed on as smaller motion responses in the direction-selective cells. Which cells adapt to contrast and how fast, which the model (no adaptation of any kind) cannot show. Bears on: B6, B10, E1, E5.
+  - wanted for: Temporal contrast adaptation measured in neurons across the motion circuit: strong in several ON-pathway cells, almost complete and fast in [[Mi1]], and passed on as smaller motion responses in the direction-selective cells. Which cells adapt to contrast and how fast, which the model (no adaptation of any kind) cannot show. Bears on: [[limitations#^B6|B6]], [[limitations#^B10|B10]], [[limitations#^E1|E1]], [[limitations#^E5|E5]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -353,7 +353,7 @@
   - link: https://doi.org/10.1038/nature12320
   - kind: article
   - access: unknown
-  - wanted for: Calcium imaging of T4 and T5: subpopulations tuned to the four cardinal directions end in four layers of the lobula plate; T4 responds to moving ON edges and T5 to OFF edges; blocking T4 or T5 removes the responses of lobula plate cells, and the turning of tethered walking flies, to ON or OFF edges respectively. The definition of what the project injects at T4/T5 today, and two block experiments with a behavioural outcome. Bears on: E1, experiment library, Q009.
+  - wanted for: Calcium imaging of T4 and T5: subpopulations tuned to the four cardinal directions end in four layers of the lobula plate; T4 responds to moving ON edges and T5 to OFF edges; blocking T4 or T5 removes the responses of lobula plate cells, and the turning of tethered walking flies, to ON or OFF edges respectively. The definition of what the project injects at T4/T5 today, and two block experiments with a behavioural outcome. Bears on: [[limitations#^E1|E1]], experiment library, [[Q009 image motion response|Q009]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -361,7 +361,7 @@
   - link: https://doi.org/10.1038/s41593-017-0046-4
   - kind: article
   - access: open (PMC5967973)
-  - wanted for: In vivo whole-cell recordings of T4: direction selectivity comes from spatially offset fast excitation and slow inhibition, and a passive conductance-based model of the T4 cell predicts its responses to moving stimuli. Membrane potential data and a fitted model for the first direction-selective cell. Bears on: E1, B2, model.
+  - wanted for: In vivo whole-cell recordings of T4: direction selectivity comes from spatially offset fast excitation and slow inhibition, and a passive conductance-based model of the T4 cell predicts its responses to moving stimuli. Membrane potential data and a fitted model for the first direction-selective cell. Bears on: [[limitations#^E1|E1]], [[limitations#^B2|B2]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -369,7 +369,7 @@
   - link: https://doi.org/10.1038/s41586-022-04428-3
   - kind: article
   - access: open (PMC8891015)
-  - wanted for: Membrane potentials of T4 and of its columnar input elements recorded in vivo, with conductance-based simulations: the multiplication-like step is the coincidence of cholinergic excitation with release from glutamatergic inhibition through the glutamate-gated chloride channel GluClα, which also shapes optomotor behaviour. A case where glutamate inhibits and release from inhibition carries the signal, which needs tonic activity the model lacks. Bears on: B5, B8, E1, Q016, model.
+  - wanted for: Membrane potentials of T4 and of its columnar input elements recorded in vivo, with conductance-based simulations: the multiplication-like step is the coincidence of cholinergic excitation with release from glutamatergic inhibition through the glutamate-gated chloride channel GluClα, which also shapes optomotor behaviour. A case where glutamate inhibits and release from inhibition carries the signal, which needs tonic activity the model lacks. Bears on: [[limitations#^B5|B5]], [[limitations#^B8|B8]], [[limitations#^E1|E1]], [[Q016 resting state|Q016]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -377,7 +377,7 @@
   - link: https://doi.org/10.1146/annurev-neuro-080422-111929
   - kind: review
   - access: unknown
-  - wanted for: A review of the motion circuit that brings together each neuron's identity, connections, transmitters, receptors and membrane potential responses as the basis of a biophysically realistic model of direction selectivity. The way into the rest of the T4/T5 literature. Bears on: E1, model.
+  - wanted for: A review of the motion circuit that brings together each neuron's identity, connections, transmitters, receptors and membrane potential responses as the basis of a biophysically realistic model of direction selectivity. The way into the rest of the T4/T5 literature. Bears on: [[limitations#^E1|E1]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -385,7 +385,7 @@
   - link: https://doi.org/10.1152/jn.00950.2009
   - kind: article
   - access: unknown
-  - wanted for: The first whole-cell recordings of the three HS cells (HSN, HSE, HSS): excited by front-to-back and inhibited by back-to-front motion on the same side, with contrast and velocity dependence, receptive fields, and coupling among HS cells and to cells of the other side. Tuning curves to check the simulated HS cells against once motion is computed from light. Bears on: E1, E5, Q009, experiment library.
+  - wanted for: The first whole-cell recordings of the three HS cells (HSN, HSE, HSS): excited by front-to-back and inhibited by back-to-front motion on the same side, with contrast and velocity dependence, receptive fields, and coupling among HS cells and to cells of the other side. Tuning curves to check the simulated HS cells against once motion is computed from light. Bears on: [[limitations#^E1|E1]], [[limitations#^E5|E5]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -393,7 +393,7 @@
   - link: https://doi.org/10.1016/j.cub.2008.02.022
   - kind: article
   - access: unknown
-  - wanted for: Whole-cell recordings of six VS cells: direction-selective for vertical motion, receptive fields arranged in sequence along the eye's azimuth and widened by lateral connections between VS cells. The vertical counterpart of the HS data; it may also give a check on which end of the eye map is the front, if each VS cell's azimuth is given. Bears on: E1, A7, Q023.
+  - wanted for: Whole-cell recordings of six VS cells: direction-selective for vertical motion, receptive fields arranged in sequence along the eye's azimuth and widened by lateral connections between VS cells. The vertical counterpart of the HS data; it may also give a check on which end of the eye map is the front, if each VS cell's azimuth is given. Bears on: [[limitations#^E1|E1]], [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -401,7 +401,7 @@
   - link: https://doi.org/10.1523/JNEUROSCI.0340-13.2013
   - kind: article
   - access: open (PMC6618655)
-  - wanted for: Optogenetic activation of the HS cells alone gives yaw head movements in fixed flies and yaw turning in tethered flying flies. An activation experiment on a named cell type with a stated outcome, to encode as a test of the path from HS cells to steering. Bears on: experiment library, Q009, Q006.
+  - wanted for: Optogenetic activation of the HS cells alone gives yaw head movements in fixed flies and yaw turning in tethered flying flies. An activation experiment on a named cell type with a stated outcome, to encode as a test of the path from HS cells to steering. Bears on: experiment library, [[Q009 image motion response|Q009]], [[Q006 steering bias|Q006]].
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -409,7 +409,7 @@
   - link: https://doi.org/10.1038/nn.4435
   - kind: article
   - access: unknown
-  - wanted for: HS cells carry quantitative, direction-selective signals of the fly's own angular and forward walking velocity without vision, as graded changes of membrane potential in these non-spiking cells; the non-visual and visual selectivity cooperate only when the visual input matches the movement; HS cells promote leg-based turning. Shows that a walking fly's optic flow cells do get a copy of its own movement, and states that HS cells do not spike. Bears on: E4, B2, Q009, experiment library.
+  - wanted for: HS cells carry quantitative, direction-selective signals of the fly's own angular and forward walking velocity without vision, as graded changes of membrane potential in these non-spiking cells; the non-visual and visual selectivity cooperate only when the visual input matches the movement; HS cells promote leg-based turning. Shows that a walking fly's optic flow cells do get a copy of its own movement, and states that HS cells do not spike. Bears on: [[limitations#^E4|E4]], [[limitations#^B2|B2]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -417,7 +417,7 @@
   - link: https://doi.org/10.1016/j.neuron.2017.03.010
   - kind: article
   - access: unknown
-  - wanted for: The neuron types with the most synapses onto T4, each imaged (none is direction selective), each silenced in turn with the effect on T4's direction selectivity and on ON motion behaviour, and the sign of each connection onto T4 found by photoactivation. Measured signs for the inputs of T4 to set against the transmitter predictions, and a set of silencing experiments. Bears on: A3, B5, E1, experiment library.
+  - wanted for: The neuron types with the most synapses onto T4, each imaged (none is direction selective), each silenced in turn with the effect on T4's direction selectivity and on ON motion behaviour, and the sign of each connection onto T4 found by photoactivation. Measured signs for the inputs of T4 to set against the transmitter predictions, and a set of silencing experiments. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^E1|E1]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -425,7 +425,7 @@
   - link: https://doi.org/10.1126/sciadv.abi7112
   - kind: article
   - access: open (PMC8769539)
-  - wanted for: The population of T4/T5 cells is not uniformly tuned to four directions: it encodes six types of optic flow, and the four classic subtypes are a local subset. Together with Zhao 2025, this says that the preferred direction of a T4/T5 cell depends on where it is on the eye, which the injection of geometric motion at T4/T5 must respect. Bears on: E1, A7, Q023.
+  - wanted for: The population of T4/T5 cells is not uniformly tuned to four directions: it encodes six types of optic flow, and the four classic subtypes are a local subset. Together with [[Zhao 2025]], this says that the preferred direction of a T4/T5 cell depends on where it is on the eye, which the injection of geometric motion at T4/T5 must respect. Bears on: [[limitations#^E1|E1]], [[limitations#^A7|A7]], [[Q023 photoreceptor columns|Q023]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -433,7 +433,7 @@
   - link: https://doi.org/10.1016/j.cub.2022.06.061
   - kind: article
   - access: unknown
-  - wanted for: An EM reconstruction of the synaptic partners of T4/T5 in the lobula plate: new cell types, the convergence of ON and OFF pathways, the core motif with bilayer interneurons for motion opponency, and projections into the lobula. The catalogue of what reads T4/T5, to check which downstream cells the injected motion reaches and should reach. Bears on: E1, E5, model.
+  - wanted for: An EM reconstruction of the synaptic partners of T4/T5 in the lobula plate: new cell types, the convergence of ON and OFF pathways, the core motif with bilayer interneurons for motion opponency, and projections into the lobula. The catalogue of what reads T4/T5, to check which downstream cells the injected motion reaches and should reach. Bears on: [[limitations#^E1|E1]], [[limitations#^E5|E5]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -441,7 +441,7 @@
   - link: https://doi.org/10.1016/j.cell.2015.06.035
   - kind: article
   - access: unknown
-  - wanted for: Local inhibitory interneurons of the lobula plate carry direction-selective inhibition to wide-field neurons of the opposite preferred direction; shown by anatomy, molecular characterisation, manipulation of activity and recordings. The source of the null-direction hyperpolarisation of the tangential cells, which depends on the sign of these interneurons being right in the model. Bears on: B5, A3, E1, experiment library.
+  - wanted for: Local inhibitory interneurons of the lobula plate carry direction-selective inhibition to wide-field neurons of the opposite preferred direction; shown by anatomy, molecular characterisation, manipulation of activity and recordings. The source of the null-direction hyperpolarisation of the tangential cells, which depends on the sign of these interneurons being right in the model. Bears on: [[limitations#^B5|B5]], [[limitations#^A3|A3]], [[limitations#^E1|E1]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -449,7 +449,7 @@
   - link: https://doi.org/10.1016/j.cub.2018.11.010
   - kind: article
   - access: unknown
-  - wanted for: Optogenetic depolarisation and hyperpolarisation of HS cells in tethered walking flies evoke opposite turning, and either one applied to both sides slows walking. Two experiments with stated outcomes for the walking fly; the second contradicts what the model does (image motion speeds the fly up). Bears on: Q009, E5, experiment library, findings 22 to 24.
+  - wanted for: Optogenetic depolarisation and hyperpolarisation of HS cells in tethered walking flies evoke opposite turning, and either one applied to both sides slows walking. Two experiments with stated outcomes for the walking fly; the second contradicts what the model does (image motion speeds the fly up). Bears on: [[Q009 image motion response|Q009]], [[limitations#^E5|E5]], experiment library, findings 22 to 24.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -457,7 +457,7 @@
   - link: https://doi.org/10.1523/JNEUROSCI.2277-16.2016
   - kind: article
   - access: open (PMC5125229)
-  - wanted for: Three pairs of identified descending interneurons that take input from wide-field visual interneurons and project to the flight motor centres; in flight each responds best to rotation about one of three body axes, and linear combinations of nine upstream tangential cells predict their responses; each correlates with a set of motor programmes. Named cells for the step from optic flow to flight steering, with tuning. Bears on: F8 (pitch and roll have nothing connected), Q013, experiment library.
+  - wanted for: Three pairs of identified descending interneurons that take input from wide-field visual interneurons and project to the flight motor centres; in flight each responds best to rotation about one of three body axes, and linear combinations of nine upstream tangential cells predict their responses; each correlates with a set of motor programmes. Named cells for the step from optic flow to flight steering, with tuning. Bears on: [[limitations#^F8|F8]] (pitch and roll have nothing connected), [[Q013 flight turn neurons|Q013]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -465,7 +465,7 @@
   - link: https://doi.org/10.1073/pnas.1400698111
   - kind: article
   - access: open (PMC3992680)
-  - wanted for: The optomotor response of flying flies follows a time course consistent with temporal integration of horizontal motion; whole-cell recordings of HS cells in tethered flight show steady-state responses at high speeds that are absent at rest, but no integration in the membrane potential, while calcium in the terminals builds up along the time course of the behaviour. A slow variable (seconds) in the optomotor pathway that the model, with nothing slower than 20 ms, cannot hold; and HS responses by flight state. Bears on: B6, D4, Q009, experiment library.
+  - wanted for: The optomotor response of flying flies follows a time course consistent with temporal integration of horizontal motion; whole-cell recordings of HS cells in tethered flight show steady-state responses at high speeds that are absent at rest, but no integration in the membrane potential, while calcium in the terminals builds up along the time course of the behaviour. A slow variable (seconds) in the optomotor pathway that the model, with nothing slower than 20 ms, cannot hold; and HS responses by flight state. Bears on: [[limitations#^B6|B6]], [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -473,17 +473,17 @@
   - link: https://consensus.app/papers/details/w:1e89d171-b905-4a5f-9d9d-c407dd466fa4/?utm_source=claude_desktop
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: The DNg02 descending neurons as a core part of the optomotor response in flight: when they are chronically inactivated the response shrinks in proportion to the number of cells silenced, which the authors read as a population code for bilaterally asymmetric steering, on top of their role in regulating flight power. A graded silencing experiment on a named type that the MaleCNS authors' table also lists (the DNg02 types, flight). Note on the citation: not peer reviewed. Bears on: Q024, Q013, F7, experiment library.
+  - wanted for: The DNg02 descending neurons as a core part of the optomotor response in flight: when they are chronically inactivated the response shrinks in proportion to the number of cells silenced, which the authors read as a population code for bilaterally asymmetric steering, on top of their role in regulating flight power. A graded silencing experiment on a named type that the MaleCNS authors' table also lists (the DNg02 types, flight). Note on the citation: not peer reviewed. Bears on: [[Q024 wing power|Q024]], [[Q013 flight turn neurons|Q013]], [[limitations#^F7|F7]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 
 ### 6. Connectome-constrained and task-trained models of the visual system
 
-- [ ] **Lappalainen 2024.** Lappalainen JK, Tschopp FD, Prakhya S, McGill M, Nern A, Shinomiya K, Takemura SY, Gruntman E, Macke JH, Turaga SC. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* 634(8036):1132-1140, 2024.
+- [ ] **[[Lappalainen 2024]].** Lappalainen JK, Tschopp FD, Prakhya S, McGill M, Nern A, Shinomiya K, Takemura SY, Gruntman E, Macke JH, Turaga SC. Connectome-constrained networks predict neural activity across the fly visual system. *Nature* 634(8036):1132-1140, 2024.
   - link: https://doi.org/10.1038/s41586-024-07939-3
   - kind: article
   - access: open (PMC11525180)
-  - wanted for: A network with the measured connectivity of 64 cell types of the motion pathways of the optic lobe, with single-neuron and synapse parameters unknown and then optimised by deep learning to detect motion; its predictions agreed with measurements of neural activity across 26 studies. Two things for the project: a working graded (non-spiking) model of the stages from photoreceptor to T4/T5 that could stand where the dead path is, and the list of 26 studies with the tuning each cell type was checked against, which is a ready benchmark. Bears on: E1, E3, B2, L3, L4, model.
+  - wanted for: A network with the measured connectivity of 64 cell types of the motion pathways of the optic lobe, with single-neuron and synapse parameters unknown and then optimised by deep learning to detect motion; its predictions agreed with measurements of neural activity across 26 studies. Two things for the project: a working graded (non-spiking) model of the stages from photoreceptor to T4/T5 that could stand where the dead path is, and the list of 26 studies with the tuning each cell type was checked against, which is a ready benchmark. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^B2|B2]], L3, L4, model.
   - data: https://github.com/TuragaLab/flyvis (opened: a PyTorch implementation, MIT licence, offers pretrained models; documentation at turagalab.github.io/flyvis/)
   - priority: A
   - read: abstract; found with: PubMed
@@ -492,7 +492,7 @@
   - link: https://doi.org/10.1038/s41586-024-07451-8
   - kind: article
   - access: open (PMC11136655)
-  - wanted for: A deep network whose units are mapped one to one onto visual projection neuron types by "knockout training": the behavioural changes of courting males when each of more than a dozen cell types is silenced are used to fit it. The silencing data are a set of experiments (silence a named LC type, measure the male's behaviour towards a female) that could be encoded as tests, and the conclusion (combinations of types, not single channels, drive behaviour) bears on injecting features at single LC types. Bears on: E2, experiment library, model.
+  - wanted for: A deep network whose units are mapped one to one onto visual projection neuron types by "knockout training": the behavioural changes of courting males when each of more than a dozen cell types is silenced are used to fit it. The silencing data are a set of experiments (silence a named LC type, measure the male's behaviour towards a female) that could be encoded as tests, and the conclusion (combinations of types, not single channels, drive behaviour) bears on injecting features at single LC types. Bears on: [[limitations#^E2|E2]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -500,7 +500,7 @@
   - link: https://doi.org/10.7554/eLife.72067
   - kind: article
   - access: open (PMC8849349)
-  - wanted for: Anatomically constrained shallow networks trained to detect impending collisions; one of the two solutions matches the dendritic weighting of LPLC2 and reproduces measured LPLC2 responses to many stimuli. A model of how LPLC2's loom response follows from motion inputs, for computing the loom signal from T4/T5 activity in place of injecting it. Bears on: E2, model.
+  - wanted for: Anatomically constrained shallow networks trained to detect impending collisions; one of the two solutions matches the dendritic weighting of [[LPLC2]] and reproduces measured [[LPLC2]] responses to many stimuli. A model of how [[LPLC2]]'s loom response follows from motion inputs, for computing the loom signal from T4/T5 activity in place of injecting it. Bears on: [[limitations#^E2|E2]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -508,7 +508,7 @@
   - link: https://doi.org/10.1038/s41592-024-02497-y
   - kind: article
   - access: unknown
-  - wanted for: An embodied fly model with vision, olfaction and ascending feedback, including fly-fly following driven by a connectome-constrained visual network. Shows how another project put a simulated compound eye on a body and joined it to such a network; may give the eye model's ommatidia count and optics. Bears on: E1, E3, G5, model, body.
+  - wanted for: An embodied fly model with vision, olfaction and ascending feedback, including fly-fly following driven by a connectome-constrained visual network. Shows how another project put a simulated compound eye on a body and joined it to such a network; may give the eye model's ommatidia count and optics. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^G5|G5]], model, body.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -516,7 +516,7 @@
   - link: https://www.alphaxiv.org/abs/2610.10023
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: Couples the proofread adult connectome to "an anatomically faithful model of its eye": visual input goes into the eye model, through the connectome, and is read by a linear decoder centred on Kenyon cells, with the graph and the eye geometry fixed and only scalar synaptic gains and thresholds learned; compared with rewired graphs at matched wiring cost. The nearest published thing to what the project attempts (sight from a connectome with an eye model in front), so its eye model and the way it gets signal through the early visual system are worth knowing. How it was read: Consensus record. Bears on: E3, L5, model.
+  - wanted for: Couples the proofread adult connectome to "an anatomically faithful model of its eye": visual input goes into the eye model, through the connectome, and is read by a linear decoder centred on Kenyon cells, with the graph and the eye geometry fixed and only scalar synaptic gains and thresholds learned; compared with rewired graphs at matched wiring cost. The nearest published thing to what the project attempts (sight from a connectome with an eye model in front), so its eye model and the way it gets signal through the early visual system are worth knowing. How it was read: Consensus record. Bears on: [[limitations#^E3|E3]], L5, model.
   - priority: B
   - read: abstract; found with: alphaXiv
 
@@ -526,7 +526,7 @@
   - link: https://doi.org/10.7554/eLife.21022
   - kind: article
   - access: open (PMC5293491)
-  - wanted for: The anatomy of 22 lobula columnar (LC) types and, for several, the behaviour evoked by optogenetic activation in freely moving flies; two types give avoidance like that to a loom and respond to looming, another responds to a small moving object; activation on one side gives turning towards or away depending on type. The catalogue of "activate LC type X, the fly does Y", each of which can be a test. Bears on: experiment library, E2, Q008, Q027.
+  - wanted for: The anatomy of 22 lobula columnar (LC) types and, for several, the behaviour evoked by optogenetic activation in freely moving flies; two types give avoidance like that to a loom and respond to looming, another responds to a small moving object; activation on one side gives turning towards or away depending on type. The catalogue of "activate LC type X, the fly does Y", each of which can be a test. Bears on: experiment library, [[limitations#^E2|E2]], [[Q008 escape direction|Q008]], [[Q027 proboscis on looming|Q027]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -534,7 +534,7 @@
   - link: https://doi.org/10.1038/nature24626
   - kind: article
   - access: open (PMC7457385)
-  - wanted for: LPLC2: each of the four arms of its dendrite lies in one lobula plate layer along that layer's preferred direction, so the cell responds to outward motion from the centre of its receptive field, with inhibition for inward motion; it does not respond to contraction, wide-field rotation or luminance change, and it ends on the giant fibre. The mechanism by which a loom signal arises from T4/T5, and the stimuli LPLC2 must not answer, which the injected signal cannot be checked against today. Bears on: E2, E1, Q018, experiment library.
+  - wanted for: [[LPLC2]]: each of the four arms of its dendrite lies in one lobula plate layer along that layer's preferred direction, so the cell responds to outward motion from the centre of its receptive field, with inhibition for inward motion; it does not respond to contraction, wide-field rotation or luminance change, and it ends on the giant fibre. The mechanism by which a loom signal arises from T4/T5, and the stimuli [[LPLC2]] must not answer, which the injected signal cannot be checked against today. Bears on: [[limitations#^E2|E2]], [[limitations#^E1|E1]], [[Q018 giant fiber 130 hz|Q018]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -542,7 +542,7 @@
   - link: https://doi.org/10.1016/j.cub.2019.01.079
   - kind: article
   - access: unknown
-  - wanted for: Patch-clamp recordings of the giant fibre: LC4 gives the angular velocity component of its looming response and LPLC2 the whole angular size component; silencing LPLC2 removes the size component; both synapse directly on the giant fibre; a model (a linear function of angular velocity plus a Gaussian function of angular size) reproduces the response and its peak time. The abstract also says it is the timing of a single giant fibre spike that sets the kind of take-off, which is the thing to compare the model's giant fibre with, not a sustained rate. Bears on: Q018, E2, F6, experiment library, model. (Key has a "b" because the project already cites another Ache et al. 2019.)
+  - wanted for: Patch-clamp recordings of the giant fibre: [[LC4]] gives the angular velocity component of its looming response and [[LPLC2]] the whole angular size component; silencing [[LPLC2]] removes the size component; both synapse directly on the giant fibre; a model (a linear function of angular velocity plus a Gaussian function of angular size) reproduces the response and its peak time. The abstract also says it is the timing of a single giant fibre spike that sets the kind of take-off, which is the thing to compare the model's giant fibre with, not a sustained rate. Bears on: [[Q018 giant fiber 130 hz|Q018]], [[limitations#^E2|E2]], [[limitations#^F6|F6]], experiment library, model. (Key has a "b" because the project already cites another Ache et al. 2019.)
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -550,7 +550,7 @@
   - link: https://doi.org/10.1016/j.cub.2008.07.094
   - kind: article
   - access: unknown
-  - wanted for: High-speed video of escapes from a looming stimulus: about 200 ms before take-off flies begin postural adjustments that place the centre of mass so that leg extension pushes them away from the stimulus; the adjustments depend on the starting posture, and a direction is planned even when the fly does not jump. The behavioural measurement of escape direction and its timing. Bears on: Q008, F5, Q030, experiment library. (Key has a "b" because the project already cites another Card et al. 2008.)
+  - wanted for: High-speed video of escapes from a looming stimulus: about 200 ms before take-off flies begin postural adjustments that place the centre of mass so that leg extension pushes them away from the stimulus; the adjustments depend on the starting posture, and a direction is planned even when the fly does not jump. The behavioural measurement of escape direction and its timing. Bears on: [[Q008 escape direction|Q008]], [[limitations#^F5|F5]], [[Q030 the tick|Q030]], experiment library. (Key has a "b" because the project already cites another Card et al. 2008.)
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -558,7 +558,7 @@
   - link: https://doi.org/10.1016/j.neuron.2022.02.013
   - kind: article
   - access: unknown
-  - wanted for: Single-neuron calcium imaging of 10 optic glomeruli: their selectivity for looming against drifting objects and their size tuning, with new detectors for objects below the lens resolution (LC18) and for line motion (LC25), and a connectome analysis of which glomeruli downstream neurons combine. Tuning for ten LC types under one set of stimuli. Bears on: E2, experiment library.
+  - wanted for: Single-neuron calcium imaging of 10 optic glomeruli: their selectivity for looming against drifting objects and their size tuning, with new detectors for objects below the lens resolution ([[LC18]]) and for line motion (LC25), and a connectome analysis of which glomeruli downstream neurons combine. Tuning for ten LC types under one set of stimuli. Bears on: [[limitations#^E2|E2]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -566,7 +566,7 @@
   - link: https://doi.org/10.1016/j.cub.2017.01.012
   - kind: article
   - access: open (PMC5340600)
-  - wanted for: LC11 responds to a small dark moving object in any direction (down to 2.2 degrees, less than half a facet) and little to flicker, long bars or gratings; the responsive area is 20 degrees wide; blocking inhibition abolishes the small-object selectivity. Numbers for a small-target detector. Bears on: E2, experiment library.
+  - wanted for: [[LC11]] responds to a small dark moving object in any direction (down to 2.2 degrees, less than half a facet) and little to flicker, long bars or gratings; the responsive area is 20 degrees wide; blocking inhibition abolishes the small-object selectivity. Numbers for a small-target detector. Bears on: [[limitations#^E2|E2]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -574,7 +574,7 @@
   - link: https://doi.org/10.1016/j.cell.2018.06.020
   - kind: article
   - access: unknown
-  - wanted for: Males with LC10 silenced cannot orient towards or stay near the female or choose the wing on her side; LC10 responds to small moving objects; activating LC10 on one side gives orienting and extension of the wing on that side, more strongly in a courtship state set by P1 neurons. Silencing and activation experiments with outcomes for the male connectome, and a state dependence the model lacks. Bears on: experiment library, E2, D2.
+  - wanted for: Males with LC10 silenced cannot orient towards or stay near the female or choose the wing on her side; LC10 responds to small moving objects; activating LC10 on one side gives orienting and extension of the wing on that side, more strongly in a courtship state set by P1 neurons. Silencing and activation experiments with outcomes for the male connectome, and a state dependence the model lacks. Bears on: experiment library, [[limitations#^E2|E2]], [[limitations#^D2|D2]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -582,7 +582,7 @@
   - link: https://doi.org/10.1152/jn.00073.2009
   - kind: article
   - access: open (PMC3817277)
-  - wanted for: Escape from looming stimuli does not rely on the giant fibres and is a less stereotyped motor sequence than the one they evoke; its timing follows descending interneurons that signal a threshold angular size of the approaching object. Electrophysiology of the second (non giant fibre) escape pathway, with the timing rule; bears on the order of the model's two escapes. Bears on: F6, Q008, Q018, findings 29, experiment library.
+  - wanted for: Escape from looming stimuli does not rely on the giant fibres and is a less stereotyped motor sequence than the one they evoke; its timing follows descending interneurons that signal a threshold angular size of the approaching object. Electrophysiology of the second (non giant fibre) escape pathway, with the timing rule; bears on the order of the model's two escapes. Bears on: [[limitations#^F6|F6]], [[Q008 escape direction|Q008]], [[Q018 giant fiber 130 hz|Q018]], findings 29, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -590,7 +590,7 @@
   - link: https://doi.org/10.1038/s41467-018-05875-1
   - kind: article
   - access: open (PMC6135764)
-  - wanted for: Flies shown looming stimuli in a closed arena freeze or flee, with the probability depending on walking speed at the time; silencing the DNp09 descending neurons disrupts freezing and not fleeing; activating both DNp09 gives running and freezing depending on state. DNp09 is the P9 neuron that the project's references list, after Sapkal et al. 2024, as a command for forward walking with turning; this says what else it does, and gives a quantified choice (freeze or flee against walking speed) for a loom shown to a walking fly. Bears on: experiment library, E2, D1.
+  - wanted for: Flies shown looming stimuli in a closed arena freeze or flee, with the probability depending on walking speed at the time; silencing the [[DNp09]] descending neurons disrupts freezing and not fleeing; activating both [[DNp09]] gives running and freezing depending on state. [[DNp09]] is the P9 neuron that the project's references list, after Sapkal et al. 2024, as a command for forward walking with turning; this says what else it does, and gives a quantified choice (freeze or flee against walking speed) for a loom shown to a walking fly. Bears on: experiment library, [[limitations#^E2|E2]], [[limitations#^D1|D1]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -598,7 +598,7 @@
   - link: https://doi.org/10.1126/science.1248955
   - kind: article
   - access: unknown
-  - wanted for: High-speed video and tracking of flying flies meeting looming stimuli: a directed banked turn (a fast body rotation and an active counter-rotation) made within a few wingbeats. The measured evasive manoeuvre in flight and its speed, to compare with the turn the model commands in flight on a loom. Bears on: Q008, Q013, Q030, experiment library.
+  - wanted for: High-speed video and tracking of flying flies meeting looming stimuli: a directed banked turn (a fast body rotation and an active counter-rotation) made within a few wingbeats. The measured evasive manoeuvre in flight and its speed, to compare with the turn the model commands in flight on a loom. Bears on: [[Q008 escape direction|Q008]], [[Q013 flight turn neurons|Q013]], [[Q030 the tick|Q030]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -606,7 +606,7 @@
   - link: https://doi.org/10.7554/eLife.57685
   - kind: article
   - access: open (PMC7744102)
-  - wanted for: LC6 (loom responsive): cell types downstream of its glomerulus respond more strongly to looming in different parts of the visual field, so position survives where retinotopy seems lost; EM reconstruction of all LC6 inputs to the glomerulus shows the circuits for this and for suppression from the other side. Evidence, with named downstream types, that the direction of a loom is carried past the glomerulus. Bears on: Q008, E2, E9 (the direction of a loom).
+  - wanted for: LC6 (loom responsive): cell types downstream of its glomerulus respond more strongly to looming in different parts of the visual field, so position survives where retinotopy seems lost; EM reconstruction of all LC6 inputs to the glomerulus shows the circuits for this and for suppression from the other side. Evidence, with named downstream types, that the direction of a loom is carried past the glomerulus. Bears on: [[Q008 escape direction|Q008]], [[limitations#^E2|E2]], [[limitations#^E9|E9]] (the direction of a loom).
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -614,7 +614,7 @@
   - link: https://doi.org/10.1016/j.cub.2020.04.068
   - kind: article
   - access: open (PMC8716191)
-  - wanted for: LC11 is necessary for the stopping of walking flies at a small visual object and its activation promotes stopping; a quantitative model of its small-object selectivity from fast-adapting, size-tuned inputs reproduces its responses. A silencing and an activation experiment with a walking outcome, and a fitted model of a small-target cell. Bears on: experiment library, E2, model.
+  - wanted for: [[LC11]] is necessary for the stopping of walking flies at a small visual object and its activation promotes stopping; a quantitative model of its small-object selectivity from fast-adapting, size-tuned inputs reproduces its responses. A silencing and an activation experiment with a walking outcome, and a fitted model of a small-target cell. Bears on: experiment library, [[limitations#^E2|E2]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -622,15 +622,15 @@
   - link: https://doi.org/10.7554/eLife.82587
   - kind: article
   - access: open (PMC9651947)
-  - wanted for: Volumetric imaging across the population of visual projection neurons: features are represented jointly, and the cells tuned to small objects have their gain reduced during walking saccades by a motor-related signal and by a visual signal of the animal's rotation. Suppression of self-motion at the feature detectors in a walking fly, which is the case E4 leaves open. Bears on: E4, E2, Q009.
+  - wanted for: Volumetric imaging across the population of visual projection neurons: features are represented jointly, and the cells tuned to small objects have their gain reduced during walking saccades by a motor-related signal and by a visual signal of the animal's rotation. Suppression of self-motion at the feature detectors in a walking fly, which is the case [[limitations#^E4|E4]] leaves open. Bears on: [[limitations#^E4|E4]], [[limitations#^E2|E2]], [[Q009 image motion response|Q009]].
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **von Reyn 2014.** von Reyn CR, Breads P, Peek MY, Zheng GZ, Williamson WR, Yee AL, Leonardo A, Card GM. A spike-timing mechanism for action selection. *Nature Neuroscience* 17(7):962-70, 2014.
+- [ ] **[[von Reyn 2014]].** von Reyn CR, Breads P, Peek MY, Zheng GZ, Williamson WR, Yee AL, Leonardo A, Card GM. A spike-timing mechanism for action selection. *Nature Neuroscience* 17(7):962-70, 2014.
   - link: https://doi.org/10.1038/nn.3741
   - kind: article
   - access: unknown
-  - wanted for: A looming stimulus gives either a long take-off sequence that starts stable flight or a short one that gives up stability for speed; intracellular recording of the giant fibre during head-fixed escape shows that the timing of its spike relative to the parallel circuits decides which; a model in which the giant fibre circuit has the higher threshold but can override. The measured order and timing of the two escape pathways, against which the model's reversed order (F6) is to be judged, and giant fibre recordings to replace the second-hand 130 Hz figure. Bears on: F6, Q018, Q008, findings 29, Q030, experiment library.
+  - wanted for: A looming stimulus gives either a long take-off sequence that starts stable flight or a short one that gives up stability for speed; intracellular recording of the giant fibre during head-fixed escape shows that the timing of its spike relative to the parallel circuits decides which; a model in which the giant fibre circuit has the higher threshold but can override. The measured order and timing of the two escape pathways, against which the model's reversed order ([[limitations#^F6|F6]]) is to be judged, and giant fibre recordings to replace the second-hand 130 Hz figure. Bears on: [[limitations#^F6|F6]], [[Q018 giant fiber 130 hz|Q018]], [[Q008 escape direction|Q008]], findings 29, [[Q030 the tick|Q030]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -638,7 +638,7 @@
   - link: https://doi.org/10.1016/j.celrep.2018.10.048
   - kind: article
   - access: unknown
-  - wanted for: The FlyPEZ system (single flies released onto a platform under a spherical projection display and filmed at high speed), used to model the input-output function of directional looming-evoked escape take-offs and to show a millisecond-scale effect of silencing one visual projection neuron type. The take-off direction against loom direction function that Q008 needs, and the standard apparatus for loom escape experiments. Bears on: Q008, F5, experiment library, arena standards.
+  - wanted for: The FlyPEZ system (single flies released onto a platform under a spherical projection display and filmed at high speed), used to model the input-output function of directional looming-evoked escape take-offs and to show a millisecond-scale effect of silencing one visual projection neuron type. The take-off direction against loom direction function that [[Q008 escape direction|Q008]] needs, and the standard apparatus for loom escape experiments. Bears on: [[Q008 escape direction|Q008]], [[limitations#^F5|F5]], experiment library, arena standards.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -646,7 +646,7 @@
   - link: https://doi.org/10.1016/j.neuron.2017.05.036
   - kind: article
   - access: unknown
-  - wanted for: A visual projection neuron type carries approach information to the giant fibre; removing it during looming stimuli shows it encodes angular expansion velocity, while other inputs encode angular size; the choice and timing of the motor programme come from linear integration of the two in the giant fibre, which biases fast looms to giant fibre escapes. May have escape probability and timing against the loom's size-to-speed ratio, which is what a simulated loom experiment would be scored on. Bears on: Q018, F6, E2, L4, experiment library.
+  - wanted for: A visual projection neuron type carries approach information to the giant fibre; removing it during looming stimuli shows it encodes angular expansion velocity, while other inputs encode angular size; the choice and timing of the motor programme come from linear integration of the two in the giant fibre, which biases fast looms to giant fibre escapes. May have escape probability and timing against the loom's size-to-speed ratio, which is what a simulated loom experiment would be scored on. Bears on: [[Q018 giant fiber 130 hz|Q018]], [[limitations#^F6|F6]], [[limitations#^E2|E2]], L4, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -654,7 +654,7 @@
   - link: https://doi.org/10.1038/s41586-025-09037-4
   - kind: article
   - access: open (PMC12350164)
-  - wanted for: LPLC2 drives escape preferentially for stimuli approaching from the dorsal visual field, with weaker responses ventrally, matching a dorsoventral gradient of synapse number at its inputs and outputs. A graded, position-dependent weight from a loom detector onto escape neurons: something the connectome's contact counts should show and a simulated escape should reproduce (more escapes to looms from above). Bears on: Q008, E2, E9, experiment library.
+  - wanted for: [[LPLC2]] drives escape preferentially for stimuli approaching from the dorsal visual field, with weaker responses ventrally, matching a dorsoventral gradient of synapse number at its inputs and outputs. A graded, position-dependent weight from a loom detector onto escape neurons: something the connectome's contact counts should show and a simulated escape should reproduce (more escapes to looms from above). Bears on: [[Q008 escape direction|Q008]], [[limitations#^E2|E2]], [[limitations#^E9|E9]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -662,7 +662,7 @@
   - link: https://doi.org/10.1242/bio.012690
   - kind: article
   - access: open (PMC4582123)
-  - wanted for: Tethered flying flies turn away from an expansion flow field shown at the side and make a landing response to one shown in front; the response does not depend on the overall luminance change or edge acceleration, and it is lost when T4 and T5 are blocked. A block experiment with two outcomes (no avoidance turn, no landing response), and the statement that in the fly a patterned surface that expands does drive these responses, where the project's loom is measured for compact objects only. Bears on: E2, experiment library, Q020.
+  - wanted for: Tethered flying flies turn away from an expansion flow field shown at the side and make a landing response to one shown in front; the response does not depend on the overall luminance change or edge acceleration, and it is lost when T4 and T5 are blocked. A block experiment with two outcomes (no avoidance turn, no landing response), and the statement that in the fly a patterned surface that expands does drive these responses, where the project's loom is measured for compact objects only. Bears on: [[limitations#^E2|E2]], experiment library, [[Q020 alarm and landing|Q020]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -670,7 +670,7 @@
   - link: https://doi.org/10.1016/j.cub.2017.03.004
   - kind: article
   - access: open (PMC6309624)
-  - wanted for: A descending neuron (not named in the abstract) whose activity goes with spontaneous and visually elicited fast turns in tethered flight, not with the slower compensatory response to horizontal motion, and whose activation appears sufficient for turns. A candidate for the neuron from which a flight saccade is read; with Ros et al. 2024 (already cited) it bears on the sign of the flight turn decoder. Bears on: Q013, F4, experiment library.
+  - wanted for: A descending neuron (not named in the abstract) whose activity goes with spontaneous and visually elicited fast turns in tethered flight, not with the slower compensatory response to horizontal motion, and whose activation appears sufficient for turns. A candidate for the neuron from which a flight saccade is read; with Ros et al. 2024 (already cited) it bears on the sign of the flight turn decoder. Bears on: [[Q013 flight turn neurons|Q013]], [[limitations#^F4|F4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -680,7 +680,7 @@
   - link: https://doi.org/10.1093/genetics/iyad064
   - kind: review
   - access: open (PMC10213501)
-  - wanted for: A FlyBook review that starts with vision-guided behaviours and the common methods for probing visual circuits, then goes from the periphery to descending motor control: contrast and motion detection, feature selectivity, navigation and visual learning. The one review to read first; it should lead to the primary sources for every sub-area here. Bears on: E1 to E5, experiment library.
+  - wanted for: A FlyBook review that starts with vision-guided behaviours and the common methods for probing visual circuits, then goes from the periphery to descending motor control: contrast and motion detection, feature selectivity, navigation and visual learning. The one review to read first; it should lead to the primary sources for every sub-area here. Bears on: [[limitations#^E1|E1]] to [[limitations#^E5|E5]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -688,7 +688,7 @@
   - link: https://doi.org/10.1242/jeb.007807
   - kind: article
   - access: unknown
-  - wanted for: The spatial, temporal and contrast properties of rotation and expansion stimuli varied systematically, with the time course and amplitude of the steering response of tethered flying flies quantified. The tuning curves (response against temporal frequency, spatial wavelength and contrast) that a simulated optomotor experiment in flight would be scored against. Bears on: Q009, E1, E5, L4, experiment library.
+  - wanted for: The spatial, temporal and contrast properties of rotation and expansion stimuli varied systematically, with the time course and amplitude of the steering response of tethered flying flies quantified. The tuning curves (response against temporal frequency, spatial wavelength and contrast) that a simulated optomotor experiment in flight would be scored against. Bears on: [[Q009 image motion response|Q009]], [[limitations#^E1|E1]], [[limitations#^E5|E5]], L4, experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -696,7 +696,7 @@
   - link: https://doi.org/10.1016/j.neuron.2018.10.028
   - kind: article
   - access: open (PMC6405217)
-  - wanted for: Walking flies slow down with visual motion, by an algorithm tuned to the speed of the motion and largely independent of its direction and spatial structure, through circuits that overlap with those for turning. The measured effect of image motion on forward walking speed: in the model image motion raises the forward command (findings 22 to 24), where the abstract says flies slow. Bears on: Q009, E4, E5, experiment library.
+  - wanted for: Walking flies slow down with visual motion, by an algorithm tuned to the speed of the motion and largely independent of its direction and spatial structure, through circuits that overlap with those for turning. The measured effect of image motion on forward walking speed: in the model image motion raises the forward command (findings 22 to 24), where the abstract says flies slow. Bears on: [[Q009 image motion response|Q009]], [[limitations#^E4|E4]], [[limitations#^E5|E5]], experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -704,7 +704,7 @@
   - link: https://doi.org/10.1016/j.cub.2010.06.072
   - kind: article
   - access: open (PMC4435946)
-  - wanted for: Calcium imaging of HS cells in head-fixed flies walking on a ball: responses to motion are stronger when walking than when resting, scale with walking speed, and the best temporal frequency shifts upward. The walking-state gain on motion vision, which the model has no state for. Bears on: D4, Q009, E5, experiment library.
+  - wanted for: Calcium imaging of HS cells in head-fixed flies walking on a ball: responses to motion are stronger when walking than when resting, scale with walking speed, and the best temporal frequency shifts upward. The walking-state gain on motion vision, which the model has no state for. Bears on: [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], [[limitations#^E5|E5]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -712,7 +712,7 @@
   - link: https://doi.org/10.1038/nn.2492
   - kind: article
   - access: unknown
-  - wanted for: Whole-cell recordings of VS cells in tethered flies: peak-to-peak responses to motion double in flight compared with rest, with a lower membrane resistance suggesting more synaptic drive. The number for the flight-state gain. Bears on: D4, Q009, experiment library.
+  - wanted for: Whole-cell recordings of VS cells in tethered flies: peak-to-peak responses to motion double in flight compared with rest, with a lower membrane resistance suggesting more synaptic drive. The number for the flight-state gain. Bears on: [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -720,7 +720,7 @@
   - link: https://doi.org/10.1016/j.cub.2012.10.034
   - kind: article
   - access: unknown
-  - wanted for: Octopamine applied to a resting fly mimics the flight boost of VS cell responses; octopamine neurons that project to the optic lobes are more active in flight and are necessary and sufficient for the boost. Names the modulator and the cells that would carry a flight state to the visual system. Bears on: D4, B6, Q009, experiment library.
+  - wanted for: Octopamine applied to a resting fly mimics the flight boost of VS cell responses; octopamine neurons that project to the optic lobes are more active in flight and are necessary and sufficient for the boost. Names the modulator and the cells that would carry a flight state to the visual system. Bears on: [[limitations#^D4|D4]], [[limitations#^B6|B6]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -728,7 +728,7 @@
   - link: https://doi.org/10.1038/nn.4083
   - kind: article
   - access: open (PMC6327952)
-  - wanted for: Visual neurons receive motor-related inputs during rapid flight turns, with the sign and latency to cancel each cell's visual response to the turn; the abstract speaks of precise measurements of behavioural and neuronal response latencies. The evidence that the fly does remove its own movement from what optic flow cells report, for fast turns in flight. Bears on: E4, Q009, Q030.
+  - wanted for: Visual neurons receive motor-related inputs during rapid flight turns, with the sign and latency to cancel each cell's visual response to the turn; the abstract speaks of precise measurements of behavioural and neuronal response latencies. The evidence that the fly does remove its own movement from what optic flow cells report, for fast turns in flight. Bears on: [[limitations#^E4|E4]], [[Q009 image motion response|Q009]], [[Q030 the tick|Q030]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -736,7 +736,7 @@
   - link: https://doi.org/10.1016/j.cell.2016.12.005
   - kind: article
   - access: open (PMC6320683)
-  - wanted for: Motion-sensitive visual neurons regulate gaze-stabilising head movements; during flight turns, motor-related inputs silence their predicted responses to rotation about the axis of the turn and keep sensitivity about the others. Says how much is cancelled and for which axis, and bears on the head not moving in the reduced body. Bears on: E4, G5, Q009.
+  - wanted for: Motion-sensitive visual neurons regulate gaze-stabilising head movements; during flight turns, motor-related inputs silence their predicted responses to rotation about the axis of the turn and keep sensitivity about the others. Says how much is cancelled and for which axis, and bears on the head not moving in the reduced body. Bears on: [[limitations#^E4|E4]], [[limitations#^G5|G5]], [[Q009 image motion response|Q009]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -744,7 +744,7 @@
   - link: https://doi.org/10.1016/j.cub.2021.09.068
   - kind: article
   - access: unknown
-  - wanted for: Patch-clamp recordings in tethered flying flies: motor-related signals in motion-sensitive neurons during turns to looming discs and spontaneous turns, weak or absent during optomotor turns. The rule for when the fly's own motion is suppressed, which is what E4 leaves open. Bears on: E4, Q009.
+  - wanted for: Patch-clamp recordings in tethered flying flies: motor-related signals in motion-sensitive neurons during turns to looming discs and spontaneous turns, weak or absent during optomotor turns. The rule for when the fly's own motion is suppressed, which is what [[limitations#^E4|E4]] leaves open. Bears on: [[limitations#^E4|E4]], [[Q009 image motion response|Q009]].
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -752,7 +752,7 @@
   - link: https://doi.org/10.1242/jeb.037945
   - kind: article
   - access: open (PMC2846167)
-  - wanted for: White-noise analysis in tethered flight giving the linear filters from optic flow about three axes to the sum and difference of wingbeat amplitudes: pure delays of about 20 ms and a time to peak of about 100 ms, and the filters predict over half the variance for most stimuli. The time course of the optomotor response as a kernel that a simulated fly's response could be compared with directly, and a behavioural latency for vision in flight. Bears on: Q009, Q030, L8, experiment library.
+  - wanted for: White-noise analysis in tethered flight giving the linear filters from optic flow about three axes to the sum and difference of wingbeat amplitudes: pure delays of about 20 ms and a time to peak of about 100 ms, and the filters predict over half the variance for most stimuli. The time course of the optomotor response as a kernel that a simulated fly's response could be compared with directly, and a behavioural latency for vision in flight. Bears on: [[Q009 image motion response|Q009]], [[Q030 the tick|Q030]], L8, experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -760,7 +760,7 @@
   - link: https://doi.org/10.1073/pnas.1920846117
   - kind: article
   - access: open (PMC7502703)
-  - wanted for: A control-theoretic study of gaze stabilisation in tethered flight: head movements follow the visual stimulus in as little as 10 ms and wing steering lags by more than 40 ms; fixing the head lowers wingbeat frequency and thrust. Latencies for two motor outputs of vision, and a measure of what a body with a fixed head (G5) gets wrong. Bears on: Q030, G5, Q009.
+  - wanted for: A control-theoretic study of gaze stabilisation in tethered flight: head movements follow the visual stimulus in as little as 10 ms and wing steering lags by more than 40 ms; fixing the head lowers wingbeat frequency and thrust. Latencies for two motor outputs of vision, and a measure of what a body with a fixed head ([[limitations#^G5|G5]]) gets wrong. Bears on: [[Q030 the tick|Q030]], [[limitations#^G5|G5]], [[Q009 image motion response|Q009]].
   - priority: A
   - read: abstract; found with: Consensus
 
@@ -768,7 +768,7 @@
   - link: https://doi.org/10.1242/jeb.00724
   - kind: article
   - access: unknown
-  - wanted for: In a flight simulator, flies turn away from visual expansion centred at the side with three times the amplitude of their response to rotation; motion confined to the rear visual field inverts the optomotor response. A test of where on the eye motion is injected, and of motion on one eye against both (a next step of Q009). Bears on: Q009, E1, experiment library.
+  - wanted for: In a flight simulator, flies turn away from visual expansion centred at the side with three times the amplitude of their response to rotation; motion confined to the rear visual field inverts the optomotor response. A test of where on the eye motion is injected, and of motion on one eye against both (a next step of [[Q009 image motion response|Q009]]). Bears on: [[Q009 image motion response|Q009]], [[limitations#^E1|E1]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -776,7 +776,7 @@
   - link: https://doi.org/10.7554/eLife.86076
   - kind: article
   - access: open (PMC10522332)
-  - wanted for: With long-lasting, high-contrast, slow-moving stimuli flies suppress and even reverse the optomotor turn over several seconds; it needs T4 and T5 and seems to arise downstream of the lobula plate. A warning for scoring: "turns with the drum" is not the fly's response under every stimulus, and the project's drum (57 degrees per second, held) may be such a stimulus. Bears on: Q009, E5, experiment library.
+  - wanted for: With long-lasting, high-contrast, slow-moving stimuli flies suppress and even reverse the optomotor turn over several seconds; it needs T4 and T5 and seems to arise downstream of the lobula plate. A warning for scoring: "turns with the drum" is not the fly's response under every stimulus, and the project's drum (57 degrees per second, held) may be such a stimulus. Bears on: [[Q009 image motion response|Q009]], [[limitations#^E5|E5]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -784,7 +784,7 @@
   - link: https://doi.org/10.1038/nn.3386
   - kind: article
   - access: unknown
-  - wanted for: Blocking T4 and T5 abolishes the optomotor response completely, yet the flies still fixate a black bar, less well: a position circuit runs in parallel with the motion circuit. A block experiment with two stated outcomes (no optomotor turn; bar fixation kept), and the reason bar fixation cannot be had from T4/T5 injection alone. Bears on: experiment library, E1, E2, Q009.
+  - wanted for: Blocking T4 and T5 abolishes the optomotor response completely, yet the flies still fixate a black bar, less well: a position circuit runs in parallel with the motion circuit. A block experiment with two stated outcomes (no optomotor turn; bar fixation kept), and the reason bar fixation cannot be had from T4/T5 injection alone. Bears on: experiment library, [[limitations#^E1|E1]], [[limitations#^E2|E2]], [[Q009 image motion response|Q009]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -792,7 +792,7 @@
   - link: https://doi.org/10.1016/j.cub.2008.02.054
   - kind: article
   - access: unknown
-  - wanted for: In free flight and in a tethered flight simulator, flies are attracted to long vertical objects and repelled by small ones, the aversion depending on the vertical size of the moving object and not on looming. A rule of object response by size to score a simulated fly against (a post against a small ball). Bears on: experiment library, E2.
+  - wanted for: In free flight and in a tethered flight simulator, flies are attracted to long vertical objects and repelled by small ones, the aversion depending on the vertical size of the moving object and not on looming. A rule of object response by size to score a simulated fly against (a post against a small ball). Bears on: experiment library, [[limitations#^E2|E2]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -800,7 +800,7 @@
   - link: https://doi.org/10.1038/nature10131
   - kind: article
   - access: open (PMC3169673)
-  - wanted for: A visual place learning platform: flies form and keep visual place memories that guide navigation; silencing neurons of the ellipsoid body, not the mushroom bodies, prevents it. The assay and the outcome for visual place learning, for when the model can learn. Bears on: D3, experiment library, J1.
+  - wanted for: A visual place learning platform: flies form and keep visual place memories that guide navigation; silencing neurons of the ellipsoid body, not the mushroom bodies, prevents it. The assay and the outcome for visual place learning, for when the model can learn. Bears on: [[limitations#^D3|D3]], experiment library, J1.
   - priority: C
   - read: abstract; found with: PubMed
 
@@ -808,7 +808,7 @@
   - link: https://doi.org/10.1016/j.cub.2018.07.002
   - kind: article
   - access: open (PMC7301569)
-  - wanted for: In a flight simulator flies hold arbitrary headings to a simulated sun and remember them for hours; E-PG cells track the sun stimulus; with E-PG silenced flies no longer hold arbitrary headings and show frontal phototaxis instead. A silencing experiment with a behavioural outcome that separates compass-guided heading from reflex phototaxis. Bears on: experiment library, E3 (brightness as such reaches nothing).
+  - wanted for: In a flight simulator flies hold arbitrary headings to a simulated sun and remember them for hours; E-PG cells track the sun stimulus; with E-PG silenced flies no longer hold arbitrary headings and show frontal phototaxis instead. A silencing experiment with a behavioural outcome that separates compass-guided heading from reflex phototaxis. Bears on: experiment library, [[limitations#^E3|E3]] (brightness as such reaches nothing).
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -816,7 +816,7 @@
   - link: https://doi.org/10.1016/j.cub.2011.11.028
   - kind: article
   - access: open (PMC3258365)
-  - wanted for: Flies align with the e-vector of linearly polarised light shown from above or below; R7 and R8 of the dorsal rim ommatidia are necessary and sufficient for the dorsal response, and combinations of outer and inner photoreceptors serve the ventral one. A behaviour that depends on named photoreceptors of named ommatidia, which the R7/R8 path could be tested on. Bears on: E3, experiment library, Q023.
+  - wanted for: Flies align with the e-vector of linearly polarised light shown from above or below; R7 and R8 of the dorsal rim ommatidia are necessary and sufficient for the dorsal response, and combinations of outer and inner photoreceptors serve the ventral one. A behaviour that depends on named photoreceptors of named ommatidia, which the R7/R8 path could be tested on. Bears on: [[limitations#^E3|E3]], experiment library, [[Q023 photoreceptor columns|Q023]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -824,7 +824,7 @@
   - link: https://doi.org/10.3389/fnbeh.2014.00365
   - kind: article
   - access: open (PMC4205811)
-  - wanted for: Tracking of freely walking flies: they separate turning from forward movement by saccades of about 15 degrees within a tenth of a second; the head moves up to 20 degrees on the body but moves with the body during saccadic turns. Numbers for how a walking fly turns (to compare with the turn command the model produces), and evidence on what a fixed head costs in walking. Bears on: G5, G7, E4, experiment library.
+  - wanted for: Tracking of freely walking flies: they separate turning from forward movement by saccades of about 15 degrees within a tenth of a second; the head moves up to 20 degrees on the body but moves with the body during saccadic turns. Numbers for how a walking fly turns (to compare with the turn command the model produces), and evidence on what a fixed head costs in walking. Bears on: [[limitations#^G5|G5]], [[limitations#^G7|G7]], [[limitations#^E4|E4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -832,7 +832,7 @@
   - link: https://doi.org/10.1242/jeb.02369
   - kind: article
   - access: unknown
-  - wanted for: Free-flight body saccades change heading by about 90 degrees in roughly 70 ms; on a magnetic tether flies turn on average 35 degrees in 80 ms; saccades are triggered when an expanding object reaches a threshold size, with timing that depends little on the course of the expansion. The kinematics of the flight saccade and the trigger rule for expansion-evoked turns, against which the model's flight turn on a loom is to be set. Bears on: Q008, Q013, F4, Q030, experiment library.
+  - wanted for: Free-flight body saccades change heading by about 90 degrees in roughly 70 ms; on a magnetic tether flies turn on average 35 degrees in 80 ms; saccades are triggered when an expanding object reaches a threshold size, with timing that depends little on the course of the expansion. The kinematics of the flight saccade and the trigger rule for expansion-evoked turns, against which the model's flight turn on a loom is to be set. Bears on: [[Q008 escape direction|Q008]], [[Q013 flight turn neurons|Q013]], [[limitations#^F4|F4]], [[Q030 the tick|Q030]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -840,7 +840,7 @@
   - link: https://doi.org/10.1016/j.cub.2017.08.035
   - kind: article
   - access: open (PMC5634948)
-  - wanted for: In magnetically tethered flight a moving bar is followed by bouts of saccades with little smooth movement, a moving panorama by smooth movement with occasional saccades; bar-fixation saccades are triggered by a threshold in the time integral of the bar's error angle, optomotor saccades by a threshold in the integral of velocity. A quantitative account of bar tracking against panorama following, with a control model to compare with. Bears on: Q009, experiment library, model.
+  - wanted for: In magnetically tethered flight a moving bar is followed by bouts of saccades with little smooth movement, a moving panorama by smooth movement with occasional saccades; bar-fixation saccades are triggered by a threshold in the time integral of the bar's error angle, optomotor saccades by a threshold in the integral of velocity. A quantitative account of bar tracking against panorama following, with a control model to compare with. Bears on: [[Q009 image motion response|Q009]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -848,7 +848,7 @@
   - link: https://doi.org/10.1073/pnas.0809398107
   - kind: article
   - access: open (PMC2851746)
-  - wanted for: Differential phototaxis between spectrally different lights with subsets of photoreceptors blocked: the choice between UV and blue, and between blue and green, for flies lacking R7, either type of R8, or R1-R6. A table of outcomes by photoreceptor subtype (the preference each mutant shows) that the photoreceptor path could be tested on once anything downstream responds; says phototaxis uses all photoreceptor types where motion uses R1-R6 only. Bears on: E3, A6, experiment library.
+  - wanted for: Differential phototaxis between spectrally different lights with subsets of photoreceptors blocked: the choice between UV and blue, and between blue and green, for flies lacking R7, either type of R8, or R1-R6. A table of outcomes by photoreceptor subtype (the preference each mutant shows) that the photoreceptor path could be tested on once anything downstream responds; says phototaxis uses all photoreceptor types where motion uses R1-R6 only. Bears on: [[limitations#^E3|E3]], [[limitations#^A6|A6]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -856,7 +856,7 @@
   - link: https://doi.org/10.1016/j.neuron.2008.08.010
   - kind: article
   - access: open (PMC2665173)
-  - wanted for: The first interneurons after R7 and R8 from serial EM (Tm5 from R7, Tm9 from R8, with indirect R1-R6 input; the wide-field Dm8 takes 13 to 16 R7s), and the finding that Dm8 is necessary and sufficient for phototaxis towards ultraviolet over green. A named pathway from R7 to a behaviour with a silencing and a rescue experiment: the first thing the R7/R8 path of the simulated eye should be able to reproduce. Bears on: E3, findings 30, experiment library.
+  - wanted for: The first interneurons after R7 and R8 from serial EM (Tm5 from R7, Tm9 from R8, with indirect R1-R6 input; the wide-field Dm8 takes 13 to 16 R7s), and the finding that Dm8 is necessary and sufficient for phototaxis towards ultraviolet over green. A named pathway from R7 to a behaviour with a silencing and a rescue experiment: the first thing the R7/R8 path of the simulated eye should be able to reproduce. Bears on: [[limitations#^E3|E3]], findings 30, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -864,7 +864,7 @@
   - link: https://doi.org/10.1242/jeb.008268
   - kind: article
   - access: unknown
-  - wanted for: Forward, turning and climbing velocities of single freely flying flies from high-speed video, in a still and in a rotating panorama: saccades of on average 120 degrees within 130 ms when the surround is still, circular flight paths whose radius grows with the surround's speed when it rotates, with a force-balance model of turning. The optomotor response in free flight with numbers, as against tethered flight. Bears on: Q009, experiment library, body.
+  - wanted for: Forward, turning and climbing velocities of single freely flying flies from high-speed video, in a still and in a rotating panorama: saccades of on average 120 degrees within 130 ms when the surround is still, circular flight paths whose radius grows with the surround's speed when it rotates, with a force-balance model of turning. The optomotor response in free flight with numbers, as against tethered flight. Bears on: [[Q009 image motion response|Q009]], experiment library, body.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -872,7 +872,7 @@
   - link: https://doi.org/10.1242/jeb.074732
   - kind: article
   - access: unknown
-  - wanted for: In a tethered flight arena the turning response to visual expansion depends on its speed: flies steer towards the focus of expansion at low temporal frequency and away from it at high, and the inversion depends on whether the head is fixed to the thorax; a model of correlator-type detectors reproduces the pattern of straight flight and saccades in free flight. The reason a fly can fly forwards at all without avoiding its own optic flow, with the stimulus values at which the response turns over. Bears on: E4, G5, Q009, experiment library.
+  - wanted for: In a tethered flight arena the turning response to visual expansion depends on its speed: flies steer towards the focus of expansion at low temporal frequency and away from it at high, and the inversion depends on whether the head is fixed to the thorax; a model of correlator-type detectors reproduces the pattern of straight flight and saccades in free flight. The reason a fly can fly forwards at all without avoiding its own optic flow, with the stimulus values at which the response turns over. Bears on: [[limitations#^E4|E4]], [[limitations#^G5|G5]], [[Q009 image motion response|Q009]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -882,7 +882,7 @@
   - link: https://doi.org/10.1038/nature14446
   - kind: article
   - access: open (PMC4704792)
-  - wanted for: Calcium imaging in head-fixed flies walking on a ball in a virtual reality arena: the population of neurons whose dendrites tile the ellipsoid body encodes the fly's azimuth, follows visual landmarks when there are any, keeps going on self-motion in the dark, and persists when both are absent. The defining measurement of the heading signal; the persistence is a thing the model (nothing lasts longer than 20 ms) should be tested for. Bears on: B6, experiment library, model.
+  - wanted for: Calcium imaging in head-fixed flies walking on a ball in a virtual reality arena: the population of neurons whose dendrites tile the ellipsoid body encodes the fly's azimuth, follows visual landmarks when there are any, keeps going on self-motion in the dark, and persists when both are absent. The defining measurement of the heading signal; the persistence is a thing the model (nothing lasts longer than 20 ms) should be tested for. Bears on: [[limitations#^B6|B6]], experiment library, model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -890,7 +890,7 @@
   - link: https://doi.org/10.1126/science.aal4835
   - kind: article
   - access: unknown
-  - wanted for: In flying flies an optogenetically imposed bump of activity replaces the existing heading representation and is then maintained by the circuit; a network with local excitation and global inhibition accounts for it. An activation experiment with an outcome in neural activity, and the network model to compare the connectome's own dynamics with. Bears on: experiment library, B7, model. (Key has a "b" to keep it apart from Kim, Fenk, Lyu and Maimon 2017.)
+  - wanted for: In flying flies an optogenetically imposed bump of activity replaces the existing heading representation and is then maintained by the circuit; a network with local excitation and global inhibition accounts for it. An activation experiment with an outcome in neural activity, and the network model to compare the connectome's own dynamics with. Bears on: experiment library, [[limitations#^B7|B7]], model. (Key has a "b" to keep it apart from Kim, Fenk, Lyu and Maimon 2017.)
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -898,7 +898,7 @@
   - link: https://doi.org/10.1038/s41586-019-1772-4
   - kind: article
   - access: open (PMC7753972)
-  - wanted for: Whole-cell recordings of compass neurons: a visual cue evokes synaptic inhibition through the ring (R) neurons, each compass neuron being inhibited only by particular cue positions, and the pattern reorganises over minutes in an altered virtual environment. The sign and the physiology of the visual input to the compass, and plasticity the model does not have. Bears on: D3, B6, model, experiment library.
+  - wanted for: Whole-cell recordings of compass neurons: a visual cue evokes synaptic inhibition through the ring (R) neurons, each compass neuron being inhibited only by particular cue positions, and the pattern reorganises over minutes in an altered virtual environment. The sign and the physiology of the visual input to the compass, and plasticity the model does not have. Bears on: [[limitations#^D3|D3]], [[limitations#^B6|B6]], model, experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -906,7 +906,7 @@
   - link: https://doi.org/10.1038/s41593-019-0444-x
   - kind: article
   - access: open (PMC7688015)
-  - wanted for: Tethered walking flies hold a straight course along a bearing for hundreds of body lengths, a behaviour that depends on heading neurons; when the heading estimate is rotated by chemogenetics the fly slows and turns to bring it back. A quantified visually guided walking behaviour (menotaxis) and a perturbation experiment on the compass. Bears on: experiment library, D1.
+  - wanted for: Tethered walking flies hold a straight course along a bearing for hundreds of body lengths, a behaviour that depends on heading neurons; when the heading estimate is rotated by chemogenetics the fly slows and turns to bring it back. A quantified visually guided walking behaviour (menotaxis) and a perturbation experiment on the compass. Bears on: experiment library, [[limitations#^D1|D1]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -914,7 +914,7 @@
   - link: https://doi.org/10.1038/s41586-024-07039-2
   - kind: article
   - access: open (PMC10881397)
-  - wanted for: Imaging, electrophysiology and chemogenetic stimulation of the three populations that join the heading system to locomotion: PFL3R is recruited when the fly faces left of its goal and drives right turns, PFL3L the reverse, and PFL2 raises steering speed when the fly is far from its goal. Named steering cells with signs and an outcome, to test in the connectome, and bearing on the unexplained left lean of the steering neurons. Bears on: Q006, experiment library, model. (PubMed also lists an author correction, Nature 639:E21, 2025.)
+  - wanted for: Imaging, electrophysiology and chemogenetic stimulation of the three populations that join the heading system to locomotion: PFL3R is recruited when the fly faces left of its goal and drives right turns, PFL3L the reverse, and PFL2 raises steering speed when the fly is far from its goal. Named steering cells with signs and an outcome, to test in the connectome, and bearing on the unexplained left lean of the steering neurons. Bears on: [[Q006 steering bias|Q006]], experiment library, model. (PubMed also lists an author correction, Nature 639:E21, 2025.)
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -922,7 +922,7 @@
   - link: https://doi.org/10.7554/eLife.66039
   - kind: article
   - access: open (PMC9477501)
-  - wanted for: The complete EM connectome of the central complex with its neuron types, its sensory (including visual) and motor pathways, and the motifs proposed to extract and hold head direction. The reference for which cell types carry vision into the compass and steering out of it, to map onto MaleCNS types. Bears on: A5, model.
+  - wanted for: The complete EM connectome of the central complex with its neuron types, its sensory (including visual) and motor pathways, and the motifs proposed to extract and hold head direction. The reference for which cell types carry vision into the compass and steering out of it, to map onto MaleCNS types. Bears on: [[limitations#^A5|A5]], model.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -930,7 +930,7 @@
   - link: https://doi.org/10.1038/s41586-024-07967-z
   - kind: article
   - access: open (PMC11446847)
-  - wanted for: Every neuron of the anterior visual pathway reconstructed (MeTu neurons from the medulla to the anterior optic tubercle, TuBu neurons to the bulb, ER neurons to the compass neurons), with four MeTu types in ten subtypes, and for any ER neuron an inferred visual feature and the area of the visual field it draws on, some confirmed by physiology. The complete path from medulla columns to the compass, with predicted receptive fields per ring neuron: a ready test for a simulated eye that maps columns to directions. Bears on: Q023, A7, E3, model, experiment library.
+  - wanted for: Every neuron of the anterior visual pathway reconstructed (MeTu neurons from the medulla to the anterior optic tubercle, TuBu neurons to the bulb, ER neurons to the compass neurons), with four MeTu types in ten subtypes, and for any ER neuron an inferred visual feature and the area of the visual field it draws on, some confirmed by physiology. The complete path from medulla columns to the compass, with predicted receptive fields per ring neuron: a ready test for a simulated eye that maps columns to directions. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A7|A7]], [[limitations#^E3|E3]], model, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -938,7 +938,7 @@
   - link: https://doi.org/10.1038/nature12601
   - kind: article
   - access: open (PMC3830704)
-  - wanted for: Calcium imaging of ring neurons in head-fixed walking and flying flies: their dendrites are visually responsive and retinotopic, with receptive fields of excitatory and inhibitory subfields and orientation tuning that favours vertical features; responses are smaller in flight and unchanged by walking. Measured receptive fields of the visual input to the central complex, and a state effect in the opposite direction to that on motion vision. Bears on: E3, D4, experiment library.
+  - wanted for: Calcium imaging of ring neurons in head-fixed walking and flying flies: their dendrites are visually responsive and retinotopic, with receptive fields of excitatory and inhibitory subfields and orientation tuning that favours vertical features; responses are smaller in flight and unchanged by walking. Measured receptive fields of the visual input to the central complex, and a state effect in the opposite direction to that on motion vision. Bears on: [[limitations#^E3|E3]], [[limitations#^D4|D4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -948,7 +948,7 @@
   - link: https://doi.org/10.1016/j.jneumeth.2007.07.019
   - kind: article
   - access: unknown
-  - wanted for: The modular LED panel arena (panels of 8 by 8 LEDs with per-pixel brightness, tiled into, for example, a cylinder of 44 panels) used in much of the tethered fly work listed here, with experiments on the contrast dependence of object orientation and on ground motion in flight. The geometry, pixel size and brightness control of the standard arena, so that a simulated drum can match the real one. Bears on: Q009, experiment library, arena standards.
+  - wanted for: The modular LED panel arena (panels of 8 by 8 LEDs with per-pixel brightness, tiled into, for example, a cylinder of 44 panels) used in much of the tethered fly work listed here, with experiments on the contrast dependence of object orientation and on ground motion in flight. The geometry, pixel size and brightness control of the standard arena, so that a simulated drum can match the real one. Bears on: [[Q009 image motion response|Q009]], experiment library, arena standards.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -956,7 +956,7 @@
   - link: https://doi.org/10.1016/j.jneumeth.2014.01.010
   - kind: article
   - access: unknown
-  - wanted for: The camera-based tracking of an air-supported ball that turns a tethered walking fly's movements into a fictive path, with closed-loop visual fixation shown in Drosophila. Defines what "turning" and "forward speed" mean in the tethered walking experiments the project would compare with (ball rotation, not body movement). Bears on: Q009, experiment library, arena standards.
+  - wanted for: The camera-based tracking of an air-supported ball that turns a tethered walking fly's movements into a fictive path, with closed-loop visual fixation shown in Drosophila. Defines what "turning" and "forward speed" mean in the tethered walking experiments the project would compare with (ball rotation, not body movement). Bears on: [[Q009 image motion response|Q009]], experiment library, arena standards.
   - priority: C
   - read: abstract; found with: PubMed
 
@@ -964,15 +964,15 @@
   - link: https://doi.org/10.1101/2022.08.02.502550
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: The current generation of the modular LED arena (millisecond refresh, precise synchronisation, chosen colour combinations), used here to probe the speed limits of motion vision and the role of colour in tethered flying flies, to map the tuning of visual projection neurons across the field of view by calcium imaging, and to build low-latency closed-loop virtual environments. The temporal and spatial resolution of today's standard arena, the upper speed limit of the fly's motion vision as behaviour shows it, and a map of projection neuron tuning by position in the visual field. Not peer reviewed; bioRxiv lists no published version. Bears on: Q009, E2, Q030, experiment library, arena standards.
+  - wanted for: The current generation of the modular LED arena (millisecond refresh, precise synchronisation, chosen colour combinations), used here to probe the speed limits of motion vision and the role of colour in tethered flying flies, to map the tuning of visual projection neurons across the field of view by calcium imaging, and to build low-latency closed-loop virtual environments. The temporal and spatial resolution of today's standard arena, the upper speed limit of the fly's motion vision as behaviour shows it, and a map of projection neuron tuning by position in the visual field. Not peer reviewed; bioRxiv lists no published version. Bears on: [[Q009 image motion response|Q009]], [[limitations#^E2|E2]], [[Q030 the tick|Q030]], experiment library, arena standards.
   - data: https://reiserlab.github.io/Modular-LED-Display (the laboratory's documentation site for the display system, found by web search; not opened)
   - priority: A
   - read: abstract; found with: WebSearch
 
 ### Not found
 
-- A connectome, or any published table, in which the R1-R6 terminals are assigned to lamina cartridges or medulla columns for a whole eye. Searched with PubMed, Consensus and a web search. What came back instead: the male optic lobe article says its lamina is not all in the volume and R1-6 are undercounted (Nern 2025), and a web search summary of a 2026 article on the BANC connectome says R1-R6 and the lamina's intrinsic cells are missing from that dataset as well (not opened, not listed).
-- A count of ommatidia by sex with numbers, at a primary source. Zhao 2025 says "around 750" in its text; Hilbrant 2014 says females have the larger eyes; neither abstract gives counts for males and females.
+- A connectome, or any published table, in which the R1-R6 terminals are assigned to lamina cartridges or medulla columns for a whole eye. Searched with PubMed, Consensus and a web search. What came back instead: the male optic lobe article says its lamina is not all in the volume and R1-6 are undercounted ([[Nern 2025]]), and a web search summary of a 2026 article on the BANC connectome says R1-R6 and the lamina's intrinsic cells are missing from that dataset as well (not opened, not listed).
+- A count of ommatidia by sex with numbers, at a primary source. [[Zhao 2025]] says "around 750" in its text; Hilbrant 2014 says females have the larger eyes; neither abstract gives counts for males and females.
 - Released code for the Song and Juusola photoreceptor model (the stochastic microvilli model). A web search found the articles and no repository. The same search named a "Drosophila Photo-transduction Simulator" (Nikolic and others, Matlab, hosted at Imperial College); it was not opened and is not listed.
 - Götz KG and Wenking H, "Visual control of locomotion in the walking fruitfly Drosophila", Journal of Comparative Physiology, 1973: the classic measurement of optomotor turning in walking flies. From memory. A PubMed author query returned nothing.
 - Strauss R, Schuster S and Götz KG, "Processing of artificial visual feedback in the walking fruit fly Drosophila melanogaster", Journal of Experimental Biology, 1997: closed-loop optomotor gain in walking. From memory. A PubMed query did not return it.
@@ -981,22 +981,22 @@
 - Cruz TL, Pérez SM and Chiappe ME, "Motor context coordinates visually guided walking in Drosophila", 2021: walking flies' use of visual feedback by motor context. From memory. A PubMed query did not return it.
 - van Breugel F and Dickinson MH, "The visual control of landing and obstacle avoidance in the fruit fly Drosophila melanogaster", Journal of Experimental Biology, 2012: free-flight landing against expansion. From memory. A PubMed query did not return it.
 - Mussells Pires P and others, "Converting an allocentric goal into an egocentric steering signal", Nature, 2024: the companion of Westeinde 2024 on PFL3. From memory. A PubMed query did not return it.
-- Tschopp FD, Reiser MB and Turaga SC, "A connectome based hexagonal lattice convolutional network model of the Drosophila visual system", arXiv, 2018: the forerunner of the Lappalainen 2024 model. From memory. An alphaXiv search did not return it.
-- Any report that a fly extends its proboscis to a looming stimulus (Q027). A PubMed query for proboscis, looming and Drosophila together returned nothing.
+- Tschopp FD, Reiser MB and Turaga SC, "A connectome based hexagonal lattice convolutional network model of the Drosophila visual system", arXiv, 2018: the forerunner of the [[Lappalainen 2024]] model. From memory. An alphaXiv search did not return it.
+- Any report that a fly extends its proboscis to a looming stimulus ([[Q027 proboscis on looming|Q027]]). A PubMed query for proboscis, looming and Drosophila together returned nothing.
 - A measurement of the flicker fusion frequency or temporal resolution of Drosophila vision as a behavioural limit. Not searched for directly; Isaacson 2022 says it probed "the speed limits of motion vision".
-- The source of the "about 130 Hz" giant fibre figure of Q018. Not looked for: it belongs to the Shiu et al. model and its code, not to the visual literature. See the note below on what the visual literature says of the giant fibre.
+- The source of the "about 130 Hz" giant fibre figure of [[Q018 giant fiber 130 hz|Q018]]. Not looked for: it belongs to the Shiu et al. model and its code, not to the visual literature. See the note below on what the visual literature says of the giant fibre.
 
 ### Notes for the reviewer
 
-- **Q023, step 1 (where each ommatidium looks) looks answerable from three sources that fit together.** Zhao 2025 mapped the viewing direction of every facet by micro-CT and matched ommatidia one to one to medulla columns (in the female FAFB brain), from the centre outwards using the equator; its micro-CT data and analysis code are deposited. Nern 2025 says the male optic lobe's hexagonal coordinates "correspond one-for-one to lenses on the compound eye" and that the eye's equator was identified in it. Hoeller 2026 analyses visual pathways in the male connectome itself and has "eye maps" among its keywords. From the fetched text of Zhao 2025: binocular overlap under 20 degrees, a posterior blind spot of about 50 degrees, and the interommatidial angle smallest at the front near the equator, so a uniform 5 degree lattice about a middle 70 degrees to the side is wrong in a known direction. Götz 1964 gives 4.6 degrees between ommatidia and a 3.5 degree acceptance angle.
-- **Q023, step 2 (a column for each R1-R6) probably cannot be done from this dataset.** Nern 2025 says the lamina is the one optic lobe neuropil not wholly in the volume and that R1-6 are undercounted, with an estimated 2,777 lamina cells missing. No dataset with R1-R6 assigned was found. A suggestion, not a finding: since neural superposition brings the six receptors that look at one point onto one cartridge, a model could give each column one pooled R1-R6 input and need only the column-to-direction map of step 1; Lappalainen 2024 is a working model that starts at the photoreceptors and runs graded cells to T4/T5, with code and pretrained weights.
-- **Q018: the fly's giant fibre is described by the timing of one spike, not a rate.** The abstracts of von Reyn 2014 and Ache 2019b both say that the timing of a single giant fibre spike decides the kind of take-off. A sustained 130 Hz has nothing in the animal to be compared with. Ache 2019b offers what can be compared: the giant fibre's response to a loom as a linear function of angular velocity (from LC4) plus a Gaussian function of angular size (from LPLC2), with its peak time.
-- **F6 and finding 29 (the order of the two escapes) should be read again against von Reyn 2014 and Fotowat 2009.** By their abstracts the giant fibre circuit has the higher threshold, escape from looming stimuli does not rely on it, and it is the relative timing of the giant fibre spike and the parallel pathway that selects the short take-off. "The slow take-off pathway is recruited first" may therefore not be the reverse of the fly.
-- **Q009: two results have the opposite sign to the model's.** Creamer 2018 (walking flies slow down with visual motion) and Busch 2018 (driving HS cells on both sides slows walking), where the model's fly speeds up under image motion. For the size of the response: Chiappe 2010 and Maimon 2010 give the gain of motion-sensitive cells by walking and flight state (doubling in flight), Suver 2012 names octopamine as the carrier, Theobald 2010 gives the optomotor filter in flight (about 20 ms delay, about 100 ms to peak), Schnell 2014 a slow integrating component, and Mano 2023 warns that long, slow, high-contrast rotation makes flies turn against the drum.
+- **[[Q023 photoreceptor columns|Q023]], step 1 (where each ommatidium looks) looks answerable from three sources that fit together.** [[Zhao 2025]] mapped the viewing direction of every facet by micro-CT and matched ommatidia one to one to medulla columns (in the female FAFB brain), from the centre outwards using the equator; its micro-CT data and analysis code are deposited. [[Nern 2025]] says the male optic lobe's hexagonal coordinates "correspond one-for-one to lenses on the compound eye" and that the eye's equator was identified in it. [[Hoeller 2026]] analyses visual pathways in the male connectome itself and has "eye maps" among its keywords. From the fetched text of [[Zhao 2025]]: binocular overlap under 20 degrees, a posterior blind spot of about 50 degrees, and the interommatidial angle smallest at the front near the equator, so a uniform 5 degree lattice about a middle 70 degrees to the side is wrong in a known direction. Götz 1964 gives 4.6 degrees between ommatidia and a 3.5 degree acceptance angle.
+- **[[Q023 photoreceptor columns|Q023]], step 2 (a column for each R1-R6) probably cannot be done from this dataset.** [[Nern 2025]] says the lamina is the one optic lobe neuropil not wholly in the volume and that R1-6 are undercounted, with an estimated 2,777 lamina cells missing. No dataset with R1-R6 assigned was found. A suggestion, not a finding: since neural superposition brings the six receptors that look at one point onto one cartridge, a model could give each column one pooled R1-R6 input and need only the column-to-direction map of step 1; [[Lappalainen 2024]] is a working model that starts at the photoreceptors and runs graded cells to T4/T5, with code and pretrained weights.
+- **[[Q018 giant fiber 130 hz|Q018]]: the fly's giant fibre is described by the timing of one spike, not a rate.** The abstracts of [[von Reyn 2014]] and Ache 2019b both say that the timing of a single giant fibre spike decides the kind of take-off. A sustained 130 Hz has nothing in the animal to be compared with. Ache 2019b offers what can be compared: the giant fibre's response to a loom as a linear function of angular velocity (from [[LC4]]) plus a Gaussian function of angular size (from [[LPLC2]]), with its peak time.
+- **F6 and finding 29 (the order of the two escapes) should be read again against [[von Reyn 2014]] and Fotowat 2009.** By their abstracts the giant fibre circuit has the higher threshold, escape from looming stimuli does not rely on it, and it is the relative timing of the giant fibre spike and the parallel pathway that selects the short take-off. "The slow take-off pathway is recruited first" may therefore not be the reverse of the fly.
+- **[[Q009 image motion response|Q009]]: two results have the opposite sign to the model's.** Creamer 2018 (walking flies slow down with visual motion) and Busch 2018 (driving HS cells on both sides slows walking), where the model's fly speeds up under image motion. For the size of the response: Chiappe 2010 and Maimon 2010 give the gain of motion-sensitive cells by walking and flight state (doubling in flight), Suver 2012 names octopamine as the carrier, Theobald 2010 gives the optomotor filter in flight (about 20 ms delay, about 100 ms to peak), Schnell 2014 a slow integrating component, and Mano 2023 warns that long, slow, high-contrast rotation makes flies turn against the drum.
 - **E4 is partly the fly and partly not.** A copy of the fly's own movement reaches its optic flow cells in flight saccades (Kim 2015) and in walking (Fujiwara 2016), and small-object cells are turned down during walking saccades (Turner 2022), but motion vision is not suppressed during optomotor turns (Fenk 2021). So leaving self-motion in is right for course-stabilising turns and wrong for course-changing ones.
-- **A walking command neuron has a second published role.** Zacarias 2018: silencing DNp09 (P9, which `references.md` lists as a command for forward walking with turning) disrupts freezing to looming stimuli and leaves fleeing, and activating both DNp09 gives running and freezing depending on state. A loom shown to a walking fly should therefore be scored on freezing as well as on take-off.
-- **`references.md` can now cite the MaleCNS article in full.** See the entry Berg 2026 under sub-area 3: Cell 189(18):5504-5526, 2026, doi 10.1016/j.cell.2026.08.015 (PubMed record 42691995), with the preprint at doi 10.1101/2025.10.09.680999. The companion on vision in the same dataset is Hoeller 2026, in the same issue.
+- **A walking command neuron has a second published role.** Zacarias 2018: silencing [[DNp09]] (P9, which [[references|references.md]] lists as a command for forward walking with turning) disrupts freezing to looming stimuli and leaves fleeing, and activating both [[DNp09]] gives running and freezing depending on state. A loom shown to a walking fly should therefore be scored on freezing as well as on take-off.
+- **[[references|references.md]] can now cite the MaleCNS article in full.** See the entry [[Berg 2026]] under sub-area 3: Cell 189(18):5504-5526, 2026, doi 10.1016/j.cell.2026.08.015 (PubMed record 42691995), with the preprint at doi 10.1101/2025.10.09.680999. The companion on vision in the same dataset is [[Hoeller 2026]], in the same issue.
 - **The eye is not fixed to the head.** Fenk 2022 shows flies move their retinas under the lenses with muscles, smoothly and in saccades, and that receptive fields move with them. A static map of viewing directions is a resting position.
-- **Where the literature looked thin:** electrical recordings from Drosophila lamina cells (Zheng 2006 is the one found; the rest is imaging); ommatidia counts by sex; anything on the ocelli beyond anatomy; and Q027, for which nothing was found.
+- **Where the literature looked thin:** electrical recordings from Drosophila lamina cells (Zheng 2006 is the one found; the rest is imaging); ommatidia counts by sex; anything on the ocelli beyond anatomy; and [[Q027 proboscis on looming|Q027]], for which nothing was found.
 - **Size of the list.** It is longer than the brief expected, because the topic has ten sub-areas. The priority A entries are the working set; nineteen weaker entries that had been drafted were removed before writing this file.
-- **Tools and checking.** Three of the eight Consensus calls allowed were used. PubMed was rate limited throughout. Citations with a DOI were taken from PubMed metadata records, except Isaacson 2022 (the bioRxiv tool) and the journal details of Berg 2026 (see its entry); at the end all 113 PubMed DOIs in this file were searched for in PubMed as identifiers and found; the remaining DOI (Isaacson 2022) was confirmed with the bioRxiv tool. Four entries have no DOI and are linked as the tools gave them: Palmer 2022, Hummert 2026, Correig 2026 and the Lazar retina model.
+- **Tools and checking.** Three of the eight Consensus calls allowed were used. PubMed was rate limited throughout. Citations with a DOI were taken from PubMed metadata records, except Isaacson 2022 (the bioRxiv tool) and the journal details of [[Berg 2026]] (see its entry); at the end all 113 PubMed DOIs in this file were searched for in PubMed as identifiers and found; the remaining DOI (Isaacson 2022) was confirmed with the bioRxiv tool. Four entries have no DOI and are linked as the tools gave them: Palmer 2022, Hummert 2026, Correig 2026 and the Lazar retina model.

@@ -1,4 +1,4 @@
-2026-11-14. Plan phase 6, after the first part of the same day (`2026-11-14-app-first-part.md`).
+2026-11-14. Plan phase 6, after the first part of the same day ([[2026-11-14 app first part|2026-11-14-app-first-part.md]]).
 
 ## Done
 
@@ -22,8 +22,8 @@
 
 ## Decisions
 
-In `app-design.md`, section 6: one live simulation at a time; snapshots fetched and not pushed; saved scenarios outside the repository; the paces; no "another fly" tool yet.
+In [[app design|app-design.md]], section [[app design#6. Decisions|6]]: one live simulation at a time; snapshots fetched and not pushed; saved scenarios outside the repository; the paces; no "another fly" tool yet.
 
 ## Not done
 
-`app-design.md`, section 8, "Not built yet"; `backlog.md`, "The app: what comes next".
+[[app design|app-design.md]], section [[app design#8. What is built|8]], "Not built yet"; [[backlog|backlog.md]], "The app: what comes next".

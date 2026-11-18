@@ -5,8 +5,8 @@ The user said what had looked like a fly under `shiu` on Simulate: it sits, puts
 ## Done
 
 - Two scratch experiments on the bench (published graph, no preset against `settled`, two seeds; not kept): `floor-sugar` with arms for a plain floor and for the leg sugar cells silenced, and `feed` with and without the patch.
-- Result: under `shiu` sugar at the legs drives `MN9` at 87 Hz and the fly ingests; a plain floor or silenced leg cells give 1.4 Hz. `settled` gives nothing on either floor. The `shiu` fly walks nowhere, sugar or none, and never reaches a patch 15 mm away.
-- Recorded as a dated note on `findings.md`, entry 33, and under "Tried" in Q026. The note also says that my first reply to the user was wrong as to the proboscis.
+- Result: under `shiu` sugar at the legs drives [[MN9]] at 87 Hz and the fly ingests; a plain floor or silenced leg cells give 1.4 Hz. `settled` gives nothing on either floor. The `shiu` fly walks nowhere, sugar or none, and never reaches a patch 15 mm away.
+- Recorded as a dated note on [[findings|findings.md]], entry [[findings#33. Under the published model the fly stops walking and grooms without end; the user finds it more like a fly|33]], and under "Tried" in [[Q026 leg sugar goes nowhere|Q026]]. The note also says that my first reply to the user was wrong as to the proboscis.
 
 ## Not done
 

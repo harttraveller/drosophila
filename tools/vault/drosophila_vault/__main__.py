@@ -8,9 +8,10 @@ those lists. `vault/README.md` says how the notes are laid out.
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
-from drosophila_vault import build, celltype, check, notes
+from drosophila_vault import build, celltype, check, mentions, notes
 
 
 def find_repository(start: Path) -> Path:
@@ -39,6 +40,15 @@ def main() -> None:
     )
     type_parser.add_argument("names", nargs="+", help="the types, as the connectome names them")
     type_parser.add_argument(
+        "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
+    )
+    mention_parser = commands.add_parser(
+        "mentions", help="find where a note is mentioned and not linked"
+    )
+    mention_parser.add_argument("--write", action="store_true", help="link the ones beyond doubt")
+    mention_parser.add_argument("--judge", action="store_true", help="list the ones to be judged")
+    mention_parser.add_argument("--accept", type=Path, help="link the listed ones a reader kept")
+    mention_parser.add_argument(
         "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
     )
     args = parser.parse_args()
@@ -81,6 +91,44 @@ def main() -> None:
             else:
                 print(f"no neuron of {celltype.DATASET} has the type {name}")
         sys.exit(0 if len(found) == len(set(args.names)) else 1)
+
+    if args.command == "mentions":
+        found = mentions.find(read)
+        sure = [m for m in found.mentions if m.sure]
+        judged = [m for m in found.mentions if not m.sure]
+        if args.judge:
+            for mention in judged:
+                print(mentions.key(mention, root))
+            return
+        if args.accept:
+            kept = Counter(args.accept.read_text(encoding="utf-8").split("\n"))
+            chosen: list[mentions.Mention] = []
+            for mention in judged:
+                line = mentions.key(mention, root)
+                if kept[line] > 0:
+                    kept[line] -= 1
+                    chosen.append(mention)
+            print(f"{len(chosen)} links written in {mentions.write(chosen)} notes")
+            return
+        if args.write:
+            print(f"{len(sure)} links written in {mentions.write(sure)} notes")
+            return
+        for label, group in (("beyond doubt (--write)", sure), ("to be judged (--judge)", judged)):
+            kinds = Counter(m.kind for m in group)
+            print(f"{len(group)} {label}: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()))
+        print(
+            f"{sum(found.cited.values())} citations of {len(found.cited)} sources that have no note:"
+        )
+        print("  " + ", ".join(f"{name} ({n})" for name, n in found.cited.most_common(25)))
+        print(f"{sum(found.files.values())} names of files that are not notes")
+        tables = args.sources / celltype.ANNOTATIONS
+        if tables.is_file():
+            types = celltype.type_names(args.sources)
+            named = {token: n for token, n in found.tokens.items() if token in types}
+            print(f"{len(named)} cell types of {celltype.DATASET} named in code, with no note:")
+            ordered = sorted(named.items(), key=lambda item: -item[1])
+            print("  " + ", ".join(f"{name} ({n})" for name, n in ordered[:40]))
+        return
 
     if args.command == "orphans":
         folder = ""

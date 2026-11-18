@@ -1,6 +1,6 @@
 Date: 2026-11-13
 
-Plan: `meta/agent/docs/plan.md`, phase 0. Directive followed: `meta/agent/directives/python-development.md` (added by the user part-way through).
+Plan: [[plan|meta/agent/docs/plan.md]], phase 0. Directive followed: [[python development|meta/agent/directives/python-development.md]] (added by the user part-way through).
 
 ## What was done
 
@@ -26,7 +26,7 @@ Plan: `meta/agent/docs/plan.md`, phase 0. Directive followed: `meta/agent/direct
 - `ruff format` reflowed the two prototype files to the 100-column limit.
 - `Side` and `Aggregate` literal types moved to `python/drosophila/literal.py`.
 
-**`research-and-design.md` corrected** against review section 3 by a subagent: 56 marked corrections, a notice at the top, "superseded" notes on sections 2, 8 to 12, 15 and 16.
+**[[research and design|research-and-design.md]] corrected** against review section 3 by a subagent: 56 marked corrections, a notice at the top, "superseded" notes on sections 2, 8 to 12, 15 and 16.
 
 **Three technical tests**, each run by a subagent; programs and raw results in `scripts/spike-tauri-ipc/`, `scripts/spike-eye-raycast/`, `scripts/spike-rapier/`. Answers and their consequences are in the plan under phase 0. In short:
 

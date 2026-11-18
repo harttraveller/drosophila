@@ -1,6 +1,6 @@
 # The mock of the desktop app
 
-Five screens of the mock described in `../app-design.md`, exported from the Claude Design canvas (https://claude.ai/artifact/Vsegea4SULah2cT98HJwAi) on 2026-11-14.
+Five screens of the mock described in [[app design]], exported from the Claude Design canvas (https://claude.ai/artifact/Vsegea4SULah2cT98HJwAi) on 2026-11-14.
 
 | File | Screen |
 |---|---|
@@ -15,4 +15,4 @@ Five screens of the mock described in `../app-design.md`, exported from the Clau
 - `tokens.css` lists the colours, fonts and sizes as CSS variables.
 - The `.png` files are 1440 wide and were rendered where the IBM Plex fonts were not installed, so their text is in fallback fonts and a little wider than intended. The `.html` files load IBM Plex from Google Fonts.
 - The mock is a picture of the layout and the content. It is not code to build on: the app's panels are to be written for the app, and the 3D views here are SVG drawings standing in for the three.js views.
-- What in the mock is real data and what is a sample value: `../app-design.md`, section 5.
+- What in the mock is real data and what is a sample value: [[app design]], section 5.

@@ -19,7 +19,7 @@ Two things were meant by "the accurate body": what is drawn, and what is simulat
 
 ## Found while doing it
 
-- **The limp fly can now be seen**: tail down, the tip of the abdomen on the floor, the legs sagged. It is what `deviations.md`, section 8, says in numbers.
+- **The limp fly can now be seen**: tail down, the tip of the abdomen on the floor, the legs sagged. It is what [[deviations|deviations.md]], section [[deviations#8. The jointed body: stand-ins|8]], says in numbers.
 - **The ring under a fly was hidden** once a jointed fly had sunk, since it was drawn at the body's height. It stays on the floor now.
 - **"Moving the body" listed the gait and the flight stabiliser for the jointed body**, which does not use them. It lists what acts.
 
@@ -33,7 +33,7 @@ Two things were meant by "the accurate body": what is drawn, and what is simulat
 
 ## Not done
 
-- What is in `backlog.md`, "The jointed body: what is left", first item.
+- What is in [[backlog|backlog.md]], "The jointed body: what is left", first item.
 
-**Note, 2026-11-15, later.** The test failure that was seen once here and not caught was seen again and caught, while adding the tick choice (`2026-11-15-a-shorter-tick-in-the-app.md`). It is `a_live_simulation_through_commands_is_the_one_made_without_the_app`, at the place where it reads which ticks are kept: `[63, 63]` where it expected `[63, 64]`. The session's description is made again a little after the tick it tells of, and the test read it as soon as the snapshot of that tick was there. It is a race in the test and not in the app. The test now waits for the description at the three places it read it that way. The fixed waits replaced earlier were not the cause.
+**Note, 2026-11-15, later.** The test failure that was seen once here and not caught was seen again and caught, while adding the tick choice ([[2026-11-15 a shorter tick in the app|2026-11-15-a-shorter-tick-in-the-app.md]]). It is `a_live_simulation_through_commands_is_the_one_made_without_the_app`, at the place where it reads which ticks are kept: `[63, 63]` where it expected `[63, 64]`. The session's description is made again a little after the tick it tells of, and the test read it as soon as the snapshot of that tick was there. It is a race in the test and not in the app. The test now waits for the description at the three places it read it that way. The fixed waits replaced earlier were not the cause.
 

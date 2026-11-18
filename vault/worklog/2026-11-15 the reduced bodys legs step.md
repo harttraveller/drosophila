@@ -2,7 +2,7 @@
 
 ## How I read it
 
-The reduced body has no legs. It has a gait stand-in that keeps one number, where the first tripod is in its cycle, and says which feet are down. The page may not make up a pose (`app-design.md`, section 3), which is why the stepping the first drawing showed was taken out. So the stepping had to come from the core, and had to be a picture of what the stand-in already says and of nothing more: nothing new decides anything, and nothing in a run changes.
+The reduced body has no legs. It has a gait stand-in that keeps one number, where the first tripod is in its cycle, and says which feet are down. The page may not make up a pose ([[app design|app-design.md]], section [[app design#3. Rules the interface follows|3]]), which is why the stepping the first drawing showed was taken out. So the stepping had to come from the core, and had to be a picture of what the stand-in already says and of nothing more: nothing new decides anything, and nothing in a run changes.
 
 ## Done
 
@@ -15,8 +15,8 @@ The reduced body has no legs. It has a gait stand-in that keeps one number, wher
 
 ## Found while doing it
 
-- **A front foot of the jointed body can hardly be lifted behind where it stands** with the three joints it drives: `findings.md`, entry 31; `limitations.md`, H14; Q028. The femur stands 0.15 rad from the top of its range (so it does in the flybody model's file) and the one joint at the body is upright. It bears on step 3 and is in the backlog as a choice for the user.
-- **The gait stand-in does not step when the body turns on the spot**, and makes a step about 0.9 mm long at any speed: `limitations.md`, G7. Not changed: it is the stand-in's behaviour, and changing it changes what the legs report to the brain.
+- **A front foot of the jointed body can hardly be lifted behind where it stands** with the three joints it drives: [[findings|findings.md]], entry [[findings#31. The jointed body can hardly lift a front foot behind where it stands|31]]; [[limitations|limitations.md]], [[limitations#^H14|H14]]; [[Q028 leg motor neurons|Q028]]. The femur stands 0.15 rad from the top of its range (so it does in the flybody model's file) and the one joint at the body is upright. It bears on step 3 and is in the backlog as a choice for the user.
+- **The gait stand-in does not step when the body turns on the spot**, and makes a step about 0.9 mm long at any speed: [[limitations|limitations.md]], [[limitations#^G7|G7]]. Not changed: it is the stand-in's behaviour, and changing it changes what the legs report to the brain.
 - **A step's cycle is three or four ticks at a fast walk** (3.6 at 21 mm/s). One picture a tick is then coarse in slow motion. Smooth stepping needs places within a tick from the core: backlog.
 - **Every film now carries 343 numbers a tick**: the escape experiment's six seconds are 1.2 MB where they were a few tens of kilobytes. Backlog, with the film as binary.
 

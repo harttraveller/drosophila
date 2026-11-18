@@ -2,19 +2,19 @@ Date: 2026-11-13
 
 ## Request
 
-Move the prototype to a first, full working version: a Rust kernel, the Python frontend on top of it, and a Tauri app with a simulated environment and a realistic fly, including flight. Keep every design decision compatible with a later evolutionary search over the mapping from body sensors and actuators to neurons. Write a formal plan in `meta/agent/docs/plan.md`, after researching the repositories in `.local/reference`.
+Move the prototype to a first, full working version: a Rust kernel, the Python frontend on top of it, and a Tauri app with a simulated environment and a realistic fly, including flight. Keep every design decision compatible with a later evolutionary search over the mapping from body sensors and actuators to neurons. Write a formal plan in [[plan|meta/agent/docs/plan.md]], after researching the repositories in `.local/reference`.
 
 ## What was done
 
 - Checked `meta/agent/directives/` (empty).
-- Read the current state: the repository layout, `Cargo.toml`, `pyproject.toml`, the Rust stub, `meta/human/roadmap.md` and `ideas.md`, and the relevant sections of `reference-review.md` and `research-and-design.md`.
+- Read the current state: the repository layout, `Cargo.toml`, `pyproject.toml`, the Rust stub, `meta/human/roadmap.md` and `ideas.md`, and the relevant sections of [[reference review|reference-review.md]] and [[research and design|research-and-design.md]].
 - Ran four research agents over the reference repositories on topics the first review did not cover. Their reports are in `meta/agent/docs/plan-research/` with absolute paths stripped:
-  - `R1-kernel.md`: kernel internals, Brian2 tests, determinism, speeds.
-  - `R2-body-world.md`: flight, walking, sensors, environment, channel lists.
-  - `R3-app-ui.md`: app stacks, simulation and view split, panels, replay, assets.
-  - `R4-search-multifly.md`: search attempts, evidence on the premise, multi-fly throughput, dimorphism, mapping size.
+  - [[R1 kernel|R1-kernel.md]]: kernel internals, Brian2 tests, determinism, speeds.
+  - [[R2 body world|R2-body-world.md]]: flight, walking, sensors, environment, channel lists.
+  - [[R3 app ui|R3-app-ui.md]]: app stacks, simulation and view split, panels, replay, assets.
+  - [[R4 search multifly|R4-search-multifly.md]]: search attempts, evidence on the premise, multi-fly throughput, dimorphism, mapping size.
 - Computed from our local data: superclass and sensory class counts in the annotation file; the weights file has 151.9 million raw rows, a largest contact count of 2,591 and 31,489 edges above 127, so counts need 16 bits.
-- Wrote `meta/agent/docs/plan.md`: summary, what the first version will and will not do, seven decisions with recommendations, architecture, eleven rules for search compatibility, eight phases with tests, benchmarks and exit conditions, risks, first steps.
+- Wrote [[plan|meta/agent/docs/plan.md]]: summary, what the first version will and will not do, seven decisions with recommendations, architecture, eleven rules for search compatibility, eight phases with tests, benchmarks and exit conditions, risks, first steps.
 - Saved the evolutionary-search direction to agent memory as a standing design constraint.
 
 ## Main choices in the plan
@@ -28,7 +28,7 @@ Move the prototype to a first, full working version: a Rust kernel, the Python f
 
 - No code was written and nothing was built. Phase 0 has not started.
 - The plan's decisions (section 3) have not been answered by the user.
-- `research-and-design.md` is still uncorrected; the plan schedules that in phase 0.
+- [[research and design|research-and-design.md]] is still uncorrected; the plan schedules that in phase 0.
 - The research reports quote other projects' own figures. Only the claims marked as read in source or computed from data were checked.
 - Nothing in the reference repositories was run.
 

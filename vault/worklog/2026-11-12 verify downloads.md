@@ -6,7 +6,7 @@ Requested by the developer after the review of `data.py`. No directive existed f
 - `data.download` re-fetches a file that exists but fails verification.
 - Verifying all five cached files takes about 0.6 s on the developer's machine.
 - Tested against a throwaway cache directory with the small CSV: same-size corruption, truncation and a wrong pinned hash all behaved as described. Pyright and ruff are clean.
-- Added `meta/agent/docs/backlog.md` with two entries the developer asked to defer: resuming interrupted downloads, and making the FlyWire files opt-in.
+- Added [[backlog|meta/agent/docs/backlog.md]] with two entries the developer asked to defer: resuming interrupted downloads, and making the FlyWire files opt-in.
 
 Mistake to avoid: my first test run chained commands without `set -e`, so after the edit script failed, a later step flipped a byte in the real cached `Completeness_783.csv`. I flipped it back and confirmed the SHA-256. Later tests point `Dataset.directory` at a scratch directory.
 

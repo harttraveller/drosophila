@@ -124,8 +124,8 @@ For every arm: what it changes beyond the base, every measure as a mean and a st
 
 ## 7. Rules of use
 
-- **An expectation that is not met is a finding.** It goes into `findings.md`. Never change an expectation, a window or a threshold to make it pass; change it only if the source says something else.
+- **An expectation that is not met is a finding.** It goes into [[findings]]. Never change an expectation, a window or a threshold to make it pass; change it only if the source says something else.
 - **A hypothesis is an arm**, written before it is run, with the others beside it.
 - **Say what is known by construction.** An expectation that follows from how the harness is written tests the bench, not the fly. Mark its source as this project.
 - **Silencing is not muting.** A silenced neuron does not fire, so a decoder that reads it reads nothing.
-- **A stimulus as held input fires every driven cell at once**, which overstates what they drive (Q015). Compare arms; do not trust levels.
+- **A stimulus as held input fires every driven cell at once**, which overstates what they drive ([[Q015 currents in step|Q015]]). Compare arms; do not trust levels.

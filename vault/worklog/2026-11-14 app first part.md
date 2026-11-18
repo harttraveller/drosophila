@@ -1,4 +1,4 @@
-2026-11-14. Plan phase 6, from the design in `app-design.md` (written by the design session and committed as handed over).
+2026-11-14. Plan phase 6, from the design in [[app design|app-design.md]] (written by the design session and committed as handed over).
 
 ## Done
 
@@ -7,7 +7,7 @@
 - **`tauri/shell`**: the Tauri window, and a self-test that opens it, checks the page drew and the backend answered through the window, and closes.
 - **`tauri/ui`**: React, TypeScript, Vite, three.js, the IBM Plex fonts carried in the app. The window, Experiment's Results and Playback, the transport bar, History. Simulate is a placeholder that says it is not built.
 - **Checks**: `uv run check` gained the app's steps (`ui-install`, `ui`, `app-fmt`, `app-clippy`, `app-test`).
-- **Docs**: `app-design.md` sections 6 and 8, the plan, `AGENTS.md`, the backlog.
+- **Docs**: [[app design|app-design.md]] sections [[app design#6. Decisions|6]] and [[app design#8. What is built|8]], the plan, `AGENTS.md`, the backlog.
 
 ## Checked
 
@@ -24,13 +24,13 @@
 
 ## Found
 
-- **Looking at the escape corrected two statements made from tables** (`fidelity.md`, section 21; finding 29 rewritten): the leap is the half-millimetre take-off, commanded 40 ms before the Giant Fiber fires, and the fly dodges the ball by walking. Also seen there and new: the proboscis comes part of the way out when the ball looms (Q027), and the landing command fires once a second while the fly walks (noted in Q009).
+- **Looking at the escape corrected two statements made from tables** ([[fidelity|fidelity.md]], section [[fidelity#21. What playback showed about the escape|21]]; finding 29 rewritten): the leap is the half-millimetre take-off, commanded 40 ms before the Giant Fiber fires, and the fly dodges the ball by walking. Also seen there and new: the proboscis comes part of the way out when the ball looms ([[Q027 proboscis on looming|Q027]]), and the landing command fires once a second while the fly walks (noted in [[Q009 image motion response|Q009]]).
 
 ## Places changed for that correction
 
-`fidelity.md` (section 21, dated notes in 17 and 19), `findings.md` (29 and its contents line), `plan.md` (phase 5, stage 4), Q008, Q009, Q027 (new).
+[[fidelity|fidelity.md]] (section 21, dated notes in 17 and 19), [[findings|findings.md]] (29 and its contents line), [[plan|plan.md]] (phase 5, stage 4), [[Q008 escape direction|Q008]], [[Q009 image motion response|Q009]], [[Q027 proboscis on looming|Q027]] (new).
 
 ## Not done
 
-- `app-design.md`, section 8, "Not built yet"; `backlog.md`, "The app: what comes next".
+- [[app design|app-design.md]], section [[app design#8. What is built|8]], "Not built yet"; [[backlog|backlog.md]], "The app: what comes next".
 - The self-test is not in `uv run check`, since it opens a window.

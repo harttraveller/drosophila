@@ -68,12 +68,12 @@ Measured speed [claim]: Apple M1 Pro, 0.208× real time over a 25-minute segment
 ### Vision encoder: how a frame becomes drive
 
 - Target cells: `type == 'R1-R6'` photoreceptors. 3,377 exist; 3,335 get a pixel; 42 stay in the graph undriven. `outputs/doom/malecns_v1/manifest.json` [data]
-- Position of each photoreceptor: for each R1-R6 cell, sum its contact counts onto `L1`, `L2`, `L3` targets that have `assignedOlHex1`, grouped by `(assignedOlHex1, assignedOlHex2)`; take the modal column. Map to a plane with `x = h1 − 0.5·h2`, `y = (√3/2)·h2`. `doom/prepare.py:28-43` [code]. Median confidence (share of contacts in the modal column) is 1.0; 15 cells are below 0.8.
+- Position of each photoreceptor: for each R1-R6 cell, sum its contact counts onto [[L1]], [[L2]], [[L3]] targets that have `assignedOlHex1`, grouped by `(assignedOlHex1, assignedOlHex2)`; take the modal column. Map to a plane with `x = h1 − 0.5·h2`, `y = (√3/2)·h2`. `doom/prepare.py:28-43` [code]. Median confidence (share of contacts in the modal column) is 1.0; 15 cells are below 0.8.
 - Screen mapping: per eye (by `rootSide`), normalise x and y to 0-1. Left eye `u = 0.60·x`, right eye `u = 0.40 + 0.60·(1 − x)`, `v = 1 − y`. The two eyes therefore overlap in the middle 20% of the screen. `doom/prepare.py:46-51` [code]. The review calls this an arbitrary orientation with no measured optics. The mapped inputs are lopsided: **1,107 left, 2,228 right**. `docs/doom-neuroscience-review.md:85-92` [claim]
 - Sampling: bilinear sample of the 640×480 RGB frame at each `(u, v)`, sRGB to linear, luminance `0.2126 R + 0.7152 G + 0.0722 B`. `doom/game.py:92-101` [code]
 - Signal: `L ← L + (1 − exp(−interval_ms/10))·(clip(L_frame, 0, 1) − L)`, updated once per call, then `drive = 30·L/(0.02 + L)` mV on each photoreceptor, held for the whole interval. `doom/engine.py:86-92` [code]
-- Lamina: every `L1`, `L2`, `L3`, `L5` cell gets a constant 12 mV. `doom/prepare.py:66`, `doom/engine.py:91` [code]. Reason given: photoreceptors are histaminergic, so they are inhibitory under the sign policy; without a resting lamina rate, light can change nothing.
-- v6 adds 811 R8 cells (330 `R8p` driven by the blue channel, 481 `R8y` by green, same `30·x/(0.02+x)` law) and flips 390 existing R8→aMe12 edges to positive. `doom_learning_v6/visual.py:50-55,88`, `docs/doom-learning-iteration-log.md:19-30` [code]
+- Lamina: every [[L1]], [[L2]], [[L3]], [[L5]] cell gets a constant 12 mV. `doom/prepare.py:66`, `doom/engine.py:91` [code]. Reason given: photoreceptors are histaminergic, so they are inhibitory under the sign policy; without a resting lamina rate, light can change nothing.
+- v6 adds 811 R8 cells (330 [[R8p]] driven by the blue channel, 481 [[R8y]] by green, same `30·x/(0.02+x)` law) and flips 390 existing R8→aMe12 edges to positive. `doom_learning_v6/visual.py:50-55,88`, `docs/doom-learning-iteration-log.md:19-30` [code]
 
 ### Motor decoder
 
@@ -82,9 +82,9 @@ Measured speed [claim]: Apple M1 Pro, 0.208× real time over a 25-minute segment
 | Mode | Turn | Move | Shoot |
 |---|---|---|---|
 | `bci` (default, used live) | `clip(0.12 × (DNp20_R − DNp20_L), −6, 6)` degrees per tic | `clip(0.4 × ΣDNpe017 Hz, 0, 20)` | any DNpe017 spike in this tick (raw count, not the smoothed rate) |
-| `biological` (comparison) | `clip(0.06 × (DNa02_R − DNa02_L), −6, 6)` | `clip(0.3 × (DNp09 − MDN), −20, 20)` | any MN9 spike in this tick |
+| `biological` (comparison) | `clip(0.06 × (DNa02_R − DNa02_L), −6, 6)` | `clip(0.3 × (DNp09 − MDN), −20, 20)` | any [[MN9]] spike in this tick |
 
-Positive turn is to the right in ViZDoom, checked by test. `tests/test_doom.py:72-75` [code]. Readout cells and IDs: DNp20 R 10059, L 10162; DNpe017 L 10527, R 555871; DNa02 R 10360, L 523769; DNp09 L 10783, R 11177; MDN ×4; MN9 L 10331, R 16949. `outputs/doom/malecns_v1/manifest.json` [data]. Sides come from `somaSide`. `doom/prepare.py:54` [code]
+Positive turn is to the right in ViZDoom, checked by test. `tests/test_doom.py:72-75` [code]. Readout cells and IDs: DNp20 R 10059, L 10162; DNpe017 L 10527, R 555871; [[DNa02]] R 10360, L 523769; [[DNp09]] L 10783, R 11177; MDN ×4; [[MN9]] L 10331, R 16949. `outputs/doom/malecns_v1/manifest.json` [data]. Sides come from `somaSide`. `doom/prepare.py:54` [code]
 
 ### Tick structure
 
@@ -97,7 +97,7 @@ Positive turn is to the right in ViZDoom, checked by test. `tests/test_doom.py:7
 - **Per-tick audit log**: SHA-256 of the input frame, of the sensory vector, and of the spike-count vector, plus requested and applied actions, as JSON lines. `doom/server.py:138-150` [code]. This makes a run replayable and comparable.
 - **Three clocks reported separately**: wall seconds, neural seconds, game seconds, and their ratio. `doom/server.py:165-166` [code]
 - **`reset(keep_memory=)`** that restores fast state but can keep learned weights. `doom_learning_v6/brain.py:78-83` [code]
-- **Reward and punishment inputs.** Positive score schedules 200 ms of 30 mV on `LB3c` sugar cells (`doom/reward.py:9-11`, `doom/engine.py:93`); damage schedules 200 ms of +4 mV on the two `PPL101` dopamine cells (`doom/training.py:47,66`) [code]. We have no channel for an aversive or rewarding event.
+- **Reward and punishment inputs.** Positive score schedules 200 ms of 30 mV on [[LB3c]] sugar cells (`doom/reward.py:9-11`, `doom/engine.py:93`); damage schedules 200 ms of +4 mV on the two [[PPL101]] dopamine cells (`doom/training.py:47,66`) [code]. We have no channel for an aversive or rewarding event.
 - **A general stimulation argument**: `step(..., stimulation=[(indices, current), ...])` adds arbitrary per-cell currents on top of the sensory drive. `doom_learning_v6/brain.py:94-100` [code]. Our `Brain.drive` replaces the value for a population; it cannot add a second current to cells that already have one.
 - **Mutable weights for a subset of edges** and a separate "modulatory" delivery path for the 541 dopamine, octopamine and serotonin cells, which in the learning kernels stop producing fast excitation and deposit a 100 ms trace on their targets instead. `doom_learning_v6/kernel.cpp:62-69`, `doom_learning_v6/brain.py:51` [code]
 
@@ -107,7 +107,7 @@ Positive turn is to the right in ViZDoom, checked by test. `tests/test_doom.py:7
 - **Our section 4.2 equations omit two things the kernel does and Shiu does.** On a spike `g` is reset to 0 as well as `v` (`doom/engine.py:46`; Shiu `model.py:55`: `eq_rst: 'v = v_rst; w = 0; g = 0 * mV'`). And `g` does not decay during the refractory period, because `dg/dt` also carries `(unless refractory)` (Shiu `model.py:46`; `doom/engine.py:24-27`). Both are checked against Brian2 2.5.1 by `tests/test_doom_reference.py:21-46`, which requires identical spike bins and `v`, `g` within 0.002 mV on a 4-neuron network with a strong autapse and convergent excitation and inhibition. [code]
 - **"Input that arrives while refractory is dropped" is confirmed, and it was a real bug here first.** doomfly originally accumulated those inputs; its review found 39 mismatched neuron/time bins against Brian2 in a 4-cell, 90 ms test and fixed both back ends. `docs/doom-neuroscience-review.md:140-146` [claim], `doom/engine.py:37-39` [code].
 - **The prototype's `drive(mV)` matches doomfly's signal; `fire(Hz)` does not exist in doomfly.** A drive of 7 mV or less never fires a silent neuron in this model (the gap is exactly 7 mV and there is no noise). The kernel uses that as its sleep test (`doom/kernel.cpp:37`). So `UNCALIBRATED = 1.0` mV gains in `core.py` would produce no spikes at all.
-- **The "biological" readout that our WALK action is built on produced zero actions here.** With DNa02 for turning, DNp09 minus MDN for forward and MN9 for attack, the fly did nothing under visual input. `docs/doom-status.md:25-27` [claim]. The authors then chose DNp20 and DNpe017 because they responded to the screen, and say so: "These cells/gains were selected after observing responses ... There is no fly 'shooting neuron'." `docs/doom-neuroscience-review.md:198-200` [claim].
+- **The "biological" readout that our WALK action is built on produced zero actions here.** With [[DNa02]] for turning, [[DNp09]] minus MDN for forward and [[MN9]] for attack, the fly did nothing under visual input. `docs/doom-status.md:25-27` [claim]. The authors then chose DNp20 and DNpe017 because they responded to the screen, and say so: "These cells/gains were selected after observing responses ... There is no fly 'shooting neuron'." `docs/doom-neuroscience-review.md:198-200` [claim].
 - **Driving photoreceptors fails for a specific reason.** After one second each of eight test patterns, all 6,865 T4 cells, all 6,720 T5 cells and all 4,064 Kenyon cells had zero spikes. `docs/doom-learning-review.md:17-22` [claim]. Our section 5.1 quotes Strandbeest's 0.9 Hz; this is an independent confirmation with cell counts.
 - **Per-side photoreceptor counts are unequal in MaleCNS** (1,107 left versus 2,228 right mapped R1-R6). Any encoder that drives "all cells on a side" injects twice the input on the right. Our research doc section 7 records a left-turn bias under T4/T5 drive; unequal reconstruction completeness per side is a candidate cause to check.
 - **The 0.275 mV scale was not refitted.** The review states there is "no biological validation of transferring one global gain from the older brain model to this larger brain-plus-VNC reconstruction." `docs/doom-neuroscience-review.md:162-163` [claim]. Strandbeest's 0.31 is therefore not a doomfly value.
@@ -120,10 +120,10 @@ Sensory channels:
 |---|---|---|---|---|---|
 | Luminance | linear-light luminance at one screen point, 0-1 | 3,335 of 3,377 `type == 'R1-R6'`, positioned by modal `assignedOlHex1/2` of their L1-L3 targets | current | `30·L/(0.02+L)` mV after a 10 ms low-pass updated once per 28.6 ms | left eye covers u 0-0.6, right eye 0.4-1.0; 1,107 L, 2,228 R |
 | Lamina bias | none (constant) | all `type in (L1, L2, L3, L5)` | current | 12 mV | none |
-| Colour (v6) | linear sRGB blue or green at one point | 330 `R8p` (blue), 481 `R8y` (green) | current | `30·x/(0.02+x)` mV | same viewports |
+| Colour (v6) | linear sRGB blue or green at one point | 330 [[R8p]] (blue), 481 [[R8y]] (green) | current | `30·x/(0.02+x)` mV | same viewports |
 | Reward (optional) | positive score | 23 `type == 'LB3c'` | current | 30 mV for 200 ms | none |
 | Punishment (v6) | non-fatal health loss | 2 `type == 'PPL101'` | current | +4 mV for 2,000 steps; repeated hits extend it; cancelled at respawn | none |
-| Tonic (v6) | none | 2 `MBON11`, 2 `PPL101` | current | 9.87 mV and 11.3125 mV, fitted so the cells fire near 37 Hz and 20 Hz | none |
+| Tonic (v6) | none | 2 [[MBON11]], 2 [[PPL101]] | current | 9.87 mV and 11.3125 mV, fitted so the cells fire near 37 Hz and 20 Hz | none |
 
 Motor channels: see the decoder table above. Smoothing 100 ms; clamps ±6 degrees per tic and 0-20 (or ±20) move units; attack is a per-tick event with no smoothing and no refractory.
 
@@ -135,15 +135,15 @@ Runaway and silence:
 - Kenyon cells: rest and reset −60 mV instead of −52 (so a 15 mV gap), plus spike-triggered adaptation of 8 mV decaying with 200 ms, applied to KCs only and integrated exactly. `doom_learning_v6/brain.py:14-16,44`, `doom_learning_v6/kernel.cpp:27-33,46-48` [code]. Adaptation cut KC spikes under a white stimulus from 36,169 to 7,860 but still recruited 1,475 of 4,064 KCs. `docs/doom-learning-iteration-log.md:91-93` [claim]
 - Background current is not monotonic: "this recurrent spiking system is not monotonic in bias", so the fitted value is the best observed point of a sweep, not a bisection. `doom_learning_v6/calibration.py:8-10` [code comment]
 
-Discrete actions: shoot is "any spike of DNpe017 in the tick". Arbitrary and stated as such. The alternative, MN9 (proboscis motor neuron) for shoot, is a role analogy only.
+Discrete actions: shoot is "any spike of DNpe017 in the tick". Arbitrary and stated as such. The alternative, [[MN9]] (proboscis motor neuron) for shoot, is a role analogy only.
 
-Training and controls: the decoder is never trained. Plasticity (v1 to v6) acts on 4,184 existing KC→MBON11 edges with a dopamine-gated rule adapted from Huang et al. 2024; eta 0.001, traces 1 s, weight filter 50 ms, decay 1,800 s, bounds 0.1 to 2.0 of the original weight, updated in bins of at most 10 ms. `doom_learning_v6/rule.py:12-15`, `doom_learning/circuit.py:8-15` [code]. Every validation gate failed: the conditioning assay gave the same 93.79% suppression with and without the imposed reinforcement. `docs/doom-learning-iteration-log.md:133-136` [claim]. Controls run: frozen weights, shuffled reinforcement timing, blank vision, clamped controls, all edges disconnected. There is no control without the connectome (no rewired graph, no plain policy). In the one comparison that bears on vision, **black input scored more kills than live vision** in all three seeds (3, 3, 2 against 1, 1, 1). `docs/doom-neuroscience-review.md:282-288` [claim]
+Training and controls: the decoder is never trained. Plasticity (v1 to v6) acts on 4,184 existing KC→[[MBON11]] edges with a dopamine-gated rule adapted from Huang et al. 2024; eta 0.001, traces 1 s, weight filter 50 ms, decay 1,800 s, bounds 0.1 to 2.0 of the original weight, updated in bins of at most 10 ms. `doom_learning_v6/rule.py:12-15`, `doom_learning/circuit.py:8-15` [code]. Every validation gate failed: the conditioning assay gave the same 93.79% suppression with and without the imposed reinforcement. `docs/doom-learning-iteration-log.md:133-136` [claim]. Controls run: frozen weights, shuffled reinforcement timing, blank vision, clamped controls, all edges disconnected. There is no control without the connectome (no rewired graph, no plain policy). In the one comparison that bears on vision, **black input scored more kills than live vision** in all three seeds (3, 3, 2 against 1, 1, 1). `docs/doom-neuroscience-review.md:282-288` [claim]
 
 Interface between brain and game: one Python process. ViZDoom is called through its Python binding (`doom/game.py:51-55`); the kernel through `ctypes`. Spectators read the state over plain HTTP GET on `127.0.0.1:8766` (`/state`, `/health`, `/index`, `/segments/...`), published at most 8 times per second as JSON with a base64 JPEG; there is no write endpoint. `doom/server.py:210-241`, `doom/broadcast.py:10-13` [code]
 
 ### Design ideas
 
-- **Copy: the Brian2 oracle test.** A 4-neuron graph with an autapse and mixed-sign convergence, three drive phases, run at two call cadences (0.1 ms and 10 ms) against both back ends. `tests/test_doom_reference.py:5-46` [code]. This is the cheapest way to settle our section 4.2 before writing the Rust kernel, and it should be our first kernel test alongside the MN9 check.
+- **Copy: the Brian2 oracle test.** A 4-neuron graph with an autapse and mixed-sign convergence, three drive phases, run at two call cadences (0.1 ms and 10 ms) against both back ends. `tests/test_doom_reference.py:5-46` [code]. This is the cheapest way to settle our section 4.2 before writing the Rust kernel, and it should be our first kernel test alongside the [[MN9]] check.
 - **Copy: the lazy-versus-dense equivalence test** with changing inputs. `tests/test_doom.py:47-55` [code]. An active-set kernel needs a dense twin to be trusted.
 - **Copy: the sleep criterion** `v ≤ θ and drive ≤ gap and drive + g ≤ gap` (`doom/kernel.cpp:37`). It is exact, not a tolerance.
 - **Copy: bind a native library to its source hash** (`doom/native.py:9-11`). Relevant to shipping wheels.
@@ -166,13 +166,13 @@ Senses we have no channel for, all implemented in `brain/SensoryEncoders.java` (
 - **Wind**: `subclass:wind_gravity` Johnston's organ cells (475), per side, 180 Hz maximum, driven by own airspeed with a ±40% left-right split from sideways drift. `SensoryEncoders.java:243-244`, `entity/WorldSenses.java:88-93`
 - **Touch by body region**: head bristles `prefix:BM_`; legs `class:mechanosensory_tactile&nerve:ProLN|MesoLN|MetaLN`; wing `...&nerve:ADMN`; notum `...&nerve:PDMN|DMetaN`; abdomen `...&nerve:AbN3|AbN4`; 200 Hz maximum. `SensoryEncoders.java:128-134,246-253`
 - **Damage**: drives every bristle group at once (`max(touch, damage)`). `SensoryEncoders.java:246-253`
-- **Dust or rain on the head** (grooming trigger): `subclass:grooming` plus `prefix:JO-F`, and eye and taste bristles `BM_InOm`, `BM_Taste`. `SensoryEncoders.java:127-130,245-249`
-- **Temperature and humidity**: `TRN_VP2` hot, `TRN_VP3a/b` cold, `HRN_VP4` dry, `HRN_VP5` and `HRN_VP1d` moist; 150 and 120 Hz maxima. `SensoryEncoders.java:137-140,260-265`
+- **Dust or rain on the head** (grooming trigger): `subclass:grooming` plus `prefix:JO-F`, and eye and taste bristles [[BM_InOm]], [[BM_Taste]]. `SensoryEncoders.java:127-130,245-249`
+- **Temperature and humidity**: [[TRN_VP2]] hot, `TRN_VP3a/b` cold, [[HRN_VP4]] dry, [[HRN_VP5]] and [[HRN_VP1d]] moist; 150 and 120 Hz maxima. `SensoryEncoders.java:137-140,260-265`
 - **Proprioception**: haltere afferents (`class:mechanosensory_proprioceptive&subclass:haltere`) driven by a wingbeat flag; leg hair plates driven at 45 Hz when the legs are on the ground. `SensoryEncoders.java:135-136,254-255`
-- **Taste split by organ**: tarsal (`LgLG3`, `LgLG4`, `WG2`), labellar (`LB3b`, `LB3c`) and pharyngeal (`PhG1a-c`) sugar cells are separate; labellar cells are driven only once the proboscis is out, which closes a loop through the feed readout. `entity/TasteTable.java:28-30`, `entity/WorldSenses.java:199-207`
-- **Contact pheromones**: male foreleg cells `LgLG5-8`, `LgLG1a/b` for female cuticle; `LgAG1`, `LgLG2` for male. `entity/TasteTable.java:49-53`
+- **Taste split by organ**: tarsal ([[LgLG3]], [[LgLG4]], [[WG2]]), labellar ([[LB3b]], [[LB3c]]) and pharyngeal (`PhG1a-c`) sugar cells are separate; labellar cells are driven only once the proboscis is out, which closes a loop through the feed readout. `entity/TasteTable.java:28-30`, `entity/WorldSenses.java:199-207`
+- **Contact pheromones**: male foreleg cells `LgLG5-8`, `LgLG1a/b` for female cuticle; [[LgAG1]], [[LgLG2]] for male. `entity/TasteTable.java:49-53`
 
-Actions we have no channel for, all in `brain/MotorMap.java:79-116` [code]: halt (DNg60, DNg74), brake (AN19A018), take-off (DNp11, DNp02, DNp04), landing (DNp07, DNp10), flight power and flight yaw (DNg02, DNp03), grooming by body part (antenna DNg62 and DNge078; head DNg12, DNg07, DNg08; leg DNg11; abdomen DNp29), courtship state (pC1), song (pIP10) and song mode (pMP2), a wing motor pool (`subclass:wm`) and leg motor pools (`subclass:fl`, `ml`, `hl`) with a right-minus-left asymmetry channel.
+Actions we have no channel for, all in `brain/MotorMap.java:79-116` [code]: halt (DNg60, DNg74), brake ([[AN19A018]]), take-off (DNp11, [[DNp02]], [[DNp04]]), landing (DNp07, DNp10), flight power and flight yaw (DNg02, DNp03), grooming by body part (antenna DNg62 and DNge078; head DNg12, DNg07, DNg08; leg DNg11; abdomen DNp29), courtship state (pC1), song ([[pIP10]]) and song mode ([[pMP2]]), a wing motor pool (`subclass:wm`) and leg motor pools (`subclass:fl`, `ml`, `hl`) with a right-minus-left asymmetry channel.
 
 Lifecycle and safety:
 
@@ -186,13 +186,13 @@ Lifecycle and safety:
 
 ### Misunderstandings
 
-- **Weight scale goes the other way from Strandbeest.** This project found 0.275 mV too *strong* on MaleCNS and uses `gain = 0.65`, an effective 0.179 mV per synapse. At gain 1.0 Kenyon cells fire at 64 Hz during a sugar stimulus; at 0.75 a grooming stimulus tips the network into runaway within 200 ms (spikes per tick ×5, KCs at 39 Hz, grooming neurons shut off); at 0.55 MN9 is intermittent. `brain/LifConfig.java:33-39`, `docs/VALIDATION.md:253-262` [claim, with bench commands]. An independent Brian2-equivalent study in the same repository recommends lower still, about 0.125 mV, and says the Shiu 80%-of-maximum MN9 criterion lands near 0.21 mV but "inside the runaway regime for non-sugar pathways". `docs/FOLLOWUPS.md:16-22` [claim]. Caveat: this graph keeps only edges with 5 or more synapses (90.3 M of 125 M synapses), so the numbers are not directly comparable with a no-threshold graph. Our research doc section 5.3 gives 0.30-0.32 from Strandbeest; the two projects disagree in direction, and our `Model.strandbeest(weight_mv=0.31)` is the high outlier.
+- **Weight scale goes the other way from Strandbeest.** This project found 0.275 mV too *strong* on MaleCNS and uses `gain = 0.65`, an effective 0.179 mV per synapse. At gain 1.0 Kenyon cells fire at 64 Hz during a sugar stimulus; at 0.75 a grooming stimulus tips the network into runaway within 200 ms (spikes per tick ×5, KCs at 39 Hz, grooming neurons shut off); at 0.55 [[MN9]] is intermittent. `brain/LifConfig.java:33-39`, `docs/VALIDATION.md:253-262` [claim, with bench commands]. An independent Brian2-equivalent study in the same repository recommends lower still, about 0.125 mV, and says the Shiu 80%-of-maximum [[MN9]] criterion lands near 0.21 mV but "inside the runaway regime for non-sugar pathways". `docs/FOLLOWUPS.md:16-22` [claim]. Caveat: this graph keeps only edges with 5 or more synapses (90.3 M of 125 M synapses), so the numbers are not directly comparable with a no-threshold graph. Our research doc section 5.3 gives 0.30-0.32 from Strandbeest; the two projects disagree in direction, and our `Model.strandbeest(weight_mv=0.31)` is the high outlier.
 - **Refractory input is handled differently here, and it is the non-Shiu way.** Arriving input is added to `g` even while the neuron is refractory; only the decay and the voltage update are skipped. `brain/LifNetwork.java:326-339` [code], and the architecture note says so: "v and g frozen, inputs still accumulate in g" (`docs/ARCHITECTURE.md:36`). doomfly and fly-craftax both measured Brian2 dropping such input. So this project's rates are not a replication of Shiu's dynamics.
-- **Why the visual pathway is silent, stated mechanistically.** "L1 is glutamatergic, so the ON pathway is structurally unreachable in a silent LIF". `docs/ARCHITECTURE.md:118` [claim]. Under the sign policy glutamate is inhibitory, so L1 can only inhibit Mi1, and a silent Mi1 cannot be inhibited further. With lamina tonic drive, L1/L2/L3 fire about 40/27/33 Hz in the dark and about 10 Hz in light, but Mi1, Tm1-3, T4 and T5 stay at 0. `docs/VALIDATION.md:168-181` [claim]
+- **Why the visual pathway is silent, stated mechanistically.** "L1 is glutamatergic, so the ON pathway is structurally unreachable in a silent LIF". `docs/ARCHITECTURE.md:118` [claim]. Under the sign policy glutamate is inhibitory, so L1 can only inhibit [[Mi1]], and a silent [[Mi1]] cannot be inhibited further. With lamina tonic drive, L1/L2/L3 fire about 40/27/33 Hz in the dark and about 10 Hz in light, but [[Mi1]], Tm1-3, T4 and T5 stay at 0. `docs/VALIDATION.md:168-181` [claim]
 - **A sub-threshold bias does nothing.** The repository's own correction: a "tonic depolarising bias of 3-6 mV" is "arithmetically impossible. Threshold is 7 mV above rest; in a noiseless LIF a 6.9 mV bias fires at exactly 0.0 Hz". `docs/research/gaps/gap-2.md:50-51` [claim]. Any background-drive option in our `Model` has to be above 7 mV or come with noise.
 - **Driving Johnston's organ gravity cells triggers grooming.** Wind/gravity cells at 150 Hz drive the antennal grooming descending neurons aDN1 (DNg62) to 180-210 Hz and aDN2 (DNge078) to 130-160 Hz. `docs/VALIDATION.md:139-154` [claim]. Our `TILT` channel uses exactly this population. In this project `tilt` exists in the frame but is hard-wired to 0 (`entity/WorldSenses.java:97`) and shares the cells with wind through a `max` (`SensoryEncoders.java:243-244`). A tilted robot would, in this model, mostly produce a grooming command.
 - **"JO-CE" is not a cell type.** In MaleCNS the gravity and wind afferents are the neuPrint `subclass` value `wind_gravity`, 475 cells, with types JO-CL, JO-CM, JO-DA, JO-DP, JO-ED1, JO-ED2_a/b/c, JO-EV1, JO-EV2, JO-EV3, JO-EV5, JO-EV6 and others. `docs/research/sensory-mapping.md:647-648` [claim, from a neuPrint query]. Our `JO_CE` selector string needs to be a subclass query or an explicit type list.
-- **Taste cell types and counts, which confirm ours and name them.** Sugar = `LB3b` (11) + `LB3c` (23) = 34; water = `LB3a` (17); high salt = `LB3d` (26, glutamatergic, so inhibitory under the policy); bitter = `LB1a` (11) + `LB1b` (6) + `LB1c` (16) + `LB1d` (5) = 38. `docs/research/sensory-mapping.md:274-286`, `docs/VALIDATION.md:46,80` [claim, counts printed by the bench]. These match the 34/17/26/38 in `core.py` and give the selectors that are currently free text. doomfly uses only `LB3c` for sugar.
+- **Taste cell types and counts, which confirm ours and name them.** Sugar = [[LB3b]] (11) + [[LB3c]] (23) = 34; water = [[LB3a]] (17); high salt = [[LB3d]] (26, glutamatergic, so inhibitory under the policy); bitter = [[LB1a]] (11) + [[LB1b]] (6) + [[LB1c]] (16) + [[LB1d]] (5) = 38. `docs/research/sensory-mapping.md:274-286`, `docs/VALIDATION.md:46,80` [claim, counts printed by the bench]. These match the 34/17/26/38 in `core.py` and give the selectors that are currently free text. doomfly uses only [[LB3c]] for sugar.
 - **MDN is noisy.** "In this model strong sensory input produces diffuse ~13 Hz MDN activity", so backward walking needs more than 20 Hz sustained (rate ceiling 40 Hz × threshold 0.5, 150 ms smoothing). `brain/MotorMap.java:88-90` [code]. This supports the persistence rule in our research doc section 7 and gives a number.
 - **The wing motor pool is not usable as a flight gate**: it "saturates under odor/mechanosensation and used to lock the fly in FLYING". `docs/ARCHITECTURE.md:150-152` [claim]. A warning for our `BODY_MAP` and for reading throttle from leg motor pools.
 - **Forward walking still does not emerge.** Despite a five-term forward channel, "Descending neurons show a diffuse ~9 Hz mean with no clear steering signal", so approach to food is "a reflex layer, not the connectome". `docs/VALIDATION.md:220-222`, `README.md:48` [claim]. `entity/FlyBody.java:44-82` implements that layer: chemotaxis, aversion, random exploration bouts and collision turns, active only when forward, yaw and backward are all below 0.05 [code].
@@ -213,12 +213,12 @@ Sensory channels (all Poisson unless marked; `hill(s) = s^1.5 / (0.2^1.5 + s^1.5
 | Photoreceptors | luminance per column 0-1 from a ray cast (light level × block albedo), half the rays refreshed per tick | R1-R6, R7, R8 of each medulla column (colour ignored), column from strongest hex-bearing target | `80 Hz × eff^0.8`, `eff` = luminance relative to a 1 s adapted level (fraction 0.5) | by eye; 1,769 columns (877 L, 892 R), 1,407 with photoreceptors |
 | Lamina tonic | constant | L1, L2, L3 of each column | injected current 0.5 mV/ms (about 40 Hz in the dark); scaled by `1 − eff` in columns with no photoreceptor | by column |
 | OFF transient | luminance decrement this tick | L2, L3 of the column | `180 Hz × hill(|ΔL| / 0.3)`, one tick | by column |
-| ON transient | luminance increment this tick | Mi1 of the column | same | by column |
-| Looming speed | expansion rate of an entity's angular size, deg/s | `LC4` (126) | `200 Hz × hill(contrast × e/(e + 200))` | eye that sees it (azimuth sign) |
-| Looming size | angular size, deg | `LPLC2` (185) | `200 Hz × hill(contrast × exp(−½((size − 60)/25)²))` | same |
-| Small object | size under 15°, speed over 5 deg/s | `LC11`, `LC18` | `200 Hz × hill(contrast × v/(v + 100))` | same |
-| Fly-like target | small object, another fly, within ±70° | `LC10a` | `200 Hz × hill(max(0.4, v/(v+100)))` | same |
-| Yaw optic flow | own yaw rate, deg/s | `HSE`, `HSN`, `HSS` | `200 Hz × max(0, ±yaw)/(|yaw| + 300)`; turning right drives the left HS | by side |
+| ON transient | luminance increment this tick | [[Mi1]] of the column | same | by column |
+| Looming speed | expansion rate of an entity's angular size, deg/s | [[LC4]] (126) | `200 Hz × hill(contrast × e/(e + 200))` | eye that sees it (azimuth sign) |
+| Looming size | angular size, deg | [[LPLC2]] (185) | `200 Hz × hill(contrast × exp(−½((size − 60)/25)²))` | same |
+| Small object | size under 15°, speed over 5 deg/s | [[LC11]], [[LC18]] | `200 Hz × hill(contrast × v/(v + 100))` | same |
+| Fly-like target | small object, another fly, within ±70° | [[LC10a]] | `200 Hz × hill(max(0.4, v/(v+100)))` | same |
+| Yaw optic flow | own yaw rate, deg/s | [[HSE]], [[HSN]], [[HSS]] | `200 Hz × max(0, ±yaw)/(|yaw| + 300)`; turning right drives the left HS | by side |
 | Pitch and roll flow | own pitch and roll rate | `prefix:VS` | `200 Hz × r/(r + 300)`, ×0.5 on the side opposite the roll | by side |
 | Smell | odour concentration per glomerulus, `strength × exp(−distance/λ)` | `ORN_<glomerulus>` per side | `250 Hz × hill(drive − 0.6·adapted)`, 2 s adaptation | gain `1 ± 0.3·sin(bearing)` |
 | Taste | contact with a food block or item, 0-1 | GRN types from `TasteTable` | `120 Hz × hill(drive)` | none |
@@ -226,7 +226,7 @@ Sensory channels (all Poisson unless marked; `hill(s) = s^1.5 / (0.2^1.5 + s^1.5
 | Wind / tilt | airspeed fraction, or tilt (always 0) | `subclass:wind_gravity` | `180 Hz × hill(max(wind, tilt))` | left and right separate |
 | Dust | rain 0.6 | `subclass:grooming`, `prefix:JO-F` | `150 Hz × hill(dust)` | none |
 | Touch | collision 0.8 head, 0.5 legs; damage | bristle groups by nerve (see Missed) | `200 Hz × hill(max(touch, damage))` | none |
-| Hot, cold, dry, moist | biome temperature, rain, water | `TRN_VP2`; `TRN_VP3a/b`; `HRN_VP4`; `HRN_VP5`, `HRN_VP1d` | 150 or 120 Hz × hill | none |
+| Hot, cold, dry, moist | biome temperature, rain, water | [[TRN_VP2]]; `TRN_VP3a/b`; [[HRN_VP4]]; [[HRN_VP5]], [[HRN_VP1d]] | 150 or 120 Hz × hill | none |
 | Wingbeat | flying flag | haltere proprioceptors | `150 Hz × hill(1)` | none |
 | Ground contact | on-ground flag | leg hair plates | 45 Hz | none |
 
@@ -236,34 +236,34 @@ Motor channels. Each channel value is `Σ weight × min(1, rate / rMax)` over it
 
 | Channel | Terms (weight, rMax) | Smoothing | Mode threshold | Game action |
 |---|---|---|---|---|
-| forward | DNp09 0.3, DNg100 0.25, DNge053 0.15, DNge050 0.15, DNg97 0.15 | 150 ms | 0.08 | walk speed fraction |
-| yaw | DNa02 R +1 / L −1; DNg13 R +0.5 / L −0.5 (rMax 100); DNa01 R +0.25 / L −0.25 | 100 ms | none | turn rate, positive right |
+| forward | [[DNp09]] 0.3, [[DNg100]] 0.25, DNge053 0.15, DNge050 0.15, [[DNg97]] 0.15 | 150 ms | 0.08 | walk speed fraction |
+| yaw | [[DNa02]] R +1 / L −1; [[DNg13]] R +0.5 / L −0.5 (rMax 100); [[DNa01]] R +0.25 / L −0.25 | 100 ms | none | turn rate, positive right |
 | backward | MDN 1.0 (rMax 40) | 150 ms | 0.5 | `forward = −0.5 × max(backward, 0.3)` |
 | halt | DNg60 0.6, DNg74_a/b 0.4 | 250 ms | 0.25 | forward ×0.2, yaw ×0.1 |
-| brake | AN19A018 1.0 | 250 ms | 0.25 | forward and yaw 0 |
-| jump | DNp01, event: any spike in the tick | none | spike | impulse away from the largest looming object and up; then flight |
-| take-off | DNp11 0.5, DNp02 0.25, DNp04 0.25 | 25 ms | 0.3 | enter flying |
+| brake | [[AN19A018]] 1.0 | 250 ms | 0.25 | forward and yaw 0 |
+| jump | [[DNp01]], event: any spike in the tick | none | spike | impulse away from the largest looming object and up; then flight |
+| take-off | DNp11 0.5, [[DNp02]] 0.25, [[DNp04]] 0.25 | 25 ms | 0.3 | enter flying |
 | landing | DNp07 0.5 (rMax 92), DNp10 0.5 | 25 ms | 0.3 | descend |
 | flight power | `prefix:DNg02` | 100 ms | 0.3 | stay flying |
 | groom (antenna) | DNg62 0.5, DNge078 0.5 | 300 ms | 0.2 | grooming animation, forward 0 |
-| feed | MN9 0.6 (rMax 60), DNg67, DNge080, DNge173, DNge174 0.1 each | 100 ms | 0.2 | proboscis out, eat |
-| song | pIP10 | 500 ms | 0.2 | one wing out |
+| feed | [[MN9]] 0.6 (rMax 60), DNg67, DNge080, DNge173, DNge174 0.1 each | 100 ms | 0.2 | proboscis out, eat |
+| song | [[pIP10]] | 500 ms | 0.2 | one wing out |
 | leg motor, asymmetry | `subclass:fl,ml,hl` (rMax 30), right minus left | 150 ms | none | display only |
 
 Source: `brain/MotorMap.java:79-116`, `brain/MotorDecoder.java:74-82`, `entity/FlyBody.java:88-107` [code]. The body applies a further smoothing `x += 0.35 × (target − x)` per tick (`FlyBody.java:106-107`).
 
 Validation numbers [claim, `docs/VALIDATION.md`, gain 0.65, dt 0.5 ms, i9-14900KF, 8 worker threads]:
 
-- Sugar cells at 80-120 Hz: MN9 30-90 Hz, Kenyon cells 0 (`:48-67`).
-- Bitter plus sugar: MN9 0 for the whole run (`:97-105`).
-- `LC4/R` (55 cells) and `LPLC2/R` (91 cells) at 150 Hz: Giant Fiber 330-370 Hz, TTMn 60-80 Hz (`:117-128`).
+- Sugar cells at 80-120 Hz: [[MN9]] 30-90 Hz, Kenyon cells 0 (`:48-67`).
+- Bitter plus sugar: [[MN9]] 0 for the whole run (`:97-105`).
+- `LC4/R` (55 cells) and `LPLC2/R` (91 cells) at 150 Hz: Giant Fiber 330-370 Hz, [[TTMn]] 60-80 Hz (`:117-128`).
 - Two glomeruli at 40 Hz: projection neurons saturate near 410 Hz, all 686 ALPNs average 134 Hz (`:212-218`).
 - Speed: 23-37 ms of compute per 50 ms tick for feeding (1.49× real time); 62-67 ms for bitter (0.82×); about 100,000 active neurons in the worst cases (`:228-236`).
-- Rejected stabilisers (`:269-274`): delta synapses (runaway at any gain that still drives MN9), in-degree normalisation at 300 synapses (fixes the antennal lobe but silences MN9 and the Giant Fiber), spike-frequency adaptation ("kills the projection-neuron response", `docs/ARCHITECTURE.md:105-106`).
+- Rejected stabilisers (`:269-274`): delta synapses (runaway at any gain that still drives [[MN9]]), in-degree normalisation at 300 synapses (fixes the antennal lobe but silences [[MN9]] and the Giant Fiber), spike-frequency adaptation ("kills the projection-neuron response", `docs/ARCHITECTURE.md:105-106`).
 
-A vision recipe the authors measured but have not adopted [claim, `docs/research/gaps/gap-2.md:17-43`]: drive only L2 and L3 with Poisson input `200 Hz × (clip(L_filtered − L, 0, 1) + 0.3 × (1 − L))`, never L1, keep 0.275 mV. Reported result: Giant Fiber fires 28-53 Hz for looming and stays silent for static and drifting stimuli, with an emergent anterior/posterior split between DNp02 and DNp11; LPLC2 stays silent; T4 stays at 0. This is the only report in this group of an emergent looming response from lamina-level input.
+A vision recipe the authors measured but have not adopted [claim, `docs/research/gaps/gap-2.md:17-43`]: drive only L2 and L3 with Poisson input `200 Hz × (clip(L_filtered − L, 0, 1) + 0.3 × (1 − L))`, never L1, keep 0.275 mV. Reported result: Giant Fiber fires 28-53 Hz for looming and stays silent for static and drifting stimuli, with an emergent anterior/posterior split between [[DNp02]] and DNp11; [[LPLC2]] stays silent; T4 stays at 0. This is the only report in this group of an emergent looming response from lamina-level input.
 
-Discrete actions: jump = Giant Fiber spike (direct biological basis: the Giant Fiber is the escape command neuron and TTMn its jump motor neuron); feed = MN9 above threshold (Shiu's validated pathway); groom = aDN1/aDN2 (Hampel 2015, reproduced in Shiu 2024); land, halt, backward, song from named literature neurons. No "attack" or "place" action exists. The mapping from each mode to motion is hand-built in `FlyBody`.
+Discrete actions: jump = Giant Fiber spike (direct biological basis: the Giant Fiber is the escape command neuron and [[TTMn]] its jump motor neuron); feed = [[MN9]] above threshold (Shiu's validated pathway); groom = aDN1/aDN2 (Hampel 2015, reproduced in Shiu 2024); land, halt, backward, song from named literature neurons. No "attack" or "place" action exists. The mapping from each mode to motion is hand-built in `FlyBody`.
 
 Interface: everything is in one JVM. The game thread fills a `SensoryFrame` and submits a closure to the brain thread's lock-free inbox; the brain thread drains the inbox at the tick boundary, runs 50 ms of brain time, runs the decoder in a post-step hook, and publishes an immutable `BrainSnapshot` through a volatile field. `brain/BrainRunner.java:27-31,76,137-165` [code]. Tick rate 20 Hz. Client HUD telemetry every 2 ticks (10 Hz), about 0.8 kB (`FruitFlyConfig.java:57-61`).
 
@@ -300,9 +300,9 @@ What it is: a Minecraft 1.21.5 Fabric mod plus a local Python "neural service", 
 
 - **This is not a spiking model and does not use 0.275 mV.** Dynamics: `W_ij = sign × count_ij / max(1, Σ_k count_ik)` (incoming normalisation), `z = 0.9·Σ W·a[n−1] + 1.0·s + p + b`, `a[n+1] = λ·a[n] + (1 − λ)·tanh(z)`, `λ = exp(−10 ms / 50 ms)`, float64, zero baseline, no noise. `docs/MODEL_CARD.md:80-101` [claim; implementation in `packages/neural-runtime/src/neurocraft_neural/full_engine.py`, not read line by line]. If our research doc lists this project among Shiu reimplementations, that is wrong. It is the "20 ms step turns the network into a rate model" case of our section 11.6, at 10 ms.
 - **Unknown transmitter is 0 here, not +1.** Acetylcholine, dopamine, octopamine, serotonin and tyramine +1; GABA, glutamate, histamine −1; unknown or unrecognised 0, so those edges carry nothing. `docs/MODEL_CARD.md:103-108` [claim]. Our section 4.3 presents unknown → excitatory as "the Shiu policy"; in this group it is two for (doomfly, fly-brain-minecraft) and two against (this project sets 0, fly-craftax drops the edge).
-- **`rootSide` is empty for LC4.** "The census guess of `rootSide` was checked against the pinned table and found null for all 126 LC4 rows; `somaSide` carries the measured 71 L / 55 R split." `packages/controller-runtime/src/neurocraft_controller/embodied_senses.py:13-16` [code comment with fail-closed counts at `:86-88`]. And for sensory afferents the reverse: "Sensory side is rootSide, not somaSide." `events_senses.py:34` [code]. Our `side=` argument needs a per-population rule; one column does not work for both.
-- **LC4 is 126 cells and unbalanced, 71 left and 55 right.** Driving "LC4 on a side" at a fixed rate gives the left 29% more input. Same class of problem as doomfly's photoreceptors.
-- **A looming drive that reads proximity fires forever at a wall.** The first live session ended with the fly "wedged in a top corner ... until the operator quit" because a standing wall in the front ray was a standing LC4 drive. The fix was to drive LC4 only on the *rise* of proximity above a leaky mean (`drive = max(0, raw − m)`, `m ← (1 − 1/8)·m + (1/8)·raw`, one update per tick, mean initialised to the first sample). `packages/controller-runtime/src/neurocraft_controller/loom_senses.py:9-36`, `embodied_senses.py:721,734-735` [code]. Directly relevant to our proposed "range sensor → looming" channel in `registration.py`: it must encode range *rate*, and must initialise so that an obstacle already present at start-up is not an event.
+- **`rootSide` is empty for [[LC4]].** "The census guess of `rootSide` was checked against the pinned table and found null for all 126 [[LC4]] rows; `somaSide` carries the measured 71 L / 55 R split." `packages/controller-runtime/src/neurocraft_controller/embodied_senses.py:13-16` [code comment with fail-closed counts at `:86-88`]. And for sensory afferents the reverse: "Sensory side is rootSide, not somaSide." `events_senses.py:34` [code]. Our `side=` argument needs a per-population rule; one column does not work for both.
+- **[[LC4]] is 126 cells and unbalanced, 71 left and 55 right.** Driving "[[LC4]] on a side" at a fixed rate gives the left 29% more input. Same class of problem as doomfly's photoreceptors.
+- **A looming drive that reads proximity fires forever at a wall.** The first live session ended with the fly "wedged in a top corner ... until the operator quit" because a standing wall in the front ray was a standing [[LC4]] drive. The fix was to drive [[LC4]] only on the *rise* of proximity above a leaky mean (`drive = max(0, raw − m)`, `m ← (1 − 1/8)·m + (1/8)·raw`, one update per tick, mean initialised to the first sample). `packages/controller-runtime/src/neurocraft_controller/loom_senses.py:9-36`, `embodied_senses.py:721,734-735` [code]. Directly relevant to our proposed "range sensor → looming" channel in `registration.py`: it must encode range *rate*, and must initialise so that an obstacle already present at start-up is not an event.
 - **The widely quoted negative result was narrower than stated.** "The connectome is a poor policy network" rested on one ridge readout over a 128-neuron, 887-edge fixture imitating a synthetic open-loop teacher: 95.66× the MSE of a capacity-matched direct controller. It never touched the full network or a closed loop, and the project retracted the general sentence. `docs/adr/0038-trained-readout-result-scope.md:12-38` [claim]. If our section 5.4 cites this project as "a plain network does as well or better", it should carry that scope.
 
 ### Details
@@ -311,14 +311,14 @@ Population selectors on the flat-file annotation columns, with counts enforced i
 
 | Population | Selector | Count (L / R) | Side column | Source |
 |---|---|---|---|---|
-| LC4 | `type == 'LC4'` | 126 (71 / 55) | `somaSide` | `embodied_senses.py:86-88` |
+| [[LC4]] | `type == 'LC4'` | 126 (71 / 55) | `somaSide` | `embodied_senses.py:86-88` |
 | Visual | `class == 'visual'` | 6,091 | none | `embodied_senses.py:89` |
 | Bristles | `subclass == 'mechanosensory bristle'` | 2,206 | none | `embodied_senses.py:90` |
 | Labellar taste | `class == 'gustatory'` and `subclass == 'labellar bristle'` | 163 (82 / 81) | `rootSide` | `events_senses.py:36` |
 | Grooming afferents | `class == 'mechanosensory'` and `subclass == 'grooming'` | 65 (40 / 25) | `rootSide` | `events_senses.py:37` |
-| MN9 | `type == 'MN9'` | 2 (1 / 1) | `somaSide` | `events_senses.py:38` |
+| [[MN9]] | `type == 'MN9'` | 2 (1 / 1) | `somaSide` | `events_senses.py:38` |
 | Antennal motor | `superclass == 'cb_motor'` and `subclass == 'am'` | 13 (6 / 7) | `somaSide` | `events_senses.py:39` |
-| TTMn | `type == 'TTMn'` | 2 (1 / 1) | `somaSide` | `escape_reflex.py:72-76` |
+| [[TTMn]] | `type == 'TTMn'` | 2 (1 / 1) | `somaSide` | `escape_reflex.py:72-76` |
 
 Note the flat-file column values differ from neuPrint's (`mechanosensory bristle` here, `mechanosensory_tactile` in fly-brain-minecraft).
 
@@ -326,8 +326,8 @@ Sensory channels (drive is a dimensionless input to the rate model, gain 1.0, un
 
 | Channel | Game quantity | Population | Encoding | Per side |
 |---|---|---|---|---|
-| threat_left / right | ray distance to an approaching player or mob | LC4 by `somaSide` | rectified rise of `clip(1 − d/d_max, 0, 1)` over a leaky mean (α = 1/8 per tick) | left ray → left LC4, right ray → right LC4 |
-| threat_front | front ray | both LC4 sides | same, half amplitude to each side, per-population sum clipped to 1 | split equally |
+| threat_left / right | ray distance to an approaching player or mob | [[LC4]] by `somaSide` | rectified rise of `clip(1 − d/d_max, 0, 1)` over a leaky mean (α = 1/8 per tick) | left ray → left [[LC4]], right ray → right [[LC4]] |
+| threat_front | front ray | both [[LC4]] sides | same, half amplitude to each side, per-population sum clipped to 1 | split equally |
 | light | local light level 0-15 | 6,091 visual-class cells | `light / 15`, absolute | none |
 | touch | collision flag | 2,206 bristle cells | two-sided transient against the leaky mean | none |
 | attack | player attack attempt | 2,206 bristle cells | amplitude-1 pulse, eligible 8 ticks | none |
@@ -340,18 +340,18 @@ Motor channels: readouts gate scripted programs; they do not produce motion.
 
 | Source event (must also be observed) | Readout | Threshold | Program |
 |---|---|---|---|
-| attack attempt | absolute change in TTMn pair mean | ≥ 0.002 | FLEE |
-| player approach | rectified TTMn "jump" scalar | ≥ 0.01138908104093503 | ESCAPE_JUMP |
+| attack attempt | absolute change in [[TTMn]] pair mean | ≥ 0.002 | FLEE |
+| player approach | rectified [[TTMn]] "jump" scalar | ≥ 0.01138908104093503 | ESCAPE_JUMP |
 | mob approach | same | same | BANK |
-| food near | positive change in MN9 pair mean | ≥ 0.0001 | LAND, then FEED on contact |
+| food near | positive change in [[MN9]] pair mean | ≥ 0.0001 | LAND, then FEED on contact |
 | brush | positive change in mean of 13 antennal motor cells | ≥ 0.0003 | GROOM |
-| light change | absolute change in mean of the two DNa01 | ≥ 0.000001 | HOVER |
+| light change | absolute change in mean of the two [[DNa01]] | ≥ 0.000001 | HOVER |
 
 `docs/MODEL_CARD.md:131-136` [claim]. Change scores compare with the mean of the preceding four observations; holds 24-60 ticks; global cooldown 120 ticks; the jump mapping is `clip(gain × mean(TTMn) × scale, 0, 1)` added to vertical thrust (`escape_reflex.py:95-100` [code]). The earlier two-sided version drove the fly downward on collision, "a downward slam", and was rectified (`escape_reflex.py:86-94`).
 
 Thresholds of 10⁻⁶ show how small the signals are after incoming normalisation. The same neural input for a player and a mob yields different programs because Minecraft, not the network, supplies the actor category (`docs/MODEL_CARD.md:146-148`).
 
-Discrete actions: there is no "attack" by the fly; the player's attack is an input. Jump from TTMn has a direct anatomical basis (it is the jump muscle motor neuron); feed from MN9 likewise; groom from antennal motor cells is plausible; "HOVER on light change via DNa01" is arbitrary and stated as hand-chosen (`docs/MODEL_CARD.md:158-161`).
+Discrete actions: there is no "attack" by the fly; the player's attack is an input. Jump from [[TTMn]] has a direct anatomical basis (it is the jump muscle motor neuron); feed from [[MN9]] likewise; groom from antennal motor cells is plausible; "HOVER on light change via [[DNa01]]" is arbitrary and stated as hand-chosen (`docs/MODEL_CARD.md:158-161`).
 
 Runaway and silence: cannot run away by construction (tanh output, each neuron's inputs sum to at most 1 in magnitude, recurrent gain 0.9). With no input, activity stays exactly zero, and baseline CRUISE still moves the body (`docs/MODEL_CARD.md:175-177`). The early visual system is not modelled: light is one scalar on all 6,091 visual-class cells.
 
@@ -443,7 +443,7 @@ What it is: a hobby project that runs the Shiu LIF model in JAX on the MaleCNS b
 
 ### Missed
 
-- **Internal state as sensory input.** Hunger → `NPFL1-I` (2 cells); thirst → `class == 'hygrosensory'` (66 cells); fatigue → `ER5` (21 cells); each at `deficit/9 × 100 Hz`. `flycraftax/drive.py:30,42-50`, `tracker.md:46-47` [code]. We have no channel for battery level or any internal variable. Their caveats: hunger is a 2-cell channel; thirst and fatigue use "proxy cell types"; and "Fatigue via ER5 cannot propagate: ER5 is purely inhibitory into a zero-baseline network" (`tracker.md:120-122`).
+- **Internal state as sensory input.** Hunger → `NPFL1-I` (2 cells); thirst → `class == 'hygrosensory'` (66 cells); fatigue → [[ER5]] (21 cells); each at `deficit/9 × 100 Hz`. `flycraftax/drive.py:30,42-50`, `tracker.md:46-47` [code]. We have no channel for battery level or any internal variable. Their caveats: hunger is a 2-cell channel; thirst and fatigue use "proxy cell types"; and "Fatigue via [[ER5]] cannot propagate: [[ER5]] is purely inhibitory into a zero-baseline network" (`tracker.md:120-122`).
 - **Batched brains.** State arrays are `(B, N)`; one sparse matrix serves all environments; `reset_envs(state, done)` resets only the brains whose episode ended. `flycraftax/brain.py:39-45,145-152` [code]. Our `Fly` owns one `Brain`; a per-brain reset mask is the minimal API for several flies on one kernel.
 - **A "sleep" action** read from `FB6*` and `FB7*` fan-shaped-body tangential cells. `flycraftax/readout.py:32` [code]
 - **A per-run silencing mask** multiplied into delivered spikes (`flycraftax/brain.py:115`), so silencing does not need a rebuilt weight matrix. Our `Brain.silence` says "zero every connection", which implies rebuilding.
@@ -456,11 +456,11 @@ What it is: a hobby project that runs the Shiu LIF model in JAX on the MaleCNS b
   - "A neuron that spikes at step t is frozen for t+1..t+21 and accepts input again at t+22", so the counter is decremented before it is tested. A neuron kicked every step spikes at steps 1, 24, 47 (interval 23 steps).
   - "Reset runs after the synapse slot, so a kick landing on a spiking step is wiped."
   This agrees with doomfly in every point and should replace the "written from memory" note in our section 4.2.
-- **Poisson input in Shiu is a voltage kick, not a rate on the neuron.** `kick = 0.275 × 250 = 68.75 mV` added to `v` with probability `rate × dt` per step, and driven cells get `rfc = 0`. `flycraftax/brain.py:22,58-64,117-119` [code], matching Shiu `model.py:85-92` (`target_var='v'`, `weight = w_syn × f_poi`, `neu[i].rfc = 0`). Our `Brain.fire(population, hz)` should be specified this way if it is to reproduce Shiu's MN9 numbers; fly-brain-minecraft's version (the neuron becomes a generator and keeps its refractory period) is a different input model.
+- **Poisson input in Shiu is a voltage kick, not a rate on the neuron.** `kick = 0.275 × 250 = 68.75 mV` added to `v` with probability `rate × dt` per step, and driven cells get `rfc = 0`. `flycraftax/brain.py:22,58-64,117-119` [code], matching Shiu `model.py:85-92` (`target_var='v'`, `weight = w_syn × f_poi`, `neu[i].rfc = 0`). Our `Brain.fire(population, hz)` should be specified this way if it is to reproduce Shiu's [[MN9]] numbers; fly-brain-minecraft's version (the neuron becomes a generator and keeps its refractory period) is a different input model.
 - **A per-step bias is step-size dependent.** Their tonic lamina input is added to `v` once per step, so it "settles at `bias / (1 − b)` mV above rest -- about 200x the per-step value at dt = 0.1 ms, so 0.04 mV/step is roughly 8 mV ... the same `bias` at a different dt is a different current". `flycraftax/brain.py:97-104` [code comment]. Our `Brain.drive(mv)` should mean steady-state millivolts (as doomfly's does), never a per-step increment.
-- **DNp09 is silent here too.** "`forward` is exactly 0 in every unshuffled condition" over 2,000 actions × 8 environments. `tracker.md:99` [claim]. Together with doomfly's zero-action result this is two independent MaleCNS projects in which DNp09 does not fire under photoreceptor-level visual input. Our `WALK` action reads DNp09.
+- **[[DNp09]] is silent here too.** "`forward` is exactly 0 in every unshuffled condition" over 2,000 actions × 8 environments. `tracker.md:99` [claim]. Together with doomfly's zero-action result this is two independent MaleCNS projects in which [[DNp09]] does not fire under photoreceptor-level visual input. Our `WALK` action reads [[DNp09]].
 - **The left-right turn difference is tiny and biased.** The turn signal has a measured baseline of 4.06 Hz toward one side; subtracting it "on the 25 Hz spike lattice inverted the standing bias", so they force the turn baseline to zero. The observed "100:1 left-turn asymmetry rests on four single neurons and is non-visual". `flycraftax/readout.py:93-95`, `tracker.md:53,99` [code/claim]. Compare our research doc section 7 ("the model turns left more readily than right").
-- **The sugar check did not reproduce on MaleCNS with this selection.** Driving all 165 labellar taste cells at 100 Hz for 500 ms: "MN9_L fires 2-10 Hz over seeds, MN9_R never (net-inhibitory in-edges), ~9.5k active neurons vs Shiu's 404. Rate does not rise with drive and drops above 100 Hz". `tracker.md:78` [claim]. They attribute it to having "no sugar-specific GRN labels, so the MN9 validation drives all 165 labellar GRNs (sugar, bitter, water together)" (`tracker.md:121`). fly-brain-minecraft shows the sugar subtypes *are* identifiable (`LB3b`, `LB3c`) and that bitter cells silence MN9, which explains this result. Our section 4.5 validation target needs the 34 sugar cells specifically.
+- **The sugar check did not reproduce on MaleCNS with this selection.** Driving all 165 labellar taste cells at 100 Hz for 500 ms: "MN9_L fires 2-10 Hz over seeds, MN9_R never (net-inhibitory in-edges), ~9.5k active neurons vs Shiu's 404. Rate does not rise with drive and drops above 100 Hz". `tracker.md:78` [claim]. They attribute it to having "no sugar-specific GRN labels, so the [[MN9]] validation drives all 165 labellar GRNs (sugar, bitter, water together)" (`tracker.md:121`). fly-brain-minecraft shows the sugar subtypes *are* identifiable ([[LB3b]], [[LB3c]]) and that bitter cells silence [[MN9]], which explains this result. Our section 4.5 validation target needs the 34 sugar cells specifically.
 - **Unknown transmitter means the edge is dropped.** Sign from `consensus_nt`, fallback `celltype_predicted_nt`, else 0 and the edge is removed. `flycraftax/data.py:63-65,99` [code]
 
 ### Details
@@ -474,11 +474,11 @@ Sensory channels:
 | Channel | Game quantity | Neurons | Signal | Gain | Per side |
 |---|---|---|---|---|---|
 | Luminance | frame luminance at a point on a radial map around the agent (angle = azimuth, distance = elevation) | `R1-R6`, column from modal L1-L3 target | Poisson kick | `value × 100 Hz` | left hemifield to left eye; 491 left and 585 right columns; 1,983 outer photoreceptors missing from the traced-only file |
-| Colour | blue, green channel | `R8p` (blue), `R8y` (green) | Poisson kick | `value × 100 Hz` | same |
-| Lamina bias | constant | `L1`-`L5` | bias | 0.04 mV per step (about 8 mV) | none |
+| Colour | blue, green channel | [[R8p]] (blue), [[R8y]] (green) | Poisson kick | `value × 100 Hz` | same |
+| Lamina bias | constant | [[L1]]-[[L5]] | bias | 0.04 mV per step (about 8 mV) | none |
 | Hunger | `(9 − food)/9` | `NPFL1-I` (2) | Poisson kick | × 100 Hz | none |
 | Thirst | `(9 − drink)/9` | `class == 'hygrosensory'` (66) | Poisson kick | × 100 Hz | none |
-| Fatigue | `(9 − energy)/9` | `ER5` (21) | Poisson kick | × 100 Hz | none |
+| Fatigue | `(9 − energy)/9` | [[ER5]] (21) | Poisson kick | × 100 Hz | none |
 
 Sources: `flycraftax/retina.py:16-17,56-68,91-105`, `flycraftax/drive.py:13,29-50` [code]
 
@@ -486,17 +486,17 @@ Motor channels (fixed readout): population mean rate over 200 steps (20 ms), z-s
 
 | Action | Neurons | Signal |
 |---|---|---|
-| forward | `DNp09` | mean rate |
-| backward | `MDN` | mean rate |
-| turn left / right | `DNa01` + `DNa02`, left minus right, and its negative | difference, baseline forced to 0 |
-| do (interact) | `MN9` | mean rate |
+| forward | [[DNp09]] | mean rate |
+| backward | [[MDN]] | mean rate |
+| turn left / right | [[DNa01]] + [[DNa02]], left minus right, and its negative | difference, baseline forced to 0 |
+| do (interact) | [[MN9]] | mean rate |
 | sleep | types starting `FB6`, `FB7` | mean rate |
 
 One spike in a 20 ms window is 50 Hz for one cell (`SPIKE_HZ`, `readout.py:17`), so the effective thresholds are "1/2/1/1/2/10 spikes per window" (`tracker.md:99`). **This is the same 20 ms tick as our prototype**: with two-cell populations the per-tick rate is a lattice of 25 Hz steps, and any per-tick decoder is deciding on single spikes.
 
-Discrete actions: "do" (Craftax's interact, attack and collect) is mapped to MN9, the proboscis motor neuron; "sleep" to dorsal fan-shaped-body cells. The first is an analogy (mouth action), the second follows the sleep literature. Both are stated as not validated: "Locomotion DN mapping is from optogenetics and hobby projects, not validated in the Shiu model" (`tracker.md:119`).
+Discrete actions: "do" (Craftax's interact, attack and collect) is mapped to [[MN9]], the proboscis motor neuron; "sleep" to dorsal fan-shaped-body cells. The first is an analogy (mouth action), the second follows the sleep literature. Both are stated as not validated: "Locomotion DN mapping is from optogenetics and hobby projects, not validated in the Shiu model" (`tracker.md:119`).
 
-Calibration sweep (`tracker.md:95`) [claim]: over weight 0.275 and 0.44 mV and lamina bias 0.04, 0.06, 0.10 mV per step, a dark screen always gave *higher* L1 rates than a real frame (so light does suppress the lamina), the active fraction never exceeded 0.139 (no runaway on the thresholded brain-only graph), and DNp09 fired only at 0.275 / 0.10. Light modulation of L1 falls as bias rises: 26%, 14%, 7%.
+Calibration sweep (`tracker.md:95`) [claim]: over weight 0.275 and 0.44 mV and lamina bias 0.04, 0.06, 0.10 mV per step, a dark screen always gave *higher* L1 rates than a real frame (so light does suppress the lamina), the active fraction never exceeded 0.139 (no runaway on the thresholded brain-only graph), and [[DNp09]] fired only at 0.275 / 0.10. Light modulation of L1 falls as bias rises: 26%, 14%, 7%.
 
 Results with controls (`tracker.md:97-99,105-107`) [claim]:
 
@@ -521,9 +521,9 @@ Interface: everything is one JIT-compiled JAX `lax.scan` over actions: observati
 
 Patterns that recur:
 
-1. **Photoreceptor-level vision does not propagate in the uniform LIF model, in three independent MaleCNS implementations.** doomfly: T4 and T5 at zero spikes. fly-brain-minecraft: Mi1, Tm1-3, T4, T5 at zero. fly-craftax: black and frozen screens behave identically to live vision. All three add a tonic lamina current because photoreceptors are histaminergic and inhibitory; the current then becomes the main source of downstream activity (doomfly's controls fire on a black screen). The mechanistic explanation is fly-brain-minecraft's: L1 is glutamatergic, so the ON pathway cannot be switched on from silence. Our decision to inject at feature-detector cells stands; none of these projects validates the Farnebäck encoder, since none uses one.
-2. **DNp09 does not fire.** Zero actions in doomfly's biological decoder, exactly zero in fly-craftax, and a hand-built reflex layer in fly-brain-minecraft. Forward walking from descending neurons is the least supported part of our `WALK` action.
-3. **Feeding and escape are the pathways that work**, where they were tested with the right cells: sugar (`LB3b`, `LB3c`) → MN9 at 30-90 Hz and bitter suppression; LC4 + LPLC2 → Giant Fiber at 330-370 Hz → TTMn. Both in fly-brain-minecraft only; doomfly and fly-craftax did not test them cleanly.
+1. **Photoreceptor-level vision does not propagate in the uniform LIF model, in three independent MaleCNS implementations.** doomfly: T4 and T5 at zero spikes. fly-brain-minecraft: [[Mi1]], Tm1-3, T4, T5 at zero. fly-craftax: black and frozen screens behave identically to live vision. All three add a tonic lamina current because photoreceptors are histaminergic and inhibitory; the current then becomes the main source of downstream activity (doomfly's controls fire on a black screen). The mechanistic explanation is fly-brain-minecraft's: L1 is glutamatergic, so the ON pathway cannot be switched on from silence. Our decision to inject at feature-detector cells stands; none of these projects validates the Farnebäck encoder, since none uses one.
+2. **[[DNp09]] does not fire.** Zero actions in doomfly's biological decoder, exactly zero in fly-craftax, and a hand-built reflex layer in fly-brain-minecraft. Forward walking from descending neurons is the least supported part of our `WALK` action.
+3. **Feeding and escape are the pathways that work**, where they were tested with the right cells: sugar ([[LB3b]], [[LB3c]]) → [[MN9]] at 30-90 Hz and bitter suppression; [[LC4]] + [[LPLC2]] → Giant Fiber at 330-370 Hz → [[TTMn]]. Both in fly-brain-minecraft only; doomfly and fly-craftax did not test them cleanly.
 4. **Every project marks its own interface as engineered**, and the two that ran input ablations (doomfly, fly-craftax) found the ablated condition did as well or better. No project in this group shows the real wiring beating a control on a task.
 5. **Brian2 refractory semantics are now pinned by two independent measurements** (doomfly test, fly-craftax probe): input to a refractory neuron is dropped, `g` is frozen and then reset to 0 on a spike, a neuron is frozen for 21 steps and integrates again on the 22nd. fly-brain-minecraft does not follow this.
 6. **Common tick sizes**: 20 ms (fly-craftax, ours), 28.57 ms (doomfly), 50 ms (both Minecraft projects, flyhard). All hold the sensory input constant within a tick and all call back into host code once per tick.
@@ -547,17 +547,17 @@ Disagreements:
 | Kernel | event-driven, lazy, serial | event-driven, parallel integrate | dense SpMV, threaded C | dense SpMV, GPU | dense SpMV, GPU |
 | Speed, one brain | 0.2-0.66× (M1 Pro) | 0.8-1.5× (i9, 8 threads, dt 0.5 ms) | about 39 ms per 50 ms (M4 Max, 8 threads) | not comparable | 0.38× (RTX 4090) |
 | Kenyon cell fix | rest −60 mV plus adaptation 8 mV / 200 ms | input gain 0.25 | none | none | none |
-| Turn readout | DNa02 R − L (unused); DNp20 R − L | DNa02 + 0.5 DNg13 + 0.25 DNa01, R − L | DNa01 pair (as a gate) | none | DNa01 + DNa02, L − R |
+| Turn readout | [[DNa02]] R − L (unused); DNp20 R − L | [[DNa02]] + 0.5 [[DNg13]] + 0.25 [[DNa01]], R − L | [[DNa01]] pair (as a gate) | none | [[DNa01]] + [[DNa02]], L − R |
 | Side column | `rootSide` for eyes, `somaSide` for readouts | neuPrint side | `somaSide` central, `rootSide` sensory | none | `somaSide` then `rootSide` |
 
-All turn readouts agree on direction: the right-side neuron turns the fly right. Our "DNa02 left minus right, positive = left" is consistent with them.
+All turn readouts agree on direction: the right-side neuron turns the fly right. Our "[[DNa02]] left minus right, positive = left" is consistent with them.
 
 Items for the prototype, in order of how much they change it:
 
 1. Fix section 4.2 from the code: `g = 0` on reset, `g` frozen while refractory, input dropped while refractory, Poisson as a 68.75 mV kick with refractory 0 on driven cells. Add the Brian2 toy-graph oracle as the first kernel test.
 2. Name the graph filter in `Brain(dataset=...)`; "malecns-1.0" alone is ambiguous across four node counts and two edge thresholds.
-3. Give `Population` a real selector grammar, an enforced count, and a declared side column. Replace `JO_CE` with the `wind_gravity` subclass or explicit types; set sugar to `LB3b` + `LB3c`, water `LB3a`, high salt `LB3d`, bitter `LB1a-d`.
-4. Normalise per-side drive per cell or report cell counts per side; LC4 is 71/55 and mapped photoreceptors 1,107/2,228.
+3. Give `Population` a real selector grammar, an enforced count, and a declared side column. Replace `JO_CE` with the `wind_gravity` subclass or explicit types; set sugar to [[LB3b]] + [[LB3c]], water [[LB3a]], high salt [[LB3d]], bitter `LB1a-d`.
+4. Normalise per-side drive per cell or report cell counts per side; [[LC4]] is 71/55 and mapped photoreceptors 1,107/2,228.
 5. Define `drive` as steady-state mV and note that 7 mV or less produces nothing.
 6. Add mode arbitration, event refractory, a rate limit, and a staleness rule (target tick) next to the existing limit and dead band.
 7. Add input-ablation controls (blank, frozen, disconnected) and an open-loop baseline beside the rewired and shuffled-sign graph controls.

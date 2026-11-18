@@ -2,7 +2,7 @@
 
 ## How I read it
 
-The 20 ms is the tick: how often brain and body exchange values, and so how often there is a new picture. The core has always taken any tick that is a whole number of model steps; the app pinned it at the experiments' 20 ms. There were two ways to a smooth picture: places within a tick, drawn more often, or a shorter tick. The user asked for the second, and it is also the one that is closer to the fly (`limitations.md`, K1). It is another run, not the same one drawn more often.
+The 20 ms is the tick: how often brain and body exchange values, and so how often there is a new picture. The core has always taken any tick that is a whole number of model steps; the app pinned it at the experiments' 20 ms. There were two ways to a smooth picture: places within a tick, drawn more often, or a shorter tick. The user asked for the second, and it is also the one that is closer to the fly ([[limitations|limitations.md]], K1). It is another run, not the same one drawn more often.
 
 ## Done
 
@@ -20,7 +20,7 @@ Two simulated seconds of a walking fly through the backend, on this machine: 2.6
 ## Left
 
 - At 1 ms the snapshots kept to look back at fill in 18 seconds (backlog).
-- What the fly does at 1 ms against 20 ms is not measured (backlog; `limitations.md`, K1). In the one look the walking speed was the same and the path another.
+- What the fly does at 1 ms against 20 ms is not measured (backlog; [[limitations|limitations.md]], K1). In the one look the walking speed was the same and the path another.
 - Playback is at its experiment's tick.
 
 ## Found while doing it

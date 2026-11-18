@@ -6,7 +6,7 @@ A simulation of the adult *Drosophila melanogaster* nervous system: the MaleCNS 
 
 The aim: a simulated fly as near to indistinguishable from a real one as present research allows, so that connectomics research can be done on it and what is learned about a neuron in the simulation carries over to the animal. So the project wants, for every part of the fly: what the real thing does, measured, with numbers; which neurons do it; and data to compare against.
 
-Where the simulated fly is known not to be the fly is listed in `vault/record/limitations.md` (read the sections named in your task). Open questions are tickets in `vault/question/` (read the ones named in your task: each has a "Next step" that says what literature it needs). What the project has already cited, and how far each was read, is `meta/agent/docs/references.md`: read it, so that you do not spend entries on these (it is fine to list one again only to add a dataset or code link).
+Where the simulated fly is known not to be the fly is listed in [[limitations|vault/record/limitations.md]] (read the sections named in your task). Open questions are tickets in `vault/question/` (read the ones named in your task: each has a "Next step" that says what literature it needs). What the project has already cited, and how far each was read, is [[references|meta/agent/docs/references.md]]: read it, so that you do not spend entries on these (it is fine to list one again only to add a dataset or code link).
 
 Read-only for the repository: do not change any file in it. Do not read or run anything under `.local/reference/`.
 
@@ -17,7 +17,7 @@ Read-only for the repository: do not change any file in it. Do not read or run a
 3. **Models**: of the circuit or organ in your topic, most of all ones constrained by a connectome or fitted to recordings, and anything that says how a whole-brain model was validated.
 4. **Datasets and code**: Zenodo, Dryad, Figshare, DANDI, Janelia, GitHub or GitLab repositories, lab pages, databases. Recordings, tracked behaviour, kinematics, tuning tables, annotation tables, model weights. The person will fetch these too, so list them as entries in their own right, with the paper they belong to.
 5. **Recent reviews** (a few, 2018 onwards where possible) that would let a reader find the rest.
-6. **Timing**: for every sense and action in your topic, a source for the latency from stimulus to receptor response, from receptor to the first central neuron, from motor neuron to movement, and for the behavioural latency. (Ticket Q030.)
+6. **Timing**: for every sense and action in your topic, a source for the latency from stimulus to receptor response, from receptor to the first central neuron, from motor neuron to movement, and for the behavioural latency. (Ticket [[Q030 the tick|Q030]].)
 
 Prefer the fly (*Drosophila melanogaster*, adult). Another insect only where the fly has no measurement and you say so.
 
@@ -90,7 +90,7 @@ Give an agent the brief above and this task, in a new session. Its file then joi
 
 **Whole-brain and whole-animal models of the fly, the resting brain, and how such models are validated.**
 
-Read first, in `meta/agent/`: `docs/limitations.md` sections B, C, D and L; questions Q014, Q015, Q016, Q018; `docs/saturation.md` (skim); `docs/references.md`.
+Read first, in `meta/agent/`: [[limitations|docs/limitations.md]] sections B, C, D and L; questions [[Q014 cause of runaway|Q014]], [[Q015 currents in step|Q015]], [[Q016 resting state|Q016]], [[Q018 giant fiber 130 hz|Q018]]; [[saturation|docs/saturation.md]] (skim); [[references|docs/references.md]].
 
 The central problem: under the published model (Shiu et al. 2024) the male CNS connectome has two states, silent and saturated (about 1.2 million spikes a second that persist without input). The project needs to know what others did about this, what a real fly's brain does at rest, and what a better model should be.
 

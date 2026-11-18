@@ -6,7 +6,7 @@ Evidence labels used on every claim:
 - **[P]** stated by the project in prose; nobody here reran it
 - **[I]** my inference or arithmetic
 
-This report does not repeat `meta/agent/docs/reference-review.md` section 5.3 or batch reports C to H. Where it restates one of their points it is because I checked the source and found more detail or a correction.
+This report does not repeat [[reference review|meta/agent/docs/reference-review.md]] section 5.3 or batch reports C to H. Where it restates one of their points it is because I checked the source and found more detail or a correction.
 
 ---
 

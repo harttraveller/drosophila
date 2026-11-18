@@ -1,4 +1,4 @@
-Reviewed against `drosophila/prototype/core.py`, `drosophila/prototype/registration.py` and `meta/agent/docs/research-and-design.md` (called "the doc" below).
+Reviewed against `drosophila/prototype/core.py`, `drosophila/prototype/registration.py` and [[research and design|meta/agent/docs/research-and-design.md]] (called "the doc" below).
 
 Evidence labels:
 
@@ -84,14 +84,14 @@ Output `[code]`:
 
 ### Missed
 
-- **No current injection exists in the Shiu model.** The only inputs are Poisson spikes onto `v` and silencing (`model.py:58-127`). The doc's section 4.4 ("or by injecting a steady current") and the prototype's `Brain.drive(population, mv)` have no counterpart here, so `drive` is a Strandbeest invention whose meaning has to be defined by us (constant term in `dv/dt`? clamp of `g`?). If it means a constant added to `(v_0 − v + g)`, nothing fires below 7 mV, and the rate is f = 1 / (2.2 ms + 20 ms · ln(I / (I − 7))): 15 mV → 68 Hz, 30 mV → 133 Hz. With the prototype's looming gain of 0.2 mV per degree, LPLC2 would stay silent below 35° of angular size. `[derived]`
+- **No current injection exists in the Shiu model.** The only inputs are Poisson spikes onto `v` and silencing (`model.py:58-127`). The doc's section 4.4 ("or by injecting a steady current") and the prototype's `Brain.drive(population, mv)` have no counterpart here, so `drive` is a Strandbeest invention whose meaning has to be defined by us (constant term in `dv/dt`? clamp of `g`?). If it means a constant added to `(v_0 − v + g)`, nothing fires below 7 mV, and the rate is f = 1 / (2.2 ms + 20 ms · ln(I / (I − 7))): 15 mV → 68 Hz, 30 mV → 133 Hz. With the prototype's looming gain of 0.2 mV per degree, [[LPLC2]] would stay silent below 35° of angular size. `[derived]`
 - **A second, independent input group** (`neu_exc2`, `r_poi2`) is part of the public interface, used for sugar + bitter and sugar + water interaction experiments. `[code]` `model.py:95-104,296-298`; `figures.ipynb` cells 24, 27, 45
 - **Validation targets shipped in the repository** that we can test a kernel against without the paper (all on the v630 files, 30 trials × 1 s) `[data]` `results/example/*.parquet`:
-  - 21 "sugar" GRNs at 200 Hz: MN9 (`720575940660219265`) = **93.3 ± 3.2 Hz**; the other MN9 (`720575940645521262`) = 61.8 Hz; 448 active neurons; 17,052 spikes per trial.
-  - Same at 100 Hz: MN9 = **67.0 ± 6.6 Hz** (other MN9 48.6 Hz); 404 active neurons; 9,636 spikes per trial. This is probably what the doc's "67.8 Hz against 68.0" refers to; the stimulation rate must be stated with it.
-  - Same at 100 Hz with GRN `720575940617937543` silenced: MN9 = 63.3 Hz.
+  - 21 "sugar" GRNs at 200 Hz: [[MN9]] (`720575940660219265`) = **93.3 ± 3.2 Hz**; the other [[MN9]] (`720575940645521262`) = 61.8 Hz; 448 active neurons; 17,052 spikes per trial.
+  - Same at 100 Hz: [[MN9]] = **67.0 ± 6.6 Hz** (other [[MN9]] 48.6 Hz); 404 active neurons; 9,636 spikes per trial. This is probably what the doc's "67.8 Hz against 68.0" refers to; the stimulation rate must be stated with it.
+  - Same at 100 Hz with GRN `720575940617937543` silenced: [[MN9]] = 63.3 Hz.
 - **Other senses and actions already exercised by Shiu** `[code]` `figures.ipynb`: water GRNs (cell 32, 18 IDs), bitter GRNs and Ir94e GRNs (cell 23, 21 and 18 IDs), Johnston's organ neurons JON-CE (70 IDs), JON-F (60), JON-D_m (16) (cell 50), read out on antennal-grooming descending neurons aDN1 `720575940616185531`, aDN2 `720575940629806974` (cell 54) and aBN1 `720575940630907434` (cell 62). The prototype has no grooming action.
-- `sez_neurons.pickle` is a dict of 106 named SEZ cell types → FlyWire IDs (372 IDs), used to activate each type and read MN9 (`figures.ipynb` cells 17-19). `[data]` (disassembled, not unpickled)
+- `sez_neurons.pickle` is a dict of 106 named SEZ cell types → FlyWire IDs (372 IDs), used to activate each type and read [[MN9]] (`figures.ipynb` cells 17-19). `[data]` (disassembled, not unpickled)
 
 ### Misunderstandings (doc section 4, line by line)
 
@@ -138,8 +138,8 @@ Further points the doc and prototype do not have:
 - **"Neurons with no prediction are excitatory" is vacuous on FlyWire.** All 279 Shiu neurons without a `top_nt` have no outgoing connection, because the prediction is made from a neuron's own presynapses. The question only becomes real on MaleCNS, where 3,177 kept neurons have no usable prediction (see `2025malecns`).
 - **Photoreceptors are mostly excitatory in Shiu's graph, which is biologically wrong.** They are histaminergic (inhibitory onto lamina cells). The classifier has no histamine class, so R1-6 are predicted ACh / Glu / 5-HT / GABA; in the Shiu file about 6,400 R1-6 are +1 and about 1,100 are −1. The annotation column `known_nt` carries `histamine` for 9,795 neurons and can be used to correct this. `[data]` This adds to the doc's section 5.1 reasons not to drive photoreceptors.
 - **Kenyon cells** are predicted dopamine (4,130 + 1,042) but `known_nt` says acetylcholine; the sign is +1 either way. `[data]`
-- **Shiu's "sugar" input is not a pure sugar population by today's typing.** Of the 21 IDs (`figures.ipynb` cell 4): 9 are LB3c `sugar`, 5 are LB3d `high_salt/heavy_metal`, 4 are LB4b `putative_attractive`, 2 are LB3b `sugar/low_salt`, 1 is not in the v783 table (Eon replaced `720575940620900446` with `720575940639259967`, `eonsystemspbc--fly-brain/code/benchmark.py:75`). The "water" list is 11 LB3a `water` + 7 LB3c `sugar`. The bitter list is all `bitter` (LB1a-d). The Ir94e list is LB1e `glutamate` + LB2 `putative_aversive`. `[data]` A kernel check must use Shiu's ID list, not an annotation query for "sugar", or the numbers will not match.
-- **The stimulated populations are unilateral**, and Shiu's side labels are the opposite of the annotation table's `side`. The "right hemisphere" sugar GRNs (`figures.ipynb` cell 4 comment) are all `side = left` in `flywire_annotations`; "MN9 left" `720575940660219265` is `side = right`. `[data]` See the `flywire_annotations` section; this matters for anything that computes left minus right.
+- **Shiu's "sugar" input is not a pure sugar population by today's typing.** Of the 21 IDs (`figures.ipynb` cell 4): 9 are [[LB3c]] `sugar`, 5 are [[LB3d]] `high_salt/heavy_metal`, 4 are LB4b `putative_attractive`, 2 are [[LB3b]] `sugar/low_salt`, 1 is not in the v783 table (Eon replaced `720575940620900446` with `720575940639259967`, `eonsystemspbc--fly-brain/code/benchmark.py:75`). The "water" list is 11 [[LB3a]] `water` + 7 [[LB3c]] `sugar`. The bitter list is all `bitter` (LB1a-d). The Ir94e list is [[LB1e]] `glutamate` + LB2 `putative_aversive`. `[data]` A kernel check must use Shiu's ID list, not an annotation query for "sugar", or the numbers will not match.
+- **The stimulated populations are unilateral**, and Shiu's side labels are the opposite of the annotation table's `side`. The "right hemisphere" sugar GRNs (`figures.ipynb` cell 4 comment) are all `side = left` in `flywire_annotations`; "[[MN9]] left" `720575940660219265` is `side = right`. `[data]` See the `flywire_annotations` section; this matters for anything that computes left minus right.
 - **Stale prose**: `example.ipynb` cell 6 says "By default, the neurons are excited at 200 Hz"; the code default is 150 Hz (`model.py:39`). The shipped `sugarR.parquet` was run at 200 Hz (GRN rates 191–202 Hz). `[data]`
 - **JON-CE in Shiu drives antennal grooming, not a tilt response.** `figures.ipynb` cells 50-72 activate JON-CE/F/D and read aDN1, aDN2 and aBN1. The prototype feeds IMU tilt into the same cells (`core.py:308-315`). Whatever else it does, tilt input will drive the grooming circuit.
 
@@ -169,16 +169,16 @@ What it is: a benchmark harness, not an embodiment project. The Shiu model on Fl
 
   | Name in notebook | FlyWire ID | Annotation `cell_type` | Stated use |
   |---|---|---|---|
-  | P9_oDN1 left / right | `720575940626730883` / `720575940620300308` | DNg97 (MaleCNS synonym "Sapkal 2024: oDN1") | forward velocity |
-  | P9 left / right | `720575940627652358` / `720575940635872101` | DNp09 | driven at 100 Hz as the "walking" baseline |
-  | DNa01 right / left | `720575940627787609` / `720575940644438551` | DNa01 | turning |
-  | DNa02 right / left | `720575940629327659` / `720575940604737708` | DNa02 | turning |
+  | P9_oDN1 left / right | `720575940626730883` / `720575940620300308` | [[DNg97]] (MaleCNS synonym "Sapkal 2024: oDN1") | forward velocity |
+  | P9 left / right | `720575940627652358` / `720575940635872101` | [[DNp09]] | driven at 100 Hz as the "walking" baseline |
+  | [[DNa01]] right / left | `720575940627787609` / `720575940644438551` | [[DNa01]] | turning |
+  | [[DNa02]] right / left | `720575940629327659` / `720575940604737708` | [[DNa02]] | turning |
   | MDN_1..4 | `720575940616026939`, `720575940631082808`, `720575940640331472`, `720575940610236514` | MDN | backward walking / startle |
-  | Giant_Fiber_1, 2 | `720575940622838154`, `720575940632499757` | DNp01 | escape |
-  | MN9 left / right | `720575940660219265` / `720575940618238523` | CB0701 | feeding |
+  | Giant_Fiber_1, 2 | `720575940622838154`, `720575940632499757` | [[DNp01]] | escape |
+  | [[MN9]] left / right | `720575940660219265` / `720575940618238523` | CB0701 | feeding |
   | aDN1 right / left | `720575940616185531` / `720575940624319124` | DNg62 | antennal grooming |
 
-  Note that forward velocity is read from **oDN1 (DNg97)**, while **P9 (DNp09) is an input**, not an output. The prototype reads DNp09 as part of `walk` (`core.py:405-413`).
+  Note that forward velocity is read from **oDN1 ([[DNg97]])**, while **P9 ([[DNp09]]) is an input**, not an output. The prototype reads [[DNp09]] as part of `walk` (`core.py:405-413`).
 - Stimulus sets in that notebook that the prototype has no channel for `[code]`: 39 Or56a olfactory receptor neurons at 250 Hz, "Olfaction: Aversive → Repulsion" (cells 33-35); 42 bitter GRNs at 200 Hz (cell 15); Johnston's organ JO-E and JO-C subgroups at 300 Hz with the note "JO-CEs are vibration/touch sensitive neurons that trigger grooming when moved" (cells 26-29).
 - Lifecycle features present here that the prototype lacks `[code]`: a fixed spike-file schema (`time_ms`, `trial`, `neuron_index`, `flywire_id`, `exp_name`; `README.md:93-95`), a per-run manifest plus SHA-256 checksums (`code/benchmark.py:158-163`, `data/results/nature_2026_07/checksums.sha256`), batching of independent trials on one GPU (`code/run_genn.py:228`, `code/run_pytorch.py:337`), and a switch that disables spike recording for timing runs (`code/benchmark.py:33-39`).
 
@@ -235,13 +235,13 @@ Other reusable facts:
 
   | Stimulus | Result (Hz) |
   |---|---|
-  | 23 sugar GRNs at 200 Hz | MN9 91.7 and 62.2 |
-  | + 42 bitter GRNs at 200 Hz | MN9 0.63 and 0.03 |
-  | P9 pair at 100 Hz | oDN1 14.9 / 11.9; DNa02 **17.5 / 6.5** |
-  | P9 at 100 Hz + 104 LC4 at 200 Hz | Giant Fiber 127.8 / 137.0; MDN 7.5–21.2; DNa01 10.0 / 9.6; oDN1 0.33 / 0.30; DNa02 2.0 / 0.2 |
-  | P9 at 100 Hz + 39 Or56a ORNs at 250 Hz | DNa02 49.0 / 0.87; DNa01 18.0 / 7.2; oDN1 0.37 / 1.23 |
+  | 23 sugar GRNs at 200 Hz | [[MN9]] 91.7 and 62.2 |
+  | + 42 bitter GRNs at 200 Hz | [[MN9]] 0.63 and 0.03 |
+  | P9 pair at 100 Hz | oDN1 14.9 / 11.9; [[DNa02]] **17.5 / 6.5** |
+  | P9 at 100 Hz + 104 [[LC4]] at 200 Hz | Giant Fiber 127.8 / 137.0; MDN 7.5–21.2; [[DNa01]] 10.0 / 9.6; oDN1 0.33 / 0.30; [[DNa02]] 2.0 / 0.2 |
+  | P9 at 100 Hz + 39 Or56a ORNs at 250 Hz | [[DNa02]] 49.0 / 0.87; [[DNa01]] 18.0 / 7.2; oDN1 0.37 / 1.23 |
 
-  Points for us: a bilaterally symmetric P9 input gives a 2.7:1 DNa02 asymmetry on FlyWire, so the left-turn bias the Strandbeest write-up reported for MaleCNS is not specific to MaleCNS or to T4/T5 input. LC4 alone drives MDN (the doc's "two-tick MDN burst during looming") and suppresses the forward neuron. Giant Fiber reaches about 130 Hz from LC4 alone, not 300 Hz.
+  Points for us: a bilaterally symmetric P9 input gives a 2.7:1 [[DNa02]] asymmetry on FlyWire, so the left-turn bias the Strandbeest write-up reported for MaleCNS is not specific to MaleCNS or to T4/T5 input. [[LC4]] alone drives MDN (the doc's "two-tick MDN burst during looming") and suppresses the forward neuron. Giant Fiber reaches about 130 Hz from [[LC4]] alone, not 300 Hz.
 
 ### Design ideas
 
@@ -259,14 +259,14 @@ What it is: supplemental data for Berg et al. (the MaleCNS paper): one notebook,
 ### Missed
 
 - **A curated function table for descending and ascending neurons**, with literature references: `supplemental_data/dnan_cluster_function_20260509.csv`, columns `bodyId, type, type_lab, cluster, function, reference`; 3,201 neurons, 320 with a function, 42 distinct function labels. `[data]` It is a ready source for an action catalog with citations. Labels and example types:
-  - `walking`: DNg100 (BDN2), DNg97 (oDN1), DNg75, DNge050, DNge053, AN06B011
-  - `turning during forwards walking`: DNa01, DNa02, DNg13; `steering`: DNa03, DNa11, DNae003, DNb02, DNb06, DNg55
-  - `backwards walking`: MDN, AN17A026; `halting`: DNg60, AN19A018
-  - `escape takeoff`: DNp04, DNp05, DNp06, DNp35, DNp02, DNp11; `escape takeoff, electrical`: DNp01
+  - `walking`: [[DNg100]] (BDN2), [[DNg97]] (oDN1), DNg75, DNge050, DNge053, AN06B011
+  - `turning during forwards walking`: [[DNa01]], [[DNa02]], [[DNg13]]; `steering`: DNa03, DNa11, DNae003, DNb02, DNb06, DNg55
+  - `backwards walking`: MDN, AN17A026; `halting`: DNg60, [[AN19A018]]
+  - `escape takeoff`: [[DNp04]], DNp05, DNp06, DNp35, [[DNp02]], DNp11; `escape takeoff, electrical`: [[DNp01]]
   - `flight` (53 neurons, e.g. DNa05, DNa15, DNb01, DNg02_a…g, DNg07, DNp03); `landing`: DNp07, DNp10
   - `ventral head grooming and front leg rubbing`: DNg12_a…h (42 neurons); `front leg rubbing`: DNg11; `antennal grooming`: DNg62 (aDN1), DNge078 (aDN2)
-  - `song` / `wing vibration` / `pulse song`: pIP10, pMP2, DNp13, DNp36, dMS9, AN08B*; `proboscis extension`: AN08B113; `feeding/hunger`: DNp29, DNp30, DNp62; `neuromodulatory`, `octopamine`, `reproduction`, `terminate mating`.
-- **DNp09's function label is "defensive responses, forwards turning, halting"** (references Zacarias 2018, Bidaye 2020). `[data]` same file. The prototype uses DNp09 for forward throttle (`core.py:71,408`). The authors' label says it is at least as much a freezing / turning neuron. The neurons labelled plain `walking` are DNg100 and DNg97.
+  - `song` / `wing vibration` / `pulse song`: [[pIP10]], [[pMP2]], [[DNp13]], DNp36, dMS9, AN08B*; `proboscis extension`: AN08B113; `feeding/hunger`: DNp29, DNp30, DNp62; `neuromodulatory`, `octopamine`, `reproduction`, `terminate mating`.
+- **[[DNp09]]'s function label is "defensive responses, forwards turning, halting"** (references Zacarias 2018, Bidaye 2020). `[data]` same file. The prototype uses [[DNp09]] for forward throttle (`core.py:71,408`). The authors' label says it is at least as much a freezing / turning neuron. The neurons labelled plain `walking` are [[DNg100]] and [[DNg97]].
 - **Motor domains** are a first-class vocabulary: the max-flow tables are partitioned by `sensory=` (chemosensory, gustatory, hygrosensory, mechanosensory, mechanosensory_proprioceptive, mechanosensory_tactile, olfactory, thermosensory, visual) and `motor=` (ad, am, fl, hl, hm, ml, nm, pm, rm, wm, xm). `[data]` archive member names of `supplemental_data/maxflow_sensorimotor_edges.20260509T1103.parquet.tar.gz`. These are the same codes as the `subclass` of motor neurons (below). The prototype's `body_map` could use them directly, and the nine sensory modalities show what the prototype has no channel for: olfactory, hygrosensory, thermosensory, tactile, chemosensory (non-taste).
 - `sensory_network_traversal_model_layers.feather` gives each neuron's distance from the sensory periphery (`layer_min/max/mean/median`, `README.md:59-75`). Useful for the doc's untested idea in 11.3 (which neurons can be dropped if early stages are bypassed) and for ordering a display.
 - `mcns_fw_edge_comp_mappings.json` maps every central-brain MaleCNS body and FlyWire root to a shared cross-matched type label (`README.md:129-141`); with `mcns_fw_edge_comp.feather` (per type-pair male and female weights) it is the tool for porting a population from one dataset to the other.
@@ -275,7 +275,7 @@ What it is: supplemental data for Berg et al. (the MaleCNS paper): one notebook,
 
 - **"superclass = motor" does not exist** (`core.py:76`). MaleCNS v1.0 has `superclass` values `vnc_motor` (708) and `cb_motor` (107), total 815. `[data]` v1.0 annotations
 - **The doc's "A different project keeps 165,122 neurons and 10.5 million connections. It appears to drop connections below 3 contacts"**: confirmed and completed. 165,122 is exactly `status == 'Traced'`, and Traced-to-Traced connections with weight ≥ 3 number 10,511,038. `[data]`
-- **The authors' own filter is different from both** `[code]` `supplemental_data/quantify-neuron-connections.ipynb` cell 2: valid superclasses are those that are non-null **and do not contain `tbc`**; valid types exclude names containing `unclear` and the type `Pm7_Li28`; a "connection" is thresholded at **weight ≥ 5**. Printed output (v0.9): 20 valid superclasses, 11,691 valid types, 25,563,426 edges among 166,391 neurons; after ≥ 5: 6,237,402 edges among 165,752 neurons; 929,735 type-to-type edges among 11,687 types.
+- **The authors' own filter is different from both** `[code]` `supplemental_data/quantify-neuron-connections.ipynb` cell 2: valid superclasses are those that are non-null **and do not contain `tbc`**; valid types exclude names containing `unclear` and the type [[Pm7_Li28]]; a "connection" is thresholded at **weight ≥ 5**. Printed output (v0.9): 20 valid superclasses, 11,691 valid types, 25,563,426 edges among 166,391 neurons; after ≥ 5: 6,237,402 edges among 165,752 neurons; 929,735 type-to-type edges among 11,687 types.
 - **Total synaptic drive per neuron is about 1.9 times FlyWire's.** MaleCNS kept graph: 124,177,617 contacts / 166,700 neurons = 745 input contacts per neuron. Shiu's FlyWire graph: 54,492,922 / 138,639 = 393. `[data]` `[derived]` The same 0.275 mV therefore delivers nearly twice the charge per neuron on MaleCNS. This is the strongest reason not to treat `weight_mv` as dataset-independent, and it makes the Strandbeest recalibration **upwards** (0.30–0.32 mV, doc 5.3) surprising; the other project's "divide by a synapse-density factor" is the direction the data suggests. Worth understanding before adopting either preset in `Model`.
 
 ### Details
@@ -294,10 +294,10 @@ Neurotransmitter table `body-neurotransmitters-male-cns-v1.0.feather` `[data]`: 
 
 - **Use `consensus_nt`, not `predicted_nt`.** They differ for 20,126 of the kept neurons. Example: Kenyon cells are `predicted_nt = dopamine` (4,058) but `consensus_nt = acetylcholine`; photoreceptors are `predicted_nt = unclear` for 4,044 but `consensus_nt = histamine`.
 - `consensus_nt` among the 166,700: acetylcholine 103,720; glutamate 29,302; gaba 22,069; **histamine 7,891**; **unclear 2,999**; absent from table 178; dopamine 392; octopamine 101; serotonin 48.
-- **Neurons with no usable prediction: 3,177**, and unlike FlyWire they have outputs. By superclass: cb_intrinsic 799, vnc_sensory 579, visual_projection 482 (477 of them type TmY14), vnc_motor 390, vnc_intrinsic 193, cb_sensory 188, cb_motor 80. So the "unpredicted → excitatory" policy is a real choice on MaleCNS and touches a whole visual cell type.
+- **Neurons with no usable prediction: 3,177**, and unlike FlyWire they have outputs. By superclass: cb_intrinsic 799, vnc_sensory 579, visual_projection 482 (477 of them type [[TmY14]]), vnc_motor 390, vnc_intrinsic 193, cb_sensory 188, cb_motor 80. So the "unpredicted → excitatory" policy is a real choice on MaleCNS and touches a whole visual cell type.
 - **Histamine must be given a sign explicitly.** Under the rule recovered from Shiu's file (only GABA and glutamate are negative) 7,891 histaminergic neurons, mainly photoreceptors, become excitatory. Histamine is inhibitory in the fly.
 - Motor neurons (815): 469 `unclear`, 1 absent, about 303 `glutamate`, about 37 `acetylcholine`. Their sign barely matters inside the network (they have few central outputs), but glutamatergic motor neurons would be treated as inhibitory wherever they do synapse centrally.
-- `lLN1_bc` (30 cells, the doc's 5.3 sign-sensitive type): `consensus_nt = acetylcholine`, so excitatory under the default rule. `GLNO`: 4 cells, `unclear`. The prototype's `strandbeest()` override of both to −1 (`core.py:108-111`) is a deviation from the published consensus and should be labelled as such.
+- [[lLN1_bc]] (30 cells, the doc's 5.3 sign-sensitive type): `consensus_nt = acetylcholine`, so excitatory under the default rule. [[GLNO]]: 4 cells, `unclear`. The prototype's `strandbeest()` override of both to −1 (`core.py:108-111`) is a deviation from the published consensus and should be labelled as such.
 
 ### Design ideas
 
@@ -323,37 +323,37 @@ How each prototype population is selected, with counts (L / R):
 |---|---|---|---|---|
 | T4a / T4b / T4c / T4d | `type` | 1,684 / 1,690 / 1,778 / 1,709 (e.g. T4a 835 / 849) | `cell_type` | 1,462 / 1,500 / 1,706 / 1,573 |
 | T5a / T5b / T5c / T5d | `type` | 1,664 / 1,715 / 1,720 / 1,620 | `cell_type` | 1,484 / 1,513 / 1,541 / 1,467 |
-| LLPC1 | `type == 'LLPC1'` | **285** (143 / 142) | same | 219 (106 / 113) |
-| LPLC2 | `type == 'LPLC2'` | 185 (94 / 91) | same | 210 (108 / 102) |
-| LC4 | `type == 'LC4'` | 126 (**71 / 55**) | same | 104 (54 / 50) |
+| [[LLPC1]] | `type == 'LLPC1'` | **285** (143 / 142) | same | 219 (106 / 113) |
+| [[LPLC2]] | `type == 'LPLC2'` | 185 (94 / 91) | same | 210 (108 / 102) |
+| [[LC4]] | `type == 'LC4'` | 126 (**71 / 55**) | same | 104 (54 / 50) |
 | LC9 | `type == 'LC9'` | 219 (104 / 115) | same | 179 (87 / 92) |
 | LC10c | `type in ('LC10c-1','LC10c-2')` | 130 + 125 | same two names | 102 + 101 |
-| LC10d | `type == 'LC10d'` | 214 (108 / 106) | same | 188 (93 / 95) |
+| [[LC10d]] | `type == 'LC10d'` | 214 (108 / 106) | same | 188 (93 / 95) |
 | JO-CE | no such type. `class == 'mechanosensory' and subclass == 'wind_gravity'`, or `type` matching `^JO-(C\|E)` | 475 by subclass; 335 by type (JO-C* 68, JO-E* 267) | `cell_sub_class == 'wind_gravity'` or same regex | 484; 433 (JO-C* 96, JO-E* 337) |
 | leg chordotonal | `class == 'mechanosensory_proprioceptive' and subclass == 'chordotonal organ' and entryNerve in ('ProLN','MesoLN','MetaLN')` | 392 (ProLN 36, MesoLN 163, MetaLN 193) | not in dataset (no VNC) | 0 |
 | sugar GRN | `subclass == 'labellar bristle' and type in ('LB3c','LB3b')` | 23 + 11 = **34** | `cell_sub_class in ('sugar','sugar/low_salt')` | 32 + 25 |
 | water GRN | `type == 'LB3a'` | **17** | `cell_sub_class == 'water'` | 30 |
 | high-salt GRN | `type == 'LB3d'` | **26** | `cell_sub_class == 'high_salt/heavy_metal'` | 29 |
 | bitter GRN | `type in ('LB1a','LB1b','LB1c','LB1d')` | 11 + 6 + 16 + 5 = **38** | `cell_sub_class == 'bitter'` | 42 |
-| DNa02 | `type == 'DNa02'` (subclass `xl`) | 2 | same | 2 |
-| DNp09 | `type == 'DNp09'` (subclass `xl`) | 2 | same | 2 |
+| [[DNa02]] | `type == 'DNa02'` (subclass `xl`) | 2 | same | 2 |
+| [[DNp09]] | `type == 'DNp09'` (subclass `xl`) | 2 | same | 2 |
 | MDN | `type == 'MDN'` (synonym "Carreira-Rosario 2018: DNp50"; subclass `xn`) | 4 (2 / 2) | same | 4 |
 | Giant Fiber | `type == 'DNp01'` (instance `DNp01(GF)_L/R`; subclass `lt`) | 2 | `cell_type == 'DNp01'` (`hemibrain_type == 'Giant Fiber'`) | 2 |
-| MN9 | `type == 'MN9'` (superclass `cb_motor`, subclass `pm`, exit nerve PhN, `flywireType == 'CB0701'`) | 2 | **`cell_type == 'CB0701'`**; the name MN9 does not occur | 2 |
+| [[MN9]] | `type == 'MN9'` (superclass `cb_motor`, subclass `pm`, exit nerve PhN, `flywireType == 'CB0701'`) | 2 | **`cell_type == 'CB0701'`**; the name [[MN9]] does not occur | 2 |
 | leg motor pools | `superclass == 'vnc_motor' and subclass in ('fl','ml','hl')` | 135 + 116 + 130 = 381 | not in dataset | 0 |
 | motor neurons | `superclass in ('vnc_motor','cb_motor')` | 708 + 107 = 815 (409 / 406) | `super_class == 'motor'` | 110 |
 
-Checks on the prototype's stated counts: 815, the four taste counts (34 / 17 / 26 / 38), and the pairs are all confirmed. **`LLPC1 = 72` (`core.py:58`) is wrong**; it is 285. The taste counts confirm that the Strandbeest project took sugar = LB3b + LB3c.
+Checks on the prototype's stated counts: 815, the four taste counts (34 / 17 / 26 / 38), and the pairs are all confirmed. **`LLPC1 = 72` (`core.py:58`) is wrong**; it is 285. The taste counts confirm that the Strandbeest project took sugar = [[LB3b]] + [[LB3c]].
 
 More detail per population:
 
-- **Taste modality is not annotated in MaleCNS at all.** `subclass` gives the organ (`labellar bristle` 163, `taste peg` 60, `pharyngeal sensillum` 48 + 39, `leg bristle` 768, `wing bristle` 385) and `type` gives LB1a–e, LB2a–d, LB3a–d, LB4a–b. The modality mapping exists only in FlyWire's `cell_sub_class` (see `flywire_annotations`): sugar = LB3c, sugar/low_salt = LB3b, water = LB3a, high_salt/heavy_metal = LB3d, bitter = LB1a–d, glutamate = LB1e, putative_aversive = LB2a–c, putative_attractive = LB4a–b. LB2d (4 cells) and LB3 (1) exist only in MaleCNS.
+- **Taste modality is not annotated in MaleCNS at all.** `subclass` gives the organ (`labellar bristle` 163, `taste peg` 60, `pharyngeal sensillum` 48 + 39, `leg bristle` 768, `wing bristle` 385) and `type` gives [[LB1a]]–e, LB2a–d, [[LB3a]]–d, LB4a–b. The modality mapping exists only in FlyWire's `cell_sub_class` (see `flywire_annotations`): sugar = [[LB3c]], sugar/low_salt = [[LB3b]], water = [[LB3a]], high_salt/heavy_metal = [[LB3d]], bitter = [[LB1a]]–d, glutamate = [[LB1e]], putative_aversive = LB2a–c, putative_attractive = LB4a–b. LB2d (4 cells) and [[LB3]] (1) exist only in MaleCNS.
 - **Johnston's organ on the right side is poorly typed in MaleCNS**: 92 of the 96 `JO-unclear` cells with `subclass = wind_gravity` are on the right. Per type, e.g. JO-EV1 31 L / 19 R, JO-ED1 13 / 5, JO-CL 13 / 6, JO-CA2 3 / 0. A tilt encoder that splits roll between the two antennae (`core.py:308-315`) drives unequal populations unless it normalises per side or includes the unclear cells. 34 wind_gravity cells are also missing from the transmitter table.
-- **Leg chordotonal cells are not one functional population.** The femoral chordotonal organ has position-coding (claw), movement-coding (hook) and vibration-coding (club) afferents. MaleCNS marks this only through `synonyms`, and only for 33 cells: `FeCO claw` (SNpp50 ×12, SNpp51 ×1), `FeCO club` (SNpp40 ×5, SNpp60 ×5, SNpp47 ×3, SNpp56 ×1, SNpp57 ×1), `FeCO hook` (SNpp41 ×3, SNpp39 ×2). The types themselves are larger (SNpp50 49, SNpp39 37, SNpp47 37, SNpp60 36, SNpp51 29, SNpp40 25, SNpp41 18). For a "leg speed" signal the hook types (SNpp39, SNpp41) are the faithful choice; the prototype's "femoral chordotonal organ afferents" (`core.py:64`) mixes all three. Front-leg coverage is thin: ProLN 36 against MesoLN 163 and MetaLN 193. A further 33 chordotonal cells enter through `ProCN` (types SNpp17, SNpp18, SNpp22) and are not leg afferents.
+- **Leg chordotonal cells are not one functional population.** The femoral chordotonal organ has position-coding (claw), movement-coding (hook) and vibration-coding (club) afferents. MaleCNS marks this only through `synonyms`, and only for 33 cells: `FeCO claw` ([[SNpp50]] ×12, SNpp51 ×1), `FeCO club` (SNpp40 ×5, SNpp60 ×5, SNpp47 ×3, SNpp56 ×1, SNpp57 ×1), `FeCO hook` ([[SNpp41]] ×3, [[SNpp39]] ×2). The types themselves are larger ([[SNpp50]] 49, [[SNpp39]] 37, SNpp47 37, SNpp60 36, SNpp51 29, SNpp40 25, [[SNpp41]] 18). For a "leg speed" signal the hook types ([[SNpp39]], [[SNpp41]]) are the faithful choice; the prototype's "femoral chordotonal organ afferents" (`core.py:64`) mixes all three. Front-leg coverage is thin: ProLN 36 against MesoLN 163 and MetaLN 193. A further 33 chordotonal cells enter through `ProCN` (types SNpp17, SNpp18, SNpp22) and are not leg afferents.
 - **Leg motor neurons are typed by muscle**, which supports flexor / extensor readouts instead of one pool. Front leg (`fl`): Acc. ti flexor MN 19, Tr flexor MN 15, Ti flexor MN 10, Fe reductor MN 10, Ta depressor MN 9, Tergopleural/Pleural promotor MN 8, Tergotr. MN 8, ltm MN 8, Acc. tr flexor MN 6, Sternal posterior rotator MN 6, Ta levator MN 5, Ti extensor MN 4, Tr extensor MN 4, Sternotrochanter MN 4, Sternal anterior rotator MN 4, Pleural remotor/abductor MN 4, ltm2-femur MN 4, ltm1-tibia MN 3, Sternal adductor MN 2. Exit nerves and neuromeres are given (`exitNerve` ProLN / ProAN / VProN / DProN, `somaNeuromere` T1, and so on for T2, T3).
-- Other motor groups for a `body_map`: abdomen `ad` 214, wing `wm` 67 (DLMn, DVMn, b1–b3, i1–i2, iii1, iii3, hg1–hg4, tp1, tp2, tpn, ps1, ps2, TTMn), haltere `hm` 16, neck `nm` 24 + 20, proboscis `pm` 67 (MN1 … MN13 named), antenna `am` 13, `rm` 7, `xm` 6.
-- **Photoreceptors are incomplete in MaleCNS**: `class == 'visual'` has 6,091 cells, R1-R6 only 3,377 (FlyWire has 8,452 R1-6). Types: R1-R6, R7y / R7p / R7d, R8y / R8p / R8d and `_unclear` variants.
-- Populations available for channels the prototype lacks: `olfactory` 2,639 (54 `ORN_<glomerulus>` types, e.g. ORN_DA1 204); `hygrosensory` 66 (HRN_VP4, VP1d, VP5, VP1l); `thermosensory` 25 (TRN_VP1m, VP2, VP3a, VP3b); `mechanosensory_tactile` 2,558 (`mechanosensory bristle` 2,130; SNta* types); JO `auditory` 114 and `grooming` 65 (JO-FV, JO-FD1); haltere afferents 148 + 53; campaniform sensilla 426; hair plates 113; wing bristle taste (WG1–WG4, 385) and leg taste (LgLG*, 688) with `receptorType` putative_ppk23 269 / putative_ppk25 257 / putative_IR52b 226 (pheromone receptors).
+- Other motor groups for a `body_map`: abdomen `ad` 214, wing `wm` 67 (DLMn, DVMn, b1–b3, i1–i2, iii1, iii3, hg1–hg4, tp1, tp2, tpn, ps1, ps2, [[TTMn]]), haltere `hm` 16, neck `nm` 24 + 20, proboscis `pm` 67 (MN1 … [[MN13]] named), antenna `am` 13, `rm` 7, `xm` 6.
+- **Photoreceptors are incomplete in MaleCNS**: `class == 'visual'` has 6,091 cells, R1-R6 only 3,377 (FlyWire has 8,452 R1-6). Types: R1-R6, [[R7y]] / [[R7p]] / [[R7d]], [[R8y]] / [[R8p]] / [[R8d]] and `_unclear` variants.
+- Populations available for channels the prototype lacks: `olfactory` 2,639 (54 `ORN_<glomerulus>` types, e.g. [[ORN_DA1]] 204); `hygrosensory` 66 ([[HRN_VP4]], VP1d, VP5, VP1l); `thermosensory` 25 (TRN_VP1m, VP2, VP3a, VP3b); `mechanosensory_tactile` 2,558 (`mechanosensory bristle` 2,130; SNta* types); JO `auditory` 114 and `grooming` 65 (JO-FV, JO-FD1); haltere afferents 148 + 53; campaniform sensilla 426; hair plates 113; wing bristle taste ([[WG1]]–[[WG4]], 385) and leg taste (LgLG*, 688) with `receptorType` putative_ppk23 269 / putative_ppk25 257 / putative_IR52b 226 (pheromone receptors).
 
 ---
 
@@ -364,7 +364,7 @@ What it is: the systematic neuron annotation table for FlyWire FAFB v783 (Schleg
 ### Missed
 
 - **`known_nt` and `known_nt_source` columns**: literature-based transmitter per neuron, including classes the classifier cannot predict. Values include `histamine` (9,795 neurons), `gaba, nitric oxide`, `acetylcholine; sNPF`, `gaba-negative`. `[data]` `supplemental_files/Supplemental_file1_neuron_annotations.tsv` A sign policy should prefer `known_nt` over `top_nt`; the prototype's `sign_overrides` (`core.py:89-91`) is keyed by cell type only and has no notion of a ground-truth source.
-- **Taste modality per neuron** (new in v3.2.0, `README.md:168-172`): `cell_sub_class` of labellar bristle GRNs is one of `bitter`, `glutamate`, `water`, `sugar`, `sugar/low_salt`, `high_salt/heavy_metal`, `putative_aversive`, `putative_attractive`. The prototype's `Taste` has four fields and no place for glutamate (amino-acid, LB1e, 23 cells) or the low-salt overlap (LB3b, 25 cells, which respond to both sugar and low salt).
+- **Taste modality per neuron** (new in v3.2.0, `README.md:168-172`): `cell_sub_class` of labellar bristle GRNs is one of `bitter`, `glutamate`, `water`, `sugar`, `sugar/low_salt`, `high_salt/heavy_metal`, `putative_aversive`, `putative_attractive`. The prototype's `Taste` has four fields and no place for glutamate (amino-acid, [[LB1e]], 23 cells) or the low-salt overlap ([[LB3b]], 25 cells, which respond to both sugar and low salt).
 - **Sensory modalities with ready selectors** `[data]`: `cell_class` olfactory 2,282 (54 ORN types; `cell_sub_class == 'pheromone'` 429), hygrosensory 74 (`dry` 29, `moist` 16, `evaporative_cooling` 16, `cooling` 13), thermosensory 29 (`humid` 13, `cold` 9, `heating` 7), mechanosensory 2,667 (`eye bristle` 1,112, `wind_gravity` 484, `auditory` 390, `head bristle` 305, `grooming` 192, `taste peg` 75), gustatory 410, visual 11,391 (R1-6 8,452, R7 1,342, R8 1,324, ocellar 273, `DRA` polarised-light columns 157).
 - **Head motor neurons by function** `[data]`: `super_class == 'motor'` 110, with `cell_sub_class` ingestion_motor_neuron 28, neck_motor_neuron 26, proboscis_motor_neuron 24, antennal_motor_neuron 10, crop_motor_neuron 8, eye_motor_neuron 4, haustellum_motor_neuron 4, salivary_motor_neuron 2. Neck and antennal motor output are candidate actions with no channel.
 - `dimorphism` (isomorphic 138,072; sexually dimorphic 652; female-specific 270) and `fru_dsx` flag neurons that will not transfer between the male and female datasets.
@@ -372,7 +372,7 @@ What it is: the systematic neuron annotation table for FlyWire FAFB v783 (Schleg
 ### Misunderstandings
 
 - **Left and right are opposite between Shiu / Eon labels and this table.** Every left/right-labelled ID in the Shiu and Eon notebooks has the other `side` here `[data]`: "MN9_left" `720575940660219265` → `right`; "P9_left" `720575940627652358` → `right`; "DNa02_right" `720575940629327659` → `left`; "DNa01_right" → `left`; Shiu's "right hemisphere" sugar, water, bitter and Ir94e GRNs → all `left`. (FAFB was imaged mirror-flipped; this table records the corrected side, the older labels the apparent one. `[claim]`) `side` is defined as soma side for intrinsic neurons and nerve-entry side for sensory and ascending neurons (`supplemental_files/README.md:16`). Any published "left minus right" result on FlyWire must be checked for which convention it used before it is compared with MaleCNS or used to set the sign of `Walk.turn`.
-- **MN9 is not called MN9 in FlyWire.** It is `cell_type = CB0701`, `cell_sub_class = ingestion_motor_neuron`, nerve PhN. The prototype's "type = MN9" (`core.py:74`) only resolves on MaleCNS.
+- **[[MN9]] is not called [[MN9]] in FlyWire.** It is `cell_type = CB0701`, `cell_sub_class = ingestion_motor_neuron`, nerve PhN. The prototype's "type = [[MN9]]" (`core.py:74`) only resolves on MaleCNS.
 - **`LC10c` does not exist as a type** in either dataset: it is `LC10c-1` and `LC10c-2` (`core.py:62`). The MaleCNS `flywireType` column still says `LC10c` for both, so that column lags behind this table.
 - **The FlyWire superclass vocabulary differs from MaleCNS's**: `optic` 77,541, `central` 32,383, `sensory` 16,907, `visual_projection` 8,038, `ascending` 1,750, `descending` 1,303, `sensory_ascending` 612, `visual_centrifugal` 524, `motor` 110, `endocrine` 80. A single selector string cannot serve both datasets.
 
@@ -385,12 +385,12 @@ Columns `[data]` (explained in `supplemental_files/README.md:6-24`): `supervoxel
 
   | Cell | MaleCNS `type` | FlyWire `cell_type` |
   |---|---|---|
-  | proboscis motor neuron 9 | MN9 | CB0701 |
-  | other proboscis MNs | MN1 … MN13, MNx01–05, CEM | CB07xx / CB08xx / CB09xx (MN10, MNx01, MNx03, CEM keep their names) |
-  | photoreceptors | R1-R6; R7y / R7p / R7d; R8y / R8p / R8d | R1-6; R7; R8 (`cell_sub_class = DRA` for dorsal rim) |
-  | oDN1 | DNg97 (synonym "Sapkal 2024: oDN1") | DNg97 (no synonym) |
+  | proboscis motor neuron 9 | [[MN9]] | CB0701 |
+  | other proboscis MNs | MN1 … [[MN13]], MNx01–05, CEM | CB07xx / CB08xx / CB09xx ([[MN10]], MNx01, MNx03, CEM keep their names) |
+  | photoreceptors | R1-R6; [[R7y]] / [[R7p]] / [[R7d]]; [[R8y]] / [[R8p]] / [[R8d]] | R1-6; R7; R8 (`cell_sub_class = DRA` for dorsal rim) |
+  | oDN1 | [[DNg97]] (synonym "Sapkal 2024: oDN1") | [[DNg97]] (no synonym) |
   | aDN1, aDN2 | DNg62, DNge078 (synonym "Hampel 2015") | DNg62, DNge078 |
-  | Giant Fiber | DNp01, instance `DNp01(GF)_R` | DNp01, `hemibrain_type = Giant Fiber` |
+  | Giant Fiber | [[DNp01]], instance `DNp01(GF)_R` | [[DNp01]], `hemibrain_type = Giant Fiber` |
   | JO subtypes, T4/T5, LC, LPLC, LLPC, DNa/DNp, MDN, LB GRNs | same names | same names |
   | superclass of a motor neuron | `vnc_motor` / `cb_motor` | `motor` |
   | superclass of a descending neuron | `descending_neuron` | `descending` |
@@ -414,7 +414,7 @@ What it is: a cell-type matching table between the male optic lobe (Nern et al.)
 
 - Columns `[data]` `data/olmatching.tsv`: `group` (VPN 351, OL_intrinsic 148, VCN 108, OL_connecting 95, other 26), `OL_type`, `Matsliah_type`, `Schlegel_type`, `hemibrain_type`, `OL` (count in the male right optic lobe), `Matsliah`, `Schlegel_L`, `Schlegel_R` (FlyWire counts), `matched as`, `URL`, `OL_transmitter_pred`, `FW_transmitter_pred`, `Notes`.
 - `matched as`: 633 one-to-one, 34 two-to-one, 19 three-to-one, 15 unmatched, plus a few many-to-many. So about 13% of optic-lobe types do not map one-to-one between the datasets.
-- Rows for the prototype's types `[data]`: T4a–d and T5a–d, LLPC1, LPLC2, LC4, LC9, LC10a, LC10b, LC10d, LPC1 are one-to-one with identical names. LC10c-1 and LC10c-2 are "2-to-1" onto Schlegel `LC10c` (the old FlyWire name). Per-eye counts in the male right optic lobe: T4a 849, T4b 846, T4c 883, T4d 860, T5a 838, T5b 852, T5c 858, T5d 808, LLPC1 142, LPLC2 91, LC4 55, LC9 115, LC10d 106, LPC1 109, Mi1 887.
+- Rows for the prototype's types `[data]`: T4a–d and T5a–d, [[LLPC1]], [[LPLC2]], [[LC4]], LC9, [[LC10a]], LC10b, [[LC10d]], LPC1 are one-to-one with identical names. LC10c-1 and LC10c-2 are "2-to-1" onto Schlegel `LC10c` (the old FlyWire name). Per-eye counts in the male right optic lobe: T4a 849, T4b 846, T4c 883, T4d 860, T5a 838, T5b 852, T5c 858, T5d 808, [[LLPC1]] 142, [[LPLC2]] 91, [[LC4]] 55, LC9 115, [[LC10d]] 106, LPC1 109, [[Mi1]] 887.
 - Transmitter predictions per type for both datasets side by side; the male column has 168 types `unclear` against 9 in FlyWire, e.g. LC10c-2 is `unclear` in the male and `acetylcholine` in FlyWire. This is a ready source for filling MaleCNS `unclear` types from the FlyWire prediction of the matched type.
 
 ### Design ideas
@@ -468,22 +468,22 @@ What it is: the analysis and figure code for Nern et al. (male optic lobe, one e
 - **Number of columns** `[data]`: 892 in the medulla, 875 in the lobula, 817 in the lobula plate (right eye, this repo's `results/eyemap/*_pindata.csv`); MaleCNS v1.0 has 892 right and 879 left (`2025malecns/supplemental_data/optic-column-type-assignments-v1.0.xlsx`, sheets "Right OL" and "Left OL"). The doc's "one project samples 721 per eye" is the FlyVis hexagonal array size, not the animal's column count.
 - **Column geometry in the neuropil** is stored as "pins": for each column a polyline through depth, columns `hex1_id, hex2_id, bin_depth, x, y, z, roi` (`results/eyemap/ME_pindata.csv`: 107,932 rows = 892 columns × 121 depth bins; LO 76 bins; LOP 51 bins). Coordinates are EM voxels (8 nm). `[data]`
 - **Which cell belongs to which column**:
-  - Twelve to fifteen columnar types are assigned one cell per column: L1, L2, L3, L5, Mi1, Mi4, Mi9, C2, C3, Tm1, Tm2, Tm4, Tm9, Tm20, T1 (`src/utils/hex_hex.py:36-37`). `[code]`
-  - **MaleCNS v1.0 ships this directly** as annotation columns `assignedOlHex1` (1–36) and `assignedOlHex2` (1–39): 23,720 neurons; left eye 12 types (L1, L2, L5, C3, Tm1, T1, Mi1, Mi9, Tm2, Mi4, Tm9, Tm20), right eye those plus L3, C2, Tm4; 825 of 879 left columns have all 12 cells. `[data]` v1.0 annotations
-  - **T4, T5, photoreceptors, LPLC2, LC4 and all other types have no assigned column** (0 of 1,684 T4a have `assignedOlHex1`). `[data]`
-  - T4 are placed by matching to Mi1: for each T4 subtype, an optimal one-to-one assignment (`scipy.optimize.linear_sum_assignment`, maximising the fraction of each Mi1's T4-directed synapses that go to that T4), accepted only if all four subtypes are matched and the largest Mi1–T4 centroid distance is under 1,000 voxels (8 µm) (`src/utils/align_mi1_t4.py:227-230,272-278`). `[code]` So one T4a, T4b, T4c, T4d per column is an approximation the authors make themselves.
+  - Twelve to fifteen columnar types are assigned one cell per column: L1, L2, L3, L5, [[Mi1]], Mi4, Mi9, C2, C3, Tm1, Tm2, Tm4, Tm9, Tm20, T1 (`src/utils/hex_hex.py:36-37`). `[code]`
+  - **MaleCNS v1.0 ships this directly** as annotation columns `assignedOlHex1` (1–36) and `assignedOlHex2` (1–39): 23,720 neurons; left eye 12 types (L1, L2, L5, C3, Tm1, T1, [[Mi1]], Mi9, Tm2, Mi4, Tm9, Tm20), right eye those plus L3, C2, Tm4; 825 of 879 left columns have all 12 cells. `[data]` v1.0 annotations
+  - **T4, T5, photoreceptors, [[LPLC2]], [[LC4]] and all other types have no assigned column** (0 of 1,684 T4a have `assignedOlHex1`). `[data]`
+  - T4 are placed by matching to [[Mi1]]: for each T4 subtype, an optimal one-to-one assignment (`scipy.optimize.linear_sum_assignment`, maximising the fraction of each [[Mi1]]'s T4-directed synapses that go to that T4), accepted only if all four subtypes are matched and the largest [[Mi1]]–T4 centroid distance is under 1,000 voxels (8 µm) (`src/utils/align_mi1_t4.py:227-230,272-278`). `[code]` So one T4a, T4b, T4c, T4d per column is an approximation the authors make themselves.
   - For any other neuron, `OLNeuron.get_hex_id(roi_str, method)` offers `assigned`, `synapse_count` (the column ROI holding most of the neuron's synapses) or `centroid` (`src/utils/ol_neuron.py:233-276`). `[code]` Needs neuPrint column ROIs (named like `ME_R_col_10_06`), which are not in the flat-file download.
   - Per column the spreadsheet in `2025malecns` also gives the L1, R7 and R8 body IDs and the column's colour type (right eye: yellow1 333, pale 212, yellow2 204, edge 79, DRA 42, unclear 22). 201 of 892 right columns have no R7 (`-99`). `[data]`
 - **There is no mapping from `(hex1, hex2)` to a viewing direction in this repository.** The only angular code is generic sphere-to-Mollweide / Mercator projection helpers (`src/utils/geometry.py:35-76`) used by tutorial notebooks. `[code]` (searched `src/utils`, `src/eyemap`, `src/queries`, `docs` for azimuth, elevation, optical axis, ommatidia) The optical axis of each column, which a camera encoder needs to map pixels to columns, has to come from elsewhere (the paper's eye map from micro-CT, or a model such as an equal-solid-angle hexagonal lattice fitted to the 36 × 39 index range).
 
 ### Misunderstandings
 
-- The doc's 6.3 says "Column positions can be recovered from the annotations: one project inferred receptor positions from the column-annotated cells they connect to." For MaleCNS v1.0 the column indices are given outright for the columnar medulla types, but only as lattice indices, and not for photoreceptors or T4/T5. Recovering T4/T5 columns takes the Mi1 matching above; recovering angles takes data that is not in any of these repositories.
+- The doc's 6.3 says "Column positions can be recovered from the annotations: one project inferred receptor positions from the column-annotated cells they connect to." For MaleCNS v1.0 the column indices are given outright for the columnar medulla types, but only as lattice indices, and not for photoreceptors or T4/T5. Recovering T4/T5 columns takes the [[Mi1]] matching above; recovering angles takes data that is not in any of these repositories.
 - The prototype's `OpticFlow` drives a whole T4/T5 subtype per eye with one value (`core.py:289-293`), about 800–890 cells at once. T4/T5 are retinotopic with one cell of each subtype per column; a uniform drive is a full-field motion stimulus, which is the adequate stimulus for the wide-field cells downstream but discards everything local. If a per-column drive is ever wanted, the index to use is `(eye, hex1, hex2)`.
 
 ### Design ideas
 
-- Represent an eye as a table `column_id → (hex1, hex2, side, viewing direction, {type: bodyId})` and let encoders write per-column values that are then gathered onto the cells of a type through that table. The medulla columnar types (Mi1, Tm1, Tm2, Tm9, Mi4, Mi9, L1–L3) can use the shipped assignment; T4/T5 need a derived one.
+- Represent an eye as a table `column_id → (hex1, hex2, side, viewing direction, {type: bodyId})` and let encoders write per-column values that are then gathered onto the cells of a type through that table. The medulla columnar types ([[Mi1]], Tm1, Tm2, Tm9, Mi4, Mi9, L1–L3) can use the shipped assignment; T4/T5 need a derived one.
 - Avoid: this code base cannot run without a neuPrint token and live queries; the doc already recommends keeping such clients out of the default path.
 
 ---
@@ -492,11 +492,11 @@ What it is: the analysis and figure code for Nern et al. (male optic lobe, one e
 
 Patterns that recur:
 
-- **Selection is always "annotation query → ID list", but the query is dataset-specific.** Column names, side values, superclass vocabulary and several type names differ between MaleCNS and FlyWire (MN9 vs CB0701, `vnc_motor` / `cb_motor` vs `motor`, `L` vs `left`). Of the prototype's selectors, `superclass = motor`, `type = MN9` (on FlyWire), `LC10c`, `JO-CE` and "femoral chordotonal organ afferents" resolve to nothing as written. A population needs one selector per dataset plus a pinned annotation version.
+- **Selection is always "annotation query → ID list", but the query is dataset-specific.** Column names, side values, superclass vocabulary and several type names differ between MaleCNS and FlyWire ([[MN9]] vs CB0701, `vnc_motor` / `cb_motor` vs `motor`, `L` vs `left`). Of the prototype's selectors, `superclass = motor`, `type = MN9` (on FlyWire), `LC10c`, `JO-CE` and "femoral chordotonal organ afferents" resolve to nothing as written. A population needs one selector per dataset plus a pinned annotation version.
 - **Functional meaning lives in secondary columns** (`synonyms`, `cell_sub_class`, `known_nt`, `receptorType`, the DN function CSV, the tutorial's `cell_function*`), not in `type`. Taste modality exists only on the FlyWire side; FeCO claw / hook / club only in MaleCNS `synonyms` for 33 cells; DN functions only in a supplemental CSV.
 - **Contact counts are unsigned integers everywhere**; sign is always a separate, policy-dependent step. Three policies are in use among authoritative sources: Shiu's file (GABA and glutamate negative, everything else positive, no histamine class), the tutorial's linear model (only acetylcholine positive, inhibition weighted 10×), and the tables' own `known_nt` / `consensus_nt` / `ground_truth` columns that override predictions. None of them handles histamine correctly by default.
 - **Thresholding by contact count is the analysts' norm (≥ 5) and absent from the simulation graph** (Shiu's file keeps single-contact connections, which are half of all connections but a small share of contacts). MaleCNS: ≥ 5 keeps 24% of connections and 72% of contacts.
-- **Left/right asymmetries are in the data, not only in the model**: JO typing (92 untyped cells on the right in MaleCNS), LC4 71 / 55, front-leg afferents under-represented, DNa02 responding 2.7:1 to symmetric input on FlyWire. A steering readout built on left minus right needs a per-dataset symmetry check and probably per-side normalisation.
+- **Left/right asymmetries are in the data, not only in the model**: JO typing (92 untyped cells on the right in MaleCNS), [[LC4]] 71 / 55, front-leg afferents under-represented, [[DNa02]] responding 2.7:1 to symmetric input on FlyWire. A steering readout built on left minus right needs a per-dataset symmetry check and probably per-side normalisation.
 
 Disagreements between them:
 
@@ -504,8 +504,8 @@ Disagreements between them:
 - **Silencing**: Shiu's README and Eon's GeNN code cut both directions; Shiu's code cuts outgoing only; Eon's NEST code mutes the neuron's spikes; Eon's PyTorch code does nothing.
 - **Integration**: exact in Brian2, forward Euler in every reimplementation; `v > v_th` everywhere except NEST GPU (`>=`).
 - **Left and right on FlyWire**: Shiu / Eon names and the annotation table's `side` are opposite.
-- **What "sugar neurons" are**: Shiu's 21 IDs are 9 sugar, 5 high-salt, 4 putative-attractive, 2 sugar/low-salt cells by the current typing; Eon's list has 23 IDs; the Strandbeest MaleCNS set is LB3b + LB3c (34).
-- **Forward walking**: Eon and the tutorial read oDN1 (DNg97) and treat P9 (DNp09) as an input; the MaleCNS authors label DNp09 "defensive responses, forwards turning, halting" and label DNg97 and DNg100 "walking"; the prototype reads DNp09.
+- **What "sugar neurons" are**: Shiu's 21 IDs are 9 sugar, 5 high-salt, 4 putative-attractive, 2 sugar/low-salt cells by the current typing; Eon's list has 23 IDs; the Strandbeest MaleCNS set is [[LB3b]] + [[LB3c]] (34).
+- **Forward walking**: Eon and the tutorial read oDN1 ([[DNg97]]) and treat P9 ([[DNp09]]) as an input; the MaleCNS authors label [[DNp09]] "defensive responses, forwards turning, halting" and label [[DNg97]] and [[DNg100]] "walking"; the prototype reads [[DNp09]].
 - **JO-C/E**: `wind_gravity` in both annotation tables; "vibration/touch sensitive neurons that trigger grooming" in Eon's notebook, and Shiu's figures use them to drive the antennal grooming circuit. Both can be true; a tilt channel on these cells will also be a grooming trigger.
 - **Synapse density**: 393 input contacts per neuron in Shiu's FlyWire graph against 745 in MaleCNS, with one shared weight constant fitted on the former.
 

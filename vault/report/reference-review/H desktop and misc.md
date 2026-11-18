@@ -48,7 +48,7 @@ Type-to-channel map: `[code etl_malecns.py:36-47]`. Counts: `[code data/locomoto
 **How they are grouped.**
 
 - Leg: `subclass` `fl`/`ml`/`hl` gives front/middle/hind, `somaSide` gives the side. Leg index = `{fl:0, ml:2, hl:4}[subclass] + (somaSide == "L")`, so the order is RF, LF, RM, LM, RH, LH `[code etl_malecns.py:33-34, 110]`.
-- Muscle: the literal `type` string, as in the table. The interpretation (sternal rotators move the coxa forward/back, trochanter flexor/extensor lift/lower the leg) is cited to the Azevedo et al. 2024 supplement `[claim data/LOCOMOTOR_PROVENANCE.md:41-52]`.
+- Muscle: the literal `type` string, as in the table. The interpretation (sternal rotators move the coxa forward/back, trochanter flexor/extensor lift/lower the leg) is cited to the [[Azevedo 2024|Azevedo et al. 2024]] supplement `[claim data/LOCOMOTOR_PROVENANCE.md:41-52]`.
 - Main and accessory motor neurons of one muscle are pooled with equal weight `[code Locomotor.swift:116-118]`; the author lists this as a limitation `[claim EVALUATION.md:184-186]`.
 - The repo's rule, worth adopting: never infer side, leg or function from body-ID parity or connectivity `[claim CLAUDE.md, "MaleCNS data and model boundaries"]`.
 
@@ -81,7 +81,7 @@ Feedback into the cord (per leg, sensory neurons pooled because MaleCNS gives no
 | sleeping to grooming | flag cleared |
 | to "nervous dart" | looming-detector rate / 80 Hz > 0.40, 1.2 s cooldown |
 | to grooming / out | DNg11 rate / 8 Hz > 0.5 and nervous < 0.3 and state age > 0.4 s; leaves at < 0.3 and age > 0.6 s |
-| idle to walking / back | DNp09 rate / 10 Hz > 0.22 and age > 0.4 s; leaves at < 0.08 and age > 0.5 s |
+| idle to walking / back | [[DNp09]] rate / 10 Hz > 0.22 and age > 0.4 s; leaves at < 0.08 and age > 0.5 s |
 | backward walk | MDN rate > 8 Hz starts a 0.5 s backward timer |
 | walking to flying (spontaneous) | per-second chance 0.6 when whole-population rate / 20 Hz > 0.5, else 0.005 |
 
@@ -100,7 +100,7 @@ The lesson for us is the hand-over problem: when control of an actuator passes b
 **Does any rhythm come from the connectome?** Partly, and only with engineered help.
 
 - There is no oscillator, gait phase or target velocity in the MaleCNS path. The step function has a tonic baseline, synaptic input, descending drive, sensory drive and adaptation, nothing periodic `[code Locomotor.swift:143-200]`; comments say so at `:147, :182-183`.
-- With constant bilateral DNp09 drive it reports repeated stepping: contact onsets per leg over 5 s of RF/LF/RM/LM/RH/LH = 20/22/19/11/16/14, forward displacement 10.64 units in 8 s `[claim EVALUATION.md:73-74]`.
+- With constant bilateral [[DNp09]] drive it reports repeated stepping: contact onsets per leg over 5 s of RF/LF/RM/LM/RH/LH = 20/22/19/11/16/14, forward displacement 10.64 units in 8 s `[claim EVALUATION.md:73-74]`.
 - What makes that possible is not in Shiu: 200 ms spike-frequency adaptation, input-normalised weights, a longer inhibitory time constant, and a mechanical body that returns contact and joint feedback.
 - Feedback is not what generates it: opening the loop changes motor spikes only from 12,868 to 13,605 `[claim EVALUATION.md:79]`.
 - It is not a gait. Leg step counts differ by a factor of two, tonic drive gives a yaw drift of -1.25 rad, and the author states that "a straight, symmetric, quantitatively accurate animal gait has not been established" `[claim EVALUATION.md:77, 88-90]`.
@@ -111,7 +111,7 @@ The lesson for us is the hand-over problem: when control of an actuator passes b
 
 | Sense | Population (selector, count) | Signal | Evidence |
 |---|---|---|---|
-| Looming (cursor, new windows) | FlyWire `primary_type` LC4 (104) + LPLC2 (210), split left/right by `side` | `loom = clamp(6 × approach/dist, 0, 1) × clamp(1 - dist/800, 0, 1) + 0.5 × clamp((130 - dist)/130, 0, 1)`; per eye × `clamp(0.5 ± 0.5 × cross, 0.12, 1)`; added to voltage as `loom × 0.30` per ms (threshold 1) | `[code main.swift:811-852; Sim.swift:213, 360-361]` |
+| Looming (cursor, new windows) | FlyWire `primary_type` [[LC4]] (104) + [[LPLC2]] (210), split left/right by `side` | `loom = clamp(6 × approach/dist, 0, 1) × clamp(1 - dist/800, 0, 1) + 0.5 × clamp((130 - dist)/130, 0, 1)`; per eye × `clamp(0.5 ± 0.5 × cross, 0.12, 1)`; added to voltage as `loom × 0.30` per ms (threshold 1) | `[code main.swift:811-852; Sim.swift:213, 360-361]` |
 | Air puff / substrate tap (fast cursor, typing, click) | 16 strongest FlyWire `super_class == sensory` partners of the core cells (the Linux port says they are all mechanosensory) | `puff × 0.12` per ms; a click gives `0.15 + 0.35 × strength` for 130 ms | `[code Sim.swift:370; main.swift:797-806, 886]` |
 | Gait proprioception (legacy path) | 24 to 27 strongest FlyWire `ascending` partners | `gaitDrive × 0.09 × (0.5 + 0.5 sin(phase + offset))` | `[code Sim.swift:363-368]` |
 | Leg proprioception and load (MaleCNS path) | `superclass == vnc_sensory`, `class == mechanosensory_proprioceptive`, `entryNerve` in {ProLN, MesoLN, MetaLN}, `rootSide` in {L, R}, `subclass` in {chordotonal organ, campaniform sensilla, hair plate, leg}; top 10 per leg and kind by contacts onto the circuit; 153 kept (53 chordotonal, 41 hair plate, 9 campaniform, 50 unspecified) | formulas above × 0.10 per ms | `[code etl_malecns.py:112-118, 171-177; Locomotor.swift:150-166]` |
@@ -120,16 +120,16 @@ The lesson for us is the hand-over problem: when control of an actuator passes b
 
 | Action | Population | Decoder | Evidence |
 |---|---|---|---|
-| Escape (event) | DNp01, 2 cells | latched if any spike in the tick; consumed once; 2 s cooldown in the body | `[code Sim.swift:329-331, 408; FlyModel.swift:654, 486]` |
-| Turn | DNa01 + DNa02 pooled per side (2 + 2) | `turn = clamp(0.04 × ((L - R) - baseline), ±1)` rad/s, baseline follows `L - R` with an 8 s time constant; rates are 120 ms exponential averages | `[code main.swift:658-669; Sim.swift:214, 414-415]` |
-| Walk drive | DNp09 (2) | `clamp(rate / 10 Hz, 0, 1.3)`, hysteresis 0.22 / 0.08 | `[code main.swift:671; FlyModel.swift:688-694]` |
+| Escape (event) | [[DNp01]], 2 cells | latched if any spike in the tick; consumed once; 2 s cooldown in the body | `[code Sim.swift:329-331, 408; FlyModel.swift:654, 486]` |
+| Turn | [[DNa01]] + [[DNa02]] pooled per side (2 + 2) | `turn = clamp(0.04 × ((L - R) - baseline), ±1)` rad/s, baseline follows `L - R` with an 8 s time constant; rates are 120 ms exponential averages | `[code main.swift:658-669; Sim.swift:214, 414-415]` |
+| Walk drive | [[DNp09]] (2) | `clamp(rate / 10 Hz, 0, 1.3)`, hysteresis 0.22 / 0.08 | `[code main.swift:671; FlyModel.swift:688-694]` |
 | Backward | MDN (4) | rate > 8 Hz | `[code main.swift:670]` |
 | Groom | DNg11 (6) | rate / 8 Hz, hysteresis 0.5 / 0.3 | `[code main.swift:672; FlyModel.swift:680-686]` |
-| Wing effort | DNp02, DNp04, DNp11 (6) | `clamp(rate / 10, 0, 1.3)` | `[code main.swift:673]` |
+| Wing effort | [[DNp02]], [[DNp04]], DNp11 (6) | `clamp(rate / 10, 0, 1.3)` | `[code main.swift:673]` |
 | Arousal | whole circuit | `clamp(rate / 20, 0, 1)` | `[code main.swift:674]` |
 | Leg muscles ×6 legs | 220 MaleCNS leg motor neurons | see above | `[code Locomotor.swift:202-213]` |
 
-Brain-to-cord bridge, since the two circuits come from different animals: each FlyWire descending group's rate (by exact type and side, DNa01 and DNa02 kept separate) is copied as current onto the same-named MaleCNS cells, `drive = min(0.35, 0.004 × rate)` per ms `[code Sim.swift:285-301, 422-431; Locomotor.swift:124-128]`.
+Brain-to-cord bridge, since the two circuits come from different animals: each FlyWire descending group's rate (by exact type and side, [[DNa01]] and [[DNa02]] kept separate) is copied as current onto the same-named MaleCNS cells, `drive = min(0.35, 0.004 × rate)` per ms `[code Sim.swift:285-301, 422-431; Locomotor.swift:124-128]`.
 
 ### Missed
 
@@ -166,9 +166,9 @@ Brain-to-cord bridge, since the two circuits come from different animals: each F
   - refractory 2 ms
   - adaptation: +0.01 per spike, 200 ms decay
   - weight = `2.4 × signedCount / max(60, total |input contacts| of the target in the subgraph)`
-- **FlyWire LIF** `[code Sim.swift:207-216, 272-284, 313-322, 348-396]`: instantaneous voltage kicks of `0.0008 × signedCount`; inhibition delayed 4 ms through a ring buffer; refractory 2 ms; floor -2; per-role constant baseline per ms (interneurons random 0.010 to 0.070, command neurons 0.036, DNp09 0.038, looming cells 0.004, giant fibre 0.002); Poisson-like noise with probability 0.0022 per ms and kick 0.42; a 400 ms "arousal burst" of 6× noise every 15 to 40 s; ×6 on LC4/LPLC2/sensory-to-giant-fibre weights to stand in for gap junctions.
+- **FlyWire LIF** `[code Sim.swift:207-216, 272-284, 313-322, 348-396]`: instantaneous voltage kicks of `0.0008 × signedCount`; inhibition delayed 4 ms through a ring buffer; refractory 2 ms; floor -2; per-role constant baseline per ms (interneurons random 0.010 to 0.070, command neurons 0.036, [[DNp09]] 0.038, looming cells 0.004, giant fibre 0.002); Poisson-like noise with probability 0.0022 per ms and kick 0.42; a 400 ms "arousal burst" of 6× noise every 15 to 40 s; ×6 on [[LC4]]/[[LPLC2]]/sensory-to-giant-fibre weights to stand in for gap junctions.
 - **Runaway and silence handling.** MaleCNS path: input normalisation (a neuron's total input is at most 2.4 thresholds), adaptation, voltage floor, and a baseline that leaves cells at 0.45 of threshold so the circuit is exactly silent without drive (test: zero motor spikes, zero drift) `[code LocomotorTests.swift:95-97]`. FlyWire path: tuned noise and baselines keep it at about 5 Hz per neuron `[claim desktop-fly-linux docs/PARITY.md, simtest output]`.
-- **Recorded tuning failures** `[claim CLAUDE.md "Tuning gotchas"]`: scaling baselines linearly by a mood factor silenced whole populations ("siesta coma"), fixed by compressing toward 1; an unclamped walk drive once sent the body to 1,100 pt/s, hence "always clamp"; DNg11 once had only 6 in-circuit synapses and was driven by noise alone, hence the extractor's per-population in-degree report `[code etl.py:170-179]`; near-miss type matches (DNp71 as DNp09, DNae001 as DNa01) came from matching secondary type columns, hence strict primary-type match `[code etl.py:52-54]`.
+- **Recorded tuning failures** `[claim CLAUDE.md "Tuning gotchas"]`: scaling baselines linearly by a mood factor silenced whole populations ("siesta coma"), fixed by compressing toward 1; an unclamped walk drive once sent the body to 1,100 pt/s, hence "always clamp"; DNg11 once had only 6 in-circuit synapses and was driven by noise alone, hence the extractor's per-population in-degree report `[code etl.py:170-179]`; near-miss type matches (DNp71 as [[DNp09]], DNae001 as [[DNa01]]) came from matching secondary type columns, hence strict primary-type match `[code etl.py:52-54]`.
 - **Escape is a race.** Looming drive reaches the giant fibre at once; about 1,200 synapses of feed-forward inhibition arrive 4 ms later. A slow ramp loses; only an abrupt step fires the giant fibre, first spike at 4 ms `[claim CLAUDE.md; desktop-fly-linux docs/PARITY.md]`. This is their model, not Shiu's (which has one 1.8 ms delay for everything), but it warns that our looming encoder's time course may matter as much as its amplitude.
 - **Test flakiness with noise.** Unseeded, 100 runs gave 6 sim-test and 17 behaviour-test failures `[claim EVALUATION.md:122-124]`.
 
@@ -191,7 +191,7 @@ What it is: a Python 3 / NumPy / GTK port of desktop-fly as it was before the Ma
 - **Vectorised port of the same 668-neuron model**, same constants, same order of operations inside a millisecond `[code desktopfly/simcore/lif.py:1-18, 33-43]`. Spike propagation gathers the outgoing rows of all spiking neurons and accumulates with `np.bincount` `[code lif.py:250-267]`.
 - **Sugar feature, not in upstream.** The author checked that the 668-neuron circuit has no taste pathway (its 16 sensory partners are all mechanosensory; the 334 FlyWire gustatory neurons make no synapses onto it), so:
   - Odour is a sum of Gaussians, sigma 450 px `[code desktopfly/world/sugar.py:39, 90-96]`.
-  - Bearing to the odour is turned into current on the steering and walking **descending neurons**, bypassing all sensory neurons: left DNa01/DNa02 `+= 0.11 × steer_left`, right likewise, DNp09 `+= 0.075 × appetite` per ms `[code lif.py:46-47, 221-230]`. `steer = drive × sign(t)|t|^0.6` with `t = bearing/π`; `appetite = drive × (0.4 + 0.6 max(0, cos bearing))`; `drive = odour × (1 - satiety)` `[code sugar.py:153-189]`.
+  - Bearing to the odour is turned into current on the steering and walking **descending neurons**, bypassing all sensory neurons: left [[DNa01]]/[[DNa02]] `+= 0.11 × steer_left`, right likewise, [[DNp09]] `+= 0.075 × appetite` per ms `[code lif.py:46-47, 221-230]`. `steer = drive × sign(t)|t|^0.6` with `t = bearing/π`; `appetite = drive × (0.4 + 0.6 max(0, cos bearing))`; `drive = odour × (1 - satiety)` `[code sugar.py:153-189]`.
   - Feeding on contact (16 px) is fully scripted `[code desktopfly/body/fly.py:302-322]`.
 - **Satiety**, the one internal state: rises 0.32 per second of feeding, decays 1/240 per second otherwise, feeding allowed below 0.75, stops at 0.98; multiplies the odour drive by `1 - satiety` `[code fly.py:22-26, 308, 456-457; sugar.py:169]`. It is a scalar outside the brain that gates a sensory gain.
 - **Reported chemotaxis**: over 6 seeds and 45 s from 795 px away, the fly reached the drop in 4 of 6 runs with sugar and 0 of 6 without `[claim docs/PARITY.md]`. Drive below about 0.1 does not move the DNa rates at all (a response floor) `[claim sugar.py:36-38]`.
@@ -342,12 +342,12 @@ Inputs are clamped to 1.5. There are no other flies. The three specimens (Biolog
 
 - **The rewiring control can be uninformative.** Research doc 5.4 and 8.7 present the degree-preserving rewire as a cheap control that shows "clearly different activity". Here, on the real 51-body circuit, the biological graph and all five rewired controls gave **identical** results (20 total spikes, 10 giant-fibre spikes, identical mean traces) even though 502 to 561 target slots changed `[claim docs/PHASE3.md:66; code circuitExperiment.ts:69-78]`. Reasons given: the response to a short pulse is essentially feed-forward, and swaps restricted to equal-sign, equal-weight edges cannot move strong unique-weight connections. On the synthetic benchmark the shuffled graph also ties the real one (test error 0.3837 against 0.3822 over 20 seeds) and removing all recurrence is slightly better (0.3713) `[claim docs/BENCHMARK.md]`. So a control must be paired with a task on which the two could differ, and the rewiring scheme must be checked for how much it actually mixes.
 - **neuPrint without an account.** Research doc 3.1 says `neuprint-python` needs a free account and token. This project reports that bounded anonymous custom queries against `male-cns:v1.0` succeeded `[claim docs/PHASE3.md:7]`, and `fault-lines` does it in code with `token="anonymous"` (see below).
-- **Giant-fibre transmitter prediction is nearly a coin flip**: body-level confidence about 0.50 and 0.56 for the two DNp01 cells `[claim docs/PHASE3.md:58]`. The escape event's downstream sign rests on the consensus/type-level field, not on a confident per-cell prediction.
+- **Giant-fibre transmitter prediction is nearly a coin flip**: body-level confidence about 0.50 and 0.56 for the two [[DNp01]] cells `[claim docs/PHASE3.md:58]`. The escape event's downstream sign rests on the consensus/type-level field, not on a confident per-cell prediction.
 
 ### Details
 
 - **Giant fibre body IDs in MaleCNS**: 10001 (`DNp01(GF)_R`) and 10010 (`DNp01(GF)_L`) `[code data/circuits/gf-v1/evidence/inputs/request.json; claim docs/PHASE3.md:9]`.
-- **Strong direct inputs to the giant fibre** (single cells with ≥ 100 contacts): 63 rows; after dropping six glutamatergic cells, 49 cells of types AN12B001, AVLP202, AVLP396, AVLP452, CB0307, CL367, DNp103, DNp11, DNp70, DNpe042, GNG300, LHAD1g1, PVLP062, PVLP122, PVLP123, PVLP151, SAD049/053/064/073/091/096/107/109. Of the 51 bodies including the two giant fibres, 32 are cholinergic and 19 GABAergic by `consensusNt` `[code data/circuits/gf-v1/circuit.json]`. No single LC4 or LPLC2 cell reaches 100 contacts: the looming input is many weak cells, the strong single inputs are other descending, ascending and auditory-region (SAD, AVLP, PVLP) cells.
+- **Strong direct inputs to the giant fibre** (single cells with ≥ 100 contacts): 63 rows; after dropping six glutamatergic cells, 49 cells of types AN12B001, AVLP202, AVLP396, AVLP452, CB0307, CL367, DNp103, DNp11, DNp70, DNpe042, GNG300, LHAD1g1, PVLP062, PVLP122, PVLP123, PVLP151, SAD049/053/064/073/091/096/107/109. Of the 51 bodies including the two giant fibres, 32 are cholinergic and 19 GABAergic by `consensusNt` `[code data/circuits/gf-v1/circuit.json]`. No single [[LC4]] or [[LPLC2]] cell reaches 100 contacts: the looming input is many weak cells, the strong single inputs are other descending, ascending and auditory-region (SAD, AVLP, PVLP) cells.
 - **Flat file facts** `[claim docs/INGESTION.md]`: annotations 14,483,314 bytes; transmitters 43,282,834 bytes with columns `body, cell_type, predicted_nt, predicted_nt_confidence, consensus_nt, ground_truth`; weights 1,051,241,946 bytes with `body_pre, body_post, weight` (all int64). The bucket supports HTTP range requests, so footers and single record batches can be read without downloading the file.
 - **Sign policy**: acetylcholine +1, GABA -1, everything else rejected (not guessed). The earlier importer also required prediction confidence ≥ 0.8 `[claim docs/INGESTION.md; docs/PHASE3.md:58]`.
 - **Shuffle control**: directed double-edge swaps between edges of equal weight whose sources have equal sign, 60 attempts per edge, no self-loops or duplicates; preserves in/out degree, signed degree and weight multisets `[code src/sim/network.ts:69-115]`.
@@ -374,15 +374,15 @@ What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar
 | Sense | Population (FlyWire annotation rule, count) | Signal |
 |---|---|---|
 | Sugar | `cell_sub_class == "sugar"`, left + right, 32 cells | Poisson, 150 Hz while the mug has beer |
-| Looming | `cell_type` LPLC2 + LC4, both sides, 314 cells | Poisson, 150 Hz for 350 ms |
+| Looming | `cell_type` [[LPLC2]] + [[LC4]], both sides, 314 cells | Poisson, 150 Hz for 350 ms |
 | Small object (inherited, unused in the bar) | `cell_type == "LC10a"` per side | Poisson; 50 Hz in calibration |
 
 `[code scripts/build_data.py:47-71; src/main.ts:10-14; src/brain/worker.ts:59-70]`. Annotation columns are from `flywire_annotations` `Supplemental_file1_neuron_annotations.tsv`: `cell_type`, `cell_sub_class`, `cell_class`, `super_class`, `side`, `top_nt` `[code build_data.py:40, 151-156]`.
 
 | Action | Population | Decoder |
 |---|---|---|
-| Feed (proboscis) | `cell_sub_class == "proboscis_motor_neuron"`, 24 cells (not MN9 alone) | per 16.7 ms frame: `rate = spikes × 60 / 24`; `level += (min(1, rate/14 Hz) - level)(1 - e^(-frame/140 ms))`; "drinking" starts above 0.5 and stops below 0.2 |
-| Escape (flinch) | DNp01 left + right | `level += (min(1, rate/120 Hz) - level)(1 - e^(-frame/90 ms))`; event when level > 0.5; re-armed below 0.15 |
+| Feed (proboscis) | `cell_sub_class == "proboscis_motor_neuron"`, 24 cells (not [[MN9]] alone) | per 16.7 ms frame: `rate = spikes × 60 / 24`; `level += (min(1, rate/14 Hz) - level)(1 - e^(-frame/140 ms))`; "drinking" starts above 0.5 and stops below 0.2 |
+| Escape (flinch) | [[DNp01]] left + right | `level += (min(1, rate/120 Hz) - level)(1 - e^(-frame/90 ms))`; event when level > 0.5; re-armed below 0.15 |
 | Steering (inherited, unused) | `DNa02, DNa01, DNae002, DNg111, DNb01, DNge043` per side | spike counts per side, each side scaled by a start-up calibration gain |
 
 `[code src/main.ts:98-103, 124-136; src/brain/protocol.ts:4]`
@@ -406,8 +406,8 @@ What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar
 - **Input during the refractory period is not dropped here.** The doc says a reimplementation "drops" it. In this engine, input arriving at a refractory neuron is added to `g`, which does not decay until the refractory period ends `[code engine.ts:317-319, 361-363]`. Two reimplementations disagree; Shiu's `model.py` must settle it (in Brian2, `on_pre` runs regardless of the refractory flag unless written otherwise, which favours this engine's reading; I did not check the Shiu source here).
 - **What "Poisson input at X Hz" means.** Each Poisson event adds `w_syn × f_poi = 0.275 × 250 = 68.75 mV` directly to `v`, not to `g`, and stimulated neurons have no refractory period `[code engine.ts:47, 347-350, 371]`. Since threshold is 7 mV above rest, every event forces a spike: `fire(population, hz)` makes the population itself spike at about `hz`. It is not "background synaptic input at hz". Our `Brain.fire` docstring ("Hold Poisson input at a rate") should say this, and `Taste` in "receptor firing rates in Hz" is then exactly right. The factor 250 is missing from research doc 4.1.
 - **The self-sustaining state is not universal.** Research doc 5.2 and conclusion 5 say that after any brief input the network stays in a self-sustaining state. On FlyWire with unmodified Shiu parameters this project reports the opposite for its two stimuli: proboscis motor rate 28.0 Hz with sugar and 0.6 Hz after sugar is removed; "take either away and he goes quiet"; the runaway guard "never observed" `[claim README "The two reflexes"; code comment worker.ts:182]`. So the defect may be specific to MaleCNS, to the raised weight (0.31 mV), or to which populations were driven. This should be tested early on both datasets, because it decides whether the default needs engineered additions.
-- **Feed readout population.** Our `FEED` reads MN9 (2 cells). This project reads all 24 proboscis motor neurons and gets 28 Hz at 150 Hz sugar input, full extension set at 14 Hz `[code main.ts:98-102; claim README]`. Shiu's 68 Hz figure is for MN9 specifically; the wider pool is a smoother signal.
-- **Looming as Poisson rate, not millivolts.** We encode looming as a held depolarisation (0.2 mV per degree, capped at 30 mV, from Strandbeest). Here LPLC2 and LC4 are forced to spike at 150 Hz and the giant fibres answer at 248 and 285 Hz `[claim README]`, matching the doc's "about 300 Hz". Both signal types reach the same result; the catalog should allow either per channel.
+- **Feed readout population.** Our `FEED` reads [[MN9]] (2 cells). This project reads all 24 proboscis motor neurons and gets 28 Hz at 150 Hz sugar input, full extension set at 14 Hz `[code main.ts:98-102; claim README]`. Shiu's 68 Hz figure is for [[MN9]] specifically; the wider pool is a smoother signal.
+- **Looming as Poisson rate, not millivolts.** We encode looming as a held depolarisation (0.2 mV per degree, capped at 30 mV, from Strandbeest). Here [[LPLC2]] and [[LC4]] are forced to spike at 150 Hz and the giant fibres answer at 248 and 285 Hz `[claim README]`, matching the doc's "about 300 Hz". Both signal types reach the same result; the catalog should allow either per channel.
 
 ### Details
 
@@ -452,7 +452,7 @@ It is not an analysis of the Shiu model's failure modes. What follows is what be
 
 - **neuPrint needs no account for MaleCNS.** `Client(server, dataset="male-cns:v1.0", token="anonymous")` is the code path when no token is set `[code pipeline/common.py:29-39]`. Research doc 3.1 says a free account and token are required. The bulk files remain the better default, but live annotation queries can be in the default path.
 - **`JO-CE` is not a MaleCNS type name.** The Johnston's organ types present are `JO-A1..A4`, `JO-B*`, `JO-CA1`, `JO-CA2`, `JO-CL`, `JO-CM`, `JO-DA`, `JO-DP`, `JO-ED1`, `JO-ED2_a..c`, `JO-EV1..EV6`, `JO-FD1`, `JO-FD2`, `JO-FV`, `JO-mz` `[code results/sensory_motor_sets.md, generated from a neuPrint query]`. Our `JO_CE` population must be a prefix selection over the C and E zones (`JO-C*`, `JO-E*`), and the count needs measuring. I did not find `JO-CE` as a literal type in any repository reviewed here.
-- **There are no types called "sugar GRN", "water GRN" and so on in MaleCNS.** Central-brain gustatory neurons are 273 cells in 36 types with names such as `LB1a..LB4b`, `PhG1a..PhG16`, `aPhM*`, `claw_tpGRN`, `dorsal_tpGRN`; leg taste neurons are `LgLG*`, `LgAG*` `[code results/schema.md; results/sensory_motor_sets.md]`. The Strandbeest counts (34 sugar, 17 water, 26 salt, 38 bitter) must come from a mapping of these types to tastants that our prototype does not record. Until that mapping is written down with a source, `SUGAR`, `WATER`, `SALT`, `BITTER` cannot be resolved on MaleCNS.
+- **There are no types called "sugar GRN", "water GRN" and so on in MaleCNS.** Central-brain gustatory neurons are 273 cells in 36 types with names such as `LB1a..LB4b`, `PhG1a..PhG16`, `aPhM*`, [[claw_tpGRN]], [[dorsal_tpGRN]]; leg taste neurons are `LgLG*`, `LgAG*` `[code results/schema.md; results/sensory_motor_sets.md]`. The Strandbeest counts (34 sugar, 17 water, 26 salt, 38 bitter) must come from a mapping of these types to tastants that our prototype does not record. Until that mapping is written down with a source, `SUGAR`, `WATER`, `SALT`, `BITTER` cannot be resolved on MaleCNS.
 - **`superclass` values.** As in desktop-fly: there is no `motor` or `sensory` superclass.
 
 ### Details
@@ -488,18 +488,18 @@ It is not an analysis of the Shiu model's failure modes. What follows is what be
 - **Side encoding**: `somaSide` for cells with a soma in the CNS (R 72,990, L 72,805, M 357); `rootSide` for sensory cells; 4,557 cells have a side but no suffix in `instance`; 411 are `unknown` `[code results/schema.md]`. A `side=` selector must use `somaSide` falling back to `rootSide` `[code paper/report.md:51]`.
 - **Rewiring null, as implemented**: `igraph.Graph.rewire` with 10 × |E| swaps on simple graphs (exact in- and out-degree kept), then each source's set of outgoing counts is shuffled onto its new edges, so out-strength is kept and in-strength is not `[code pipeline/null_model.py:45-54; price-of-thought/pipeline/rewiring.py:11-34]`. 200 null graphs. The real graph differs from all 200 under all six removal orders, but by small amounts in some (flow AUC 0.570 against 0.575 ± 0.0005 for random removal) and large in others (0.370 against 0.593 for in-degree order) `[claim paper/report.md:458-467]`. Whether a rewired graph "looks different" depends strongly on the measure.
 - **Structural findings that bear on using the connectome as a controller** `[claim paper/report.md]`:
-  - Routing is extremely redundant at the level of single types: removing any one of 11,751 types reduces flow for only 4,166, by at most 2.9% (a sensory type); only two interneuron types disconnect any sensory-motor pair when removed alone (`AMMC029`, `ANXXX264`) (lines 277-279). Structural reachability therefore says almost nothing about which neurons matter; activity must be simulated.
+  - Routing is extremely redundant at the level of single types: removing any one of 11,751 types reduces flow for only 4,166, by at most 2.9% (a sensory type); only two interneuron types disconnect any sensory-motor pair when removed alone ([[AMMC029]], [[ANXXX264]]) (lines 277-279). Structural reachability therefore says almost nothing about which neurons matter; activity must be simulated.
   - Removing all visual-projection types costs 0.4% of flow and all optic-lobe intrinsic types 0.6% (lines 383-398), because the 6,098 visual sensory neurons are only 11 types. This is an artefact of type-level counting, flagged by the author (line 540).
   - Descending neurons carry 66.4% of flow; ascending neurons, which are neither source nor sink, carry 34.7% against 9.7% for random sets (lines 383-391). Ascending feedback from the cord is a large share of routes; a brain-only dataset omits it.
   - Left and right copies of a type almost never back each other up: 4,235 of 4,449 informative types are exactly additive (line 407).
-  - Fourteen behaviourally validated types (DNp01, MDN, LPLC2, LC4, DNp07, DNp10, DNp09, pIP10, aSP22, DNa02, EPG, PFL3, MBON11, PPL101) rank above average on sensory-motor betweenness, weakly (p = 0.045, and 0.10 if MN9 is included). MN9 scores zero on every routing measure (lines 471-510). A structural score would not have found the model's own validation neuron.
+  - Fourteen behaviourally validated types ([[DNp01]], MDN, [[LPLC2]], [[LC4]], DNp07, DNp10, [[DNp09]], [[pIP10]], [[aSP22]], [[DNa02]], EPG, PFL3, [[MBON11]], [[PPL101]]) rank above average on sensory-motor betweenness, weakly (p = 0.045, and 0.10 if [[MN9]] is included). [[MN9]] scores zero on every routing measure (lines 471-510). A structural score would not have found the model's own validation neuron.
 - **Stated limits** (lines 532-550): no sign, no dynamics, unit capacities, a 1% input threshold never varied, one animal.
 
 ### Design ideas
 
 - **Pre-registration by commit order** and a `verify/` directory with one checker per committed result `[code verify/*.py]`. For us: a `verify` step that re-derives every count quoted in the port catalog from the data.
-- **A curated list of validated cell types with citations** (paper lines 475-491) is a ready-made starting set for `Evidence.VALIDATED` ports: landing (DNp07, DNp10), courtship song (pIP10), courtship sequence (aSP22), object-directed walking (DNp09), compass (EPG), goal steering (PFL3).
-- **Note DNp09 ambiguity**: DNp71 also carries the hemibrain label DNp09 `[claim paper/report.md:170]`; desktop-fly hit the same near-miss. Selection must be by the dataset's primary `type`.
+- **A curated list of validated cell types with citations** (paper lines 475-491) is a ready-made starting set for `Evidence.VALIDATED` ports: landing (DNp07, DNp10), courtship song ([[pIP10]]), courtship sequence ([[aSP22]]), object-directed walking ([[DNp09]]), compass (EPG), goal steering (PFL3).
+- **Note [[DNp09]] ambiguity**: DNp71 also carries the hemibrain label [[DNp09]] `[claim paper/report.md:170]`; desktop-fly hit the same near-miss. Selection must be by the dataset's primary `type`.
 
 ---
 
@@ -533,7 +533,7 @@ Nothing useful for the toolkit's design. Three facts worth keeping:
 
    **Recommendation for the prototype:** add a small, explicit state concept. Named scalars (`fly.state.hunger`, `arousal`, `sleep`) that the user sets or that integrate from actions (`feed` raises satiety), each declaring which hook it uses, each marked `Evidence.PROPOSED`. Add `Brain.scale(population_or_transmitter, factor)` beside `drive`, `fire`, `silence`. Do not hide state inside encoders. Without this, a robot fed "sugar" will try to feed forever, and users will write their own gating in callbacks where `describe()` cannot see it.
 
-2. **Decoders are never a raw rate.** Every project uses: an exponential average (90 to 140 ms for reflexes, 120 ms for descending rates), division by a hand-set full-scale rate (14 Hz proboscis, 120 Hz giant fibre, 10 Hz DNp09, 8 Hz DNg11 and MDN), a clamp, and for discrete states two thresholds (0.5/0.2, 0.5/0.15, 0.22/0.08) plus a minimum dwell (0.4 to 0.6 s) or cooldown (1.2 to 2 s). Our `Action` has `limit` and `deadband` only; it needs `full_scale_hz`, smoothing time, on/off thresholds, dwell and cooldown, and the event channel needs a latch-and-consume rule.
+2. **Decoders are never a raw rate.** Every project uses: an exponential average (90 to 140 ms for reflexes, 120 ms for descending rates), division by a hand-set full-scale rate (14 Hz proboscis, 120 Hz giant fibre, 10 Hz [[DNp09]], 8 Hz DNg11 and MDN), a clamp, and for discrete states two thresholds (0.5/0.2, 0.5/0.15, 0.22/0.08) plus a minimum dwell (0.4 to 0.6 s) or cooldown (1.2 to 2 s). Our `Action` has `limit` and `deadband` only; it needs `full_scale_hz`, smoothing time, on/off thresholds, dwell and cooldown, and the event channel needs a latch-and-consume rule.
 
 3. **Population selection by exact annotation columns, with counts printed.** The projects that work (desktop-fly, barfly, fault-lines) select on exact `type`/`superclass`/`subclass`/`cell_sub_class` values and record counts; the one that guessed with substrings (snedea--flybrain) ended with 31 empty groups and a dead fly. Our selectors are placeholders and at least four of them (`superclass = motor`, `JO-CE`, the four taste populations, "femoral chordotonal") do not match MaleCNS values as written.
 
@@ -556,6 +556,6 @@ Nothing useful for the toolkit's design. Three facts worth keeping:
 | Rhythm from motor neurons | none in plain Shiu (Strandbeest, per research doc); irregular stepping with adaptation and body feedback (desktop-fly) |
 | Is rewiring a good control? | "clearly different" (research doc, annel0); identical to the real graph on a short pulse and tied on a decoding task (neuroterrarium); different under graph measures by anything from 1% to 40% (fault-lines) |
 | FlyWire licence | CC BY-NC 4.0 (desktop-fly, desktop-fly-linux, barfly); CC-BY (the research doc's two third-party sources) |
-| Motor read-out point | descending neurons only (FlyWire projects, by necessity); leg motor neurons per muscle (desktop-fly); proboscis motor pool of 24 (barfly) against MN9 alone (our prototype) |
+| Motor read-out point | descending neurons only (FlyWire projects, by necessity); leg motor neurons per muscle (desktop-fly); proboscis motor pool of 24 (barfly) against [[MN9]] alone (our prototype) |
 
 **Things nobody here does**: smell through real olfactory receptor types with an odour-to-receptor table, hearing, flight control, courtship, several simulated brains at once, checkpoint/restore of neural state, or any comparison with recorded fly behaviour.

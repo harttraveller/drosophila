@@ -14,12 +14,12 @@ A statement about the fly, or about what the model does, that someone could act 
 
 | What | Where |
 |---|---|
-| An article, with full citation, link, what it is cited for and how far it was read | `vault/record/references.md` |
-| A measurement, with its table and the command that reproduces it | `vault/record/fidelity.md` |
-| An observation, a hypothesis (yours or the user's) and the test for it | `vault/record/findings.md` |
-| A place where the project departs from the published model, with why and the expected effect on fidelity | `vault/record/deviations.md` |
-| A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | `vault/record/limitations.md` |
-| Something that should be changed and is not being changed now, where the answer is known | `vault/plan/backlog.md` |
+| An article, with full citation, link, what it is cited for and how far it was read | [[references]] |
+| A measurement, with its table and the command that reproduces it | [[fidelity]] |
+| An observation, a hypothesis (yours or the user's) and the test for it | [[findings]] |
+| A place where the project departs from the published model, with why and the expected effect on fidelity | [[deviations]] |
+| A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | [[limitations]] |
+| Something that should be changed and is not being changed now, where the answer is known | [[backlog]] |
 | Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `vault/question/` |
 
 ## Open questions
@@ -46,7 +46,7 @@ Before deciding how something is built, read the note of each subject it touches
 
 ## Citing
 
-- Cite as (Author Year) in the text. The full citation goes once, in `references.md`, with a DOI link.
+- Cite as (Author Year) in the text. The full citation goes once, in [[references]], with a DOI link.
 - Read the source before citing it, through the literature connectors (PubMed, Consensus, bioRxiv, alphaXiv) where they are available. Record what you read: the abstract or the full text.
 - Cite an article only for what the text you read says. If a table or another project attributes something to an article and you have not found it in the article, say that the attribution is theirs.
 - Never fill in authors, pages, neuron names or any other detail the source did not give you.
@@ -55,14 +55,14 @@ Before deciding how something is built, read the note of each subject it touches
 
 ## When something new is learned, or something old turns out wrong
 
-1. **Record the source** in `references.md`, or update its entry if you read further than before.
+1. **Record the source** in [[references]], or update its entry if you read further than before.
 2. **Find every place the claim appears**, and every place that says the thing it replaces. Search the whole repository, not only the file you are in: by the names of the neurons and cell types involved, by the key terms, by the article's author, and for the marker phrases ("from memory", "not checked", "unverified", "not consulted").
 3. **Bring each place up to date.**
-   - In living text (the plan, the backlog, `findings.md`, `deviations.md`, `saturation.md`, code comments, harness and preset text): rewrite it so it says what is now believed, with the citation.
-   - In dated records (a section of `fidelity.md` that reports a run, a worklog entry): do not rewrite history. Add a dated note beside the old statement that says what changed and where to look.
+   - In living text (the plan, the backlog, [[findings]], [[deviations]], [[saturation]], code comments, harness and preset text): rewrite it so it says what is now believed, with the citation.
+   - In dated records (a section of [[fidelity]] that reports a run, a worklog entry): do not rewrite history. Add a dated note beside the old statement that says what changed and where to look.
    - In generated files: change the generator and regenerate. Do not edit the output by hand.
 4. **If the correction bears on behaviour** (which neurons a harness entry drives or reads, a sign in a preset, a decoder), do one of two things: change it, with its tests, and re-run the experiments that depended on it; or leave it and add a backlog entry that names the claim, the file and what to re-run. Code must not contradict the docs without a backlog entry saying so.
-5. **If the correction bears on a hypothesis**, update its status in `findings.md` or `saturation.md`: supported, contradicted or still open, and by what.
+5. **If the correction bears on a hypothesis**, update its status in [[findings]] or [[saturation]]: supported, contradicted or still open, and by what.
 6. **Before finishing**, search once more for the marker phrases and for the old wording. What is still unverified stays marked.
 7. **Tickets.** If what you learned answers or bears on an open question, update its ticket. If it leaves something unknown, open one.
 8. **In the worklog**, list the places you searched and changed, the tickets opened, changed or closed, and the claims that remain unverified.

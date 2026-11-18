@@ -5,7 +5,7 @@
 - **Three sub-agents read sources**, read-only, with files and lines cited and reading marked apart from inference: MuJoCo's engine; Rapier's; what flybody and NeuroMechFly ask of an engine. Seven of their quotations checked at the lines given.
 - **New tests on our solver** (`scripts/spike-articulated/own`): energy and momentum in free fall at shrinking steps; the walk at shrinking steps with a fixed ground; cost against the number of joints; a fly with tarsal segments of 0.00005 mg; added joint inertia; the ground taken at the end of the step.
 - **A profile of the Rapier arm** (macOS `sample`).
-- `meta/agent/docs/body-engine-review.md`: all of it, with a recommendation and the conditions under which to think again. `body-physics.md` and `plan.md` point to it.
+- [[body engine review|meta/agent/docs/body-engine-review.md]]: all of it, with a recommendation and the conditions under which to think again. [[body physics|body-physics.md]] and [[plan|plan.md]] point to it.
 
 ## Found
 
@@ -21,4 +21,4 @@ With the ground taken at the end of the step, the simple fly stands at rest at 1
 
 ## Not done
 
-The decision. No code in the core. No test of muscles, adhesion, capsules, flight or two flies. Rapier's f64 crate switches on its `block-solver` by default, which the single-precision one does not: the double-precision column of `body-physics.md` therefore differs from the single one in that as well as in digits (the sub-agent's reading; it judged it unlikely to matter for one-point contacts).
+The decision. No code in the core. No test of muscles, adhesion, capsules, flight or two flies. Rapier's f64 crate switches on its `block-solver` by default, which the single-precision one does not: the double-precision column of [[body physics|body-physics.md]] therefore differs from the single one in that as well as in digits (the sub-agent's reading; it judged it unlikely to matter for one-point contacts).

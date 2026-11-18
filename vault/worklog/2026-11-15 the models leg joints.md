@@ -1,4 +1,4 @@
-2026-11-15. After finding that the jointed body could hardly lift a front foot (`findings.md`, entry 31) I recommended giving its legs the flybody model's joints before any motor neuron is connected. The user: "If you think that's the way to go then definitely restore the flybody's joints."
+2026-11-15. After finding that the jointed body could hardly lift a front foot ([[findings|findings.md]], entry [[findings#31. The jointed body can hardly lift a front foot behind where it stands|31]]) I recommended giving its legs the flybody model's joints before any motor neuron is connected. The user: "If you think that's the way to go then definitely restore the flybody's joints."
 
 ## Done
 
@@ -16,18 +16,18 @@
 
 I read from the model, at its standing pose, which way each hinge moves the foot. It differs between the pairs of legs: the `coxa` hinge swings a front foot forwards and up, and a middle or hind foot mostly up and out; `coxa_twist` is what swings a middle foot forwards. So no hinge of the coxa is "protraction" in all legs, and naming a group `protract` would have been a claim that is false for two pairs of legs out of three. The groups are `coxa_abduct_pos`, `coxa_twist_neg` and so on, in the model's own sign. `lift`/`depress` and `flex`/`extend` keep their names, which are true of their hinges in every leg, and the tests check it.
 
-This makes the next step harder, and says why: a promotor or a rotator of the fly is not one group here but some share of three hinges, different in each pair of legs (Q028).
+This makes the next step harder, and says why: a promotor or a rotator of the fly is not one group here but some share of three hinges, different in each pair of legs ([[Q028 leg motor neurons|Q028]]).
 
 ## Measured
 
-- **Lifting a foot**: a front foot 0.45 mm behind where it stands can be lifted about half a millimetre (0.03 mm before); every foot 2 mm or more elsewhere along a step. `limitations.md`, H14, lifted.
+- **Lifting a foot**: a front foot 0.45 mm behind where it stands can be lifted about half a millimetre (0.03 mm before); every foot 2 mm or more elsewhere along a step. [[limitations|limitations.md]], [[limitations#^H14|H14]], lifted.
 - **Limp**, the fly sinks further and more slowly than it did: 0.45 mm in a second, 0.52 in three, 0.54 in six, creeping and leaning to its right, 60% of its weight on its legs (0.29 mm and 74% before). It has more joints to give at.
-- **Cost**: 15.5 microseconds a step, 3.1 ms for a 20 ms tick (11.0 and 2.2 before). `benchmarks.md`.
+- **Cost**: 15.5 microseconds a step, 3.1 ms for a 20 ms tick (11.0 and 2.2 before). [[benchmarks|benchmarks.md]].
 - **A film** of six seconds is 1.7 MB (469 numbers a tick).
 
 ## Not done, and said
 
-- **No run of this body is compared with MuJoCo.** The golden files are of the test fly, whose joints are single hinges. Kinematics is checked against MuJoCo; dynamics with links of no mass rests on the test above (`limitations.md`, H16; backlog).
+- **No run of this body is compared with MuJoCo.** The golden files are of the test fly, whose joints are single hinges. Kinematics is checked against MuJoCo; dynamics with links of no mass rests on the test above ([[limitations|limitations.md]], [[limitations#^H16|H16]]; backlog).
 - **The tarsus's four outer joints** are four sprung hinges; the model drives them together through a tendon (H17).
 - **Each hinge has a pair of muscle groups of its own**, which is not how a fly's muscles pull (H5; backlog).
 - **Nothing is connected to the new muscle channels.** Plan phase 8, step 3, is next, and has not been started.

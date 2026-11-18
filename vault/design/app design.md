@@ -1,4 +1,4 @@
-Written 2026-11-14 with the user, before the UI is built (plan phase 6). The mock is a Claude Design canvas: https://claude.ai/artifact/Vsegea4SULah2cT98HJwAi. The five screens are also in `app-design/` beside this page, each as a static `.html` file and a `.png`, with the colours and sizes in `app-design/tokens.css`. This page is what the mock was drawn from and is the handoff for building it. Architecture is in `plan.md` (phase 6) and `plan-research/R3-app-ui.md` (section 10) and is not repeated here.
+Written 2026-11-14 with the user, before the UI is built (plan phase 6). The mock is a Claude Design canvas: https://claude.ai/artifact/Vsegea4SULah2cT98HJwAi. The five screens are also in `app-design/` beside this page, each as a static `.html` file and a `.png`, with the colours and sizes in `app-design/tokens.css`. This page is what the mock was drawn from and is the handoff for building it. Architecture is in [[plan]] (phase 6) and [[R3 app ui]] (section 10) and is not repeated here.
 
 ## Contents
 
@@ -52,7 +52,7 @@ Marked **1** (first build), **2** (after it), **later** (needs something the cor
 - **1** Tools to place and drag: food patch, drop, post, ball that looms, another fly. **2** Odour, light, wind.
 - **1** What the brain commands: each actuator channel with its decoded value beside the raw left and right rates of the neurons it reads. Silence is written "no signal", never 0.
 - **1** What the body senses: each sensor channel, per leg or per eye where it has elements.
-- **1** "Not the fly": every stand-in, supplied behaviour and experimenter input as a switch, grouped as in `deviations.md` section 7, and a line over the view saying what is moving the body.
+- **1** "Not the fly": every stand-in, supplied behaviour and experimenter input as a switch, grouped as in [[deviations]] section [[deviations#7. The reduced body: stand-ins and supplied behaviours|7]], and a line over the view saying what is moving the body.
 - **1** Watched neurons: named groups with left and right rates over the last seconds.
 - **1** The two eyes as the brain is given them.
 - **1** The small soma cloud, sharing a tab with the session log (every command with its tick).
@@ -133,7 +133,7 @@ Marked **1** (first build), **2** (after it), **later** (needs something the cor
 
 ## 5. What in the mock is real
 
-- From the repository: the Experiment tables, expectations and counts (`fidelity.md`, section 19), experiment, scenario, channel and neuron names, the two hashes, findings 26, 27 and 29, questions Q002, Q008, Q014 and Q026.
+- From the repository: the Experiment tables, expectations and counts ([[fidelity]], section [[fidelity#19. The experiment bench: first runs|19]]), experiment, scenario, channel and neuron names, the two hashes, findings 26, 27 and 29, questions [[Q002 leg contact and flight|Q002]], [[Q008 escape direction|Q008]], [[Q014 cause of runaway|Q014]] and [[Q026 leg sugar goes nowhere|Q026]].
 - Sample values: every readout on Simulate, rates in the Brain inspector, the dots for single flies, times of day in History. Values not known are written in square brackets.
 - No score under `shiu` exists yet; the mock shows it as not run.
 - The fly is a wireframe drawn for the mock, and the soma positions are generated on rough region shapes. The app needs the detailed fly mesh and the real MaleCNS geometry (soma positions, neuropil meshes).
@@ -145,7 +145,7 @@ Made with the user on 2026-11-14:
 - Two screens, Simulate and Experiment, and a History panel, as in section 1. An earlier draft had six tabs (Live, Compare, Brain, Bench, Runs, Rig).
 - The soma cloud is available on both screens, small beside the world or filling the main area.
 - The app opens on Simulate the first time and afterwards reopens in the state it was closed in.
-- Panels are fixed as drawn. Panels the user can rearrange are in `backlog.md`.
+- Panels are fixed as drawn. Panels the user can rearrange are in [[backlog]].
 - No robot screen for now (section 7).
 
 Made when building started, 2026-11-14:
@@ -153,12 +153,12 @@ Made when building started, 2026-11-14:
 - **The frontend is React with TypeScript, built by Vite; the 3D views are three.js.** Chosen as the most widely known. What changes every frame (the 3D views, the traces, the playhead) is drawn straight to a canvas from one shared clock and does not pass through React's rendering.
 - **Hidden means paused for a live simulation**, and not for a batch of an experiment, which has no clock.
 - **The app is a workspace of its own in `tauri/`**: a backend with no window, the Tauri shell, and the frontend (section 8).
-- **A fly is played back by simulating it again**, as section 2 says, and what comes back is a film: where every body and thing was at every tick. It is JSON for now. The binary snapshots of `plan.md` are for the live stream of Simulate.
+- **A fly is played back by simulating it again**, as section 2 says, and what comes back is a film: where every body and thing was at every tick. It is JSON for now. The binary snapshots of [[plan]] are for the live stream of Simulate.
 
 Made when Simulate was built, 2026-11-14:
 
 - **One live simulation at a time.** Opening a scenario ends the one that was open. Leaving the Simulate screen, or hiding the window, pauses it and does not end it.
-- **Snapshots are fetched, not pushed.** The simulation thread keeps its latest snapshot and the page asks for it every frame. The simulation never waits for the page, and a snapshot that is replaced before it was fetched is counted as dropped. `plan.md` says pushed; fetching does the same job through one command and works the same in a browser.
+- **Snapshots are fetched, not pushed.** The simulation thread keeps its latest snapshot and the page asks for it every frame. The simulation never waits for the page, and a snapshot that is replaced before it was fetched is counted as dropped. [[plan]] says pushed; fetching does the same job through one command and works the same in a browser.
 - **A scenario saved from the app goes to `~/.drosophila/scenarios/`**, not into the repository, and never over a file that is there.
 - **The pace is 0.1, 0.25 or 1 times real time, or as fast as it runs.** On this machine the fly's brain in a world runs at about 0.7 times real time, so 1 times is shown as slow motion.
 - **A simulation need not be of a scenario.** The app opens with none: one fly in an empty arena, with nothing supplied and nothing planned. A scenario is chosen from the same picker. With no scenario the fly stands still unless its brain moves it; the walking drive is an experimenter's input and is held by hand under "Not the fly", as the rule for such inputs says.
@@ -177,7 +177,7 @@ Open:
 
 ## 7. A robot
 
-Not designed. The fly has to be in a better state before the way a robot connects, and so its interface, can be settled. What is known: a robot takes the place of the body and the world, supplying sensor channels and receiving actuator channels (`plan.md`, section 4), and the first version ships no transport. The earlier draft drew a screen with a table of each channel, where it comes from or goes to on the device, what to do when the brain is slower than the device, and a stop button.
+Not designed. The fly has to be in a better state before the way a robot connects, and so its interface, can be settled. What is known: a robot takes the place of the body and the world, supplying sensor channels and receiving actuator channels ([[plan]], section [[plan#4. Architecture|4]]), and the first version ships no transport. The earlier draft drew a screen with a table of each channel, where it comes from or goes to on the device, what to do when the brain is slower than the device, and a stop button.
 
 ## 8. What is built
 
@@ -221,11 +221,11 @@ To run it: `pnpm --dir tauri/ui install`, `pnpm --dir tauri/ui build`, then `car
 - History's detail of one item (every hash, the model constants), and reopening an old run in place of the latest.
 - The camera through the eyes on Playback; the jointed body's own switches (its muscles are a stand-in with no switch in the app yet).
 
-**The fly as it is drawn** (2026-11-15). The fly in every view is the core's figure, `crates/drosophila-core/bodies/fly-figure.json`: the surfaces of the flybody model (Vaxenburg et al. 2025), thinned from 272,550 triangles to 45,005 by `uv run body-figure`, each in the frame of the part of the jointed body that carries it. The page gets it once, with how the jointed body stands, from the command `figure`. It works out no pose of its own:
+**The fly as it is drawn** (2026-11-15). The fly in every view is the core's figure, `crates/drosophila-core/bodies/fly-figure.json`: the surfaces of the flybody model ([[Vaxenburg 2025|Vaxenburg et al. 2025]]), thinned from 272,550 triangles to 45,005 by `uv run body-figure`, each in the frame of the part of the jointed body that carries it. The page gets it once, with how the jointed body stands, from the command `figure`. It works out no pose of its own:
 
 - **A fly with jointed legs** is drawn where the core says its 67 parts are (`Body::poses`): the root and each of 66 links, as a place and a turn (49 until 2026-11-15, when the legs got the flybody model's hinges; the 18 links that are only joints carry nothing to draw). A snapshot carries them in its section `parts`, and a film in each frame's `parts`. A leg is drawn bent as the physics has it, so a fly that no neuron holds up is seen resting on its joints' stops and the tip of its abdomen.
-- **A fly with the reduced body** is drawn from the same 67 places, which for this body are a picture: it has no legs, and the core places the jointed body's legs from its gait stand-in's cycle (`sim/stepping.rs`; 2026-11-15, at the user's request, since a fly sliding on still legs read as wrong). A foot the stand-in has down stays where it is on the ground; a foot it has up goes forward, lifted 0.1 mm; the leg's six driven hinges are turned to put it there. With the gait switched off, standing, and in the air, the legs are drawn as the jointed body stands when it is made. The page says under the body's name that the legs are a picture of the stand-in. What the picture is not: `limitations.md`, M7. A body that gave no places would be drawn standing at the place and heading of its state.
-- **Two values of the body's state are drawn with parts of the figure**: the wings are spread while the body is in the air and folded otherwise, and the proboscis is as far out as the state says, between five places the figure gives for it (the flybody model's two proboscis joints from one end of their ranges to the other). Neither body has those joints. The drawn tip of the proboscis is not the point the core tastes with, which the reduced body's geometry places (`limitations.md`, H11).
+- **A fly with the reduced body** is drawn from the same 67 places, which for this body are a picture: it has no legs, and the core places the jointed body's legs from its gait stand-in's cycle (`sim/stepping.rs`; 2026-11-15, at the user's request, since a fly sliding on still legs read as wrong). A foot the stand-in has down stays where it is on the ground; a foot it has up goes forward, lifted 0.1 mm; the leg's six driven hinges are turned to put it there. With the gait switched off, standing, and in the air, the legs are drawn as the jointed body stands when it is made. The page says under the body's name that the legs are a picture of the stand-in. What the picture is not: [[limitations]], M7. A body that gave no places would be drawn standing at the place and heading of its state.
+- **Two values of the body's state are drawn with parts of the figure**: the wings are spread while the body is in the air and folded otherwise, and the proboscis is as far out as the state says, between five places the figure gives for it (the flybody model's two proboscis joints from one end of their ranges to the other). Neither body has those joints. The drawn tip of the proboscis is not the point the core tastes with, which the reduced body's geometry places ([[limitations]], [[limitations#^H11|H11]]).
 - **The body is chosen on Simulate** (Reduced or Jointed, in the Scenario panel). The choice opens the same scenario and seed again with that body, stays for what is opened next, and takes the place of the body a scenario file names. "Not the fly" and the line over the view list only the switches that act on the body in use, and the jointed body's own stand-ins (its muscles, its leg joints) as always on.
 - **The tick is chosen on Simulate** (20, 5, 2 or 1 ms, in the Scenario panel; 2026-11-15, asked for so that a fly slowed to a tenth of real time still moves smoothly). `open_session` takes `tick_ms`, from 0.5 to 100 ms and a whole number of the model's steps; without it a session has the experiments' 20 ms. The choice opens the same scenario and seed again and stays for what is opened next. A picture is made every tick, so at 1 ms and a tenth of real time there are a hundred a second. It is another run and not the same one drawn more often: brain and body exchange values twenty times as often. A saved recording says its tick (`WorldRecording::tick_ms`) and is checked at it. The hash of everything is taken every simulated second whatever the tick. Kept snapshots are 15 kB a tick, so at 1 ms the 256 MB kept to look back at is 18 seconds.
 - **The model is chosen on Simulate** (2026-11-15, asked for by the user): a switch of the presets the core carries (`shiu`, the published model, and `settled`), and under it the model's ten constants, any of which can be set by hand over the preset. `open_session` takes `base` (as before) and `model`, a map of constants by name; the session's description says `base`, `set` (what was set by hand) and `model` (each constant's name, unit, meaning, value, published value and the value the presets give). Nothing is changed in a running simulation: a choice opens the same scenario and seed again. A preset chosen clears what was set by hand. The header says `model shiu + 1 by hand`. A saved run keeps what was set by hand in its `meta.json` and is checked with it. What cannot be a model is refused by the core with its reason (a time constant of nothing, a step the tick is not a whole number of). The presets are listed by `status`.

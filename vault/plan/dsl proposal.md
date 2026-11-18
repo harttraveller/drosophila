@@ -1,6 +1,6 @@
 A proposal, written 2026-11-15 at the user's request (`meta/human/ideas.md`: "maybe create a DSL for interacting with the brain data"). Nothing here is built. The name and the rule for case (section 3) are the user's, given the same day. Section 11 lists the decisions that are still the user's.
 
-What was read to write it: `AGENTS.md`, `bench.md`, the experiment, scenario, screen and preset files, the type definitions in `bench/`, `harness/format.rs`, `data/table.rs`, `sim/scenario.rs`, `sim/live.rs`, `sim/world.rs`, the headings and rules of `plan.md`, `backlog.md`, `graph-file-format.md` and the public surface of the Python package. Not read: `fidelity.md`, `findings.md`, `app-design.md`, the kernel, the body. `flybench` was not run. Statements about what the core does today come from `bench.md` and the type definitions.
+What was read to write it: `AGENTS.md`, [[bench]], the experiment, scenario, screen and preset files, the type definitions in `bench/`, `harness/format.rs`, `data/table.rs`, `sim/scenario.rs`, `sim/live.rs`, `sim/world.rs`, the headings and rules of [[plan]], [[backlog]], [[graph file format]] and the public surface of the Python package. Not read: [[fidelity]], [[findings]], [[app design]], the kernel, the body. `flybench` was not run. Statements about what the core does today come from [[bench]] and the type definitions.
 
 ## Contents
 
@@ -46,7 +46,7 @@ What JSON does not give:
 
 Reasons:
 
-- Plan rule 17 puts every capability in the Rust crate, and `bench.md` says a new idea should need a new file and not new code. A language with its own evaluator would be a second place where capabilities live.
+- Plan rule 17 puts every capability in the Rust crate, and [[bench]] says a new idea should need a new file and not new code. A language with its own evaluator would be a second place where capabilities live.
 - The backlog already records one thing stated twice (`settled`, in Rust and in Python). A language that does not reduce to the core's types would be a third statement.
 - A report can then say which experiment it ran by the hash of the elaborated form, so a `.json` file and a `.dql` file that say the same thing give the same report.
 
@@ -86,7 +86,7 @@ A DQL file has the extension `.dql`.
 | Names a file declares: groups, arms, variants, presets, experiments, screens, scenarios, harnesses, things, watches | snake case | `leg_sugar`, `walking_sugar`, `sugar_at_the_proboscis` |
 | Names the core defines: channels, score terms, model constants, conditions, provenance | snake case, as the core has them | `taste_labellum.sugar`, `answered`, `tau_synapse`, `rewired`, `hand_set` |
 | Constructors of a value with fields: decoders and the forms of a thing | Pascal case, with named arguments in parentheses | `Event(...)`, `Difference(...)`, `Sphere(radius: 4 mm)` |
-| What comes from the dataset: column names and their values, unit names | As the dataset spells them | `entryNerve`, `bodyId`, `DNg100`, `MN9@L` |
+| What comes from the dataset: column names and their values, unit names | As the dataset spells them | `entryNerve`, `bodyId`, [[DNg100]], `MN9@L` |
 | Units of measurement | Their standard symbols | `Hz`, `mV`, `uL` |
 
 - **A declared name is a word.** The checker refuses one that is not in snake case. The human-readable description of a thing goes in its `about`.
@@ -184,7 +184,7 @@ preset settled {
 
 Each statement is one field of `bench::Variant`. Nothing else can be written there.
 
-| Statement | Field | Meaning (from `bench.md`) |
+| Statement | Field | Meaning (from [[bench]]) |
 |---|---|---|
 | `model NAME = quantity` | `model` | A constant of the model |
 | `sign N = excite \| inhibit \| none` | `signs` | 1, -1 or 0. Later rules override earlier ones |
@@ -255,7 +255,7 @@ experiment sugar_at_the_proboscis {
 
   The arm compared with is always written, `in intact` included. When an expectation is met is the core's rule and is not restated in DQL: the difference must be at least `by` and more than twice the standard error over seeds.
 - **`seeds n`**, **`tick 20 ms`** and **`held_out`** are the fields of those names.
-- **`in_fly` and `source`**: the checker warns when an expectation has no `source`. `bench.md` calls that a guess; whether it should be a refusal is the user's choice.
+- **`in_fly` and `source`**: the checker warns when an expectation has no `source`. [[bench]] calls that a guess; whether it should be a refusal is the user's choice.
 
 **Arms made from a list.** One construct is evaluated when the file is elaborated:
 
@@ -435,7 +435,7 @@ A file that is wrong is refused, with the line and column. This follows the core
 ## 10. What the core would need, in order
 
 1. **A `dql` module in `drosophila-core`**: lexer, parser, checker, elaborator, printer. `flybench run` and `flybench screen` accept `.dql` beside `.json`; `flybench check FILE` runs steps 1 to 4; `flybench print FILE.json` converts. This covers presets, experiments, screens, scenarios and harnesses as they are today, with selectors limited to what `Selector` can hold (a conjunction of `in` tests). No behaviour of the core changes.
-2. **`Selector` as an expression.** `or`, `not`, `is missing` and the graph functions need `data::Selector` to hold a tree. A JSON form that keeps every existing file valid: the present object is a conjunction, and keys beginning with `$` are operators (`{"$any": [...]}`, `{"$not": ...}`, `{"$downstream": {"of": ..., "hops": 2}}`), in line with the `"$candidate"` a screen already uses. Unit selectors in a graph file stay in the conjunctive form, so `verify-graph` and `graph-file-format.md` do not change.
+2. **`Selector` as an expression.** `or`, `not`, `is missing` and the graph functions need `data::Selector` to hold a tree. A JSON form that keeps every existing file valid: the present object is a conjunction, and keys beginning with `$` are operators (`{"$any": [...]}`, `{"$not": ...}`, `{"$downstream": {"of": ..., "hops": 2}}`), in line with the `"$candidate"` a screen already uses. Unit selectors in a graph file stay in the conjunctive form, so `verify-graph` and [[graph file format]] do not change.
 3. **Queries**, over `GraphFile`. `paths` and `between` can share the search a screen already has.
 4. **A session interpreter over `sim::Live`**, with `break`. The app's backend commands and the debugger then have one implementation. Changes to the fly as `Act`s come with the Brain view.
 5. **Measures over a time course** (a latency, an order of events, a rate after its input ends), which the backlog lists for the bench. When the core has them DQL gets `latency(act(jump), after: 3 s)` and a window on a measure, `rate(mn9) over 1.5 s .. 2 s`.

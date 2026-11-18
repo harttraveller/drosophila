@@ -722,7 +722,7 @@ Female flies walking freely in groups in a flat glass arena at 34 °C, filmed fr
 
 What the article reports of other sources, to be read there and not cited from here. References as the article's list gives them.
 
-- Mendes et al., 2013 ([[Mendes 2013]]): step length linear in speed; tripod at high and tetrapod at low speeds with variability about them; stance configurations between the canonical ones from small differences in step timing; the gait index.
+- [[Mendes 2013|Mendes et al., 2013]] ([[Mendes 2013]]): step length linear in speed; tripod at high and tetrapod at low speeds with variability about them; stance configurations between the canonical ones from small differences in step timing; the gait index.
 - Strauß R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. Journal of Comparative Physiology A 167:403–412 (1990): coordination at low and high speeds; leg movements in turning; centroid statistics. Could not be had ([[Strauss 1990]]).
 - Wosnitza A, Bockemühl T, Dübbert M, Scholz H, Büschges A. Inter-leg coordination in the control of walking speed in Drosophila. Journal of Experimental Biology 216:480–491 (2013): left and right legs half a cycle apart on average; legs of one side not at tripod phases; stance, not swing, changing with speed; spread of phases at low speed. A reviewer quotes it as concluding that "there are no clearly separable gaits". The reviewers and the Mendes note give its year as 2012.
 - Szczecinski NS, Bockemühl T, Chockley AS, Büschges A. Static stability predicts the continuum of interleg coordination patterns in Drosophila. The Journal of Experimental Biology 221:jeb189142 (2018): a continuum of coordination from static stability; stance duration against speed; mechanical stability and the presence or absence of gaits.
@@ -748,7 +748,7 @@ What the article reports of other sources, to be read there and not cited from h
 
 ## Files
 
-Fetched: 2026-11-17, in place of Strauss 1990, which could not be had (see [[Strauss 1990]]).
+Fetched: 2026-11-17, in place of [[Strauss 1990]], which could not be had (see [[Strauss 1990]]).
 
 ### Paper
 

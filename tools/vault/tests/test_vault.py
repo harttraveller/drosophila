@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pyarrow as pa
-from drosophila_vault import build, celltype, check, notes
+from drosophila_vault import build, celltype, check, mentions, notes
 from pyarrow import feather
 
 SOURCE = """---
@@ -303,3 +303,74 @@ def test_a_cell_types_facts_are_counted_from_the_tables(tmp_path: Path) -> None:
     again = path.read_text()
     assert "- Neurons of this type: 4.\n\n## What the sources say\n\nWritten by hand." in again
     assert "- Neurons of this type: 3." not in again
+
+
+def mention_vault(tmp_path: Path, text: str, dated: str = "") -> Path:
+    files = {
+        "vault/subject/stance-duration.md": SUBJECT,
+        "vault/subject/stance duration.md": SUBJECT.replace("aliases: [stance time]\n", ""),
+        "vault/record/fidelity.md": "## 18. Sugar on the legs\n\nMeasured.\n",
+        "vault/record/limitations.md": "- **G7. The gait.** As in G8. ^G7\n- **G8. More.** ^G8\n",
+        "vault/question/Q021 body constants.md": "Asked. It is Q021 itself.\n",
+        "vault/cell-type/LgLG3.md": "---\nkind: cell-type\n---\nA type.\n",
+        "vault/plan/plan.md": text,
+        "vault/worklog/2026-11-14 a day.md": dated,
+    }
+    del files["vault/subject/stance-duration.md"]
+    claim = CLAIM.replace("stance-duration", "stance duration")
+    return vault(tmp_path, {"Mendes 2013": (claim, TEXT)}, files)
+
+
+def test_mentions_beyond_doubt_are_written_as_links(tmp_path: Path) -> None:
+    text = """See `fidelity.md`, section 18, and `meta/agent/docs/fidelity.md` (Q021; `Q021`).
+By Mendes et al. 2013 and Mendes 2013, `LgLG3` and LgLG3 fire (`limitations.md`, G7 and G8).
+| A table | names fidelity.md and limitation G8 |
+The stance duration is long, as plan.md says of H1 and of G7.
+
+## A heading about Q021 and fidelity.md
+
+```
+`fidelity.md` in a fence, Q021
+```
+Linked already: [[fidelity]], [Q021](plan.md), `[[Mendes 2013]]`, and `a longer fidelity.md span`.
+"""
+    repository = mention_vault(tmp_path, text, "On the day, `fidelity.md` and Q021 and LgLG3.\n")
+    read = notes.read(repository / "vault")
+    found = mentions.find(read)
+    sure = [m for m in found.mentions if m.sure]
+    judged = [(m.text, m.target) for m in found.mentions if not m.sure]
+    assert judged == [("stance duration", "stance duration"), ("G7", "limitations")]
+    mentions.write(sure)
+    written = (repository / "vault/plan/plan.md").read_text().split("\n")
+    assert written[0] == (
+        "See [[fidelity]], section [[fidelity#18. Sugar on the legs|18]], and [[fidelity]] "
+        "([[Q021 body constants|Q021]]; [[Q021 body constants|Q021]])."
+    )
+    assert written[1] == (
+        "By [[Mendes 2013|Mendes et al. 2013]] and [[Mendes 2013]], [[LgLG3]] and [[LgLG3]] fire "
+        "([[limitations]], [[limitations#^G7|G7]] and [[limitations#^G8|G8]])."
+    )
+    assert written[2] == "| A table | names [[fidelity]] and limitation [[limitations#^G8\\|G8]] |"
+    assert written[3] == "The stance duration is long, as plan.md says of H1 and of G7."
+    assert written[5:9] == text.split("\n")[5:9], "a heading and a fence are left as they are"
+    assert written[9] == text.split("\n")[9]
+    day = (repository / "vault/worklog/2026-11-14 a day.md").read_text()
+    assert day == (
+        "On the day, [[fidelity|fidelity.md]] and [[Q021 body constants|Q021]] and [[LgLG3]].\n"
+    )
+    assert (repository / "vault/question/Q021 body constants.md").read_text().count("[[") == 0
+    limits = (repository / "vault/record/limitations.md").read_text()
+    assert limits.startswith("- **G7. The gait.** As in [[limitations#^G8|G8]]. ^G7")
+    for path, new in build.render(notes.read(repository / "vault")).items():
+        path.write_text(new)
+    assert problems(repository) == []
+    assert not [m for m in mentions.find(notes.read(repository / "vault")).mentions if m.sure]
+
+
+def test_what_is_cited_or_named_and_has_no_note_is_counted(tmp_path: Path) -> None:
+    text = "By Thoma et al. 2016 and Thoma et al. 2016 (`saturation.md`), `DNa02` and `f64`.\n"
+    repository = mention_vault(tmp_path, text)
+    found = mentions.find(notes.read(repository / "vault"))
+    assert found.cited == {"Thoma 2016": 2}
+    assert found.files == {"saturation.md": 1}
+    assert found.tokens == {"DNa02": 1, "f64": 1}

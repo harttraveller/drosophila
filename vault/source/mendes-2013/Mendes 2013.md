@@ -266,7 +266,7 @@ Flies walking freely on glass, filmed from below at 250 frames a second with an 
 
 What the article reports of other sources, to be read there and not cited from here.
 
-- Strauss and Heisenberg 1990: that *Drosophila* mainly use the tripod gait; the definitions of period, step length, lag and phase the article takes over. Could not be had ([[Strauss 1990]]).
+- [[Strauss 1990|Strauss and Heisenberg 1990]]: that *Drosophila* mainly use the tripod gait; the definitions of period, step length, lag and phase the article takes over. Could not be had ([[Strauss 1990]]).
 - Wosnitza et al. 2012, *J Exp Biol*, "Inter-leg coordination in the control of walking speed in Drosophila": speeds given in body lengths; the wave gait at slow speeds; recovery of a partial tripod after one hind leg is cut off.
 - Graham 1972: the tripod as "Gait I" and the tetrapod as "Gait II" in the stick insect, by the lag against the period.
 - Robie et al. 2010: walking speeds the article calls similar to its own.
@@ -274,7 +274,7 @@ What the article reports of other sources, to be read there and not cited from h
 
 ## Files
 
-Fetched: 2026-11-17, in place of Strauss 1990, which could not be had (see [[Strauss 1990]]).
+Fetched: 2026-11-17, in place of [[Strauss 1990]], which could not be had (see [[Strauss 1990]]).
 
 ### Paper
 

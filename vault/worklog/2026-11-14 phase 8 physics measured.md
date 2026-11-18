@@ -5,8 +5,8 @@
 - `scripts/spike-articulated/`: one test fly (`spec.json`, `PROTOCOL.md`) built on three engines, each writing `results/<engine>.json`.
   - `own/`: a solver of our own in plain Rust, written in this session.
   - `rapier/` and `mujoco/`: each built and run by a sub-agent from the same two files, told to work only in its folder.
-- `meta/agent/docs/body-physics.md`: the results, what each choice means, a recommendation, and what was not measured.
-- `plan.md` (phase 7 put off; phase 8's order and its step 1), `benchmarks.md`.
+- [[body physics|meta/agent/docs/body-physics.md]]: the results, what each choice means, a recommendation, and what was not measured.
+- [[plan|plan.md]] (phase 7 put off; phase 8's order and its step 1), [[benchmarks|benchmarks.md]].
 
 ## Checked
 
@@ -27,4 +27,4 @@ I told both sub-agents that the gait would give about 9 mm/s with no slip. That 
 
 ## Note of 2026-11-15: Rapier in double precision
 
-The user asked for Rapier's double-precision build to be measured, since the page said it had not been. Done: `rapier3d-f64` behind a feature of the same crate (`--no-default-features --features f64`), the whole protocol, and the single-precision run again on the quiet machine for a fair pair. Double precision is 5 to 6% slower and walks the same; it comes fully to rest; it does not help at 1 ms. `body-physics.md` has it as a fourth column, and `benchmarks.md` a row. Our own solver was timed again as well (3.9 to 4.0 microseconds a step). "Single precision" is about digits; neither build is a 32-bit program.
+The user asked for Rapier's double-precision build to be measured, since the page said it had not been. Done: `rapier3d-f64` behind a feature of the same crate (`--no-default-features --features f64`), the whole protocol, and the single-precision run again on the quiet machine for a fair pair. Double precision is 5 to 6% slower and walks the same; it comes fully to rest; it does not help at 1 ms. [[body physics|body-physics.md]] has it as a fourth column, and [[benchmarks|benchmarks.md]] a row. Our own solver was timed again as well (3.9 to 4.0 microseconds a step). "Single precision" is about digits; neither build is a 32-bit program.

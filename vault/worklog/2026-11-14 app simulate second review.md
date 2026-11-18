@@ -3,8 +3,8 @@
 ## Done
 
 1. **Dragging the timeline selected text all over the page.** The app's window is WebKit, which needs its own word for "select nothing"; the browser used for the drive did not. Fixed in the stylesheet and at the timeline.
-2. **A simulation with no scenario**, which is what the app now opens with: one fly in an empty arena, nothing supplied, nothing planned (`OPEN` in `tauri/backend/src/session.rs`). The walking drive is not held: it is an experimenter's input, off by default by the project's rule, and the description says how to hold it. So the fly stands still until something moves it, and its brain is all but silent: with nothing in the world the whole-brain readout showed 0.0 thousand spikes per second (the model has nothing firing at rest; Q016).
-3. **How long it runs** is set in the panel, in seconds or with no end; **recording** is a switch; a recorded run with no end is asked about first; with recording off the timeline is greyed. What "recording" is here, and what is always kept, is in `app-design.md`, section 6.
+2. **A simulation with no scenario**, which is what the app now opens with: one fly in an empty arena, nothing supplied, nothing planned (`OPEN` in `tauri/backend/src/session.rs`). The walking drive is not held: it is an experimenter's input, off by default by the project's rule, and the description says how to hold it. So the fly stands still until something moves it, and its brain is all but silent: with nothing in the world the whole-brain readout showed 0.0 thousand spikes per second (the model has nothing firing at rest; [[Q016 resting state|Q016]]).
+3. **How long it runs** is set in the panel, in seconds or with no end; **recording** is a switch; a recorded run with no end is asked about first; with recording off the timeline is greyed. What "recording" is here, and what is always kept, is in [[app design|app-design.md]], section 6.
 4. **The camera**: Follow, Free and Top; Alt-drag turns, about the point under the pointer when free. **Flies and Objects** are two panels; clicking a fly follows it. **"Fly" is a place tool** that says several flies are not supported yet.
 5. **The Brain view as a place to work, and a debugger for the brain**, are in the backlog as the user described them.
 
@@ -18,11 +18,11 @@ The backend's test, on the real brain: recording off keeps nothing and on again 
 
 ## Decisions
 
-In `app-design.md`, section 6. Two the user may want otherwise:
+In [[app design|app-design.md]], section 6. Two the user may want otherwise:
 
 - With no scenario the run is set to a minute, not to no end, so that the first Run does not meet the warning.
 - "Save session" stays when recording is off, since what it saves is not what recording keeps.
 
 ## Not done
 
-Several flies; running on from an earlier tick; the Brain view (`backlog.md`).
+Several flies; running on from an earlier tick; the Brain view ([[backlog|backlog.md]]).

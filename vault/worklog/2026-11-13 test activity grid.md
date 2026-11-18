@@ -4,7 +4,7 @@ Date: 2026-11-13
 
 A grid of about 42 by 18 dots in the live display of `drosophila test`, each dot a group of nearby neurons, lit by activity. Agreed before building: bin neurons by where their cell bodies really are, and shade by firing rate instead of on or off.
 
-Directive checked: `meta/agent/directives/python-development.md`.
+Directive checked: [[python development|meta/agent/directives/python-development.md]].
 
 ## What was done
 

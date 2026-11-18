@@ -2,9 +2,9 @@ Date: 2026-11-13
 
 ## Request
 
-"Can you do phase 3 and 4 now then? ... see if you can keep going until phase 4 is complete." This entry covers phase 4 of `meta/agent/docs/plan.md`. The user was away throughout; choices made without them are listed.
+"Can you do phase 3 and 4 now then? ... see if you can keep going until phase 4 is complete." This entry covers phase 4 of [[plan|meta/agent/docs/plan.md]]. The user was away throughout; choices made without them are listed.
 
-Directive checked: `meta/agent/directives/python-development.md`.
+Directive checked: [[python development|meta/agent/directives/python-development.md]].
 
 ## What was done
 
@@ -31,14 +31,14 @@ Tests added: `crates/drosophila-core/tests/harness.rs` (8), unit tests in the ha
 
 ## Results
 
-- The gate is met: all four short pathways beat every control that applies, under both presets (`fidelity.md`, section 13).
-- The atlas, the closed loop and three review questions are answered in `fidelity.md`, sections 14 and 15.
-- One tick through the rig costs 21 microseconds outside the kernel (`benchmarks.md`).
+- The gate is met: all four short pathways beat every control that applies, under both presets ([[fidelity|fidelity.md]], section [[fidelity#13. Phase 4: the literature harness against controls|13]]).
+- The atlas, the closed loop and three review questions are answered in [[fidelity|fidelity.md]], sections [[fidelity#14. Phase 4: the input-output atlas|14]] and 15.
+- One tick through the rig costs 21 microseconds outside the kernel ([[benchmarks|benchmarks.md]]).
 - `uv run check` passes all eight steps: 121 Rust tests and 360 Python tests, before the documents of this entry were written.
 
 ## Choices made without the user
 
-- **Senses address neurons by selector with an enforced count**, as well as by unit. The unit table only has sensory, motor, descending and ascending neurons, and the literature injects vision at cells that are none of those (LC4, LPLC2, HS, T4, T5).
+- **Senses address neurons by selector with an enforced count**, as well as by unit. The unit table only has sensory, motor, descending and ascending neurons, and the literature injects vision at cells that are none of those ([[LC4]], [[LPLC2]], HS, T4, T5).
 - **A sense entry is a gain with rectification, an offset and a limit**, not a bare gain. The prototype's encoders need those three to be expressed as data.
 - **The "crossed sides" control does not apply to sugar**, whose channel has no side. The plan's gate is read as: beat every control that applies.
 - **The real package's `Fly` keeps Python encoders and decoders.** It does not run the data harness. This was the fastest way to have the prototype's API on the kernel with all its checks passing; it leaves two paths (backlog).

@@ -1,4 +1,4 @@
-Asked by the user after reading `meta/agent/docs/dsl-proposal.md`: name it NQL or DQL, whichever is free, and put the code blocks in one case form (snake case and Pascal case, as in Python).
+Asked by the user after reading [[dsl proposal|meta/agent/docs/dsl-proposal.md]]: name it NQL or DQL, whichever is free, and put the code blocks in one case form (snake case and Pascal case, as in Python).
 
 - **Name: DQL, the Drosophila Query Language.** Both sets of letters are in use elsewhere (web search, same day). NQL clashes on the full name "Neural Query Language"; DQL only on the letters. The reasoning is in section 11 of the proposal.
 - **Case**, stated in section 3: snake case for keywords, functions and every declared name; Pascal case for constructors (decoders, the forms of a thing); dataset spellings and unit symbols unchanged.

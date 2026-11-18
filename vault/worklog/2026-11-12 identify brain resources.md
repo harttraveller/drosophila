@@ -1,6 +1,6 @@
 Requested by the developer while adding the `drosophila download` CLI command. Read-only: no repository code changed. No directive existed for this task.
 
-Inputs read: `meta/agent/docs/research-and-design.md`, `meta/resource/Download - MaleCNS connectome.html`, `drosophila/util/web.py`, `drosophila/cli.py`, `drosophila/const.py`.
+Inputs read: [[research and design|meta/agent/docs/research-and-design.md]], `meta/resource/Download - MaleCNS connectome.html`, `drosophila/util/web.py`, `drosophila/cli.py`, `drosophila/const.py`.
 
 Checked live (HEAD requests, the public bucket listing, and the first 64 KB of each file; nothing was downloaded in full):
 

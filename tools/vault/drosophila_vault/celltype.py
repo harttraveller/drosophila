@@ -118,3 +118,8 @@ def write(folder: Path, name: str, lines: list[str]) -> Path:
         new = "\n".join([*rows[: span[0]], text, "", *rows[span[1] :]])
     path.write_text(new.rstrip("\n") + "\n", encoding="utf-8")
     return path
+
+
+def type_names(sources: Path) -> set[str]:
+    """Every type the dataset's annotation table names."""
+    return {name for name in read(sources / ANNOTATIONS, ["type"])["type"] if isinstance(name, str)}

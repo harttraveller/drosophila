@@ -4,11 +4,11 @@ Date: 2026-11-13
 
 "Can you do that and then move on and complete everything else in phase 2?" Where "that" was the file half of rule 16: keep the connections of modulatory neurons in the graph file as a second edge set, specification first, then builder, then the verifier from the specification alone.
 
-Directive checked: `meta/agent/directives/python-development.md`, applied to all Python written here.
+Directive checked: [[python development|meta/agent/directives/python-development.md]], applied to all Python written here.
 
 ## Part 1: graph file version 2
 
-- **Specification** (`graph-file-format.md`) rewritten for version 2, with a section listing every change from version 1.
+- **Specification** ([[graph file format|graph-file-format.md]]) rewritten for version 2, with a section listing every change from version 1.
   - Header: the number of modulatory edges `M` at offset 40.
   - Three sections after `counts`: `mod_row_ptr`, `mod_targets`, `mod_counts` (unsigned). Always present; empty when no neuron is modulatory.
   - A policy gives each transmitter, and each `by_type` entry, one of four effects: `1`, `-1`, `"modulatory"` or `0`.
@@ -48,7 +48,7 @@ Outside the kernel:
 - **Against Brian2**: the oracle, the dense 64-bit kernel and the lazy 64-bit kernel give Brian2's spikes at Brian2's steps on all eleven golden files, and voltages within 1e-9 mV. Both 32-bit kernels give the same number of spikes per neuron; one spike of 3,368 on the 900-neuron piece of MaleCNS lands one step away.
 - **Dense 64-bit against the oracle**: bit-identical state on the golden files and on 60 random networks.
 - **Determinism**: same state hash at 1, 2 and 12 threads, with any companions, any split into calls, and after checkpoint, perturb, restore, replay. Debug and release builds give the same pinned hash.
-- **Speed** (`benchmarks.md`): on MaleCNS under the published signs, 0.37, 0.28 and 0.30 times real time for the sugar, hub and visual conditions. Under `cautious`, 11.2, 2.7 and 7.5. Twelve flies: 2.5 fly-seconds per wall second under the published signs, 71 under `cautious`.
+- **Speed** ([[benchmarks|benchmarks.md]]): on MaleCNS under the published signs, 0.37, 0.28 and 0.30 times real time for the sugar, hub and visual conditions. Under `cautious`, 11.2, 2.7 and 7.5. Twelve flies: 2.5 fly-seconds per wall second under the published signs, 71 under `cautious`.
 - **Memory**: 4.6 MiB per fly; the graph is 147 MiB, shared.
 - `uv run check` passes all eight steps: 117 Rust tests and 292 Python tests.
 
@@ -75,12 +75,12 @@ Outside the kernel:
 - Benchmarks on an idle machine. The load average was 6 to 8 throughout.
 - Anything on Linux or Windows, including the pinned state hash.
 - A property-testing library: the "property test" is 60 seeded random networks.
-- The speed ideas in `backlog.md` (packed edges, threaded delivery, a thread pool, a vectorised dense step).
+- The speed ideas in [[backlog|backlog.md]] (packed edges, threaded delivery, a thread pool, a vectorised dense step).
 - `drosophila data delete` still leaves graph and run files.
 
 ## Also changed
 
 - `AGENTS.md`: two lines under Checks, for `generate-golden --check` and `bench_kernel`.
-- `sign-policy-explained.md`: updated for the fourth effect and the built gain.
-- `plan.md`: phase 2 marked done with what was built and the findings; the summary's speed paragraph replaced with the measured figures.
-- `backlog.md`: kernel speed, and removing built files with the data.
+- [[sign policy explained|sign-policy-explained.md]]: updated for the fourth effect and the built gain.
+- [[plan|plan.md]]: phase 2 marked done with what was built and the findings; the summary's speed paragraph replaced with the measured figures.
+- [[backlog|backlog.md]]: kernel speed, and removing built files with the data.

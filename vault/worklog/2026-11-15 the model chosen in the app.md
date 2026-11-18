@@ -1,4 +1,4 @@
-2026-11-15. The user, leaving for the store: "add model configuration to the app (settled, shui, strandbeest, etc)", once what was in hand was done (the tick's comparison: `fidelity.md`, section 22; Q030).
+2026-11-15. The user, leaving for the store: "add model configuration to the app (settled, shui, strandbeest, etc)", once what was in hand was done (the tick's comparison: [[fidelity|fidelity.md]], section [[fidelity#22. The tick: the five experiments at 20 ms and at 1 ms|22]]; [[Q030 the tick|Q030]]).
 
 ## Done
 

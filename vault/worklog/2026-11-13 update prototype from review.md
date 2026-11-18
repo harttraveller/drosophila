@@ -1,4 +1,4 @@
-Requested by the developer after `meta/agent/docs/reference-review.md`. No directive existed for this task. Still a prototype: no kernel, nothing simulates.
+Requested by the developer after [[reference review|meta/agent/docs/reference-review.md]]. No directive existed for this task. Still a prototype: no kernel, nothing simulates.
 
 Changed `drosophila/prototype/core.py` and `registration.py` (both rewritten; `__init__.py` docstring updated).
 
@@ -8,7 +8,7 @@ Corrections (review section 3):
 - `Brain` inputs are owned by a source and combine (currents add, forced rates take the maximum), so channels sharing a population no longer overwrite each other.
 - `drive` is defined as steady-state millivolts (nothing fires at 7 mV or below); `fire` as the population's own rate. `silence` is outgoing-only as in Shiu; `mute` stops spikes.
 - `Model` is split into graph policy, sign table (with 0), excitatory and inhibitory gain, per-class gain, refractory rules, and declared `Addition`s. `Model.strandbeest()` declares its five deviations. `adaptation` was removed.
-- `walk` reads forward from DNg100 and DNg97 (DNp09 at a fifth) and turn from DNa02 and DNa01, with a baseline and an evidence gate; leg motor pools are display only. `escape` is a spike-count event with a refractory period and a veto.
+- `walk` reads forward from [[DNg100]] and [[DNg97]] ([[DNp09]] at a fifth) and turn from [[DNa02]] and [[DNa01]], with a baseline and an evidence gate; leg motor pools are display only. `escape` is a spike-count event with a refractory period and a veto.
 - Looming size is gated by growth. Tilt is marked proposed, with the grooming warning.
 
 Additions (review sections 4 and 6):
@@ -30,7 +30,7 @@ Not done, by choice (each is in the review):
 - Several flies on one graph; running part of the nervous system.
 - An internal-state API beyond the `Brain.scale` hook.
 - Selectors for FlyWire.
-- `research-and-design.md` was not edited; the review lists its corrections.
+- [[research and design|research-and-design.md]] was not edited; the review lists its corrections.
 
 `core.py` is now about 1,390 lines after formatting and is a candidate for splitting.
 

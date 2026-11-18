@@ -1,8 +1,8 @@
-2026-11-15. A follow-up to `body-physics.md`, asked for by the user: MuJoCo is to be avoided (it would bring C++ into the project), Rapier measured far too slow, so the remaining path is an engine of our own. Before taking it: what would we be giving up, what would we have to find out again, and might an engine that is fast now grow slow as it grows?
+2026-11-15. A follow-up to [[body physics|body-physics.md]], asked for by the user: MuJoCo is to be avoided (it would bring C++ into the project), Rapier measured far too slow, so the remaining path is an engine of our own. Before taking it: what would we be giving up, what would we have to find out again, and might an engine that is fast now grow slow as it grows?
 
 The sources of MuJoCo and of Rapier were read for this (`.local/reference/mujoco`, `.local/reference/rapier`), as were the two published fly bodies. Section 9 has the recommendation.
 
-**Decided by the user on 2026-11-15: an engine of our own.** Its scope is in `plan.md`, phase 8. Its first version is in the core (`crates/drosophila-core/src/physics`), checked against MuJoCo by `tools/bodyref`. The text below is as it was written before the decision.
+**Decided by the user on 2026-11-15: an engine of our own.** Its scope is in [[plan|plan.md]], phase 8. Its first version is in the core (`crates/drosophila-core/src/physics`), checked against MuJoCo by `tools/bodyref`. The text below is as it was written before the decision.
 
 ## Contents
 
@@ -46,7 +46,7 @@ From the two published bodies, read as data: flybody (Vaxenburg et al.; 67 bodie
 
 Three things in those bodies say how hard the real problem is:
 
-- **The lightest parts are very light.** A tarsal segment is 0.00005 mg against a thorax of 0.34 mg: 6,900 to 1. MuJoCo's own guide says ratios over 1,000 to 1 across a joint or a contact degrade its solver. The test fly of `body-physics.md` was 225 to 1, so that measurement was kinder than a real leg.
+- **The lightest parts are very light.** A tarsal segment is 0.00005 mg against a thorax of 0.34 mg: 6,900 to 1. MuJoCo's own guide says ratios over 1,000 to 1 across a joint or a contact degrade its solver. The test fly of [[body physics|body-physics.md]] was 225 to 1, so that measurement was kinder than a real leg.
 - **Both bodies stay stable by adding inertia that is not there.** flybody adds to every hinge an inertia about ten times that of the whole leg and a hundred thousand times that of a tarsal segment. NeuroMechFly raises the mass of 29 of its 30 tarsal segments to a floor, up to fifteen times what they weigh.
 - **Their own notes say what was hard:** leg tips going through the floor, the time step (at 1 ms "much less stable"), adhesion (flygym's flybody tutorial switches it off because "somehow it leads to the fly rearing"), and a comment that how a fly lifts a foot that sticks "is not well understood".
 
@@ -111,7 +111,7 @@ New tests on `scripts/spike-articulated/own`, all measured. Commands are in the 
 
 The error halves when the step halves, which is what this integrator should do and what a wrong term in the dynamics would not do. It also shows the integrator is of first order: limbs swinging freely at 80 rad/s are followed poorly at 0.1 ms. A fly's joints are damped and held, so this is the worst case, but it is a reason to consider a better integrator later.
 
-**The walk settles as the step shrinks**, once the ground's stiffness is a fixed number and not set from the step: 12.226, 12.246, 12.249, 12.253 mm/s at 0.2, 0.1, 0.05 and 0.025 ms. The change with the step reported in `body-physics.md` was the stiffness changing, not the integration.
+**The walk settles as the step shrinks**, once the ground's stiffness is a fixed number and not set from the step: 12.226, 12.246, 12.249, 12.253 mm/s at 0.2, 0.1, 0.05 and 0.025 ms. The change with the step reported in [[body physics|body-physics.md]] was the stiffness changing, not the integration.
 
 **The cost grows in proportion to the joints:** 3.8 microseconds a step at 18 joints, 7.1 at 36, 13.7 at 72, 20.2 at 108, 40.0 at 216.
 
@@ -148,7 +148,7 @@ So the cost does not creep with size. It jumps with stiffness, and it would jump
 | Risk | How likely, how bad | What contains it |
 |---|---|---|
 | A quiet error in the physics: motion that looks right and is not | Likely at some point; bad, because the project's findings rest on the body | A reference: the same body and commands run in MuJoCo from Python, stored as golden files, compared in the core's tests. Conservation and convergence tests like those above, kept. Three engines agreeing within 10% is where this starts |
-| Stiffness forcing the step down as muscles and adhesion arrive | Likely | Take each stiff force at the end of the step; measure the longest clean step after every addition and record it in `benchmarks.md` |
+| Stiffness forcing the step down as muscles and adhesion arrive | Likely | Take each stiff force at the end of the step; measure the longest clean step after every addition and record it in [[benchmarks\|benchmarks.md]] |
 | Scope growing into a general engine | Possible | A written scope (section 9) and a rule: nothing is added that no body in the repository uses |
 | Results differing between machines | Certain unless designed for | Rapier's list (section 5), from the start: the kernel's exact functions extended to sine, cosine and square root; fixed orders; a golden hash checked on a second machine before it is relied on |
 | Maintenance | Certain, modest | The engine is small (the spike is 800 lines; a first real version perhaps 3,000) and has one user |

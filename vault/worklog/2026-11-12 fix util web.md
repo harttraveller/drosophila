@@ -1,4 +1,4 @@
-Follow-up to `2026-11-12-review-util-web.md`. All six findings fixed.
+Follow-up to [[2026-11-12 review util web|2026-11-12-review-util-web.md]]. All six findings fixed.
 
 - `download` / `read` share a `_stream` helper that calls `raise_for_status()` before yielding any bytes.
 - `download` writes to `<target>.part` and `os.replace`s it on success; the partial file is removed on any failure.

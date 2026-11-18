@@ -11,7 +11,7 @@ Features worth doing that nobody has started. Newest at the bottom. Work whose a
 
 ## Kernel speed
 
-From the phase 2 benchmarks (`benchmarks.md`). Under the published signs on MaleCNS the lazy kernel runs at 0.28 to 0.37 times real time, and the time goes to delivering 440 to 570 million edges per simulated second at about 6 ns each.
+From the phase 2 benchmarks ([[benchmarks]]). Under the published signs on MaleCNS the lazy kernel runs at 0.28 to 0.37 times real time, and the time goes to delivering 440 to 570 million edges per simulated second at about 6 ns each.
 
 - **Pack an edge into one 32-bit word** (18 bits of target, 14 of signed count) in memory. Halves the two streams read per spike. Needs a fallback for a graph with more than 262,144 neurons or a count above 8,191; MaleCNS fits (166,700 and 2,591).
 - **Deliver on several threads**. Contacts are summed as integers, so the result cannot depend on the split. Only worth it for one fly; a population already uses every core.
@@ -23,13 +23,13 @@ From the phase 2 benchmarks (`benchmarks.md`). Under the published signs on Male
 
 Asked about 2026-11-13. Not started, and not worth starting before phase 3 says how active the model is.
 
-What the reference projects found (`plan-research/R1-kernel.md`, sections 2 to 4; their own figures):
+What the reference projects found ([[R1 kernel]], sections [[R1 kernel#2. Step algorithm|2]] to [[R1 kernel#4. Determinism|4]]; their own figures):
 
 - **A GPU pays a fixed cost per step.** The Metal kernel in `drosophila-brain-mlx` reaches 0.86 times real time on MaleCNS with almost no activity, because one dispatch takes 0.117 ms and a step is 0.1 ms. It gets under that only by running 32 steps per dispatch, which means input cannot change inside those 32 steps.
 - **Batching many flies scales poorly** when delivery is a sparse gather: 1.3 times the throughput at 32 flies on an RTX 4090 (`fly-craftax`). `flyverse-core` reports 11.7 fly-seconds per second at 64 flies on a datacentre GPU, at a 0.5 ms step.
 - **Exact results are possible** if contacts are summed as integers, as ours are: two projects get the same bits on CPU and GPU that way.
 
-Against our CPU figures (`benchmarks.md`): 12 flies give 71 fly-seconds per second when activity is sparse and 2.5 when the brain is saturated. So a GPU could only help in the saturated case, where the work is dense, and would be slower in the sparse one.
+Against our CPU figures ([[benchmarks]]): 12 flies give 71 fly-seconds per second when activity is sparse and 2.5 when the brain is saturated. So a GPU could only help in the saturated case, where the work is dense, and would be slower in the sparse one.
 
 If it is built:
 
@@ -61,7 +61,7 @@ Refused today by `KernelBrain` with a clear error, and by the presets for lack o
 
 - a threshold per cell type (one reference project raises the Kenyon cells');
 - separate gains for excitation and inhibition, and a gain per class of source neuron;
-- anything that stops a loop of mutually exciting neurons: adaptation, synaptic depression (`fidelity.md`, section 7).
+- anything that stops a loop of mutually exciting neurons: adaptation, synaptic depression ([[fidelity]], section [[fidelity#7. Activity that outlasts its input|7]]).
 
 ## A graph file for an edited graph
 
@@ -69,16 +69,16 @@ Refused today by `KernelBrain` with a clear error, and by the presets for lack o
 
 ## Harness: what the first look at the actions showed
 
-From `findings.md`, 2026-11-14. Each is a flaw in the literature harness or its decoders, not in the brain.
+From [[findings]], 2026-11-14. Each is a flaw in the literature harness or its decoders, not in the brain.
 
-- **Leg contact is encoded as a steady rate.** Six legs on the ground give half a million spikes per second. What the encoding should be waits on Q002.
-- **The walking drive is a switch, not a dial.** A tenth of it gives a third of top speed, because a neuron held by a steady current cannot fire slowly (`fidelity.md`, section 16). A current with some randomness in it would allow low rates; the kernel has none.
-- **Neurons under one current fire in step** (`deviations.md`, section 2). A spread in each neuron's current, drawn from the fly's seed, would remove that and give such results an error bar. Whether it matters is Q015.
-- **The forward entry cannot be completed until Foxglove is found** (Q001): the neuron that stops forward walking during feeding is not identified in MaleCNS, so its effect can be seen only through the walking neurons.
-- **The walking drive treats the two walking types alike.** In the fly DNg100 (BDN2) is the stronger and the one that matters in spontaneous walking (same article). Consider driving it alone or more strongly, after Q011.
-- **The decoder for turns in flight may have the wrong sign.** It adds DNa15 and DNb01 of a side; DNb01 is inhibitory (Ros et al. 2024). Fix or split the decoder once Q013 says which neurons make which turn.
-- **Take-off has a direction the harness discards.** Two take-off neurons promote opposite directions (Dombrovski et al. 2023). Read them separately, after Q008.
-- **No flight state.** In the fly the landing neurons answer vision only in flight (Ache et al. 2019). The harness lets them fire in a standing fly. `wing_state` is the channel a body would report it on; nothing is connected to it. See Q009.
+- **Leg contact is encoded as a steady rate.** Six legs on the ground give half a million spikes per second. What the encoding should be waits on [[Q002 leg contact and flight|Q002]].
+- **The walking drive is a switch, not a dial.** A tenth of it gives a third of top speed, because a neuron held by a steady current cannot fire slowly ([[fidelity]], section [[fidelity#16. The walking drive and the fly's actions|16]]). A current with some randomness in it would allow low rates; the kernel has none.
+- **Neurons under one current fire in step** ([[deviations]], section [[deviations#2. A held current|2]]). A spread in each neuron's current, drawn from the fly's seed, would remove that and give such results an error bar. Whether it matters is [[Q015 currents in step|Q015]].
+- **The forward entry cannot be completed until Foxglove is found** ([[Q001 find foxglove|Q001]]): the neuron that stops forward walking during feeding is not identified in MaleCNS, so its effect can be seen only through the walking neurons.
+- **The walking drive treats the two walking types alike.** In the fly [[DNg100]] (BDN2) is the stronger and the one that matters in spontaneous walking (same article). Consider driving it alone or more strongly, after [[Q011 walking pathways coupled|Q011]].
+- **The decoder for turns in flight may have the wrong sign.** It adds DNa15 and DNb01 of a side; DNb01 is inhibitory (Ros et al. 2024). Fix or split the decoder once [[Q013 flight turn neurons|Q013]] says which neurons make which turn.
+- **Take-off has a direction the harness discards.** Two take-off neurons promote opposite directions (Dombrovski et al. 2023). Read them separately, after [[Q008 escape direction|Q008]].
+- **No flight state.** In the fly the landing neurons answer vision only in flight (Ache et al. 2019). The harness lets them fire in a standing fly. `wing_state` is the channel a body would report it on; nothing is connected to it. See [[Q009 image motion response|Q009]].
 - **Channels with nothing connected**: flight power, pitch and roll, wing extension, sine song, sidestepping, the aggression channels, head and antenna movement, and grooming of abdomen and wings. Candidates for some are in the MaleCNS authors' table of descending neurons.
 - **Actions read but never seen** in any stimulus tried: front leg rubbing, abdomen bending, ingestion.
 - **`Fly` in Python lacks all of the above additions** until "One path" is done.
@@ -88,7 +88,7 @@ From `findings.md`, 2026-11-14. Each is a flaw in the literature harness or its 
 
 Asked for 2026-11-14. An interface in the Rust crate, bound in Python, for giving a fly positive or negative reinforcement directly, without going through taste or pain.
 
-- **What it connects to.** The dopamine neurons of the mushroom body, which are in MaleCNS: 316 in the PAM cluster (reward) and 16 in PPL1 (punishment) (`findings.md`, entry 15). In the fly, activating dopamine neurons directly is enough to write a memory (Claridge-Chang et al. 2009; Aso and Rubin 2016); PAM neurons signal sugar reward (Liu et al. 2012) and PPL1 neurons punishment (Claridge-Chang et al. 2009). Full citations are in `references.md`.
+- **What it connects to.** The dopamine neurons of the mushroom body, which are in MaleCNS: 316 in the PAM cluster (reward) and 16 in PPL1 (punishment) ([[findings]], entry [[findings#15. The fly's reward system is in the graph and does nothing|15]]). In the fly, activating dopamine neurons directly is enough to write a memory (Claridge-Chang et al. 2009; Aso and Rubin 2016); PAM neurons signal sugar reward (Liu et al. 2012) and PPL1 neurons punishment (Claridge-Chang et al. 2009). Full citations are in [[references]].
 - **Shape.** Two sensor channels, `reward` and `punishment`, added to the end of the channel list, and two sense entries in the literature harness, as the walking drive was done. A call such as `fly.reward(0.5)` is then a convenience over setting a channel. Being harness data, which neurons count as "reward" stays open to experiment and to the search.
 - **Decided 2026-11-14: wait.** It is built with the first learning rule, in plan phase 9, where it is now listed.
 - **It does nothing until something can learn.** No connection in the model changes, so today the input would only make those neurons fire: fast excitation under `shiu`, nothing downstream under `settled`. It needs the learning rule of plan phase 9 (dopamine weakening the connections from active Kenyon cells to output neurons, through the per-fly weight overlay).
@@ -99,11 +99,11 @@ Asked for 2026-11-14. An interface in the Rust crate, bound in Python, for givin
 
 Deferred 2026-11-14, with the user. The world of plan phase 5 is plain shapes in Rust: a fly cannot walk through an obstacle, and nothing is pushed.
 
-**Since 2026-11-15 this has a home.** The physics for the articulated body is an engine of our own (`plan.md`, phase 8), and the user wants the world's things to obey it too in time: a looming sphere that is dropped and falls under gravity with a mass, and meets what it lands on, in place of one that travels a set line. A thing is then a body of that engine with no joint, and what is missing is contact between bodies (sphere on sphere, sphere and capsule on box and cylinder; `parry` is the mature crate for exact contact between shapes if ours are not enough: `body-engine-review.md`, section 5). What follows was written before that decision.
+**Since 2026-11-15 this has a home.** The physics for the articulated body is an engine of our own ([[plan]], phase 8), and the user wants the world's things to obey it too in time: a looming sphere that is dropped and falls under gravity with a mass, and meets what it lands on, in place of one that travels a set line. A thing is then a body of that engine with no joint, and what is missing is contact between bodies (sphere on sphere, sphere and capsule on box and cylinder; `parry` is the mature crate for exact contact between shapes if ours are not enough: [[body engine review]], section [[body engine review#5. Why Rapier is slow, and what is in it|5]]). What follows was written before that decision.
 
 - A fly weighs a milligram and moves at centimetres a second. It has too little momentum to move anything a scenario would hold, so a physics library would buy nothing for the fly.
 - It becomes important when the simulation is extended to a robot, which can push things, and for the articulated body of phase 8.
-- Phase 0 measured Rapier 0.36.1 for this (`plan.md`, phase 0): exact replay is possible with conditions, and a kinematic body pushes with unlimited strength, so how a small body pushes needs a rule of its own.
+- Phase 0 measured Rapier 0.36.1 for this ([[plan]], phase 0): exact replay is possible with conditions, and a kinematic body pushes with unlimited strength, so how a small body pushes needs a rule of its own.
 - This is about momentum and collisions only. Light, sight and ray casting are part of the world now.
 
 ## The world: what the first version leaves out
@@ -111,32 +111,32 @@ Deferred 2026-11-14, with the user. The world of plan phase 5 is plain shapes in
 From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; they are work.
 
 - **A random harness as a comparison.** The plan names it. The scenario runner uses a rewired graph in its place.
-- **A persistent thread pool for several flies in one world.** A thread is started per fly per tick (`benchmarks.md`, phase 5).
+- **A persistent thread pool for several flies in one world.** A thread is started per fly per tick ([[benchmarks]], phase 5).
 - **Python bindings for the body, the world, scenarios and the runner**, and a command for the runner. Deferred with the user on 2026-11-14.
 - **The supplied behaviours cannot be switched on from a scenario file.** They can from code (`Parts`). Add it only if a demonstration needs it.
 - **Wind as a plume**: an odour thins with distance only, and wind does not carry it.
 - **Taste between flies**: a fly that touches another tastes nothing. The channel has a `pheromone` element.
 - **The floor is flat and the arena round.** Walls to walk on, ceilings and uneven ground are later (plan phase 12).
 - **A thing that runs into a fly pushes it along** for as long as it keeps coming, since nothing has momentum (see "Dynamics of pushed objects").
-- **Food does not restore energy.** The crop fills and the energy account does not draw on it (Q021 for the numbers).
+- **Food does not restore energy.** The crop fills and the energy account does not draw on it ([[Q021 body constants|Q021]] for the numbers).
 - **The head does not move.** The eyes are fixed to the body; the `head` channel is carried out as a posture and does not turn the gaze.
 - **A run through the app's command path against the same run headless**: a test the plan asks for, which waits for the app (phase 6).
 
 ## Pheromone taste on the legs needs more than one element
 
-The channel `taste_leg` has one `pheromone` element per leg. The cells are of several kinds with different effects (Tastekin et al. 2026, text read): the ppk23 cells (`LgLG1a`, `LgLG1b`, and `LgLG5` to `LgLG8` in the male's front legs), the Ir52a and Ir52b cells that promote courtship (`LgLG2`), and the Gr32a cells that inhibit it (`LgAG1`, which the harness already drives as bitter). Split the element when another fly's body is given a taste (see "The world: what the first version leaves out"), and add the entries then.
+The channel `taste_leg` has one `pheromone` element per leg. The cells are of several kinds with different effects (Tastekin et al. 2026, text read): the ppk23 cells ([[LgLG1a]], [[LgLG1b]], and [[LgLG5]] to [[LgLG8]] in the male's front legs), the Ir52a and Ir52b cells that promote courtship ([[LgLG2]]), and the Gr32a cells that inhibit it ([[LgAG1]], which the harness already drives as bitter). Split the element when another fly's body is given a taste (see "The world: what the first version leaves out"), and add the entries then.
 
 ## Resolving the open questions: a literature campaign first
 
 Decided with the user on 2026-11-14. The tickets in `vault/question/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
 
-1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. Among them, asked for by the user on 2026-11-15: the measured delays from sense to muscle, path by path, which are what should stand where the tick stands (Q030). It produces a list with what each is wanted for. It does not download them.
+1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. Among them, asked for by the user on 2026-11-15: the measured delays from sense to muscle, path by path, which are what should stand where the tick stands ([[Q030 the tick|Q030]]). It produces a list with what each is wanted for. It does not download them.
 2. **The user downloads them** into `meta/research/`.
 3. **The PDFs are converted to Markdown** with a tool such as docling with the granite model, so that fewer errors come in at transcription than with plain text extraction. (`pypdf` is in the dev dependencies and was used for the first four articles; its text loses equations and figure content.)
 4. **A detailed literature review**, recorded as the research directive says.
 5. **Then the tickets**: hypotheses drawn from the review, each tested on the simulation and kept or dropped.
 
-**Begun 2026-11-16**, at the user's word, ahead of step 3 of plan phase 8 (which needs Q028, itself a literature question). Changes to the steps above, from the user:
+**Begun 2026-11-16**, at the user's word, ahead of step 3 of plan phase 8 (which needs [[Q028 leg motor neurons|Q028]], itself a literature question). Changes to the steps above, from the user:
 
 - The list of step 1 is `vault/source/index.md`. The agent fills it, by topic, with a link for each source and what it is wanted for.
 - It is to hold datasets and code as well as articles: repositories, Zenodo records and the like. The user fetches whatever is asked for ("the more the better").
@@ -152,21 +152,21 @@ What must exist before step 5 is worth doing: a simulation general enough that t
 
 ## The gait stand-in after its sources were read
 
-On 2026-11-17 the two articles behind the stand-in's stepping law were read (`vault/decision/D001 the stepping law of the gait stand-in.md`; `limitations.md`, G8). The code was left as it is, and it now disagrees with its sources in three places. Each is a change to a stand-in, the same for every fly, and none was made because which way to go is a choice:
+On 2026-11-17 the two articles behind the stand-in's stepping law were read ([[D001 the stepping law of the gait stand-in]]; [[limitations]], [[limitations#^G8|G8]]). The code was left as it is, and it now disagrees with its sources in three places. Each is a change to a stand-in, the same for every fly, and none was made because which way to go is a choice:
 
-- **Swing.** `swing: 0.03` in `crates/drosophila-core/src/sim/body.rs` is in neither article. Mendes 2013 fits 36 ms less 0.13 ms for each mm/s; DeAngelis 2019 gives no number and has swing rising slightly with speed.
-- **Stance.** The law in `Body::stance` is DeAngelis 2019's, from females at 34 °C with stance decided by a leg's speed. Mendes 2013's law, from feet seen on glass at room temperature, meets it at about 7 mm/s and is longer above that (46 ms against 29 ms at 30 mm/s). Taking stance and swing from one study would at least make the period a sum of two things measured alike.
+- **Swing.** `swing: 0.03` in `crates/drosophila-core/src/sim/body.rs` is in neither article. [[Mendes 2013]] fits 36 ms less 0.13 ms for each mm/s; [[DeAngelis 2019]] gives no number and has swing rising slightly with speed.
+- **Stance.** The law in `Body::stance` is [[DeAngelis 2019]]'s, from females at 34 °C with stance decided by a leg's speed. [[Mendes 2013]]'s law, from feet seen on glass at room temperature, meets it at about 7 mm/s and is longer above that (46 ms against 29 ms at 30 mm/s). Taking stance and swing from one study would at least make the period a sum of two things measured alike.
 - **Coordination.** `TRIPOD` puts the legs in two exact tripods at every speed. In both articles the legs of one side reach a tripod's timing only in fast walking.
 
-What it needs first: a decision on D001's open claims (all but two were not yet weighed on 2026-11-17; `uv run vault check` gives the present count). What to re-run after any change: `cargo test -p drosophila-core --test body` (the ranges its checks use), the stepping picture of the reduced body, and the scenarios that walk.
+What it needs first: a decision on [[D001 the stepping law of the gait stand-in|D001]]'s open claims (all but two were not yet weighed on 2026-11-17; `uv run vault check` gives the present count). What to re-run after any change: `cargo test -p drosophila-core --test body` (the ranges its checks use), the stepping picture of the reduced body, and the scenarios that walk.
 
 ## A jump commanded during a take-off
 
-From 2026-11-16 (`limitations.md`, F6). The reduced body ignores a jump that the Giant Fiber commands while it is already pushing off for the gentle take-off (`crates/drosophila-core/src/sim/body.rs`). By the abstract of von Reyn et al. 2014, in the fly the Giant Fiber's spike overrides a take-off under way and forces the short one. Before changing anything: read the article (it is on the review's list), and decide with the user whether an override in the body is a stand-in for mechanics or a decision taken for the fly. Then re-run `escape-without-the-giant-fiber.json` and the escape scenario.
+From 2026-11-16 ([[limitations]], [[limitations#^F6|F6]]). The reduced body ignores a jump that the Giant Fiber commands while it is already pushing off for the gentle take-off (`crates/drosophila-core/src/sim/body.rs`). By the abstract of [[von Reyn 2014|von Reyn et al. 2014]], in the fly the Giant Fiber's spike overrides a take-off under way and forces the short one. Before changing anything: read the article (it is on the review's list), and decide with the user whether an override in the body is a stand-in for mechanics or a decision taken for the fly. Then re-run `escape-without-the-giant-fiber.json` and the escape scenario.
 
 ## The bench: what the first version leaves out
 
-From 2026-11-14 (`bench.md`).
+From 2026-11-14 ([[bench]]).
 
 - **Bindings in Python**, and the command under `uv run`. The bench is Rust only.
 - **One home for presets.** `settled` is now stated twice: as a variant in `crates/drosophila-core/presets/` and as a build policy in `python/drosophila/preset.py`. `flybench preset` checks that they agree. The Python one should be made from the Rust one.
@@ -174,7 +174,7 @@ From 2026-11-14 (`bench.md`).
 - **The scenario runner under `flybench`**: `examples/scenarios.rs` does the same job as an experiment with control arms and should become one.
 - **A score across every experiment for a named model**, recorded for `shiu` and `settled`, with the held-out ones kept apart.
 - **Experiments on FlyWire.** Presets and selectors are written for MaleCNS's tables.
-- **A screen over pairs or sets.** A screen changes one candidate at a time. The first sign screen found that no single type restores a path that all of them together do (`fidelity.md`, section 19).
+- **A screen over pairs or sets.** A screen changes one candidate at a time. The first sign screen found that no single type restores a path that all of them together do ([[fidelity]], section [[fidelity#19. The experiment bench: first runs|19]]).
 - **`floor-plain.json` is now redundant**: it is the `plain floor` arm of `numb-legs-on-sugar`. Remove it with the scenario runner.
 
 ## Before a release: the licence of the eye column table
@@ -183,7 +183,7 @@ From 2026-11-14 (`bench.md`).
 
 ## Desktop app: panels the user can rearrange
 
-The first build has fixed panels (`app-design.md`, section 6; decided 2026-11-14, to keep the first build small). Later: drag a panel to another place, hide one, and keep the layout between sessions.
+The first build has fixed panels ([[app design]], section [[app design#6. Decisions|6]]; decided 2026-11-14, to keep the first build small). Later: drag a panel to another place, hide one, and keep the layout between sessions.
 
 ## A firing-rate model on sparse matrices, for many flies at once
 
@@ -197,20 +197,20 @@ Raised by the user on 2026-11-14, as a deferred task. Not started.
 - Its cost does not depend on activity. One step touches all 25 million connections: at a 1 ms step that is 25 billion multiply-adds for each fly-second.
 - So on a CPU it is slower than the spiking kernel when the brain is quiet (the lazy kernel only follows neurons that fired) and about level when it is busy. It is only a gain on a GPU, with many flies in one batch. It is a tool for populations, not for one fly.
 
-**What it is not.** It is not the same model. It loses spike timing, and with it whatever depends on neurons firing together (Q015). It needs a rule for turning input into a rate, which should be derived from the spiking neuron's own response so that the two models are two views of one set of constants.
+**What it is not.** It is not the same model. It loses spike timing, and with it whatever depends on neurons firing together ([[Q015 currents in step|Q015]]). It needs a rule for turning input into a rate, which should be derived from the spiking neuron's own response so that the two models are two views of one set of constants.
 
 **How it would be accepted.** As a second model behind the brain interface (plan rule 14), run through the bench on the same experiment files as the spiking kernel. Where the two agree it can stand in; where they differ is itself a finding. The likely use is the search of plan phase 9 onward: screen hundreds of flies with the rate model, confirm the survivors with the spiking one.
 
-**Before building it:** measure a sparse product of this graph on the GPUs we have, for 1, 32 and 256 flies, against the kernel's figures in `benchmarks.md`. The reference projects' batched spiking kernels scaled poorly (see "A GPU kernel, portable from the start"); a rate model avoids their scatter of spikes, so it may do better, and that is the thing to find out first.
+**Before building it:** measure a sparse product of this graph on the GPUs we have, for 1, 32 and 256 flies, against the kernel's figures in [[benchmarks]]. The reference projects' batched spiking kernels scaled poorly (see "A GPU kernel, portable from the start"); a rate model avoids their scatter of spikes, so it may do better, and that is the thing to find out first.
 
 ## The app: what comes next
 
-From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
+From [[app design]], section [[app design#8. What is built|8]] (2026-11-14). In the order they would be built:
 
 - **Several flies in one simulation, from the app.** The "Fly" place tool answers that it is not supported. It needs the core to add a creature to a running simulation, the snapshot to carry each fly's commands, senses and gauges (it carries the first's), and the panels to follow the fly that is selected. Clicking a fly already follows it in the view.
 - **Simulate, World, what is left**: the camera through the eyes; "save as an experiment" (the scenario as the protocol, what was done by hand as an arm); playing a recorded simulation back in the view; running on from an earlier tick (looking back is built, and does not rewind); the switches as they were at a tick looked back at; a second fly while it runs, which needs the core to add a creature to a running simulation; odour, light and wind tools; taking a watched group away; labels in the view.
 - **A session's parts are not in a scenario file.** "Save as scenario" keeps the world, the flies, the inputs and the tether; a stand-in or supplied behaviour that was switched is not something a scenario file can say.
-- **Snapshots only of what is shown.** Every snapshot carries all 3,064 sensor values (12 kB). `plan.md` asks for heavy data only while its panel is open.
+- **Snapshots only of what is shown.** Every snapshot carries all 3,064 sensor values (12 kB). [[plan]] asks for heavy data only while its panel is open.
 - **A check of a long recording blocks its command** for as long as the run took. It should be a job in the queue.
 - **Simulate, Brain**: the soma cloud needs the soma positions as a small binary from MaleCNS `somaLocation`.
 - **The Brain view as a place to work, not a picture** (the user, 2026-11-14). It should be larger than the mock has it and be where neurons are worked on: search for neurons and populations; statistics of a population; ablate (silence) a selection and run the simulation or the experiment again to see what the behaviour does. The bench already has the selector, silencing and the rest as changes of a variant; the view needs to write them. The user is content for the first version to be a mock.
@@ -230,7 +230,7 @@ From `app-design.md`, section 8 (2026-11-14). In the order they would be built:
 
 ## The physics engine: what is left
 
-From building its first version (2026-11-15; `plan.md`, phase 8). None of it blocks the leg model.
+From building its first version (2026-11-15; [[plan]], phase 8). None of it blocks the leg model.
 
 - **A sliding pad is taken at the start of the step.** It is the one force that is. In the spike it is why the simple fly's walk failed at steps of 0.5 and 1 ms while it stood at rest at both. Not run down. The engine is used at 0.1 to 0.2 ms, where it does not show.
 - **The ground's damping is one number, not scaled by what presses on it.** It is set for a fly's foot. A ball of 5 mg dropped on it rings for a second before it rests. MuJoCo scales its contact by the inertia at the contact; ours should when loose things arrive.
@@ -242,12 +242,12 @@ From building its first version (2026-11-15; `plan.md`, phase 8). None of it blo
 
 ## The jointed body: what is left
 
-From building it (2026-11-15; `plan.md`, phase 8, step 2; `deviations.md`, section 8).
+From building it (2026-11-15; [[plan]], phase 8, step 2; [[deviations]], section [[deviations#8. The jointed body: stand-ins|8]]).
 
-- **A run of the jointed fly against MuJoCo.** The golden files are of the test fly, whose joints are single hinges. The jointed fly has joints of two and three hinges with links of no mass between them (`limitations.md`, H16). The reference tool writes one MuJoCo body for each link and MuJoCo wants a mass on each; it would have to put the hinges of one joint on one body, as the flybody model does.
-- **Muscles that pull across a joint.** Each driven hinge has a pair of groups of its own (`limitations.md`, H5). A muscle of the fly turns some share of each hinge of its joint, and the share differs between the pairs of legs (Q028).
-- **Drawn since 2026-11-15** (`app-design.md`, section 8, "The fly as it is drawn"). What is left of it:
-  - The reduced body's gait is drawn since 2026-11-15 (`limitations.md`, M7), one picture a tick. At a fast walk a step's cycle is three or four ticks, so slowed down the legs jump from pose to pose on Simulate, and on Playback a swing is a pose or two joined by straight lines. Smooth stepping needs the core to give places within a tick (the reduced body steps every millisecond inside one); the page must not work them out. Since the same day a simulation can be opened at a tick of 1 ms, which is the plain way to a smooth picture on Simulate; Playback is at its experiment's tick.
+- **A run of the jointed fly against MuJoCo.** The golden files are of the test fly, whose joints are single hinges. The jointed fly has joints of two and three hinges with links of no mass between them ([[limitations]], [[limitations#^H16|H16]]). The reference tool writes one MuJoCo body for each link and MuJoCo wants a mass on each; it would have to put the hinges of one joint on one body, as the flybody model does.
+- **Muscles that pull across a joint.** Each driven hinge has a pair of groups of its own ([[limitations]], [[limitations#^H5|H5]]). A muscle of the fly turns some share of each hinge of its joint, and the share differs between the pairs of legs ([[Q028 leg motor neurons|Q028]]).
+- **Drawn since 2026-11-15** ([[app design]], section [[app design#8. What is built|8]], "The fly as it is drawn"). What is left of it:
+  - The reduced body's gait is drawn since 2026-11-15 ([[limitations]], M7), one picture a tick. At a fast walk a step's cycle is three or four ticks, so slowed down the legs jump from pose to pose on Simulate, and on Playback a swing is a pose or two joined by straight lines. Smooth stepping needs the core to give places within a tick (the reduced body steps every millisecond inside one); the page must not work them out. Since the same day a simulation can be opened at a tick of 1 ms, which is the plain way to a smooth picture on Simulate; Playback is at its experiment's tick.
   - At a tick of 1 ms the snapshots kept to look back at fill their 256 MB in 18 seconds of the simulation. Keeping every tick's is what the timeline assumes; keeping fewer of the older ones would lengthen it.
   - What the fly does at a tick of 1 ms has not been compared with what it does at 20 ms. In one look a walking fly went as fast (20 to 22 mm/s under a held walking drive) and along another path. The bench can run an experiment at any tick (its `tick_ms`); the same experiment run at 20 ms and at 1 ms would say.
   - The legs are drawn as they stand in the air and while grooming, reaching or kicking: the reduced body keeps numbers for those and the picture does not use them.

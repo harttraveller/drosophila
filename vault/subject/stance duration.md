@@ -23,7 +23,7 @@ The time a foot is on the ground in one step. Sources decide "on the ground" dif
 
 - Neither fit says over which speeds it holds. The walks behind Mendes's run from 7.2 to 44.7 mm/s ([[Mendes 2013#^c01]]); 95% of DeAngelis's frames lie between −1.3 and 30.4 mm/s ([[DeAngelis 2019#^c03]]).
 - With the leg sense organs disabled, stance lengthens ([[Mendes 2013#^c31]]), most in slow walkers ([[Mendes 2013#^c34]]). In a turn the inside middle and hind legs lengthen stance and the other legs shorten it ([[DeAngelis 2019#^c64]]).
-- **Not settled by these two:** which law is nearer the fly this project simulates, a male ([[limitations#^A2|limitation A2]]) at no stated temperature. A third measurement would bear on it (the leads in both notes: Wosnitza et al., Strauss and Heisenberg 1990, which could not be had), and so would DeAngelis's own data, which are in its folder, measured again with a rule nearer to contact.
+- **Not settled by these two:** which law is nearer the fly this project simulates, a male ([[limitations#^A2|limitation A2]]) at no stated temperature. A third measurement would bear on it (the leads in both notes: Wosnitza et al., [[Strauss 1990|Strauss and Heisenberg 1990]], which could not be had), and so would DeAngelis's own data, which are in its folder, measured again with a rule nearer to contact.
 
 ## In the project
 

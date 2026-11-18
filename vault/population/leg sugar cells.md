@@ -15,7 +15,7 @@ The taste cells of the legs that are proposed to taste sugar: [[LgLG3]] and [[Lg
 
 - The literature harness drives the three together when a leg stands on sugar: [literature.py:130](../../tools/validate/drosophila_validate/literature.py#L130) `("sugar", ["LgLG3", "LgLG4", "LgAG2"], leg_sugar),`
 - Connecting them did not make the model's fly stop or feed: [[Q026 leg sugar goes nowhere|Q026]]; [[fidelity#18. Sugar on the legs|fidelity, section 18]].
-- [sugar-on-the-legs.json:16](../../crates/drosophila-core/experiments/sugar-on-the-legs.json#L16) `LgLG3` and [numb-legs-on-sugar.json:14](../../crates/drosophila-core/experiments/numb-legs-on-sugar.json#L14) `LgLG3` are the experiments on it.
+- [sugar-on-the-legs.json:16](../../crates/drosophila-core/experiments/sugar-on-the-legs.json#L16) [[LgLG3]] and [numb-legs-on-sugar.json:14](../../crates/drosophila-core/experiments/numb-legs-on-sugar.json#L14) [[LgLG3]] are the experiments on it.
 
 ## Claims
 

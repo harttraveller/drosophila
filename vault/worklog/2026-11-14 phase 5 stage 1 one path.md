@@ -1,4 +1,4 @@
-2026-11-14. Plan rule 17. Follows `2026-11-14-phase-5-stage-1-rust-fly.md`.
+2026-11-14. Plan rule 17. Follows [[2026-11-14 phase 5 stage 1 rust fly|2026-11-14-phase-5-stage-1-rust-fly.md]].
 
 ## Done
 
@@ -22,13 +22,13 @@
 
 ## Not done
 
-- Slot options, pacing, the Python decoder classes and the body map are still Python-only (`backlog.md`, "What is left of the Python path").
+- Slot options, pacing, the Python decoder classes and the body map are still Python-only ([[backlog|backlog.md]], "What is left of the Python path").
 - Gains and silencing set on the brain are not recorded.
 - `Model.strandbeest()` still does not run.
 
 ## Found on the way
 
-- **The rover experiment of phase 4 had never taken its sugar away.** Its rows called "sugar for the first second" held the sugar for the whole minute, because a sense keeps its last sample. Fixed in `rover.py`; `fidelity.md`, section 15 has a dated correction and the corrected run.
+- **The rover experiment of phase 4 had never taken its sugar away.** Its rows called "sugar for the first second" held the sugar for the whole minute, because a sense keeps its last sample. Fixed in `rover.py`; [[fidelity|fidelity.md]], section [[fidelity#15. Phase 4: a closed loop, and three questions from the review|15]] has a dated correction and the corrected run.
 - **With the walking drive the fly drives the rover for a minute**, at a forward command of about 0.37.
-- **Reporting the fly's own leg speed back to it slows the walk** (`findings.md`, entry 19; added to Q002).
-- Python outside the kernel now costs 0.38 to 0.45 ms per tick (`benchmarks.md`).
+- **Reporting the fly's own leg speed back to it slows the walk** ([[findings|findings.md]], entry [[findings#19. The fly's own leg speed slows its walk|19]]; added to [[Q002 leg contact and flight|Q002]]).
+- Python outside the kernel now costs 0.38 to 0.45 ms per tick ([[benchmarks|benchmarks.md]]).

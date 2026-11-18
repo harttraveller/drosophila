@@ -1,4 +1,4 @@
-Date: 2026-11-13. Working document. It compares the 48 repositories in `.local/reference/` with the API prototype (`drosophila/prototype/core.py`, `registration.py`) and with `research-and-design.md` (called "the research doc" below).
+Date: 2026-11-13. Working document. It compares the 48 repositories in `.local/reference/` with the API prototype (`drosophila/prototype/core.py`, `registration.py`) and with [[research and design|research-and-design.md]] (called "the research doc" below).
 
 ## Contents
 
@@ -21,22 +21,22 @@ Date: 2026-11-13. Working document. It compares the 48 repositories in `.local/r
   - **Checked**: I confirmed it myself in the source, or a reviewer computed it from our own cached MaleCNS files in `~/.drosophila/`.
   - **Code**: a reviewer read the code that does it.
   - **Reported**: a number the project measured and wrote down. Nobody here reran it. Most of these projects are hobby projects and many are largely AI-written.
-- I confirmed these directly: the Shiu equations in `Drosophila_brain_model/model.py`, the readout gate in `closed-loop-fly`, the forward and turn neuron sets in `Lulzx--fly-brain`, the sign table in `flyverse-core`, the Brian2 probe notes in `fly-craftax`, the refractory rule in `doomfly`, and the DNp09 function label in `2025malecns`.
+- I confirmed these directly: the Shiu equations in `Drosophila_brain_model/model.py`, the readout gate in `closed-loop-fly`, the forward and turn neuron sets in `Lulzx--fly-brain`, the sign table in `flyverse-core`, the Brian2 probe notes in `fly-craftax`, the refractory rule in `doomfly`, and the [[DNp09]] function label in `2025malecns`.
 
 ---
 
 ## 2. Summary: the findings that change the design
 
 1. **The model equations in the research doc are incomplete.** The synaptic variable is also frozen while a neuron is refractory and is reset to zero on every spike. Poisson input is a 68.75 mV jump in voltage, not a rate applied to the synapse. Silencing cuts outgoing connections only. (Checked. Section 3.1.)
-2. **Three of the prototype's population selectors match nothing in MaleCNS** (`LC10c`, `JO-CE`, `superclass = motor`), and `LLPC1` has 285 cells, not 72. Exact selectors and counts for every population, including the ones that were free text, are in section 3.3. (Checked against the annotation file.)
-3. **`Brain.inputs` holds one value per population, so channels that share a population overwrite each other.** `camera`, `looming` and the example `RANGE` channel all write LPLC2 and LC4. (Checked in our code. Section 3.2.)
+2. **Three of the prototype's population selectors match nothing in MaleCNS** (`LC10c`, `JO-CE`, `superclass = motor`), and [[LLPC1]] has 285 cells, not 72. Exact selectors and counts for every population, including the ones that were free text, are in section 3.3. (Checked against the annotation file.)
+3. **`Brain.inputs` holds one value per population, so channels that share a population overwrite each other.** `camera`, `looming` and the example `RANGE` channel all write [[LPLC2]] and [[LC4]]. (Checked in our code. Section 3.2.)
 4. **Throttle from leg motor pools reads the nerve cord's own background activity, not a walking command.** Three projects measured this independently. Forward drive should come from descending neurons. (Section 3.6.)
-5. **DNp09 is a poor forward neuron.** It stayed silent in two MaleCNS projects, the MaleCNS authors label it "defensive responses, forwards turning, halting", and the Eon project uses it as an input. The neurons labelled plain "walking" are DNg100 and DNg97. (Section 3.6.)
+5. **[[DNp09]] is a poor forward neuron.** It stayed silent in two MaleCNS projects, the MaleCNS authors label it "defensive responses, forwards turning, halting", and the Eon project uses it as an input. The neurons labelled plain "walking" are [[DNg100]] and [[DNg97]]. (Section 3.6.)
 6. **A rest-subtracted left-minus-right turn readout turns silence into a turn command.** One project retracted two headline results because of it. The decoder must fade its output when the neurons it reads go quiet. (Checked. Section 3.6.)
 7. **Driving Johnston's organ cells, which is how the prototype encodes tilt, drives the antennal grooming circuit.** This is the pathway Shiu validated those cells on. (Section 3.7.)
 8. **The escape event needs a real detector.** The Giant Fiber is not silent outside escapes in every model, sustained 300 Hz firing is an artefact of a strong encoder, and every project that works adds a threshold, a refractory period and a lock-out. (Section 3.6.)
 9. **The weight scale for MaleCNS is unresolved, with a fourfold spread** (0.075 to 0.32 mV) between projects that each refitted it. MaleCNS has 1.9 times as many input contacts per neuron as the graph the 0.275 mV value was fitted on. A single `weight_mv` is not enough. (Section 3.5.)
-10. **No project shows the real wiring beating a control on a task that needs more than a short direct pathway.** Sugar to MN9, looming cells to the Giant Fiber, HS cells to DNa02 and leg touch to same-side legs survive controls. Photoreceptor-level vision, gait rhythm and learned behaviour do not. (Sections 3.8 and 3.9.)
+10. **No project shows the real wiring beating a control on a task that needs more than a short direct pathway.** Sugar to [[MN9]], looming cells to the Giant Fiber, HS cells to [[DNa02]] and leg touch to same-side legs survive controls. Photoreceptor-level vision, gait rhythm and learned behaviour do not. (Sections 3.8 and 3.9.)
 11. **One existing project, `flyverse-core`, has the same goal as this one** (MaleCNS brain and nerve cord, typed senses, motor readouts, MIT) and was not in the research doc. It is the main comparison project. (Section 6.)
 12. **The prototype has no reset, warm-up, checkpoint, recording, timed stimulus, or policy for a slow brain.** Nearly every closed-loop project has these. (Section 4.)
 
@@ -101,9 +101,9 @@ All counts are from the MaleCNS v1.0 annotation file (checked). Counts in bracke
 | Prototype population | As written | Correct MaleCNS selector | Count |
 |---|---|---|---|
 | T4a-d, T5a-d | `type in (T4a, T5a)` etc. | same | T4: 1,684 / 1,690 / 1,778 / 1,709. T5: 1,664 / 1,715 / 1,720 / 1,620 |
-| LLPC1 | count 72 | `type == 'LLPC1'` | **285** (143 / 142) |
-| LPLC2 | | `type == 'LPLC2'` | 185 (94 / 91) |
-| LC4 | | `type == 'LC4'` | 126 (**71 / 55**) |
+| [[LLPC1]] | count 72 | `type == 'LLPC1'` | **285** (143 / 142) |
+| [[LPLC2]] | | `type == 'LPLC2'` | 185 (94 / 91) |
+| [[LC4]] | | `type == 'LC4'` | 126 (**71 / 55**) |
 | LC9 | | `type == 'LC9'` | 219 (104 / 115) |
 | LC10c/d | `type in (LC10c, LC10d)` | **`LC10c` does not exist.** `type in ('LC10c-1', 'LC10c-2', 'LC10d')` | 130 + 125 + 214 |
 | JO-CE | free text | **No such type.** `class == 'mechanosensory' and subclass == 'wind_gravity'` | 475 (by type name `^JO-(C\|E)`: 335) |
@@ -112,19 +112,19 @@ All counts are from the MaleCNS v1.0 annotation file (checked). Counts in bracke
 | water GRN | free text, 17 | `type == 'LB3a'` | 17 |
 | high-salt GRN | free text, 26 | `type == 'LB3d'` | 26 |
 | bitter GRN | free text, 38 | `type in ('LB1a', 'LB1b', 'LB1c', 'LB1d')` | 38 |
-| DNa02, DNp09, MN9, Giant Fiber | `type = ...` | same (`DNp01` for the Giant Fiber) | 2 each |
+| [[DNa02]], [[DNp09]], [[MN9]], Giant Fiber | `type = ...` | same ([[DNp01]] for the Giant Fiber) | 2 each |
 | MDN | | `type == 'MDN'` | **4** (2 / 2) |
 | leg motor pools | free text | `superclass == 'vnc_motor' and subclass in ('fl', 'ml', 'hl')` | 135 + 116 + 130 = 381 |
 | motor neurons | `superclass = motor` | **No such superclass.** `superclass in ('vnc_motor', 'cb_motor')` | 708 + 107 = 815 |
 
 Notes on selection:
 
-- **LLPC1.** The Strandbeest write-up says "72 LLPC1 cells here". The type has 285; 72 may be a subset with a direct connection to DNa02, which I could not confirm.
-- **Side.** Use `somaSide`, and fall back to `rootSide` for sensory cells, whose somata are outside the volume. LC4 has `somaSide` only; sensory afferents have `rootSide` only. Only 136 of the 166,700 neurons have neither. The `instance` column (`DNa02_L`) is a practical shortcut.
-- **Left and right populations are unequal.** LC4 is 71 / 55. Mapped R1-R6 photoreceptors are 1,107 / 2,228 (reported by `doomfly`). Johnston's organ is poorly typed on the right (92 of 96 `JO-unclear` cells). Front-leg chordotonal cells are few. Driving "all cells on a side" at one rate injects unequal input, which is a candidate cause of the turn bias several projects report.
-- **Taste modality is not annotated in MaleCNS.** The type-to-tastant mapping comes from FlyWire's `cell_sub_class` (sugar = LB3c, sugar/low salt = LB3b, water = LB3a, high salt = LB3d, bitter = LB1a-d). It is an approximation: Shiu's own 21 "sugar" neurons are, by today's typing, 9 sugar, 5 high-salt, 4 "putative attractive" and 2 sugar/low-salt cells. The `doomfly` lineage uses LB3c alone (23 cells).
-- **"Femoral chordotonal" mixes three kinds of cell**: position (claw), movement (hook) and vibration (club). MaleCNS marks these only in `synonyms`, for 33 cells. For a "leg speed" signal the movement types (`SNpp39`, `SNpp41`) are the faithful choice.
-- **Names differ between datasets.** MN9 is `CB0701` in FlyWire. A motor neuron's superclass is `motor` in FlyWire and `vnc_motor` / `cb_motor` in MaleCNS. Side values are `left` / `right` against `L` / `R`. A population needs one selector per dataset and a pinned annotation version.
+- **[[LLPC1]].** The Strandbeest write-up says "72 [[LLPC1]] cells here". The type has 285; 72 may be a subset with a direct connection to [[DNa02]], which I could not confirm.
+- **Side.** Use `somaSide`, and fall back to `rootSide` for sensory cells, whose somata are outside the volume. [[LC4]] has `somaSide` only; sensory afferents have `rootSide` only. Only 136 of the 166,700 neurons have neither. The `instance` column (`DNa02_L`) is a practical shortcut.
+- **Left and right populations are unequal.** [[LC4]] is 71 / 55. Mapped R1-R6 photoreceptors are 1,107 / 2,228 (reported by `doomfly`). Johnston's organ is poorly typed on the right (92 of 96 `JO-unclear` cells). Front-leg chordotonal cells are few. Driving "all cells on a side" at one rate injects unequal input, which is a candidate cause of the turn bias several projects report.
+- **Taste modality is not annotated in MaleCNS.** The type-to-tastant mapping comes from FlyWire's `cell_sub_class` (sugar = [[LB3c]], sugar/low salt = [[LB3b]], water = [[LB3a]], high salt = [[LB3d]], bitter = LB1a-d). It is an approximation: Shiu's own 21 "sugar" neurons are, by today's typing, 9 sugar, 5 high-salt, 4 "putative attractive" and 2 sugar/low-salt cells. The `doomfly` lineage uses [[LB3c]] alone (23 cells).
+- **"Femoral chordotonal" mixes three kinds of cell**: position (claw), movement (hook) and vibration (club). MaleCNS marks these only in `synonyms`, for 33 cells. For a "leg speed" signal the movement types ([[SNpp39]], [[SNpp41]]) are the faithful choice.
+- **Names differ between datasets.** [[MN9]] is `CB0701` in FlyWire. A motor neuron's superclass is `motor` in FlyWire and `vnc_motor` / `cb_motor` in MaleCNS. Side values are `left` / `right` against `L` / `R`. A population needs one selector per dataset and a pinned annotation version.
 - **FlyWire left and right are inverted in older labels.** Every left/right-labelled neuron in the Shiu and Eon notebooks has the opposite `side` in `flywire_annotations` (the volume was imaged mirror-flipped). Any published left-minus-right result on FlyWire must be checked for its convention.
 - **Selectors that match nothing fail silently unless we make them fail loudly.** `snedea--flybrain` ended with 31 of 63 groups empty and a fly that never moved. `FlyPong`'s regex dropped all R1-R6 photoreceptors and nobody noticed. `Lulzx--fly-brain` lists `DNg12`, which is split into `DNg12_a..h`, and gets zero cells.
 
@@ -158,17 +158,17 @@ Notes on selection:
 | Dopamine, serotonin, octopamine | +1 | 0 in `flyverse-core`, `Jhongdlp--FlyBrain`, `flyfear`, `desktop-fly`; a slow trace with no fast effect in `fly-wirehead` |
 | No prediction | +1 (but those FlyWire neurons have no outputs) | +1, 0, edge dropped, or a class-based guess |
 
-- **On MaleCNS these choices are real.** 3,177 kept neurons have no usable prediction, including 477 `TmY14` cells and 390 motor neurons. 7,891 are histaminergic (mainly photoreceptors) and would be excitatory under Shiu's literal rule, which is the wrong sign.
-- **Reported effects.** Unknown-as-excitatory gave `flyverse-core` "a 300 Hz runaway" of the central brain and spread odour activity across the antennal lobe in `Lulzx--fly-brain`. Setting monoamines to 0 changed DNa02's resting rate sixfold in `closed-loop-fly`. Driving dopamine neurons as fast excitation cut feeding from 28 to 2.5 Hz in `barfly`.
+- **On MaleCNS these choices are real.** 3,177 kept neurons have no usable prediction, including 477 [[TmY14]] cells and 390 motor neurons. 7,891 are histaminergic (mainly photoreceptors) and would be excitatory under Shiu's literal rule, which is the wrong sign.
+- **Reported effects.** Unknown-as-excitatory gave `flyverse-core` "a 300 Hz runaway" of the central brain and spread odour activity across the antennal lobe in `Lulzx--fly-brain`. Setting monoamines to 0 changed [[DNa02]]'s resting rate sixfold in `closed-loop-fly`. Driving dopamine neurons as fast excitation cut feeding from 28 to 2.5 Hz in `barfly`.
 - **Use `consensus_nt`, not `predicted_nt`.** They differ for 20,126 neurons. Kenyon cells are predicted dopamine but consensus acetylcholine.
-- **The `Model.strandbeest()` overrides are deviations from the published consensus.** `lLN1_bc` (30 cells) is acetylcholine in `consensus_nt`. `Lulzx--fly-brain` keeps it excitatory and says it is cholinergic by ground truth. The override may still be useful, but it must be labelled as an override.
+- **The `Model.strandbeest()` overrides are deviations from the published consensus.** [[lLN1_bc]] (30 cells) is acetylcholine in `consensus_nt`. `Lulzx--fly-brain` keeps it excitatory and says it is cholinergic by ground truth. The override may still be useful, but it must be labelled as an override.
 - `Model.sign_overrides` cannot express "0", a transmitter-level table, or an override keyed by a pre- and post-type pair (`fly-wirehead` needs one).
 
 **Weight scale** (research doc section 5.3 gives 0.30 to 0.32 mV for MaleCNS):
 
 | Project | Value on MaleCNS | Criterion |
 |---|---|---|
-| Strandbeest | 0.30 to 0.32 mV | MN9 at 80% of its maximum under sugar |
+| Strandbeest | 0.30 to 0.32 mV | [[MN9]] at 80% of its maximum under sugar |
 | `doomfly`, `drosophila-brain-mlx` | 0.275 mV | not refitted |
 | `fly-brain-minecraft` | 0.179 mV; runaway at 0.206 | Kenyon cells quiet, no runaway (graph thresholded at 5) |
 | `Jhongdlp--FlyBrain` | plateau at 0.07 to 0.21 mV; response already falling at 0.35 | Giant Fiber response against a matched control (graph thresholded at 5) |
@@ -184,39 +184,39 @@ Notes on selection:
 **Throttle from leg motor pools.** The prototype's `WALK` reads "throttle from the leg motor pools".
 
 - `Lulzx--fly-brain`: the 350 motor neurons that drive no muscle in its body fire as fast (21.4 Hz) as the ones that do (21.9 Hz); one motor pool takes 90% of its drive from cord interneurons; a whole-leg mean cancels flexors against extensors. (Reported.)
-- `Jhongdlp--FlyBrain`: switching the walking neuron DNg100 on or off left leg motor activity unchanged at 46 spikes per tick. (Reported.)
+- `Jhongdlp--FlyBrain`: switching the walking neuron [[DNg100]] on or off left leg motor activity unchanged at 46 spikes per tick. (Reported.)
 - `drosophila-brain-mlx`: on MaleCNS at Shiu's values, activity after a sweet stimulus concentrates in abdominal nerve-cord segments and persists in 25 of 30 trials. A pooled motor readout inherits that. (Reported.)
 - If motor neurons are read at all, the wiring-specific quantity is the flexor-minus-extensor difference at one joint, each side divided by its own cell count, integrated over at least 50 ms. `Lulzx--fly-brain` and `webgpu-fly` reached this independently.
 
 **Forward.**
 
-- DNp09 never fired under visual input in `doomfly` or `fly-craftax`.
-- The MaleCNS authors' function table labels DNp09 "defensive responses, forwards turning, halting" and labels DNg100 and DNg97 "walking" (checked).
-- Sets in use: DNg100, DNg97, DNp09 at weight 1 with visually driven neurons down-weighted (`Lulzx--fly-brain`); DNp09, DNg100, DNg97 (Xenova's controller); DNp09, DNa01, DNa03, DNb01, DNa04 (`flyverse-core`); oDN1, which is DNg97 (Eon).
+- [[DNp09]] never fired under visual input in `doomfly` or `fly-craftax`.
+- The MaleCNS authors' function table labels [[DNp09]] "defensive responses, forwards turning, halting" and labels [[DNg100]] and [[DNg97]] "walking" (checked).
+- Sets in use: [[DNg100]], [[DNg97]], [[DNp09]] at weight 1 with visually driven neurons down-weighted (`Lulzx--fly-brain`); [[DNp09]], [[DNg100]], [[DNg97]] (Xenova's controller); [[DNp09]], [[DNa01]], DNa03, DNb01, DNa04 (`flyverse-core`); oDN1, which is [[DNg97]] (Eon).
 - `fly-brain-minecraft` found no clear forward or steering signal on MaleCNS ("a diffuse ~9 Hz mean" across descending neurons) and supplies approach to food by a hand-built reflex layer.
 
 **Turn.**
 
-- DNa02 left minus right is the common choice, often with DNa01 added (several projects) and DNa11 or DNg13.
-- **Standing bias.** DNa02 fires unequally at rest or under symmetric input in at least six reports, on both datasets: 17.5 / 6.5 Hz under symmetric input on FlyWire with Shiu's own code; 9.4 / 5.7 Hz at rest (`gnat`); 13.2 / 12.3 Hz (`closed-loop-fly`); a right bias in `Lulzx--fly-brain` and a left bias in Strandbeest. Every working project removes it with a slow baseline (4 to 8 s) or a start-up calibration.
+- [[DNa02]] left minus right is the common choice, often with [[DNa01]] added (several projects) and DNa11 or [[DNg13]].
+- **Standing bias.** [[DNa02]] fires unequally at rest or under symmetric input in at least six reports, on both datasets: 17.5 / 6.5 Hz under symmetric input on FlyWire with Shiu's own code; 9.4 / 5.7 Hz at rest (`gnat`); 13.2 / 12.3 Hz (`closed-loop-fly`); a right bias in `Lulzx--fly-brain` and a left bias in Strandbeest. Every working project removes it with a slow baseline (4 to 8 s) or a start-up calibration.
 - **The silent-pair artefact** (checked, `closed-loop-fly/src/motor/readout.js:98-115`). After rest is subtracted, two silent neurons read as `-(restL - restR)`, a fixed turn command. That project's "halteres cut drift 30 times" and "vision matters" results both rode on it. Its fix scales the command by `min(1, (L + R) / (restL + restR))`.
-- **What drives DNa02.** There is no direct T4/T5 to DNa02 connection (`fly-brain-drone`, `FlyPong`). The lobula-plate tangential cells HSE, HSN and HSS (6 cells) reach it directly; driving three of them moved DNa02 from 3 / 7 Hz to 24 / 14 Hz in `closed-loop-fly`. HS is not in our catalog.
+- **What drives [[DNa02]].** There is no direct T4/T5 to [[DNa02]] connection (`fly-brain-drone`, `FlyPong`). The lobula-plate tangential cells HSE, HSN and HSS (6 cells) reach it directly; driving three of them moved [[DNa02]] from 3 / 7 Hz to 24 / 14 Hz in `closed-loop-fly`. HS is not in our catalog.
 - **Sign.** All projects agree the right-side neuron turns the fly right, which matches the prototype. But `fly-brain-drone` ran four phases of demos with the yaw sign wrong, and `Fly-Brain-AI` is inconsistent internally. The convention needs an executable test, not a comment.
 - With two cells and a 20 ms window, one spike is 25 Hz. A per-tick rate is a decision on single spikes.
 
-**Reverse.** MDN fires at a diffuse 13 Hz under strong sensory input (`fly-brain-minecraft`), spuriously on one side (`Jhongdlp--FlyBrain`), and is driven by LC4 alone on FlyWire (Shiu's code via the Eon notebook). Thresholds in use are 15 to 25 Hz with a persistence window, which supports the research doc's rule.
+**Reverse.** MDN fires at a diffuse 13 Hz under strong sensory input (`fly-brain-minecraft`), spuriously on one side (`Jhongdlp--FlyBrain`), and is driven by [[LC4]] alone on FlyWire (Shiu's code via the Eon notebook). Thresholds in use are 15 to 25 Hz with a persistence window, which supports the research doc's rule.
 
 **Escape.**
 
 - In `flyverse-core` the smoothed Giant Fiber rate reaches 13 to 22 Hz in ordinary walking, so the threshold is 33 Hz plus a 1 s refractory period.
 - In `Lulzx--fly-brain` a loom gives about 2 spikes per cell; the detector is "at least 4 spikes in 50 ms".
 - `xhoxe2--fly-brain` notes that a real loom evokes one or two Giant Fiber spikes, so the 300 Hz the research doc lists under "what does work" is a sign of an over-strong encoder.
-- With a real eye model in front, `Jhongdlp--FlyBrain` found the Giant Fiber fired for receding objects and stayed silent for looming ones. The clean response is a property of injecting LC4 and LPLC2 directly while the rest of the optic lobe is silent.
-- The Giant Fiber carries no direction. Projects that give escape a direction take it from LPLC2 or LC4, left against right.
-- Giant Fiber to the jump motor neuron TTMn cannot fire under Shiu's parameters (`flybrain`: 3.0 mV peak against a 7 mV gap; the real connection is largely electrical). Reading `DNp01` itself is right; `body_map` will not show the jump.
+- With a real eye model in front, `Jhongdlp--FlyBrain` found the Giant Fiber fired for receding objects and stayed silent for looming ones. The clean response is a property of injecting [[LC4]] and [[LPLC2]] directly while the rest of the optic lobe is silent.
+- The Giant Fiber carries no direction. Projects that give escape a direction take it from [[LPLC2]] or [[LC4]], left against right.
+- Giant Fiber to the jump motor neuron [[TTMn]] cannot fire under Shiu's parameters (`flybrain`: 3.0 mV peak against a 7 mV gap; the real connection is largely electrical). Reading [[DNp01]] itself is right; `body_map` will not show the jump.
 - `rate()` over the last `advance` cannot express "4 spikes in 50 ms" at a 20 ms tick.
 
-**Feed.** MN9 works on both datasets but is one-sided on MaleCNS (53 Hz left, 0.2 Hz right in `drosophila-brain-mlx`; 142 and 37 Hz in Strandbeest). `barfly` reads all 24 proboscis motor neurons instead. The scale depends on the preset: `flyverse-core` gets 123.5 Hz under plain Shiu rules and 4.6 Hz under its own stabilised defaults.
+**Feed.** [[MN9]] works on both datasets but is one-sided on MaleCNS (53 Hz left, 0.2 Hz right in `drosophila-brain-mlx`; 142 and 37 Hz in Strandbeest). `barfly` reads all 24 proboscis motor neurons instead. The scale depends on the preset: `flyverse-core` gets 123.5 Hz under plain Shiu rules and 4.6 Hz under its own stabilised defaults.
 
 ### 3.7 Senses
 
@@ -229,17 +229,17 @@ Notes on selection:
 
 **Leg speed on chordotonal cells.**
 
-- `flyverse-core`: driving proprioceptors moved unrelated checks by 37 to 81% (MN9 from 10.9 to 4.2 Hz).
+- `flyverse-core`: driving proprioceptors moved unrelated checks by 37 to 81% ([[MN9]] from 10.9 to 4.2 Hz).
 - `Lulzx--fly-brain`: before it scaled self-generated touch down by 85% during stepping, "walking became self-sustaining at full speed with constant turning".
 - Feeding a gyroscope into haltere cells produced a runaway spin in `closed-loop-fly`, as it did for Strandbeest. Two reports now.
 - The prototype has no place for "subtract what my own movement predicts". See section 4.
 
 **Looming.**
 
-- The prototype's `_encode_looming` sends size to LPLC2 without checking for expansion. Through the camera encoder that is safe, because size is measured on an expanding patch. Through a direct `looming` push or the `RANGE` channel, a large stationary object drives LPLC2 indefinitely.
+- The prototype's `_encode_looming` sends size to [[LPLC2]] without checking for expansion. Through the camera encoder that is safe, because size is measured on an expanding patch. Through a direct `looming` push or the `RANGE` channel, a large stationary object drives [[LPLC2]] indefinitely.
 - `neurocraft-fly-public` hit exactly this: its fly ended "wedged in a top corner" facing a wall. Its fix drives only on the rise above a leaky mean, initialised to the first sample.
-- `xhoxe2--fly-brain` gates LPLC2 by expansion: `rate = 100 Hz * min(1, size / 0.8 rad) * min(1, expansion / 0.08 rad/s)`.
-- LPLC2 is the cleaner port. Self-motion leaks in through LC4 (`Lulzx--fly-brain`), and LC4 was not looming-selective behind an eye model (`Jhongdlp--FlyBrain`).
+- `xhoxe2--fly-brain` gates [[LPLC2]] by expansion: `rate = 100 Hz * min(1, size / 0.8 rad) * min(1, expansion / 0.08 rad/s)`.
+- [[LPLC2]] is the cleaner port. Self-motion leaks in through [[LC4]] (`Lulzx--fly-brain`), and [[LC4]] was not looming-selective behind an eye model (`Jhongdlp--FlyBrain`).
 - A linear model to cancel self-motion from the loom pathway failed in `Lulzx--fly-brain`; it still needs an escape veto.
 
 **Optic flow.**
@@ -252,18 +252,18 @@ Notes on selection:
 
 - The MaleCNS retina is also incomplete: 3,377 R1-R6 cells against 8,452 in FlyWire, and only 561 usable columns by `Jhongdlp--FlyBrain`'s count.
 - The eye has 892 right and 879 left columns in MaleCNS. The "721 per eye" in the research doc is the lattice size of FlyGym and flyvis, not the animal's.
-- MaleCNS gives column indices (`assignedOlHex1`, `assignedOlHex2`) for 12 to 15 medulla cell types only. T4, T5, photoreceptors, LPLC2 and LC4 have none. No repository maps a column to a viewing direction.
+- MaleCNS gives column indices (`assignedOlHex1`, `assignedOlHex2`) for 12 to 15 medulla cell types only. T4, T5, photoreceptors, [[LPLC2]] and [[LC4]] have none. No repository maps a column to a viewing direction.
 
 **Small target.** Agreement, and worse than the prototype says: `flyverse-core` measures essentially no response.
 
-**Taste.** Sugar and bitter together silence MN9 (two projects). `fly-craftax` failed the sugar validation by driving all 165 labellar cells. Our `Taste` has no place for the low-salt and amino-acid classes FlyWire now annotates.
+**Taste.** Sugar and bitter together silence [[MN9]] (two projects). `fly-craftax` failed the sugar validation by driving all 165 labellar cells. Our `Taste` has no place for the low-salt and amino-acid classes FlyWire now annotates.
 
 ### 3.8 Resting state and runaway (research doc section 5.2)
 
-- **The self-sustaining state is specific to dataset and stimulus.** On FlyWire with unmodified Shiu parameters, activity dies within a second of a sugar stimulus (`barfly`, `rootcastleco--fly-brain`, `xhoxe2--fly-brain`). On MaleCNS it persists, per trial, in particular places: abdominal nerve cord after sweet taste, the brain after an odour, nowhere after water taste, LC4 or Giant Fiber drive (`drosophila-brain-mlx`).
+- **The self-sustaining state is specific to dataset and stimulus.** On FlyWire with unmodified Shiu parameters, activity dies within a second of a sugar stimulus (`barfly`, `rootcastleco--fly-brain`, `xhoxe2--fly-brain`). On MaleCNS it persists, per trial, in particular places: abdominal nerve cord after sweet taste, the brain after an odour, nowhere after water taste, [[LC4]] or Giant Fiber drive (`drosophila-brain-mlx`).
 - **It can take seconds to appear.** `Jhongdlp--FlyBrain`'s network "switches itself on" a few seconds into a run. `flybrain` finds the network needs 2 to 3 s to settle after reset. Tests on a newly reset network do not show steady operation.
-- **Adaptation is not a fix.** Four projects found that it either leaves the storms or kills the response: `Lulzx--fly-brain` (kills sugar to MN9; its fit turned it off), `closed-loop-fly` ("no strength that does both jobs"), `fly-brain-minecraft` (kills the projection-neuron response), and Strandbeest's own factor of three. `Model.adaptation` should not be presented as a remedy.
-- **Other fixes tried and rejected**: global short-term depression (blocked every descending command), in-degree normalisation (silenced MN9 and the Giant Fiber), graded local neurons (abolished odour selectivity), a sub-threshold background bias (does nothing in a noiseless model).
+- **Adaptation is not a fix.** Four projects found that it either leaves the storms or kills the response: `Lulzx--fly-brain` (kills sugar to [[MN9]]; its fit turned it off), `closed-loop-fly` ("no strength that does both jobs"), `fly-brain-minecraft` (kills the projection-neuron response), and Strandbeest's own factor of three. `Model.adaptation` should not be presented as a remedy.
+- **Other fixes tried and rejected**: global short-term depression (blocked every descending command), in-degree normalisation (silenced [[MN9]] and the Giant Fiber), graded local neurons (abolished odour selectivity), a sub-threshold background bias (does nothing in a noiseless model).
 - **Fixes in use, all with a cost**: conductance-based synapses and a 6-contact minimum (`Lulzx--fly-brain`); a lower weight; a per-type Kenyon cell correction (three other projects, with thresholds 14 to 28 mV above rest against Strandbeest's 21.5 mV); `flyverse-core`'s ten additions, which cut the sugar response by a factor of 27.
 - **`Lulzx--fly-brain`'s behaviour module** is not a resting-state fix. It is a scripted state machine that decides when to walk and injects conductance into descending neurons. With all such additions off, that project's own behaviour score falls from 0.62 to 0.12.
 
@@ -271,7 +271,7 @@ Notes on selection:
 
 - **A rewired graph at the same weight proves little.** On MaleCNS it is simply dead (`flybrain`), so the real graph trivially "does more". Matching activity needs a different weight and is fragile.
 - **A rewired graph can also tie.** `neuroterrarium` got identical results from the real circuit and five rewirings on a short pulse. `fly-craftax` and `fly-self-driving` found shuffled graphs matching the real one on their tasks.
-- **The pathway-specific version works.** Does MN9 fire under sugar? Yes on the real graph, zero on five shuffles (`drosophila-brain-mlx`), matching Shiu's published control.
+- **The pathway-specific version works.** Does [[MN9]] fire under sugar? Yes on the real graph, zero on five shuffles (`drosophila-brain-mlx`), matching Shiu's published control.
 - **Cheaper and more diagnostic controls** that the research doc does not list:
   - Input ablations: blank input, frozen input, inputs disconnected (`doomfly`, `fly-craftax`).
   - Recurrence off: spikes are counted but never delivered (`closed-loop-fly`).
@@ -288,7 +288,7 @@ Notes on selection:
 
 | Section | Says | Correction |
 |---|---|---|
-| 4.5 | A project reproduced the published rates on FlyWire v783 (MN9 67.8 against 68.0 Hz) | That run used 20 of 21 sugar neurons on v783; the published rates are for v630; the kernel differs from Shiu's in four ways. A cleaner reference is `drosophila-brain-mlx` on v630. The Shiu repository ships result files to test against: MN9 at 67.0 Hz with sugar at 100 Hz, 93.3 Hz at 200 Hz |
+| 4.5 | A project reproduced the published rates on FlyWire v783 ([[MN9]] 67.8 against 68.0 Hz) | That run used 20 of 21 sugar neurons on v783; the published rates are for v630; the kernel differs from Shiu's in four ways. A cleaner reference is `drosophila-brain-mlx` on v630. The Shiu repository ships result files to test against: [[MN9]] at 67.0 Hz with sugar at 100 Hz, 93.3 Hz at 200 Hz |
 | 5.3 | "Below about 0.25 mV the model changes regime" | Not general. Behaviour depends on the excitatory and inhibitory gains together |
 | 5.5, 7 | The model produces no gait rhythm | Confirmed with much stronger evidence: `Lulzx--fly-brain` on two connectomes with scramble controls. `desktop-fly` gets irregular stepping from a small subgraph with adaptation and body feedback, which it does not call a gait |
 | 8.4 | Hold the most recent sample between updates | One of three options. `flybody` averages fast sensors over the control step; holding the last sample of a contact sensor reports 0 or 1 by luck |
@@ -375,21 +375,21 @@ Senses with ready MaleCNS selectors (counts checked):
 | Wind | Johnston's organ `wind_gravity` | 475 | Shares cells with tilt |
 | Sound | `subclass == 'auditory'` | 114 | |
 | Temperature, humidity | `class == 'thermosensory'`, `'hygrosensory'` | 25, 66 | |
-| Yaw optic flow | `type in ('HSE', 'HSN', 'HSS')` | 6 | The best-supported input to DNa02 |
+| Yaw optic flow | `type in ('HSE', 'HSN', 'HSS')` | 6 | The best-supported input to [[DNa02]] |
 | Heading | central-complex compass cells | | Complete in MaleCNS but unusable in the unmodified model (`closed-loop-fly`) |
 
 Actions, from the MaleCNS authors' function table (`2025malecns/supplemental_data/dnan_cluster_function_20260509.csv`, 320 neurons with a function and a literature reference; checked):
 
 | Action | Neurons |
 |---|---|
-| Walking | DNg100, DNg97 |
-| Turning | DNa01, DNa02, DNg13; steering: DNa03, DNa11 |
+| Walking | [[DNg100]], [[DNg97]] |
+| Turning | [[DNa01]], [[DNa02]], [[DNg13]]; steering: DNa03, DNa11 |
 | Backward | MDN |
-| Halting | DNg60, AN19A018 |
-| Escape takeoff | DNp01 (electrical); DNp02, DNp04, DNp11 and others |
+| Halting | DNg60, [[AN19A018]] |
+| Escape takeoff | [[DNp01]] (electrical); [[DNp02]], [[DNp04]], DNp11 and others |
 | Landing | DNp07, DNp10 |
 | Grooming | DNg62 and DNge078 (antenna), DNg12_a-h (head and front legs), DNg11 |
-| Courtship song | pIP10, pMP2 |
+| Courtship song | [[pIP10]], [[pMP2]] |
 
 Also missing:
 
@@ -425,12 +425,12 @@ Also missing:
 | Project | Formula |
 |---|---|
 | `Lulzx--fly-brain` speed | `net = forward - 2 * MDN`; `v = 1 - exp(-(net - 4 Hz) / 12)` when `net > 4 Hz` |
-| `Lulzx--fly-brain` turn | weighted left minus right of DNa02 (1.0), DNa01 (0.6), DNp09 (0.5); 150 ms filter; minus a 4 s baseline; divided by 25 Hz; clamped to 0.6 |
+| `Lulzx--fly-brain` turn | weighted left minus right of [[DNa02]] (1.0), [[DNa01]] (0.6), [[DNp09]] (0.5); 150 ms filter; minus a 4 s baseline; divided by 25 Hz; clamped to 0.6 |
 | Xenova's controller | `speed = 8 * tanh(walking / 30) - 4 * tanh(reverse / 90)` mm/s; `yaw = 3.8 * tanh(turn / 45)` rad/s; thresholds 6, 25 and 15 Hz; 80 ms average |
 | `flyverse-core` | `yaw = -(200 deg/s / 40 Hz) * (DNa02_R - DNa02_L)`; 80 ms low-pass; `feed = clip(MN9 / 30 Hz)` |
 | `fly-brain-minecraft` | per channel: sum of `weight * min(1, rate / full_scale)` over populations, then a low-pass |
 | `gnat` | `turn = clamp(((L - R) - baseline) * 0.04)`, 8 s baseline; walk starts above 0.22 and stops below 0.08 |
-| `xhoxe2--fly-brain` feed | 120 ms average of MN9; `activation = m / (m + 20 Hz)` |
+| `xhoxe2--fly-brain` feed | 120 ms average of [[MN9]]; `activation = m / (m + 20 Hz)` |
 | `closed-loop-fly` gate | `min(1, (L + R) / (restL + restR))` |
 
 For a legged body, `flygym`'s example turning controller takes two signed numbers, left and right drive, into six coupled oscillators. That is exactly `Walk.wheels()`. `flybody`'s walking policy instead wants a 128 ms preview of the path.
@@ -475,12 +475,12 @@ Speed at a 0.1 ms step unless noted, all reported by the projects:
 ### 5.4 Validation targets
 
 - **Kernel against Brian2**: a 4-neuron graph with a self-connection and mixed-sign convergence, run at two call lengths (`doomfly/tests/test_doom_reference.py`), or an 800-neuron subnetwork with a fixed spike train (`drosophila-brain-mlx`).
-- **Whole network on FlyWire v630**, from result files in the Shiu repository (30 trials of 1 s, Shiu's own neuron list): sugar at 100 Hz gives MN9 67.0 ± 6.6 Hz and 404 active neurons; at 200 Hz, 93.3 ± 3.2 Hz and 448.
-- **On FlyWire v783**, from Shiu's code via the Eon notebook: sugar plus bitter gives MN9 under 1 Hz; LC4 at 200 Hz gives the Giant Fiber about 130 Hz.
-- **On MaleCNS at 0.275 mV** (`drosophila-brain-mlx`): 17 right-side sweet neurons at 100 Hz give MN9 left 53 Hz, right 0.2 Hz.
+- **Whole network on FlyWire v630**, from result files in the Shiu repository (30 trials of 1 s, Shiu's own neuron list): sugar at 100 Hz gives [[MN9]] 67.0 ± 6.6 Hz and 404 active neurons; at 200 Hz, 93.3 ± 3.2 Hz and 448.
+- **On FlyWire v783**, from Shiu's code via the Eon notebook: sugar plus bitter gives [[MN9]] under 1 Hz; [[LC4]] at 200 Hz gives the Giant Fiber about 130 Hz.
+- **On MaleCNS at 0.275 mV** (`drosophila-brain-mlx`): 17 right-side sweet neurons at 100 Hz give [[MN9]] left 53 Hz, right 0.2 Hz.
 - **Behavioural invariants over fixed seeds** (`gnat`): Giant Fiber silent over 4 s of rest; fires within about 10 ms of an abrupt loom.
 - **Causal tests** (`desktop-fly`): silent at rest; response to drive; cutting synapses abolishes it; silencing the readout abolishes motion; left and right perturbations move the output in opposite directions; the same result at different outer loop rates.
-- **Cross-talk** (`xhoxe2--fly-brain`): feeding must not recruit the Giant Fiber; looming must not recruit MN9. Channels do interact: in `barfly` sugar alone gives 26.8 Hz and sugar with looming 4.2 Hz.
+- **Cross-talk** (`xhoxe2--fly-brain`): feeding must not recruit the Giant Fiber; looming must not recruit [[MN9]]. Channels do interact: in `barfly` sugar alone gives 26.8 Hz and sugar with looming 4.2 Hz.
 
 ---
 
@@ -516,10 +516,10 @@ Ordered by how much each changes the prototype.
    - Return what the encoders actually applied and the smoothed rates alongside the decoded values, so a run can be debugged.
 
 5. **Change `WALK`.**
-   - Forward from DNg100 and DNg97, with DNp09 optional.
-   - Turn from DNa02 and DNa01 with baseline and gate.
+   - Forward from [[DNg100]] and [[DNg97]], with [[DNp09]] optional.
+   - Turn from [[DNa02]] and [[DNa01]] with baseline and gate.
    - Leg motor pools for display only.
-   - Add HS cells as the optic-flow input that reaches DNa02 directly, beside T4/T5 and LLPC1.
+   - Add HS cells as the optic-flow input that reaches [[DNa02]] directly, beside T4/T5 and [[LLPC1]].
 
 6. **Add a place for self-generated sensation.** A per-sense gain driven by the fly's own action (as `Lulzx--fly-brain` scales touch by stepping), an escape veto input, and a warning on any sense that feeds the fly's own motion back (leg speed, halteres, optic flow).
 
@@ -550,11 +550,11 @@ Ordered by how much each changes the prototype.
 
 1. **Refractory input: dropped or held?** A minimal Brian2 script settles it. It decides about 20% of spikes.
 2. **Does the self-sustaining state appear on our graph at 0.275 mV, for which stimuli, and after how long?** Run for several seconds and read per region, not only a global count.
-3. **Which weight, and with what graph threshold?** Sweep and look for a plateau on two pathways at once (sugar to MN9, looming to Giant Fiber), each against a matched control.
+3. **Which weight, and with what graph threshold?** Sweep and look for a plateau on two pathways at once (sugar to [[MN9]], looming to Giant Fiber), each against a matched control.
 4. **Which sign policy for histamine, monoamines and unpredicted neurons?** Report how many neurons and edges each choice touches.
-5. **Does any forward signal exist under our encoders?** Read DNg100, DNg97 and DNp09 under optic-flow and small-target drive.
+5. **Does any forward signal exist under our encoders?** Read [[DNg100]], [[DNg97]] and [[DNp09]] under optic-flow and small-target drive.
 6. **Does tilt on the `wind_gravity` cells produce anything except grooming?**
-7. **Is the left-right bias in DNa02 explained by unequal population sizes?** Normalise per side and compare.
+7. **Is the left-right bias in [[DNa02]] explained by unequal population sizes?** Normalise per side and compare.
 8. **Is the FlyWire data licence CC-BY or CC BY-NC?** Check at the source.
 9. **Is 0.5 ms acceptable?** Compare against 0.1 ms on the validation targets; it is a fivefold saving.
 
@@ -599,7 +599,7 @@ Usefulness is for this project's design, not a judgement of the project.
 | `neurocraft-fly-public` | MaleCNS rate model with a Minecraft bridge | High: bridge protocol; not a Shiu model | F |
 | `flyhard` | Trained rate network on MaleCNS wiring turning a wheel | Low: slew limits, output-path check | F |
 | `fly-craftax` | Shiu model in JAX playing Craftax | High: Brian2 probes, controls | F |
-| `fly-brain-drone` | MaleCNS subnetwork for a simulated drone; ships flyvis plus rules | High: DNa02 bias, negative result | G |
+| `fly-brain-drone` | MaleCNS subnetwork for a simulated drone; ships flyvis plus rules | High: [[DNa02]] bias, negative result | G |
 | `fly-self-driving` | Trained network on MaleCNS wiring steering a car | Low: recording, rollout interface | G |
 | `FlyPong` | MaleCNS subgraph playing Pong | Medium: pitfalls list | G |
 | `fly-flappy` | MaleCNS at a 20 ms step playing Flappy Bird | Low: event decoder parameters | G |

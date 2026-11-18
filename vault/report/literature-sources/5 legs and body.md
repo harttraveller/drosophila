@@ -2,11 +2,11 @@
 
 ### 1. Leg muscles and motor neurons
 
-- [ ] **Azevedo 2024.** Azevedo A, Lesser E, Phelps JS, Mark B, Elabbady L, Kuroda S, Sustar A, et al. (35 authors; last authors Lee WA, Tuthill JC). Connectomic reconstruction of a female Drosophila ventral nerve cord. *Nature* 631(8020):360-368, 2024.
+- [ ] **[[Azevedo 2024]].** Azevedo A, Lesser E, Phelps JS, Mark B, Elabbady L, Kuroda S, Sustar A, et al. (35 authors; last authors Lee WA, Tuthill JC). Connectomic reconstruction of a female Drosophila ventral nerve cord. *Nature* 631(8020):360-368, 2024.
   - link: <https://doi.org/10.1038/s41586-024-07389-x>
   - kind: article
   - access: open (PMC11348827)
-  - wanted for: The abstract says the authors "mapped the muscle targets of leg and wing motor neurons using genetic driver lines and X-ray holographic nanotomography" and provide a "motor neuron atlas"; it also identifies circuits that coordinate leg and wing movements at take-off. This is the first place to look for the table of leg motor neuron to muscle (a web search result says the supplementary material holds a table linking leg motor neurons to the muscles they innervate), which then has to be carried over to the MaleCNS types. Bears on: Q028, A9, H5, body.
+  - wanted for: The abstract says the authors "mapped the muscle targets of leg and wing motor neurons using genetic driver lines and X-ray holographic nanotomography" and provide a "motor neuron atlas"; it also identifies circuits that coordinate leg and wing movements at take-off. This is the first place to look for the table of leg motor neuron to muscle (a web search result says the supplementary material holds a table linking leg motor neurons to the muscles they innervate), which then has to be carried over to the MaleCNS types. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]], H5, body.
   - data: <https://github.com/htem/FANC_auto_recon/wiki/> (page opened: publications list; data in the bucket `gs://lee-lab_female-adult-nerve-cord`; a "Neuron annotations" wiki page exists and was not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -14,7 +14,7 @@
   - link: <https://doi.org/10.1038/s41586-024-07600-z>
   - kind: article
   - access: open (PMC11356479)
-  - wanted for: Leg premotor networks cluster into modules linking motor neurons of muscles with related functions; within most leg modules a premotor neuron's synaptic weight is proportional to the size of its target motor neuron, a circuit basis for recruitment in order of size. A check that can be run on MaleCNS: do the 38 leg motor neuron types fall into the same modules, and does input scale with size? May have the module table (which muscles are synergists), which would give a first grouping of the numbered types. Bears on: Q028, A9, experiment library, model.
+  - wanted for: Leg premotor networks cluster into modules linking motor neurons of muscles with related functions; within most leg modules a premotor neuron's synaptic weight is proportional to the size of its target motor neuron, a circuit basis for recruitment in order of size. A check that can be run on MaleCNS: do the 38 leg motor neuron types fall into the same modules, and does input scale with size? May have the module table (which muscles are synergists), which would give a first grouping of the numbered types. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]], experiment library, model.
   - data: <https://github.com/htem/FANC_auto_recon/wiki/>
   - priority: A
   - read: abstract; found with: PubMed
@@ -22,77 +22,77 @@
   - link: <https://doi.org/10.7554/eLife.56754>
   - kind: article
   - access: open (PMC7347388; eLife)
-  - wanted for: Calcium imaging, electrophysiology and behaviour for the motor neurons that flex the tibia: large fast neurons give high force, ballistic movements; small slow ones low force, postural movements; recruitment is usually slow to fast; the three classes get different proprioceptive feedback. The one source found with physiology of identified fly leg motor neurons; may have the numbers Q028 asks for (force per spike or per neuron, firing rates, the time from a spike to tibia movement). Bears on: Q028, Q030, H4, experiment library.
+  - wanted for: Calcium imaging, electrophysiology and behaviour for the motor neurons that flex the tibia: large fast neurons give high force, ballistic movements; small slow ones low force, postural movements; recruitment is usually slow to fast; the three classes get different proprioceptive feedback. The one source found with physiology of identified fly leg motor neurons; may have the numbers [[Q028 leg motor neurons|Q028]] asks for (force per spike or per neuron, firing rates, the time from a spike to tibia movement). Bears on: [[Q028 leg motor neurons|Q028]], [[Q030 the tick|Q030]], H4, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Cheong 2026.** Cheong HSJ, Eichler K, Stürner T, Asinof SK, Champion AS, Marin EC, Oram TB, et al. (16 authors; last authors Jefferis GSXE, Card GM). Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome. *eLife* 13, 2026.
+- [ ] **[[Cheong 2026]].** Cheong HSJ, Eichler K, Stürner T, Asinof SK, Champion AS, Marin EC, Oram TB, et al. (16 authors; last authors Jefferis GSXE, Card GM). Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome. *eLife* 13, 2026.
   - link: <https://doi.org/10.7554/eLife.96084>
   - kind: article
   - access: open (PMC13384506; eLife)
-  - wanted for: All descending and motor neurons of the male nerve cord proofread, curated and matched to light microscopy; direct descending-to-motor connections are infrequent; neuron communities are identified. The male nerve cord is the dataset MaleCNS's leg motor neuron names come from (inferred, not stated in the abstract), so this is where the naming of the 38 types and of the numbered ones (`MNml78` and so on) is most likely explained. Bears on: Q028, A9, Q011.
+  - wanted for: All descending and motor neurons of the male nerve cord proofread, curated and matched to light microscopy; direct descending-to-motor connections are infrequent; neuron communities are identified. The male nerve cord is the dataset MaleCNS's leg motor neuron names come from (inferred, not stated in the abstract), so this is where the naming of the 38 types and of the numbered ones ([[MNml78]] and so on) is most likely explained. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]], [[Q011 walking pathways coupled|Q011]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Marin 2024.** Marin EC et al. Systematic annotation of a complete adult male Drosophila nerve cord connectome reveals principles of functional organisation. *eLife* 13:RP97766, 2024 (reviewed preprint).
   - link: <https://doi.org/10.7554/eLife.97766>
   - kind: article
   - access: open (eLife)
-  - wanted for: Cell types and developmental lineages of the male nerve cord (as described in the abstract of Cheong 2026). Wanted for the hemilineage of every premotor neuron, and for how the motor neurons were typed. The DOI is as given in a citation in a web search result, and the reviewed-preprint address `elifesciences.org/reviewed-preprints/97766` was among the results; neither page was opened. Bears on: Q028, A9, model.
+  - wanted for: Cell types and developmental lineages of the male nerve cord (as described in the abstract of [[Cheong 2026]]). Wanted for the hemilineage of every premotor neuron, and for how the motor neurons were typed. The DOI is as given in a citation in a web search result, and the reviewed-preprint address `elifesciences.org/reviewed-preprints/97766` was among the results; neither page was opened. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]], model.
   - priority: B
   - read: title; found with: WebSearch
 - [ ] **Takemura 2024.** Takemura S, Hayworth KJ, Huang GB, Januszewski M, Lu Z, Marin EC, Preibisch S, Xu CS et al. A connectome of the male Drosophila ventral nerve cord. *eLife* 13:RP97769, 2024 (reviewed preprint).
   - link: <https://doi.org/10.7554/eLife.97769>
   - kind: article
   - access: open (eLife)
-  - wanted for: The description of the male nerve cord dataset itself. Wanted for what was imaged (whether any of the legs or their nerves were kept, which bears on whether the animal's body can be measured) and for how motor neurons were identified. DOI as given in a citation in a web search result; page not opened. Bears on: Q029 (H3), A9.
+  - wanted for: The description of the male nerve cord dataset itself. Wanted for what was imaged (whether any of the legs or their nerves were kept, which bears on whether the animal's body can be measured) and for how motor neurons were identified. DOI as given in a citation in a web search result; page not opened. Bears on: [[Q029 which animal is the body|Q029]] (H3), [[limitations#^A9|A9]].
   - priority: B
   - read: title; found with: WebSearch
 - [ ] **Baek 2009.** Baek M, Mann RS. Lineage and birth date specify motor neuron targeting and dendritic architecture in adult Drosophila. *J Neurosci* 29(21):6904-16, 2009.
   - link: <https://doi.org/10.1523/JNEUROSCI.1585-09.2009>
   - kind: article
   - access: open (PMC6665603)
-  - wanted for: Birth order, muscle targeting and dendritic arbor for most leg motor neurons, by single-cell labelling; each is born at a characteristic time from a specific lineage, and at least 11 lineages make them. The classical per-neuron map of motor neuron to leg segment and muscle that the connectome papers build on. Bears on: Q028, A9.
+  - wanted for: Birth order, muscle targeting and dendritic arbor for most leg motor neurons, by single-cell labelling; each is born at a characteristic time from a specific lineage, and at least 11 lineages make them. The classical per-neuron map of motor neuron to leg segment and muscle that the connectome papers build on. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Brierley 2012.** Brierley DJ, Rathore K, VijayRaghavan K, Williams DW. Developmental origins and architecture of Drosophila leg motoneurons. *J Comp Neurol* 520(8):1629-49, 2012.
   - link: <https://doi.org/10.1002/cne.23003>
   - kind: article
   - access: unknown
-  - wanted for: Leg motoneurons by lineage with their projection patterns; a comparison of their central projections with the muscles they innervate shows "a myotopic map". Wanted as an independent check on a motor neuron's muscle from where its dendrites lie, for the numbered MaleCNS types that have no name. Bears on: Q028, A9.
+  - wanted for: Leg motoneurons by lineage with their projection patterns; a comparison of their central projections with the muscles they innervate shows "a myotopic map". Wanted as an independent check on a motor neuron's muscle from where its dendrites lie, for the numbered MaleCNS types that have no name. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^A9|A9]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Soler 2004.** Soler C, Daczewska M, Da Ponte JP, Dastugue B, Jagla K. Coordinated development of muscles and tendons of the Drosophila leg. *Development* 131(24):6041-51, 2004.
   - link: <https://doi.org/10.1242/dev.01527>
   - kind: article
   - access: unknown
-  - wanted for: The abstract says it describes "all the muscles and tendons present in the adult leg", the first revisit of the leg musculature since Miller's description, and shows tendons inside the leg segments. The anatomical list of muscles, segment by segment, to set against the body's twelve groups a leg and the "fourteen or so" that is from memory. Bears on: Q028, H5, body.
+  - wanted for: The abstract says it describes "all the muscles and tendons present in the adult leg", the first revisit of the leg musculature since Miller's description, and shows tendons inside the leg segments. The anatomical list of muscles, segment by segment, to set against the body's twelve groups a leg and the "fourteen or so" that is from memory. Bears on: [[Q028 leg motor neurons|Q028]], H5, body.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Kuan 2020.** Kuan AT, Phelps JS, Thomas LA, Nguyen TM, Han J, Chen CL, Azevedo AW, et al. (12 authors; last authors Pacureanu A, Lee WA). Dense neuronal reconstruction through X-ray holographic nano-tomography. *Nat Neurosci* 23(12):1637-1643, 2020.
   - link: <https://doi.org/10.1038/s41593-020-0704-9>
   - kind: article
   - access: open (PMC8354006)
-  - wanted for: An adult fly leg imaged whole at under 100 nm, enough "to comprehensively catalog mechanosensory neurons and trace individual motor axons from muscles to the central nervous system". The X-ray volume behind the motor neuron atlas; may have counts of sensory neurons by organ in one leg, and muscle geometry (attachment points, fibre lengths) that a muscle's line of pull could be taken from. Bears on: Q028, H5, E8.
+  - wanted for: An adult fly leg imaged whole at under 100 nm, enough "to comprehensively catalog mechanosensory neurons and trace individual motor axons from muscles to the central nervous system". The X-ray volume behind the motor neuron atlas; may have counts of sensory neurons by organ in one leg, and muscle geometry (attachment points, fibre lengths) that a muscle's line of pull could be taken from. Bears on: [[Q028 leg motor neurons|Q028]], H5, [[limitations#^E8|E8]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Phelps 2021.** Phelps JS, Hildebrand DGC, Graham BJ, Kuan AT, Thomas LA, Nguyen TM, Buhmann J, et al. (15 authors; last authors Tuthill JC, Lee WA). Reconstruction of motor control circuits in adult Drosophila using automated transmission electron microscopy. *Cell* 184(3):759-774.e18, 2021.
   - link: <https://doi.org/10.1016/j.cell.2020.12.013>
   - kind: article
   - access: open (PMC8312698)
-  - wanted for: All 507 motor neurons of the limbs reconstructed in a female nerve cord; a specific class of leg sensory neurons synapses directly onto the motor neurons with the largest axons on both sides of the body, "a unique pathway for fast limb control". The count (to set against MaleCNS's 381 leg and 67 wing) and a monosynaptic sensory-to-motor path that can be looked for in MaleCNS. Bears on: Q028, Q030, experiment library.
+  - wanted for: All 507 motor neurons of the limbs reconstructed in a female nerve cord; a specific class of leg sensory neurons synapses directly onto the motor neurons with the largest axons on both sides of the body, "a unique pathway for fast limb control". The count (to set against MaleCNS's 381 leg and 67 wing) and a monosynaptic sensory-to-motor path that can be looked for in MaleCNS. Bears on: [[Q028 leg motor neurons|Q028]], [[Q030 the tick|Q030]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Sustar 2026.** Sustar A, Qiu C, Xiong Y, Dickman DK, Tuthill JC. Glutamate receptor composition at Drosophila neuromuscular junctions depends on developmental stage and muscle identity. *eLife* 15, 2026.
   - link: <https://doi.org/10.7554/eLife.111371>
   - kind: article
   - access: open (PMC13722416; eLife)
-  - wanted for: Adult leg and flight muscles express different glutamate receptors from larval muscle; adjacent flexor and extensor muscles of the femur differ; a glutamate-gated chloride channel is expressed outside the synapse. Says that the junction from motor neuron to muscle cannot be copied from the larva, and that muscles of one leg segment are not alike. Bears on: Q028, H4.
+  - wanted for: Adult leg and flight muscles express different glutamate receptors from larval muscle; adjacent flexor and extensor muscles of the femur differ; a glutamate-gated chloride channel is expressed outside the synapse. Says that the junction from motor neuron to muscle cannot be copied from the larva, and that muscles of one leg segment are not alike. Bears on: [[Q028 leg motor neurons|Q028]], H4.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Özdil 2025.** Özdil PG, Ning C, Phelps JS, Wang-Chen S, Elisha G, Blanke A, Ijspeert A, Ramdya P. Musculoskeletal simulation of limb movement biomechanics in Drosophila melanogaster. *arXiv* 2509.06426, 2025 (a search result lists it at ICLR 2026).
   - link: <https://arxiv.org/abs/2509.06426>
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: A model of the fly's leg muscles with a Hill-type muscle, built from high-resolution X-ray scans of several fixed specimens, in OpenSim and MuJoCo; reports that passive damping and stiffness help imitation learning (all from a search summary of the abstract). The only musculoskeletal model of the fly leg found: muscle by muscle geometry, lines of pull and parameters, which is what the body's "torque with a top speed" would be replaced with. Bears on: Q028, H4, H5, body.
+  - wanted for: A model of the fly's leg muscles with a Hill-type muscle, built from high-resolution X-ray scans of several fixed specimens, in OpenSim and MuJoCo; reports that passive damping and stiffness help imitation learning (all from a search summary of the abstract). The only musculoskeletal model of the fly leg found: muscle by muscle geometry, lines of pull and parameters, which is what the body's "torque with a top speed" would be replaced with. Bears on: [[Q028 leg motor neurons|Q028]], H4, H5, body.
   - priority: A
   - read: abstract; found with: WebSearch
 - [ ] **Hooper 2009.** Hooper SL, Guschlbauer C, Blümel M, Rosenbaum P, Gruhn M, Akay T, Büschges A. Neural control of unloaded leg posture and of leg swing in stick insect, cockroach, and mouse differs from that in larger animals. *J Neurosci* 29(13):4109-19, 2009.
@@ -113,14 +113,14 @@
   - link: <https://doi.org/10.1242/jeb.02729>
   - kind: article
   - access: unknown
-  - wanted for: Stick insect (no such measurement was found for a fly leg muscle). From the title, the biomechanical properties of a walking leg muscle; may have force-length and force-velocity curves, twitch and tetanus time courses. A stand-in source for the shape of a leg muscle's response until the fly's is measured. The same group's parameter sets for Hill-type models of this muscle are Blümel M, Hooper SL, Guschlbauer C, White WE, Büschges A, *Biol Cybern* 106(10):543-58, 2012 (doi 10.1007/s00422-012-0531-5) and its companion on animal-to-animal variation (doi 10.1007/s00422-012-0530-6), both seen by title only. Bears on: Q028, H4.
+  - wanted for: Stick insect (no such measurement was found for a fly leg muscle). From the title, the biomechanical properties of a walking leg muscle; may have force-length and force-velocity curves, twitch and tetanus time courses. A stand-in source for the shape of a leg muscle's response until the fly's is measured. The same group's parameter sets for Hill-type models of this muscle are Blümel M, Hooper SL, Guschlbauer C, White WE, Büschges A, *Biol Cybern* 106(10):543-58, 2012 (doi 10.1007/s00422-012-0531-5) and its companion on animal-to-animal variation (doi 10.1007/s00422-012-0530-6), both seen by title only. Bears on: [[Q028 leg motor neurons|Q028]], H4.
   - priority: B
   - read: title; found with: PubMed
 - [ ] **Enriquez 2015.** Enriquez J, Venkatasubramanian L, Baek M, Peterson M, Aghayeva U, Mann RS. Specification of individual adult motor neuron morphologies by combinatorial transcription factor codes. *Neuron* 86(4):955-970, 2015.
   - link: <https://doi.org/10.1016/j.neuron.2015.04.011>
   - kind: article
   - access: open (PMC4441546)
-  - wanted for: Seven identified leg motor neurons from one neuroblast, each with its muscle target; removing one transcription factor changes muscle targeting and gives "a highly specific walking defect". An experiment that could be encoded: a named motor neuron mis-targeted, a named change in walking. Bears on: Q028, experiment library.
+  - wanted for: Seven identified leg motor neurons from one neuroblast, each with its muscle target; removing one transcription factor changes muscle targeting and gives "a highly specific walking defect". An experiment that could be encoded: a named motor neuron mis-targeted, a named change in walking. Bears on: [[Q028 leg motor neurons|Q028]], experiment library.
   - priority: C
   - read: abstract; found with: PubMed
 ### 2. Leg mechanics and kinematics
@@ -129,14 +129,14 @@
   - link: <https://doi.org/10.64898/2026.05.03.722293>
   - kind: preprint
   - access: open (PMC13174342; bioRxiv)
-  - wanted for: Markerless whole-body 3D pose of flies moving freely on the ground: seven cameras at 800 frames a second, 50 keypoints, then an inverse-kinematics fit "constrained by a biomechanical body model" to give anatomically feasible joint trajectories. A web search summary says it presents a large, accessible dataset. Joint angles through a step for an untethered fly, already expressed on a body model's joints: the comparison data plan phase 8 step 4 asks for. Which body model, and whether both sexes were recorded, the abstract as read does not say. Bears on: Q028, Q029, H7, M3, body.
+  - wanted for: Markerless whole-body 3D pose of flies moving freely on the ground: seven cameras at 800 frames a second, 50 keypoints, then an inverse-kinematics fit "constrained by a biomechanical body model" to give anatomically feasible joint trajectories. A web search summary says it presents a large, accessible dataset. Joint angles through a step for an untethered fly, already expressed on a body model's joints: the comparison data plan phase 8 step 4 asks for. Which body model, and whether both sexes were recorded, the abstract as read does not say. Bears on: [[Q028 leg motor neurons|Q028]], [[Q029 which animal is the body|Q029]], H7, M3, body.
   - priority: A
   - read: abstract; found with: WebSearch, then PubMed
 - [ ] **Karashchuk 2021.** Karashchuk P, Rupp KL, Dickinson ES, Walling-Bell S, Sanders E, Azim E, Brunton BW, Tuthill JC. Anipose: A toolkit for robust markerless 3D pose estimation. *Cell Rep* 36(13):109730, 2021.
   - link: <https://doi.org/10.1016/j.celrep.2021.109730>
   - kind: article
   - access: open (PMC8498918)
-  - wanted for: 3D joint angles of walking flies; the abstract reports "a key role for joint rotation in motor control of fly walking". A search summary adds that middle legs move mainly by rotating coxa and femur and front and hind legs by flexing the tibia, which is the statement the body's choice of driven hinges (the femur's twist, the three hinges at the body) should be checked against. Bears on: Q028, H5, H15, body.
+  - wanted for: 3D joint angles of walking flies; the abstract reports "a key role for joint rotation in motor control of fly walking". A search summary adds that middle legs move mainly by rotating coxa and femur and front and hind legs by flexing the tibia, which is the statement the body's choice of driven hinges (the femur's twist, the three hinges at the body) should be checked against. Bears on: [[Q028 leg motor neurons|Q028]], H5, H15, body.
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.nzs7h44s4> (search result: "Fly and mouse tracking models and kinematics related to Anipose toolkit paper", with `flyangles-dataset.zip`, 3D kinematics from 39 wild-type Berlin flies; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -144,7 +144,7 @@
   - link: <https://doi.org/10.1016/j.cub.2024.08.006>
   - kind: article
   - access: open (PMC11461123)
-  - wanted for: 3D kinematics of flies made to walk on a treadmill, compared with freely walking and tethered flies: treadmill and free walking have similar step kinematics, tethered walking is "subtly different"; silencing mechanosensory neurons changes step kinematics at all speeds. Says which published kinematics are safe to compare a free simulated fly with, and gives silencing experiments with a stated outcome. Bears on: Q028, E8, experiment library.
+  - wanted for: 3D kinematics of flies made to walk on a treadmill, compared with freely walking and tethered flies: treadmill and free walking have similar step kinematics, tethered walking is "subtly different"; silencing mechanosensory neurons changes step kinematics at all speeds. Says which published kinematics are safe to compare a free simulated fly with, and gives silencing experiments with a stated outcome. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^E8|E8]], experiment library.
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.mpg4f4r73> (search result: tracked keypoints of treadmill, freely and tethered walking flies; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -152,7 +152,7 @@
   - link: <https://doi.org/10.3389/fbioe.2024.1357598>
   - kind: article
   - access: open (PMC11233710)
-  - wanted for: A kinematic leg model in which segment lengths and the main rotational axes of the joints were taken from anatomical landmarks (the joint condyles), with "natural oblique joint axes", fitted to 3D leg postures of walking flies. An independent, measured answer to what joints a fly's leg has and how their axes lie, to check the flybody model's eleven hinges against (limitations H2, H7 and H15 all say the fly's own joints were not checked at a source). Bears on: Q028, H2, H7, H15, body.
+  - wanted for: A kinematic leg model in which segment lengths and the main rotational axes of the joints were taken from anatomical landmarks (the joint condyles), with "natural oblique joint axes", fitted to 3D leg postures of walking flies. An independent, measured answer to what joints a fly's leg has and how their axes lie, to check the flybody model's eleven hinges against (limitations H2, H7 and H15 all say the fly's own joints were not checked at a source). Bears on: [[Q028 leg motor neurons|Q028]], H2, H7, H15, body.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Ono 2025.** Nozomi Ono et al. Bi-Axial Micro Force Plate Utilizing Dual Laser Displacement Meters for Ground Reaction Force Measurement in Fruit Flies. *IEEE Sensors Journal*, 2025.
@@ -173,14 +173,14 @@
   - link: <https://consensus.app/papers/details/w:3ae2ca37-711f-432f-b6d0-d942b6898830/?utm_source=claude_desktop>
   - kind: article
   - access: unknown
-  - wanted for: A force plate demonstration on a fruit fly: "The average GRF was 6.5 μN, which was equal to the weight of a fruit fly" (that is about 0.66 mg; the sex is not given in the abstract). A measured weight to set beside the flybody model's 0.983 mg. No DOI was returned. Bears on: Q021, Q029, A2.
+  - wanted for: A force plate demonstration on a fruit fly: "The average GRF was 6.5 μN, which was equal to the weight of a fruit fly" (that is about 0.66 mg; the sex is not given in the abstract). A measured weight to set beside the flybody model's 0.983 mg. No DOI was returned. Bears on: [[Q021 body constants|Q021]], [[Q029 which animal is the body|Q029]], [[limitations#^A2|A2]].
   - priority: B
   - read: abstract; found with: Consensus
 - [ ] **Ramdya 2017.** Ramdya P, Thandiackal R, Cherney R, Asselborn T, Benton R, Ijspeert AJ, Floreano D. Climbing favours the tripod gait over alternative faster insect gaits. *Nat Commun* 8:14494, 2017.
   - link: <https://doi.org/10.1038/ncomms14494>
   - kind: article
   - access: open (PMC5321742)
-  - wanted for: In a model based on the fly, the tripod gait emerges when fast upward climbing with leg adhesion is optimised, and two-legged "bipod" gaits are fastest on flat ground without adhesion; real flies with their adhesive leg structures covered show atypical gaits. An experiment that could be encoded once the feet can adhere (adhesion off should change the gait), and a warning that a body without adhesion may favour a gait the fly does not use. Bears on: H9, G1, experiment library, body.
+  - wanted for: In a model based on the fly, the tripod gait emerges when fast upward climbing with leg adhesion is optimised, and two-legged "bipod" gaits are fastest on flat ground without adhesion; real flies with their adhesive leg structures covered show atypical gaits. An experiment that could be encoded once the feet can adhere (adhesion off should change the gait), and a warning that a body without adhesion may favour a gait the fly does not use. Bears on: H9, [[limitations#^G1|G1]], experiment library, body.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Hüsken 2015.** Hüsken M, Hufnagel K, Mende K, Appel E, Meyer H, Peisker H, Tögel M, et al. (11 authors; last authors Gorb SN, Paululat A). Adhesive pad differentiation in Drosophila melanogaster depends on the Polycomb group gene Su(z)2. *J Exp Biol* 218(Pt 8):1159-65, 2015.
@@ -194,37 +194,37 @@
   - link: <https://doi.org/10.7554/eLife.65878>
   - kind: article
   - access: open (PMC7932689; eLife)
-  - wanted for: Movement of the centre of mass at high resolution with footprint positions; a modified tripod gait that changes only marginally with speed; a spring-loaded inverted pendulum model (ARSLIP) whose effective leg springs stiffen with speed through the shape of the tripod. Centre-of-mass height and speed through a step are a test of the whole jointed body that needs no joint data. Bears on: G1, G7, H8, body.
+  - wanted for: Movement of the centre of mass at high resolution with footprint positions; a modified tripod gait that changes only marginally with speed; a spring-loaded inverted pendulum model (ARSLIP) whose effective leg springs stiffen with speed through the shape of the tripod. Centre-of-mass height and speed through a step are a test of the whole jointed body that needs no joint data. Bears on: [[limitations#^G1|G1]], [[limitations#^G7|G7]], H8, body.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Wang-Chen 2026.** Wang-Chen S, Stimpfling VA, Azcorra M, Ramdya P. Precise kinematic and muscle recording in freely behaving flies enabled by closed-loop tracking and annotation-free pose estimation. *bioRxiv*, 2026.
   - link: <https://www.epfl.ch/labs/ramdya-lab/wp-content/uploads/2026/03/WangChen_Spotlight_bioRxiv_v1.pdf>
   - kind: preprint
   - access: open (laboratory page; no DOI was returned by any tool)
-  - wanted for: Untethered flies recorded at 6 µm a pixel and 330 Hz with optical recording of leg muscle activity through a calcium reporter; 3D keypoints from one camera; behaviours replayed in NeuroMechFly "to infer forces generated and experienced by the fly's limbs"; the legs' long-tendon muscles activate on mechanical vibration. Muscle activity during free behaviour, which nothing else found has, and a function for the long tendon muscle that the jointed body has no group for. Bears on: Q028, H5, H6.
+  - wanted for: Untethered flies recorded at 6 µm a pixel and 330 Hz with optical recording of leg muscle activity through a calcium reporter; 3D keypoints from one camera; behaviours replayed in NeuroMechFly "to infer forces generated and experienced by the fly's limbs"; the legs' long-tendon muscles activate on mechanical vibration. Muscle activity during free behaviour, which nothing else found has, and a function for the long tendon muscle that the jointed body has no group for. Bears on: [[Q028 leg motor neurons|Q028]], H5, H6.
   - priority: B
   - read: abstract; found with: Consensus, then WebSearch
 ### 3. Walking behaviour, quantified
 
-- [ ] **Strauss 1990.** Strauss R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. *J Comp Physiol A* 167(3):403-12, 1990.
+- [ ] **[[Strauss 1990]].** Strauss R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. *J Comp Physiol A* 167(3):403-12, 1990.
   - link: <https://doi.org/10.1007/BF00192575>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: Film analysis of leg coordination. From the abstract: alternating tripod at the fastest walking, deviating towards tetrapod with step period; mean step length increases with step frequency; swing duration increases with step period and plateaus beyond a period of about 110 ms; middle legs swing faster; walking is usually started in tripod coordination; flies can stop abruptly or over about one metachronal wave. This contradicts two things the reduced body's gait stand-in assumes (a swing of constant duration, a step of about the same length at any speed: G7) and covers turning. Bears on: Q021, G1, G4, G7.
+  - wanted for: Film analysis of leg coordination. From the abstract: alternating tripod at the fastest walking, deviating towards tetrapod with step period; mean step length increases with step frequency; swing duration increases with step period and plateaus beyond a period of about 110 ms; middle legs swing faster; walking is usually started in tripod coordination; flies can stop abruptly or over about one metachronal wave. This contradicts two things the reduced body's gait stand-in assumes (a swing of constant duration, a step of about the same length at any speed: [[limitations#^G7|G7]]) and covers turning. Bears on: [[Q021 body constants|Q021]], [[limitations#^G1|G1]], [[limitations#^G4|G4]], [[limitations#^G7|G7]].
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Mendes 2013.** Mendes CS, Bartos I, Akay T, Márka S, Mann RS. Quantification of gait parameters in freely walking wild type and sensory deprived Drosophila melanogaster. *eLife* 2:e00231, 2013.
+- [ ] **[[Mendes 2013]].** Mendes CS, Bartos I, Akay T, Márka S, Mann RS. Quantification of gait parameters in freely walking wild type and sensory deprived Drosophila melanogaster. *eLife* 2:e00231, 2013.
   - link: <https://doi.org/10.7554/eLife.00231>
   - kind: article
   - access: open (PMC3545443; eLife)
-  - wanted for: Gait, tarsal positioning and inter-leg coordination of freely walking flies by an optical footprint method, in wild-type and in flies deprived of leg sensory input. The source the reduced body cites (not read) for a swing of 30 ms constant with speed; to be read for that number and for what removing proprioception does to gait at each speed. Bears on: Q021, G4, G7, E8, experiment library.
+  - wanted for: Gait, tarsal positioning and inter-leg coordination of freely walking flies by an optical footprint method, in wild-type and in flies deprived of leg sensory input. The source the reduced body cites (not read) for a swing of 30 ms constant with speed; to be read for that number and for what removing proprioception does to gait at each speed. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^G7|G7]], [[limitations#^E8|E8]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **DeAngelis 2019.** DeAngelis BD, Zavatone-Veth JA, Clark DA. The manifold structure of limb coordination in walking Drosophila. *eLife* 8, 2019.
+- [ ] **[[DeAngelis 2019]].** DeAngelis BD, Zavatone-Veth JA, Clark DA. The manifold structure of limb coordination in walking Drosophila. *eLife* 8, 2019.
   - link: <https://doi.org/10.7554/eLife.46409>
   - kind: article
   - access: open (PMC6598772; eLife)
-  - wanted for: A single continuum of coordination patterns with no preferred configurations; spontaneous symmetric variation follows one control parameter, stance duration; asymmetric variation is small limb-specific changes. The source the reduced body cites (not read) for its stance law `0.9328 * v^-1.025` and top speed; to be read for the law, the speed range and the turning data. A correction exists (*eLife* 9, 2020, doi 10.7554/eLife.65214); a search summary says it fixes a sign error in the coherence analysis that changes the tetrapod and wave coherences and not the tripod ones, which should be confirmed. Bears on: Q021, G1, G4, G7.
+  - wanted for: A single continuum of coordination patterns with no preferred configurations; spontaneous symmetric variation follows one control parameter, stance duration; asymmetric variation is small limb-specific changes. The source the reduced body cites (not read) for its stance law `0.9328 * v^-1.025` and top speed; to be read for the law, the speed range and the turning data. A correction exists (*eLife* 9, 2020, doi 10.7554/eLife.65214); a search summary says it fixes a sign error in the coherence analysis that changes the tetrapod and wave coherences and not the tripod ones, which should be confirmed. Bears on: [[Q021 body constants|Q021]], [[limitations#^G1|G1]], [[limitations#^G4|G4]], [[limitations#^G7|G7]].
   - data: <https://doi.org/10.5061/dryad.3p9h20r> (search result: "Data from: The manifold structure of limb coordination in walking Drosophila"; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -232,14 +232,14 @@
   - link: <https://doi.org/10.1242/jeb.078139>
   - kind: article
   - access: unknown
-  - wanted for: Inter-leg coordination against speed in four strains of similar size that walk at different speed ranges. May have stance and swing duration and step length against speed over the widest speed range, by strain. Bears on: Q021, G1, G7.
+  - wanted for: Inter-leg coordination against speed in four strains of similar size that walk at different speed ranges. May have stance and swing duration and step length against speed over the widest speed range, by strain. Bears on: [[Q021 body constants|Q021]], [[limitations#^G1|G1]], [[limitations#^G7|G7]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Szczecinski 2018.** Szczecinski NS, Bockemühl T, Chockley AS, Büschges A. Static stability predicts the continuum of interleg coordination patterns in Drosophila. *J Exp Biol* 221(Pt 22), 2018.
   - link: <https://doi.org/10.1242/jeb.189142>
   - kind: article
   - access: unknown
-  - wanted for: An explanation of why coordination shifts from tetrapod-like at low speed to tripod at high speed, from static stability. A model with one criterion that predicts coordination at each speed: a check a walking jointed body can be held to without engineering a gait. Bears on: G1, model.
+  - wanted for: An explanation of why coordination shifts from tetrapod-like at low speed to tripod at high speed, from static stability. A model with one criterion that predicts coordination at each speed: a check a walking jointed body can be held to without engineering a gait. Bears on: [[limitations#^G1|G1]], model.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Godesberg 2024.** Godesberg V, Bockemühl T, Büschges A. Natural variability and individuality of walking behavior in Drosophila. *J Exp Biol* 227(22), 2024.
@@ -253,7 +253,7 @@
   - link: <https://doi.org/10.1016/j.cub.2022.05.039>
   - kind: article
   - access: open (PMC9329251)
-  - wanted for: Unconstrained walking of 13 species and 15 strains in a 1 m by 1 m arena, in one behaviour space of walking movements whose structure is conserved while the order of movements differs. Long free-walking trajectories with no walls nearby: bout lengths, speeds and turns for the fly alone. Bears on: Q021, D1, experiment library.
+  - wanted for: Unconstrained walking of 13 species and 15 strains in a 1 m by 1 m arena, in one behaviour space of walking movements whose structure is conserved while the order of movements differs. Long free-walking trajectories with no walls nearby: bout lengths, speeds and turns for the fly alone. Bears on: [[Q021 body constants|Q021]], [[limitations#^D1|D1]], experiment library.
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.z8w9ghxfc> (search result; not opened)
   - priority: B
   - read: abstract; found with: WebSearch, then PubMed
@@ -261,7 +261,7 @@
   - link: <https://doi.org/10.7554/eLife.26410>
   - kind: article
   - access: open (PMC5526672; eLife)
-  - wanted for: Movement elements identified from the dynamics of walking, consistent over hundreds of milliseconds, and a generative stochastic model that reproduces individual sequences over seconds. A statistical description of the walking trajectory that a simulated fly's trajectory can be scored against. Bears on: experiment library, D1.
+  - wanted for: Movement elements identified from the dynamics of walking, consistent over hundreds of milliseconds, and a generative stochastic model that reproduces individual sequences over seconds. A statistical description of the walking trajectory that a simulated fly's trajectory can be scored against. Bears on: experiment library, [[limitations#^D1|D1]].
   - data: <https://doi.org/10.5061/dryad.854j2> (the Dryad DOI appeared in a search result through a library proxy; not opened)
   - priority: B
   - read: abstract; found with: PubMed
@@ -269,21 +269,21 @@
   - link: <https://doi.org/10.1016/j.beproc.2004.04.003>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: A single fly in a small arena: distance, number and duration of episodes of activity and inactivity, mean walking speed, turning angle, angular velocity. The durations of inactivity follow a power law and those of activity do not; "the majority of these parameters are sexually dimorphic". Bout statistics by sex, for a model whose fly stands still unless driven. Bears on: D1, Q016, Q021.
+  - wanted for: A single fly in a small arena: distance, number and duration of episodes of activity and inactivity, mean walking speed, turning angle, angular velocity. The durations of inactivity follow a power law and those of activity do not; "the majority of these parameters are sexually dimorphic". Bout statistics by sex, for a model whose fly stands still unless driven. Bears on: [[limitations#^D1|D1]], [[Q016 resting state|Q016]], [[Q021 body constants|Q021]].
   - priority: B
   - read: abstract; found with: Consensus, then PubMed
 - [ ] **Geurten 2014.** Geurten BR, Jähde P, Corthals K, Göpfert MC. Saccadic body turns in walking Drosophila. *Front Behav Neurosci* 8:365, 2014.
   - link: <https://doi.org/10.3389/fnbeh.2014.00365>
   - kind: article
   - access: open (PMC4205811)
-  - wanted for: Walking flies separate rotation from translation, "quickly turning their bodies by 15 degrees within a tenth of a second"; the head moves with the body during these turns. A number for the size and speed of a walking turn, against the reduced body's 400 degrees per second from one project. Bears on: Q021, G4, G5.
+  - wanted for: Walking flies separate rotation from translation, "quickly turning their bodies by 15 degrees within a tenth of a second"; the head moves with the body during these turns. A number for the size and speed of a walking turn, against the reduced body's 400 degrees per second from one project. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^G5|G5]].
   - priority: B
   - read: abstract; found with: Consensus, then PubMed
 - [ ] **Gattuso 2025.** Gattuso HC, van Hassel KA, Freed JD, Nuñez KM, de la Rea B, May CE, Ermentrout B, Victor JD, Nagel KI. Inhibitory control explains locomotor statistics in walking Drosophila. *Proc Natl Acad Sci U S A* 122(16):e2407626122, 2025.
   - link: <https://doi.org/10.1073/pnas.2407626122>
   - kind: article
   - access: open (PMC12037020)
-  - wanted for: Statistics of ground speed and angular velocity in baseline walking, upwind running and search; a model in which contralateral inhibition sets them; two populations of inhibitory neurons of the lateral accessory lobe found from the connectome, one whose activation gives the signatures of local search and one, including a single neuron pair, that regulates ground speed in both directions. Named premotor brain neurons with activation outcomes, and a model of locomotor statistics tied to the connectome. Bears on: Q006, Q011, experiment library, model.
+  - wanted for: Statistics of ground speed and angular velocity in baseline walking, upwind running and search; a model in which contralateral inhibition sets them; two populations of inhibitory neurons of the lateral accessory lobe found from the connectome, one whose activation gives the signatures of local search and one, including a single neuron pair, that regulates ground speed in both directions. Named premotor brain neurons with activation outcomes, and a model of locomotor statistics tied to the connectome. Bears on: [[Q006 steering bias|Q006]], [[Q011 walking pathways coupled|Q011]], experiment library, model.
   - priority: B
   - read: abstract; found with: Consensus, then PubMed
 ### 4. Leg mechanosensation
@@ -292,49 +292,49 @@
   - link: <https://doi.org/10.1016/j.neuron.2018.09.009>
   - kind: article
   - access: open (PMC6481666)
-  - wanted for: Calcium imaging of the leg's proprioceptor axons while the tibia is moved: one group of axons encodes tibia position (flexion or extension), another movement direction, a third bidirectional movement and vibration frequency. The tuning of the three kinds of cell that the harness now drives all alike (E8); to be read for the tuning curves (angle ranges, speeds, vibration frequencies) so that each kind can be driven by its own quantity. Bears on: E8, Q002, Q028.
+  - wanted for: Calcium imaging of the leg's proprioceptor axons while the tibia is moved: one group of axons encodes tibia position (flexion or extension), another movement direction, a third bidirectional movement and vibration frequency. The tuning of the three kinds of cell that the harness now drives all alike ([[limitations#^E8|E8]]); to be read for the tuning curves (angle ranges, speeds, vibration frequencies) so that each kind can be driven by its own quantity. Bears on: [[limitations#^E8|E8]], [[Q002 leg contact and flight|Q002]], [[Q028 leg motor neurons|Q028]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Mamiya 2023.** Mamiya A, Sustar A, Siwanowicz I, Qi Y, Lu TC, Gurung P, Chen C, et al. (14 authors; last authors Mhatre N, Tuthill JC). Biomechanical origins of proprioceptor feature selectivity and topographic maps in the Drosophila leg. *Neuron* 111(20):3230-3243.e14, 2023.
   - link: <https://doi.org/10.1016/j.neuron.2023.07.009>
   - kind: article
   - access: open (PMC10644877)
-  - wanted for: Proprioceptor subtypes do not differ in their mechanosensitive channels but in how they are attached: a reconstruction of the cells and their tendons, a biomechanical model that explains selectivity for joint angle, and a topographic map of joint angle confirmed by imaging. A model from joint angle to the response of each cell, which is the form a harness entry for joint angle needs. Bears on: E8, E9, Q028, model.
+  - wanted for: Proprioceptor subtypes do not differ in their mechanosensitive channels but in how they are attached: a reconstruction of the cells and their tendons, a biomechanical model that explains selectivity for joint angle, and a topographic map of joint angle confirmed by imaging. A model from joint angle to the response of each cell, which is the form a harness entry for joint angle needs. Bears on: [[limitations#^E8|E8]], [[limitations#^E9|E9]], [[Q028 leg motor neurons|Q028]], model.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Agrawal 2020.** Agrawal S, Dickinson ES, Sustar A, Gurung P, Shepherd D, Truman JW, Tuthill JC. Central processing of leg proprioception in Drosophila. *eLife* 9, 2020.
   - link: <https://doi.org/10.7554/eLife.60299>
   - kind: article
   - access: open (PMC7752136; eLife)
-  - wanted for: Three central cell types downstream of the position, movement and vibration proprioceptors, each with a recording and an activation result: 13Bα encodes femur-tibia angle and changes tibia posture; 9Aα drives changes in leg posture and encodes movement, vibration and angle together; activating 10Bα, which encodes vibration at specific joint angles, makes walking flies pause. Three experiments that can be encoded on the jointed body, and a possible reason why driving the vibration cells with the others slows the walk (finding 19). Bears on: E8, Q002, experiment library.
+  - wanted for: Three central cell types downstream of the position, movement and vibration proprioceptors, each with a recording and an activation result: 13Bα encodes femur-tibia angle and changes tibia posture; 9Aα drives changes in leg posture and encodes movement, vibration and angle together; activating 10Bα, which encodes vibration at specific joint angles, makes walking flies pause. Three experiments that can be encoded on the jointed body, and a possible reason why driving the vibration cells with the others slows the walk (finding 19). Bears on: [[limitations#^E8|E8]], [[Q002 leg contact and flight|Q002]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Chen 2021.** Chen C, Agrawal S, Mark B, Mamiya A, Sustar A, Phelps JS, Lee WA, Dickson BJ, Card GM, Tuthill JC. Functional architecture of neural circuits for leg proprioception in Drosophila. *Curr Biol* 31(23):5163-5175.e7, 2021.
   - link: <https://doi.org/10.1016/j.cub.2021.09.035>
   - kind: article
   - access: open (PMC8665017)
-  - wanted for: A map of functional (not only anatomical) connections from leg proprioceptors: position and directional movement converge on second-order neurons for local feedback control of posture; vibration signals are combined across pairs of legs; in each pathway inhibition gates the flow. Measured functional connectivity is the thing to compare the model's responses with, connection by connection. Bears on: E8, model, experiment library.
+  - wanted for: A map of functional (not only anatomical) connections from leg proprioceptors: position and directional movement converge on second-order neurons for local feedback control of posture; vibration signals are combined across pairs of legs; in each pathway inhibition gates the flow. Measured functional connectivity is the thing to compare the model's responses with, connection by connection. Bears on: [[limitations#^E8|E8]], model, experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Dallmann 2025.** Dallmann CJ, Luo Y, Agrawal S, Mamiya A, Chou GM, Cook A, Sustar A, Brunton BW, Tuthill JC. Selective presynaptic inhibition of leg proprioception in behaving Drosophila. *Nature* 647(8089):445-453, 2025.
   - link: <https://doi.org/10.1038/s41586-025-09554-2>
   - kind: article
   - access: open (PMC13070307)
-  - wanted for: In behaving flies the axons of position-encoding proprioceptors stay active across behaviours while those of movement-encoding proprioceptors are suppressed during walking and grooming, by a class of GABAergic interneurons driven by descending pathways; the suppression goes with self-generated and not passive movement. The fly's own gating of proprioceptive feedback: presynaptic inhibition on axons, which the point-neuron model cannot express, and a reason the model's movement sensors may be too strong in a walking fly. Bears on: E8, B3, B4, Q002, model.
+  - wanted for: In behaving flies the axons of position-encoding proprioceptors stay active across behaviours while those of movement-encoding proprioceptors are suppressed during walking and grooming, by a class of GABAergic interneurons driven by descending pathways; the suppression goes with self-generated and not passive movement. The fly's own gating of proprioceptive feedback: presynaptic inhibition on axons, which the point-neuron model cannot express, and a reason the model's movement sensors may be too strong in a walking fly. Bears on: [[limitations#^E8|E8]], [[limitations#^B3|B3]], [[limitations#^B4|B4]], [[Q002 leg contact and flight|Q002]], model.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Lee 2025.** Lee SJ, Dallmann CJ, Cook A, Tuthill JC, Agrawal S. Divergent neural circuits for proprioceptive and exteroceptive sensing of the Drosophila leg. *Nat Commun* 16(1):4105, 2025.
   - link: <https://doi.org/10.1038/s41467-025-59302-3>
   - kind: article
   - access: open (PMC12048489)
-  - wanted for: Connectome analysis downstream of the femoral chordotonal organ: position and movement cells connect to local leg motor circuits; vibration cells are combined across legs and sent to mechanosensory regions of the brain. Says which of the organ's cells are proprioceptors and which sense the ground's vibration, and so which should be driven by the body's joints and which by the world. Bears on: E8, A4, Q002.
+  - wanted for: Connectome analysis downstream of the femoral chordotonal organ: position and movement cells connect to local leg motor circuits; vibration cells are combined across legs and sent to mechanosensory regions of the brain. Says which of the organ's cells are proprioceptors and which sense the ground's vibration, and so which should be driven by the body's joints and which by the world. Bears on: [[limitations#^E8|E8]], [[limitations#^A4|A4]], [[Q002 leg contact and flight|Q002]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Pratt 2026.** Pratt BG, Dallmann CJ, Chou GM, Siwanowicz I, Walling-Bell S, Cook A, Sustar A, Azevedo A, Tuthill JC. Proprioceptive limit detectors contribute to sensorimotor control of the Drosophila leg. *Nat Commun* 17(1), 2026.
   - link: <https://doi.org/10.1038/s41467-026-69333-z>
   - kind: article
   - access: open (PMC13009157)
-  - wanted for: Hair plates. A hair plate on the coxa (CxHP8) detects the limit of forward leg movement; its axons are wired to excite backward and inhibit forward leg movement; activating it gives a backward postural reflex and silencing it changes the transition from swing to stance. The peripheral morphology and downstream wiring of the other hair plates are reconstructed to predict their functions. A sense the harness has no entry for, tied to joint limits the body already computes, with an activation and a silencing experiment. Bears on: E9, Q028, experiment library.
+  - wanted for: Hair plates. A hair plate on the coxa (CxHP8) detects the limit of forward leg movement; its axons are wired to excite backward and inhibit forward leg movement; activating it gives a backward postural reflex and silencing it changes the transition from swing to stance. The peripheral morphology and downstream wiring of the other hair plates are reconstructed to predict their functions. A sense the harness has no entry for, tied to joint limits the body already computes, with an activation and a silencing experiment. Bears on: [[limitations#^E9|E9]], [[Q028 leg motor neurons|Q028]], experiment library.
   - data: <https://datadryad.org/dataset/doi:10.5061/dryad.fxpnvx153> (search result, under the preprint's title; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -342,101 +342,101 @@
   - link: <https://doi.org/10.1002/cne.24987>
   - kind: article
   - access: unknown
-  - wanted for: The number, place and arrangement of campaniform sensilla on front, middle and hind legs of several flies by scanning electron microscopy; numbers vary between individuals and differ between the legs. The anatomy needed before leg load can be given a harness entry: where on the leg strain is sensed. Bears on: E9, Q002.
+  - wanted for: The number, place and arrangement of campaniform sensilla on front, middle and hind legs of several flies by scanning electron microscopy; numbers vary between individuals and differ between the legs. The anatomy needed before leg load can be given a harness entry: where on the leg strain is sensed. Bears on: [[limitations#^E9|E9]], [[Q002 leg contact and flight|Q002]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Custódio 2026.** Ricardo Duarte Custódio et al. Role of leg campaniform sensilla proprioceptive feedback in Drosophila melanogaster adaptive walking. *bioRxiv*, 2026.
   - link: <https://consensus.app/papers/details/w:75394bb3-5d39-4660-a957-854746b5cd03/?utm_source=claude_desktop>
   - kind: preprint
   - access: open (bioRxiv; no DOI was returned by any tool)
-  - wanted for: A genetic line labelling all campaniform sensilla. Activating them evokes activity in many leg muscles (two-photon imaging); inhibiting them in freely walking flies lowers the speeds reached, shortens stance amplitude, and breaks inter-leg coordination and posture. The only functional study of load sensing in the fly found; an activation and a silencing experiment for the load channel. Bears on: E9, Q002, experiment library.
+  - wanted for: A genetic line labelling all campaniform sensilla. Activating them evokes activity in many leg muscles (two-photon imaging); inhibiting them in freely walking flies lowers the speeds reached, shortens stance amplitude, and breaks inter-leg coordination and posture. The only functional study of load sensing in the fly found; an activation and a silencing experiment for the load channel. Bears on: [[limitations#^E9|E9]], [[Q002 leg contact and flight|Q002]], experiment library.
   - priority: A
   - read: abstract; found with: Consensus
 - [ ] **Saltin 2025.** Saltin BD, Goldsmith C, Haustein M, Büschges A, Szczecinski NS, Blanke A. A parametric finite element model of leg campaniform sensilla in Drosophila to study campaniform sensilla location and arrangement. *J R Soc Interface* 22(226):20240559, 2025.
   - link: <https://doi.org/10.1098/rsif.2024.0559>
   - kind: article
   - access: open (PMC12056673)
-  - wanted for: A finite element model of the femoral field of campaniform sensilla of the hind leg, loaded with measured kinematics and computed ground reaction forces for forward stepping. The displacements at the sensilla come out smaller than needed to open channels, so "ground reaction forces alone are unlikely to serve CS field activation during forward walking". Bears directly on how load should be encoded (muscle force and not only ground force), and has computed ground reaction forces for a step. Bears on: E9, Q002, model.
+  - wanted for: A finite element model of the femoral field of campaniform sensilla of the hind leg, loaded with measured kinematics and computed ground reaction forces for forward stepping. The displacements at the sensilla come out smaller than needed to open channels, so "ground reaction forces alone are unlikely to serve CS field activation during forward walking". Bears directly on how load should be encoded (muscle force and not only ground force), and has computed ground reaction forces for a step. Bears on: [[limitations#^E9|E9]], [[Q002 leg contact and flight|Q002]], model.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Chockley 2022.** Chockley AS, Dinges GF, Di Cristina G, Ratican S, Bockemühl T, Büschges A. Subsets of leg proprioceptors influence leg kinematics but not interleg coordination in Drosophila melanogaster walking. *J Exp Biol* 225(20), 2022.
   - link: <https://doi.org/10.1242/jeb.244245>
   - kind: article
   - access: unknown
-  - wanted for: Transient optogenetic inhibition of sub-populations of the femoral chordotonal organ (club, hook, claw) during walking; from the title, leg kinematics change and inter-leg coordination does not. Silencing experiments by cell class with a stated outcome for walking. Bears on: E8, experiment library.
+  - wanted for: Transient optogenetic inhibition of sub-populations of the femoral chordotonal organ (club, hook, claw) during walking; from the title, leg kinematics change and inter-leg coordination does not. Silencing experiments by cell class with a stated outcome for walking. Bears on: [[limitations#^E8|E8]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Medeiros 2024.** Medeiros AM, Hobbiss AF, Borges G, Moita M, Mendes CS. Mechanosensory bristles mediate avoidance behavior by triggering sustained local motor activity in Drosophila melanogaster. *Curr Biol* 34(13):2812-2830.e5, 2024.
   - link: <https://doi.org/10.1016/j.cub.2024.05.021>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: The published version, with its authors, of the preprint `references.md` lists without authors ("Mechanosensory stimulation triggers sustained local motor activity", 2022). Activating leg bristles or the femoral chordotonal organ starts forward movement in a still fly; the chordotonal organ needs the brain, the bristles give a fast response and sustained motor activity that needs only the nerve cord. Bears on: Q002, Q010, experiment library; and the open item in `references.md`.
+  - wanted for: The published version, with its authors, of the preprint [[references|references.md]] lists without authors ("Mechanosensory stimulation triggers sustained local motor activity", 2022). Activating leg bristles or the femoral chordotonal organ starts forward movement in a still fly; the chordotonal organ needs the brain, the bristles give a fast response and sustained motor activity that needs only the nerve cord. Bears on: [[Q002 leg contact and flight|Q002]], [[Q010 touch turns the fly|Q010]], experiment library; and the open item in [[references|references.md]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Elabbady 2026.** Elabbady L, Chou GM, Sustar A, Cook A, Collman F, Tuthill JC. A central somatotopic map of the fly leg supports spatially targeted grooming. *Curr Biol* 36(9):2192-2206.e4, 2026.
   - link: <https://doi.org/10.1016/j.cub.2026.03.045>
   - kind: article
   - access: open (PMC13078724)
-  - wanted for: Leg bristle axons are laid out in the nerve cord along the axes of the leg; they target one class of local interneurons with receptive fields of different shapes and sizes, which target premotor neurons that synapse on leg motor neurons, a circuit of four layers; activating second-order interneurons elicits grooming aimed at particular parts of the leg. A map from where a bristle is on the leg to which neuron it is, which a contact sense of the jointed leg needs, and a touch-to-movement path to test. Bears on: Q010, Q002, E6, experiment library.
+  - wanted for: Leg bristle axons are laid out in the nerve cord along the axes of the leg; they target one class of local interneurons with receptive fields of different shapes and sizes, which target premotor neurons that synapse on leg motor neurons, a circuit of four layers; activating second-order interneurons elicits grooming aimed at particular parts of the leg. A map from where a bristle is on the leg to which neuron it is, which a contact sense of the jointed leg needs, and a touch-to-movement path to test. Bears on: [[Q010 touch turns the fly|Q010]], [[Q002 leg contact and flight|Q002]], [[limitations#^E6|E6]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Tsubouchi 2017.** Tsubouchi A, Yano T, Yokoyama TK, Murtin C, Otsuna H, Ito K. Topological and modality-specific representation of somatosensory information in the fly brain. *Science* 358(6363):615-623, 2017.
   - link: <https://doi.org/10.1126/science.aan4428>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: The projections of all somatosensory neuron types in the nerve cord fall into layers by modality; ascending interneurons carry each to its own brain region; pathways from leg sensory neurons "encode distinct qualities of leg movement information and play different roles in ground detection". The ground plan by modality, and a statement about which leg signals tell the fly it is on the ground. Bears on: Q002, Q003, E6.
+  - wanted for: The projections of all somatosensory neuron types in the nerve cord fall into layers by modality; ascending interneurons carry each to its own brain region; pathways from leg sensory neurons "encode distinct qualities of leg movement information and play different roles in ground detection". The ground plan by modality, and a statement about which leg signals tell the fly it is on the ground. Bears on: [[Q002 leg contact and flight|Q002]], [[Q003 loss of contact starts flight|Q003]], [[limitations#^E6|E6]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Höltje 2003.** Höltje M, Hustert R. Rapid mechano-sensory pathways code leg impact and elicit very rapid reflexes in insects. *J Exp Biol* 206(Pt 16):2715-24, 2003.
   - link: <https://doi.org/10.1242/jeb.00492>
   - kind: article
   - access: unknown
-  - wanted for: Locust (no such timing was found for the fly). Delays on the path from leg contact to muscle: at least 8 ms from distal hairs and sensilla to the motor neurons; strain passed through the cuticle in under 1 ms to proximal campaniform sensilla, whose signal reaches the nerve cord in about 1 ms; 5 to 7 ms from the tip of the leg to the neuromuscular synapses. Numbers of the kind the tick question needs, from a larger insect with longer nerves. Bears on: Q030, K1, Q028.
+  - wanted for: Locust (no such timing was found for the fly). Delays on the path from leg contact to muscle: at least 8 ms from distal hairs and sensilla to the motor neurons; strain passed through the cuticle in under 1 ms to proximal campaniform sensilla, whose signal reaches the nerve cord in about 1 ms; 5 to 7 ms from the tip of the leg to the neuromuscular synapses. Numbers of the kind the tick question needs, from a larger insect with longer nerves. Bears on: [[Q030 the tick|Q030]], K1, [[Q028 leg motor neurons|Q028]].
   - priority: B
   - read: abstract; found with: Consensus, then PubMed
 - [ ] **Tuthill 2016b.** Tuthill JC, Wilson RI. Mechanosensation and Adaptive Motor Control in Insects. *Curr Biol* 26(20):R1022-R1038, 2016.
   - link: <https://doi.org/10.1016/j.cub.2016.06.070>
   - kind: review
   - access: open (PMC5120761)
-  - wanted for: A review of how insect mechanoreceptors detect and encode forces and how central circuits use them to guide locomotion, noting that most of the work is in locusts, cockroaches and stick insects. The way in to the classical measurements (reflex gains and latencies, resistance reflex and its reversal, load feedback) that the fly lacks. Bears on: Q030, E8, E9.
+  - wanted for: A review of how insect mechanoreceptors detect and encode forces and how central circuits use them to guide locomotion, noting that most of the work is in locusts, cockroaches and stick insects. The way in to the classical measurements (reflex gains and latencies, resistance reflex and its reversal, load feedback) that the fly lacks. Bears on: [[Q030 the tick|Q030]], [[limitations#^E8|E8]], [[limitations#^E9|E9]].
   - priority: B
   - read: abstract; found with: PubMed
 
 ### 5. Nerve cord circuits for walking
 
-- [ ] **Pugliese 2026.** Pugliese SM, Chou GM, Abe ETT, Turcu D, Lancaster JK, Tuthill JC, Brunton BW. Connectome simulations identify a central pattern generator for fly walking. *Nature*, 2026 (online; no volume given).
+- [ ] **[[Pugliese 2026]].** Pugliese SM, Chou GM, Abe ETT, Turcu D, Lancaster JK, Tuthill JC, Brunton BW. Connectome simulations identify a central pattern generator for fly walking. *Nature*, 2026 (online; no volume given).
   - link: <https://doi.org/10.1038/s41586-026-11195-y>
   - kind: article
   - access: unknown; no PMC id in PubMed (the preprint, doi 10.1101/2025.09.12.675944, is open: PMC13142387)
-  - wanted for: Dynamic simulations of the nerve cord connectomes. A simulated activation screen of descending neurons finds DNg100 the strongest driver of rhythmic leg motor activity; pruning isolates a minimal rhythm circuit of one inhibitory and two excitatory interneurons, necessary and sufficient for motor rhythms in all six legs and in four connectome datasets; a second descending pathway (DNb08) is predicted to drive rhythmic leg movement and confirmed by optogenetics. Answers, for another connectome simulation, what plan phase 8 step 4 asks ("a rhythm source"): which neurons, what neuron model they needed to get a rhythm, and an experiment (DNg100 drive gives a leg rhythm; DNb08 too) to run on MaleCNS before and after any change. Bears on: Q011, Q028, D1, model, experiment library.
+  - wanted for: Dynamic simulations of the nerve cord connectomes. A simulated activation screen of descending neurons finds [[DNg100]] the strongest driver of rhythmic leg motor activity; pruning isolates a minimal rhythm circuit of one inhibitory and two excitatory interneurons, necessary and sufficient for motor rhythms in all six legs and in four connectome datasets; a second descending pathway (DNb08) is predicted to drive rhythmic leg movement and confirmed by optogenetics. Answers, for another connectome simulation, what plan phase 8 step 4 asks ("a rhythm source"): which neurons, what neuron model they needed to get a rhythm, and an experiment ([[DNg100]] drive gives a leg rhythm; DNb08 too) to run on MaleCNS before and after any change. Bears on: [[Q011 walking pathways coupled|Q011]], [[Q028 leg motor neurons|Q028]], [[limitations#^D1|D1]], model, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Bidaye 2026.** Bidaye SS, Sapkal N, Kumar DS, Sunke S, Mancini N, Murakami K. Central versus peripheral neural control of a coordinated walking pattern in Drosophila. *bioRxiv*, 2026.
   - link: <https://doi.org/10.64898/2026.04.29.721658>
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: A sensory-deprivation paradigm separating central from peripheral drive. Each leg has its own pattern generator with an inherent period that shows when proprioceptive feedback is reduced; contact-driven load input and descending input shape the step of one leg; central coupling underlies inter-leg coordination and is modulated by proprioception and descending commands; co-stimulating specific descending neurons speeds the rhythm; circuit motifs are proposed from the connectome. Measured answers to what a body with and without leg feedback should do, by the group whose halting work the project already follows. The bioRxiv record lists Bidaye first; the Consensus index and a news article in a search result give Sapkal as first author. Bears on: Q011, Q002, Q028, experiment library.
+  - wanted for: A sensory-deprivation paradigm separating central from peripheral drive. Each leg has its own pattern generator with an inherent period that shows when proprioceptive feedback is reduced; contact-driven load input and descending input shape the step of one leg; central coupling underlies inter-leg coordination and is modulated by proprioception and descending commands; co-stimulating specific descending neurons speeds the rhythm; circuit motifs are proposed from the connectome. Measured answers to what a body with and without leg feedback should do, by the group whose halting work the project already follows. The bioRxiv record lists Bidaye first; the Consensus index and a news article in a search result give Sapkal as first author. Bears on: [[Q011 walking pathways coupled|Q011]], [[Q002 leg contact and flight|Q002]], [[Q028 leg motor neurons|Q028]], experiment library.
   - priority: A
   - read: abstract; found with: Consensus, then bioRxiv
 - [ ] **Berendes 2016.** Berendes V, Zill SN, Büschges A, Bockemühl T. Speed-dependent interplay between local pattern-generating activity and sensory signals during walking in Drosophila. *J Exp Biol* 219(Pt 23):3781-3793, 2016.
   - link: <https://doi.org/10.1242/jeb.146720>
   - kind: article
   - access: unknown
-  - wanted for: Leg stumps after amputation are still rhythmically active during walking, at a high and relatively constant frequency, while intact legs' frequency follows walking speed. Evidence for a local rhythm in each leg and a number for its frequency without load. Bears on: Q028, model.
+  - wanted for: Leg stumps after amputation are still rhythmically active during walking, at a high and relatively constant frequency, while intact legs' frequency follows walking speed. Evidence for a local rhythm in each leg and a number for its frequency without load. Bears on: [[Q028 leg motor neurons|Q028]], model.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Gowda 2018.** Gowda SBM, Paranjpe PD, Reddy OV, Thiagarajan D, Palliyil S, Reichert H, VijayRaghavan K. GABAergic inhibition of leg motoneurons is required for normal walking behavior in freely moving Drosophila. *Proc Natl Acad Sci U S A* 115(9):E2115-E2124, 2018.
   - link: <https://doi.org/10.1073/pnas.1713869115>
   - kind: article
   - access: open (PMC5834679)
-  - wanted for: Inhibitory input to leg motor neurons suppressed genetically (knocking down receptors in the motor neurons), with walking parameters measured from high-speed video. May have which walking parameters change and by how much. An experiment that can be encoded exactly in the model: remove GABAergic (and may have: glutamatergic) input to leg motor neurons. Bears on: B5, Q028, experiment library.
+  - wanted for: Inhibitory input to leg motor neurons suppressed genetically (knocking down receptors in the motor neurons), with walking parameters measured from high-speed video. May have which walking parameters change and by how much. An experiment that can be encoded exactly in the model: remove GABAergic (and may have: glutamatergic) input to leg motor neurons. Bears on: [[limitations#^B5|B5]], [[Q028 leg motor neurons|Q028]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Syed 2026.** Syed DS, Ravbar P, Simpson JH. Inhibitory circuits control leg movements during Drosophila grooming. *eLife* 14, 2026.
   - link: <https://doi.org/10.7554/eLife.106446>
   - kind: article
   - access: open (PMC12844901; eLife)
-  - wanted for: About 120 GABAergic neurons of the 13A and 13B hemilineages sorted into classes by shape and wiring; pathways that inhibit groups of motor neurons, disinhibit their antagonists and give alternation of flexion and extension; activation and silencing with leg movement quantified during grooming; a computational model built from the anatomy that reproduces rhythmic leg movement. A second connectome-constrained account of rhythm in a leg, this one from inhibition, with named premotor classes and their motor neuron targets. Bears on: Q028, model, experiment library.
+  - wanted for: About 120 GABAergic neurons of the 13A and 13B hemilineages sorted into classes by shape and wiring; pathways that inhibit groups of motor neurons, disinhibit their antagonists and give alternation of flexion and extension; activation and silencing with leg movement quantified during grooming; a computational model built from the anatomy that reproduces rhythmic leg movement. A second connectome-constrained account of rhythm in a leg, this one from inhibition, with named premotor classes and their motor neuron targets. Bears on: [[Q028 leg motor neurons|Q028]], model, experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Harris 2015.** Harris RM, Pfeiffer BD, Rubin GM, Truman JW. Neuron hemilineages provide the functional ground plan for the Drosophila ventral nervous system. *eLife* 4, 2015.
@@ -450,49 +450,49 @@
   - link: <https://doi.org/10.1038/s41593-023-01281-z>
   - kind: article
   - access: open (PMC10076225)
-  - wanted for: Functional imaging of hundreds of genetically identified ascending neurons in behaving flies: they encode behavioural state, carrying self-motion to the anterior ventrolateral protocerebrum and discrete actions to the gnathal ganglia. What ascending neurons report during walking, resting and grooming, type by type; may have a deposited table of encoding per driver line. Bears on: Q002, E4, experiment library.
+  - wanted for: Functional imaging of hundreds of genetically identified ascending neurons in behaving flies: they encode behavioural state, carrying self-motion to the anterior ventrolateral protocerebrum and discrete actions to the gnathal ganglia. What ascending neurons report during walking, resting and grooming, type by type; may have a deposited table of encoding per driver line. Bears on: [[Q002 leg contact and flight|Q002]], [[limitations#^E4|E4]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
-- [ ] **Kuo 2026.** Kuo TW, Bingenheimer B, Ferguson B, Sunam H, Bermedo-Garcia F, Agrawal S. Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing. *bioRxiv*, 2026.
+- [ ] **[[Kuo 2026]].** Kuo TW, Bingenheimer B, Ferguson B, Sunam H, Bermedo-Garcia F, Agrawal S. Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing. *bioRxiv*, 2026.
   - link: <https://doi.org/10.64898/2026.09.14.751322>
   - kind: preprint
   - access: open (PMC13596260; bioRxiv)
-  - wanted for: Already cited by the project (first author only, no DOI): this gives the authors and the DOI. Contact on the distal legs of tethered flying flies stops flight; an inhibitory population of ascending neurons gathers leg mechanosensory input. To be read in full for the identity of those neurons in the connectome, which Q002's next step asks for. Bears on: Q002, Q003, Q020.
+  - wanted for: Already cited by the project (first author only, no DOI): this gives the authors and the DOI. Contact on the distal legs of tethered flying flies stops flight; an inhibitory population of ascending neurons gathers leg mechanosensory input. To be read in full for the identity of those neurons in the connectome, which [[Q002 leg contact and flight|Q002]]'s next step asks for. Bears on: [[Q002 leg contact and flight|Q002]], [[Q003 loss of contact starts flight|Q003]], [[Q020 alarm and landing|Q020]].
   - priority: A
   - read: abstract (through Consensus); found with: Consensus, then PubMed
 - [ ] **Bates 2026.** Bates AS, Phelps JS, Kim M, Yang HH, Matsliah A, Ajabi Z, Perlman E, et al. (101 authors; last authors Wilson RI, Lee WA). Distributed control circuits across a brain-and-cord connectome. *Nature* 656(8129):957-970, 2026.
   - link: <https://doi.org/10.1038/s41586-026-10735-w>
   - kind: article
   - access: open (PMC13518251)
-  - wanted for: A second connectome that joins brain and nerve cord (another animal than MaleCNS). Effector neurons are mainly influenced by sensory neurons of the same body part, in local feedback loops, linked by long-range circuits of ascending and descending neurons in behaviour-centred modules. The second animal that limitation A1 asks for, with legs' local loops described; the left bias of steering (Q006) and the leg motor neuron types could be checked on it. Bears on: A1, Q006, Q028.
+  - wanted for: A second connectome that joins brain and nerve cord (another animal than MaleCNS). Effector neurons are mainly influenced by sensory neurons of the same body part, in local feedback loops, linked by long-range circuits of ascending and descending neurons in behaviour-centred modules. The second animal that limitation [[limitations#^A1|A1]] asks for, with legs' local loops described; the left bias of steering ([[Q006 steering bias|Q006]]) and the leg motor neuron types could be checked on it. Bears on: [[limitations#^A1|A1]], [[Q006 steering bias|Q006]], [[Q028 leg motor neurons|Q028]].
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Stürner 2025.** Stürner T, Brooks P, Serratosa Capdevila L, Morris BJ, Javier A, Fang S, Gkantia M, et al. (37 authors; last authors Jefferis GSXE, Eichler K). Comparative connectomics of Drosophila descending and ascending neurons. *Nature* 643(8070):158-172, 2025.
+- [ ] **[[Sturner 2025|Stürner 2025]].** Stürner T, Brooks P, Serratosa Capdevila L, Morris BJ, Javier A, Fang S, Gkantia M, et al. (37 authors; last authors Jefferis GSXE, Eichler K). Comparative connectomics of Drosophila descending and ascending neurons. *Nature* 643(8070):158-172, 2025.
   - link: <https://doi.org/10.1038/s41586-025-08925-z>
   - kind: article
   - access: open (PMC12222017)
-  - wanted for: Every ascending and descending neuron of the female nervous system described from three datasets and compared with the male nerve cord, matched across sides, datasets and sexes; 51% of descending types matched to driver lines. The table that turns a name from the literature (BDN2, oDN1, DNa02) into a connectome type by something better than a synonyms column. Bears on: Q019, Q001, A5, Q013.
+  - wanted for: Every ascending and descending neuron of the female nervous system described from three datasets and compared with the male nerve cord, matched across sides, datasets and sexes; 51% of descending types matched to driver lines. The table that turns a name from the literature (BDN2, oDN1, [[DNa02]]) into a connectome type by something better than a synonyms column. Bears on: [[Q019 sapkal name correspondence|Q019]], [[Q001 find foxglove|Q001]], [[limitations#^A5|A5]], [[Q013 flight turn neurons|Q013]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Bidaye 2018.** Bidaye SS, Bockemühl T, Büschges A. Six-legged walking in insects: how CPGs, peripheral feedback, and descending signals generate coordinated and adaptive motor rhythms. *J Neurophysiol* 119(2):459-475, 2018.
   - link: <https://doi.org/10.1152/jn.00658.2017>
   - kind: review
   - access: unknown
-  - wanted for: The review of insect walking control (pattern generators, feedback, descending signals) that leads to the stick insect and cockroach measurements the fly lacks: non-spiking premotor interneurons, reflex reversal, inter-leg coordination rules. Bears on: Q028, plan phase 8 step 4.
+  - wanted for: The review of insect walking control (pattern generators, feedback, descending signals) that leads to the stick insect and cockroach measurements the fly lacks: non-spiking premotor interneurons, reflex reversal, inter-leg coordination rules. Bears on: [[Q028 leg motor neurons|Q028]], plan phase 8 step 4.
   - priority: B
   - read: title; found with: PubMed
 - [ ] **Büschges 1995.** Büschges A, Wolf H. Nonspiking local interneurons in insect leg motor control. I. Common layout and species-specific response properties of femur-tibia joint control pathways in stick insect and locust. *J Neurophysiol* 73(5):1843-60, 1995.
   - link: <https://doi.org/10.1152/jn.1995.73.5.1843>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: Stick insect and locust (no recording of a non-spiking premotor interneuron in the fly's nerve cord was found). From the title, the non-spiking local interneurons of the pathways that control the femur-tibia joint; the companion paper (Wolf H, Büschges A, *J Neurophysiol* 73(5):1861-75, doi 10.1152/jn.1995.73.5.1861) is on their role in leg swing. The evidence behind the plan's statement that stepping circuits rely on non-spiking neurons, to be read before graded transmission is added for nerve cord interneurons. Bears on: B2, plan phase 8 step 4.
+  - wanted for: Stick insect and locust (no recording of a non-spiking premotor interneuron in the fly's nerve cord was found). From the title, the non-spiking local interneurons of the pathways that control the femur-tibia joint; the companion paper (Wolf H, Büschges A, *J Neurophysiol* 73(5):1861-75, doi 10.1152/jn.1995.73.5.1861) is on their role in leg swing. The evidence behind the plan's statement that stepping circuits rely on non-spiking neurons, to be read before graded transmission is added for nerve cord interneurons. Bears on: [[limitations#^B2|B2]], plan phase 8 step 4.
   - priority: B
   - read: title; found with: PubMed
 - [ ] **Ruthe 2024.** Ruthe A, Mantziaris C, Büschges A. The synaptic drive of central pattern-generating networks to leg motor neurons of a walking insect is motor neuron pool specific. *Curr Biol* 34(4):910-915.e2, 2024.
   - link: <https://doi.org/10.1016/j.cub.2024.01.026>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: Stick insect, deafferented and pharmacologically activated. The pattern generators shape the tonic activity of five of six leg motor neuron pools by phasic inhibitory drive. Says the rhythm reaches motor neurons as timed inhibition on top of tonic excitation, a property to look for in the simulated motor neurons. Bears on: Q028, model.
+  - wanted for: Stick insect, deafferented and pharmacologically activated. The pattern generators shape the tonic activity of five of six leg motor neuron pools by phasic inhibitory drive. Says the rhythm reaches motor neurons as timed inhibition on top of tonic excitation, a property to look for in the simulated motor neurons. Bears on: [[Q028 leg motor neurons|Q028]], model.
   - priority: C
   - read: abstract; found with: PubMed
 ### 6. Descending control of walking
@@ -501,77 +501,77 @@
   - link: <https://doi.org/10.1016/j.neuron.2020.07.032>
   - kind: article
   - access: open (PMC9435592)
-  - wanted for: P9 (DNp09) activation drives forward walking with turning to the same side, takes input from courtship-promoting and visual projection neurons, and is needed for a male to pursue a female; BPN activation drives straight forward walking and is recruited in and needed for fast straight bouts. The primary source for the two walking neurons the halting article builds on; to be read for speeds, latencies and leg kinematics under each. Bears on: Q011, Q019, D1, experiment library.
+  - wanted for: P9 ([[DNp09]]) activation drives forward walking with turning to the same side, takes input from courtship-promoting and visual projection neurons, and is needed for a male to pursue a female; BPN activation drives straight forward walking and is recruited in and needed for fast straight bouts. The primary source for the two walking neurons the halting article builds on; to be read for speeds, latencies and leg kinematics under each. Bears on: [[Q011 walking pathways coupled|Q011]], [[Q019 sapkal name correspondence|Q019]], [[limitations#^D1|D1]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Dallmann 2026.** Dallmann CJ, Iqbal FM, Liebscher S, Erginkaya M, Liessem S, Sauer EL, Soyka H, Cascino-Milani F, Goldammer J, Ito K, Ache JM. A dedicated brain circuit controls forward walking in Drosophila. *bioRxiv*, 2026.
+- [ ] **[[Dallmann 2026]].** Dallmann CJ, Iqbal FM, Liebscher S, Erginkaya M, Liessem S, Sauer EL, Soyka H, Cascino-Milani F, Goldammer J, Ito K, Ache JM. A dedicated brain circuit controls forward walking in Drosophila. *bioRxiv*, 2026.
   - link: <https://doi.org/10.64898/2026.01.04.697356>
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: Central brain neurons that start walking and set its speed in a graded way, at the top of a layered circuit that recruits a specific population of descending neurons for forward walking independent of turning; one-sided activation still gives straight walking; their activity is a high-level walking drive that is suppressed in flight. A candidate for where "a reason to walk" enters (the model's fly has none, D1), with a graded speed relation to test and a flight-state gate. Bears on: D1, Q016, Q011, D4, experiment library.
+  - wanted for: Central brain neurons that start walking and set its speed in a graded way, at the top of a layered circuit that recruits a specific population of descending neurons for forward walking independent of turning; one-sided activation still gives straight walking; their activity is a high-level walking drive that is suppressed in flight. A candidate for where "a reason to walk" enters (the model's fly has none, [[limitations#^D1|D1]]), with a graded speed relation to test and a flight-state gate. Bears on: [[limitations#^D1|D1]], [[Q016 resting state|Q016]], [[Q011 walking pathways coupled|Q011]], [[limitations#^D4|D4]], experiment library.
   - priority: A
   - read: abstract; found with: WebSearch, then bioRxiv
 - [ ] **Yang 2024.** Yang HH, Brezovec BE, Serratosa Capdevila L, Vanderbeck QX, Adachi A, Mann RS, Wilson RI. Fine-grained descending control of steering in walking Drosophila. *Cell* 187(22):6290-6308.e27, 2024.
   - link: <https://doi.org/10.1016/j.cell.2024.08.033>
   - kind: article
   - access: open (PMC12778575)
-  - wanted for: Limb "gestures" for different steering manoeuvres; descending neurons whose activity predicts steering; two types downstream of different brain networks that evoke particular gestures, one lengthening strides on the outside of a turn and the other shortening strides on the inside; a single descending neuron can have opposite effects in different phases of the step. One of the two sources the MaleCNS table cites for DNa01 and DNa02 (listed as not checked). Says a turn is made by changing strides, leg by leg, which is the test for the jointed body's turning. Bears on: Q006, F3, G7, experiment library.
+  - wanted for: Limb "gestures" for different steering manoeuvres; descending neurons whose activity predicts steering; two types downstream of different brain networks that evoke particular gestures, one lengthening strides on the outside of a turn and the other shortening strides on the inside; a single descending neuron can have opposite effects in different phases of the step. One of the two sources the MaleCNS table cites for [[DNa01]] and [[DNa02]] (listed as not checked). Says a turn is made by changing strides, leg by leg, which is the test for the jointed body's turning. Bears on: [[Q006 steering bias|Q006]], [[limitations#^F3|F3]], [[limitations#^G7|G7]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Rayshubskiy 2025.** Rayshubskiy A, Holtz SL, Bates AS, Vanderbeck QX, Serratosa Capdevila L, Rockwell V, Wilson R. Neural circuit mechanisms for steering control in walking Drosophila. *eLife* 13, 2025.
   - link: <https://doi.org/10.7554/eLife.102230>
   - kind: article
   - access: open (PMC12279373; eLife)
-  - wanted for: Descending neurons that predict and influence heading in walking: one type predicts sustained low-gain steering, the other transient high-gain steering; the inputs make "see-saw" commands, one side's output rising as the other's falls. The other source the MaleCNS table cites for DNa01 and DNa02. The see-saw is a property the turn decoder could be checked against, and bears on whether a one-sided resting bias is expected. Bears on: Q006, F3, experiment library.
+  - wanted for: Descending neurons that predict and influence heading in walking: one type predicts sustained low-gain steering, the other transient high-gain steering; the inputs make "see-saw" commands, one side's output rising as the other's falls. The other source the MaleCNS table cites for [[DNa01]] and [[DNa02]]. The see-saw is a property the turn decoder could be checked against, and bears on whether a one-sided resting bias is expected. Bears on: [[Q006 steering bias|Q006]], [[limitations#^F3|F3]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Bidaye 2014.** Bidaye SS, Machacek C, Wu Y, Dickson BJ. Neuronal control of Drosophila walking direction. *Science* 344(6179):97-101, 2014.
   - link: <https://doi.org/10.1126/science.1249964>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: MDN: needed for backing up at an impassable barrier and sufficient to make a fly walk backwards; and ascending neurons, MAN, that promote persistent backward walking. Cited by the MaleCNS table and listed by the project as not checked. Bears on: experiment library, Q011.
+  - wanted for: MDN: needed for backing up at an impassable barrier and sufficient to make a fly walk backwards; and ascending neurons, MAN, that promote persistent backward walking. Cited by the MaleCNS table and listed by the project as not checked. Bears on: experiment library, [[Q011 walking pathways coupled|Q011]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Feng 2020.** Feng K, Sen R, Minegishi R, Dübbert M, Bockemühl T, Büschges A, Dickson BJ. Distributed control of motor circuits for backward walking in Drosophila. *Nat Commun* 11(1):6166, 2020.
   - link: <https://doi.org/10.1038/s41467-020-19936-x>
   - kind: article
   - access: open (PMC7710706)
-  - wanted for: Several dozen targets of MDN within the leg motor circuits; two of them mediate distinct, specific changes in leg muscle activity in backward walking (LBL40 for the hind legs is named in the part of the abstract read). The path from one command neuron through named nerve cord neurons to named muscles, with leg kinematics: the most complete worked example of what the jointed body is for. Bears on: Q028, experiment library.
+  - wanted for: Several dozen targets of MDN within the leg motor circuits; two of them mediate distinct, specific changes in leg muscle activity in backward walking (LBL40 for the hind legs is named in the part of the abstract read). The path from one command neuron through named nerve cord neurons to named muscles, with leg kinematics: the most complete worked example of what the jointed body is for. Bears on: [[Q028 leg motor neurons|Q028]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Liessem 2026.** Liessem S, Dahlhoff S, Iqbal FM, Palacios-Muñoz A, Cascino-Milani F, Volk H, Erginkaya M, et al. (12 authors; last authors Clemens J, Ache JM). Control of walking direction by descending and dopaminergic neurons in Drosophila. *Curr Biol* 36(15):3808-3822.e6, 2026.
   - link: <https://doi.org/10.1016/j.cub.2026.06.045>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: In vivo electrophysiology of MDN, showing that it integrates antennal touch to switch walking from forward to backward; and "DopaMeander" neurons as a part of the control of forward walking. Recordings (so rates and latencies may be had) from a named descending neuron in a touch-to-backing path the model can be run through. Bears on: Q007, Q030, experiment library.
+  - wanted for: In vivo electrophysiology of MDN, showing that it integrates antennal touch to switch walking from forward to backward; and "DopaMeander" neurons as a part of the control of forward walking. Recordings (so rates and latencies may be had) from a named descending neuron in a touch-to-backing path the model can be run through. Bears on: [[Q007 antennal mechanosensory subtypes|Q007]], [[Q030 the tick|Q030]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Sen 2019.** Sen R, Wang K, Dickson BJ. TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila. *Curr Biol* 29(24):4337-4344.e5, 2019.
   - link: <https://doi.org/10.1016/j.cub.2019.11.004>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: A pair of ascending neurons (TLA): silencing impairs backward walking, activation triggers it, in part through MDN, which they excite; they respond to activation of touch neurons, and silencing them reduces backing up at a barrier in the dark. A touch on the front of the body, an ascending neuron, a descending neuron, a behaviour: a whole loop to encode. Bears on: Q010, experiment library.
+  - wanted for: A pair of ascending neurons (TLA): silencing impairs backward walking, activation triggers it, in part through MDN, which they excite; they respond to activation of touch neurons, and silencing them reduces backing up at a barrier in the dark. A touch on the front of the body, an ascending neuron, a descending neuron, a behaviour: a whole loop to encode. Bears on: [[Q010 touch turns the fly|Q010]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Zacarias 2018.** Zacarias R, Namiki S, Card GM, Vasconcelos ML, Moita MA. Speed dependent descending control of freezing behavior in Drosophila melanogaster. *Nat Commun* 9(1):3697, 2018.
   - link: <https://doi.org/10.1038/s41467-018-05875-1>
   - kind: article
   - access: open (PMC6135764)
-  - wanted for: Flies shown a loom in a closed arena freeze or flee, with a probability that depends on walking speed at the time; silencing DNp09 disrupts freezing and not fleeing; activating both DNp09 neurons gives running and freezing depending on state. The same neuron the project drives as a walking command stops the fly in another state: a result the model should be asked to reproduce or fail. Bears on: Q011, Q020, experiment library.
+  - wanted for: Flies shown a loom in a closed arena freeze or flee, with a probability that depends on walking speed at the time; silencing [[DNp09]] disrupts freezing and not fleeing; activating both [[DNp09]] neurons gives running and freezing depending on state. The same neuron the project drives as a walking command stops the fly in another state: a result the model should be asked to reproduce or fail. Bears on: [[Q011 walking pathways coupled|Q011]], [[Q020 alarm and landing|Q020]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Braun 2024.** Braun J, Hurtak F, Wang-Chen S, Ramdya P. Descending networks transform command signals into population motor control. *Nature* 630(8017):686-694, 2024.
   - link: <https://doi.org/10.1038/s41586-024-07523-9>
   - kind: article
   - access: open (PMC11186778)
-  - wanted for: Command-like descending neurons co-activate larger populations of descending neurons through direct excitatory connections in the brain; those with many descending partners need that recruitment to give a complete behaviour and give only simple stereotyped movements without it. Bears on how the walking drive should be applied (to the brain's neuron, not only its axon in the cord) and on Q014's observation that four descending neurons start a runaway. Bears on: Q011, Q014, experiment library.
+  - wanted for: Command-like descending neurons co-activate larger populations of descending neurons through direct excitatory connections in the brain; those with many descending partners need that recruitment to give a complete behaviour and give only simple stereotyped movements without it. Bears on how the walking drive should be applied (to the brain's neuron, not only its axon in the cord) and on [[Q014 cause of runaway|Q014]]'s observation that four descending neurons start a runaway. Bears on: [[Q011 walking pathways coupled|Q011]], [[Q014 cause of runaway|Q014]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Cande 2018.** Cande J, Namiki S, Qiu J, Korff W, Card GM, Shaevitz JW, Stern DL, Berman GJ. Optogenetic dissection of descending behavioral control in Drosophila. *eLife* 7, 2018.
   - link: <https://doi.org/10.7554/eLife.34275>
   - kind: article
   - access: open (PMC6031430; eLife)
-  - wanted for: Activation of a large collection of descending neuron lines one by one in freely behaving flies, each mapped to the regions of a behaviour space it makes more frequent; most drive stereotyped behaviours, several drive the same one, and the result often depends on what the fly was doing. The screen to take the experiment library's descending neuron entries from; may have a table of line against behaviour. Bears on: experiment library, F8.
+  - wanted for: Activation of a large collection of descending neuron lines one by one in freely behaving flies, each mapped to the regions of a behaviour space it makes more frequent; most drive stereotyped behaviours, several drive the same one, and the result often depends on what the fly was doing. The screen to take the experiment library's descending neuron entries from; may have a table of line against behaviour. Bears on: experiment library, [[limitations#^F8|F8]].
   - data: <https://doi.org/10.5061/dryad.fr89c0c> (search result: "Data from: Optogenetic dissection of descending behavioral control in Drosophila", CC0; the one file shown is `opto_movies.zip`, 2.21 GB of videos around each activation; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -579,14 +579,14 @@
   - link: <https://doi.org/10.7554/eLife.34272>
   - kind: article
   - access: open (PMC6019073; eLife)
-  - wanted for: The atlas that named the descending neurons (DNa, DNb, DNg, DNp), with over 100 driver lines for single types and the map from brain regions to the nerve cord's leg and wing neuropils. The definition of the names every other entry in this section uses. Bears on: A5, Q019.
+  - wanted for: The atlas that named the descending neurons (DNa, DNb, DNg, DNp), with over 100 driver lines for single types and the map from brain regions to the nerve cord's leg and wing neuropils. The definition of the names every other entry in this section uses. Bears on: [[limitations#^A5|A5]], [[Q019 sapkal name correspondence|Q019]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Aymanns 2022.** Aymanns F, Chen CL, Ramdya P. Descending neuron population dynamics during odor-evoked and spontaneous limb-dependent behaviors. *eLife* 11, 2022.
   - link: <https://doi.org/10.7554/eLife.81527>
   - kind: article
   - access: open (PMC9605690; eLife)
-  - wanted for: Nearly 100 descending neurons recorded at once in tethered flies: the largest fraction encode walking, many of those encode turning and far fewer weakly encode speed; fewer are active in head grooming and rest. Population numbers to compare with the fraction of the model's descending neurons active when the simulated fly walks. Bears on: Q009, C6, experiment library.
+  - wanted for: Nearly 100 descending neurons recorded at once in tethered flies: the largest fraction encode walking, many of those encode turning and far fewer weakly encode speed; fewer are active in head grooming and rest. Population numbers to compare with the fraction of the model's descending neurons active when the simulated fly walks. Bears on: [[Q009 image motion response|Q009]], [[limitations#^C6|C6]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Simpson 2024.** Simpson JH. Descending control of motor sequences in Drosophila. *Curr Opin Neurobiol* 84:102822, 2024.
@@ -598,11 +598,11 @@
   - read: title; found with: PubMed
 ### 7. Whole-body models and embodied simulation
 
-- [ ] **Vaxenburg 2025.** Vaxenburg R, Siwanowicz I, Merel J, Robie AA, Morrow C, Novati G, Stefanidi Z, Both GJ, Card GM, Reiser MB, Botvinick MM, Branson KM, Tassa Y, Turaga SC. Whole-body physics simulation of fruit fly locomotion. *Nature* 643(8074):1312-1320, 2025.
+- [ ] **[[Vaxenburg 2025]].** Vaxenburg R, Siwanowicz I, Merel J, Robie AA, Morrow C, Novati G, Stefanidi Z, Both GJ, Card GM, Reiser MB, Botvinick MM, Branson KM, Tassa Y, Turaga SC. Whole-body physics simulation of fruit fly locomotion. *Nature* 643(8074):1312-1320, 2025.
   - link: <https://doi.org/10.1038/s41586-025-09029-4>
   - kind: article
   - access: open (PMC12310536)
-  - wanted for: Already cited by the project, abstract only; listed again because the full text is open and a reading of the PubMed Central page (through a summarising fetch, first 100,000 of 129,620 characters) answers Q029 and part of Q021. It reports: "the entire adult female fly body" imaged by confocal microscopy; strain w1118 backcrossed to Canton-S for ten generations; flies five to six days old; part masses from weighing 52 female flies (head 0.15 mg, thorax 0.34 mg, abdomen 0.38 mg, each leg 0.0162 mg, each wing 0.008 mg), total 0.983 mg; joint limits set by hand from reference images of extreme postures, then refined by inverse kinematics on 392 grooming frames; leg joints driven by position actuators; the largest adhesion force per leg one body weight; walking imitation data from female flies at 150 frames a second, about 13,000 to 16,000 trajectories; actuator parameters in Supplementary Table 2; data on Figshare (its reference 20; no address in the text read). To be read in full by a person to confirm each of these. Bears on: Q029, Q021, A2, H7, H9, I3.
+  - wanted for: Already cited by the project, abstract only; listed again because the full text is open and a reading of the PubMed Central page (through a summarising fetch, first 100,000 of 129,620 characters) answers [[Q029 which animal is the body|Q029]] and part of [[Q021 body constants|Q021]]. It reports: "the entire adult female fly body" imaged by confocal microscopy; strain w1118 backcrossed to Canton-S for ten generations; flies five to six days old; part masses from weighing 52 female flies (head 0.15 mg, thorax 0.34 mg, abdomen 0.38 mg, each leg 0.0162 mg, each wing 0.008 mg), total 0.983 mg; joint limits set by hand from reference images of extreme postures, then refined by inverse kinematics on 392 grooming frames; leg joints driven by position actuators; the largest adhesion force per leg one body weight; walking imitation data from female flies at 150 frames a second, about 13,000 to 16,000 trajectories; actuator parameters in Supplementary Table 2; data on Figshare (its reference 20; no address in the text read). To be read in full by a person to confirm each of these. Bears on: [[Q029 which animal is the body|Q029]], [[Q021 body constants|Q021]], [[limitations#^A2|A2]], H7, H9, I3.
   - data: <https://github.com/TuragaLab/flybody> (page opened: Apache-2.0; the front page gives no data deposit and does not state the sex)
   - priority: A
   - read: page (PubMed Central full text, by summarising fetch); found with: WebSearch
@@ -610,39 +610,39 @@
   - link: <https://doi.org/10.1038/s41592-022-01466-7>
   - kind: article
   - access: unknown (no PMC id given)
-  - wanted for: The other published fly body: a physics simulation, a biomechanical exoskeleton, muscle models and neural network controllers. It defines "the minimum degrees of freedom of the leg from real three-dimensional kinematic measurements during walking and grooming", and replays those behaviours to predict torques and contact forces that were not measured. An independent answer to how many hinges a leg needs (to set against the flybody model's eleven and this project's six driven), joint torques through a step to size a muscle by, and a muscle model for a fly leg. Bears on: Q028, H4, H5, H15, body.
+  - wanted for: The other published fly body: a physics simulation, a biomechanical exoskeleton, muscle models and neural network controllers. It defines "the minimum degrees of freedom of the leg from real three-dimensional kinematic measurements during walking and grooming", and replays those behaviours to predict torques and contact forces that were not measured. An independent answer to how many hinges a leg needs (to set against the flybody model's eleven and this project's six driven), joint torques through a step to size a muscle by, and a muscle model for a fly leg. Bears on: [[Q028 leg motor neurons|Q028]], H4, H5, H15, body.
   - priority: A
   - read: abstract (through Consensus); found with: PubMed
 - [ ] **Wang-Chen 2024.** Wang-Chen S, Stimpfling VA, Lam TKC, Özdil PG, Genoud L, Hurtak F, Ramdya P. NeuroMechFly v2: simulating embodied sensorimotor control in adult Drosophila. *Nat Methods* 21(12):2353-2362, 2024.
   - link: <https://doi.org/10.1038/s41592-024-02497-y>
   - kind: article
   - access: unknown (no PMC id given; a search result shows a postprint on the laboratory's site)
-  - wanted for: Vision, olfaction, ascending motor feedback and complex terrain crossed with leg adhesion; controllers that use ascending feedback for path integration and head stabilisation; fly-following with a connectome-constrained visual network. How leg adhesion was modelled and what ascending feedback was given to the brain model, by the group nearest to this project's aim. Bears on: H9, E4, Q002, body.
+  - wanted for: Vision, olfaction, ascending motor feedback and complex terrain crossed with leg adhesion; controllers that use ascending feedback for path integration and head stabilisation; fly-following with a connectome-constrained visual network. How leg adhesion was modelled and what ascending feedback was given to the brain model, by the group nearest to this project's aim. Bears on: H9, [[limitations#^E4|E4]], [[Q002 leg contact and flight|Q002]], body.
   - data: <https://github.com/NeLy-EPFL/flygym> (page opened: the FlyGym library, Apache-2.0, documentation at neuromechfly.org; the README says the body is based on "a micro-CT scan of a real adult female fly"; a new 2.x API since March 2026)
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Minnick 2026.** Minnick JR, Gonzalez-Ferrer J, Geng J, Eshraghian JK, Mostajo-Radji MA, Haussler D, Teodorescu M. Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome. *arXiv* 2610.33881, 2026.
+- [ ] **[[Minnick 2026]].** Minnick JR, Gonzalez-Ferrer J, Geng J, Eshraghian JK, Mostajo-Radji MA, Haussler D, Teodorescu M. Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome. *arXiv* 2610.33881, 2026.
   - link: <https://arxiv.org/abs/2610.33881>
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: The work nearest to this project that was found. A brain-and-nerve-cord connectome as a spiking network of 172,433 neurons "with a published brain model's untuned parameters", run alone and in a simulated body, with two fixed rules: odours and looming objects drive sensory neurons, "and motor neurons move the legs". Reports navigation round obstacles to 95% of odour sources against 18% for a rewiring that keeps connection counts and signs, and almost none with the senses off. To be read for how motor neurons were mapped to leg movement, which body, what failed, and the rewired control. Not peer reviewed. Bears on: Q028, H1, L5, model.
+  - wanted for: The work nearest to this project that was found. A brain-and-nerve-cord connectome as a spiking network of 172,433 neurons "with a published brain model's untuned parameters", run alone and in a simulated body, with two fixed rules: odours and looming objects drive sensory neurons, "and motor neurons move the legs". Reports navigation round obstacles to 95% of odour sources against 18% for a rewiring that keeps connection counts and signs, and almost none with the senses off. To be read for how motor neurons were mapped to leg movement, which body, what failed, and the rewired control. Not peer reviewed. Bears on: [[Q028 leg motor neurons|Q028]], H1, L5, model.
   - priority: A
   - read: abstract; found with: alphaXiv
-- [ ] **Guan 2026.** Guan I, Zhao Y, Zhang D, Lyu S, Chen I-M. How much of fly walking is written in the wiring? *arXiv* 2609.38665, 2026.
+- [ ] **[[Guan 2026]].** Guan I, Zhao Y, Zhang D, Lyu S, Chen I-M. How much of fly walking is written in the wiring? *arXiv* 2609.38665, 2026.
   - link: <https://arxiv.org/abs/2609.38665>
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: The leg motor systems of two connectomes simulated with synapse counts as weights and glutamate as inhibitory, against six families of rewired networks with pre-registered criteria: "rhythm is generic but antagonist coordination is not"; the real wiring coordinates antagonist motor pools more than any rewiring, most at the thorax-coxa joint, through reciprocal innervation. A warning for the baseline run (a rhythm in the motor neurons is not evidence) and a measure to adopt (antagonist coordination against a rewired graph). Not peer reviewed. Bears on: Q028, L5, model.
+  - wanted for: The leg motor systems of two connectomes simulated with synapse counts as weights and glutamate as inhibitory, against six families of rewired networks with pre-registered criteria: "rhythm is generic but antagonist coordination is not"; the real wiring coordinates antagonist motor pools more than any rewiring, most at the thorax-coxa joint, through reciprocal innervation. A warning for the baseline run (a rhythm in the motor neurons is not evidence) and a measure to adopt (antagonist coordination against a rewired graph). Not peer reviewed. Bears on: [[Q028 leg motor neurons|Q028]], L5, model.
   - priority: B
   - read: abstract; found with: alphaXiv
-- [ ] **Karashchuk 2025.** Karashchuk L, Li JS, Chou GM, Walling-Bell S, Brunton SL, Tuthill JC, Brunton BW. Sensorimotor delays constrain robust locomotion in a 3D kinematic model of fly walking. *eLife* 13, 2025.
+- [ ] **[[Karashchuk 2025]].** Karashchuk L, Li JS, Chou GM, Walling-Bell S, Brunton SL, Tuthill JC, Brunton BW. Sensorimotor delays constrain robust locomotion in a 3D kinematic model of fly walking. *eLife* 13, 2025.
   - link: <https://doi.org/10.7554/eLife.99005>
   - kind: article
   - access: open (PMC12081000; eLife)
-  - wanted for: A layered model of walking (a network that generates 3D joint kinematics for each leg, an optimal controller that accounts for delays, an inter-leg coordinator) that keeps walking under perturbation, but whose robustness "deteriorates when sensorimotor delay parameters exceed the physiological range". The source to read for what the physiological range of sensory and actuation delay in fly walking is taken to be, and from which measurements: the tick question exactly. Bears on: Q030, K1, Q028 (H3).
+  - wanted for: A layered model of walking (a network that generates 3D joint kinematics for each leg, an optimal controller that accounts for delays, an inter-leg coordinator) that keeps walking under perturbation, but whose robustness "deteriorates when sensorimotor delay parameters exceed the physiological range". The source to read for what the physiological range of sensory and actuation delay in fly walking is taken to be, and from which measurements: the tick question exactly. Bears on: [[Q030 the tick|Q030]], K1, [[Q028 leg motor neurons|Q028]] (H3).
   - priority: A
   - read: abstract; found with: PubMed
-- [ ] **Brunton 2026.** Brunton BW, Abe ETT, Hu LJ, Tuthill JC. The digital sphinx: Can a worm brain control a fly body? *bioRxiv*, 2026.
+- [ ] **[[Brunton 2026]].** Brunton BW, Abe ETT, Hu LJ, Tuthill JC. The digital sphinx: Can a worm brain control a fly body? *bioRxiv*, 2026.
   - link: <https://doi.org/10.64898/2026.03.20.713233>
   - kind: preprint
   - access: open (PMC13041780; bioRxiv)
@@ -666,53 +666,53 @@
 
 ### 8. The body as an animal
 
-- [ ] **Berg 2026.** Berg S, Beckett IR, Costa M, Schlegel P, Januszewski M, Marin EC, Nern A, et al. (111 authors; last authors Rubin GM, Jefferis GSXE). Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526.e15, 2026.
+- [ ] **[[Berg 2026]].** Berg S, Beckett IR, Costa M, Schlegel P, Januszewski M, Marin EC, Nern A, et al. (111 authors; last authors Rubin GM, Jefferis GSXE). Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526.e15, 2026.
   - link: <https://doi.org/10.1016/j.cell.2026.08.015>
   - kind: article
   - access: unknown; no PMC id in PubMed (the preprint, "Sexual dimorphism in the complete connectome of the Drosophila male central nervous system", doi 10.1101/2025.10.09.680999, is open: PMC12636603)
-  - wanted for: The MaleCNS article, which `references.md` cites as "Berg et al. 2025" with no other detail: this is its citation. To be read for the animal (strain, age, how it was prepared, and whether any of the body or legs was kept or imaged: Q029's third hypothesis) and for what it says of sexually dimorphic neurons of the leg neuropils. Only the title was read here. Bears on: Q029, A1, A2, and the open item in `references.md`.
+  - wanted for: The MaleCNS article, which [[references|references.md]] cites as "Berg et al. 2025" with no other detail: this is its citation. To be read for the animal (strain, age, how it was prepared, and whether any of the body or legs was kept or imaged: [[Q029 which animal is the body|Q029]]'s third hypothesis) and for what it says of sexually dimorphic neurons of the leg neuropils. Only the title was read here. Bears on: [[Q029 which animal is the body|Q029]], [[limitations#^A1|A1]], [[limitations#^A2|A2]], and the open item in [[references|references.md]].
   - priority: A
   - read: title; found with: PubMed
 - [ ] **David 2003.** David JR, Gibert P, Mignon-Grasteau S, Legout H, Pétavy G, Beaumont C, Moreteau B. Genetic variability of sexual size dimorphism in a natural population of Drosophila melanogaster: an isofemale-line approach. *J Genet* 82(3):79-88, 2003.
   - link: <https://doi.org/10.1007/BF02715810>
   - kind: article
   - access: unknown
-  - wanted for: A measured size ratio between the sexes: for flies grown at 25 °C the female to male ratios are 1.16 for wing length and 1.15 for thorax length, with their variation between families. A first number for how much larger the female body is than the male whose connectome drives it: about 15% in length, which if mass goes as the cube is about half as heavy again (this last step is arithmetic and not from the article). Bears on: Q029 (H1, H2), A2.
+  - wanted for: A measured size ratio between the sexes: for flies grown at 25 °C the female to male ratios are 1.16 for wing length and 1.15 for thorax length, with their variation between families. A first number for how much larger the female body is than the male whose connectome drives it: about 15% in length, which if mass goes as the cube is about half as heavy again (this last step is arithmetic and not from the article). Bears on: [[Q029 which animal is the body|Q029]] (H1, H2), [[limitations#^A2|A2]].
   - priority: A
   - read: abstract (through Consensus); found with: Consensus, then PubMed
 - [ ] **Rossoni 2025.** Daniela M. Rossoni et al. Appendometer: A system for simultaneous, high-throughput morphometry of Drosophila legs and wings. *bioRxiv*, 2025.
   - link: <https://doi.org/10.1101/2025.01.21.634122>
   - kind: preprint
   - access: open (bioRxiv)
-  - wanted for: Lengths of femur, tibia and the five tarsal segments measured in live flies, over 4,000 specimens of 43 taxa, with repeatability over 80%; tarsal lengths correlate negatively with femur and tibia. The only source found with leg segment lengths measured in numbers; may have them by sex for D. melanogaster, which would settle whether one scale factor puts a female leg right for a male (Q029, H2). A search result gives code at the GitHub repository `agporto/Appendometer` (not opened). Bears on: Q029, A2, body.
+  - wanted for: Lengths of femur, tibia and the five tarsal segments measured in live flies, over 4,000 specimens of 43 taxa, with repeatability over 80%; tarsal lengths correlate negatively with femur and tibia. The only source found with leg segment lengths measured in numbers; may have them by sex for D. melanogaster, which would settle whether one scale factor puts a female leg right for a male ([[Q029 which animal is the body|Q029]], H2). A search result gives code at the GitHub repository `agporto/Appendometer` (not opened). Bears on: [[Q029 which animal is the body|Q029]], [[limitations#^A2|A2]], body.
   - priority: A
   - read: abstract (through Consensus); found with: Consensus, then WebSearch
 - [ ] **Testa 2013.** Testa ND, Ghosh SM, Shingleton AW. Sex-specific weight loss mediates sexual size dimorphism in Drosophila melanogaster. *PLoS One* 8(3):e58936, 2013.
   - link: <https://doi.org/10.1371/journal.pone.0058936>
   - kind: article
   - access: open (PMC3610704)
-  - wanted for: A complete growth profile by sex, with the size dimorphism of the adult at eclosion. May have body mass for males and females in milligrams, which no other source found gives for the male. Bears on: Q029, Q021, A2.
+  - wanted for: A complete growth profile by sex, with the size dimorphism of the adult at eclosion. May have body mass for males and females in milligrams, which no other source found gives for the male. Bears on: [[Q029 which animal is the body|Q029]], [[Q021 body constants|Q021]], [[limitations#^A2|A2]].
   - priority: B
   - read: abstract; found with: Consensus, then PubMed
 - [ ] **Ono 2026b.** Ono N, Mariani D, Toda H, Takahashi H. A high-precision force plate method for long-term mass monitoring of fruit flies under controlled temperature and humidity. *J Exp Biol* 229(21), 2026.
   - link: <https://doi.org/10.1242/jeb.252725>
   - kind: article
   - access: unknown
-  - wanted for: Continuous recording of the body mass of single fruit flies over long periods, showing gradual change. May have the mass of individual males and females and how fast mass falls without food, which bears on the male's weight (no measured male mass was found elsewhere) and on the hand-set energy account. Bears on: Q029, Q021, G3.
+  - wanted for: Continuous recording of the body mass of single fruit flies over long periods, showing gradual change. May have the mass of individual males and females and how fast mass falls without food, which bears on the male's weight (no measured male mass was found elsewhere) and on the hand-set energy account. Bears on: [[Q029 which animal is the body|Q029]], [[Q021 body constants|Q021]], [[limitations#^G3|G3]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Ng 2008.** Ng CS, Kopp A. Sex combs are important for male mating success in Drosophila melanogaster. *Behav Genet* 38(2):195-201, 2008.
   - link: <https://doi.org/10.1007/s10519-008-9190-7>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: The male's sex comb on the front tarsus: males use it "to grasp the females' abdomen and genitalia and to spread their wings prior to copulation"; removing it genetically strongly reduces the ability to copulate without changing courtship. A male-specific leg structure with a mechanical function, absent from a female body. Bears on: A2, Q029.
+  - wanted for: The male's sex comb on the front tarsus: males use it "to grasp the females' abdomen and genitalia and to spread their wings prior to copulation"; removing it genetically strongly reduces the ability to copulate without changing courtship. A male-specific leg structure with a mechanical function, absent from a female body. Bears on: [[limitations#^A2|A2]], [[Q029 which animal is the body|Q029]].
   - priority: C
   - read: abstract; found with: PubMed
 - [ ] **Matsliah 2026.** Matsliah A, Salmon CK, Bates AS, Yang HH, Lee DD, Saul LK, Silverman B, et al. (20 authors; last authors Seung HS, Murthy M). Uncovering Sex Differences in the Drosophila Ventral Nerve Cord Through Connectome Alignment. *bioRxiv*, 2026.
   - link: <https://doi.org/10.64898/2026.06.14.732053>
   - kind: preprint
   - access: open (PMC13307954; bioRxiv)
-  - wanted for: Cell types assigned to about 13,000 intrinsic neurons of the female nerve cord by aligning it with two male nerve cord connectomes, with sex-specific and dimorphic types found automatically. Says how far leg circuits differ between the sexes, and so how far results from female-cord papers (Azevedo 2024, Lesser 2024) carry to the male. Bears on: A1, A2, Q028.
+  - wanted for: Cell types assigned to about 13,000 intrinsic neurons of the female nerve cord by aligning it with two male nerve cord connectomes, with sex-specific and dimorphic types found automatically. Says how far leg circuits differ between the sexes, and so how far results from female-cord papers ([[Azevedo 2024]], Lesser 2024) carry to the male. Bears on: [[limitations#^A1|A1]], [[limitations#^A2|A2]], [[Q028 leg motor neurons|Q028]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -722,91 +722,91 @@
   - link: <https://doi.org/10.1242/jeb.01181>
   - kind: article
   - access: unknown
-  - wanted for: The jump, measured. A strain gauge on tethered flies: the peak force of the main jumping muscle through the middle legs of female Canton-S flies is 101 ± 4.4 µN, reached in 8.2 ms, constant for femur-tibia angles of 75 to 120 degrees and falling beyond; from a force-time model, time to take-off 5.0 ms and peak force 274 µN (137 µN a leg); jump distances for wild type and octopamine mutants (which jump less far, with about half the force). Sources for the jump speed and force the reduced body quotes without a citation, and the only measured force of a fly leg muscle found. Bears on: Q021, G4, F6, H4, Q028.
+  - wanted for: The jump, measured. A strain gauge on tethered flies: the peak force of the main jumping muscle through the middle legs of female Canton-S flies is 101 ± 4.4 µN, reached in 8.2 ms, constant for femur-tibia angles of 75 to 120 degrees and falling beyond; from a force-time model, time to take-off 5.0 ms and peak force 274 µN (137 µN a leg); jump distances for wild type and octopamine mutants (which jump less far, with about half the force). Sources for the jump speed and force the reduced body quotes without a citation, and the only measured force of a fly leg muscle found. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^F6|F6]], H4, [[Q028 leg motor neurons|Q028]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Eldred 2010.** Eldred CC, Simeonov DR, Koppes RA, Yang C, Corr DT, Swank DM. The mechanical properties of Drosophila jump muscle expressing wild-type and embryonic Myosin isoforms. *Biophys J* 98(7):1218-26, 2010.
   - link: <https://doi.org/10.1016/j.bpj.2009.11.051>
   - kind: article
   - access: open (PMC2849092)
-  - wanted for: Fibre mechanics of the jump muscle (tergal depressor of the trochanter): unloaded shortening velocity 6.1 ± 0.3 muscle lengths a second at 15 °C, isometric tension 37 ± 3 mN/mm², peak power at 26% of isometric tension, "equivalent to a very fast vertebrate muscle". The numbers a Hill-type muscle needs (stress and maximum shortening speed) for one fly leg muscle, to replace the hand-set 20 µN mm and 100 rad/s at least in order of magnitude. Bears on: Q028, H4.
+  - wanted for: Fibre mechanics of the jump muscle (tergal depressor of the trochanter): unloaded shortening velocity 6.1 ± 0.3 muscle lengths a second at 15 °C, isometric tension 37 ± 3 mN/mm², peak power at 26% of isometric tension, "equivalent to a very fast vertebrate muscle". The numbers a Hill-type muscle needs (stress and maximum shortening speed) for one fly leg muscle, to replace the hand-set 20 µN mm and 100 rad/s at least in order of magnitude. Bears on: [[Q028 leg motor neurons|Q028]], H4.
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Card 2008a.** Card G, Dickinson M. Performance trade-offs in the flight initiation of Drosophila. *J Exp Biol* 211(Pt 3):341-53, 2008.
   - link: <https://doi.org/10.1242/jeb.012682>
   - kind: article
   - access: unknown
-  - wanted for: Already cited by the project with an incomplete citation (first author only, no volume or DOI): this is the full one. High-speed 3D kinematics of take-off in unrestrained flies: voluntary take-offs raise the wings first and are slower and more stable; visually elicited escapes hold the wings down and tumble; the legs deliver substantially more power in escapes. To be read for take-off velocities and leg extension times. Bears on: Q021, F6, G4, and the open item in `references.md`.
+  - wanted for: Already cited by the project with an incomplete citation (first author only, no volume or DOI): this is the full one. High-speed 3D kinematics of take-off in unrestrained flies: voluntary take-offs raise the wings first and are slower and more stable; visually elicited escapes hold the wings down and tumble; the legs deliver substantially more power in escapes. To be read for take-off velocities and leg extension times. Bears on: [[Q021 body constants|Q021]], [[limitations#^F6|F6]], [[limitations#^G4|G4]], and the open item in [[references|references.md]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Card 2008b.** Card G, Dickinson MH. Visually mediated motor planning in the escape response of Drosophila. *Curr Biol* 18(17):1300-7, 2008.
   - link: <https://doi.org/10.1016/j.cub.2008.07.094>
   - kind: article
   - access: unknown
-  - wanted for: About 200 ms before take-off flies make postural adjustments of the legs that place the centre of mass so that leg extension pushes them away from the looming stimulus; the adjustments depend on the starting posture and are made even when the fly does not jump. The direction of an escape is set by the legs before the jump, which a jointed body can do and the reduced body's pooled take-off cannot. Bears on: Q008, F5, experiment library.
+  - wanted for: About 200 ms before take-off flies make postural adjustments of the legs that place the centre of mass so that leg extension pushes them away from the looming stimulus; the adjustments depend on the starting posture and are made even when the fly does not jump. The direction of an escape is set by the legs before the jump, which a jointed body can do and the reduced body's pooled take-off cannot. Bears on: [[Q008 escape direction|Q008]], [[limitations#^F5|F5]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Trimarchi 1993.** Trimarchi JR, Schneiderman AM. Giant fiber activation of an intrinsic muscle in the mesothoracic leg of Drosophila melanogaster. *J Exp Biol* 177:149-67, 1993.
   - link: <https://doi.org/10.1242/jeb.177.1.149>
   - kind: article
   - access: unknown
-  - wanted for: Stimulating the giant fibre activates the tibial levator muscle of the middle leg with a latency of 1.46 ± 0.02 ms; the muscle's motor neuron is described, and mutants suggest it is reached by a pathway other than the known one. A latency from a descending neuron to a leg muscle, and a named leg motor neuron with its muscle. Bears on: Q030, Q018, Q028.
+  - wanted for: Stimulating the giant fibre activates the tibial levator muscle of the middle leg with a latency of 1.46 ± 0.02 ms; the muscle's motor neuron is described, and mutants suggest it is reached by a pathway other than the known one. A latency from a descending neuron to a leg muscle, and a named leg motor neuron with its muscle. Bears on: [[Q030 the tick|Q030]], [[Q018 giant fiber 130 hz|Q018]], [[Q028 leg motor neurons|Q028]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Tanouye 1980.** Tanouye MA, Wyman RJ. Motor outputs of giant nerve fiber in Drosophila. *J Neurophysiol* 44(2):405-21, 1980.
   - link: <https://doi.org/10.1152/jn.1980.44.2.405>
   - kind: article
   - access: unknown; no PMC id in PubMed
-  - wanted for: From the title only (PubMed holds no abstract): the motor outputs of the giant fibre. May have the latencies from the giant fibre to the jump muscle and the flight muscles, and how fast the pathway can follow repeated stimulation, which is what Q018 compares the model with. Bears on: Q018, Q030.
+  - wanted for: From the title only (PubMed holds no abstract): the motor outputs of the giant fibre. May have the latencies from the giant fibre to the jump muscle and the flight muscles, and how fast the pathway can follow repeated stimulation, which is what [[Q018 giant fiber 130 hz|Q018]] compares the model with. Bears on: [[Q018 giant fiber 130 hz|Q018]], [[Q030 the tick|Q030]].
   - priority: B
   - read: title; found with: PubMed
 - [ ] **Ravbar 2021.** Ravbar P, Zhang N, Simpson JH. Behavioral evidence for nested central pattern generator control of Drosophila grooming. *eLife* 10, 2021.
   - link: <https://doi.org/10.7554/eLife.71508>
   - kind: article
   - access: open (PMC8694699; eLife)
-  - wanted for: The timing of grooming: leg sweeps and rubs are periodic at 5 to 7 Hz (about 200 ms a movement); switches between bouts of head sweeping and leg rubbing are periodic at 0.3 to 0.6 Hz (about 2 s a bout); both speed up with temperature; without sensory feedback the periodicity stays and the slow alternation slows. Numbers to compare the simulated fly's grooming with (finding 33 has it grooming without end). Bears on: F8, experiment library, body.
+  - wanted for: The timing of grooming: leg sweeps and rubs are periodic at 5 to 7 Hz (about 200 ms a movement); switches between bouts of head sweeping and leg rubbing are periodic at 0.3 to 0.6 Hz (about 2 s a bout); both speed up with temperature; without sensory feedback the periodicity stays and the slow alternation slows. Numbers to compare the simulated fly's grooming with (finding 33 has it grooming without end). Bears on: [[limitations#^F8|F8]], experiment library, body.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Seeds 2014.** Seeds AM, Ravbar P, Chung P, Hampel S, Midgley FM, Mensh BD, Simpson JH. A suppression hierarchy among competing motor programs drives sequential grooming in Drosophila. *eLife* 3:e02951, 2014.
   - link: <https://doi.org/10.7554/eLife.02951>
   - kind: article
   - access: open (PMC4136539; eLife)
-  - wanted for: Grooming of the body parts runs in a fixed order because earlier programs suppress later ones, and cleaning a part reduces its sensory drive; a model of parallel activation with hierarchical suppression reproduces the sequence. What ends a bout of grooming in the fly (the sensory drive falls as the part is cleaned), which a simulated fly with a held stimulus lacks. Bears on: F8, B10, experiment library.
+  - wanted for: Grooming of the body parts runs in a fixed order because earlier programs suppress later ones, and cleaning a part reduces its sensory drive; a model of parallel activation with hierarchical suppression reproduces the sequence. What ends a bout of grooming in the fly (the sensory drive falls as the part is cleaned), which a simulated fly with a held stimulus lacks. Bears on: [[limitations#^F8|F8]], [[limitations#^B10|B10]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Guo 2026.** Guo L, Zhang N, Tang P, Dolin J, Kiassat L, Yoshikawa S, Simpson JH. Segmentally repeated ventral nerve cord circuits drive different leg rubbing behaviors in Drosophila grooming. *iScience* 29(3):114902, 2026.
   - link: <https://doi.org/10.1016/j.isci.2026.114902>
   - kind: article
   - access: open (PMC12933626)
-  - wanted for: Which legs rub which: a stimulated front or hind leg is cleaned with its opposite or with the middle leg of the same side, a middle leg with one or both hind legs. Six segmentally repeated command-like interneurons (LegPNs) whose activation induces leg rubbing; premotor LegPLs whose activation flexes the leg; LegPC activation gives front and back leg rubbing together. Named nerve cord neurons with leg-movement outcomes, for the action the project has never seen in a run (front leg rubbing). Bears on: F8, Q028, experiment library.
+  - wanted for: Which legs rub which: a stimulated front or hind leg is cleaned with its opposite or with the middle leg of the same side, a middle leg with one or both hind legs. Six segmentally repeated command-like interneurons (LegPNs) whose activation induces leg rubbing; premotor LegPLs whose activation flexes the leg; LegPC activation gives front and back leg rubbing together. Named nerve cord neurons with leg-movement outcomes, for the action the project has never seen in a run (front leg rubbing). Bears on: [[limitations#^F8|F8]], [[Q028 leg motor neurons|Q028]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Özdil 2026.** Özdil PG, Arreguit J, Scherrer C, Hurtak F, Ijspeert A, Ramdya P. Centralized brain networks controlling antennal grooming coordination. *Nat Commun* 17(1), 2026.
   - link: <https://doi.org/10.1038/s41467-026-72152-x>
   - kind: article
   - access: open (PMC13314972)
-  - wanted for: In antennal grooming the forelegs, head and antennae move together without needing feedback from one another (amputation or immobilisation of one leaves the others moving); a grooming network from the brain connectome, with a simulated activation screen that finds motifs of recurrent excitation and broadcast inhibition, and an experimental test of the inhibitory neurons. A connectome simulation of grooming by another group, validated by experiment; may have 3D kinematics of the forelegs in grooming. Bears on: F8, G5, model, experiment library.
+  - wanted for: In antennal grooming the forelegs, head and antennae move together without needing feedback from one another (amputation or immobilisation of one leaves the others moving); a grooming network from the brain connectome, with a simulated activation screen that finds motifs of recurrent excitation and broadcast inhibition, and an experimental test of the inhibitory neurons. A connectome simulation of grooming by another group, validated by experiment; may have 3D kinematics of the forelegs in grooming. Bears on: [[limitations#^F8|F8]], [[limitations#^G5|G5]], model, experiment library.
   - priority: B
   - read: abstract (second part); found with: PubMed
 - [ ] **Hampel 2015.** Hampel S, Franconville R, Simpson JH, Seeds AM. A neural command circuit for grooming movement control. *eLife* 4:e08758, 2015.
   - link: <https://doi.org/10.7554/eLife.08758>
   - kind: article
   - access: open (PMC4599031; eLife)
-  - wanted for: From the title, a command circuit for a grooming movement. The article the MaleCNS table cites for the antennal grooming neurons (DNg62, DNge078), listed by the project as not checked. Bears on: A5, experiment library.
+  - wanted for: From the title, a command circuit for a grooming movement. The article the MaleCNS table cites for the antennal grooming neurons (DNg62, DNge078), listed by the project as not checked. Bears on: [[limitations#^A5|A5]], experiment library.
   - priority: C
   - read: title; found with: PubMed
 - [ ] **Kohatsu 2011.** Kohatsu S, Koganezawa M, Yamamoto D. Female contact activates male-specific interneurons that trigger stereotypic courtship behavior in Drosophila. *Neuron* 69(3):498-508, 2011.
   - link: <https://doi.org/10.1016/j.neuron.2010.12.017>
   - kind: article
   - access: unknown
-  - wanted for: Courtship tapping as a stimulus: a tethered male starts courting when his foreleg tarsus touches a female's abdomen, and P1 neurons show a transient calcium rise after that touch. The one quantified account found of what the male's front leg does to a female and what follows in the brain; no kinematics of tapping were found. Bears on: J4, E11, experiment library.
+  - wanted for: Courtship tapping as a stimulus: a tethered male starts courting when his foreleg tarsus touches a female's abdomen, and P1 neurons show a transient calcium rise after that touch. The one quantified account found of what the male's front leg does to a female and what follows in the brain; no kinematics of tapping were found. Bears on: J4, [[limitations#^E11|E11]], experiment library.
   - priority: B
   - read: abstract (second part); found with: PubMed
 
 ### Not found
 
 - Miller A. The internal anatomy and histology of the imago of Drosophila melanogaster, in Demerec's *Biology of Drosophila*, 1950: the classical description of the leg muscles (from memory; Soler 2004's abstract speaks of "Miller's morphological description" and gives no citation). Not found with the tools.
-- A table of motor neuron to muscle to joint and direction that can be used as it stands. Azevedo 2024 says it has a motor neuron atlas and a search result says its supplement has the table; the table itself was not seen, and nothing was found that carries it over to the MaleCNS type names.
+- A table of motor neuron to muscle to joint and direction that can be used as it stands. [[Azevedo 2024]] says it has a motor neuron atlas and a search result says its supplement has the table; the table itself was not seen, and nothing was found that carries it over to the MaleCNS type names.
 - Twitch and tetanus time courses, force-length and force-velocity curves for a fly's walking-leg muscle. Only the jump muscle was found (Eldred 2010, Zumstein 2004). Force per motor neuron and firing rates may be in Azevedo 2020; its abstract gives no numbers.
 - A measured adhesion force of the fly's tarsus (pulvilli and claws). Found only: wall-walking ground forces (Ono 2026a), a mutant that cannot climb (Hüsken 2015), and the flybody model's own choice of one body weight a leg.
 - A measured wet mass of the adult male and leg segment lengths by sex for D. melanogaster. Found only: the length ratio between the sexes (David 2003), a fly weighing 6.5 µN of unstated sex (Sugimoto 2022), and sources that may have the numbers (Rossoni 2025, Testa 2013, Ono 2026b).
@@ -817,22 +817,22 @@
 - DOIs for five entries, which are linked by their index record or a laboratory page instead: Ono 2025, Ono 2026a, Sugimoto 2022, Custódio 2026, Wang-Chen 2026.
 - The Figshare deposit of the flybody article (its reference 20: confocal stacks, walking and flight imitation data, trained controllers). Two searches and the repository's front page gave no address.
 - Aminzare Z, Srivastava V, Holmes P. Gait transitions in a phase oscillator model of an insect central pattern generator, about 2018 (from memory): a fly-fitted oscillator model of gait against speed. Not found on PubMed.
-- A preprint on a central steering circuit upstream of DNa02 (the neuron DNa03 and the lateral accessory lobe), about 2024 (from memory). Not found; Gattuso 2025 covers neighbouring ground.
-- The supplementary identifier table of Sapkal et al. 2024 that Q019 asks for. Not searched for as a file; Stürner 2025 is the nearest thing found to a table matching literature names to connectome types.
-- Dataset deposits were not looked for, and so are not listed, for Mendes 2013, Wosnitza 2013, Bidaye 2020, Yang 2024, Braun 2024, Pugliese 2026 and Karashchuk 2025.
+- A preprint on a central steering circuit upstream of [[DNa02]] (the neuron DNa03 and the lateral accessory lobe), about 2024 (from memory). Not found; Gattuso 2025 covers neighbouring ground.
+- The supplementary identifier table of Sapkal et al. 2024 that [[Q019 sapkal name correspondence|Q019]] asks for. Not searched for as a file; [[Sturner 2025|Stürner 2025]] is the nearest thing found to a table matching literature names to connectome types.
+- Dataset deposits were not looked for, and so are not listed, for [[Mendes 2013]], Wosnitza 2013, Bidaye 2020, Yang 2024, Braun 2024, [[Pugliese 2026]] and [[Karashchuk 2025]].
 
 ### Notes for the reviewer
 
-- **Q029 looks answered by the flybody article's open full text** (Vaxenburg 2025, PMC12310536, read through a summarising fetch and so to be confirmed by a person): the body is an adult female, w1118 backcrossed to Canton-S, five to six days old; part masses were weighed on 52 females and sum to 0.983 mg. The other published body, NeuroMechFly, is also a female (the FlyGym README: "a micro-CT scan of a real adult female fly"). So no published body is a male. David 2003 gives female to male length ratios of 1.15 to 1.16 at 25 °C.
+- **[[Q029 which animal is the body|Q029]] looks answered by the flybody article's open full text** ([[Vaxenburg 2025]], PMC12310536, read through a summarising fetch and so to be confirmed by a person): the body is an adult female, w1118 backcrossed to Canton-S, five to six days old; part masses were weighed on 52 females and sum to 0.983 mg. The other published body, NeuroMechFly, is also a female (the FlyGym README: "a micro-CT scan of a real adult female fly"). So no published body is a male. David 2003 gives female to male length ratios of 1.15 to 1.16 at 25 °C.
 - **Limitation H7 looks answered by the same text**: the flybody model's joint limits were set by hand from images of extreme postures and then refined by inverse kinematics on 392 grooming frames, and its leg joints are position actuators whose parameters are in a supplementary table. They are fitted, not measured. Haustein 2024 has joint axes and segment lengths measured from the joint condyles, and is the independent check.
-- **The gait stand-in's two assumptions are contradicted by an abstract** (Strauss 1990): step length increases with step frequency, and swing duration increases with step period up to a period of about 110 ms. This bears on G7 and on the two numbers Q021 lists as cited to DeAngelis 2019 and Mendes 2013 without having been read.
-- **Q028 has more to draw on than the ticket supposes.** There is a motor neuron atlas with muscle targets for the female cord (Azevedo 2024), a curated account of the male cord's motor neurons (Cheong 2026), a musculoskeletal leg model with Hill-type muscles from X-ray scans (Özdil 2025), and measured mechanics for one leg muscle, the jump muscle (Eldred 2010: 37 mN/mm², 6.1 lengths a second at 15 °C; Zumstein 2004: 101 µN peak in 8.2 ms through the middle legs). What was not found is the same for any walking muscle.
-- **Three groups have already simulated leg motor circuits from a connectome, and what they report should shape the baseline run.** Pugliese 2026 (*Nature*): DNg100 is the strongest driver of leg rhythm and a three-neuron circuit generates it, in four datasets. Guan 2026 (arXiv): a rhythm also appears in rewired networks, and what is specific to the real wiring is the coordination of antagonist motor pools. Minnick 2026 (arXiv): an untuned spiking brain-and-cord connectome with "motor neurons move the legs" in a body, and a rewired control. Which neuron model each used matters for plan phase 8 step 4 and was not in the abstracts.
-- **For the tick (Q030, K1)**: Karashchuk 2025 reports that walking robustness fails when sensorimotor delays exceed "the physiological range" and should say what that range is and where it comes from. Measured latencies found in abstracts: giant fibre to a middle-leg muscle 1.46 ms (Trimarchi 1993); jump force to peak 8.2 ms, take-off in 5.0 ms by a model (Zumstein 2004); locust leg contact to neuromuscular synapse 5 to 7 ms (Höltje 2003); grooming movements about 200 ms each (Ravbar 2021).
+- **The gait stand-in's two assumptions are contradicted by an abstract** ([[Strauss 1990]]): step length increases with step frequency, and swing duration increases with step period up to a period of about 110 ms. This bears on G7 and on the two numbers [[Q021 body constants|Q021]] lists as cited to [[DeAngelis 2019]] and [[Mendes 2013]] without having been read.
+- **[[Q028 leg motor neurons|Q028]] has more to draw on than the ticket supposes.** There is a motor neuron atlas with muscle targets for the female cord ([[Azevedo 2024]]), a curated account of the male cord's motor neurons ([[Cheong 2026]]), a musculoskeletal leg model with Hill-type muscles from X-ray scans (Özdil 2025), and measured mechanics for one leg muscle, the jump muscle (Eldred 2010: 37 mN/mm², 6.1 lengths a second at 15 °C; Zumstein 2004: 101 µN peak in 8.2 ms through the middle legs). What was not found is the same for any walking muscle.
+- **Three groups have already simulated leg motor circuits from a connectome, and what they report should shape the baseline run.** [[Pugliese 2026]] (*Nature*): [[DNg100]] is the strongest driver of leg rhythm and a three-neuron circuit generates it, in four datasets. [[Guan 2026]] (arXiv): a rhythm also appears in rewired networks, and what is specific to the real wiring is the coordination of antagonist motor pools. [[Minnick 2026]] (arXiv): an untuned spiking brain-and-cord connectome with "motor neurons move the legs" in a body, and a rewired control. Which neuron model each used matters for plan phase 8 step 4 and was not in the abstracts.
+- **For the tick ([[Q030 the tick|Q030]], K1)**: [[Karashchuk 2025]] reports that walking robustness fails when sensorimotor delays exceed "the physiological range" and should say what that range is and where it comes from. Measured latencies found in abstracts: giant fibre to a middle-leg muscle 1.46 ms (Trimarchi 1993); jump force to peak 8.2 ms, take-off in 5.0 ms by a model (Zumstein 2004); locust leg contact to neuromuscular synapse 5 to 7 ms (Höltje 2003); grooming movements about 200 ms each (Ravbar 2021).
 - **A possible reading of finding 19 (the leg's movement sensors slow the walk)**: the three kinds of proprioceptor are not alike (Mamiya 2018); the fly suppresses the movement-encoding ones presynaptically during walking (Dallmann 2025); the vibration ones go to the brain and not to the leg's motor circuits (Lee 2025); and activating a central neuron of the vibration pathway makes a walking fly pause (Agrawal 2020). This is a hypothesis from four abstracts, not a result.
 - **For leg load**: Saltin 2025's model says ground reaction forces alone are unlikely to activate the femoral field of campaniform sensilla in forward walking, and Custódio 2026 says inhibiting the sensilla breaks speed, coordination and posture. So how load reaches the sensilla (muscle force as well as ground force) is itself open.
-- **Corrections for `references.md`, each from a tool result**: the preprint listed without authors is published as Medeiros 2024; Kuo 2026 has six authors and the DOI 10.64898/2026.09.14.751322; Card and Dickinson 2008 is *J Exp Biol* 211(Pt 3):341-53, doi 10.1242/jeb.012682; "Berg et al. 2025" is published as Berg 2026 in *Cell*; and of the articles "cited by the MaleCNS table and not checked", Bidaye 2014, Yang 2024, Rayshubskiy 2025 and Hampel 2015 (*eLife* 4:e08758, doi 10.7554/eLife.08758, "A neural command circuit for grooming movement control") were found.
-- **A second brain-and-cord connectome exists** (Bates 2026, *Nature*), which is what limitation A1 and Q006 ask for; and Matsliah 2026 compares female and male nerve cords.
+- **Corrections for [[references|references.md]], each from a tool result**: the preprint listed without authors is published as Medeiros 2024; [[Kuo 2026]] has six authors and the DOI 10.64898/2026.09.14.751322; Card and Dickinson 2008 is *J Exp Biol* 211(Pt 3):341-53, doi 10.1242/jeb.012682; "Berg et al. 2025" is published as [[Berg 2026]] in *Cell*; and of the articles "cited by the MaleCNS table and not checked", Bidaye 2014, Yang 2024, Rayshubskiy 2025 and Hampel 2015 (*eLife* 4:e08758, doi 10.7554/eLife.08758, "A neural command circuit for grooming movement control") were found.
+- **A second brain-and-cord connectome exists** (Bates 2026, *Nature*), which is what limitation [[limitations#^A1|A1]] and [[Q006 steering bias|Q006]] ask for; and Matsliah 2026 compares female and male nerve cords.
 - **Where the literature looks thin**: mechanics of the fly's walking muscles; adhesion at the tarsus; the male's body; reflex gains and latencies in the fly leg; non-spiking interneurons in the fly; ground reaction forces (three engineering papers from one group, none with a DOI returned).
 - **How this list was made, where it departs from the brief.** PubMed records were fetched from NCBI's E-utilities directly (the same database as the PubMed tool, which was rate limited on its first call), so "found with: PubMed" means that. Consensus was called four times. arXiv records were fetched from arXiv's own interface after the alphaXiv search gave no authors. Abstracts were often read in part (first or last 800 to 1,100 characters); where only a part was read the entry says so or says "may have". There are 110 entries, more than the 40 to 80 expected, because the topic has nine sub-areas; 11 weaker ones were cut.
 

@@ -7,7 +7,7 @@ Fetched: 2026-11-17
 - Link: https://doi.org/10.1016/j.neuron.2010.08.041
 - Directory: paper/
 - Fetched by the user in a browser (the journal's site refuses a plain fetch; what PMC holds, PMC2954501, is the authors' manuscript, which Europe PMC does not serve as XML). 16 pages: the article (pages 1 to 15) and, as its last page, the journal's errata page. That page carries this article's erratum (https://doi.org/10.1016/j.neuron.2010.11.012) and, above it, the erratum of another article (Min et al., on tau), which is nothing to do with the fly; both are in the transcription.
-- The transcription was made with `uv run transcribe pdf`. Seven dashes dropped at a line end were put back. **The text this PDF carries misreads its symbol font**, as the PDFs of Current Biology do (Liu 2022, Brezovec 2024), and the transcription had copied it; 47 places were corrected:
+- The transcription was made with `uv run transcribe pdf`. Seven dashes dropped at a line end were put back. **The text this PDF carries misreads its symbol font**, as the PDFs of Current Biology do ([[Liu 2022]], [[Brezovec 2024]]), and the transcription had copied it; 47 places were corrected:
     - a mu came out as "m", which here turns one real unit into another: Cd²⁺ at 100 μM (not mM), the GABA receptor antagonists at 5 μM picrotoxin and 20 μM CGP54626 (twice), and the erratum's three concentrations (mecamylamine 50 μM, α-bungarotoxin 5 μM, D-tubocurarine 50 μM);
     - a minus sign came out as a character with no meaning: the exponent of all 30 odour dilutions in the legends of Figures 8 and 9 (written here as 10^-2), and "GABA− LNs";
     - a tilde the same way: ∼10 mV and ∼40 mV (the sizes of the attenuated and the full spikes), ∼265 mOsm, "a further ∼10-fold";

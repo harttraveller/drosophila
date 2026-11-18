@@ -161,7 +161,7 @@ Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The pro
 | 12 | 5.9 to 7.1 |
 | 100 | 6.3 to 7.2 |
 
-- **Several flies in one world scale poorly**: 12 flies give under three times one fly's throughput. Each tick starts a thread per fly (`backlog.md`, "Kernel speed", the persistent pool), and the flies see each other, which adds activity. Runs of one fly each on separate threads do better: the five scenarios of `fidelity.md`, section 17, 420 runs and 4,704 fly-seconds, took 5.5 minutes.
+- **Several flies in one world scale poorly**: 12 flies give under three times one fly's throughput. Each tick starts a thread per fly ([[backlog]], "Kernel speed", the persistent pool), and the flies see each other, which adds activity. Runs of one fly each on separate threads do better: the five scenarios of [[fidelity]], section [[fidelity#17. Phase 5: the fly in a world|17]], 420 runs and 4,704 fly-seconds, took 5.5 minutes.
 
 ## Phase 11: the experiment bench
 
@@ -174,7 +174,7 @@ Turning the 6.2 million edge graph back into a kernel graph takes 1.7 s. The pro
 | Five arms, twelve seeds each, 1.5 simulated seconds of the bare brain, little activity | 1.6 s |
 | Three arms, six seeds each, six simulated seconds in a world | 26 s |
 
-The bare brain is fast because little of it is active. A world run is slow because the brain in a world fires sixty times as many spikes (`findings.md`, entry 28).
+The bare brain is fast because little of it is active. A world run is slow because the brain in a world fires sixty times as many spikes ([[findings]], entry [[findings#28. In a world the brain is sixty times busier|28]]).
 
 **After phase 5, stage 5** (2026-11-14): the eyes have the animal's ommatidia (1,772 rays) and the sensor values number 3,064. Same command.
 
@@ -186,7 +186,7 @@ The bare brain is fast because little of it is active. A world run is slow becau
 | With the brain, a tethered fly and a drop (`drink`) | 0.032 |
 
 - The body and the world are 0.3% to 1.3% of the brain's cost wherever the brain is busy, and 16% in `drink`, where it is nearly silent.
-- **A fly walking free runs at 0.75 of real time.** Its own movement drives its motion cells, and the whole network fires over 700 thousand spikes a second (`findings.md`, entry 28). The earlier table was taken on the two scenarios with a tethered fly only.
+- **A fly walking free runs at 0.75 of real time.** Its own movement drives its motion cells, and the whole network fires over 700 thousand spikes a second ([[findings]], entry [[findings#28. In a world the brain is sixty times busier|28]]). The earlier table was taken on the two scenarios with a tethered fly only.
 
 | Flies in one world | `drink` | `turn` | `feed` |
 |---|---|---|---|
@@ -198,7 +198,7 @@ Fly-seconds per wall second.
 
 ## The physics for an articulated body (2026-11-14)
 
-Three engines on one 24-degree-of-freedom test fly, one thread, Apple M2 Max. The whole measurement and what it means are in `body-physics.md`.
+Three engines on one 24-degree-of-freedom test fly, one thread, Apple M2 Max. The whole measurement and what it means are in [[body physics]].
 
 | Engine | Microseconds a step, one fly | Longest step that works | Milliseconds for a 20 ms tick |
 |---|---|---|---|

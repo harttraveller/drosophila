@@ -19,4 +19,4 @@ Backend tests on the real brain (the first snapshot stands still; every tick can
 
 ## Not done
 
-Running on from an earlier tick; the switches and inputs as they were at the tick looked back at (`app-design.md`, section 8; `backlog.md`).
+Running on from an earlier tick; the switches and inputs as they were at the tick looked back at ([[app design|app-design.md]], section [[app design#8. What is built|8]]; [[backlog|backlog.md]]).

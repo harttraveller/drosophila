@@ -1,4 +1,4 @@
-Date: 2026-11-13, updated the same day for version 2 of the graph file, which keeps the connections of modulatory neurons. A question-and-answer introduction for someone who knows roughly how an artificial neural network works and is new to this project. It follows a conversation in which these questions were asked in this order. The exact rules are in `graph-file-format.md`.
+Date: 2026-11-13, updated the same day for version 2 of the graph file, which keeps the connections of modulatory neurons. A question-and-answer introduction for someone who knows roughly how an artificial neural network works and is new to this project. It follows a conversation in which these questions were asked in this order. The exact rules are in [[graph file format]].
 
 ## What does `drosophila data build` produce?
 
@@ -89,9 +89,9 @@ Other projects that run this model on the same connectome report that the choice
 - Treating neurons with no prediction as excitatory produced runaway activity (`flyverse-core`).
 - Setting the modulators to zero changed the resting rate of a steering neuron sixfold (`closed-loop-fly`).
 
-These are those projects' own figures, collected in `reference-review.md` section 3.5. We have not reproduced them.
+These are those projects' own figures, collected in [[reference review]] section 3.5. We have not reproduced them.
 
-Our own first measurement points the same way. Driving the 34 sugar neurons of MaleCNS at 150 events per second gives 1.2 million spikes per second across the brain under `shiu` and 53 thousand under `cautious` (`benchmarks.md`, phase 2). Which of the two is closer to a fly is for phase 3 to establish.
+Our own first measurement points the same way. Driving the 34 sugar neurons of MaleCNS at 150 events per second gives 1.2 million spikes per second across the brain under `shiu` and 53 thousand under `cautious` ([[benchmarks]], phase 2). Which of the two is closer to a fly is for phase 3 to establish.
 
 ## Are the signs for the other transmitters certain?
 

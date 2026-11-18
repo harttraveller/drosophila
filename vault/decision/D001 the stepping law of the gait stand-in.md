@@ -23,10 +23,10 @@ How the reduced body steps its legs. The legs are a stand-in ([[deviations#7. Th
 - **The stance law is at its source, number for number** ([[DeAngelis 2019#^c11]]): 932.8 ms and −1.025, with R² = 0.59.
 - **It was measured in females at 34 °C, and its "stance" is not a foot on the ground**: it is a leg point moving slower than 20 mm/s ([[DeAngelis 2019#^c15]]). The stand-in uses it as the time a foot is down.
 - **A second law for stance exists and was never weighed** ([[Mendes 2013#^c06]]): from feet seen touching glass, at room temperature, it meets the code's law at about 7 mm/s, the slowest walk it measured, and gives longer stances above that (106 ms against 88 ms at 10 mm/s, 46 ms against 29 ms at 30 mm/s, by our arithmetic).
-- **The 30 ms swing is in neither source.** It is cited to Mendes 2013, which says swing is "largely constant" ([[Mendes 2013#^c03]]) and whose own fit is 36 ms less 0.13 ms for each mm/s ([[Mendes 2013#^c05]]). The two sources disagree on which way swing changes with speed ([[DeAngelis 2019#^c10]]).
+- **The 30 ms swing is in neither source.** It is cited to [[Mendes 2013]], which says swing is "largely constant" ([[Mendes 2013#^c03]]) and whose own fit is 36 ms less 0.13 ms for each mm/s ([[Mendes 2013#^c05]]). The two sources disagree on which way swing changes with speed ([[DeAngelis 2019#^c10]]).
 - **Stance and swing are taken from two studies that decide them by different rules**, so the period the stand-in steps at is a sum of two quantities that were not measured alike.
 - **Two tripods at every speed is right for fast walking only.** Left and right legs are half a cycle apart at every speed ([[Mendes 2013#^c21]], [[DeAngelis 2019#^c24]]), but the legs of one side reach the tripod's phases only as speed rises ([[DeAngelis 2019#^c25]], [[DeAngelis 2019#^c28]], [[Mendes 2013#^c12]]), and there is no gait the fly switches into ([[Mendes 2013#^c17]], [[DeAngelis 2019#^c34]]).
-- **Standing below 0.5 mm/s** matches the speed under which DeAngelis 2019 left flies out of its leg analyses (in that note's Conditions). That is a cut-off of an analysis, not a measurement of when a fly stands.
+- **Standing below 0.5 mm/s** matches the speed under which [[DeAngelis 2019]] left flies out of its leg analyses (in that note's Conditions). That is a cut-off of an analysis, not a measurement of when a fly stands.
 
 What to do about any of this is not decided here. [[stance duration]], [[swing duration]] and [[interleg coordination]] say what the sources say together.
 

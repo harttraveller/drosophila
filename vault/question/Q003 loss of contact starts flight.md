@@ -15,13 +15,13 @@ It is used as the reason a brain at rest in a void should not be silent, and it 
 ## What is known
 
 - From memory: a "tarsal reflex" in insects, in which loss of leg contact starts flight and contact stops it.
-- The stopping half is confirmed for Drosophila in a preprint (Kuo et al. 2026). The starting half has no source yet.
+- The stopping half is confirmed for Drosophila in a preprint ([[Kuo 2026|Kuo et al. 2026]]). The starting half has no source yet.
 
 ## Tried
 
 - 2026-11-14: PubMed, "Drosophila tarsal contact flight" and a longer form. No results.
 - 2026-11-14: Consensus, one search on tarsal contact and flight. It returned the stopping half only.
-- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/6-flight.md`, "Notes for the reviewer"): nothing was found that says losing ground contact starts flight in *Drosophila* (three PubMed queries, one Consensus search, one web search); only the stopping half came back, as before. From memory, the reflex was described for larger flies in the 1930s.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project ([[6 flight|docs/literature-sources/6-flight.md]], "Notes for the reviewer"): nothing was found that says losing ground contact starts flight in *Drosophila* (three PubMed queries, one Consensus search, one web search); only the stopping half came back, as before. From memory, the reflex was described for larger flies in the 1930s.
 
 ## Next step
 
@@ -30,6 +30,6 @@ It is used as the reason a brain at rest in a void should not be silent, and it 
 
 ## When answered, update
 
-- `findings.md`, entries 13, 16 and 18
-- `saturation.md`, section 5
-- Q002
+- [[findings]], entries [[findings#13. The flight motor loop after a loom|13]], [[findings#16. Rest is not the absence of input|16]] and [[findings#18. What the literature check changed|18]]
+- [[saturation]], section [[saturation#5. What neither state tells us|5]]
+- [[Q002 leg contact and flight|Q002]]

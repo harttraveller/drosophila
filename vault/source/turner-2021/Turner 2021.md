@@ -16,7 +16,7 @@ Fetched: 2026-11-17
     - `StructuralMatrix_branson.csv`, `CorrelationMatrix_branson.csv`: structural and functional connectivity in the fine atlas.
     - `body_ids.csv`: the hemibrain bodies used for the structural connectivity.
     - `registration.xform.zip`: not unpacked.
-- This is the recording Li 2026 fits its whole-brain model to. The pandas data frames in it are files that run code when loaded the usual way.
+- This is the recording [[Li 2026]] fits its whole-brain model to. The pandas data frames in it are files that run code when loaded the usual way.
 
 ### Repo
 

@@ -14,15 +14,15 @@ Whether the fly "feeds" is scored by what it takes in. If the weak pump is the m
 
 ## What is known
 
-- 0.026 ± 0.018 microlitres in 5 s from a drop of 0.2, which the pump at full rate would empty in 2 s (`fidelity.md`, section 17).
+- 0.026 ± 0.018 microlitres in 5 s from a drop of 0.2, which the pump at full rate would empty in 2 s ([[fidelity]], section [[fidelity#17. Phase 5: the fly in a world|17]]).
 - The `ingest` action reads the motor neurons of muscles 11 and 12 (Manzo et al. 2012). Its full scale is hand-set.
-- The body's intake at full rate (0.1 microlitres per second) and the crop's size (1 microlitre) are hand-set too (Q021).
-- The pump's motor neurons are `MN11D` and `MN11V`; `MN12V` has no anatomical match in MaleCNS (Tastekin et al. 2026, text read). In the bare brain, sugar at the proboscis drives `MN11D` at 15.8 ± 33.7 Hz: some flies' pumps fire and some do not (`fidelity.md`, section 18).
+- The body's intake at full rate (0.1 microlitres per second) and the crop's size (1 microlitre) are hand-set too ([[Q021 body constants|Q021]]).
+- The pump's motor neurons are [[MN11D]] and [[MN11V]]; `MN12V` has no anatomical match in MaleCNS (Tastekin et al. 2026, text read). In the bare brain, sugar at the proboscis drives [[MN11D]] at 15.8 ± 33.7 Hz: some flies' pumps fire and some do not ([[fidelity]], section [[fidelity#18. Sugar on the legs|18]]).
 
 ## Tried
 
 - Nothing yet.
-- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): no abstract gives a wild-type pumping frequency or a volume per pump. Itskov 2014, Yapici 2016 and Sui 2026 are the ones to read; from memory, Manzo et al. 2012, already held, measures the frequency in its text.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project ([[7 chemical senses and touch|docs/literature-sources/7-chemical-senses-and-touch.md]], "Notes for the reviewer"): no abstract gives a wild-type pumping frequency or a volume per pump. Itskov 2014, Yapici 2016 and Sui 2026 are the ones to read; from memory, Manzo et al. 2012, already held, measures the frequency in its text.
 
 ## Next step
 
@@ -33,4 +33,4 @@ Whether the fly "feeds" is scored by what it takes in. If the weak pump is the m
 
 - the `ingest` entry in `tools/validate/drosophila_validate/literature.py`
 - `crates/drosophila-core/src/sim/world.rs`: `INTAKE` and `CROP`
-- `fidelity.md`, section 17, and `findings.md`, entry 21
+- [[fidelity]], section [[fidelity#17. Phase 5: the fly in a world|17]], and [[findings]], entry [[findings#21. The fly drinks, slowly|21]]

@@ -7,7 +7,7 @@ Fetched: 2026-11-17
 - Link: https://doi.org/10.1016/j.cub.2023.12.063
 - Directory: paper/
 - Fetched by the user in a browser (the journal's site refuses a plain fetch; PMC holds the authors' manuscript, PMC13747254, not served as XML). 22 pages.
-- The transcription was made with `uv run transcribe pdf` (five dashes put back). **The text this PDF carries misreads its symbol font**, as Liu 2022's does, and 16 places were corrected from pictures of the pages:
+- The transcription was made with `uv run transcribe pdf` (five dashes put back). **The text this PDF carries misreads its symbol font**, as [[Liu 2022]]'s does, and 16 places were corrected from pictures of the pages:
     - a mu had come out as "m" and a multiplication sign as "3": the voxel is 2.6 × 2.6 × 5 μm (not "2.6 3 2.6 3 5 mm"), the anatomical scan 0.6 × 0.6 × 1 μm per voxel, and so "15 μm", "5 μm", "100 μm", "10μm";
     - a degree sign had come out as a character with no meaning: 60°/s (twice), 25 °C, 30 °C;
     - two powers of ten: 1x10^-4, 1x10^-8.

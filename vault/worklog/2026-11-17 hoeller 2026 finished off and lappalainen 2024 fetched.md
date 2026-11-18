@@ -1,4 +1,4 @@
-The user confirmed the division of work: "wherever you can identify an operation that I would otherwise have to do you should do it… we'll get the literature down the fastest if I am only doing the things that I am needed to do." They asked what is left for Hoeller 2026 and what is next. Nothing was reviewed.
+The user confirmed the division of work: "wherever you can identify an operation that I would otherwise have to do you should do it… we'll get the literature down the fastest if I am only doing the things that I am needed to do." They asked what is left for [[Hoeller 2026]] and what is next. Nothing was reviewed.
 
 ## Hoeller 2026
 
@@ -17,7 +17,7 @@ The user confirmed the division of work: "wherever you can identify an operation
 
 ## Left
 
-- Hoeller 2026: Figures S1 to S14 (user). Lappalainen 2024: the two Drive files (user); the equations.
+- [[Hoeller 2026]]: Figures S1 to S14 (user). [[Lappalainen 2024]]: the two Drive files (user); the equations.
 - The scripts are still in the scratch folder; not yet a tool.
 - Neither box is ticked.
 
@@ -44,11 +44,11 @@ The user asked for the equations to be read and corrected by hand. Pages 10 to 1
 
 ## Later still: both folders complete, both boxes ticked
 
-The user fetched Data S1 to S6 for Hoeller 2026 and the two Google Drive zips for Lappalainen 2024, and asked whether anything else is needed.
+The user fetched Data S1 to S6 for [[Hoeller 2026]] and the two Google Drive zips for [[Lappalainen 2024]], and asked whether anything else is needed.
 
-- **Hoeller 2026, the supplemental figures.** They were not in the folder, but the journal's `mmc11.pdf` was in the user's Downloads folder: the article followed by the supplemental information, 50 pages, of which pages 31 to 50 are Figures S1 to S14 with legends. Copied into `data/`, the 20 pages cut out as a PDF of their own and transcribed (5 seconds; six dashes restored; all 43 numbers of two or more characters and all 174 lines of 25 characters or more agree with the PDF's text). So the supplemental figures of a Cell paper are in the last `mmc` file, not in a file of their own.
-- **Hoeller 2026, Data S1 to S6.** The journal's six files have the page counts of the repository's six plus one cover page each (353 against 352; 5,532 against 5,527). The bytes differ. Pages not compared one by one.
-- **Lappalainen 2024, the models.** The two zips in the Downloads folder have exactly the sha256 values written in the repository's download script, and the unpacked folders hold the same names and sizes as the zips (250 files and 65). Not opened: the checkpoints and pickles run code when loaded the usual way, which the README now says.
-- The index has four boxes ticked: Zhao 2025, Nern 2025, Hoeller 2026, Lappalainen 2024.
+- **[[Hoeller 2026]], the supplemental figures.** They were not in the folder, but the journal's `mmc11.pdf` was in the user's Downloads folder: the article followed by the supplemental information, 50 pages, of which pages 31 to 50 are Figures S1 to S14 with legends. Copied into `data/`, the 20 pages cut out as a PDF of their own and transcribed (5 seconds; six dashes restored; all 43 numbers of two or more characters and all 174 lines of 25 characters or more agree with the PDF's text). So the supplemental figures of a Cell paper are in the last `mmc` file, not in a file of their own.
+- **[[Hoeller 2026]], Data S1 to S6.** The journal's six files have the page counts of the repository's six plus one cover page each (353 against 352; 5,532 against 5,527). The bytes differ. Pages not compared one by one.
+- **[[Lappalainen 2024]], the models.** The two zips in the Downloads folder have exactly the sha256 values written in the repository's download script, and the unpacked folders hold the same names and sizes as the zips (250 files and 65). Not opened: the checkpoints and pickles run code when loaded the usual way, which the README now says.
+- The index has four boxes ticked: [[Zhao 2025]], [[Nern 2025]], [[Hoeller 2026]], [[Lappalainen 2024]].
 - Two files outside the repository were read for this (the zips and `mmc11.pdf` in the user's Downloads folder), found by listing that folder for the names the user said they had downloaded. Nothing there was changed.
 

@@ -15,8 +15,8 @@ Evidence tags used on every claim:
 ## 0. Bottom line
 
 1. **Nobody has searched over a sensor-to-neuron mapping.** The closest experiment is `flyverse-core`'s evolution-strategies search over the *output* mapping (1,314 descending-neuron rates to two walking commands) in a batched food-finding room. It learned nothing in 40 generations of 64 flies. [S][P]
-2. **The evidence on the hypothesis is split by pathway length.** Short direct pathways (sugar to MN9, looming cells to Giant Fiber, leg touch to same-side legs) show a large advantage of the right mapping over a random or crossed one. Whole-animal fitness does not: in the two projects that scored embodied behaviour, a weight-shuffled or target-shuffled graph scored the same as the real one. [P]
-3. **The largest identifiability risk is co-adaptation of the two maps.** Where projects picked readout neurons by response instead of by literature, the model preferred other neurons (DNge035 over DNa02 by 3x; DNp20/DNpe017 over the "biological" set, which produced zero actions). A free search will find the model's strongest transfer paths, which need not be the animal's. [P][I]
+2. **The evidence on the hypothesis is split by pathway length.** Short direct pathways (sugar to [[MN9]], looming cells to Giant Fiber, leg touch to same-side legs) show a large advantage of the right mapping over a random or crossed one. Whole-animal fitness does not: in the two projects that scored embodied behaviour, a weight-shuffled or target-shuffled graph scored the same as the real one. [P]
+3. **The largest identifiability risk is co-adaptation of the two maps.** Where projects picked readout neurons by response instead of by literature, the model preferred other neurons (DNge035 over [[DNa02]] by 3x; DNp20/DNpe017 over the "biological" set, which produced zero actions). A free search will find the model's strongest transfer paths, which need not be the animal's. [P][I]
 4. **Embodied fitness is very noisy.** One project measured a noise floor of ±0.1 on a 0-to-1 score from a one-ulp arithmetic change, and a one-seed search winner that was optimistic by 0.17. [P]
 5. **Throughput today is 5 to 12 fly-seconds per wall-second on a high-end GPU with a batch axis** (5.5 on an RTX 4090, 8 to 12 on a B200), and 0.1 to 0.4 without one. A search needs roughly ten times that, or reduced networks, or open-loop screening first. [P][I]
 6. **A female nervous system exists (BANC: brain plus nerve cord) and one project already loads it**, but it is much sparser than MaleCNS and lacks the lamina and retina. MaleCNS annotates 1,258 male-specific neurons in 266 types; FlyWire annotates 270 female-specific neurons; the MaleCNS authors ship a per-type-pair male/female edge table. [P][D]
@@ -35,10 +35,10 @@ Evidence tags used on every claim:
 | `Lulzx--fly-brain`, calibration | 9 global parameters (weight, size exponent, Kenyon threshold, inhibitory gain and reversal, minimum synapses, adaptation, refractory, lamina bias). Cross-entropy search (`docs/07-calibration.md:6-24`) [P] | Weighted sum of 17 physiological benchmark terms | 20 generations x 24, 12 parallel evaluators, 2 to 4 s per evaluation (`docs/07-calibration.md:7-9`) [P] | Score 0.780 on the selection seed, 0.794 ± 0.005 over 12 seeds; after the objective was repaired, 0.697 ± 0.009 with unchanged parameters (`:55, :92-96`) [P] | Three repairs to the odour terms and one to the feeding terms; two terms "were one number read with opposite signs"; two parameters are flat; two qualitatively different flies score the same: "The objective cannot tell the two flies apart, which is the finding" (`:62-72, :84-110, :26-31`) [P] |
 | `Lulzx--fly-brain`, behaviour refit | Same 9 parameters, refitted against an embodied 5-scenario score | Section 5 below | 5 generations x 12, re-scored on 12 seeds: 72 evaluations per condition at about 335 s each; 864 evaluations, about 15 h on 12 workers (`docs/35-behaviour-ladder.md:112-122`) [P] | Used to test whether ablations can be compensated | The single-seed winner scored 0.981; the same point over 12 seeds scored 0.812: "CEM will happily climb" seed noise (`:125-131`) [P] |
 | `Lulzx--fly-brain`, fitted readout | Per-neuron output gain on a frozen 21,843-neuron nerve-cord subgraph, by gradient (Adam, 500 iterations) (`docs/39-vnc-readout.md:10-32, 48-50`) [P] | Match a gait generator's joint commands | 8 seeds x 30 s recorded, 6 train / 2 held out | Real wiring: held-out error 0.285. Degree-matched scramble: 0.073, four times better (`:52-59`) [P] | "The readout is a random-projection problem, and any balanced wiring solves it" (`:59-61`) [P] |
-| `Lulzx--fly-brain`, gradient fit | 165,122 per-neuron gains plus globals, adjoint method (`docs/33-differentiable-brain.md:23, 140-150`) [P] | One pathway target (MN9 at 60 Hz) | Forward 0.60 s, backward 1.39 s per 100 ms window | Reaches 62.5 Hz | "Fitting 165,122 parameters against one scalar is radically underdetermined" (`:165-169`) [P] |
+| `Lulzx--fly-brain`, gradient fit | 165,122 per-neuron gains plus globals, adjoint method (`docs/33-differentiable-brain.md:23, 140-150`) [P] | One pathway target ([[MN9]] at 60 Hz) | Forward 0.60 s, backward 1.39 s per 100 ms window | Reaches 62.5 Hz | "Fitting 165,122 parameters against one scalar is radically underdetermined" (`:165-169`) [P] |
 | `Fly-Brain-AI` | All weights of a 2,314-neuron recurrent policy masked by MANC topology (337k active). OpenAI-ES, population 32, sigma 0.02 (`plastic-fly/experiments/topology_learning/config.py:10-33`) [S] | Forward displacement minus falling and jitter penalties (`flygym_env.py:102-129`) [S] | 400 generations, 1,000 body steps of 0.1 ms per episode, 2 seeds per architecture | Real topology, Erdős-Rényi and degree-preserving shuffle all plateau at reward +10 to +15 (`plastic-fly/PAPER_DRAFT.md:247-262`) [P] | "Sparsity, not specific wiring, determines learning speed" (`:247`) [P] |
 | `fly-craftax` | Linear readout of 1,314 DN rates to 7 actions, PPO | Craftax survival reward | 76,800 environment steps (8 environments), 58.6 min on an RTX 4090 (`tracker.md:105`) [P] | Held-out survival: trained 176.4; trained with black screen 204.4; open-loop forward/interact alternation 192.9; random 149.9 (`tracker.md:107`) [P] | "Best described as a clock with a small drive-dependent jitter, not a visually guided policy" (`tracker.md:107`) [P] |
-| `doomfly` | Four readout cells chosen by hand "after visual-response calibration" (the "bci" decoder) (`docs/doom-status.md:25-28`) [P] | Doom kills | 6 s trials, 3 seeds | The literature readout (DNa02, DNp09, MDN, MN9) "produced zero actions"; the selected cells act | Black input out-scored live vision in all 3 seeds: 3, 3, 2 kills against 1, 1, 1 (`docs/doom-neuroscience-review.md:282-288`) [P] |
+| `doomfly` | Four readout cells chosen by hand "after visual-response calibration" (the "bci" decoder) (`docs/doom-status.md:25-28`) [P] | Doom kills | 6 s trials, 3 seeds | The literature readout ([[DNa02]], [[DNp09]], MDN, [[MN9]]) "produced zero actions"; the selected cells act | Black input out-scored live vision in all 3 seeds: 3, 3, 2 kills against 1, 1, 1 (`docs/doom-neuroscience-review.md:282-288`) [P] |
 | `FlyPong` | 7 hyperparameters; uniform crossover, Gaussian mutation, Swiss tournament of fly-against-fly duels (`evolution/genome.py:15-64`, `evolution/evolve.py:332-334`) [S] | Legacy scalar: 10 x win + points + 0.5 x hits + 0.3 x rally + 2 x learning gain (`evolution/fitness.py:29-44`) [S] | Default population 8, 5 generations, 3 rounds | Champion files exist (`champions/top3.json`) [S]; no written analysis found | Four of the seven genes "have no corresponding mechanism ... they are inert" (`evolution/fly.py:8-15`) [S], yet all three champions carry the identical inert value `dopamine_baseline = 0.30638658993430334` (`champions/top3.json`) [S]. That is selection fixing a gene that cannot affect fitness. [I] |
 | `fly-self-driving`, `flyhard` | 25.7 M edge gains and leaks inside the graph, by backpropagation; input and output maps are **frozen random** [R] | Imitate an expert | 1,200 updates, 5,788 s on Apple GPU [R] | Works: 19 to 20 of 20 drives; rewired graph 16 of 20; a 46k-parameter MLP 18 of 20 [R] | With trainable internals, a random mapping is as good as any. [I] |
 | `fly-brain-drone` | Linear readout of R1-R6 activity [R] | Target visibility | | 94.4% in the training scene, 27.8% on a held-out background [R] | Overfits the scene |
@@ -61,11 +61,11 @@ Evidence tags used on every claim:
 
 | Pathway | Comparison | Result | Source |
 |---|---|---|---|
-| Sugar neurons to MN9 (FlyWire v630) | Real graph against five degree-preserving shuffles, same input spikes | 67.30 Hz against 0 spikes on all five; 408 active neurons against 89 to 99 | `drosophila-brain-mlx/README.md:47-61` [P] |
-| Looming cells (LC4 + LPLC2) to Giant Fiber (MaleCNS) | Same current into the same number of **random visual projection neurons** | 70.2 ± 0.8 Hz against 0.0 at the lowest weight; ratio 14x to 70x across the weight plateau | `Jhongdlp--FlyBrain/fly/README.md:35-42` [R] |
+| Sugar neurons to [[MN9]] (FlyWire v630) | Real graph against five degree-preserving shuffles, same input spikes | 67.30 Hz against 0 spikes on all five; 408 active neurons against 89 to 99 | `drosophila-brain-mlx/README.md:47-61` [P] |
+| Looming cells ([[LC4]] + [[LPLC2]]) to Giant Fiber (MaleCNS) | Same current into the same number of **random visual projection neurons** | 70.2 ± 0.8 Hz against 0.0 at the lowest weight; ratio 14x to 70x across the weight plateau | `Jhongdlp--FlyBrain/fly/README.md:35-42` [R] |
 | Leg touch to same-side legs (MaleCNS), closed loop | Touch as wired, touch crossed left-right, no touch; two fights each | Time against a wall 36% / 32%, 79% / 72%, 79% / 72% | `Jhongdlp--FlyBrain/fly/README.md:519-533` [P] |
 | Same, open loop | Paired over 12 seeds | +0.98 Hz, t = 2.8; with 6 seeds it had failed (t = 1.1) | [R] |
-| HS cells to DNa02 (MaleCNS) | Drive three HS cells | DNa02 from 3 / 7 Hz to 24 / 14 Hz | earlier review section 3.6; wiring at `closed-loop-fly/docs/phase3.md:102-104` [R] |
+| HS cells to [[DNa02]] (MaleCNS) | Drive three HS cells | [[DNa02]] from 3 / 7 Hz to 24 / 14 Hz | earlier review section 3.6; wiring at `closed-loop-fly/docs/phase3.md:102-104` [R] |
 | Looming on one side (FlyWire) | Real against shuffled graph | Escape index 1.112 against 0.053 | `Fly-Brain-AI/plastic-fly/PAPER_DRAFT.md:88-104` [R] |
 | Walking command through a supplied gait generator | Real against weight-shuffled ensemble members | Step cadence 6.8 to 8.7 Hz against 3.7 to 5.5 Hz, one seed | `Lulzx--fly-brain/docs/44-walking-compiler.md:143-148` [P] |
 
@@ -89,7 +89,7 @@ The summary from `Lulzx`: "The animal walks, finds food, feeds, escapes and surv
 
 ### 2.3 Identifiability: how many mappings are equally good
 
-- **The model's best readout is often not the literature's.** `flyverse-core` drove every descending type in turn and read the motor pools: "DNge035 is the strongest lateralised leg driver ... three times DNa02's", and DNp09 gave only 0.6 Hz of leg drive; 37 of 473 descending types drive wing power above 15 Hz (`docs/NOTES.md:263-272`) [P].
+- **The model's best readout is often not the literature's.** `flyverse-core` drove every descending type in turn and read the motor pools: "DNge035 is the strongest lateralised leg driver ... three times [[DNa02]]'s", and [[DNp09]] gave only 0.6 Hz of leg drive; 37 of 473 descending types drive wing power above 15 Hz (`docs/NOTES.md:263-272`) [P].
 - `doomfly`'s literature readout produced zero actions; the cells chosen by response work (section 1.1) [P].
 - `Fly-Brain-AI` chose readout groups as the strongest direct downstream targets of its inputs; those groups match published descending-neuron phenotypes 33% of the time (`plastic-fly/PAPER_DRAFT.md:289`) [P].
 - `Lulzx`'s fitted readout: no individual descending type matters (all |Δ| ≤ 0.001) and a scramble does better (`docs/39-vnc-readout.md:65-67`) [P].
@@ -136,12 +136,12 @@ The summary from `Lulzx`: "The animal walks, finds food, feeds, escapes and surv
 | Channel | `Lulzx--fly-brain` | `fly-brain-minecraft` |
 |---|---|---|
 | Smell | Each fly is a Gaussian plume (strength 0.9, sigma 0.28 cm) driving the pheromone glomeruli through the normal odour path (`src/sim/senses.js:20, 73-77`) [S] | Males emit cVA to DA1, DL3; females VA1v 0.9, VA1d 0.8 (`docs/REFERENCE.md:233-234`) [P] |
-| Sight | Geometric: angular size and bearing drive LC10a and LC10d on the near side, "the one deliberately injected stage" (`src/sim/fly.js:44-48, 180-182`; `docs/26-courtship.md:11-14`) [S][P] | Analytic LC10a drive for fly-like targets (`brain/SensoryEncoders.java:50, 323`) [S] |
-| Contact taste | Leg pheromone cells at 120 Hz when a claw is within 0.18 cm of another fly (`src/sim/senses.js:108`) [S] | Tapping a female: LgLG5-8 at 1.0, LgLG1a/b at 0.9; a male: LgAG1 0.9, LgLG2 0.5 (`entity/TasteTable.java:49-53`) [S] |
+| Sight | Geometric: angular size and bearing drive [[LC10a]] and [[LC10d]] on the near side, "the one deliberately injected stage" (`src/sim/fly.js:44-48, 180-182`; `docs/26-courtship.md:11-14`) [S][P] | Analytic [[LC10a]] drive for fly-like targets (`brain/SensoryEncoders.java:50, 323`) [S] |
+| Contact taste | Leg pheromone cells at 120 Hz when a claw is within 0.18 cm of another fly (`src/sim/senses.js:108`) [S] | Tapping a female: LgLG5-8 at 1.0, [[LgLG1a]]/b at 0.9; a male: [[LgAG1]] 0.9, [[LgLG2]] 0.5 (`entity/TasteTable.java:49-53`) [S] |
 | Hearing | None: "no female auditory pathway" (`docs/26-courtship.md:52-54`) [P] | A conspecific's song drives auditory Johnston's-organ cells at weight 0.3 (`brain/SensoryEncoders.java:45-46, 233-235`) [S] |
 | Touch / collision | Other flies are included in antenna and leg clearance tests (`src/sim/fly.js:121-126`) [S] | Game collision |
 
-`Jhongdlp--FlyBrain` drives 204 `ORN_DA1` cells with a "rival odour" [R].
+`Jhongdlp--FlyBrain` drives 204 [[ORN_DA1]] cells with a "rival odour" [R].
 
 ---
 
@@ -188,7 +188,7 @@ Lessons [I]:
 | `Lulzx--fly-brain` | `energy` (start 0.6), `health`, `alive` | Drain per second: 1/240 at rest + walking/180 + 1/40 in flight ("about 4 min to starve at rest"); intake requires labellum on food, proboscis out and pump motor neurons active; heat above 0.5 and zero energy reduce health; death at zero health (`src/sim/fly.js:62, 231-246`) [S] | Sugar gain 0.6 + 0.9 x (1 - energy); bitter gain 0.6 + 0.8 x energy (`src/sim/fly.js:98`) [S]; arousal scales bout lengths [R] |
 | `flyverse-core` | `Metabolism.energy` (start 0.6) | Drain 1/300 per s + 0.15 per metre walked; feeding +1/15 per s; satiety 0.95, resume below 0.7 (`flyverse/body.py:183-215`) [S] | Hunger scales odour-gated upwind drive; "the API does not automatically reset starving flies or terminate episodes" (`docs/BATCH_SIM.md:71-72`) [P] |
 | `fly-brain-minecraft` | `hunger` 0 to 1, about 10 minutes to become hungry (`entity/FlyEntity.java:75, 365`) [S] | | |
-| `fly-craftax` | Game hunger, thirst, fatigue | | Injected as Poisson input on NPFL1-I (2 cells), hygrosensory (66), ER5 (21); fatigue "cannot propagate" [R] |
+| `fly-craftax` | Game hunger, thirst, fatigue | | Injected as Poisson input on NPFL1-I (2 cells), hygrosensory (66), [[ER5]] (21); fatigue "cannot propagate" [R] |
 
 - Hunger as a circuit effect is a model gap: monoamine synapses are sign 0 in `flyverse-core`, so "neuromodulation has no route" (`docs/BENCHMARK_BATTERY.md`, row 7) [P]; in `Lulzx` "no postsynaptic operator makes starved flies walk more" [R].
 - Every project keeps the state outside the network and couples it through a gain. [R]
@@ -229,11 +229,11 @@ Computed from `~/.drosophila/body-annotations-male-cns-v1.0-minconf-0.5.feather`
 | coexpress_low | 65 |
 | dsx_low | 16 |
 
-- Male-specific neurons by superclass: cb_intrinsic 1,067; ol_intrinsic 118 (103 are `Tm26`); vnc_intrinsic 31; ascending 23; visual_projection 13; descending 6.
-- **No sensory neuron and almost no motor neuron is annotated dimorphic** in the four sensory and two motor superclasses: the exceptions are 2 `hg1 MN` wing motor neurons (sexually dimorphic) and 2 `GNG314` head motor neurons (potentially). The input/output set is essentially sex-shared in the annotation; the dimorphism is central.
-- Descending neurons: 6 male-specific (`pIP1`, `pIP10`, `pMP2`, two each), 50 sexually dimorphic (including `DNp13`, `aSP22`, `DNa08`, `DNg13`), 49 potentially dimorphic.
-- Courtship cells present: `pIP10` 2 and `pMP2` 2 (male-specific, fru_high); `pC1*` 156 in 49 types (148 `pC1_*`: 126 male-specific, 22 potentially; 8 `pC1x_*`: sexually dimorphic); `mAL*` 102; `vPR6` 8; `vPR9_a-c` 9; `dPR1` 2; `dMS2` 20; `LC10a` 275 (all fru_high); `DNp13` 2 (dsx_high); `aSP22` 2. No type named `vpoDN` or `oviDN`.
-- Pheromone inputs: 432 olfactory neurons are fru_high, all in `ORN_DA1`, `ORN_VA1v`, `ORN_VL2a`. The `receptorType` column has only three values and all are pheromone-related contact receptors: `putative_ppk23` 269, `putative_ppk25` 257, `putative_IR52b` 226, on leg bristles (`LgLG1a`, `LgLG1b`, `LgLG2`, `LgLG5-8`) and wing bristles (`WG1`, `WG3`, `WG4`).
+- Male-specific neurons by superclass: cb_intrinsic 1,067; ol_intrinsic 118 (103 are [[Tm26]]); vnc_intrinsic 31; ascending 23; visual_projection 13; descending 6.
+- **No sensory neuron and almost no motor neuron is annotated dimorphic** in the four sensory and two motor superclasses: the exceptions are 2 `hg1 MN` wing motor neurons (sexually dimorphic) and 2 [[GNG314]] head motor neurons (potentially). The input/output set is essentially sex-shared in the annotation; the dimorphism is central.
+- Descending neurons: 6 male-specific ([[pIP1]], [[pIP10]], [[pMP2]], two each), 50 sexually dimorphic (including [[DNp13]], [[aSP22]], [[DNa08]], [[DNg13]]), 49 potentially dimorphic.
+- Courtship cells present: [[pIP10]] 2 and [[pMP2]] 2 (male-specific, fru_high); `pC1*` 156 in 49 types (148 `pC1_*`: 126 male-specific, 22 potentially; 8 `pC1x_*`: sexually dimorphic); `mAL*` 102; [[vPR6]] 8; `vPR9_a-c` 9; [[dPR1]] 2; [[dMS2]] 20; [[LC10a]] 275 (all fru_high); [[DNp13]] 2 (dsx_high); [[aSP22]] 2. No type named `vpoDN` or `oviDN`.
+- Pheromone inputs: 432 olfactory neurons are fru_high, all in [[ORN_DA1]], [[ORN_VA1v]], [[ORN_VL2a]]. The `receptorType` column has only three values and all are pheromone-related contact receptors: `putative_ppk23` 269, `putative_ppk25` 257, `putative_IR52b` 226, on leg bristles ([[LgLG1a]], [[LgLG1b]], [[LgLG2]], `LgLG5-8`) and wing bristles ([[WG1]], [[WG3]], [[WG4]]).
 - The authors' function table (`2025malecns/supplemental_data/dnan_cluster_function_20260509.csv`, 3,201 rows, 320 with a function) includes: wing vibration 15, song 14, reproduction 8, pheromone 6, terminate mating 4, pulse song 2, "courtship: proboscis extension, front leg reaching, abdomen bending" 2.
 
 ### 6.2 Cross-dataset matching [D]
@@ -256,15 +256,15 @@ Computed from `~/.drosophila/body-annotations-male-cns-v1.0-minconf-0.5.feather`
 
 - BANC's size is reported three ways: about 114,000 (`fly_connectome_data_tutorial/README.md:52`), 188,259 (`banc_data.md:9`), 158,262 source rows (`flyverse-core`). Unresolved. [S][P]
 - `flyverse-core` already runs all three behind one loader. Type coverage of MaleCNS cells: FAFB 59.4%, rising to 79.1% with an alias table; BANC 72.1%, rising to 88.8% (`docs/audits/connectome_backends.md:60-63`) [P].
-- BANC is far sparser: total input onto DNa02 is 48,125 / 28,497 / 13,536 synapses in MaleCNS / FAFB / BANC, "1 : 0.59 : 0.28" (`:123`) [P]. Under the same parameters BANC's DNa02 is silent where MaleCNS's fires (`:157`) [P]. A female graph needs its own weight calibration. [I]
+- BANC is far sparser: total input onto [[DNa02]] is 48,125 / 28,497 / 13,536 synapses in MaleCNS / FAFB / BANC, "1 : 0.59 : 0.28" (`:123`) [P]. Under the same parameters BANC's [[DNa02]] is silent where MaleCNS's fires (`:157`) [P]. A female graph needs its own weight calibration. [I]
 - "A missing type match is not established sex specificity" (`:65`); "female sweet-taste input remains unavailable because the shipped taste table uses MaleCNS body IDs" (`:108`) [P]. Selectors keyed by body ID do not port; selectors keyed by type mostly do. [I]
 
 ### 6.4 What projects did about courtship and females
 
 - `Lulzx--fly-brain` and `fly-brain-minecraft` both give "females" the male brain with a flag (`Lulzx--fly-brain/src/sim/fly.js:160-175`; `fly-brain-minecraft/README.md:159`) [S][P].
-- `Lulzx`: male detection through the pheromone plume and injected LC10; readout of `pIP10` and `DNp13`, which "roughly double their firing near another fly" (`docs/26-courtship.md:15-18`) [P]. Pursuit, song and female rejection are scripted: receptivity "is a scalar parameter, not a state of a circuit" (`:72-79`) [P]; "there is no copulation outcome" (`:80`) [P]. A two-fly test: the male enters `court` within 5 s and sustains it for 40 s (`:64-66`) [P].
-- `fly-brain-minecraft`: channels for `pC1` (156 cells, which matches the annotation file), `pIP10`, `pMP2` exist; "courtship is wired but not yet demonstrated" (`docs/REFERENCE.md:17`) [P].
-- Small-object vision through an eye model does not reach LC10a or LC11 in `flyverse-core` ("gap", `docs/BENCHMARK_BATTERY.md`) [P]. Visual pursuit therefore needs an injected LC10 channel, as `Lulzx` does. [I]
+- `Lulzx`: male detection through the pheromone plume and injected LC10; readout of [[pIP10]] and [[DNp13]], which "roughly double their firing near another fly" (`docs/26-courtship.md:15-18`) [P]. Pursuit, song and female rejection are scripted: receptivity "is a scalar parameter, not a state of a circuit" (`:72-79`) [P]; "there is no copulation outcome" (`:80`) [P]. A two-fly test: the male enters `court` within 5 s and sustains it for 40 s (`:64-66`) [P].
+- `fly-brain-minecraft`: channels for `pC1` (156 cells, which matches the annotation file), [[pIP10]], [[pMP2]] exist; "courtship is wired but not yet demonstrated" (`docs/REFERENCE.md:17`) [P].
+- Small-object vision through an eye model does not reach [[LC10a]] or [[LC11]] in `flyverse-core` ("gap", `docs/BENCHMARK_BATTERY.md`) [P]. Visual pursuit therefore needs an injected LC10 channel, as `Lulzx` does. [I]
 
 ### 6.5 Ways to get a "female-ish" fly [I]
 
@@ -275,7 +275,7 @@ Computed from `~/.drosophila/body-annotations-male-cns-v1.0-minconf-0.5.feather`
 | C. B plus dimorphic edges rescaled to female weights | `mcns_fw_edge_comp.feather` (central brain only) | Type-level, not neuron-level; cannot add the 70 female-only labels (358 neurons) without grafting FlyWire cells, whose nerve-cord targets FlyWire lacks |
 | D. BANC as the female | A second dataset with its own selectors, sign policy and weight scale; type matching through `malecns_cell_type` | Sparser reconstruction; no lamina or retina; different individual, lab and synapse detector, so male/female differences are confounded with dataset differences (`flyverse-core/docs/audits/connectome_backends.md:163`) [P] |
 
-No reviewed project has a female receptivity circuit, a copulation event or a hearing female. Mating in the world will be a rule (proximity, duration, a receptivity gate) reading a courtship output such as `pIP10`. [I]
+No reviewed project has a female receptivity circuit, a copulation event or a hearing female. Mating in the world will be a rule (proximity, duration, a receptivity gate) reading a courtship output such as [[pIP10]]. [I]
 
 ---
 
@@ -395,7 +395,7 @@ Failures to design against:
 ### 9.6 Scientific risks, honestly
 
 1. **Many mappings may be equally fit.** Readout fitting on this model is a reservoir problem, and the model's strongest input-output paths are often not the literature's (2.3). Convergence across independent runs could then be to the model's optimum, or to nothing.
-2. **The literature mapping may not be fit in our simulator.** The hypothesis needs the real mapping to be near a fitness peak. Reported behaviour under literature mappings is weak: forward drive is absent, DNa02 is biased or silent, photoreceptor vision is dead, hunger has no route (reference-review 3.6 to 3.8; 5.2 here). If the reference harness does not beat random harnesses on the task, the search cannot find it.
+2. **The literature mapping may not be fit in our simulator.** The hypothesis needs the real mapping to be near a fitness peak. Reported behaviour under literature mappings is weak: forward drive is absent, [[DNa02]] is biased or silent, photoreceptor vision is dead, hunger has no route (reference-review 3.6 to 3.8; 5.2 here). If the reference harness does not beat random harnesses on the task, the search cannot find it.
 3. **Supplied machinery carries the behaviour.** If a gait generator and a scheduler do the walking and foraging, the mapping controls little of fitness and selection is weak.
 4. **The model lacks what several real pathways need**: graded neurons (early vision, premotor cord), gait rhythm, neuromodulation, electrical synapses (Giant Fiber to the jump motor neuron). Mappings through those pathways cannot be recovered whatever the search does.
 5. **Fitness noise and chaos** (5.3, section 8) make selection act on luck; inert genes fixed in `FlyPong`.
@@ -409,7 +409,7 @@ Failures to design against:
 | # | Experiment | What it settles | Cost |
 |---|---|---|---|
 | E1 | **Input-output atlas.** Open loop, no body: pulse each of the 743 sensory units (and the 190 coarse units) and record every motor and descending unit. `flyverse-core` did the descending half of this (981 populations) [P] | For each literature pair, the rank of the literature input among all inputs for that output. Directly measures identifiability before any search | About 743 x a few seconds x a few seeds; hours on one CPU |
-| E2 | **Planted-mapping recovery.** Fix MN9 as "feed"; hide which units carry "sugar"; fitness = MN9 rate with sugar minus rate without, and minus rate with bitter. Search over units | Whether search returns LB3b/LB3c or something else that drives MN9 harder | Open loop, minutes per generation |
+| E2 | **Planted-mapping recovery.** Fix [[MN9]] as "feed"; hide which units carry "sugar"; fitness = [[MN9]] rate with sugar minus rate without, and minus rate with bitter. Search over units | Whether search returns [[LB3b]]/[[LB3c]] or something else that drives [[MN9]] harder | Open loop, minutes per generation |
 | E3 | Same for looming (output fixed to Giant Fiber) and for leg touch (crossed against uncrossed, lateralised output) | Whether the two other validated pathways are recoverable; whether side is recoverable | As E2 |
 | E4 | **Both ends free** on E2 and E3 | How much the solution set grows when the output is also searched | As E2 |
 | E5 | **Same search on a shuffled graph** | If equally fit mappings are found, the fitness is not measuring the wiring | Doubles E2 to E4 |

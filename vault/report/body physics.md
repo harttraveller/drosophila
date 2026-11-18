@@ -1,6 +1,6 @@
 2026-11-14. Plan phase 8, step 1. The user asked for the candidates to be built and measured before one is chosen. This page has the measurement and a recommendation. **The choice is the user's and has not been made.**
 
-**Followed up on 2026-11-15 in `body-engine-review.md`**, after the user ruled MuJoCo out as a dependency (it would bring C++ into the project): the sources of MuJoCo and Rapier read, what a fly's body asks of an engine, our solver tested harder, and what writing our own implies. Read that page for the recommendation as it now stands.
+**Followed up on 2026-11-15 in [[body engine review|body-engine-review.md]]**, after the user ruled MuJoCo out as a dependency (it would bring C++ into the project): the sources of MuJoCo and Rapier read, what a fly's body asks of an engine, our solver tested harder, and what writing our own implies. Read that page for the recommendation as it now stands.
 
 ## Contents
 
@@ -46,7 +46,7 @@ Apple M2 Max, one thread. "At rest" means the standing fly's kinetic energy fall
 
 **Double precision changes nothing that matters for Rapier** (measured 2026-11-15 at the user's request, with `rapier3d-f64`, the same code and settings). It is 5 to 6% slower, the fly walks the same to three figures, and it comes fully to rest where single precision leaves a trace of motion. It does not help at 1 ms: the fly still does not come to rest there, and still veers, to the other side (heading change +0.27 rad against -0.19), which says the veer is noise and not a bias. A note on the words: "single precision" is about how many digits a number carries; both builds are ordinary 64-bit programs for this machine. (Found later by reading Rapier's source: its double-precision crate also switches on a `block-solver` feature by default that the single-precision one leaves off, so the two columns differ in that as well as in digits. Not measured apart.)
 
-For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick (`benchmarks.md`). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%, in either precision.
+For scale: the brain of one fly in a world takes about 29 ms to compute a 20 ms tick ([[benchmarks|benchmarks.md]]). Our own solver and MuJoCo add about 1% to that. Rapier adds 10 to 30%, in either precision.
 
 **The three agree.** Walking speed is within 10% across them and standing height within 0.03 mm. The differences are of the size that MuJoCo's own choice of friction model makes (13.5 against 12.4 mm/s). The standing heights differ because how much of the weight the feet's grip carries is not determined by the statics; with its no-slip pass on, MuJoCo stands at 0.848 to 0.857, like the other two. (That reading is an inference.)
 

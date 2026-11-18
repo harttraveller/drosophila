@@ -14,13 +14,13 @@ Tilt, wind and antennal touch are different signals to a fly. The body needs to 
 
 ## What is known
 
-- Driven together: antennal and head grooming switch on, the landing neurons fire, the walking command goes to -0.15 (`fidelity.md`, sections 15 and 16).
+- Driven together: antennal and head grooming switch on, the landing neurons fire, the walking command goes to -0.15 ([[fidelity]], sections [[fidelity#15. Phase 4: a closed loop, and three questions from the review|15]] and [[fidelity#16. The walking drive and the fly's actions|16]]).
 - The published model reports that different mechanosensory subtypes give different responses of the antennal grooming circuit (Shiu et al. 2024, abstract).
 
 ## Tried
 
 - Nothing yet.
-- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/7-chemical-senses-and-touch.md`, "Notes for the reviewer"): Hampel 2020 reports that activating parts of Johnston's organ gives antennal grooming, and for some parts also backward walking or wing flapping; Yorozu 2009 reports that wind suppresses locomotion; Kamikouchi 2006 counts 477 ± 24 neurons in five zones, against 475 here. So `findings.md`, entry 5, may be less of an anomaly than it was recorded as. Özdil 2026 is a connectome-constrained model of antennal grooming with code and data.
+- 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project ([[7 chemical senses and touch|docs/literature-sources/7-chemical-senses-and-touch.md]], "Notes for the reviewer"): [[Hampel 2020]] reports that activating parts of Johnston's organ gives antennal grooming, and for some parts also backward walking or wing flapping; Yorozu 2009 reports that wind suppresses locomotion; Kamikouchi 2006 counts 477 ± 24 neurons in five zones, against 475 here. So [[findings|findings.md]], entry [[findings#5. Wind and tilt give grooming and backing up, not balance|5]], may be less of an anomaly than it was recorded as. Özdil 2026 is a connectome-constrained model of antennal grooming with code and data.
 
 ## Next step
 
@@ -29,5 +29,5 @@ Tilt, wind and antennal touch are different signals to a fly. The body needs to 
 
 ## When answered, update
 
-- `findings.md`, entry 5
+- [[findings]], entry [[findings#5. Wind and tilt give grooming and backing up, not balance|5]]
 - the `antenna_deflection` entries in `tools/validate/drosophila_validate/literature.py`

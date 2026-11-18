@@ -4,7 +4,7 @@ Date: 2026-11-13
 
 Make the default mode of `drosophila test` alternate between all the other stimuli at evenly spaced intervals. The random stimulus, the default until now, was seen to drive the bitter neurons strongly.
 
-Directive checked: `meta/agent/directives/python-development.md`.
+Directive checked: [[python development|meta/agent/directives/python-development.md]].
 
 ## What was done
 
