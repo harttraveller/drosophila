@@ -2,8 +2,8 @@
   "alwaysUpdateLinks": true,
   "showUnsupportedFiles": true,
   "userIgnoreFilters": [
-    "/repo/*",
-    "/paper/*",
-    "/data/*"
+    "/source/.*/repo/",
+    "/source/.*/data/",
+    "/source/.*/paper/"
   ]
 }
