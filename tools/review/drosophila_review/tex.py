@@ -32,7 +32,7 @@ _TOKEN = re.compile(
     r"|\\label\{([^}]+)\}|\\captionsetup\[(figure|table)\]\{[^}]*?name=([^,}]*)"
 )
 _CITE = re.compile(
-    r"[ \t~]*\\(?:cite[a-zA-Z]*|autocite|parencite|textcite)\*?(?:\[[^\]]*\])*\{([^}]*)\}"
+    r"[ \t~]*\\(?:cite(?!namefont)[a-zA-Z]*|autocite|parencite|textcite)\*?(?:\[[^\]]*\])*\{([^}]*)\}"
 )
 _DISPLAY = re.compile(
     r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|eqnarray\*?)\}(.*?)\\end\{\1\}",
@@ -65,7 +65,10 @@ class Converted:
 
 def expand(main: Path, depth: int = 0) -> str:
     r"""The source with comments taken out and every `\input` and `\include` put in place."""
-    text = re.sub(r"(?<!\\)%.*", "", main.read_text(encoding="utf-8", errors="replace"))
+    # A line that is only a comment goes with its line end, as LaTeX reads it: left as an empty
+    # line it would be a paragraph break, which pandoc refuses inside an argument.
+    text = re.sub(r"(?m)^[ \t]*%.*\n", "", main.read_text(encoding="utf-8", errors="replace"))
+    text = re.sub(r"(?<!\\)%.*", "", text)
 
     def included(m: re.Match[str]) -> str:
         name = m.group(1).strip()

@@ -575,3 +575,50 @@ def test_what_is_still_wanted_is_listed_by_site() -> None:
     )
     assert "Dryad hands files out to a browser only" in listed
     assert "B 2021" not in listed
+
+
+def test_supplementary_documents_and_what_a_note_says_of_them(tmp_path: Path) -> None:
+    folder = tmp_path / "a-2020"
+    (folder / "data" / "supplementary" / "x").mkdir(parents=True)
+    (folder / "data" / "zenodo-1").mkdir()
+    one = folder / "data" / "mmc1.pdf"
+    two = folder / "data" / "supplementary" / "x" / "s1.docx"
+    for file in (one, two, folder / "data" / "zenodo-1" / "manual.pdf"):
+        file.write_bytes(b"x")
+    assert intake.documents(folder) == [one, two]
+    assert intake.transcribed_section(folder) == ""
+    one.with_suffix(".md").write_text("text " * 10)
+    one.with_suffix(".report.txt").write_text(
+        "wrote x\npages: 3; characters of text: 50; lines of Markdown: 1\n"
+        "places to settle against the page: 2\n"
+    )
+    assert intake.by_product(one.with_suffix(".md"))
+    assert intake.by_product(one.with_suffix(".report.txt"))
+    assert not intake.by_product(one)
+    section = intake.transcribed_section(folder)
+    assert "- `data/mmc1.pdf` \u2192 `mmc1.md` beside it: 50 characters from 3 pages; 2 places" in (
+        section
+    )
+    note = "## Sources\n\nText.\n"
+    once = intake.with_transcribed(note, section)
+    assert once.startswith("## Sources\n\nText.\n\n## Supplementary documents transcribed\n")
+    assert intake.with_transcribed(once, section) == once
+    assert intake.with_transcribed(once, "") == note
+
+
+def test_a_comment_line_is_no_paragraph_break_and_a_font_command_is_no_citation(
+    tmp_path: Path,
+) -> None:
+    main = tmp_path / "main.tex"
+    main.write_text(
+        "\\caption*{%\n    % a note to self\n    \\textbf{Shown:} a fly.}\n"
+        "One line % with a remark\n\nNext paragraph, 5\\% of it.\n"
+    )
+    expanded = tex.expand(main)
+    assert "\\caption*{\n    \\textbf{Shown:} a fly.}" in expanded
+    assert "One line \n\nNext paragraph, 5\\% of it." in expanded
+    source = "\\bibitem[{\\citenamefont{Fry et~al.}(2003)}]{Fry:03} Fry. See \\cite{Fry:03}."
+    numbers = tex.bibliography_numbers([(source, "")])
+    prepared, citations, missing, _ = tex.prepare(source, numbers, tex.Numbering())
+    assert (citations, missing) == (1, [])
+    assert "\\citenamefont{Fry et~al.}" in prepared

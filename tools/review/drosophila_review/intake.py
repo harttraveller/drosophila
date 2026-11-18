@@ -21,6 +21,7 @@ refuses a plain fetch is not worked around: what it holds is written down as sti
 
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -28,6 +29,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import threading
 import unicodedata
 import zipfile
@@ -241,6 +243,18 @@ def pdf_addresses(doi: str, link: str) -> list[str]:
     if prefix == "10.1186":
         return [f"https://link.springer.com/content/pdf/{doi}.pdf"]
     return []
+
+
+def by_product(file: Path) -> bool:
+    """Whether a file was made by transcribing the document beside it."""
+    if any(part.endswith(("_artifacts", "_pages")) for part in file.parts) or file.name.endswith((
+        ".report.txt",
+        ".settled.txt",
+    )):
+        return True
+    return file.suffix == ".md" and any(
+        file.with_suffix(suffix).is_file() for suffix in (".pdf", ".docx", ".doc")
+    )
 
 
 def central_files(pmcid: str) -> dict[str, int]:
@@ -551,6 +565,77 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
     return "", False
 
 
+def arxiv_source(number: str, paper: Path) -> list[str]:
+    """Fetch the authors' LaTeX of an arXiv article, unpack it and transcribe it. The lines
+    for the note; none if arXiv has no LaTeX for it. Nothing of the source is run."""
+    source = paper / "source"
+    eprint = source / f"{number}.eprint"
+    unpacked = source / "unpacked"
+    out = paper / f"{number}.source.md"
+    if not eprint.is_file():
+        curl(f"https://arxiv.org/e-print/{number}", eprint, limit=1024**3, seconds=1800)
+    if not eprint.is_file():
+        return []
+    if not unpacked.is_dir():
+        try:
+            with tarfile.open(eprint) as archive:
+                members = archive.getmembers()
+                if sum(m.size for m in members) > 4 * GB or any(
+                    not (m.isfile() or m.isdir()) for m in members
+                ):
+                    return [f"    - `source/{eprint.name}`: not unpacked (links, or too large)."]
+                archive.extractall(unpacked, filter="data")
+        except tarfile.ReadError:
+            # Not an archive: one LaTeX file, compressed, or a PDF where there is no LaTeX.
+            try:
+                single = gzip.decompress(eprint.read_bytes())
+            except (OSError, EOFError):
+                single = b""
+            if b"\\documentclass" not in single:
+                return [f"    - `source/{eprint.name}`: what arXiv serves as the source; no LaTeX."]
+            unpacked.mkdir(parents=True)
+            (unpacked / "main.tex").write_bytes(single)
+    mains = [
+        f
+        for f in unpacked.rglob("*.tex")
+        if "\\documentclass" in (text := f.read_text(errors="replace"))
+        and "\\begin{document}" in text
+    ]
+    files = sum(1 for f in unpacked.rglob("*") if f.is_file())
+    lines = [
+        (
+            f"    - `source/{eprint.name}`: **the authors' TeX source**, from "
+            f"https://arxiv.org/e-print/{number}, unpacked in `source/unpacked/` ({files} files). "
+            "Nothing in it was run."
+        )
+    ]
+    if not mains:
+        return [*lines, "    - No LaTeX file with a document in it was found there."]
+    main = max(mains, key=lambda f: (f.name in {"main.tex", "ms.tex"}, f.stat().st_size))
+    report = paper / f"{number}.source.report.txt"
+    if not out.is_file():
+        options = [part for b in sorted(unpacked.rglob("*.bbl")) for part in ("--bbl", str(b))]
+        done = subprocess.run(
+            [sys.executable, "-m", "drosophila_review", "tex", str(main), *options,
+             "--out", str(out)],
+            capture_output=True, text=True, check=False, timeout=1800,
+        )  # fmt: skip
+        report.write_text(done.stdout if out.is_file() else done.stderr[-1500:])
+    said = report.read_text() if report.is_file() else ""
+    if not out.is_file():
+        return [*lines, f"    - The transcription from LaTeX failed: {said[-300:].strip()}"]
+    where = main.relative_to(unpacked).as_posix()
+    return [
+        *lines,
+        (
+            f"    - `{out.name}`: **the transcription to read for maths and tables**, made from the "
+            f"authors' LaTeX (`{where}`) with `uv run transcribe tex`. Its maths and tables are the "
+            "authors' own text, not read from the page. What the tool reported:"
+        ),
+        *[f"        - {line}" for line in said.split("\n")[1:10] if line.strip()],
+    ]
+
+
 def read_pdf(target: Path, result: Result) -> list[str] | None:
     """Transcribe a PDF of the article, unless that was done, and say so in the note. The
     addresses its availability statement names; None if the text is too short to be the article."""
@@ -574,10 +659,17 @@ def read_pdf(target: Path, result: Result) -> list[str] | None:
         )
         return None
     result.has_text = True
+    settled = target.with_suffix(".settled.txt")
     result.paper.append(
         f"    - `{markdown.name}`: the transcription, made from the PDF with `uv run transcribe "
-        "pdf`. **Not compared with the pages**: a PDF's text can give signs, tables and formulas "
-        "wrongly."
+        "pdf`. "
+        + (
+            f"**What was compared with the pages** (`{settled.name}`): "
+            f"{settled.read_text().strip()}"
+            if settled.is_file()
+            else "**Not compared with the pages**: a PDF's text can give signs, tables and "
+            "formulas wrongly."
+        )
     )
     result.statement, found = markdown_links(text)
     return found
@@ -746,7 +838,7 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                     if not target.is_file():
                         curl(f"{BUCKET}/{key}", target, limit=size + 1024, seconds=3600)
             if extra.is_dir():
-                got = sorted(f for f in extra.iterdir() if f.is_file())
+                got = sorted(f for f in extra.iterdir() if f.is_file() and not by_product(f))
                 have |= {f.name for f in got}
                 result.has_figures = result.has_figures or any(
                     f.suffix.lower() in FIGURE for f in got
@@ -773,7 +865,7 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                 had = [
                     (str(f.relative_to(into)), f.stat().st_size)
                     for f in sorted(into.rglob("*"))
-                    if f.is_file()
+                    if f.is_file() and not by_product(f)
                 ]
                 figures = [name for name, _ in had if Path(name).suffix.lower() in FIGURE]
                 others = [name for name, _ in had if Path(name).suffix.lower() not in FIGURE]
@@ -833,7 +925,8 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                 whole = address in own or target.stat().st_size >= THIN_PDF
                 result.has_figures = result.has_figures or whole
                 if address in own:
-                    result.paper.append(f"    - `{name}`: the journal's PDF, from {address}")
+                    whose = "arXiv's" if "arxiv.org/" in address else "the journal's"
+                    result.paper.append(f"    - `{name}`: {whose} PDF, from {address}")
                 else:
                     result.paper.append(
                         f"    - `{name}`: a PDF from {address}, a copy Europe PMC's record lists "
@@ -845,6 +938,9 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                     if found_links is None:
                         continue
                     links += found_links
+                on = re.search(r"arxiv\.org/pdf/([\w.]+?)(?:v\d+)?(?:\.pdf)?$", address)
+                if on and whole:
+                    result.paper += arxiv_source(on.group(1), paper)
                 if whole:
                     break
         # What a person has put in the folder: a PDF of the article in `paper/`, the
@@ -858,7 +954,11 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
             if not result.has_text:
                 links += read_pdf(target, result) or []
         data = folder / "data"
-        placed = sorted(f.name for f in data.iterdir() if f.is_file()) if data.is_dir() else []
+        placed = (
+            sorted(f.name for f in data.iterdir() if f.is_file() and not by_product(f))
+            if data.is_dir()
+            else []
+        )
         if placed:
             result.supplementary.append(
                 f"- In data/, put there by a person: {', '.join(f'`{name}`' for name in placed[:40])}."
@@ -976,6 +1076,117 @@ def update_index(index: str, entry: Entry, wanted: list[str], today: str) -> str
     return "\n".join([*lines[:start], *block, *lines[end:]])
 
 
+DOCUMENT = {".pdf", ".docx", ".doc"}
+TRANSCRIBED = "## Supplementary documents transcribed"
+
+
+def documents(folder: Path) -> list[Path]:
+    """The supplementary documents of a source: the PDF and Word files of its `data/`, of
+    Europe PMC's archive and of PubMed Central's files. Not those of a deposit."""
+    data = folder / "data"
+    found: list[Path] = []
+    for place in (data, data / "supplementary", data / "pmc"):
+        if place.is_dir():
+            found += [f for f in place.rglob("*") if place != data or f.parent == data]
+    return sorted(
+        f
+        for f in found
+        if f.is_file() and f.suffix.lower() in DOCUMENT and "_artifacts" not in f.parts
+    )
+
+
+def transcribe_document(document: Path) -> str:
+    """Transcribe one supplementary document beside itself. What happened, in a word."""
+    what = "pdf" if document.suffix.lower() == ".pdf" else "doc"
+    try:
+        done = subprocess.run(
+            [sys.executable, "-m", "drosophila_review", what, str(document)],
+            capture_output=True, text=True, check=False, timeout=3600,
+        )  # fmt: skip
+    except subprocess.TimeoutExpired:
+        document.with_suffix(".report.txt").write_text("the transcription ran over an hour\n")
+        return "ran over an hour"
+    made = document.with_suffix(".md").is_file()
+    said = done.stdout if made else f"the transcription failed\n{done.stderr[-1500:]}"
+    document.with_suffix(".report.txt").write_text(said[:20000])
+    return "done" if made else "failed"
+
+
+def transcribed_section(folder: Path) -> str:
+    """What a source's note says of the supplementary documents that have a transcription."""
+    lines: list[str] = []
+    for document in documents(folder):
+        markdown = document.with_suffix(".md")
+        report = document.with_suffix(".report.txt")
+        said = report.read_text() if report.is_file() else ""
+        where = document.relative_to(folder).as_posix()
+        if not markdown.is_file():
+            if said:
+                lines.append(f"- `{where}`: not transcribed ({said.splitlines()[0][:80]}).")
+            continue
+        size = len(markdown.read_text(errors="replace"))
+        pages = re.search(r"pages: (\d+); characters of text: (\d+)", said)
+        settle = re.search(r"places to settle against the page: (\d+)", said)
+        blank = re.search(r"pages with almost no text[^:]*: (.*)", said)
+        about = f"{size:,} characters"
+        if pages:
+            about += f" from {pages.group(1)} pages"
+        if blank:
+            about += f"; pages with almost no text: {blank.group(1)[:60]}"
+        if settle and settle.group(1) != "0":
+            about += f"; {settle.group(1)} places to settle against the page"
+        settled = document.with_suffix(".settled.txt")
+        if settled.is_file():
+            about += f". Compared with the pages: {settled.read_text().strip().rstrip('.')}"
+        lines.append(f"- `{where}` → `{markdown.name}` beside it: {about}.")
+    if not lines:
+        return ""
+    head = (
+        "By `uv run intake --supplementary`. **Not compared with the pages** unless its line "
+        "says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a "
+        "picture has no text. Each has its report beside it (`.report.txt`)."
+    )
+    return "\n".join([TRANSCRIBED, "", head, "", *lines, ""])
+
+
+def with_transcribed(note_text: str, section: str) -> str:
+    """A note with its section on transcribed supplementary documents written again."""
+    kept = re.split(rf"\n{re.escape(TRANSCRIBED)}\n", note_text, maxsplit=1)[0].rstrip("\n")
+    return f"{kept}\n\n{section}" if section else f"{kept}\n"
+
+
+def _given_up(report: Path) -> bool:
+    """Whether a document was tried and is not to be tried again: one that ran over the time.
+    One whose conversion failed is tried again, since the converter may have learnt its kind."""
+    return report.is_file() and "the transcription failed" not in report.read_text()
+
+
+def supplementary(root: Path, workers: int, only: list[str]) -> None:
+    """Transcribe every supplementary document that has no transcription, and say so in its
+    source's note."""
+    folders = sorted(d for d in root.iterdir() if d.is_dir() and (not only or d.name in only))
+    todo = [
+        f
+        for folder in folders
+        for f in documents(folder)
+        if not f.with_suffix(".md").is_file() and not _given_up(f.with_suffix(".report.txt"))
+    ]
+    print(f"{len(todo)} documents to transcribe", flush=True)
+
+    def one(document: Path) -> None:
+        said = transcribe_document(document)
+        print(f"{document.relative_to(root).as_posix()}\t{said}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(one, todo))
+    for folder in folders:
+        notes = sorted(folder.glob("*.md"))
+        section = transcribed_section(folder)
+        if len(notes) == 1 and (section or TRANSCRIBED in notes[0].read_text(encoding="utf-8")):
+            text = notes[0].read_text(encoding="utf-8")
+            notes[0].write_text(with_transcribed(text, section), encoding="utf-8")
+
+
 def wanted_list(index: str) -> str:
     """What is still wanted of the unticked sources, as the index has it: the articles by the
     site that has them, and then the rest. The A's first in each."""
@@ -1028,6 +1239,14 @@ def main() -> None:
     parser.add_argument(
         "--list", action="store_true", help="fetch nothing: print what is still wanted, by site"
     )
+    parser.add_argument(
+        "--again", action="store_true", help="with --only: take those sources even if ticked"
+    )
+    parser.add_argument(
+        "--supplementary",
+        action="store_true",
+        help="fetch nothing: transcribe the supplementary documents that have no transcription",
+    )
     parser.add_argument("--each-gb", type=int, default=10, help="the most one deposit may be")
     parser.add_argument("--total-gb", type=int, default=200, help="the most data in one run")
     args = parser.parse_args()
@@ -1036,13 +1255,16 @@ def main() -> None:
     if args.list:
         print(wanted_list(args.index.read_text(encoding="utf-8")))
         return
+    if args.supplementary:
+        supplementary(root, args.workers, args.only)
+        return
     today = datetime.date.today().isoformat()
     budget = Budget(args.total_gb * GB, args.each_gb * GB)
     lock = threading.Lock()
     todo = [
         entry
         for entry in entries(args.index.read_text(encoding="utf-8"))
-        if entry.mark == " "
+        if (entry.mark == " " or (args.again and entry.folder in args.only))
         and entry.grade in args.grade
         and (not args.only or entry.folder in args.only)
     ]
@@ -1062,7 +1284,8 @@ def main() -> None:
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{note_name(entry.name)}.md"
         existing = path.read_text(encoding="utf-8") if path.is_file() else ""
-        path.write_text(written(existing, note(result, today)), encoding="utf-8")
+        text = written(with_transcribed(existing, ""), note(result, today))
+        path.write_text(with_transcribed(text, transcribed_section(folder)), encoding="utf-8")
         with lock:
             text = args.index.read_text(encoding="utf-8")
             args.index.write_text(update_index(text, entry, result.wanted, today), encoding="utf-8")

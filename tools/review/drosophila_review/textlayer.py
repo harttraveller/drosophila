@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 import pypdfium2 as pdfium
+from PIL.Image import Image
 
 
 def page_texts(pdf: Path) -> list[str]:
@@ -12,6 +13,15 @@ def page_texts(pdf: Path) -> list[str]:
     document = pdfium.PdfDocument(pdf)
     try:
         return [document[i].get_textpage().get_text_range() for i in range(len(document))]
+    finally:
+        document.close()
+
+
+def page_picture(pdf: Path, number: int, scale: int = 3) -> Image:
+    """A picture of page `number` (from 1), large enough to read a subscript."""
+    document = pdfium.PdfDocument(pdf)
+    try:
+        return document[number - 1].render(scale=scale).to_pil()
     finally:
         document.close()
 

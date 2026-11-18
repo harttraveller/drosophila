@@ -5,6 +5,10 @@
     transcribe check PAPER.pdf    report on the PAPER.md that is already there
     transcribe tex MAIN.tex       write MAIN.md beside the LaTeX source (--out for another place)
     transcribe tables PAPER.pdf   compare the tables of PAPER.md with the lines of the PDF
+    transcribe doc FILE.docx      write FILE.md beside a Word document (a supplementary file)
+    transcribe page PAPER.pdf     write pictures of pages, to read a place on the page itself:
+                                  --page N (may be repeated), or --find "some words" for every
+                                  page whose text has them; --out DIR (default PAPER_pages/)
 
 A PDF is converted by docling's standard pipeline without OCR, which takes the PDF's own text:
 use it only for a PDF that has a text layer. The repair puts back the dashes the converter drops
@@ -186,6 +190,51 @@ def transcribe_jats(xml: Path) -> None:
     _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(done.markdown))
 
 
+def transcribe_doc(document: Path) -> None:
+    """A Word document has its text as text: there is no page to compare it with."""
+    out = document.with_suffix(".md")
+    converter = shutil.which("textutil")
+    if document.suffix.lower() == ".doc" and converter:
+        # The older Word format, which docling does not read: macOS's own converter makes a
+        # .docx of it first. It reads the document as data.
+        with tempfile.TemporaryDirectory() as work:
+            copy = Path(work) / f"{document.stem}.docx"
+            subprocess.run(
+                [converter, "-convert", "docx", "-output", str(copy), str(document)], check=False
+            )
+            if not copy.is_file():
+                raise SystemExit(f"transcribe: textutil could not read {document}")
+            _docling(copy, "--image-export-mode", "placeholder")
+            shutil.copyfile(copy.with_suffix(".md"), out)
+    else:
+        _docling(document, "--image-export-mode", "referenced")
+    markdown = out.read_text()
+    print(f"wrote {out}")
+    print(f"characters of Markdown: {len(markdown)}; tables: {markdown.count(chr(10) + '|--')}")
+    _show("maths that does not parse as LaTeX", _maths_that_does_not_parse(markdown))
+
+
+def write_pages(pdf: Path, numbers: list[int], words: str, out: Path | None) -> None:
+    """Pictures of pages, numbered from 1 as a reader counts them."""
+    texts = textlayer.page_texts(pdf)
+    wanted = set(numbers)
+    if words:
+        needle = re.sub(r"\W+", "", words).lower()
+        wanted |= {
+            n for n, text in enumerate(texts, 1) if needle in re.sub(r"\W+", "", text).lower()
+        }
+        print(f'pages whose text has "{words}": {sorted(wanted - set(numbers)) or "none"}')
+    folder = out or pdf.with_name(f"{pdf.stem}_pages")
+    folder.mkdir(parents=True, exist_ok=True)
+    for n in sorted(wanted):
+        if not 1 <= n <= len(texts):
+            print(f"no page {n}: the PDF has {len(texts)}")
+            continue
+        target = folder / f"page-{n:03d}.png"
+        textlayer.page_picture(pdf, n).save(target)
+        print(f"wrote {target}")
+
+
 def _pandoc(latex: str) -> str:
     import pypandoc
 
@@ -247,10 +296,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         prog="transcribe", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("what", choices=["pdf", "jats", "check", "tex", "tables"])
+    parser.add_argument("what", choices=["pdf", "jats", "check", "tex", "tables", "doc", "page"])
     parser.add_argument("file", type=Path)
     parser.add_argument("--bbl", action="append", default=[], metavar="FILE[:PREFIX]")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--page", type=int, action="append", default=[], metavar="N")
+    parser.add_argument("--find", default="", metavar="WORDS")
     args = parser.parse_args()
     source: Path = args.file
     if not source.is_file():
@@ -261,6 +312,10 @@ def main() -> None:
         transcribe_jats(source)
     elif args.what == "tex":
         transcribe_tex(source, args.bbl, args.out)
+    elif args.what == "doc":
+        transcribe_doc(source)
+    elif args.what == "page":
+        write_pages(source, args.page, args.find, args.out)
     else:
         markdown = source.with_suffix(".md")
         if not markdown.is_file():
