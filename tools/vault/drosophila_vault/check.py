@@ -216,4 +216,20 @@ def check(repository: Path, notes: list[Note]) -> Report:
             report.remarks.append(
                 f"{note.name}: {len(note.claims)} claims, {unweighed} weighed by no decision"
             )
+    alone = len(orphans(notes))
+    if alone:
+        report.remarks.append(f"{alone} notes that nothing links to (`uv run vault orphans`)")
     return report
+
+
+def orphans(notes: list[Note]) -> list[Note]:
+    """The notes that no other note or folder page links to, in the order of their paths."""
+    known = build.names(notes)
+    linked: set[str] = set()
+    for note in notes:
+        for link in links(note.front + without_code(note.body)):
+            target = known.get(link.target)
+            if target is not None and target is not note:
+                linked.add(target.name)
+    alone = [note for note in notes if note.kind != "page" and note.name not in linked]
+    return sorted(alone, key=lambda note: (str(note.path.parent), note.name))

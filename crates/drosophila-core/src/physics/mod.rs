@@ -3,7 +3,7 @@
 //! An engine of the project's own, written for one job: a body that is a tree
 //! of hinged parts on a free part, driven at its joints, standing and walking
 //! on a floor. It is not a general physics engine and is not meant to become
-//! one (`meta/agent/docs/plan.md`, phase 8, has its scope; `body-physics.md`
+//! one (`vault/plan/plan.md`, phase 8, has its scope; `body-physics.md`
 //! and `body-engine-review.md` say why it exists and what it was measured
 //! against).
 //!

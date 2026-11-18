@@ -1,4 +1,4 @@
-"""`uv run vault check`, `uv run vault build` and `uv run vault rows <decision>`.
+"""`uv run vault check`, `build`, `rows <decision>` and `orphans`.
 
 `check` reads every note of `vault/` and fails if a link leads nowhere, a claim lacks a field,
 a quote is not in its source's text, a `code::` line no longer finds its text, a decision leaves
@@ -33,6 +33,7 @@ def main() -> None:
     )
     rows_parser = commands.add_parser("rows", help="add to a decision the claims it has not listed")
     rows_parser.add_argument("decision", help="the decision's id (D001) or its note's name")
+    commands.add_parser("orphans", help="list the notes that nothing links to")
     args = parser.parse_args()
 
     repository = find_repository(Path.cwd())
@@ -62,6 +63,16 @@ def main() -> None:
         if missing:
             decision.path.write_text(build.with_rows(decision, missing), encoding="utf-8")
         print(f"{len(missing)} claims added to {decision.path.relative_to(repository)} as `open`")
+        return
+
+    if args.command == "orphans":
+        folder = ""
+        for note in check.orphans(read):
+            here = str(note.path.parent.relative_to(root))
+            if here != folder:
+                folder = here
+                print(f"{folder}/")
+            print(f"  {note.name}")
         return
 
     report = check.check(repository, read)

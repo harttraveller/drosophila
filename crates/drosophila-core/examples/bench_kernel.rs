@@ -1,5 +1,5 @@
 //! Measures the kernel on a built graph file and prints the tables that go into
-//! `meta/agent/docs/benchmarks.md`.
+//! `vault/record/benchmarks.md`.
 //!
 //!     cargo run --release -p drosophila-core --example bench_kernel -- <graph file>
 //!         [--seconds S] [--settle S] [--repeats N] [--flies 1,2,4,8,12] [--skip-dense]

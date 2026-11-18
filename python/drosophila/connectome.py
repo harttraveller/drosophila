@@ -3,7 +3,7 @@ simulation loads.
 
 The work is done in Rust (`drosophila.rs`). This module knows which source files
 make up each connectome and where the graph files go. The file format and the build
-rules are specified in `meta/agent/docs/graph-file-format.md`.
+rules are specified in `vault/design/graph file format.md`.
 """
 
 from abc import ABC, abstractmethod

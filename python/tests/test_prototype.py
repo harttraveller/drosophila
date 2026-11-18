@@ -1,6 +1,6 @@
 """Behaviour checks for the API prototype in `drosophila.prototype`.
 
-These pin down what the prototype is meant to do. Phase 4 of `meta/agent/docs/plan.md`
+These pin down what the prototype is meant to do. Phase 4 of `vault/plan/plan.md`
 runs the same checks against the real package.
 """
 

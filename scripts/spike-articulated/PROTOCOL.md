@@ -1,6 +1,6 @@
 # The physics comparison: one test fly, three engines
 
-Throwaway code for plan phase 8, step 1. Each engine builds the fly of `spec.json`, runs the same tests and writes `results/<engine>.json`. The write-up goes to `meta/agent/docs/`.
+Throwaway code for plan phase 8, step 1. Each engine builds the fly of `spec.json`, runs the same tests and writes `results/<engine>.json`. The write-up is `vault/report/body physics.md`.
 
 ## The fly
 

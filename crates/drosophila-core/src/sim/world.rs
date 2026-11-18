@@ -4,7 +4,7 @@
 //! senses receive ([`World::sense`]), where it cannot go ([`World::hold`]) and
 //! what it takes in when it feeds ([`World::feed`]). Things move in straight
 //! lines at their own velocity; nothing is pushed and nothing has momentum
-//! (`meta/agent/docs/backlog.md`, "Dynamics of pushed objects").
+//! (`vault/plan/backlog.md`, "Dynamics of pushed objects").
 //!
 //! Units are millimetres and seconds. The floor is the plane z = 0 and the
 //! arena is a circle on it, centred on the origin, with a wall round it.

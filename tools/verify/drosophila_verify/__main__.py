@@ -3,7 +3,7 @@
     verify-graph <graph file> --sources <directory>
 
 Everything in the file is re-derived from the source tables, following
-`meta/agent/docs/graph-file-format.md` and nothing else, and compared with what
+`vault/design/graph file format.md` and nothing else, and compared with what
 is stored. One line is printed per check. The exit code is 0 only if all pass.
 
 The source files are looked up in the directory by the names the manifest records.

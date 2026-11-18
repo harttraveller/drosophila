@@ -17,7 +17,7 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 
 **Section 2** (whole-brain models, the resting brain, and how such models are validated) was searched in a separate session on the same brief and added later the same day. Its list as that session wrote it is `whole-brain.md` beside this page.
 
-**More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `meta/agent/docs/literature-sources/`, and for section 2 in `whole-brain.md`.
+**More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `vault/report/literature-sources/`, and for section 2 in `whole-brain.md`.
 
 **600 sources under 590 headings** (ten datasets and repositories are inside the article they belong to): 254 marked A, 318 B, 28 C. 508 articles, 39 preprints, 26 reviews, 16 datasets, 6 code, 3 databases, 1 page, 1 book. 434 are marked open access.
 

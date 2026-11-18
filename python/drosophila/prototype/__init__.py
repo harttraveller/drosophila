@@ -6,5 +6,5 @@ registration  the Fly class: functions are registered on fly.sense.* and fly.act
 
     python -m drosophila.prototype.registration
 
-Revised after the review in meta/agent/docs/reference-review.md.
+Revised after the review in vault/report/reference review.md.
 """

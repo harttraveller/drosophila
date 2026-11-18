@@ -20,7 +20,7 @@
 //! stops, chooses or times a behaviour.
 //!
 //! The physical constants are those quoted, with their citations, by the
-//! reference projects (`meta/agent/docs/plan-research/R2-body-world.md`,
+//! reference projects (`vault/report/plan-research/R2 body world.md`,
 //! section 7). They were not checked at the cited papers (open question Q021).
 
 use super::eye::{Rotation, Vector, add, rotation, scale, to_world};

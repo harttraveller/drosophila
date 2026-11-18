@@ -19,14 +19,14 @@ type MjData = Any
 
 # The settings MuJoCo is run with. Its defaults do not suit a body of a milligram: the
 # contact's time constant is a hundredth of the default, as the published fly bodies and
-# the project's own measurement (`meta/agent/docs/body-physics.md`) both found necessary.
+# the project's own measurement (`vault/report/body physics.md`) both found necessary.
 CONTACT_TIME_CONSTANT = 0.0002
 # The integrator, by case. `implicitfast` is the one MuJoCo's documentation recommends.
 # The fly with tarsal segments of 0.00005 mg is another matter: its body is 18,000 times
 # its lightest part, where MuJoCo's guide says that over 1,000 its solver degrades. On
 # that case MuJoCo's own answer moves from 6.4 to 13.2 mm/s with its settings and, with
 # `implicitfast`, does not settle as the step shrinks (measured 2026-11-15; the table is
-# in `meta/agent/docs/body-physics.md`). `discrete`, its newest integrator, gives 12.9 to
+# in `vault/report/body physics.md`). `discrete`, its newest integrator, gives 12.9 to
 # 13.2 at every step and contact setting tried, so it is the one used there. That golden
 # file is a weak reference and the core's test allows it more room.
 INTEGRATORS = {"test-fly-tarsi": "discrete"}

@@ -2,7 +2,7 @@
 kind: population
 aliases: [VT-050660-Gal4]
 ---
-The neurons labelled by the driver line *VT-050660-Gal4*, which [[DeAngelis 2019]] calls "moonwalker neurons" and "a set of command neurons". **Which cell types the line labels is not given there**, so this population has no member types yet; they are to be taken from the source the article cites for the line (Bidaye et al. 2014), which has not been read.
+The neurons labelled by the driver line *VT-050660-Gal4*, which [[DeAngelis 2019]] calls "moonwalker neurons" and "a set of command neurons". **Which cell types the line labels is not given there**, so this population has no member types yet; they are to be taken from the source the article cites for the line (BidayeD et al. 2014), which has not been read.
 
 ## What the sources say
 
@@ -10,7 +10,7 @@ Not yet written.
 
 ## In the project
 
-- No harness entry or experiment uses the line. The walking neurons the project names are in [references.md](../../meta/agent/docs/references.md) under Sapkal et al. 2024 (MDN drives backward walking); whether this line is those cells is not established here.
+- No harness entry or experiment uses the line. The walking neurons the project names are in [[references]] under Sapkal et al. 2024 (MDN drives backward walking); whether this line is those cells is not established here.
 
 ## Claims
 

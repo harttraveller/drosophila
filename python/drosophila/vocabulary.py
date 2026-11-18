@@ -22,7 +22,7 @@ handle on the real kernel.
 
 This module began as `drosophila.prototype.core`, which is kept as the written-down
 expectation. Section numbers in comments ("review 3.6") point into
-meta/agent/docs/reference-review.md. Selectors and cell counts are for MaleCNS v1.0.
+vault/report/reference review.md. Selectors and cell counts are for MaleCNS v1.0.
 Gains marked UNCALIBRATED are placeholders.
 """
 

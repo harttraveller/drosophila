@@ -1,8 +1,8 @@
 # Open questions
 
-One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in `meta/agent/docs/backlog.md` instead.
+One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in `vault/plan/backlog.md` instead.
 
-**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test (`meta/agent/docs/backlog.md`, "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
+**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test (`vault/plan/backlog.md`, "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
 
 **2026-11-17.** This folder was `meta/agent/questions/` and is now `vault/question/`. The folder of sources, `meta/research/review/`, is now `vault/source/`, and each source's `README.md` is now a note named as the source is cited (`vault/source/seki-2010/Seki 2010.md`). Every note's file is now named as a title, with spaces (`Q021 body constants.md`). Dated lines in the tickets keep the path they were written with.
 
@@ -10,7 +10,7 @@ One file per open research question, so that everything known about a question i
 
 - **A question lives here and nowhere else.** Other documents refer to it by number ("see Q007") and do not restate it.
 - **One screen.** A ticket says what is asked, why it matters, what is known with citations, what was tried with dates, the next step, and the places to update when it is answered. Long evidence stays in `vault/record/fidelity.md` or its own page and is linked.
-- **"When answered, update" is filled in when the question is opened**, while it is clear where the claim appears. It is the list the research directive (`meta/agent/directives/research.md`) asks for.
+- **"When answered, update" is filled in when the question is opened**, while it is clear where the claim appears. It is the list the research directive (`vault/agent/research and claims.md`) asks for.
 - **Opening one:** take the next number, copy the layout below, add a line to the table. The file is named with the number and a few plain words (`Q021 body constants.md`); the question itself is the `title` in the front matter, and the note has no heading of the first level (`vault/README.md`, "Names, titles and front matter").
 - **Working on one:** add a dated line under "Tried" for each attempt, including the ones that found nothing.
 - **Closing one:** write the answer in two or three lines at the top under a heading "Answer", with the date; move the results where they belong (measurements to `fidelity.md`, articles to `references.md`, corrections to every place under "When answered, update"); set `status: answered`; move the file to `answered/`; change its line in the table. A question that stops mattering is closed the same way with `status: dropped` and the reason.

@@ -16,7 +16,7 @@ How the reduced body steps its legs. The legs are a stand-in ([[deviations#7. Th
 - The legs step as two tripods, exactly half a cycle apart, at every speed: [body.rs:38](../../crates/drosophila-core/src/sim/body.rs#L38) `pub(super) const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];`
 - Below 0.5 mm/s the body stands: [body.rs:354](../../crates/drosophila-core/src/sim/body.rs#L354) `stand_below: 0.5,`
 
-**Standing, and inherited.** The numbers were taken from reference projects with the citations those projects gave ([R2-body-world.md](../../meta/agent/docs/plan-research/R2-body-world.md), section 7) and none was read at its source ([[Q021 body constants|Q021]]). They were first set against their sources on 2026-11-17, in this note. Nothing in the code was changed on the strength of it.
+**Standing, and inherited.** The numbers were taken from reference projects with the citations those projects gave ([[R2 body world]], section 7) and none was read at its source ([[Q021 body constants|Q021]]). They were first set against their sources on 2026-11-17, in this note. Nothing in the code was changed on the strength of it.
 
 ## What reading the sources showed (2026-11-17)
 

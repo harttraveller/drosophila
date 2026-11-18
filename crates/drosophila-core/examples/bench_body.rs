@@ -7,7 +7,7 @@
 //! Prints, for the six-legged test fly with and without tarsal segments, the
 //! time one step takes while it walks, and what that makes a 20 ms tick cost
 //! at steps of 0.2 and 0.1 ms. The figures are recorded in
-//! `meta/agent/docs/benchmarks.md`.
+//! `vault/record/benchmarks.md`.
 
 use std::time::Instant;
 

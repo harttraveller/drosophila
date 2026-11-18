@@ -10,7 +10,7 @@ spikes; `ScriptedBrain` reports whatever rates a test sets, so encoders,
 decoders and the loop can be exercised without a kernel.
 
 Revised after the review of the reference repositories. Section numbers in
-comments ("review 3.6") point into meta/agent/docs/reference-review.md, which
+comments ("review 3.6") point into vault/report/reference review.md, which
 gives the evidence. Selectors and cell counts are for MaleCNS v1.0 and were
 checked against the annotation file. Gains marked UNCALIBRATED are placeholders.
 """

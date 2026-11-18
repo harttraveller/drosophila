@@ -249,3 +249,18 @@ Nothing is decided.
     assert "a link to no note: [[no such subject]]" in text
     assert "1 claims about stance-duration are not in its table: Özdil 2025#^c01" in text
     assert "`no such subject` in `subjects` is not a subject" in text
+
+
+def test_a_note_nothing_links_to_is_an_orphan(tmp_path: Path) -> None:
+    repository = vault(
+        tmp_path,
+        {"a-2013": (CLAIM, TEXT)},
+        {
+            "vault/subject/stance-duration.md": SUBJECT,
+            "vault/subject/alone.md": "It links to itself, [[alone]], and that does not count.\n",
+            "vault/question/README.md": "| [[Q001 a question\\|Q001]] |\n",
+            "vault/question/Q001 a question.md": "Asked.\n",
+        },
+    )
+    read = notes.read(repository / "vault")
+    assert [note.name for note in check.orphans(read)] == ["a-2013", "alone"]
