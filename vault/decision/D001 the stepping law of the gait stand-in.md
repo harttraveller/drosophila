@@ -2,7 +2,11 @@
 kind: decision
 id: D001
 status: standing
-subjects: [stance-duration, swing-duration, step-period, interleg-coordination]
+subjects:
+  - "[[stance-duration]]"
+  - "[[swing-duration]]"
+  - "[[step-period]]"
+  - "[[interleg-coordination]]"
 ---
 # D001: The stepping law of the gait stand-in
 

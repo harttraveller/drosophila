@@ -20,7 +20,7 @@ The time a foot is in the air in one step.
 ## In the project
 
 - The gait stand-in holds swing at 30 ms at every speed: [body.rs:355](../../crates/drosophila-core/src/sim/body.rs#L355) `swing: 0.03,`
-- [[D001-the-stepping-law|D001]]; [[limitations#^G4|limitation G4]]; [[Q021-body-constants|Q021]].
+- [[D001 the stepping law of the gait stand-in|D001]]; [[limitations#^G4|limitation G4]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

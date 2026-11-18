@@ -22,7 +22,7 @@ Which legs are on the ground together and in what order they step: the phase of 
 ## In the project
 
 - The gait stand-in steps the legs as two tripods exactly half a cycle apart, at every speed: [body.rs:38](../../crates/drosophila-core/src/sim/body.rs#L38) `pub(super) const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];`
-- [[D001-the-stepping-law|D001]]; [[limitations#^G1|limitation G1]].
+- [[D001 the stepping law of the gait stand-in|D001]]; [[limitations#^G1|limitation G1]].
 
 ## Claims
 

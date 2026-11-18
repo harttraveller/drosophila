@@ -12,7 +12,7 @@ Not yet written.
 
 ## In the project
 
-- Nothing in the project implements it. The gait stand-in ([[D001-the-stepping-law|D001]]) is a simpler thing of the same family: fixed swing, stance set by speed, but with the legs locked in two tripods at every speed.
+- Nothing in the project implements it. The gait stand-in ([[D001 the stepping law of the gait stand-in|D001]]) is a simpler thing of the same family: fixed swing, stance set by speed, but with the legs locked in two tripods at every speed.
 
 ## Claims
 

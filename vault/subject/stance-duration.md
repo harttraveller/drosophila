@@ -31,7 +31,7 @@ The time a foot is on the ground in one step. Sources decide "on the ground" dif
 
 - The gait stand-in's law for the time a foot is down: [body.rs:688](../../crates/drosophila-core/src/sim/body.rs#L688) `0.9328 * speed.max(self.shape.stand_below).powf(-1.025)`
 - The same law written a second time, where the legs are stepped: [body.rs:829](../../crates/drosophila-core/src/sim/body.rs#L829) `let stance = 0.9328 * pace.powf(-1.025);`
-- [[D001-the-stepping-law|D001]]; [[limitations#^G1|limitation G1]], [[limitations#^G4|limitation G4]], [[limitations#^G7|limitation G7]]; [[Q021-body-constants|Q021]].
+- [[D001 the stepping law of the gait stand-in|D001]]; [[limitations#^G1|limitation G1]], [[limitations#^G4|limitation G4]], [[limitations#^G7|limitation G7]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

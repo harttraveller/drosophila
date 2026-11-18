@@ -18,7 +18,7 @@ The time of one whole cycle of a leg, a stance and a swing; its inverse is the s
 ## In the project
 
 - In the gait stand-in the period is not set: it is the stance law's value plus the constant swing. [body.rs:692](../../crates/drosophila-core/src/sim/body.rs#L692) `pub fn step_frequency(&self, speed: f64) -> f64`
-- [[D001-the-stepping-law|D001]].
+- [[D001 the stepping law of the gait stand-in|D001]].
 
 ## Claims
 
