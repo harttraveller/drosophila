@@ -1,0 +1,177 @@
+"""The vault's reader, check and build, on small made-up vaults."""
+
+from pathlib import Path
+
+from drosophila_vault import build, check, notes
+
+SOURCE = """---
+kind: source
+key: {key}
+stage: claims
+text: paper/text.md
+conditions: Flies on glass at room temperature.
+---
+# {key}
+
+## Claims
+
+{claims}
+## Files
+
+- paper/text.md
+"""
+
+SUBJECT = """---
+kind: subject
+type: quantity
+aliases: [stance time]
+---
+# Stance duration
+
+## What the sources say
+
+Nothing yet.
+"""
+
+
+def vault(tmp_path: Path, sources: dict[str, tuple[str, str]], extra: dict[str, str]) -> Path:
+    """A repository at `tmp_path` whose vault has these sources (claims, text) and files."""
+    (tmp_path / "Cargo.toml").write_text("")
+    for key, (claims, text) in sources.items():
+        folder = tmp_path / "vault" / "source" / key
+        (folder / "paper").mkdir(parents=True)
+        (folder / f"{key}.md").write_text(SOURCE.format(key=key, claims=claims))
+        (folder / "paper" / "text.md").write_text(text)
+    for path, text in extra.items():
+        file = tmp_path / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text)
+    return tmp_path
+
+
+def problems(repository: Path) -> list[str]:
+    report = check.check(repository, notes.read(repository / "vault"))
+    return [found.text for found in report.problems]
+
+
+CLAIM = """- Stance lasts 46 ms at 30 mm/s. ^c01
+    - kind:: measurement
+    - where:: Table 2
+    - quote:: "WT slope | 47.2 | −5.4 × 10−2"
+    - about:: [[stance-duration]]
+"""
+TEXT = "| WT slope | *47.2*   | −5.4 × 10<sup>−2</sup> |\nfast flies (&gt;34 mm/s) and slow (&lt;20 mm/s)\n"
+
+
+def test_a_claim_is_read_with_its_fields(tmp_path: Path) -> None:
+    repository = vault(tmp_path, {"a-2013": (CLAIM, TEXT)}, {})
+    (note,) = notes.read(repository / "vault")
+    (claim,) = note.claims
+    assert (claim.id, claim.ref, claim.line) == ("c01", "a-2013#^c01", 12)
+    assert claim.statement == "Stance lasts 46 ms at 30 mm/s."
+    assert claim.fields["kind"] == ["measurement"]
+    assert [link.target for link in claim.links("about")] == ["stance-duration"]
+
+
+def test_a_quote_is_found_through_emphasis_table_bars_and_tags() -> None:
+    text = notes.plain(TEXT)
+    assert notes.quote_found('"WT slope | 47.2 | −5.4 × 10−2"', text)
+    assert notes.quote_found('"fast flies (>34 mm/s) and slow (<20 mm/s)"', text)
+    assert notes.quote_found('"WT slope … slow (<20 mm/s)"', text)
+    assert not notes.quote_found('"slow (<20 mm/s) … WT slope"', text)
+    assert not notes.quote_found('"WT slope | 47.3"', text)
+
+
+def test_a_sound_vault_has_no_problem_once_built(tmp_path: Path) -> None:
+    repository = vault(
+        tmp_path, {"a-2013": (CLAIM, TEXT)}, {"vault/subject/stance-duration.md": SUBJECT}
+    )
+    assert problems(repository) == ["its Claims section is out of date: `uv run vault build`"]
+    read = notes.read(repository / "vault")
+    for path, text in build.render(read).items():
+        path.write_text(text)
+    assert problems(repository) == []
+    assert build.render(notes.read(repository / "vault")) == {}
+    written = (repository / "vault/subject/stance-duration.md").read_text()
+    assert "### [[a-2013]]\n\nFlies on glass at room temperature.\n" in written
+    assert "- [[a-2013#^c01|c01]] *measurement*. Stance lasts 46 ms at 30 mm/s." in written
+    assert written.index("## What the sources say") < written.index("## Claims")
+
+
+def test_what_the_check_finds(tmp_path: Path) -> None:
+    bad = """- A quote that is not there. ^c01
+    - kind:: measurement
+    - where:: Table 2
+    - quote:: "WT slope | 99.9"
+    - about:: [[stance time]], [[nowhere]]
+- No fields but a kind that is not one. ^c02
+    - kind:: guess
+- No id at all.
+"""
+    repository = vault(
+        tmp_path,
+        {"a-2013": (bad, TEXT)},
+        {
+            "vault/subject/stance-duration.md": SUBJECT + "\n- code:: src/body.rs :: fn stance\n",
+            "src/body.rs": "fn swing() {}\n",
+        },
+    )
+    found = "\n".join(problems(repository))
+    assert "^c01: not in paper/text.md" in found
+    assert "a link to no note: [[nowhere]]" in found
+    assert "[[stance time]]" not in found, "an alias is a name"
+    assert "^c02 has no `quote`" in found
+    assert "`guess` is not a kind of claim" in found
+    assert "a claim with no id" in found
+    assert "`fn stance` is no longer in src/body.rs" in found
+
+
+def test_a_decision_must_list_every_claim_on_its_subjects(tmp_path: Path) -> None:
+    second = CLAIM.replace("^c01", "^c02").replace("46 ms", "29 ms")
+    second += "    - contradicts:: [[a-2013#^c01]]\n"
+    decision = """---
+kind: decision
+id: D001
+status: standing
+subjects: [stance-duration]
+---
+# D001: the stance law
+
+## Claims
+
+| Claim | | Why |
+|---|---|---|
+| [[a-2013#^c01]] | used | It is the one in the code. |
+"""
+    repository = vault(
+        tmp_path,
+        {"a-2013": (CLAIM, TEXT), "b-2019": (second, TEXT)},
+        {"vault/subject/stance-duration.md": SUBJECT, "vault/decision/D001-stance.md": decision},
+    )
+    for path, text in build.render(notes.read(repository / "vault")).items():
+        path.write_text(text)
+    assert problems(repository) == [
+        "1 claims about stance-duration are not in its table: b-2019#^c02"
+    ]
+    written = (repository / "vault/subject/stance-duration.md").read_text()
+    assert "    - contradicted by [[b-2019#^c02]]" in written
+    assert "    - contradicts [[a-2013#^c01]]" in written
+    file = repository / "vault/decision/D001-stance.md"
+    file.write_text(decision + "| [[b-2019#^c02]] | set aside | Another temperature. |\n")
+    assert problems(repository) == []
+
+
+def test_what_was_fetched_is_not_a_note(tmp_path: Path) -> None:
+    repository = vault(
+        tmp_path,
+        {"a-2013": (CLAIM, TEXT)},
+        {
+            "vault/subject/stance-duration.md": SUBJECT,
+            "vault/source/a-2013/repo/code/README.md": "[[nothing]]",
+            "vault/source/a-2013/data/notes.md": "[[nothing]]",
+            "vault/README.md": "An example in code is not a link: `[[nothing]]`.\n",
+        },
+    )
+    names = [note.name for note in notes.read(repository / "vault")]
+    assert names == ["README", "a-2013", "stance-duration"]
+    assert not any("nothing" in found for found in problems(repository))

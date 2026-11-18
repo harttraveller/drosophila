@@ -1,7 +1,7 @@
 """Run every check in the repository: `uv run --all-extras check`.
 
 Steps, in order: rustfmt, clippy, Rust tests, rebuild of the Python extension,
-ruff lint, ruff format, pyright, pytest; then the desktop app: its frontend's
+ruff lint, ruff format, pyright, pytest, the vault's notes; then the desktop app: its frontend's
 packages, the frontend's type check and build, and rustfmt, clippy and tests for
 the app's own Cargo workspace in `tauri/`. Every step runs even if an earlier one
 fails, unless `--fail-fast` is given, and the exit code is non-zero if any failed.
@@ -37,7 +37,7 @@ PYTHON_PATHS = ["python", "tools", "scripts"]
 APP = "tauri/Cargo.toml"
 
 # Every directory of Python tests: the package's own, then each tool's.
-TEST_PATHS = ["python/tests", "tools/verify/tests", "tools/review/tests"]
+TEST_PATHS = ["python/tests", "tools/verify/tests", "tools/review/tests", "tools/vault/tests"]
 
 
 @dataclass(frozen=True)
@@ -93,6 +93,8 @@ def steps() -> list[Step]:
         ),
         Step("pyright", "python", [*py, "pyright", *PYTHON_PATHS]),
         Step("pytest", "python", [*py, "pytest", *TEST_PATHS, "-q"]),
+        # The notes of `vault/`: links, claims and their quotes, decisions (`vault/README.md`).
+        Step("vault", "python", [*py, "drosophila_vault", "check"]),
         # The desktop app. Its Cargo workspace is apart from the repository's.
         Step("ui-install", "app", ["pnpm", "--dir", "tauri/ui", "install", "--frozen-lockfile"]),
         Step("ui", "app", ["pnpm", "--dir", "tauri/ui", "build"]),

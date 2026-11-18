@@ -1,0 +1,203 @@
+"""Check that the vault holds together, and say what in it rests on little."""
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from drosophila_vault import build
+from drosophila_vault.notes import (
+    ABOUT_KINDS,
+    KINDS,
+    RELATIONS,
+    REQUIRED,
+    Note,
+    code_anchors,
+    links,
+    plain,
+    quote_found,
+    section,
+    without_code,
+)
+
+STATUSES = {"used", "set aside", "open"}
+
+
+@dataclass(frozen=True)
+class Problem:
+    path: Path
+    line: int
+    text: str
+
+
+@dataclass
+class Report:
+    problems: list[Problem] = field(default_factory=list[Problem])
+    remarks: list[str] = field(default_factory=list[str])
+    """What a reader should know and no check fails on."""
+
+
+def _decision_rows(note: Note) -> list[tuple[int, str, str]]:
+    """The rows of a decision's table of claims: (line, claim, status)."""
+    rows: list[tuple[int, str, str]] = []
+    span = section(note.body, "Claims")
+    if span is None:
+        return rows
+    lines = note.body.split("\n")
+    for i in range(span[0] + 1, span[1]):
+        if not lines[i].startswith("|"):
+            continue
+        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", lines[i].strip().strip("|"))]
+        found = links(cells[0]) if cells else []
+        if found and len(cells) > 1:
+            rows.append((note.first_line + i, f"{found[0].target}#{found[0].anchor}", cells[1]))
+    return rows
+
+
+def check(repository: Path, notes: list[Note]) -> Report:
+    report = Report()
+
+    def problem(note: Note, line: int, text: str) -> None:
+        report.problems.append(Problem(note.path.relative_to(repository), line, text))
+
+    known = build.names(notes)
+    by_name: dict[str, Note] = {}
+    for note in notes:
+        if note.kind == "page":
+            continue
+        if note.name in by_name:
+            other = by_name[note.name].path.relative_to(repository)
+            problem(note, 1, f"another note has this name: {other}")
+        by_name.setdefault(note.name, note)
+        for alias in note.listed("aliases"):
+            if known.get(alias) is not note:
+                problem(note, 1, f"the alias `{alias}` is another note's name or alias")
+    claim_refs = {claim.ref for note in notes for claim in note.claims}
+
+    for note in notes:
+        for line, text in note.problems:
+            problem(note, line, text)
+        body = without_code(note.body)
+        for number, line in enumerate(body.split("\n")):
+            for link in links(line):
+                target = known.get(link.target)
+                at = note.first_line + number
+                if target is None:
+                    problem(note, at, f"a link to no note: [[{link.target}]]")
+                elif (
+                    link.anchor.startswith("^") and f"{target.name}#{link.anchor}" not in claim_refs
+                ):
+                    problem(note, at, f"a link to no claim: [[{link.target}#{link.anchor}]]")
+
+    for note in notes:
+        if not note.claims:
+            continue
+        seen: set[str] = set()
+        text_name = note.meta.get("text", "")
+        text_path = note.path.parent / text_name
+        text = (
+            plain(text_path.read_text(encoding="utf-8"))
+            if text_name and text_path.is_file()
+            else None
+        )
+        if not text_name:
+            problem(note, 1, "claims, and no `text` in the front matter to find their quotes in")
+        elif text is None:
+            quotes = sum(len(claim.fields.get("quote", [])) for claim in note.claims)
+            report.remarks.append(
+                f"{note.name}: {quotes} quotes not looked for; {text_name} is not on this machine"
+            )
+        for claim in note.claims:
+            if claim.id in seen:
+                problem(note, claim.line, f"two claims are ^{claim.id}")
+            seen.add(claim.id)
+            for name in REQUIRED:
+                if not any(value for value in claim.fields.get(name, [])):
+                    problem(note, claim.line, f"^{claim.id} has no `{name}`")
+            for kind in claim.fields.get("kind", []):
+                if kind not in KINDS:
+                    problem(note, claim.line, f"^{claim.id}: `{kind}` is not a kind of claim")
+            about = claim.links("about")
+            if claim.fields.get("about") and not about:
+                problem(note, claim.line, f"^{claim.id}: `about` links to nothing")
+            for link in about:
+                target = known.get(link.target)
+                if target is not None and target.kind not in ABOUT_KINDS:
+                    problem(
+                        note, claim.line, f"^{claim.id} is about [[{link.target}]], a {target.kind}"
+                    )
+            for relation in RELATIONS:
+                for link in claim.links(relation):
+                    if not link.anchor.startswith("^"):
+                        problem(note, claim.line, f"^{claim.id}: `{relation}` names no claim")
+            for link in claim.links("bears-on"):
+                target = known.get(link.target)
+                if target is not None and target.kind != "question":
+                    problem(
+                        note, claim.line, f"^{claim.id} bears on [[{link.target}]], not a question"
+                    )
+            if text is not None:
+                for quote in claim.fields.get("quote", []):
+                    if not quote_found(quote, text):
+                        problem(note, claim.line, f"^{claim.id}: not in {text_name}: {quote}")
+
+    for note in notes:
+        for line, path, text in code_anchors(note):
+            file = repository / path
+            if not file.is_file():
+                problem(note, line, f"no such file: {path}")
+            elif text not in file.read_text(encoding="utf-8", errors="replace"):
+                problem(note, line, f"`{text}` is no longer in {path}")
+
+    about = build.claims_about(notes)
+    weighed: set[str] = set()
+    for note in notes:
+        if note.kind != "decision":
+            continue
+        rows = _decision_rows(note)
+        for line, _, status in rows:
+            if status not in STATUSES:
+                problem(note, line, f"`{status}` is not one of: {', '.join(sorted(STATUSES))}")
+        listed = {ref for _, ref, _ in rows}
+        weighed |= {ref for _, ref, status in rows if status != "open"}
+        subjects = note.listed("subjects")
+        if not subjects:
+            problem(note, 1, "a decision with no `subjects`")
+        for subject in subjects:
+            target = known.get(subject)
+            if target is None or target.kind not in ABOUT_KINDS:
+                problem(note, 1, f"`{subject}` in `subjects` is not a subject")
+                continue
+            missing = [claim.ref for claim in about.get(target.name, []) if claim.ref not in listed]
+            if missing:
+                problem(
+                    note,
+                    1,
+                    f"{len(missing)} claims about {subject} are not in its table: "
+                    + ", ".join(missing),
+                )
+        still_open = sum(1 for _, _, status in rows if status == "open")
+        if still_open:
+            report.remarks.append(f"{note.name}: {still_open} claims not yet weighed (`open`)")
+
+    for path in build.render(notes):
+        report.problems.append(
+            Problem(
+                path.relative_to(repository),
+                1,
+                "its Claims section is out of date: `uv run vault build`",
+            )
+        )
+
+    for note in notes:
+        if note.kind in ABOUT_KINDS:
+            sources = {claim.source for claim in about.get(note.name, [])}
+            if len(sources) == 1:
+                report.remarks.append(f"{note.name}: rests on one source ({next(iter(sources))})")
+            elif not sources:
+                report.remarks.append(f"{note.name}: no claim")
+        if note.claims:
+            unweighed = sum(1 for claim in note.claims if claim.ref not in weighed)
+            report.remarks.append(
+                f"{note.name}: {len(note.claims)} claims, {unweighed} weighed by no decision"
+            )
+    return report

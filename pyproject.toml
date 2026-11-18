@@ -32,6 +32,7 @@ dev = [
     "drosophila-golden",
     "drosophila-review",
     "drosophila-validate",
+    "drosophila-vault",
     "drosophila-verify",
     "ipykernel>=7.4.0",
     "pyinstrument>=5.1.3",
@@ -46,6 +47,7 @@ drosophila-check = {workspace = true}
 drosophila-golden = {workspace = true}
 drosophila-review = {workspace = true}
 drosophila-validate = {workspace = true}
+drosophila-vault = {workspace = true}
 drosophila-verify = {workspace = true}
 
 [tool.uv.workspace]
