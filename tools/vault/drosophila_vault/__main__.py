@@ -10,7 +10,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from drosophila_vault import build, check, notes
+from drosophila_vault import build, celltype, check, notes
 
 
 def find_repository(start: Path) -> Path:
@@ -34,6 +34,13 @@ def main() -> None:
     rows_parser = commands.add_parser("rows", help="add to a decision the claims it has not listed")
     rows_parser.add_argument("decision", help="the decision's id (D001) or its note's name")
     commands.add_parser("orphans", help="list the notes that nothing links to")
+    type_parser = commands.add_parser(
+        "cell-type", help="write what the dataset says of a cell type into its note"
+    )
+    type_parser.add_argument("names", nargs="+", help="the types, as the connectome names them")
+    type_parser.add_argument(
+        "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
+    )
     args = parser.parse_args()
 
     repository = find_repository(Path.cwd())
@@ -64,6 +71,16 @@ def main() -> None:
             decision.path.write_text(build.with_rows(decision, missing), encoding="utf-8")
         print(f"{len(missing)} claims added to {decision.path.relative_to(repository)} as `open`")
         return
+
+    if args.command == "cell-type":
+        found = celltype.facts(args.sources, args.names)
+        for name in args.names:
+            if name in found:
+                path = celltype.write(root / "cell-type", name, found[name])
+                print(f"written: {path.relative_to(repository)}")
+            else:
+                print(f"no neuron of {celltype.DATASET} has the type {name}")
+        sys.exit(0 if len(found) == len(set(args.names)) else 1)
 
     if args.command == "orphans":
         folder = ""

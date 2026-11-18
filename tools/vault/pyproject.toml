@@ -3,7 +3,9 @@ name = "drosophila-vault"
 version = "0.1.0"
 description = "Reads the vault of notes (sources and their claims, subjects, questions, decisions), checks that it holds together and writes each subject's list of claims."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pyarrow>=20",
+]
 
 [project.scripts]
 vault = "drosophila_vault.__main__:main"

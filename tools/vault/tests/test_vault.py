@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from drosophila_vault import build, check, notes
+import pyarrow as pa
+from drosophila_vault import build, celltype, check, notes
+from pyarrow import feather
 
 SOURCE = """---
 kind: source
@@ -264,3 +266,40 @@ def test_a_note_nothing_links_to_is_an_orphan(tmp_path: Path) -> None:
     )
     read = notes.read(repository / "vault")
     assert [note.name for note in check.orphans(read)] == ["a-2013", "alone"]
+
+
+def test_a_cell_types_facts_are_counted_from_the_tables(tmp_path: Path) -> None:
+    annotations = pa.table({
+        "bodyId": [1, 2, 3, 4],
+        "type": ["LgLG4", "LgLG4", "LgLG4", "DNa02"],
+        "class": ["gustatory", "gustatory", None, None],
+        "rootSide": ["L", "R", "L", None],
+        "exitNerve": [None, None, None, None],
+    })
+    transmitters = pa.table({
+        "body": [1, 2, 3, 9],
+        "celltype_predicted_nt": ["acetylcholine"] * 4,
+        "predicted_nt": ["acetylcholine", "glutamate", "acetylcholine", "gaba"],
+        "consensus_nt": ["acetylcholine"] * 4,
+    })
+    feather.write_feather(annotations, tmp_path / celltype.ANNOTATIONS)
+    feather.write_feather(transmitters, tmp_path / celltype.TRANSMITTERS)
+    found = celltype.facts(tmp_path, ["LgLG4", "no such type"])
+    assert list(found) == ["LgLG4"]
+    assert found["LgLG4"][1:] == [
+        "- Neurons of this type: 3.",
+        "- `class`: gustatory (2), none (1).",
+        "- `rootSide`: L (2), R (1).",
+        "- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (3).",
+        "- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (2), glutamate (1).",
+        "- Transmitter the table settles on (`consensus_nt`): acetylcholine (3).",
+    ]
+    folder = tmp_path / "vault" / "cell-type"
+    path = celltype.write(folder, "LgLG4", found["LgLG4"])
+    text = path.read_text()
+    assert text.startswith("---\nkind: cell-type\n---\n## In the connectome\n")
+    path.write_text(text.replace("Not yet written.", "Written by hand.", 1))
+    celltype.write(folder, "LgLG4", ["- Neurons of this type: 4."])
+    again = path.read_text()
+    assert "- Neurons of this type: 4.\n\n## What the sources say\n\nWritten by hand." in again
+    assert "- Neurons of this type: 3." not in again

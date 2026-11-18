@@ -8,11 +8,11 @@ raised-by: agent
 ---
 ## Answer
 
-2026-11-14. The user supplied the article. Sugar: `LgLG3` and `LgLG4`, which end in the nerve cord, and `LgAG2`, which ascends. Bitter: `LgAG1`. Pheromones: `LgLG1a`, `LgLG1b`, `LgLG2`, `LgLG5` to `LgLG8`, and `LgAG1` again. Each is the authors' proposal from matching a type to labelled receptor lines (Tastekin et al. 2026, text read); `references.md` has the detail. No leg type was assigned to water.
+2026-11-14. The user supplied the article. Sugar: [[LgLG3]] and [[LgLG4]], which end in the nerve cord, and [[LgAG2]], which ascends. Bitter: [[LgAG1]]. Pheromones: `LgLG1a`, `LgLG1b`, `LgLG2`, `LgLG5` to `LgLG8`, and [[LgAG1]] again. Each is the authors' proposal from matching a type to labelled receptor lines (Tastekin et al. 2026, text read); `references.md` has the detail. No leg type was assigned to water.
 
 The literature harness now has `taste_leg` entries for sugar and bitter on each leg. Connecting them did not make the fly feed: that is Q026.
 
-MaleCNS types the taste cells of the legs by shape and wiring (`LgLG1a`, `LgLG1b`, `LgLG2` to `LgLG8`, `LgAG1` to `LgAG9`) and does not say what each tastes. The harness connects taste at the proboscis only, so a walking fly cannot taste the food it stands on.
+MaleCNS types the taste cells of the legs by shape and wiring (`LgLG1a`, `LgLG1b`, `LgLG2` to `LgLG8`, [[LgAG1]] to `LgAG9`) and does not say what each tastes. The harness connects taste at the proboscis only, so a walking fly cannot taste the food it stands on.
 
 ## Why it matters
 
@@ -20,7 +20,7 @@ A fly finds food with its legs. The legs touch it first, sugar on the legs stops
 
 ## What is known
 
-- MaleCNS, from its annotation table (counted 2026-11-14): leg taste cells of class `gustatory`, subclass `leg bristle`, entering by the three leg nerves. The `LgLG` types are the largest (`LgLG1a` 136, `LgLG1b` 134, `LgLG2` 129, `LgLG3` 162, `LgLG4` 42, `LgLG5` to `LgLG8` in the front legs only). The `LgAG` types are small (3 to 25). The table's column `receptorType` marks 752 cells in all as putative ppk23, ppk25 or IR52b, which are pheromone receptors (from memory); which types those cells are was not counted. No cell is marked as a sugar cell.
+- MaleCNS, from its annotation table (counted 2026-11-14): leg taste cells of class `gustatory`, subclass `leg bristle`, entering by the three leg nerves. The `LgLG` types are the largest (`LgLG1a` 136, `LgLG1b` 134, `LgLG2` 129, [[LgLG3]] 162, [[LgLG4]] 42, `LgLG5` to `LgLG8` in the front legs only). The `LgAG` types are small (3 to 25). The table's column `receptorType` marks 752 cells in all as putative ppk23, ppk25 or IR52b, which are pheromone receptors (from memory); which types those cells are was not counted. No cell is marked as a sugar cell.
 - Fly: sweet taste cells of the legs are needed for an immediate choice of sugar. There are two classes. One ends in the nerve cord and suppresses walking on sugar; the other runs to the brain and starts feeding (Thoma et al. 2016, abstract).
 - Fly: leg sweet cells that express Gr5a and Gr61a end in the nerve cord only; some that express Gr61a without Gr5a ascend to the brain (Kohatsu et al. 2022, abstract).
 - A complete map of the male fly's taste cells, with a mapping of molecular identity onto connectome types, is published (Tastekin et al. 2026, abstract). The abstract does not give the mapping. It is very likely the answer to this question.

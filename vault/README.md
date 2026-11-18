@@ -14,8 +14,8 @@ At the time something is built, only what a search finds gets read, and a search
 |---|---|---|
 | `source/` | A source (an article, a dataset, code): what was fetched and checked, and, once it has been read, its claims | `source/mendes-2013/Mendes 2013.md` |
 | `subject/` | Something claims are about that is not a cell: a quantity, a region, a part of the body, a behaviour | `subject/stance duration.md` |
-| `cell-type/` | A cell type of the connectome, named exactly as the connectome names it (`LgLG3` is 162 neurons, not one). Other names for it (a paper's nickname, its counterpart in the other dataset) are aliases. No notes yet | `cell-type/LgLG3.md` |
-| `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links. No notes yet | `population/leg sugar cells.md` |
+| `cell-type/` | A cell type of the connectome, named exactly as the connectome names it (`LgLG3` is 162 neurons, not one). Other names for it (a paper's nickname, its counterpart in the other dataset) are aliases | `cell-type/LgLG3.md` |
+| `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links | `population/leg sugar cells.md` |
 | `question/` | An open research question (the rules are in its `README.md`) | `question/Q021 body constants.md` |
 | `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001 the stepping law of the gait stand-in.md` |
 | `record/` | The project's running records, each one list the whole project adds to: `findings`, `fidelity` (measurements), `deviations`, `limitations`, `references`, `saturation`, `benchmarks` | `record/limitations.md` |
@@ -137,7 +137,7 @@ A source that has been fetched and not yet read has no front matter and only the
 
 ## A subject
 
-One note for each thing claims are about, named as above (`stance duration`). Before making one, look for one that already means the same, and add an alias to it instead. A cell type and a population are laid out the same way, in their own folders; there is no note for a single neuron, because sources and code speak of types (a cell that is alone of its kind is a type with one cell a side). The facts a dataset gives for a type (how many cells, class, predicted transmitter, nerve) are to be written into its note by the build, not typed.
+One note for each thing claims are about, named as above (`stance duration`). Before making one, look for one that already means the same, and add an alias to it instead. A cell type and a population are laid out the same way, in their own folders; there is no note for a single neuron, because sources and code speak of types (a cell that is alone of its kind is a type with one cell a side). The facts a dataset gives for a type are not typed: `uv run vault cell-type LgLG3 LgLG4` makes each type's note if it is not there and writes its section `## In the connectome` from the MaleCNS tables in `~/.drosophila` (how many neurons have the name, each column of the annotation table with how many neurons have each value, and the predicted transmitter). A name the connectome does not have is refused, which is how a paper's nickname (Foxglove, Dandelion) is told from a type. A population names its member types in its front matter, as links, under `members`.
 
 ```markdown
 ---
@@ -180,6 +180,7 @@ Every claim on each of the decision's subjects is in the table, marked `used`, `
 - `uv run vault check`: every link leads where it says (a note, a heading, a marked place, a file, a text in a file); every claim has its fields; every quote is in its source's text (where the text is on this machine: transcriptions are not committed); every decision accounts for every claim on its subjects. It then reports which subjects rest on one source, which sources have claims no decision has weighed, and how many places still name a file without linking it (the tickets and records written before the vault).
 - `uv run vault build`: writes the `## Claims` section of every subject, and the line number of every link into code.
 - `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there. The decision is given by its number (`D001`).
+- `uv run vault cell-type <type> …`: writes what the dataset says of each type into its note (above). It needs the tables, so it is run by hand and is not part of the check.
 - `uv run vault orphans`: the notes that no other note links to, folder by folder. A source that nothing cites yet is one; so is any note that others only name in backticks.
 
 ## In Obsidian
