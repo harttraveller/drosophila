@@ -190,6 +190,8 @@ def test_subscripts_and_superscripts_of_the_text_are_kept(tmp_path: Path) -> Non
 def test_the_ligatures_of_a_latex_font_are_listed() -> None:
     found = checks.suspects("the e↵ectome, shu✏ed, of a D ⇥ D matrix")
     assert len(found.tex_font_symbol) == 3
+    swapped = checks.suspects("| a | de昀椀ned from the 昀氀y's side |\n\nWritten by 王 and Li.")
+    assert len(swapped.tex_font_symbol) == 2
 
 
 def test_a_power_of_ten_with_no_gap_is_listed() -> None:

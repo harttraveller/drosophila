@@ -120,7 +120,12 @@ def suspects(markdown: str) -> Suspects:
         unit_with_m_or_u=_contexts(
             r"(?<![A-Za-z])m[mFLlgA](?![A-Za-z])|(?<=\d )[kMG]?U(?![A-Za-z.])", body
         ),
-        tex_font_symbol=_contexts("[↵✏⇥⇡]", body),
+        # The last is a ligature whose two bytes were read in the wrong order: "fi" comes out
+        # as two Chinese characters ("de昀椀ned"), in a table as well as in the text.
+        tex_font_symbol=[
+            *_contexts("[↵✏⇥⇡]", body),
+            *_contexts("[㐀-鿿가-힯]+(?=[a-z])|(?<=[a-z])[㐀-鿿가-힯]+", markdown),
+        ],
     )
 
 

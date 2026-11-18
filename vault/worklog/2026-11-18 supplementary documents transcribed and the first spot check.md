@@ -49,3 +49,16 @@ In [intake.py](../../tools/review/drosophila_review/intake.py) and the `transcri
 2. Then the supplementary PDFs, the most flagged first.
 
 `uv run check python` passes.
+
+## Later the same day: the spot check of the ten articles finished
+
+The user restarted the editor, pictures could be read again, and the ten articles went to helpers a second time, with the brief as [[transcription spot check]] now has it.
+
+- **Every page compared** of Asis 2026, David 2003 (but its cover sheet), Higuchi 2022, Lehmann 1997, Moore 2014, Sane 2002, Tammero 2002b and Tammero 2004. Of Wang-Chen 2026a, the first results page and the whole of the Methods (11 of 29 pages). Of Marin 2024, 17 of 183 pages. Each has a `.settled.txt` beside its transcription that says so, and its note quotes it.
+- **No formula is left out any more**: 77 were written in from the page in all (Higuchi 11, Lehmann 5, Moore 11, Sane 12, Tammero 2002b 17, Wang-Chen 20, Marin 1), 29 of them on the first pass. The agent that ran the check looked at 47 of them on the page a second time (all of Lehmann's and Tammero 2002b's, 11 of Sane's, 11 of Wang-Chen's, 2 of Moore's, Marin's); all were right.
+- **What the pages corrected**, beyond formulas: powers and units flattened onto the line in six articles (`10 -6 ·rad`, `Wkg -1`, `1.2×10 -4 m 2 s -1`, `3 × 10-4`); 52 degree signs set apart from their numbers in Moore 2014; symbols of the running text written as maths in Lehmann 1997, Tammero 2002b and Wang-Chen 2026a; one header cell of David 2003's Table 3; words a line end had run together.
+- **Marin 2024's equation 1 was missing without a trace**: in the PDF it is a picture. The transcription now has it. Thirteen ligatures there had come out as pairs of Chinese characters ("de昀椀ned"); they are put back, and the checker now lists such characters.
+- **One change of a helper's undone**: "snuggly" in Lehmann 1997, which the helper had made "snugly"; the PDF's own text has the authors' spelling.
+- What the first pass had only suspected from the text, the page settled: "0.218 ± 0.68" in David 2003 and "6t is time" in Sane 2002 are what the pages print; the 16 "mm" of Asis 2026 are millimetres.
+- Nothing was found that changes a number: no decimal point, sign or unit of a measured value differed in any of the ten. What the converter gets wrong in these PDFs is the typography of maths, not the digits.
+
