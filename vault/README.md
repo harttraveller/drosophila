@@ -1,6 +1,6 @@
 # The vault
 
-What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It opens in Obsidian as a vault, and `uv run vault check` reads it without Obsidian.
+What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It is read in Obsidian, with the repository's root opened as the vault, and `uv run vault check` reads it without Obsidian.
 
 **A pilot, begun 2026-11-17 on the branch `restructuring`.** Sources, questions and the project's four records (findings, measurements, deviations, limitations) have moved in. Plans, designs and research reports are still in `meta/agent/docs/` and are linked by path.
 
@@ -42,7 +42,7 @@ The gait stand-in holds swing at 30 ms: [body.rs](../../crates/drosophila-core/s
 
 `uv run vault build` finds the text and writes its line into the link, `[body.rs:353](…/body.rs#L353)`, and writes it again whenever the line moves. The text, not the number, is what holds the link: a number goes on pointing somewhere after the code above it changes, while the text is either still there or not. When the code is changed so that the text is gone (the constant becomes `0.036`), the check fails at this note, which is how the vault learns that code it describes has changed. For a function, the text is its signature (`pub fn stance(`).
 
-Obsidian opens the first three kinds. Links by path open in an editor and on a code host; Obsidian cannot follow a path that leaves the vault's folder.
+All five open in an editor and on a code host. Obsidian opens them too when the repository's root is the vault (below).
 
 ## A claim
 
@@ -158,4 +158,8 @@ Every claim on each of the decision's subjects is in the table, marked `used`, `
 
 ## In Obsidian
 
-Open `vault/` as a vault. In Settings, Files and links, add `source/*/data/` and `source/*/repo/` to "Excluded files": those folders hold other people's files, some of them Markdown, and they are not notes. `key:: value` lines are plain text to Obsidian and fields to the Dataview plugin.
+Open the repository's root as the vault (the user's choice, 2026-11-17), so that code and the documents outside `vault/` are inside what Obsidian sees and a link by path opens. The notes still live in `vault/`, and only they are checked.
+
+- In Settings, Files and links, add to "Excluded files": `vault/source/*/data/`, `vault/source/*/repo/`, `target/` and `tauri/ui/node_modules/`. They hold other people's files and built files, some of them Markdown, and none of them is a note.
+- `key:: value` lines are plain text to Obsidian and fields to the Dataview plugin.
+- A link by path carries a line (`#L353`), which an editor and a code host follow. Obsidian opens the file and has no notion of a line in a file of code.
