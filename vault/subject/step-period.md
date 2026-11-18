@@ -9,16 +9,30 @@ The time of one whole cycle of a leg, a stance and a swing; its inverse is the s
 
 ## What the sources say
 
-Not yet written.
+*2026-11-17, from two sources.*
+
+- The period falls with speed up to about 30 mm/s and then holds at about 60 ms, 16 steps a second ([[mendes-2013#^c04]]; defined in [[mendes-2013#^c09]]).
+- DeAngelis does not report a period: stepping frequency there is the rate of change of a phase taken from the leg's position ([[deangelis-2019#^c21]]), and enters through the embedding ([[deangelis-2019#^c44]]). Turning changes it by about 25% at the highest yaw rates ([[deangelis-2019#^c65]]).
+- No source read so far gives the period as a law in speed. In both it follows from stance and swing ([[stance-duration]], [[swing-duration]]).
 
 ## In the project
 
-- In the gait stand-in the period is not set: it is the stance law's value plus the constant swing. [body.rs:687](../../crates/drosophila-core/src/sim/body.rs#L687) `pub fn step_frequency(&self, speed: f64) -> f64`
+- In the gait stand-in the period is not set: it is the stance law's value plus the constant swing. [body.rs:692](../../crates/drosophila-core/src/sim/body.rs#L692) `pub fn step_frequency(&self, speed: f64) -> f64`
 - [[D001-the-stepping-law|D001]].
 
 ## Claims
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
+
+### [[deangelis-2019]]
+
+Females, wild type of a strain not named, at 34 °C. Free walking in groups on glass in a round arena, turns included. 150 frames a second; a leg is in stance while its tracked point moves slower than 20 mm/s over the ground, which is not contact with the ground.
+
+- [[deangelis-2019#^c21|c21]] *definition*. The phase of a leg at each moment is the angle of the analytic signal of the leg's position along the body axis (the position plus i times its Hilbert transform). Phase zero is the leg's rearmost point; the relative phase of two legs is the difference of their phases in each frame, as a fraction of a cycle.
+- [[deangelis-2019#^c44|c44]] *observation*. Embedded in three dimensions by UMAP, stretches of the six legs' positions lie on one bell-shaped surface. The place along the bell's axis follows the mean stepping frequency, and the place around it follows a single phase common to all six legs.
+- [[deangelis-2019#^c46|c46]] *observation*. Points are spread along the axis of that surface with a single peak, changing smoothly, and roughly evenly around it.
+- [[deangelis-2019#^c65|c65]] *measurement*. At the highest yaw rates, turning changes the stepping frequency by about 25% net, and the measures of leg movement by about 25%: a small change to the pattern of straight walking.
+- [[deangelis-2019#^c80|c80]] *observation*. In the embedding of [[deangelis-2019#^c44]], both the flash on the moonwalker neurons and the moving dots move a walking fly along the axis of stepping frequency and not off the surface.
 
 ### [[mendes-2013]]
 

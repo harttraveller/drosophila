@@ -1,6 +1,6 @@
 # The vault
 
-What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It is read in Obsidian, with the repository's root opened as the vault, and `uv run vault check` reads it without Obsidian.
+What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It opens in Obsidian as a vault, and `uv run vault check` reads it without Obsidian.
 
 **A pilot, begun 2026-11-17 on the branch `restructuring`.** Sources, questions and the project's four records (findings, measurements, deviations, limitations) have moved in. Plans, designs and research reports are still in `meta/agent/docs/` and are linked by path.
 
@@ -42,7 +42,7 @@ The gait stand-in holds swing at 30 ms: [body.rs](../../crates/drosophila-core/s
 
 `uv run vault build` finds the text and writes its line into the link, `[body.rs:353](…/body.rs#L353)`, and writes it again whenever the line moves. The text, not the number, is what holds the link: a number goes on pointing somewhere after the code above it changes, while the text is either still there or not. When the code is changed so that the text is gone (the constant becomes `0.036`), the check fails at this note, which is how the vault learns that code it describes has changed. For a function, the text is its signature (`pub fn stance(`).
 
-All five open in an editor and on a code host. Obsidian opens them too when the repository's root is the vault (below).
+All five open in an editor and on a code host. Obsidian opens the first three (below).
 
 ## A claim
 
@@ -63,11 +63,11 @@ It is referred to as `[[mendes-2013#^c05]]`.
 |---|---|---|
 | `kind` | required | `measurement` (a number from an experiment), `observation` (a result with no number), `anatomy` (structure, connection, identity), `model` (an assumption, a parameter or a result of the authors' model), `interpretation` (what the authors conclude beyond what they show), `definition` |
 | `where` | required | Section, figure or table, as the source names it |
-| `quote` | required | The source's own words, copied from the transcription named in the note's `text`. `…` joins pieces that are apart. A table row is copied with its `\|`. The check looks for every quote in the transcription, so a claim cannot say what the text does not |
+| `quote` | required | The source's own words, copied from the transcription named in the note's `text`, formulas as the file writes them. `…` (or three dots) joins pieces that are apart, and a field may be given more than once. A table row is copied with its `\|`. The check looks for every quote in the transcription, so a claim cannot say what the text does not |
 | `about` | required | One or more subjects |
 | `conditions` | | Only what differs from the note's `## Conditions` |
 | `note` | | What a reader must know to use it: a unit taken from a figure, a definition that differs from another source's, a doubt |
-| `supports`, `contradicts`, `qualifies` | | Another claim. Written once, on the claim written later |
+| `supports`, `contradicts`, `qualifies` | | Another claim, or several. Written once, on the claim written later. `contradicts` is for two statements that cannot both hold; where the conditions differ, the note says how |
 | `bears-on` | | A question |
 
 Rules for writing them:
@@ -78,6 +78,9 @@ Rules for writing them:
 - **What the authors conclude is `interpretation`**, kept apart from what they measured.
 - **What the source reports of another source is not a claim.** It goes under `## Leads` with the reference, to be read there.
 - **How the study was done is not a claim.** Animal, strain, sex, age, temperature, preparation, apparatus and numbers of animals go once under `## Conditions`, and "not stated" is written where the source does not say.
+- **The rule by which a quantity was measured is a claim**, of kind `definition`: what counts as a foot in stance, between what a step's length is taken. `## Conditions` points to it. Two sources that use one word for two rules are then seen side by side on the subject's page.
+- **A result about the method** (how well a measure holds up, what an analysis does to made-up data) is a claim only where it changes how another claim is read, and its note says it is not about the fly.
+- **A number worked out from the source's numbers** goes in a `note`, with the words "our arithmetic", never in the statement.
 - **The statement is in plain words and can be read alone.** It does not say "the authors" or "this study".
 - A value read from the transcription of a PDF is looked at on the page before it is written (`source/README.md` says why). A value from the publisher's XML is taken as printed. The note's `read` says which was done.
 
@@ -115,7 +118,7 @@ One note for each thing claims are about. It is named in lower case with dashes 
 ```markdown
 ---
 kind: subject
-type: quantity          # quantity, region, body-part, behaviour
+type: quantity          # quantity, region, body-part, behaviour, model (a published model of the fly)
 aliases: [stance time]
 ---
 # Stance duration
@@ -158,8 +161,8 @@ Every claim on each of the decision's subjects is in the table, marked `used`, `
 
 ## In Obsidian
 
-Open the repository's root as the vault (the user's choice, 2026-11-17), so that code and the documents outside `vault/` are inside what Obsidian sees and a link by path opens. The notes still live in `vault/`, and only they are checked.
+Open the folder `vault/` as the vault. The repository's root was tried on 2026-11-17 and Obsidian could not carry it (the user).
 
-- In Settings, Files and links, add to "Excluded files": `vault/source/*/data/`, `vault/source/*/repo/`, `target/` and `tauri/ui/node_modules/`. They hold other people's files and built files, some of them Markdown, and none of them is a note.
+- Links between notes, to headings and to marked places open in Obsidian. **A link by path to code, or to a document outside `vault/`, does not**: Obsidian cannot follow a path that leaves its vault. Those open in an editor and on a code host, where the line (`#L353`) is followed too.
+- In Settings, Files and links, add `source/*/data/` and `source/*/repo/` to "Excluded files": they hold other people's files, some of them Markdown, and none is a note. If Obsidian is still slow, those two folders are what to move out of the vault.
 - `key:: value` lines are plain text to Obsidian and fields to the Dataview plugin.
-- A link by path carries a line (`#L353`), which an editor and a code host follow. Obsidian opens the file and has no notion of a line in a file of code.

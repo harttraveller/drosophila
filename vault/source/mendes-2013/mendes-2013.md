@@ -23,7 +23,7 @@ Flies walking freely on glass, filmed from below at 250 frames a second with an 
 - Free, upright walking on flat horizontal glass inside a tunnel 7 mm wide and 40 mm long, with ultraviolet light at both ends to draw the fly along it.
 - 250 frames a second (4 ms a frame), a field of about 1.2 cm²; the stretch filmed was 1.27 cm on average.
 - 71 videos of wild-type flies, **kept only if the fly walked straight and did not stop**. One data point is one video, but for phase and metachronal lag.
-- A foot is in stance while its light is seen and in swing while it is not.
+- A foot is in stance while its light is seen and in swing while it is not: [[mendes-2013#^c37]].
 - Three speed groups used throughout: slow under 20 mm/s, medium 20 to 34 mm/s, fast over 34 mm/s.
 - Positions relative to the body are divided by body length.
 - Sense organs disabled in two ways: the mutation *nan*<sup>36a</sup> (chordotonal organs, in the whole animal), and tetanus toxin in most sensory neurons of the legs (*5-40-Gal4*, *dac*<sup>RE</sup>*-flp*, *UAS-FRT-stop-FRT-TNT*; written 5-40<sup>Leg</sup>>TNT). Both also touch sense organs of the antennae.
@@ -257,6 +257,12 @@ Flies walking freely on glass, filmed from below at 250 frames a second with an 
     - quote:: "communication between CPGs, perhaps by local interneurons, may be sufficient for coordination"
     - about:: [[leg-proprioception]], [[interleg-coordination]]
     - note:: The authors add that the sense organs were disabled in all six legs at once, which may be why the result differs from stick insects with one leg treated.
+- A leg is in stance in a video frame while its foot is seen on the glass, and in swing while it is not. ^c37
+    - kind:: definition
+    - where:: Materials and methods, "fTIR apparatus"
+    - quote:: "when a leg is in stance phase it is detected by fTIR and the absence of signal indicates a swing phase"
+    - about:: [[stance-duration]], [[swing-duration]]
+    - note:: Contact with the ground, at 4 ms a frame. [[deangelis-2019#^c15]] decides stance by the leg's speed instead.
 
 ## Leads
 

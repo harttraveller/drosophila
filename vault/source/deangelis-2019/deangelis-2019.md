@@ -1,4 +1,754 @@
-## Sources
+---
+kind: source
+key: deangelis-2019
+title: "The manifold structure of limb coordination in walking Drosophila"
+authors: DeAngelis BD, Zavatone-Veth JA, Clark DA
+year: 2019
+journal: eLife 8:e46409
+doi: 10.7554/eLife.46409
+stage: claims
+text: paper/PMC6598772.md
+conditions: Females, wild type of a strain not named, at 34 °C. Free walking in groups on glass in a round arena, turns included. 150 frames a second; a leg is in stance while its tracked point moves slower than 20 mm/s over the ground, which is not contact with the ground.
+read: 2026-11-17, the whole text of the transcription (the publisher's XML): abstract, Introduction, Results, Discussion, Materials and methods, every figure legend, the tables and Algorithm 1, the decision letter and the authors' response; the reference list only to write out the leads. No figure was looked at on the page, and no formula was compared with the PDF.
+---
+# DeAngelis 2019
+
+Female flies walking freely in groups in a flat glass arena at 34 °C, filmed from below in silhouette at 150 frames a second. The body's centre and heading and one point at the end of each leg are found in every frame by a linear regression on the image; joints and contact with the ground are not measured. Spontaneous walking is described over hundreds of thousands of steps (speed, the coordination of the legs, turning), a model of six coupled leg oscillators with one varied parameter is set beside it, and walking is slowed by a pulse of light on the neurons of *VT-050660-Gal4* and by a pattern of dots moving overhead.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*. Sex: female ("Female *Drosophila melanogaster* used in experiments"; "groups of 12–15 female flies"). Wild type is given as the genotype "+; +; +" with Gohl et al., 2011 as its source; the strain is not named. The optogenetic flies are "+; +; VT-050660-Gal4/UAS-Chrimson", called "Moonwalker > Chrimson", source Bidaye et al., 2014.
+- Reared at 25 °C on a 12 h light, 12 h dark cycle, at near 50% relative humidity.
+- Age: wild-type flies were sorted on CO<sub>2</sub> 12 to 24 h after eclosion and run 24 h after that. Optogenetic flies were sorted the same way, then kept 4 days on food with all-trans-retinal before the experiment. The age of the flies shown the visual stimulus is not stated apart from this (they are wild type).
+- Temperature of the experiments: "All experiments were performed at 34°C to increase the frequency of fly walking", at 50% relative humidity. The article does not say this of the free-walking recordings alone, so it is taken to hold for the optogenetic and visual experiments too.
+- Arena: a circle 5 cm across between two horizontal glass plates 2.5 mm apart, the upper one coated with Rain-X so that flies do not walk on it. Lit from above through a diffusing screen by a green LED (530 nm, about 1 µW/mm²). Free, upright walking on glass, several flies at once.
+- Filmed from below at 150 frames a second (one frame is about 6.7 ms), with a field of view of 2.2 × 2.75 cm about the centre of the arena. Flies are seen in silhouette.
+- Each recording: 12 to 15 females loaded together, 20 minutes to settle, then 1.1 h recorded. Spontaneous walking: 8 recordings, 114 flies in all. Optogenetic experiment: 7 recordings, 96 flies. Visual experiment: 3 recordings, 44 flies. Whether one fly is followed from one stretch of walking to the next is not stated; a trajectory ends when two bodies touch.
+- Numbers of steps: for each leg, 58,000 to 59,000 swings and 54,000 to 56,000 stances (legend of Figure 1). Number of turns analysed: not stated.
+- **Nothing was selected for straightness.** Every stretch of walking in view is used, turns included; the article says its coordination data include turning. Stopped and grooming flies are left out of all leg analyses by a threshold: only frames in which the fly moves at more than 0.5 mm/s are kept.
+- Tracking of the body: the image is thresholded, the fly's body is fitted as an ellipse, and the image is turned to a common heading. Body velocities ([[deangelis-2019#^c01]]) are smoothed with a Gaussian of 20 ms standard deviation (three frames).
+- Tracking of the legs: one point for each leg ("footfall" or "limb" position), two coordinates each, predicted by 12 linear regressions from the first 1000 principal components of the turned image (19,881 pixels), each regression seeing only the part of the image its leg can reach. Trained on 5,000 frames labelled by hand, and their mirror images. By 10-fold cross-validation the mean distance from the hand label is 0.15 mm (3.5 pixels), which the article puts at "about 10% of stride length". The authors' estimate of the signal-to-noise ratio of the leg positions is roughly 12.5 (authors' response).
+- What is followed is therefore the end of each leg in the plane of the camera, and the body's centre and heading. No joint, no height, and no contact with the glass.
+- Swing and stance are decided from the speed of the leg's point over the ground, with a threshold of 20 mm/s: see [[deangelis-2019#^c15]].
+- Leg positions are taken relative to the body's centre, in the fly's own frame; they are not said to be divided by body length. Body length: not stated.
+- Three speed groups, the thirds of the distribution of forward velocity: slow 0 to 10.2 mm/s, medium 10.2 to 19 mm/s, fast over 19 mm/s.
+- Turning is analysed only at forward speeds between 15 and 20 mm/s, against "symmetrized yaw velocity", with legs named inside and outside of the turn; turns are timed by the extrema of yaw rate. The text does not say how the yaw velocity is symmetrized or how an extremum is picked: the Results point to Materials and methods, which has no passage on either.
+- Optogenetic stimulus: a projector below the arena gives full-field flashes of red light (peak 624 nm, about 0.05 mW/mm²) 8 ms long every 4 s. A trial is kept if the fly walked at more than 5 mm/s on average in the 100 ms before the flash and never fell under 0.1 mm/s after it. The control is the same flies at random trigger times.
+- Visual stimulus: a screen 29.5 mm above the arena (green, peak 520 nm, mean luminance 100 cd/m², 180 Hz, about 0.3° resolution) shows white and black dots 15° across on grey, at a density of 10%. The pattern moves rigidly for 50 ms in one of the four cardinal directions, picked at random, at 720, 960 or 1440 °/s (the three are pooled), and stands still for 950 ms. Flies are lit from behind with infrared (peak 850 nm, about 2 µW/mm²). Trials are kept by the same rule as in the optogenetic experiment.
+- Error bars are 95% bootstrap intervals over the 8 recordings; in Figure 8, over the selected trajectories.
+- Limits the article states: turning is in the coordination data though the model has none; a small share of tetrapod or wave gait would not show in the analysis of [[deangelis-2019#^c22]]; the embedding of [[deangelis-2019#^c44]] is not direct evidence against distinct gaits; part of the scatter of phase in slow walking comes from the phase measure ([[deangelis-2019#^c32]]).
+
+## Claims
+
+- Forward velocity is the velocity of the body's centre along its heading, lateral velocity is the velocity across its heading, and yaw velocity is the rate at which the heading turns. ^c01
+    - kind:: definition
+    - where:: Results, "A simple automated method robustly identifies limb positions"; Figure 1B; Materials and methods, "Feature extraction"
+    - quote:: "we computed the fly’s forward velocity (parallel to its heading), its lateral velocity (perpendicular to its heading), and its yaw velocity"
+    - quote:: "We smoothed estimates of velocities by zero-phase filtering with a Gaussian kernel with a standard deviation of 20 ms (three frames)"
+    - about:: [[walking-speed]], [[turning]]
+    - note:: Forward velocity is signed: it is negative when the fly moves backwards. All three are the smoothed values everywhere in the article, so the rise and fall within each step ([[deangelis-2019#^c02]]) is not in them.
+- As a fly walks, its heading, its lateral velocity and its forward velocity oscillate continuously with the stepping of the legs. ^c02
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1—figure supplement 2
+    - quote:: "their heading, lateral, and forward velocities oscillated continuously due to the periodicity of limb forces"
+    - about:: [[walking-speed]], [[turning]], [[interleg-coordination]]
+    - note:: The text gives no size for the oscillation. That it comes from the forces of the legs is the article's reading; forces were not measured. Figure 1—figure supplement 2 shows autocorrelations before and after smoothing, which were not looked at.
+    - supports:: [[mendes-2013#^c20]]
+- Forward velocity of flies free in the arena lies between −1.3 and 30.4 mm/s (the 2.5th and 97.5th percentiles). ^c03
+    - kind:: measurement
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Ci
+    - quote:: "we observe forward velocities between −1.3 and 30.4 mm/s (2.5th and 97.5th percentiles)"
+    - about:: [[walking-speed]]
+    - note:: Every frame of every fly in view, stopped flies included; smoothed velocity; females at 34 °C. Mendes reports the average speed of each of a set of chosen straight walks in a tunnel, so the two ranges are not ranges of the same thing.
+    - qualifies:: [[mendes-2013#^c01]]
+- The distribution of forward velocity has two peaks, one at 0 mm/s and one at about 17.5 mm/s. ^c04
+    - kind:: measurement
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Ci
+    - quote:: "with peaks in the distribution of forward walking speeds at 0 mm/s and ~17.5 mm/s"
+    - about:: [[walking-speed]]
+    - note:: Mendes found a band of speeds rare among chosen straight walks at room temperature ([[mendes-2013#^c02]]); here the most common walking speed lies close to that band, in every frame of free walking at 34 °C. The two distributions are not of the same thing: averages of chosen walks there, every frame here.
+    - qualifies:: [[mendes-2013#^c02]]
+- Lateral velocity and yaw velocity are distributed roughly symmetrically about zero: the population of flies has no preferred side. ^c05
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1C
+    - quote:: "The distributions of lateral and angular velocities were roughly symmetric, illustrating that we do not observe population-level handedness in *Drosophila* walking"
+    - about:: [[turning]]
+    - note:: Said of the population. Whether single flies have a preferred side is not examined.
+- Flies turn at a broad range of yaw rates at many forward speeds. ^c06
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Di–ii
+    - quote:: "showed that flies turn at a broad range of yaw rates across many forward speeds"
+    - about:: [[turning]], [[walking-speed]]
+    - note:: No yaw rate is given in the text; the values are in Figure 1C and D, not looked at.
+- Walking sideways, with the heading no longer along the path, happens mostly during turns at high yaw rate and at slow to moderate forward velocity. ^c07
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Di–iii
+    - quote:: "Crab-walking, in which the fly’s heading vector is no longer tangent to its path, predominately occurs during high-yaw-rate turns at slow to moderate forward velocities"
+    - about:: [[turning]], [[walking-speed]]
+- Step length is measured in the stationary frame of the camera, that is over the ground and not relative to the body. ^c08
+    - kind:: definition
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; legend of Figure 1E
+    - quote:: "step length in the stationary frame of the camera"
+    - quote:: "Step length in the camera frame increases linearly with forward velocity."
+    - about:: [[step-length]]
+    - note:: **The text defines it no further.** It does not say between which two events of a leg the length is taken, so it cannot be told from the text whether this is the quantity of [[mendes-2013#^c08]] (footprint to footprint). The text also uses "stride length" once, for the size of the tracking error, without defining it. To be settled in the authors' code.
+- Step length grows roughly in a straight line with forward walking speed. ^c09
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Ei
+    - quote:: "step length in the stationary frame of the camera increased roughly linearly with forward walking speed"
+    - about:: [[step-length]], [[walking-speed]]
+    - note:: No slope or intercept is given in the text; the values are in Figure 1Ei, not looked at. Step length as in [[deangelis-2019#^c08]].
+    - supports:: [[mendes-2013#^c07]]
+- Swing duration increases with walking speed, by little when set against the change in stance duration; swings are shorter on average at slow forward speeds. ^c10
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Eii; Discussion, "A single continuum of leg coordination patterns suggests a simple neural control circuit"
+    - quote:: "Across walking speeds, swing duration increased, but this modulation is small in comparison to the change in stance duration"
+    - quote:: "our experimentally-measured swings were more variable in duration overall and shorter on average at slow forward walking speeds"
+    - about:: [[swing-duration]], [[walking-speed]]
+    - note:: The sign is opposite to Mendes's fit, where swing duration falls slightly as speed rises. The conditions differ: 34 °C here against room temperature there; females here, sex not stated there; a leg is in swing here while its point moves faster than 20 mm/s over the ground at 150 frames a second ([[deangelis-2019#^c15]]), there while the foot's light on the glass is gone, at a higher frame rate; all walking with turns here, chosen straight walks there. No swing duration is given as a number in the text. A doubt of ours, not the article's: with a threshold on the leg's speed, the slow beginning and end of a swing can be counted as stance, and more so in slow walking, which would by itself make slow swings measure shorter.
+    - contradicts:: [[mendes-2013#^c05]]
+- Stance duration is approximately inversely proportional to forward walking speed: fitted as a power law, it is 932.8 ms times the speed in mm/s raised to the power −1.025 (R² = 0.59). ^c11
+    - kind:: measurement
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1Eiii; Materials and methods, "Fit of functional relationship between forward velocity and stance duration (Figure 1)"
+    - quote:: "Stance duration was approximately inversely proportional to forward walking speed"
+    - quote:: "giving $a=932.8$ ms and $b$= –1.025 with a coefficient of determination of $R^2=0.59$"
+    - quote:: "is a fixed scaling factor used to nondimensionalize the velocity"
+    - about:: [[stance-duration]], [[walking-speed]]
+    - note:: Fitted by nonlinear least squares. Over which speeds is not stated, beyond the 0.5 mm/s floor on all leg analyses. Stance as decided in [[deangelis-2019#^c15]], which is not contact with the ground. Mendes fits a straight line in the natural logarithm of speed; the two forms cannot both hold at all speeds, and the conditions differ as set out in [[deangelis-2019#^c10]].
+    - qualifies:: [[mendes-2013#^c06]]
+- Differences in walking speed are mostly differences in stance duration, while swing duration stays relatively constant. ^c12
+    - kind:: observation
+    - where:: Results, "Measurements of spontaneous wild-type walking are consistent with previous studies"; Figure 1E
+    - quote:: "walking speed differences are dominated by changes in stance duration, while swing duration remains relatively constant"
+    - about:: [[stance-duration]], [[swing-duration]], [[walking-speed]]
+    - note:: Mendes adds that the two durations become equal at the fastest speeds; nothing is said of that here.
+    - supports:: [[mendes-2013#^c03]]
+- The three canonical gaits of a six-legged walker are: tripod, two groups of three legs swinging in turn; tetrapod, three groups of two legs swinging in sequence, in a left and a right form; wave, each leg swinging alone. In all of them swings pass from back to front along each side. As phases of the legs (left front, middle, hind, then right front, middle, hind, in cycles) they are: tripod 0, 1/2, 0, 1/2, 0, 1/2; left tetrapod 1/3, 2/3, 0, 0, 1/3, 2/3; right tetrapod 2/3, 0, 1/3, 0, 1/3, 2/3; wave 1/6, 1/3, 1/2, 2/3, 5/6, 0. ^c13
+    - kind:: definition
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Figure 2A, B; Table 2
+    - quote:: "In tripod gait, two groups of three limbs swing simultaneously, creating two alternating configurations of swing and stance. In tetrapod gait, three groups of two limbs swing in sequence, while in wave gait, each limb swings individually."
+    - quote:: "In all gaits, limb swings (black) propagate ipsilaterally posterior to anterior on each side of the fly."
+    - quote:: "Tripod | [0, 1/2, 0, 1/2, 0, 1/2]"
+    - quote:: "Left tetrapod | [1/3, 2/3, 0, 0, 1/3, 2/3]"
+    - quote:: "Right tetrapod | [2/3, 0, 1/3, 0, 1/3, 2/3]"
+    - quote:: "Wave | [1/6, 1/3, 1/2, 2/3, 5/6, 0]"
+    - quote:: "Limb ordering is (L1, L2, L3, R1, R2, R3)."
+    - about:: [[interleg-coordination]]
+    - note:: A tripod gait has two distinct sets of standing legs in a cycle, a tetrapod gait three and a wave gait six (legend of Figure 2B). The templates are taken from Collins and Stewart, 1993.
+- The stance configuration of a fly in a video frame is the list of which of its six legs are in stance and which in swing; configurations are grouped by the number of feet in stance. ^c14
+    - kind:: definition
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Figure 2B to D
+    - quote:: "we generated a six-digit binary vector describing the swing-stance configuration of the fly’s six limbs"
+    - quote:: "These individual configurations can be categorized by how many limbs are in stance phase."
+    - about:: [[interleg-coordination]]
+    - note:: One configuration for each video frame, swing and stance as in [[deangelis-2019#^c15]]. A configuration is called canonical when it is one of those that occur in a canonical gait ([[deangelis-2019#^c13]]).
+- A leg is in swing in a video frame when the speed of its tracked point over the ground, smoothed over five frames, is above 20 mm/s (3.1 pixels a frame, about 0.13 mm a frame), and in stance when it is below. ^c15
+    - kind:: definition
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Materials and methods, "Swing and stance determination (Figures 1–4, 6 and 8)"
+    - quote:: "If a limb position moved more than roughly our error in positional measurement (~0.13 mm in the camera frame) then we considered the limb to be in swing phase"
+    - quote:: "Frames were categorized as stance if the smoothed instantaneous velocity of the limb was less than 20 mm/s (3.1 pixels per frame), approximately matching our error in positional measurement."
+    - quote:: "Smoothing of limb velocities was performed using a five-frame moving average filter."
+    - quote:: "Both thresholds were chosen manually in order to give a reasonable representation in the presence of limb position noise."
+    - about:: [[stance-duration]], [[swing-duration]]
+    - note:: **Not contact with the ground.** A leg whose point moves slower than the threshold counts as standing whether it touches or not, and stance and swing durations here are runs of such frames, in steps of about 6.7 ms. Mendes decides stance by the light of the foot on the glass; a reviewer calls that "a much more accurate measurement". "Both thresholds" is as printed; only one is described. The authors' response gives the threshold as "20 pixels per frame" and its half as "10 pixels per frame", which does not agree with the 3.1 pixels a frame of the Methods.
+- The number of feet in stance falls as forward velocity rises: frames with five or four feet in stance are commoner at slow speeds, and frames with three feet in stance at faster speeds. ^c16
+    - kind:: observation
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Figure 2C
+    - quote:: "Our data also showed speed-dependent enrichments of five- and four-foot stance categories at slow speeds, and enrichments of the three-foot stance category for flies walking at faster speeds"
+    - quote:: "Number of feet in stance decreases as forward walking velocity increases."
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: No share of frames is given in the text. Stance as in [[deangelis-2019#^c15]], so a leg moving slowly in the air counts as a foot in stance.
+    - supports:: [[mendes-2013#^c14]]
+- The two sets of three standing legs that make up the tripod gait occur about equally often at every forward speed; the different sets of four and of five standing legs do not occur equally often. ^c17
+    - kind:: observation
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Figure 2D
+    - quote:: "the two configurations that comprise the canonical tripod gait occur in roughly equal proportions at all forward walking speeds"
+    - quote:: "different configurations of the five-foot and four-foot stance categories do not occur with equal abundance across walking speeds"
+    - about:: [[interleg-coordination]]
+- The commonest sets of four standing legs are those one lift-off or one touchdown away from a tripod. ^c18
+    - kind:: observation
+    - where:: Results, "Swing-stance patterns change in a speed-dependent manner"; Figure 2D
+    - quote:: "the four-foot stance configurations that occur with greatest frequency are those that are a single swing-stance transition away from a canonical tripod gait"
+    - about:: [[interleg-coordination]]
+- Tetrapod and wave configurations mostly last a single video frame (about 6.7 ms). Only in the slowest third of walking (forward speed up to 10.2 mm/s) do longer ones occur, for tripod, tetrapod and wave configurations alike. ^c19
+    - kind:: measurement
+    - where:: Results, "A large fraction of four- and five-foot stance configurations are transient"; Figure 2E
+    - quote:: "We defined the dwell time as the number of contiguous frames in the configuration."
+    - quote:: "while many instances of canonical configurations were transient (one frame or ~6.7 ms), there existed longer durations for all tripod, tetrapod, and wave gait configurations"
+    - quote:: "At higher speeds, virtually all tetrapod and wave gait configurations were transient, lasting only one frame."
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: A configuration held as part of a gait would last about one swing duration. A share of frames in a tetrapod configuration, as in Mendes's Table 1, is therefore not a share of time spent walking in a tetrapod gait: above the slowest third the frames are passing ones.
+    - qualifies:: [[mendes-2013#^c14]]
+- Three feet in stance is most probable at a forward velocity of 24 mm/s, four feet at 13 mm/s and five feet at 7 mm/s, and the distribution of forward velocity has no peak at any of the three. ^c20
+    - kind:: measurement
+    - where:: Results, "A large fraction of four- and five-foot stance configurations are transient"; Figure 2D; Figure 1Ci
+    - quote:: "the most frequent forward velocities within each stance category, which were 7 mm/s, 13 mm/s, and 24 mm/s for 5-foot, 4-foot, and 3-foot stance categories, respectively"
+    - quote:: "no peaks in the distribution of forward velocities exist in these locations"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: The article sets this against horses, which keep to preferred speeds within each gait (Hoyt and Taylor, 1981).
+- The phase of a leg at each moment is the angle of the analytic signal of the leg's position along the body axis (the position plus i times its Hilbert transform). Phase zero is the leg's rearmost point; the relative phase of two legs is the difference of their phases in each frame, as a fraction of a cycle. ^c21
+    - kind:: definition
+    - where:: Results, "The abundance of each stance category peaks twice per single-limb stride"; Figure 2—figure supplement 1; Materials and methods, "Estimation of limb oscillator phase (Figures 2, 3, 5 and 7)"; legend of Figure 7C
+    - quote:: "we decomposed the time series of the limb position in the direction parallel to the fly’s body axis into amplitude and phase components using the discrete-time analytic signal method"
+    - quote:: "The zero-point of the resulting phase estimate corresponds to the maximally posterior point of the limb cycle."
+    - quote:: "We smoothed the resulting phase estimates using a third-order Savitzky-Golay smoothing filter with a window length of 15 frames, and estimated instantaneous frequencies using a corresponding differentiating filter"
+    - quote:: "instantaneous phase measurements were subtracted from each other at each frame and expressed in fractions of a limb cycle"
+    - quote:: "Phases between ½ and 1, corresponding to stance phase"
+    - about:: [[interleg-coordination]], [[step-period]]
+    - note:: A phase at every frame, taken from the position alone and not from the swing and stance of [[deangelis-2019#^c15]] (the authors' response says so). Phases from 0 to ½ are swing and from ½ to 1 stance, so the leg passes through half a cycle in each however long each lasts. Stepping frequency in the article is the rate of change of this phase. Mendes's phase ([[mendes-2013#^c23]]) is a lag between two swing onsets divided by a period: one number a step, not one a frame.
+- The number of feet in stance rises and falls twice in each cycle of a leg, at every forward speed and whichever leg's phase it is plotted against; it does not do so three or six times. The same holds when the swing threshold is halved, and along the cyclic coordinate of the embedding of [[deangelis-2019#^c44]]. ^c22
+    - kind:: observation
+    - where:: Results, "The abundance of each stance category peaks twice per single-limb stride"; Figure 2F; Figure 2—figure supplement 2; Figure 4D; Author response, Essential revisions 2 and Author response image 1
+    - quote:: "the frequency of all limb categories peaked twice per cycle at all forward walking speeds"
+    - quote:: "This two-cycle persists even when the threshold that distinguishes between swing and stance is halved"
+    - quote:: "The number of feet in stance at the central timepoint of the sampled segments oscillates as a two-cycle as a function of the cyclic coordinate"
+    - about:: [[interleg-coordination]]
+    - note:: A tripod gait changes its set of standing legs twice a cycle, a tetrapod gait three times and a wave gait six times ([[deangelis-2019#^c13]]).
+- A rise and fall twice a cycle means tetrapod and wave gaits do not make up a large share of walking; a small share would not show in this analysis. ^c23
+    - kind:: interpretation
+    - where:: Results, "The abundance of each stance category peaks twice per single-limb stride"
+    - quote:: "The persistent two-cycle in the data is inconsistent with the existence of tetrapod or wave gaits in a large fraction of measured trajectories."
+    - quote:: "if tetrapod or wave gaits accounted for only a small fraction of the walking data, their characteristic periodicity might not be visible in this analysis"
+    - about:: [[interleg-coordination]]
+- The left and right legs of each segment are half a cycle apart on average, at every forward walking speed, and at every phase of the common cycle of the six legs. ^c24
+    - kind:: measurement
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3B, C; Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4—figure supplement 3
+    - quote:: "all contralateral pairwise relative phases maintain a mean relative phase of a half-cycle"
+    - quote:: "at all forward walking speeds, all three contralateral limb pairings maintain a constant mean phase offset of a half-cycle"
+    - quote:: "Antiphase between contralateral limbs is preserved at all phases of the global oscillator"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: Circular means of the phase difference of [[deangelis-2019#^c21]]. Turns are in the data.
+    - supports:: [[mendes-2013#^c21]]
+- Taken over all speeds, neighbouring legs of one side (middle against front, hind against middle) are about 0.4 of a cycle apart on average, not half a cycle as in a perfect tripod, and the hind and front legs of one side are about 0.85 of a cycle apart, not in phase. ^c25
+    - kind:: measurement
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3A, B
+    - quote:: "ipsilateral mid-fore and hind-mid pairings are not on average in antiphase ($\left\langle \mathrm{\Delta}\phi \right\rangle \approx 0.4$), while hind-fore pairings are also not in phase ($\langle \mathrm{\Delta}\phi \rangle \approx 0.85$)"
+    - quote:: "M-F = Midlimbs – Forelimbs, H-M = Hindlimbs – Midlimbs, H-F = Hindlimbs – Forelimbs"
+    - about:: [[interleg-coordination]]
+    - note:: The difference is the phase of the leg further back less the phase of the leg further forward, phases as in [[deangelis-2019#^c21]].
+- The commonest set of phases among the six legs is not that of any canonical gait; it is nearest the tripod's, and it does not fit the tetrapod or the wave gait. ^c26
+    - kind:: observation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; "The joint distribution of limb relative phases is unimodal"; Figure 3E; Figure 3—figure supplement 1
+    - quote:: "The most probable relative phase configuration in our data was not consistent with any single canonically defined gait"
+    - quote:: "The most abundant relative phasing is distinct from the peaks predicted for any canonical gait; however, it is closest to that of a canonical tripod gait."
+    - quote:: "The observed pairwise relative phases are also inconsistent with expected phasing for canonical tetrapod and wave gaits"
+    - about:: [[interleg-coordination]]
+- At every forward walking speed the distribution of the relative phase of each pair of legs has a single peak. ^c27
+    - kind:: observation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3—figure supplement 2; Author response, Essential revisions 5
+    - quote:: "Across all forward velocities, these distributions were unimodal"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: Nine pairings of legs, each conditioned on forward speed.
+- The relative phase of neighbouring legs of one side (middle against front, hind against middle) moves towards half a cycle as forward velocity rises, the value of a tripod. ^c28
+    - kind:: observation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3C
+    - quote:: "Adjacent ipsilateral pairings (mid-fore and hind-mid) approach 0.5 cycles out of phase as forward velocity increases."
+    - quote:: "approach a tripod-like coupling at the fastest forward walking speeds"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: No value at a given speed is in the text; the curve is Figure 3C, not looked at. Phase as in [[deangelis-2019#^c21]], which is not Mendes's.
+    - supports:: [[mendes-2013#^c22]]
+- The hind and front legs of one side come closer to stepping in phase as forward velocity rises. ^c29
+    - kind:: observation
+    - where:: Legend of Figure 3C
+    - quote:: "Hind-fore ipsilateral limb pairings approach being in-phase as forward velocity increases."
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: In Mendes's terms, the lag from hind leg to front leg approaches one period in fast flies.
+    - supports:: [[mendes-2013#^c12]]
+- The scatter of the relative phase of every pair of legs (its angular deviation) falls steadily as forward walking speed rises. ^c30
+    - kind:: observation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3D
+    - quote:: "all pairwise relative phases exhibit a monotonic decrease in angular deviation as forward walking speed increases"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: See [[deangelis-2019#^c32]]: part of this may come from the phase measure and not from the fly.
+    - supports:: [[mendes-2013#^c21]]
+- The legs may be coupled to each other more weakly in slow walking than in fast walking. ^c31
+    - kind:: interpretation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"
+    - quote:: "One interpretation for this decrease in variance is that inter-limb coupling is weaker at low speeds than at fast speeds"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: One of two explanations offered for [[deangelis-2019#^c30]]; the other is [[deangelis-2019#^c32]]. The model of the same article reproduces the fall in scatter with a coupling that does not change with speed ([[deangelis-2019#^c61]]).
+- Part of the greater scatter of relative phase in slow walking is a property of the phase measure: a leg passes through half a cycle in stance and half in swing, so when stance is much longer than swing the phase runs at two different rates and the difference between two legs spreads. ^c32
+    - kind:: interpretation
+    - where:: Results, "Contralateral limbs are antiphase across all walking speeds"; Figure 3—figure supplement 3B
+    - quote:: "A second interpretation is that some of the variability results from the characteristics of phases for waveforms with duty cycles that deviate from one-half"
+    - quote:: "When the limbs have asymmetric duty cycles, they sweep out different fractions of a cycle per unit time when in swing versus stance."
+    - quote:: "Both explanations likely contribute to the observation of greater variance in limb relative phases at low speed."
+    - about:: [[interleg-coordination]]
+    - note:: A limit on reading [[deangelis-2019#^c30]] and any comparison of phase scatter between a simulation and these data: the same phase measure has to be used.
+- The joint distribution of two relative phases (left middle against right middle, and left hind against left front) has a single peak, at every forward speed and at the slowest too. It has no peak where a tetrapod or a wave gait would lie, though its tails reach the two places of the tetrapod gaits. ^c33
+    - kind:: observation
+    - where:: Results, "The joint distribution of limb relative phases is unimodal"; Figure 3E; Figure 3—figure supplements 2 and 3
+    - quote:: "the observed distribution has only a single peak"
+    - quote:: "there was only a single mode even at the slowest walking speeds"
+    - quote:: "There were no peaks in the distribution at locations corresponding to canonical tetrapod or wave gait configurations."
+    - quote:: "the tails of this distribution extend to the location of both canonical tetrapod peaks"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+- A fly walking of its own accord uses one continuum of coordination between its legs, with no preferred separate patterns. ^c34
+    - kind:: interpretation
+    - where:: Abstract; Results, "The joint distribution of limb relative phases is unimodal"
+    - quote:: "suggesting that the spontaneously walking fruit fly uses a single continuum of limb relative phases"
+    - quote:: "use a single continuum of coordination patterns without evidence for preferred configurations"
+    - about:: [[interleg-coordination]]
+    - note:: Mendes found no speed at which one gait gives way to another, but still describes walking as time shared between a tripod and a tetrapod gait. Here the claim goes further: there are no separate gaits to share time between.
+    - supports:: [[mendes-2013#^c17]]
+- Single stretches of walking that look like a tripod gait or like a tetrapod gait can be picked out. In the tetrapod-like ones, the two legs that would swing together in a canonical tetrapod gait are slightly apart in time, which keeps left and right legs about half a cycle apart. ^c35
+    - kind:: observation
+    - where:: Results, "The joint distribution of limb relative phases is unimodal"; Figure 3F, G; Author response, Reviewer 1, point 2 and Author response image 3
+    - quote:: "we could extract individual trajectories that are similar to canonical tripod and tetrapod gaits by selecting trajectories with the expected duty cycles"
+    - quote:: "the tetrapod-like examples appear to have a characteristic cross-body offset in step timing, so that the limbs that should swing together in the canonical tetrapod gait are actually slightly offset in time"
+    - quote:: "This offset maintains approximate antiphase between contralateral pairs of limbs"
+    - quote:: "we are capable of extracting individual trajectories with tripod-like and tetrapod-like characteristics under this measure"
+    - about:: [[interleg-coordination]]
+    - note:: Examples chosen by hand. The last quote is of Mendes's gait index applied to the same examples.
+- There is a pattern of stepping, outside the canonical gaits, in which front and hind legs swing together while each middle leg swings alone. ^c36
+    - kind:: observation
+    - where:: Results, "The joint distribution of limb relative phases is unimodal"; Figure 3F
+    - quote:: "we observed a previously unidentified non-canonical coordination pattern in which fore- and hind-limbs swing together while each mid-limb swings alone"
+    - about:: [[interleg-coordination]]
+    - note:: Shown by example; how often it occurs is not stated. The model produces it at a forward speed of 10 mm/s ([[deangelis-2019#^c58]]), where the legend of Figure 5B words it as "contralateral fore and hind limbs swing together".
+- Coherence with a gait is a number from zero to one that says how closely the six legs' phases at one moment match that gait's template: the length of the average of six unit vectors, each at the angle of a leg's phase less its template phase. ^c37
+    - kind:: definition
+    - where:: Results, "Template-matching suggests little evidence for preferred canonical tetrapod and wave gaits"; Materials and methods, "Coherence analyses (Figure 3)"; Table 2
+    - quote:: "The coherence falls between zero and one, with unity corresponding to an exact match to the template phase configuration."
+    - quote:: "ranges from a value of zero for asynchrony to a value of one for perfect alignment with the phase template"
+    - quote:: "this coherence metric may not show strong contrasts under some deformations in coordination"
+    - about:: [[interleg-coordination]]
+    - note:: Templates in [[deangelis-2019#^c13]]; phases as in [[deangelis-2019#^c21]]. A limit the article states: a perfect tripod gait scores about 0.6 against a tetrapod template, so the measure separates the gaits weakly.
+- Coherence with the tripod gait is sharply peaked at about 0.9; coherence with the tetrapod and wave gaits is spread more widely and peaks lower. ^c38
+    - kind:: measurement
+    - where:: Results, "Template-matching suggests little evidence for preferred canonical tetrapod and wave gaits"; Figure 3H
+    - quote:: "The tripod coherence distribution is sharply peaked around ~0.9, indicating a close template match, while the distributions for the other canonical gaits were broader and peaked at lower coherences"
+    - about:: [[interleg-coordination]]
+- No canonical gait has a forward speed at which its mean coherence peaks, and at slow walking speeds the mean coherence with every gait is low. ^c39
+    - kind:: observation
+    - where:: Results, "Template-matching suggests little evidence for preferred canonical tetrapod and wave gaits"; Figure 3I
+    - quote:: "there were not prominent peaks in our data, and all coherences yielded low average values at slow walking speeds"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+- At slow walking speeds a tetrapod template is more often the best match than at fast speeds, but when a template other than the tripod is the best match its coherence is lower than the tripod's is when the tripod is the best match. ^c40
+    - kind:: observation
+    - where:: Results, "Template-matching suggests little evidence for preferred canonical tetrapod and wave gaits"; Figure 3J; Figure 3—figure supplement 3C
+    - quote:: "At those slower speeds, where mean coherences were low, the tetrapod coherences became more likely to be the highest coherence"
+    - quote:: "even when the largest coherence was not tripod, these non-tripod coherences were lower than when the tripod coherence was largest"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+- Flies show no strong sign of preferring the canonical tetrapod or wave gait. ^c41
+    - kind:: interpretation
+    - where:: Results, "Template-matching suggests little evidence for preferred canonical tetrapod and wave gaits"
+    - quote:: "we do not observe strong evidence for the preferred use of canonical tetrapod and wave gaits"
+    - about:: [[interleg-coordination]]
+- The principal components of short stretches of the six legs' positions come in pairs of equal weight that are shifted copies of each other, and the first two pick out a single stepping frequency: faster and slower stepping fall at the same distance from the centre of their plane. ^c42
+    - kind:: observation
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4—figure supplement 1
+    - quote:: "The principal components of these data occur in degenerate, phase-shifted pairs."
+    - quote:: "the first two principal components emphasize a single frequency, so that frequencies that are both higher and lower are mapped to the same radius in the plane"
+    - about:: [[interleg-coordination]]
+    - note:: The same stretches as in [[deangelis-2019#^c43]]. The article's point is that principal components do not show the whole structure in two or three dimensions.
+- The leg data that are embedded are stretches of 31 video frames (100 ms either side of a centre frame) of the two coordinates of each of the six leg points, 372 numbers a stretch; the mean of each stretch is taken off, and each number is scaled across stretches to zero mean and unit variance. ^c43
+    - kind:: definition
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Materials and methods, "Dimensionality reduction with UMAP (Figures 4, 5 and 8)"
+    - quote:: "This sampling thus had a dimensionality of 31 frames by 6 limbs by two spatial coordinates, or 372 total dimensions."
+    - quote:: "Before embedding, each time series was mean-subtracted on a per-segment basis, and each timepoint of each variable was standardized across trajectories to have zero mean and unit variance."
+    - about:: [[interleg-coordination]]
+    - note:: 10<sup>5</sup> stretches sampled at random. Leg positions are in the fly's own frame. The article says stretches of 100 ms or 400 ms give embeddings comparable to these of 200 ms. The settings of UMAP are not given in the text.
+- Embedded in three dimensions by UMAP, stretches of the six legs' positions lie on one bell-shaped surface. The place along the bell's axis follows the mean stepping frequency, and the place around it follows a single phase common to all six legs. ^c44
+    - kind:: observation
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4A, B; Figure 4—figure supplement 2; Discussion, opening paragraph
+    - quote:: "Our data was represented by a bell-shaped manifold embedded in three-dimensional space"
+    - quote:: "The linear dimension along the axis of the bell is parameterized by the mean stepping frequency"
+    - quote:: "while the cyclic coordinate is defined by a single global phase"
+    - quote:: "Our experimental data lie on a single manifold, consistent with a continuum of coordination patterns"
+    - about:: [[interleg-coordination]], [[step-period]]
+    - note:: Stretches as in [[deangelis-2019#^c43]]. Halving or doubling the length of the stretches shortens or lengthens the bell along its axis and leaves its form. The legend of Figure 4 calls the surface vase-shaped.
+- As a fly walks forward, its successive stretches of leg data go round that surface in one sense: clockwise, seen from the mouth of the bell. ^c45
+    - kind:: observation
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4C
+    - quote:: "Embedding individual trajectories illustrates a clockwise rotation during forward walking when viewed from the mouth of the bell"
+    - about:: [[interleg-coordination]]
+    - note:: Shown for the three example walks of [[deangelis-2019#^c35]] and [[deangelis-2019#^c36]]. The sense of the rotation belongs to this embedding and not to the fly.
+- Points are spread along the axis of that surface with a single peak, changing smoothly, and roughly evenly around it. ^c46
+    - kind:: observation
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4—figure supplement 2; Author response, Reviewer 1, point 1
+    - quote:: "the density of points within this manifold along its axial dimension is unimodal"
+    - quote:: "The distribution along the phase dimension is roughly uniform."
+    - quote:: "the density along the frequency dimension of the manifold is not uniform, though it changes smoothly"
+    - about:: [[interleg-coordination]], [[step-period]]
+- The form of that surface is what a set of coupled oscillators gives when all share one frequency and the frequency differs from one stretch of walking to the next. ^c47
+    - kind:: interpretation
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"
+    - quote:: "this manifold learning analysis of our data reveals a structure that exactly corresponds to the intuitive representation of a system of coupled oscillators with a shared frequency that varies between segments"
+    - about:: [[interleg-coordination]]
+- Made-up leg traces for the canonical gaits come from six coupled nonlinear oscillators, one a leg, each with a position along the body axis and a second variable whose sign says swing or stance. Each gait is made with swing durations drawn evenly over the range that gives a tripod gait stepping frequencies between 5 and 12.5 Hz, and white Gaussian noise is added at a signal-to-noise ratio of 12.5. ^c48
+    - kind:: model
+    - where:: Materials and methods, "Synthetic canonical gait data (Figure 3—figure supplement 1; Figure 4—figure supplement 5)"
+    - quote:: "this model is composed of six coupled nonlinear oscillators, each with two degrees of freedom"
+    - quote:: "For each canonical gait we generated trajectories with swing durations iid from a uniform distribution corresponding to stepping frequencies between 5 and 12.5 Hz for a tripod gait."
+    - quote:: "we add white Gaussian noise with a signal-to-noise ratio of 12.5 to the synthetic limb data to model the noise in our experimental data"
+    - about:: [[interleg-coordination]]
+    - note:: Not a model of the fly: a made-up data set of pure gaits to compare the fly with. Adapted from Righetti and Ijspeert, 2008. The coupling matrices and the values of the other parameters are not given in the text. The order of the legs is put right afterwards so that swings pass from back to front.
+- Embedded the same way, made-up data of pure canonical gaits fall on a separate surface for each gait, even when tripod is 98% of the stretches, the left and the right tetrapod 0.5% each and the wave gait 1%. ^c49
+    - kind:: model
+    - where:: Results, "A single low-dimensional manifold describes limb coordination during walking"; Figure 4—figure supplement 5; Author response, Reviewer 1, point 3
+    - quote:: "this embedding clearly showed distinct manifolds for the canonical gaits"
+    - quote:: "Gaits represented different fractions of the input data: tripod (red) 98%, left tetrapod (blue) 0.5%, right tetrapod (green) 0.5%, wave gait (orange) 1%."
+    - quote:: "although this simulation does not provide direct evidence for the absence of multiple distinct gaits"
+    - quote:: "we do not view the UMAP embedding as a direct line of evidence for the absence of distinct gaits"
+    - about:: [[interleg-coordination]]
+    - note:: A limit the article states: the made-up data have no stretches in which one gait passes into another, because there is no model of such passages, so the comparison does not rule out distinct gaits with passages between them. The main text says tetrapod and wave "each accounted for only 1%".
+- In the model each leg is a phase running from 0 to 2π, in swing while the phase is below π and in stance while it is above. The model makes phases, not positions of the feet. ^c50
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Materials and methods, "Numerical modeling (Figure 5)"
+    - quote:: "it generates phase dynamics rather than target limb placement positions"
+    - quote:: "Defining phases modulo $2\pi$, we represent swings by values less than $\pi$, and stances by values greater than $\pi$."
+    - about:: [[coupled-leg-oscillator-model]]
+    - note:: A rule-based model with no body, no forces, no sensory input and no noise term in its equations. How leg positions were made from the phases for the analyses of Figure 5 (phases by the method of [[deangelis-2019#^c21]], the embedding) is not stated in the text.
+- In the model the swing lasts a fixed time, the couplings between legs are fixed, and stance duration is the only thing varied; it sets the interval between one wave of swings along a side and the next. ^c51
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Materials and methods, "Numerical modeling (Figure 5)"; Figure 5A
+    - quote:: "we varied the stance duration while keeping the inter-limb coupling and swing duration fixed"
+    - quote:: "The interval between metachronal waves was governed by the stance duration, which is the single modulated parameter in the model."
+    - quote:: "Following the empirical observation that the swing duration is approximately constant across all forward walking speeds, we fix the swing duration"
+    - about:: [[coupled-leg-oscillator-model]], [[stance-duration]], [[swing-duration]]
+    - note:: The fixed swing is an assumption taken from [[deangelis-2019#^c12]]; the same data show swing duration rising with speed ([[deangelis-2019#^c10]]), and the article names this as one way the model departs from the fly ([[deangelis-2019#^c63]]).
+- In the model the hind leg of each side runs free of the other legs of its side: its phase advances by π in one swing duration while in swing and by π in one stance duration while in stance. Swings start at the hind leg. ^c52
+    - kind:: model
+    - where:: Materials and methods, "Numerical modeling (Figure 5)"; Algorithm 1; equations 10 to 13
+    - quote:: "we model the phase dynamics of the posterior limb as being independent from those of other limbs"
+    - quote:: "Since the metachronal waves propagate from the posterior limb to the anterior limb"
+    - about:: [[coupled-leg-oscillator-model]]
+    - note:: In the six-leg form the hind leg's swing is still slowed or sped by the hind leg of the other side ([[deangelis-2019#^c54]]).
+- In the model a leg's phase advances at half its swing rate for as long as it and the leg behind it on the same side are both in swing; this is the means chosen to make each leg swing after the leg behind it. The coupling runs one way, from back to front, acts only during swing, and is the same at every stance duration. ^c53
+    - kind:: model
+    - where:: Materials and methods, "Numerical modeling (Figure 5)"; Algorithm 1; equation 10; legend of Figure 5A
+    - quote:: "We make the arbitrary but simple choice that the rate of phase advance is halved."
+    - quote:: "Limb oscillators are coupled by constant unidirectional inhibition from posterior limbs to anterior limbs."
+    - quote:: "\frac{f_{\mathrm{s}\mathrm{w}\mathrm{i}\mathrm{n}\mathrm{g}}(\theta_1)}{1+f_{\mathrm{s}\mathrm{w}\mathrm{i}\mathrm{n}\mathrm{g}}(\theta_2)}"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+    - note:: **The prose and the equations disagree, and the statement follows the equations.** The Methods sentence says a leg is slowed "if its anterior neighbor is also in swing phase"; Algorithm 1, equations 10 and 13 and the legend of Figure 5 all have the front leg slowed by the middle leg and the middle leg by the hind leg. In Algorithm 1 as printed, the second test for the front leg reads the middle leg's phase where the parallel line for the middle leg reads its own; equation 10 is the form to take. The sentence that states the aim names "the forelimb and hindlimb" as the legs to swing after their neighbours behind, as printed. The authors call the halving arbitrary. To be settled in the authors' code.
+- In the model the two sides are held half a cycle apart by a further term in the divisor of each leg's swing rate: a strength α times the sine of the phase of the same leg on the other side less the leg's own phase. α is 1/8, and values from 1/8 to 1/2 give the same behaviour in kind. ^c54
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Materials and methods, "Numerical modeling (Figure 5)"; equation 13; Table 3
+    - quote:: "The two sides of the body were coupled such that they were in antiphase, independent of stance duration."
+    - quote:: "we chose to enforce cross-body antiphase by adding additional divisive terms depending on the sine of the contralateral phase differences"
+    - quote:: "\frac{f_{\mathrm{s}\mathrm{w}\mathrm{i}\mathrm{n}\mathrm{g}}(\theta_1)}{1+f_{\mathrm{s}\mathrm{w}\mathrm{i}\mathrm{n}\mathrm{g}}(\theta_2)+\alpha \sin (\theta_4-\theta_1)}"
+    - quote:: "does not produce qualitative changes in the behavior of the model"
+    - quote:: "The nature of the cross-body coupling is not central to our model; rather, it is a convenience used to generate phase dynamics for all the limbs in a feedforward manner."
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+    - note:: Legs 1 to 3 are the left front, middle and hind, 4 to 6 the right. The term acts only while the leg is in swing; stance runs at its own rate whatever the other side does. The authors present this coupling as a convenience and not as a claim about the fly.
+- The model's values: swing duration 40 ms; stance duration varied from 40 to 210 ms; cross-body strength α 1/8; integrated by Heun's method with a time step of 0.025 ms. No value but stance duration matters to its behaviour, by the authors' account, and no test of the others was made. ^c55
+    - kind:: model
+    - where:: Table 3; Materials and methods, "Numerical modeling (Figure 5)"; Author response, Essential revisions 4
+    - quote:: "$\tau_{\mathrm{s}\mathrm{w}\mathrm{i}\mathrm{n}\mathrm{g}}$ | 40 ms"
+    - quote:: "$\tau_{\mathrm{s}\mathrm{t}\mathrm{a}\mathrm{n}\mathrm{c}\mathrm{e}}$ | 40–210 ms"
+    - quote:: "$\alpha$ | 1/8"
+    - quote:: "with a timestep of 0.025 ms"
+    - quote:: "Parameters other than the stance duration are not critical to the model"
+    - quote:: "We therefore did not include analyses of the sensitivity to parameters other than the stance duration."
+    - about:: [[coupled-leg-oscillator-model]], [[swing-duration]], [[stance-duration]]
+    - note:: The starting phases of the six legs and the length of a run are parameters of Algorithm 1 whose values are not given. How stance duration was drawn within 40 to 210 ms to make the data of Figure 5C to G is not stated.
+- In the model forward walking speed is set by stance duration alone. ^c56
+    - kind:: model
+    - where:: Legend of Figure 5B
+    - quote:: "Forward walking speed is determined solely by stance duration."
+    - about:: [[coupled-leg-oscillator-model]], [[walking-speed]], [[stance-duration]]
+    - note:: The text does not give the rule that turns a stance duration into a speed. The model has no body and no step length, so the rule must come from outside it; the fit of [[deangelis-2019#^c11]] is the only such relation in the article, and the text does not say it was the one used.
+- The model gives a tripod gait, a wave gait and every pattern between them as stance duration is varied. It cannot give the canonical tetrapod gait, because its two sides are always half a cycle apart. ^c57
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Figure 5B, G
+    - quote:: "it can generate canonical tripod and wave gaits, as well as a continuum of intermediate coordination patterns"
+    - quote:: "because the phase difference across the body is always one half-cycle, this model cannot produce the canonical tetrapod gait"
+    - quote:: "embedding the model-generated data using UMAP produces a single manifold"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+- The model gives a tripod-like pattern at a forward speed of 25 mm/s, at 15 mm/s the tetrapod-like pattern with the offset between the two sides that the flies show, and at 10 mm/s the pattern in which front and hind legs swing together and the middle legs alone. ^c58
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; legend of Figure 5B
+    - quote:: "but it can produce the tetrapod-like pattern with a characteristic offset in swings observed in our experimental data"
+    - quote:: "With an appropriate choice of stance duration, it also generated the observed non-canonical limb pattern in which fore- and hind-limbs swing simultaneously while mid-limbs swing individually."
+    - quote:: "similar to canonical tripod (v<sub>||</sub>=25 mm/s) and tetrapod-like gaits (v<sub>||</sub>=15 mm/s)"
+    - quote:: "(v<sub>||</sub>=10 mm/s), in which midlimbs swing independently while contralateral fore and hind limbs swing together"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]], [[walking-speed]]
+    - note:: The stance durations that go with the three speeds are not given. Patterns of the flies: [[deangelis-2019#^c35]], [[deangelis-2019#^c36]].
+- In the model, as in the flies, fewer feet are in stance at higher forward speed, and the number of feet in stance rises and falls twice in a leg's cycle at every speed, because each wave of swings along a side acts as one event and the two sides are always exactly half a cycle apart. ^c59
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Figure 5C, D; Figure 5—figure supplement 1
+    - quote:: "the number of feet in stance phase varied as a function of the forward walking speed, as observed in experimental data"
+    - quote:: "The model also reproduced the measured two-cycle in the number of feet down as a function of limb phase"
+    - quote:: "This two-cycle occurs in the model because each ipsilateral posterior-to-anterior wave is effectively a single event, and they are always exactly out of phase."
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+- In the model, as in the flies, the mean phase between left and right legs is half a cycle at every speed, while the mean phases between legs of one side change with speed: neighbours towards half a cycle and hind against front towards in phase as speed rises. ^c60
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Figure 5E
+    - quote:: "The mean contralateral relative phases are constant across forward walking speeds, while the mean ipsilateral relative phases vary in a speed-dependent manner, consistent with our experiments"
+    - quote:: "Adjacent ipsilateral pairings (mid-fore and hind-mid) approach antiphase as walking frequency (forward velocity) increases."
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+- In the model, as in the flies, the scatter of the relative phase of every pair of legs falls as forward speed rises. ^c61
+    - kind:: model
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Figure 5F
+    - quote:: "this model recapitulates the decrease in variance in the relative phases with increasing forward speed observed in our data"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+    - note:: The couplings of the model do not change with speed and its equations as printed have no noise term, so this bears on [[deangelis-2019#^c31]] and [[deangelis-2019#^c32]]. The text does not say where the scatter in the model's data comes from.
+- With one fixed set of couplings and one varied parameter, the model captures in kind the main features of how the fly's leg coordination varies when it walks straight. ^c62
+    - kind:: interpretation
+    - where:: Results, "Varying one parameter in a simple model generates key attributes of observed walking patterns"; Discussion, "A single continuum of leg coordination patterns suggests a simple neural control circuit"
+    - quote:: "this simple model with speed-independent limb coupling and a single control parameter qualitatively captures major characteristics of the symmetric variability"
+    - quote:: "its purpose is to illustrate the sufficiency of a single set of couplings to describe the symmetric variability in spontaneous limb coordination"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+    - note:: The match is in kind throughout; no measure of fit between model and data is given.
+- The model departs from the flies in this: the mean phases between legs of one side shift further with speed in the model than in the flies, and most at slow speeds. Three reasons are offered: the flies' data include turning and the model has none; the timing of swings along a side varies less in the model; and the model's swing has one fixed duration while the flies' swings vary more and are shorter on average at slow speeds. ^c63
+    - kind:: model
+    - where:: Discussion, "A single continuum of leg coordination patterns suggests a simple neural control circuit"
+    - quote:: "the magnitude of these shifts is larger in our model than in our data, with greater deviations at slow forward walking speeds"
+    - quote:: "our experimental data included turning, which our model does not consider"
+    - quote:: "the relative timing of ipsilateral swings was less variable in our model than in our experimental data"
+    - quote:: "each swing event in the model was of constant duration"
+    - about:: [[coupled-leg-oscillator-model]], [[interleg-coordination]]
+    - note:: The three reasons are the authors' suggestions and were not tested.
+- At forward speeds of 15 to 20 mm/s, the faster the fly turns, the shorter the swings and the longer the stances of the middle and hind legs on the inside of the turn. The other four legs (the three outside legs and the inside front leg) change the other way: their swings lengthen slightly and their stances shorten. ^c64
+    - kind:: observation
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"; Figure 6A, B
+    - quote:: "the swing durations of the inside mid- and hind-limbs decrease as a function of turning rate, while their stance durations increase"
+    - quote:: "The swing and stance durations of the remaining limbs are oppositely modulated"
+    - quote:: "while those of the remaining limbs increase slightly with yaw rate"
+    - about:: [[turning]], [[swing-duration]], [[stance-duration]]
+    - conditions:: Forward speed between 15 and 20 mm/s; change relative to straight walking, against symmetrized yaw velocity
+    - note:: No durations or yaw rates are given in the text; the curves are Figure 6, not looked at. Swing and stance as in [[deangelis-2019#^c15]].
+- At the highest yaw rates, turning changes the stepping frequency by about 25% net, and the measures of leg movement by about 25%: a small change to the pattern of straight walking. ^c65
+    - kind:: measurement
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"; Discussion, "Turning limb kinematics represent small modifications of straight walking"
+    - quote:: "At the highest yaw rates, the net modulation of stepping frequency is about 25%."
+    - quote:: "with ~25% modulations of limb movement parameters at the highest yaw rates"
+    - about:: [[turning]], [[step-period]]
+    - conditions:: Forward speed between 15 and 20 mm/s
+    - note:: What "net" is taken across (inside against outside legs, or one leg against straight walking) is not said, nor the yaw rate that counts as highest.
+- In a turn the outside legs take longer steps the higher the yaw rate, the inside middle and hind legs take shorter ones, and the step length of the inside front leg does not change significantly. ^c66
+    - kind:: observation
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"; Figure 6C; Figure 6—figure supplement 1
+    - quote:: "The step length of the inside forelimb is not significantly modulated during turning"
+    - quote:: "The step lengths of the outside limbs increase with yaw rate while step lengths of the inside midlimb and hindlimb decrease with increasing turning rate."
+    - about:: [[turning]], [[step-length]]
+    - conditions:: Forward speed between 15 and 20 mm/s
+    - note:: Step length as in [[deangelis-2019#^c08]]. No lengths are given in the text.
+- Step direction is the direction in which a leg moves during stance. ^c67
+    - kind:: definition
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"; Figure 6D
+    - quote:: "The remaining kinematic parameter is the direction of limb movement during stance, which can also change the total path traversed by each limb"
+    - about:: [[step-direction]]
+    - note:: The text gives no reference axis, no sign and no frame (the body's or the ground's) for the angle, and uses "step direction" and "stance direction" for the same thing.
+- In a turn the two front legs change their stepping frequency almost alike and their step lengths only modestly differently; what differs is direction. The inside front leg's direction of movement during stance changes more than any other leg's, by up to about 45°, and the movements of both front legs are directed outwards relative to the curve of the path. ^c68
+    - kind:: measurement
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"; Figure 6D
+    - quote:: "Our measurements of the two forelimbs show nearly identical modulations of stepping frequency and modest differences in step length modulations."
+    - quote:: "modulation of the stance direction of the inside forelimb, which is modulated more dramatically than that of other limbs, by up to about 45°"
+    - quote:: "The direction of steps in the inside and outside forelimbs is shifted such that their movements are directed outwards relative to the curvature of its path."
+    - about:: [[turning]], [[step-direction]], [[step-length]]
+    - conditions:: Forward speed between 15 and 20 mm/s
+    - note:: Direction as in [[deangelis-2019#^c67]].
+- The fly makes the path of its inside front leg shorter than that of its outside front leg by pushing with the front legs away from its path and not along it. ^c69
+    - kind:: interpretation
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"
+    - quote:: "the fly achieves the required difference in forelimb path length by directing forelimb motions away from, rather than along, its path"
+    - about:: [[turning]], [[step-direction]]
+- A change of walking speed is one change made alike in all legs; a turn is made of changes that differ from leg to leg and side to side, in several measures of leg movement at once. ^c70
+    - kind:: interpretation
+    - where:: Results, "Turns are achieved through asymmetric, segment-specific modulations of limb movements"
+    - quote:: "unlike forward walking speed changes, which are dominated by global modulations of a single parameter, turns are achieved through asymmetric and limb-specific modulations of multiple parameters of limb movement"
+    - about:: [[turning]], [[walking-speed]]
+- The peaks of yaw rate fall at a preferred point of the stepping cycle, a preferred phase for each leg: the three legs of the tripod that holds the inside front leg are nearly at their rearmost, and the three of the tripod that holds the outside front leg nearly at their foremost. ^c71
+    - kind:: observation
+    - where:: Results, "Turns are aligned to preferred phases of the limb oscillator"; Figure 7A to D
+    - quote:: "Turns were preferentially aligned to a particular phase for each leg, which corresponds to a preferred phase of the walking oscillator"
+    - quote:: "The tripod containing the inside forelimb is in nearly its most posterior position, while the tripod containing the outside forelimb is in nearly its most anterior position."
+    - about:: [[turning]], [[interleg-coordination]]
+    - note:: The preferred phase of each leg as a number is not in the text; it is Figure 7D, not looked at. Whether this analysis is limited to 15 to 20 mm/s is not stated. The yaw rate is the smoothed one, so it is not the wobble within a step ([[deangelis-2019#^c02]]).
+- For each of the six legs the distribution of its phase at the peaks of yaw rate differs from the distribution of its phase over all walking: the Kuiper V statistic is 1.08 × 10⁻¹, 1.67 × 10⁻¹ and 1.77 × 10⁻¹ for the legs labelled O1, O2 and O3 and 1.07 × 10⁻¹, 2.33 × 10⁻¹ and 1.16 × 10⁻¹ for I1, I2 and I3, each with p below 10⁻⁵. ^c72
+    - kind:: measurement
+    - where:: Results, "Turns are aligned to preferred phases of the limb oscillator"; Table 4; Materials and methods, "Statistics"
+    - quote:: "O1 | 1.08 × 10<sup>−1</sup>"
+    - quote:: "O2 | 1.67 × 10<sup>−1</sup>"
+    - quote:: "O3 | 1.77 × 10<sup>−1</sup>"
+    - quote:: "I1 | 1.07 × 10<sup>−1</sup>"
+    - quote:: "I2 | 2.33 × 10<sup>−1</sup>"
+    - quote:: "I3 | 1.16 × 10<sup>−1</sup>"
+    - quote:: "this test only allows us to bound the true p-value from above"
+    - about:: [[turning]], [[interleg-coordination]]
+    - note:: The table does not spell out its labels; O and I are taken as outside and inside, and 1, 2, 3 as front, middle, hind. A resampling test with 10<sup>5</sup> permutations over 8 recordings; no permutation gave a larger statistic, so the p-value is only bounded, with a 95% interval printed as [0, 3.68 × 10⁻⁵]. The largest difference is in the inside middle leg.
+- Over all walking, a leg spends more time in stance than in swing on average. ^c73
+    - kind:: observation
+    - where:: Legend of Figure 7C
+    - quote:: "due to the fact that the duration of stance phase is on average greater than that during swing phase"
+    - about:: [[stance-duration]], [[swing-duration]]
+    - note:: Stated as the reason phases between ½ and 1 are the more probable. Swing and stance as in [[deangelis-2019#^c15]].
+- A turn is a change to the stepping pattern made at a precise point in that pattern, so the control of turning and the control of the straight-walking pattern must be coupled, in the nervous system or through the mechanics of the body. ^c74
+    - kind:: interpretation
+    - where:: Results, "Turns are aligned to preferred phases of the limb oscillator"; Discussion, "Distinct control mechanisms imply distinct circuit bases for yaw and speed regulation"
+    - quote:: "turns consist of precisely-timed modulations of the underlying walking coordination pattern"
+    - quote:: "the control of these symmetric and asymmetric modulations must be neurally or mechanically coupled"
+    - about:: [[turning]], [[interleg-coordination]]
+    - note:: "Neurally or mechanically" leaves open whether the timing is in the command or arises from the mechanics of stepping.
+- A flash of red light 8 ms long on walking flies that express Chrimson under *VT-050660-Gal4* (the neurons the article calls moonwalker neurons) lowers forward walking speed for about 100 ms. ^c75
+    - kind:: measurement
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8A; Table 1; Materials and methods, "Optogenetic manipulations (Figure 8)"
+    - quote:: "Short-timescale activation of moonwalker neurons caused a transient reduction in forward walking speed that lasted ~100 ms"
+    - quote:: "+; +; VT-050660-Gal4/UAS-Chrimson"
+    - quote:: "(red, n = 82) versus random trigger control (blue, n = 91)"
+    - about:: [[moonwalker-neurons]], [[walking-speed]]
+    - conditions:: Females of genotype +; +; VT-050660-Gal4/UAS-Chrimson, 4 days on food with all-trans-retinal; flashes of about 0.05 mW/mm² (peak 624 nm) every 4 s; only flies walking at more than 5 mm/s before the flash and never under 0.1 mm/s after it; 82 trials against 91 at random trigger times
+    - note:: An input applied by the experimenter, not part of the fly. The article does not list the cells the line labels: it speaks of "a set of command neurons in a pathway named moonwalker" and, in the Discussion, of "moonwalker ascending neurons"; a reviewer writes "Moonwalker Descending Neuron". Flies that stopped after the flash were removed, so the result is slowing among flies that kept walking. The speed in Figure 8A is "normalized"; how is not stated, and the size of the drop is not in the text. No control with light on flies lacking Chrimson or retinal is described; the control is the same flies at random times.
+- The first stance after that flash is longer than the first stance after a random moment, in all six legs taken together (two-sample Kolmogorov-Smirnov test, D = 0.1965, p below 0.05; 492 stances against 546). ^c76
+    - kind:: measurement
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8B
+    - quote:: "This reduction in forward walking speed was accompanied by a transient increase in stance duration"
+    - quote:: "(red, n = 492) versus random trigger control (blue, n = 546)"
+    - quote:: "D = 0.1965"
+    - about:: [[moonwalker-neurons]], [[stance-duration]]
+    - conditions:: As in [[deangelis-2019#^c75]]
+    - note:: The stance durations themselves are not in the text. Stance as in [[deangelis-2019#^c15]].
+- In single trials every leg lengthens its stances for hundreds of milliseconds after the 8 ms flash. ^c77
+    - kind:: observation
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8C
+    - quote:: "In individual trials, all limbs increased their stance duration over hundreds of milliseconds in response to the brief neural activation"
+    - about:: [[moonwalker-neurons]], [[stance-duration]]
+    - conditions:: As in [[deangelis-2019#^c75]]
+    - note:: One trial is shown. The effect on stance outlasts the roughly 100 ms for which forward speed is lowered ([[deangelis-2019#^c75]]).
+- A pattern of dots overhead that moves for 50 ms makes walking flies slow down briefly. ^c78
+    - kind:: measurement
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8E; Materials and methods, "Visual stimuli (Figure 8)"
+    - quote:: "We presented rigidly translating random dot patterns above freely-walking flies. In response to this visual stimulus, flies slowed transiently"
+    - quote:: "(red, n = 59) versus random trigger control (blue, n = 97)"
+    - about:: [[visual-slowing]], [[walking-speed]]
+    - conditions:: Wild-type females; dots 15° across moving at 720, 960 or 1440 °/s (pooled) in one of four cardinal directions for 50 ms and then still for 950 ms, on a screen 29.5 mm above the arena; only flies walking at more than 5 mm/s before the stimulus and never under 0.1 mm/s after it; 59 trials against 97 at random trigger times
+    - note:: The size and the duration of the slowing are not in the text. The direction of the motion relative to the fly's heading is not taken into account. Flies that stopped were removed.
+- The first stance after the moving dots is longer than the first stance after a random moment, in all six legs taken together (two-sample Kolmogorov-Smirnov test, D = 0.2834, p below 0.05; 354 stances against 582). ^c79
+    - kind:: measurement
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8F, G
+    - quote:: "visual stimulation produced a transient increase in stance durations"
+    - quote:: "(red, n = 354) versus random trigger control (blue, n = 582)"
+    - quote:: "D = 0.2834"
+    - about:: [[visual-slowing]], [[stance-duration]]
+    - conditions:: As in [[deangelis-2019#^c78]]
+- In the embedding of [[deangelis-2019#^c44]], both the flash on the moonwalker neurons and the moving dots move a walking fly along the axis of stepping frequency and not off the surface. ^c80
+    - kind:: observation
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"; Figure 8D, H
+    - quote:: "moonwalker activation corresponded to a deflection along the stepping frequency dimension of the manifold"
+    - quote:: "The visual stimulus-based perturbations also induced shifts along the frequency dimension of the UMAP manifold"
+    - about:: [[moonwalker-neurons]], [[visual-slowing]], [[step-period]], [[interleg-coordination]]
+    - conditions:: As in [[deangelis-2019#^c75]] and [[deangelis-2019#^c78]]
+    - note:: One trial of each is shown.
+- Slowing that is evoked, by the neurons or through the eyes, changes the coordination of the legs in the same way as the fly's own changes of speed: through stance duration. ^c81
+    - kind:: interpretation
+    - where:: Results, "Perturbations of forward walking speed modulate stance duration"
+    - quote:: "symmetrically activating a small subset of command neurons shifts the fly’s limb coordination along the same manifold as spontaneous symmetric variation"
+    - quote:: "slowing evoked by visual stimuli generated transient changes along the same manifold as the spontaneous symmetric modulations that control walking speed"
+    - about:: [[moonwalker-neurons]], [[visual-slowing]], [[stance-duration]], [[interleg-coordination]]
+- The nerve cord should hold inhibition in both directions between the left and right leg neuropils of a segment, and inhibition from each leg neuropil to the one in front of it on the same side. ^c82
+    - kind:: interpretation
+    - where:: Discussion, "A single continuum of leg coordination patterns suggests a simple neural control circuit"
+    - quote:: "one might expect to find mutual inhibitory coupling between contralateral neuropil of the ventral nerve cord (VNC) and posterior to anterior inhibitory coupling between ipsilateral neuropil"
+    - about:: [[interleg-coordination]], [[coupled-leg-oscillator-model]]
+    - note:: A prediction drawn from the form of the model ([[deangelis-2019#^c53]], [[deangelis-2019#^c54]]), not from anatomy or recording. It is something a connectome can be asked.
+- The circuit that coordinates the fly's legs need not change its couplings with walking speed or hold several patterns: it need only vary stance duration while keeping the same coupling along each side and across the body. In this the fly may differ in kind from animals that have distinct gaits. ^c83
+    - kind:: interpretation
+    - where:: Discussion, "A single continuum of leg coordination patterns suggests a simple neural control circuit"
+    - quote:: "neither contralateral nor ipsilateral couplings need vary with walking speed"
+    - quote:: "a simpler control circuit need only be able to vary stance duration while maintaining ipsilateral and contralateral coupling"
+    - quote:: "may use a qualitatively different locomotor control circuit than previously studied animals in which distinct gaits have been observed"
+    - about:: [[interleg-coordination]], [[walking-speed]], [[coupled-leg-oscillator-model]]
+    - note:: Mendes concludes that flies may use distinct neural programs at slow, medium and fast speeds. The two are conclusions, each hedged, and rest on different evidence: there, that disabling the leg sense organs matters more in slow walkers; here, that one fixed coupling is enough to give the patterns seen at all speeds. Neither article tests the other's.
+    - contradicts:: [[mendes-2013#^c35]]
+- A continuum of coordination that is simple to control may be the better arrangement for an animal with a small circuit for its legs. ^c84
+    - kind:: interpretation
+    - where:: Discussion, "Optimality and expected gait transitions"
+    - quote:: "we suggest that the simple control of the observed continuum of coordination patterns might make it preferable in animals with small circuits for controlling limbs"
+    - about:: [[interleg-coordination]]
+- When forward speed changes, stance duration changes by a comparable amount in all six legs. ^c85
+    - kind:: observation
+    - where:: Discussion, "Distinct control mechanisms imply distinct circuit bases for yaw and speed regulation"; Figure 6—figure supplement 1
+    - quote:: "forward speed changes are associated primarily with modulations in stance duration that are comparable across all limbs"
+    - about:: [[stance-duration]], [[walking-speed]]
+    - note:: The text cites Figure 6 for this; the panels by forward velocity are in Figure 6—figure supplement 1, not looked at. No values per leg are in the text.
+- In a turn the output to each leg is set separately, half-segment by half-segment: a command for one whole side would not give the changes seen. ^c86
+    - kind:: interpretation
+    - where:: Discussion, "Distinct control mechanisms imply distinct circuit bases for yaw and speed regulation"
+    - quote:: "swing duration, stance duration, step length, and step direction are all modulated on an individual-limb basis during turning"
+    - quote:: "the motor output of individual limbs in freely-walking flies is regulated during turning at the hemi-segmental level by control signals"
+    - about:: [[turning]]
+- Turning and speed are controlled by different circuits, since they change leg movement along different measures and not only in symmetry. ^c87
+    - kind:: interpretation
+    - where:: Discussion, "Distinct control mechanisms imply distinct circuit bases for yaw and speed regulation"
+    - quote:: "suggests differentiation between the circuit bases of symmetric and asymmetric variability beyond the simple requirement of asymmetric limb movement in turning"
+    - about:: [[turning]], [[walking-speed]]
+- The hindmost leg neuropil may have a part of its own in setting walking speed, since swings start in the hind legs. ^c88
+    - kind:: interpretation
+    - where:: Discussion, "Differentiated roles for the posterior and anterior neuropils of the VNC"
+    - quote:: "the most posterior of the limb neuropils could have a differentiated role in walking speed regulation, as swing events originate in these posterior segments"
+    - about:: [[walking-speed]], [[coupled-leg-oscillator-model]], [[moonwalker-neurons]]
+    - note:: That swings start at the hind legs is how the model is built ([[deangelis-2019#^c52]]). The support offered from anatomy is another article's (Bidaye et al., 2014, under Leads).
+- The front legs, and so the front leg neuropil, have a part of their own in turning. ^c89
+    - kind:: interpretation
+    - where:: Discussion, "Differentiated roles for the posterior and anterior neuropils of the VNC"
+    - quote:: "our kinematic measurements suggest that the forelimbs, and thus the anterior neuropil, play a distinct role in spontaneous turning"
+    - quote:: "The difference in the roles of anterior and posterior neuropils in the two locomotor behaviors supports a hypothesis that these behaviors employ distinct circuitry."
+    - about:: [[turning]]
+- Steady descending input from the brain can set how the legs move while circuits within the nerve cord coordinate them: the choice of action lies in the brain and its carrying out in the nerve cord. ^c90
+    - kind:: interpretation
+    - where:: Discussion, "Separation of action selection and motor implementation in insects"
+    - quote:: "This organization suggests that the control of motor behaviors in insects physically segregates action selection and the low-level implementation of motor behaviors into the brain and VNC respectively."
+    - quote:: "The manifold structure of limb coordination is compatible with tonic descending inputs that modulate limb movements, while local circuits in the VNC coordinate limbs."
+    - about:: [[interleg-coordination]], [[walking-speed]]
+- A single descending command that carries the wanted stance duration would be enough to set the fly's forward speed. ^c91
+    - kind:: interpretation
+    - where:: Author response, Essential revisions 4
+    - quote:: "a single descending command conveying the desired stance duration would suffice to control the forward speed of the fly"
+    - about:: [[walking-speed]], [[stance-duration]], [[coupled-leg-oscillator-model]]
+    - note:: Said of the model's framework.
+- The phase measure holds up under noise: for made-up right tetrapod gaits (a duty cycle of 2/3) with noise at signal-to-noise ratios of 12.5 and 1.25, more noise widens the distribution of relative phase but does not change the number or the place of its peaks. ^c92
+    - kind:: model
+    - where:: Author response, Essential revisions 2 and Author response image 2
+    - quote:: "we chose to simulate canonical right tetrapod gaits, which have a duty cycle equal to 2/3"
+    - quote:: "the spread of the relative phase distribution increased with decreasing SNR, but the location and number of modes were not qualitatively altered"
+    - about:: [[interleg-coordination]]
+    - note:: A test of the measure of [[deangelis-2019#^c21]] on the made-up data of [[deangelis-2019#^c48]], not a result about the fly. The signal-to-noise ratio is the standard deviation of the signal over that of the noise.
+- There is no sign of hysteresis in the fly's coordination, that is of a change of pattern at one speed when speeding up and at another when slowing down. ^c93
+    - kind:: interpretation
+    - where:: Author response, Essential revisions 5; Reviewer 1, point 4
+    - quote:: "As we do not observe any evidence of multiple fixed points in our limb coordination data, it is difficult to directly address the question of hysteresis."
+    - quote:: "we have not found evidence for hysteresis in our dataset"
+    - about:: [[interleg-coordination]], [[walking-speed]]
+    - note:: Rests on [[deangelis-2019#^c27]] alone. Walking while speeding up was not compared with walking while slowing down.
+- Embedded by t-SNE in place of UMAP, the flies' leg data fall into separate pieces, and so do data from the model, which are continuous by construction: the pieces come from the method. ^c94
+    - kind:: observation
+    - where:: Author response, Reviewer 3, point 2 and Author response image 4
+    - quote:: "the t-SNE embedding of the model data is also segmented, suggesting that the structure observed in the embedding of experimental data could result from the analysis itself rather than the underlying structure of the data"
+    - about:: [[interleg-coordination]]
+    - note:: t-SNE in two dimensions with a perplexity of 100, after reducing the data to 50 dimensions by principal components. A caution for any embedding of simulated walking: the form found depends on the method.
+
+## Leads
+
+What the article reports of other sources, to be read there and not cited from here. References as the article's list gives them.
+
+- Mendes et al., 2013 ([[mendes-2013]]): step length linear in speed; tripod at high and tetrapod at low speeds with variability about them; stance configurations between the canonical ones from small differences in step timing; the gait index.
+- Strauß R, Heisenberg M. Coordination of legs during straight walking and turning in Drosophila melanogaster. Journal of Comparative Physiology A 167:403–412 (1990): coordination at low and high speeds; leg movements in turning; centroid statistics. Could not be had ([[strauss-1990]]).
+- Wosnitza A, Bockemühl T, Dübbert M, Scholz H, Büschges A. Inter-leg coordination in the control of walking speed in Drosophila. Journal of Experimental Biology 216:480–491 (2013): left and right legs half a cycle apart on average; legs of one side not at tripod phases; stance, not swing, changing with speed; spread of phases at low speed. A reviewer quotes it as concluding that "there are no clearly separable gaits". The reviewers and the Mendes note give its year as 2012.
+- Szczecinski NS, Bockemühl T, Chockley AS, Büschges A. Static stability predicts the continuum of interleg coordination patterns in Drosophila. The Journal of Experimental Biology 221:jeb189142 (2018): a continuum of coordination from static stability; stance duration against speed; mechanical stability and the presence or absence of gaits.
+- Pereira TD et al. Fast animal pose estimation using deep neural networks. Nature Methods 16:117–125 (2019), and Mathis A et al. DeepLabCut. Nature Neuroscience 21:1281–1289 (2018): tracking error for the ends of the legs, which the article calls comparable to its own; Pereira also for gaits by speed.
+- Bidaye SS, Machacek C, Wu Y, Dickson BJ. Neuronal control of Drosophila walking direction. Science 344:97–101 (2014): the moonwalker pathway and the line *VT-050660-Gal4*; that steady activation makes the fly walk backwards; that activating a subset suppresses forward walking; that the moonwalker ascending neurons take their input almost only from the metathoracic neuromere and send axons to the neuropils in front of it and to the subesophageal ganglion; that activating them slows walking.
+- Chen CL et al. Imaging neural activity in the ventral nerve cord of behaving adult Drosophila. Nature Communications 9:4390 (2018): that the moonwalker ascending neurons seem most active when all six legs are in stance.
+- Berendes V, Zill SN, Büschges A, Bockemühl T. Speed-dependent interplay between local pattern-generating activity and sensory signals during walking in Drosophila. The Journal of Experimental Biology 219:3781–3793 (2016), and Isakov A et al. The Journal of Experimental Biology 219:1760–1771 (2016), whose title the list prints garbled ("Recovery of locomotion after injury in Drosophila depends on proprioception and de bivort, B."): that slow walking depends more on sensory input and varies more.
+- Aminzare Z, Srivastava V, Holmes P. Gait transitions in a phase oscillator model of an insect central pattern generator. SIAM Journal on Applied Dynamical Systems 17:626–671 (2018), and Aminzare Z, Holmes P. Heterogeneous inputs to central pattern generators can shape insect gaits. arXiv (2018): models in which the coupling between legs is weaker at low speed, and in which gaits change.
+- Soto-Padilla A et al. Thermosensory perception regulates speed of movement in response to temperature changes in Drosophila melanogaster. The Journal of Experimental Biology 221:jeb174151 (2018): the reason given for running at 34 °C. With Crill et al., 1996 and Chadha and Cook, 2014: that temperature and hunger change walking speed, offered as the reason distributions of speed differ between studies.
+- Katsov AY, Clandinin TR. Neuron 59:322–335 (2008); Katsov AY et al. eLife 6:e26410 (2017); Geurten BR et al. Saccadic body turns in walking Drosophila. Frontiers in Behavioral Neuroscience 8:1–10 (2014): the statistics of the body's movement (turning at many speeds, sideways walking), and the smoothing of body velocity.
+- Creamer MS, Mano O, Clark DA. Visual control of walking speed in Drosophila. Neuron 100:1460–1473 (2018); Katsov and Clandinin, 2008; Silies M et al. Neuron 79:111–127 (2013): that visual stimuli make flies slow down, tethered and free.
+- Wendler G. Zeitschrift für Vergleichende Physiologie 48:198–250 (1964), and Wilson DM. Insect walking. Annual Review of Entomology 11:103–122 (1966): an early view of coordination as a continuum, which predicted the pattern of [[deangelis-2019#^c36]]; Wilson also for stance, not swing, changing with speed and for the canonical gaits.
+- Collins JJ, Stewart I. Hexapodal gaits and coupled nonlinear oscillator models. Biological Cybernetics 68:287–298 (1993): the phases of the canonical gaits (Table 2).
+- Righetti L, Ijspeert AJ. Pattern generators with sensory feedback for the control of quadruped locomotion (2008): the oscillator model adapted for the made-up gaits.
+- Couzin-Fuchs E et al. Intersegmental coupling and recovery from perturbations in freely running cockroaches. Journal of Experimental Biology 218:285–297 (2015): the analytic-signal phase applied to cockroach legs, and its limits when stance and swing are unequal (with Lamb and Stöckl, 2014).
+- Nishii J. Legged insects select the optimal locomotor pattern based on the energetic cost. Biological Cybernetics 83:435–442 (2000): that a continuum of patterns costs least energy when ground forces are shared evenly among the legs, and distinct gaits when they are not.
+- Jindrich DL, Full RJ. Many-legged maneuverability: dynamics of turning in hexapods. The Journal of Experimental Biology 202:1603–1623 (1999); Mu L, Ritzmann RE. Journal of Comparative Physiology A 191:1037–1054 (2005); Gruhn M, Zehl L, Büschges A. Journal of Experimental Biology 212:194–209 (2009); Gruhn M et al. eLife 5:e13799 (2016): turning in cockroaches and stick insects (front legs directed away from the path; control of each side and half-segment).
+- Proctor J, Holmes P. Regular and Chaotic Dynamics 13:267–282 (2008), with Kukillaya and Holmes, 2009, Kukillaya et al., 2009, Proctor et al., 2010 and Proctor and Holmes, 2018: models in which changes of about 20% in the placing of the front legs turn the animal 90° within three strides.
+- Heinrich R. Microscopy Research and Technique 56:292–301 (2002): that neurons descending from the brain of orthopteran insects fire steadily, but for those from the subesophageal ganglion. Cande J et al. eLife 7:e34275 (2018) and Seeds AM et al. eLife 3:e02951 (2014): that steady activation of descending neurons is enough for patterned movement in the fly.
+- Hoyt DF, Taylor CR. Gait and the energetics of locomotion in horses. Nature 292:239–240 (1981): preferred speeds within each gait.
+- Gohl DM et al. Nature Methods 8:231–237 (2011): given as the source of the wild-type flies. Klapoetke NC et al. Nature Methods 11:338–346 (2014): Chrimson.
+- A companion manuscript by the same authors (Zavatone-Veth et al.), named only in the decision letter, on the body's movement in turning. The authors' response says it was rejected and its data on spontaneous turning brought into this article.
+
+## Files
 
 Fetched: 2026-11-17, in place of Strauss 1990, which could not be had (see `strauss-1990/strauss-1990.md`).
 

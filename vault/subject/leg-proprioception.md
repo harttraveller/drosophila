@@ -30,4 +30,5 @@ Oregon R, sex not stated, 1 to 7 days old, at room temperature (no number given)
 - [[mendes-2013#^c33|c33]] *observation*. Cutting off the antennae lengthens swing duration and changes nothing else that was measured.
 - [[mendes-2013#^c34|c34]] *observation*. Several effects of disabling the leg sense organs are larger in slow walkers than in fast ones, among them the effects on stance duration and on footprint alignment.
 - [[mendes-2013#^c35|c35]] *interpretation*. Flies may use different neural programs for slow, medium and fast walking, and depend less on sensory feedback when walking fast.
+    - contradicted by [[deangelis-2019#^c83]]
 - [[mendes-2013#^c36|c36]] *interpretation*. Coordination between the legs is not governed mainly by sensory feedback in the fly; signals between the legs' pattern generators inside the nerve cord may be enough for it.
