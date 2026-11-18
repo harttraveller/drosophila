@@ -126,6 +126,10 @@ def convert(xml: Path, work: Path, to_markdown: Callable[[Path], str]) -> Conver
     if b"<!ENTITY" in head or b"[" in head:
         raise ValueError(f"{xml}: the file declares entities or has an internal DTD subset")
     root: ET.Element = fromstring(raw)
+    # PubMed Central's files begin with `<processing-meta table-model="xhtml">`, and docling
+    # takes a file with "xhtml" in its first thousand characters for XHTML and refuses it.
+    for meta in root.findall("processing-meta"):
+        root.remove(meta)
     parent = {child: p for p in root.iter() for child in p}
     # A citation is a superscript number in the XML and would come out set against the word
     # or the number before it ("hormones24,25" for hormones [24],[25]).

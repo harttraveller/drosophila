@@ -99,7 +99,7 @@ It is referred to as `[[Mendes 2013#^c05]]`.
 
 Rules for writing them:
 
-- **Everything the source shows goes in**, not what looks useful today: each result in the text, the tables and the figure legends, each definition of a measured quantity, and, for a model, each assumption and parameter. A limit the authors put on one result goes in that claim's `note`; a limit of the whole method goes under `## Conditions`.
+- **Everything the source shows about the matter in hand goes in**, what cuts against the work as well as what supports it: each result in the text, the tables and the figure legends, each definition of a measured quantity, and, for a model, each assumption and parameter. A source may be read for one matter and not the rest (`agent/directive/vault interaction.md`); its note then says `stage: partial` and how far it was read. A limit the authors put on one result goes in that claim's `note`; a limit of the whole method goes under `## Conditions`.
 - **One statement, one place.** A sentence with two results is two claims.
 - **A number keeps its unit and says what it is a number of.** Where the source's definition of a quantity is not the obvious one, the claim says so.
 - **What the authors conclude is `interpretation`**, kept apart from what they measured.
@@ -121,7 +121,7 @@ title: "…"
 authors: …
 year: 2013
 doi: 10.7554/eLife.00231
-stage: claims            # fetched, or claims once it has been read and its claims written
+stage: claims            # claims once it has been read whole and its claims written; partial when read for one matter
 text: paper/PMC3545443.md  # the transcription the quotes are from
 conditions: …            # one line: animal, sex, temperature, preparation, how it was measured. Printed above this source's claims on every subject's page
 read: 2026-11-17, the whole text; Figure 2 and Table 2 looked at on the page

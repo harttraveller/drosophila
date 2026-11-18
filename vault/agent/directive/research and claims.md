@@ -34,9 +34,9 @@ A statement about the fly, or about what the model does, that someone could act 
 
 ## Reading a source into the vault
 
-A pilot from 2026-11-17 (`vault/README.md` has the layout and the rules for writing a claim). It adds a step between fetching a source and using it:
+From 2026-11-17 (`vault/README.md` has the layout and the rules for writing a claim; [[vault interaction]] says when a source is read and how far). A source is read into the vault when a piece of work needs it:
 
-1. Read the whole source, with no feature in mind, and write everything it shows as claims in its note (`vault/source/<key>/<Author Year>.md`), each with a quote from the transcription.
+1. Read the source for the matter in hand and write what it says about it, for and against, as claims in its note (`vault/source/<key>/<Author Year>.md`), each with a quote from the transcription.
 2. File each claim under the subjects it is about; make a subject's note only when none already means the same.
 3. `uv run vault build`, then `uv run vault check`: every quote must be found in the transcription.
 4. For each decision whose subjects the source touches, `uv run vault rows <decision>`: the new claims appear there as `open`, to be weighed.

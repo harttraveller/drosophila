@@ -1,10 +1,12 @@
 """The repairs and conversions of the review tool, on small made-up inputs."""
 
 import re
+import zipfile
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
 
-from drosophila_review import checks, dashes, jats, tables, tex, textlayer
+import pytest
+from drosophila_review import checks, dashes, intake, jats, tables, tex, textlayer
 from drosophila_review.mathml import Converter
 
 MML = 'xmlns="http://www.w3.org/1998/Math/MathML"'
@@ -414,3 +416,109 @@ def test_a_latex_article_keeps_its_title_and_abstract(tmp_path: Path) -> None:
         "# How much of fly walking?\n\n# Abstract\n\nShort.\n\nBody [1]."
     )
     assert (done.citations, done.keys_missing) == (1, [])
+
+
+def test_what_would_make_docling_take_a_jats_file_for_xhtml_is_left_out(tmp_path: Path) -> None:
+    article = tmp_path / "a.xml"
+    article.write_text(
+        '<!DOCTYPE article PUBLIC "-//NLM//DTD JATS" "JATS-archivearticle1-3.dtd">\n'
+        '<article><processing-meta table-model="xhtml"/><body><p>Text.</p></body></article>'
+    )
+    work = tmp_path / "work"
+    work.mkdir()
+    seen: list[str] = []
+    jats.convert(article, work, lambda copy: seen.append(copy.read_text()) or "Text.")
+    assert "xhtml" not in seen[0]
+    assert "<p>Text.</p>" in seen[0]
+
+
+INDEX = """# Sources
+
+#### [ ] Dorkenwald 2024
+
+Dorkenwald S et al. Neuronal wiring diagram of an adult brain. *Nature*, 2024.
+
+- **Link:** [doi:10.1038/s41586-024-07558-y](https://doi.org/10.1038/s41586-024-07558-y) · open (PMC11446842)
+- **Data and code:** <https://github.com/seung-lab/FlyConnectome> (tutorials)
+- **Also fetch, into the same folder:** **FlyWire.** *Zenodo*, 2024. [doi:10.5281/zenodo.10676866](https://doi.org/10.5281/zenodo.10676866)
+  - A · dataset · open
+- **Folder:** `dorkenwald-2024`
+- A · article
+- For: A1
+
+#### [x] Stürner 2025, Table 3
+
+A citation.
+
+- **Link:** [a page](https://example.org/page) · open
+- **Folder:** `sturner-2025`
+- B · dataset
+
+## Another section
+"""
+
+
+def test_the_index_is_read_and_a_source_is_ticked_or_given_what_is_wanted() -> None:
+    first, second = intake.entries(INDEX)
+    assert (first.name, first.mark, first.folder, first.kind, first.grade) == (
+        "Dorkenwald 2024",
+        " ",
+        "dorkenwald-2024",
+        "article",
+        "A",
+    )
+    assert (first.doi, first.pmcid) == ("10.1038/s41586-024-07558-y", "PMC11446842")
+    assert first.extra == [
+        "https://github.com/seung-lab/FlyConnectome",
+        "10.5281/zenodo.10676866",
+        "https://doi.org/10.5281/zenodo.10676866",
+    ]
+    assert (second.mark, second.doi, second.link) == ("x", "", "https://example.org/page")
+    assert intake.note_name(second.name) == "Sturner 2025 Table 3"
+    wanted = intake.update_index(INDEX, first, ["the data: 9.9 GB", "a PDF."], "2026-11-18")
+    assert "#### [ ] Dorkenwald 2024\n" in wanted
+    line = "- **Still wanted (2026-11-18, after an unattended fetch):** the data: 9.9 GB; a PDF."
+    assert f"(PMC11446842)\n{line}\n- **Data and code:**" in wanted
+    done = intake.update_index(wanted, first, [], "2026-11-19")
+    assert "#### [x] Dorkenwald 2024\n" in done
+    assert "Still wanted" not in done
+    assert done.endswith("## Another section\n")
+
+
+def test_where_a_pdf_is_served_and_what_an_archive_may_hold(tmp_path: Path) -> None:
+    assert intake.pdf_addresses("10.7554/eLife.231", "")[0].endswith("/00231/elife-00231-v3.pdf")
+    assert intake.pdf_addresses("10.1038/s41586-024-07558-y", "") == [
+        "https://www.nature.com/articles/s41586-024-07558-y.pdf"
+    ]
+    assert intake.pdf_addresses("10.1016/j.cell.2026.08.016", "") == []
+    good = tmp_path / "good.zip"
+    with zipfile.ZipFile(good, "w") as made:
+        made.writestr("figures/fig1.jpg", b"picture")
+        made.writestr("table.xlsx", b"table")
+    assert intake.safe_unzip(good, tmp_path / "out", 1000) == [
+        ("figures/fig1.jpg", 7),
+        ("table.xlsx", 5),
+    ]
+    bad = tmp_path / "bad.zip"
+    with zipfile.ZipFile(bad, "w") as made:
+        made.writestr("../outside.txt", b"x")
+    with pytest.raises(ValueError, match="leaves the folder"):
+        intake.safe_unzip(bad, tmp_path / "out2", 1000)
+    assert not (tmp_path / "outside.txt").exists()
+
+
+def test_the_availability_statement_of_an_article_and_its_addresses() -> None:
+    xml = (
+        b'<article xmlns:xlink="http://www.w3.org/1999/xlink"><body><sec><title>Results</title>'
+        b"<p>See https://example.org/not-data.</p></sec></body><back>"
+        b'<sec sec-type="data-availability"><title>Data availability</title><p>Data are at '
+        b'<ext-link xlink:href="https://doi.org/10.5281/zenodo.123">Zenodo</ext-link> and code at '
+        b"https://github.com/a/b.</p></sec>"
+        b'<supplementary-material><media xlink:href="mmc1.pdf"/></supplementary-material>'
+        b"</back></article>"
+    )
+    statement, links, files = intake.statement_and_links(xml)
+    assert statement.startswith("Data availability")
+    assert links == ["https://doi.org/10.5281/zenodo.123", "https://github.com/a/b"]
+    assert files == ["mmc1.pdf"]
+    assert intake.statement_and_links(b"not xml") == ("", [], [])

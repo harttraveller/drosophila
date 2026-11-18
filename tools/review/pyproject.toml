@@ -13,6 +13,7 @@ dependencies = [
 
 [project.scripts]
 transcribe = "drosophila_review.__main__:main"
+intake = "drosophila_review.intake:main"
 
 [build-system]
 requires = ["hatchling"]
