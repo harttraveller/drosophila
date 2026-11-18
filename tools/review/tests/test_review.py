@@ -522,3 +522,53 @@ def test_the_availability_statement_of_an_article_and_its_addresses() -> None:
     assert links == ["https://doi.org/10.5281/zenodo.123", "https://github.com/a/b"]
     assert files == ["mmc1.pdf"]
     assert intake.statement_and_links(b"not xml") == ("", [], [])
+
+
+def test_an_address_is_read_without_what_ran_into_it() -> None:
+    assert intake.clean_link("https://doi.org/10.5281/zenodo.19424913.The") == (
+        "https://doi.org/10.5281/zenodo.19424913"
+    )
+    assert intake.clean_link("https://data.mendeley.com/datasets/dh4vghvtpm/1.•All") == (
+        "https://data.mendeley.com/datasets/dh4vghvtpm/1"
+    )
+    assert intake.clean_link("https://github.com/a/b.") == "https://github.com/a/b"
+    assert intake.clean_link("https://example.org/Data.zip") == "https://example.org/Data.zip"
+
+
+def test_a_note_a_reader_wrote_is_kept_and_the_index_links_each_note(tmp_path: Path) -> None:
+    report = (
+        "## Sources\n\nFetched: 2026-11-18, by `uv run intake`, unattended. More.\n\n### Paper\n"
+    )
+    assert intake.written("", report) == report
+    assert intake.written(report.replace("18", "17"), report) == report
+    mine = "---\nkind: source\n---\nWhat a reader wrote.\n\n## Claims\n"
+    once = intake.written(mine, report)
+    assert once.startswith(mine.rstrip("\n"))
+    assert "## Unattended fetch\n\nFetched: 2026-11-18" in once
+    assert intake.written(once, report) == once
+    (tmp_path / "a-2020").mkdir()
+    (tmp_path / "a-2020" / "A 2020.md").write_text("x")
+    index = "- **Folder:** `a-2020`\n- **Folder:** `b-2021`\n"
+    linked = intake.with_notes(index, tmp_path)
+    assert linked == "- **Folder:** `a-2020` \u00b7 [[A 2020]]\n- **Folder:** `b-2021`\n"
+    assert intake.with_notes(linked, tmp_path) == linked
+
+
+def test_what_is_still_wanted_is_listed_by_site() -> None:
+    index = (
+        "## Sources\n\n#### [ ] A 2020\n\nA. Title. 2020.\n\n"
+        "- **Link:** [doi:10.1016/j.cub.2020.01.001](https://doi.org/10.1016/j.cub.2020.01.001)\n"
+        "- **Still wanted (2026-11-18, after an unattended fetch):** the article itself "
+        "(https://doi.org/10.1016/j.cub.2020.01.001): it is not in Europe PMC's open set and its "
+        "publisher does not serve a plain fetch; https://doi.org/10.5061/dryad.x: not fetched: "
+        "Dryad hands files out to a browser only.\n"
+        "- **Folder:** `a-2020`\n- A · article\n\n"
+        "#### [x] B 2021\n\nB. Title. 2021.\n\n- **Folder:** `b-2021`\n- B · article\n"
+    )
+    listed = intake.wanted_list(index)
+    assert "## cell.com and sciencedirect.com (Elsevier) (1)" in listed
+    assert "- A · A 2020 · `a-2020` · the article · https://doi.org/10.1016/j.cub.2020.01.001" in (
+        listed
+    )
+    assert "Dryad hands files out to a browser only" in listed
+    assert "B 2021" not in listed

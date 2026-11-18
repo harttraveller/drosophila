@@ -42,6 +42,9 @@ from defusedxml.ElementTree import fromstring
 
 AGENT = "literature-fetch/0.1"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+# PubMed Central's public data set, one folder for each version of an article. It holds the
+# text of articles NCBI's E-utilities will not hand out, and the files of the open ones.
+BUCKET = "https://pmc-oa-opendata.s3.amazonaws.com"
 GB = 1024**3
 FIGURE = {".jpg", ".jpeg", ".gif", ".png", ".tif", ".tiff", ".svg"}
 XLINK = "{http://www.w3.org/1999/xlink}href"
@@ -49,15 +52,33 @@ AVAILABILITY = re.compile(
     r"availab|accession|data deposit|code and data|data and code|data access|resource sharing",
     re.IGNORECASE,
 )
-URL = re.compile(r"https?://[^\s<>\"')\]]+|\b10\.\d{4,9}/[^\s<>\"')\],;]+")
+URL = re.compile(r"https?://[^\s<>\"')\]`]+|\b10\.\d{4,9}/[^\s<>\"')\],;`]+")
+# A file an address names outright, by how its name ends.
+DATA_FILE = re.compile(
+    r"\.(?:tar\.gz|tgz|zip|csv|tsv|h5|hdf5|mat|npy|json|feather|parquet|nwb|xlsx?)$", re.IGNORECASE
+)
 PLOS = {
     "pbio": "plosbiology", "pone": "plosone", "pcbi": "ploscompbiol", "pgen": "plosgenetics",
+}  # fmt: skip
+
+DOI_SITES = {
+    "10.1016": "cell.com and sciencedirect.com (Elsevier)", "10.1242": "journals.biologists.com",
+    "10.1523": "jneurosci.org", "10.1073": "pnas.org", "10.1038": "nature.com",
+    "10.1126": "science.org", "10.1098": "royalsocietypublishing.org",
+    "10.1002": "onlinelibrary.wiley.com", "10.1111": "onlinelibrary.wiley.com",
+    "10.1152": "journals.physiology.org", "10.1007": "link.springer.com",
+    "10.1101": "biorxiv.org", "10.64898": "biorxiv.org", "10.7554": "elifesciences.org",
+    "10.1146": "annualreviews.org",
 }  # fmt: skip
 
 JATS_HEAD = (
     b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) '
     b'Journal Archiving and Interchange DTD v1.3 20210610//EN" "JATS-archivearticle1-3-mathml3.dtd">\n'
 )
+# Below these a fetched copy is not taken for an article: a PDF's size, and the length of the
+# text transcribed from it. A whole article of two pages has some 10,000 characters.
+THIN_PDF = 150 * 1024
+THIN_TEXT = 6000
 Json = dict[str, object]
 # What can go wrong in one source's fetch without it being a fault of the program's own.
 FAILURES = (
@@ -198,6 +219,8 @@ def pdf_addresses(doi: str, link: str) -> list[str]:
     arxiv = re.search(r"arxiv\.org/abs/([\w.]+)", link) or re.match(r"arXiv\.([\w.]+)$", rest)
     if arxiv:
         return [f"https://arxiv.org/pdf/{arxiv.group(1)}"]
+    if not doi and urlparse(link).path.lower().endswith(".pdf"):
+        return [link]  # the entry's own link is the PDF
     if prefix == "10.1038":
         return [f"https://www.nature.com/articles/{rest}.pdf"]
     if prefix == "10.7554":
@@ -216,6 +239,27 @@ def pdf_addresses(doi: str, link: str) -> list[str]:
     if prefix == "10.1186":
         return [f"https://link.springer.com/content/pdf/{doi}.pdf"]
     return []
+
+
+def central_files(pmcid: str) -> dict[str, int]:
+    """The files PubMed Central's public data set holds for the newest version of an article,
+    each with its size."""
+    status, body = curl(f"{BUCKET}/?list-type=2&prefix={pmcid}.&max-keys=1000", seconds=120)
+    if status != 200:
+        return {}
+    found = re.findall(r"<Key>([^<]+)</Key>.*?<Size>(\d+)</Size>", body.decode("utf-8", "replace"))
+    versions = [int(v) for key, _ in found for v in re.findall(rf"^{pmcid}\.(\d+)/", key)]
+    if not versions:
+        return {}
+    newest = f"{pmcid}.{max(versions)}/"
+    return {key: int(size) for key, size in found if key.startswith(newest)}
+
+
+def clean_link(link: str) -> str:
+    """An address as a text gives it, without what ran into it: a bullet and the next
+    sentence, a full stop and the next word."""
+    link = link.split("\u2022", maxsplit=1)[0].replace("\\", "").rstrip(".,;:")
+    return re.sub(r"\.[A-Z][a-z]+$", "", link)
 
 
 def safe_unzip(archive: Path, into: Path, limit: int) -> list[tuple[str, int]]:
@@ -280,7 +324,7 @@ def statement_and_links(xml: bytes) -> tuple[str, list[str], list[str]]:
                 href = inner.get(XLINK)
                 if href and not href.startswith("http"):
                     files.append(Path(href).name)
-    cleaned = [link.rstrip(".,;") for link in links]
+    cleaned = [c for c in map(clean_link, links) if "." in c]
     return " ".join(parts)[:3000], list(dict.fromkeys(cleaned)), list(dict.fromkeys(files))
 
 
@@ -292,7 +336,7 @@ def markdown_links(markdown: str) -> tuple[str, list[str]]:
         if AVAILABILITY.search(heading) and len(heading) < 90:
             parts.append(re.sub(r"\s+", " ", block.split("\n", 1)[-1]).strip())
     text = " ".join(parts)[:3000]
-    return text, list(dict.fromkeys(link.rstrip(".,;") for link in URL.findall(text)))
+    return text, list(dict.fromkeys(c for c in map(clean_link, URL.findall(text)) if "." in c))
 
 
 def _md5(path: Path) -> str:
@@ -327,6 +371,41 @@ def _files(into: Path, files: list[tuple[str, int, str, str]], budget: Budget) -
     return f"fetched into {where}: {len(files)} files, {total / 1024**2:,.0f} MB, {checked}"
 
 
+def osf_files(node: str) -> list[tuple[str, int, str, str]]:
+    """The files of an OSF project's own storage (name, size, md5, address), folders and all.
+    The files of its components are not among them."""
+    files: list[tuple[str, int, str, str]] = []
+    for kind in ("nodes", "registrations"):
+        waiting = [f"https://api.osf.io/v2/{kind}/{node}/files/osfstorage/"]
+        while waiting and len(files) < 5000:
+            page = api(waiting.pop())
+            for item in cast(list[Json], page.get("data") or []):
+                known = cast(Json, item.get("attributes") or {})
+                links = cast(Json, item.get("links") or {})
+                if known.get("kind") == "folder":
+                    inner = cast(
+                        Json, cast(Json, item.get("relationships") or {}).get("files") or {}
+                    )
+                    href = cast(Json, cast(Json, inner.get("links") or {}).get("related") or {})
+                    if href.get("href"):
+                        waiting.append(str(href["href"]))
+                elif links.get("download"):
+                    hashes = cast(Json, cast(Json, known.get("extra") or {}).get("hashes") or {})
+                    name = str(known.get("materialized_path") or known.get("name")).strip("/")
+                    files.append((
+                        name.replace("/", "__"),
+                        int(cast(int, known.get("size") or 0)),
+                        str(hashes.get("md5") or ""),
+                        str(links["download"]),
+                    ))
+            following = cast(Json, page.get("links") or {}).get("next")
+            if following:
+                waiting.append(str(following))
+        if files:
+            break
+    return files
+
+
 def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
     """Fetch what an address leads to, if it is a kind this knows. What happened, and whether
     a person is still needed for it."""
@@ -345,7 +424,7 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
             done = subprocess.run(
                 ["git", "-c", "protocol.file.allow=never", "clone", "--depth", "1", "--no-tags",
                  f"https://{host}.com/{owner}/{name}.git", str(target)],
-                capture_output=True, check=False, timeout=1800,
+                capture_output=True, check=False, timeout=3 * 3600,
                 env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"},
             )  # fmt: skip
             if done.returncode != 0:
@@ -393,6 +472,12 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
         ]  # fmt: skip
         if not article:
             return "the figshare record did not answer (a collection, or gone)", True
+        elsewhere = [str(f.get("download_url")) for f in listed if f.get("is_link_only")]
+        if elsewhere:
+            return (
+                f"the figshare record only points elsewhere ({', '.join(elsewhere)}): by hand",
+                True,
+            )
         said = _files(folder / "data" / f"figshare-{article.get('id')}", files, budget)
         return f"figshare record {article.get('id')}: {said}", not said.startswith("fetched")
     if dataverse:
@@ -408,7 +493,7 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
             address = f"https://{host}/api/access/datafile/{f.get('id')}?format=original"
             files.append((
                 str(f.get("filename")),
-                int(cast(int, f.get("filesize") or 0)),
+                int(cast(int, f.get("originalFileSize") or f.get("filesize") or 0)),
                 "",
                 address,
             ))
@@ -416,12 +501,46 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
             return "the Dataverse record did not answer", True
         said = _files(folder / "data" / f"dataverse-{doi.split('/')[-1].lower()}", files, budget)
         return f"Dataverse ({host}): {said}", not said.startswith("fetched")
+    caltech = re.search(r"10\.22002/([\w-]+)", lower)
+    if caltech:
+        record = api(f"https://data.caltech.edu/api/records/{caltech.group(1)}")
+        held = cast(dict[str, Json], cast(Json, record.get("files") or {}).get("entries") or {})
+        files = [
+            (name, int(cast(int, f.get("size") or 0)),
+             str(f.get("checksum") or "").removeprefix("md5:"),
+             str(cast(Json, f.get("links") or {}).get("content") or ""))
+            for name, f in held.items()
+        ]  # fmt: skip
+        if not record:
+            return "the CaltechDATA record did not answer", True
+        said = _files(folder / "data" / f"caltech-{caltech.group(1)}", files, budget)
+        return f"CaltechDATA record {caltech.group(1)}: {said}", not said.startswith("fetched")
+    osf = re.search(r"osf\.io/(\w{5})\b", lower)
+    if osf:
+        files = osf_files(osf.group(1))
+        if not files:
+            return "not fetched: an OSF page that lists no file of its own: by hand", True
+        said = _files(folder / "data" / f"osf-{osf.group(1)}", files, budget)
+        return f"OSF project {osf.group(1)}: {said}", not said.startswith("fetched")
+    path = urlparse(url).path
+    if url.startswith("http") and DATA_FILE.search(path):
+        # A file named outright. Google's storage has a public address beside the signed-in one.
+        address = url.replace("//storage.cloud.google.com/", "//storage.googleapis.com/")
+        head = subprocess.run(
+            ["curl", "-sIL", "-A", AGENT, "--max-time", "120", address],
+            capture_output=True, text=True, check=False,
+        )  # fmt: skip
+        lengths = re.findall(r"(?im)^content-length:\s*(\d+)", head.stdout)
+        if " 200" not in head.stdout or not lengths:
+            return "a file the server did not offer to a plain fetch", True
+        name = Path(path).name
+        said = _files(folder / "data" / "files", [(name, int(lengths[-1]), "", address)], budget)
+        return f"the file itself: {said}", not said.startswith("fetched")
     for needle, why in (
         ("dryad", "Dryad hands files out to a browser only"),
         ("10.17632", "Mendeley Data hands files out to a browser only"),
         ("mendeley", "Mendeley Data hands files out to a browser only"),
         ("dandiarchive", "a DANDI set, usually large: to be chosen from by hand"),
-        ("osf.io", "an OSF project: to be fetched by hand"),
         ("g-node", "a G-Node repository: to be fetched by hand"),
         ("crcns", "CRCNS needs an account"),
     ):
@@ -430,21 +549,88 @@ def fetch_link(url: str, folder: Path, budget: Budget) -> tuple[str, bool]:
     return "", False
 
 
+def read_pdf(target: Path, result: Result) -> list[str] | None:
+    """Transcribe a PDF of the article, unless that was done, and say so in the note. The
+    addresses its availability statement names; None if the text is too short to be the article."""
+    markdown = target.with_suffix(".md")
+    if not markdown.is_file():
+        done = subprocess.run(
+            [sys.executable, "-m", "drosophila_review", "pdf", str(target)],
+            capture_output=True, text=True, check=False, timeout=5400,
+        )  # fmt: skip
+        target.with_suffix(".report.txt").write_text(done.stdout[-4000:])
+    if not markdown.is_file():
+        result.paper.append(f"    - The transcription of `{target.name}` failed.")
+        return None
+    text = markdown.read_text()
+    if len(text) < THIN_TEXT:
+        result.has_figures = False
+        result.paper.append(
+            f"    - `{markdown.name}`: a transcription of that PDF, {len(text):,} characters long. "
+            "**Too short to be the article** (a scan with no text in it, or a single page): the "
+            "article is still wanted."
+        )
+        return None
+    result.has_text = True
+    result.paper.append(
+        f"    - `{markdown.name}`: the transcription, made from the PDF with `uv run transcribe "
+        "pdf`. **Not compared with the pages**: a PDF's text can give signs, tables and formulas "
+        "wrongly."
+    )
+    result.statement, found = markdown_links(text)
+    return found
+
+
 def take(entry: Entry, root: Path, budget: Budget) -> Result:
     """Fetch one source into its folder."""
     result = Result(entry)
     folder = root / entry.folder
     paper = folder / "paper"
     links = list(entry.extra)
-    is_article = entry.kind in {"article", "preprint", "review"} and bool(entry.doi)
+    pubmed = re.search(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)", entry.link)
+    on_arxiv = "arxiv.org/abs/" in entry.link or urlparse(entry.link).path.lower().endswith(".pdf")
+    central_only = "ncbi.nlm.nih.gov/pmc/" in entry.link and bool(entry.pmcid)
+    is_article = entry.kind in {"article", "preprint", "review"} and (
+        bool(entry.doi) or on_arxiv or central_only or pubmed is not None
+    )
+    home = f"https://doi.org/{entry.doi}" if entry.doi else entry.link
     xml_names: list[str] = []
     if is_article:
         query = quote(f'DOI:"{entry.doi}"')
+        if not entry.doi:
+            query = quote(
+                f"PMCID:{entry.pmcid}"
+                if central_only
+                else f"EXT_ID:{pubmed.group(1)} AND SRC:MED"
+                if pubmed
+                else 'DOI:"none"'
+            )
         found = api(f"{EPMC}/search?query={query}&format=json&resultType=core")
         hits = cast(list[Json], cast(Json, found.get("resultList") or {}).get("result") or [])
         hit = hits[0] if hits else {}
+        result.article.append(f"- Link: {home}")
+        reviewed = re.match(r"10\.7554/eLife\.(\d+)", entry.doi, re.IGNORECASE)
+        if not hit and reviewed:
+            # eLife's reviewed preprints are not in Europe PMC under eLife's DOI. eLife's own
+            # interface names the preprint that was reviewed, and Europe PMC may hold that.
+            first = str(
+                api(f"https://api.elifesciences.org/reviewed-preprints/{reviewed.group(1)}").get(
+                    "doi"
+                )
+                or ""
+            )
+            if first:
+                query = quote(f'DOI:"{first}"')
+                found = api(f"{EPMC}/search?query={query}&format=json&resultType=core")
+                hits = cast(
+                    list[Json], cast(Json, found.get("resultList") or {}).get("result") or []
+                )
+                hit = hits[0] if hits else {}
+                result.article.append(
+                    f"- An eLife reviewed preprint. What follows is the preprint eLife reviewed "
+                    f"(https://doi.org/{first}), which may differ from the version eLife shows."
+                )
         journal = cast(Json, cast(Json, hit.get("journalInfo") or {}).get("journal") or {})
-        result.article.append(f"- Link: https://doi.org/{entry.doi}")
         if hit:
             said = f"{hit.get('title')} *{journal.get('title', '')}*, {hit.get('pubYear', '')}."
             result.article.append(
@@ -468,7 +654,14 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
             if target.is_file():
                 pmcid, xml = candidate, target.read_bytes()
                 break
+        # A file fetched on an earlier run says where it is from by how it begins, or in a
+        # file beside it.
+        beside = paper / f"{pmcid}.origin.txt"
         origin = "from Europe PMC"
+        if xml.startswith(JATS_HEAD):
+            origin = "from PubMed Central by NCBI's E-utilities"
+        elif beside.is_file():
+            origin = beside.read_text().strip()
         central = str(hit.get("pmcid") or entry.pmcid)
         if not pmcid and central.startswith("PMC"):
             # In PubMed Central and outside Europe PMC's open set: NCBI's own service gives the
@@ -486,6 +679,17 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
             if target.is_file():
                 pmcid, xml = central, target.read_bytes()
                 origin = "from PubMed Central by NCBI's E-utilities"
+        held = central_files(central) if central.startswith("PMC") else {}
+        if not pmcid and held:
+            # NCBI's public data set has the text of some articles its E-utilities refuse.
+            target = paper / f"{central}.xml"
+            key = next((k for k in held if re.fullmatch(rf"{central}\.\d+\.xml", Path(k).name)), "")
+            if key and not target.is_file():
+                curl(f"{BUCKET}/{key}", target, limit=200 * 1024**2, seconds=600)
+            if target.is_file():
+                pmcid, xml = central, target.read_bytes()
+                origin = "from PubMed Central's public data set (the pmc-oa-opendata bucket)"
+                (paper / f"{central}.origin.txt").write_text(origin + "\n")
         if pmcid:
             markdown = paper / f"{pmcid}.md"
             report = ""
@@ -526,6 +730,43 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                             f"- Europe PMC's archive was not unpacked: {error}."
                         )
                 archive.unlink(missing_ok=True)
+            # What PubMed Central's public data set has and Europe PMC's archive has not.
+            have = {f.name for f in into.rglob("*")} if into.is_dir() else set[str]()
+            more = {
+                key: size
+                for key, size in held.items()
+                if not Path(key).name.startswith(f"{central}.") and Path(key).name not in have
+            }
+            extra = folder / "data" / "pmc"
+            if more and sum(more.values()) <= 4 * GB:
+                for key, size in more.items():
+                    target = extra / Path(key).name
+                    if not target.is_file():
+                        curl(f"{BUCKET}/{key}", target, limit=size + 1024, seconds=3600)
+            if extra.is_dir():
+                got = sorted(f for f in extra.iterdir() if f.is_file())
+                have |= {f.name for f in got}
+                result.has_figures = result.has_figures or any(
+                    f.suffix.lower() in FIGURE for f in got
+                )
+                size = sum(f.stat().st_size for f in got) / 1024**2
+                result.supplementary.append(
+                    f"- Directory: data/pmc/, from PubMed Central's public data set (the "
+                    f"pmc-oa-opendata bucket): {len(got)} files, {size:,.1f} MB: "
+                    f"{', '.join(f'`{f.name}`' for f in got[:40])}"
+                    f"{f', and {len(got) - 40} more' if len(got) > 40 else ''}."
+                )
+            key = next((k for k in held if re.fullmatch(rf"{central}\.\d+\.pdf", Path(k).name)), "")
+            if key:
+                target = paper / f"{central}.pdf"
+                if not target.is_file():
+                    curl(f"{BUCKET}/{key}", target, limit=400 * 1024**2, seconds=1800)
+                if target.is_file():
+                    result.has_figures = True
+                    result.paper.append(
+                        f"    - `{central}.pdf`: PubMed Central's PDF of the article, from its "
+                        "public data set."
+                    )
             if into.is_dir():
                 had = [
                     (str(f.relative_to(into)), f.stat().st_size)
@@ -534,7 +775,7 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                 ]
                 figures = [name for name, _ in had if Path(name).suffix.lower() in FIGURE]
                 others = [name for name, _ in had if Path(name).suffix.lower() not in FIGURE]
-                result.has_figures = bool(figures)
+                result.has_figures = result.has_figures or bool(figures)
                 size = sum(size for _, size in had) / 1024**2
                 result.supplementary.append(
                     f"- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: "
@@ -542,22 +783,34 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                     f"figures among them)."
                 )
                 if others:
-                    more = f", and {len(others) - 40} more" if len(others) > 40 else ""
+                    rest = f", and {len(others) - 40} more" if len(others) > 40 else ""
                     result.supplementary.append(
-                        f"- The other files: {', '.join(f'`{o}`' for o in others[:40])}{more}."
+                        f"- The other files: {', '.join(f'`{o}`' for o in others[:40])}{rest}."
                     )
-                names = {Path(name).name for name, _ in had}
-                missing = [name for name in xml_names if name not in names]
-                if missing:
-                    result.wanted.append(
-                        f"supplementary files the article lists that are not in Europe PMC's archive: "
-                        f"{', '.join(missing[:12])}"
-                    )
-            elif xml_names:
+            missing = [name for name in xml_names if name not in have]
+            if missing and (into.is_dir() or extra.is_dir()):
+                result.wanted.append(
+                    f"supplementary files the article lists that are in neither Europe PMC's "
+                    f"archive nor PubMed Central's data set: {', '.join(missing[:12])}"
+                )
+            elif missing:
                 result.wanted.append(
                     f"the supplementary files ({len(xml_names)} listed in the article's XML)"
                 )
-        for address in pdf_addresses(entry.doi, entry.link):
+        listed = cast(
+            list[Json], cast(Json, hit.get("fullTextUrlList") or {}).get("fullTextUrl") or []
+        )
+        # Copies the record lists as free: a repository's, or Europe PMC's own of a preprint.
+        # A publisher's address among them answers a plain fetch or it does not.
+        free = [
+            str(u.get("url"))
+            for u in listed
+            if u.get("documentStyle") == "pdf"
+            and u.get("availability") in {"Free", "Open access"}
+            and "pdf=render" not in str(u.get("url"))
+        ]
+        own = pdf_addresses(entry.doi, entry.link)
+        for address in list(dict.fromkeys([*own, *free])):
             name = (
                 re.sub(r"[^\w.-]", "-", address.split("/")[-1].split("?")[0] or "article")
                 or "article"
@@ -565,51 +818,77 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
             name = name if name.endswith(".pdf") else f"{name}.pdf"
             if name == "pdf.pdf" or name.startswith("file"):
                 name = re.sub(r"[^\w.-]", "-", entry.doi.split("/")[-1]) + ".pdf"
+            if address not in own and (len(name) > 80 or "%" in address or "?" in address):
+                name = re.sub(r"[^\w.-]", "-", entry.doi.split("/")[-1]) + ".copy.pdf"
             target = paper / name
             if not target.is_file():
                 curl(address, target, limit=400 * 1024**2, seconds=1800)
                 if target.is_file() and target.read_bytes()[:4] != b"%PDF":
                     target.unlink()
             if target.is_file():
-                result.has_figures = True
-                result.paper.append(f"    - `{name}`: the journal's PDF, from {address}")
+                # A copy that is not the publisher's may be a page or two (an abstract, a
+                # cover sheet): it is taken for the article only if it has the size of one.
+                whole = address in own or target.stat().st_size >= THIN_PDF
+                result.has_figures = result.has_figures or whole
+                if address in own:
+                    result.paper.append(f"    - `{name}`: the journal's PDF, from {address}")
+                else:
+                    result.paper.append(
+                        f"    - `{name}`: a PDF from {address}, a copy Europe PMC's record lists "
+                        "as free. It may be the accepted manuscript or a preprint and not the "
+                        "journal's pages."
+                    )
                 if not result.has_text:
-                    markdown = target.with_suffix(".md")
-                    if not markdown.is_file():
-                        done = subprocess.run(
-                            [sys.executable, "-m", "drosophila_review", "pdf", str(target)],
-                            capture_output=True, text=True, check=False, timeout=5400,
-                        )  # fmt: skip
-                        target.with_suffix(".report.txt").write_text(done.stdout[-4000:])
-                    if markdown.is_file():
-                        result.has_text = True
-                        result.paper.append(
-                            f"    - `{markdown.name}`: the transcription, made from the PDF with "
-                            "`uv run transcribe pdf`. **Not compared with the pages**: a PDF's text "
-                            "can give signs, tables and formulas wrongly."
-                        )
-                        result.statement, found_links = markdown_links(markdown.read_text())
-                        links += found_links
-                break
+                    found_links = read_pdf(target, result)
+                    if found_links is None:
+                        continue
+                    links += found_links
+                if whole:
+                    break
+        # What a person has put in the folder: a PDF of the article in `paper/`, the
+        # supplementary files in `data/`.
+        named = {line.split("`")[1] for line in result.paper if line.count("`") >= 2}
+        for target in sorted(paper.glob("*.pdf")) if paper.is_dir() else []:
+            if target.name in named:
+                continue
+            result.has_figures = True
+            result.paper.append(f"    - `{target.name}`: a PDF a person put there.")
+            if not result.has_text:
+                links += read_pdf(target, result) or []
+        data = folder / "data"
+        placed = sorted(f.name for f in data.iterdir() if f.is_file()) if data.is_dir() else []
+        if placed:
+            result.supplementary.append(
+                f"- In data/, put there by a person: {', '.join(f'`{name}`' for name in placed[:40])}."
+            )
+            if len(placed) >= len(xml_names):
+                result.wanted = [w for w in result.wanted if "supplementary files" not in w]
         if not result.has_text:
             result.wanted.append(
-                f"the article itself (https://doi.org/{entry.doi}): it is not in Europe PMC's open "
+                f"the article itself ({home}): it is not in Europe PMC's open "
                 "set and its publisher does not serve a plain fetch"
             )
         elif not result.has_figures:
-            result.wanted.append(
-                f"the article's PDF, for its figures (https://doi.org/{entry.doi}): the text is in"
-            )
+            result.wanted.append(f"the article's PDF, for its figures ({home}): the text is in")
     elif entry.link:
         links.insert(0, entry.link)
     handled = 0
     seen: set[str] = set()
+
+    def bare(link: str) -> str:
+        return re.sub(r"^https?://(?:www\.|dx\.)?(?:doi\.org/)?", "", link.lower()).rstrip("/")
+
+    every = {bare(link) for link in links}
     for link in list(dict.fromkeys(links)):
-        key = re.sub(r"^https?://(?:www\.|dx\.)?(?:doi\.org/)?", "", link.lower()).rstrip("/")
-        if key in seen or key == entry.doi.lower():
+        key = bare(link)
+        if key in seen or (is_article and key == entry.doi.lower()):
             continue
         seen.add(key)
         said, person = fetch_link(link, folder, budget)
+        if "did not answer" in said and any(
+            other != key and key.startswith(other) and len(key) - len(other) <= 2 for other in every
+        ):
+            continue  # the same address with a footnote's number run into it
         if said:
             handled += 1
             result.links.append(f"- {link}: {said}")
@@ -658,6 +937,20 @@ def note(result: Result, today: str) -> str:
     return "\n".join(lines)
 
 
+def written(existing: str, report: str) -> str:
+    """The text of a source's note after a fetch. A note the program wrote is written again;
+    a note a reader wrote is kept, with the program's report as its last section."""
+    if (
+        not existing.strip()
+        or existing.startswith("## Sources\n\nFetched: ")
+        and ("by `uv run intake`, unattended" in existing[:200])
+    ):
+        return report
+    kept = existing.split("\n## Unattended fetch\n", maxsplit=1)[0].rstrip("\n")
+    body = report.removeprefix("## Sources\n\n")
+    return f"{kept}\n\n## Unattended fetch\n\n{body}"
+
+
 def update_index(index: str, entry: Entry, wanted: list[str], today: str) -> str:
     """The index with this source's box ticked, or with what is still wanted under it."""
     lines = index.split("\n")
@@ -681,6 +974,48 @@ def update_index(index: str, entry: Entry, wanted: list[str], today: str) -> str
     return "\n".join([*lines[:start], *block, *lines[end:]])
 
 
+def wanted_list(index: str) -> str:
+    """What is still wanted of the unticked sources, as the index has it: the articles by the
+    site that has them, and then the rest. The A's first in each."""
+    sites: dict[str, list[str]] = {}
+    rest: list[str] = []
+    grades = {entry.name: entry for entry in entries(index)}
+    for block in re.split(r"\n(?=#### \[.\] )", index)[1:]:
+        head = re.match(r"#### \[ \] (.+)", block)
+        still = re.search(r"^- \*\*Still wanted[^*]*\*\* (.*)$", block, re.MULTILINE)
+        if head is None or still is None or head.group(1).strip() not in grades:
+            continue
+        entry = grades[head.group(1).strip()]
+        line = f"- {entry.grade} · {entry.name} · `{entry.folder}`"
+        for want in still.group(1).rstrip(".").split("; "):
+            article = re.match(r"the article(?: itself|'s PDF, for its figures) \((\S+?)\)", want)
+            if article:
+                whole = "the article" if "itself" in want else "the PDF only (the text is in)"
+                site = DOI_SITES.get(entry.doi.split("/")[0], urlparse(article.group(1)).netloc)
+                sites.setdefault(site, []).append(f"{line} · {whole} · {article.group(1)}")
+            else:
+                rest.append(f"{line} · {want}")
+    out: list[str] = []
+    for site, lines in sorted(sites.items(), key=lambda item: -len(item[1])):
+        out += [f"## {site} ({len(lines)})", "", *sorted(lines), ""]
+    out += [f"## Supplementary files, data and code ({len(rest)})", "", *sorted(rest), ""]
+    return "\n".join(out)
+
+
+def with_notes(index: str, root: Path) -> str:
+    """The index with each source's note linked beside its folder, where the folder has one."""
+
+    def linked(match: re.Match[str]) -> str:
+        notes = sorted((root / match.group(1).strip("/")).glob("*.md"))
+        if len(notes) != 1:
+            return match.group(0)
+        return f"- **Folder:** `{match.group(1)}` · [[{notes[0].stem}]]"
+
+    return re.sub(
+        r"^- \*\*Folder:\*\* `([^`]+)`(?: · \[\[[^\]]*\]\])?$", linked, index, flags=re.MULTILINE
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="intake", description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--index", type=Path, default=Path("vault/source/index.md"))
@@ -688,11 +1023,17 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", default=[], help="folders to fetch, and no others")
     parser.add_argument("--limit", type=int, default=0, help="stop after this many sources")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument(
+        "--list", action="store_true", help="fetch nothing: print what is still wanted, by site"
+    )
     parser.add_argument("--each-gb", type=int, default=10, help="the most one deposit may be")
     parser.add_argument("--total-gb", type=int, default=200, help="the most data in one run")
     args = parser.parse_args()
 
     root = args.index.parent
+    if args.list:
+        print(wanted_list(args.index.read_text(encoding="utf-8")))
+        return
     today = datetime.date.today().isoformat()
     budget = Budget(args.total_gb * GB, args.each_gb * GB)
     lock = threading.Lock()
@@ -717,7 +1058,9 @@ def main() -> None:
             )
         folder = root / entry.folder
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / f"{note_name(entry.name)}.md").write_text(note(result, today), encoding="utf-8")
+        path = folder / f"{note_name(entry.name)}.md"
+        existing = path.read_text(encoding="utf-8") if path.is_file() else ""
+        path.write_text(written(existing, note(result, today)), encoding="utf-8")
         with lock:
             text = args.index.read_text(encoding="utf-8")
             args.index.write_text(update_index(text, entry, result.wanted, today), encoding="utf-8")
@@ -726,6 +1069,8 @@ def main() -> None:
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(one, todo))
+    index = args.index.read_text(encoding="utf-8")
+    args.index.write_text(with_notes(index, root), encoding="utf-8")
     print(f"left of the limit: {budget.left / GB:.1f} GB", flush=True)
 
 
