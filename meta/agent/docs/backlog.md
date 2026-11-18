@@ -1,6 +1,6 @@
 # Backlog
 
-Features worth doing that nobody has started. Newest at the bottom. Work whose answer is not known yet is not here: it is an open question, a ticket in `meta/agent/questions/`.
+Features worth doing that nobody has started. Newest at the bottom. Work whose answer is not known yet is not here: it is an open question, a ticket in `vault/question/`.
 
 ## Resume interrupted downloads
 
@@ -130,7 +130,7 @@ The channel `taste_leg` has one `pheromone` element per leg. The cells are of se
 
 ## Resolving the open questions: a literature campaign first
 
-Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
+Decided with the user on 2026-11-14. The tickets in `vault/question/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
 
 1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. Among them, asked for by the user on 2026-11-15: the measured delays from sense to muscle, path by path, which are what should stand where the tick stands (Q030). It produces a list with what each is wanted for. It does not download them.
 2. **The user downloads them** into `meta/research/`.
@@ -140,12 +140,12 @@ Decided with the user on 2026-11-14. The tickets in `meta/agent/questions/` are 
 
 **Begun 2026-11-16**, at the user's word, ahead of step 3 of plan phase 8 (which needs Q028, itself a literature question). Changes to the steps above, from the user:
 
-- The list of step 1 is `meta/research/review/index.md`. The agent fills it, by topic, with a link for each source and what it is wanted for.
+- The list of step 1 is `vault/source/index.md`. The agent fills it, by topic, with a link for each source and what it is wanted for.
 - It is to hold datasets and code as well as articles: repositories, Zenodo records and the like. The user fetches whatever is asked for ("the more the better").
 - The user puts each source in a folder of its own under `meta/research/`: a dataset as it is, an article as a PDF and its transcription to Markdown by docling.
 - The measure of the review, in the user's words: a fly "as virtually indistinguishable from a real fly (to the extent modern tech and research allows) such that real connectomics research could be conducted with the tool, and interpretability inferences drawn from the simulated fly carry over to the real thing."
 
-**Step 1 done on 2026-11-16.** 600 sources are in `meta/research/review/index.md`, every DOI checked; the searches' notes are in `literature-sources/` (its `README.md` says how they were made) and, for the topic of whole-brain models, in `meta/research/review/whole-brain.md`, which the user had a separate session write after the search here was stopped by the model's safety filter. Still to do:
+**Step 1 done on 2026-11-16.** 600 sources are in `vault/source/index.md`, every DOI checked; the searches' notes are in `literature-sources/` (its `README.md` says how they were made) and, for the topic of whole-brain models, in `vault/source/whole-brain.md`, which the user had a separate session write after the search here was stopped by the model's safety filter. Still to do:
 
 - **Datasets** that go with articles of sections 5 and 6 were not all looked for (the index's last section lists them).
 - Each search left out sources it had found and read the abstract of, to keep its list short: about 250 in all, named at the end of each file of notes. A second pass can take them.

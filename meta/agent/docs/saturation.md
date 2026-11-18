@@ -1,6 +1,6 @@
 # Runaway activity on MaleCNS
 
-On the MaleCNS connectome the published model (Shiu et al. 2024) has two states: silent, and firing everywhere without end. Any input tested moves it from the first to the second, and it stays there after the input is removed. This page says what was measured, what is known about the cause, and what is still a hypothesis. It is the context for open question Q014 (`meta/agent/questions/`). Written 2026-11-14 from the measurements of 2026-11-13.
+On the MaleCNS connectome the published model (Shiu et al. 2024) has two states: silent, and firing everywhere without end. Any input tested moves it from the first to the second, and it stays there after the input is removed. This page says what was measured, what is known about the cause, and what is still a hypothesis. It is the context for open question Q014 (`vault/question/`). Written 2026-11-14 from the measurements of 2026-11-13.
 
 The measurements are in `fidelity.md`, sections 5 to 8 and 11, and each can be re-run with `uv run validate <experiment>`. The experiment's name is given in brackets. Articles are cited as (Author Year) and listed in full in `references.md`; the statements about the fly were checked there on 2026-11-14, abstracts only.
 

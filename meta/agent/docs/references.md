@@ -86,7 +86,7 @@ The literature harness takes several neuron-to-behaviour assignments from the Ma
 
 ## Sources listed for the literature review and not yet read
 
-On 2026-11-16 searches listed 600 sources for the review. Their full citations, each with its link, are in `meta/research/review/index.md`, and the searches' notes on each are in `literature-sources/` and `meta/research/review/whole-brain.md`. Every DOI there was checked at Crossref or DataCite. None of these has been read by the project beyond what a search agent read of an abstract or a page, and they are not cited for any claim in the docs. Where a ticket's line of 2026-11-16 names a source by author and year that is not on this page, it refers to that list, and what the line says of it is a lead from its abstract.
+On 2026-11-16 searches listed 600 sources for the review. Their full citations, each with its link, are in `vault/source/index.md`, and the searches' notes on each are in `literature-sources/` and `vault/source/whole-brain.md`. Every DOI there was checked at Crossref or DataCite. None of these has been read by the project beyond what a search agent read of an abstract or a page, and they are not cited for any claim in the docs. Where a ticket's line of 2026-11-16 names a source by author and year that is not on this page, it refers to that list, and what the line says of it is a lead from its abstract.
 
 A source moves from that list to this page when it has been read and a doc cites it.
 

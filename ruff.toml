@@ -25,7 +25,7 @@ exclude = [
     "node_modules",
     "site-packages",
     "venv",
-    "meta/research/review",
+    "vault/source",
 ]
 
 line-length = 100

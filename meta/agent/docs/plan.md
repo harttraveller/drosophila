@@ -509,7 +509,7 @@ Decided with the user on 2026-11-14, after stage 2:
 - **The eye has two paths.** Features measured by the body go to the cells that carry them, and light goes to single photoreceptors. The second is expected to work poorly at first and must not be foreclosed.
 - **Python bindings for the body and the world come later.** The functionality is in Rust; Python binds it, adds a command line, and is where scientific computing libraries are used.
 
-The scenarios run on the `settled` preset with the walking drive, which each scenario states as a condition of the experiment. Under the published model the fly cannot walk and the brain runs away (`fidelity.md`, section 16), so nothing in a world could be shown with it. A better typing and model is later research (`meta/agent/questions/`, and phases 10 and 11). Two flaws of the harness were fixed before starting, because they would have shown as behaviour in the world: the turn command's rebound after a long turn, and the halting entry reading a neuron that does not stop walking.
+The scenarios run on the `settled` preset with the walking drive, which each scenario states as a condition of the experiment. Under the published model the fly cannot walk and the brain runs away (`fidelity.md`, section 16), so nothing in a world could be shown with it. A better typing and model is later research (`vault/question/`, and phases 10 and 11). Two flaws of the harness were fixed before starting, because they would have shown as behaviour in the world: the turn command's rebound after a long turn, and the halting entry reading a neuron that does not stop walking.
 
 First, one path (rule 17). Before the body: `Fly`, its built-in senses and actions, warm-up, checkpoints, and recording and replay move into `drosophila-core` on top of the rig, and the Python `Fly` becomes bindings to that. Encoders and decoders written as Python functions stay possible for robots, as callbacks the Rust tick calls. The prototype's 40 checks must pass on the result.
 
@@ -820,7 +820,7 @@ Work:
    - activation of single descending types against their published behaviours, from the MaleCNS authors' function table (backwards walking, antennal grooming, landing, song);
    - leg contact stops flight, through inhibitory ascending neurons (Kuo et al. 2026, a preprint), where the model currently does the opposite (`findings.md`, entry 13).
 
-   Full citations for every article used are kept in `references.md`, with how far each was checked. Open questions that would become entries are tickets in `meta/agent/questions/`.
+   Full citations for every article used are kept in `references.md`, with how far each was checked. Open questions that would become entries are tickets in `vault/question/`.
 
 Each discrepancy the library finds goes into `findings.md` with a test that could separate its four possible causes: the typing, the model, the way the harness encodes the stimulus, and the reconstruction of this one animal.
 

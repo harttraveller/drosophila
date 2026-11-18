@@ -2,7 +2,7 @@
 
 Every place where the simulated fly is known not to be the fly, in one list. Started 2026-11-15 at the user's request, from the project's documents and the work so far.
 
-This page is an index, not the evidence. Each entry says what the limit is, what it does to results, where the detail is, and what would lift it. Measurements stay in `fidelity.md`, observations in `findings.md`, departures from the published model in `deviations.md`, open questions in `meta/agent/questions/` (referred to by number), work that is only work in `backlog.md`. Articles are cited as (Author Year) and listed in `references.md`. "From memory" marks a statement about the fly that has not been checked at a source.
+This page is an index, not the evidence. Each entry says what the limit is, what it does to results, where the detail is, and what would lift it. Measurements stay in `fidelity.md`, observations in `findings.md`, departures from the published model in `deviations.md`, open questions in `vault/question/` (referred to by number), work that is only work in `backlog.md`. Articles are cited as (Author Year) and listed in `references.md`. "From memory" marks a statement about the fly that has not been checked at a source.
 
 **Keeping it.** Add an entry when a limit is found or built in; an entry has a letter and a number so that other pages can point at it (A3, G2), and numbers are not reused. When a limit is lifted, do not delete the entry: mark it **lifted**, with the date and what lifted it.
 

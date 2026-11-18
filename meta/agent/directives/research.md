@@ -22,11 +22,11 @@ A statement about the fly, or about what the model does, that someone could act 
 | A place where the project departs from the published model, with why and the expected effect on fidelity | `meta/agent/docs/deviations.md` |
 | A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | `meta/agent/docs/limitations.md` |
 | Something that should be changed and is not being changed now, where the answer is known | `meta/agent/docs/backlog.md` |
-| Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `meta/agent/questions/` |
+| Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `vault/question/` |
 
 ## Open questions
 
-`meta/agent/questions/README.md` has the rules and the layout. The ones that matter most:
+`vault/question/README.md` has the rules and the layout. The ones that matter most:
 
 - A question lives in its ticket and nowhere else. Other documents refer to it by number and do not restate it. Do not leave a "to test" or "not checked" line in a doc: open a ticket and write its number there.
 - Before starting research, look for a ticket on the subject. Work from it, and add a dated line under "Tried" for what you did, including what found nothing.

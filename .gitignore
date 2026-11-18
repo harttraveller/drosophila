@@ -1,9 +1,13 @@
 .local
 
-# literature review assets
-meta/research/review/*/data/
-meta/research/review/*/repo/
-meta/research/review/*/paper/
+# the vault: what was fetched for each source (papers, data, cloned repositories) is not committed
+vault/source/*/data/
+vault/source/*/repo/
+vault/source/*/paper/
+
+# Obsidian: the state of one person's window
+vault/.obsidian/workspace*.json
+vault/.trash/
 
 # uv
 .python-version

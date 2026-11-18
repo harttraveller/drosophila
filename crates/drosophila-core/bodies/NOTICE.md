@@ -19,4 +19,4 @@ What was changed: the meshes are thinned from 272,550 triangles to 45,005 (the c
 
 That file is written by `uv run body-figure` (`tools/bodyref/drosophila_bodyref/figure.py`), which says the same. It is not to be edited by hand.
 
-The article has not been read for this project beyond its abstract; what is cited is the model file. What animal the model was made from, and how far it is from the male the connectome is of, is an open question (`meta/agent/questions/`, Q029).
+The article has not been read for this project beyond its abstract; what is cited is the model file. What animal the model was made from, and how far it is from the male the connectome is of, is an open question (`vault/question/`, Q029).
