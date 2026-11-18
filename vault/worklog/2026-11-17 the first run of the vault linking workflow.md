@@ -44,4 +44,4 @@ One helper on the smallest model judged 348 doubtful mentions in about two and a
 
 ## One more fault, found when this note was linked
 
-A line that already held a link to a limitation counted as "speaking of limitations", so the next bare letter and number in it looked beyond doubt: in this note, the lamina's L1. The tool now looks for the word in the line's own words and not inside its links. The links already written were gone over for the same fault: one place had been decided that way, B6 beside "gap junctions that the connectome does not contain", and it is right.
+A line that already held a link to a limitation counted as "speaking of limitations", so the next bare letter and number in it looked beyond doubt: in this note, the lamina's L1. The tool now looks for the word in the line's own words and not inside its links. The links already written were gone over for the same fault: one place had been decided that way, [[limitations#^B6|B6]] beside "gap junctions that the connectome does not contain", and it is right.

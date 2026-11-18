@@ -294,8 +294,9 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
 
         # A letter and a number is a limitation where it is called one ("limitations H2 and
         # H7"), in a list of what a source is for or bears on, and inside `limitations` itself.
-        # Elsewhere a line that speaks of limitations makes it one, but for H: tickets and
-        # `saturation` number their hypotheses H1, H2. The rest is left to a reader.
+        # Elsewhere a line that speaks of limitations makes it one, but for three letters that
+        # are other things as often: H1 is a ticket's hypothesis, L1 a cell of the lamina or a
+        # leg, M2 a computer. The rest is left to a reader.
         named = [m.span(1) for m in _NAMED_MARKS.finditer(line)]
         listed = bool(re.match(r"\s*- For:", line)) or "Bears on:" in line
         listed = listed or note.name == "limitations"
@@ -303,7 +304,7 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
         for mark in _MARK.finditer(line):
             if mark.group(1) in targets.marks and free(*mark.span()):
                 called = any(a <= mark.start() < b for a, b in named)
-                sure = called or listed or (spoken and not mark.group(1).startswith("H"))
+                sure = called or listed or (spoken and mark.group(1)[0] not in "HLM")
                 add(*mark.span(), "limitations", f"^{mark.group(1)}", mark.group(1), "mark", sure)
 
         lowered = line.casefold()
