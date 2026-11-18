@@ -26,7 +26,7 @@ Every note has a name that no other note has, so `[[Mendes 2013]]` and `[[stance
 
 - **A note's file name is its title**, written as it would be written in a sentence, with spaces: `stance duration`, `Mendes 2013`, `Q021 body constants`. A link to it then reads as prose. Folders keep lower case with dashes.
 - **A note has no heading of the first level.** Obsidian shows the file's name as the title; the note starts with its text, and its sections are `##` and below.
-- A subject is in lower case unless it is a proper name. A source is named as it is cited, author and year, with the author's own spelling (`Stürner 2025`); its folder keeps the plain key (`sturner-2025`). A question and a decision begin with their number (`Q021`, `D001`). A cell type is named exactly as the connectome names it.
+- A subject is in lower case unless it is a proper name. A source is named as it is cited, author and year, in plain letters that any keyboard types (`Sturner 2025`), with the author's own spelling as an alias (`Stürner 2025`); its folder keeps the plain key (`sturner-2025`). A question and a decision begin with their number (`Q021`, `D001`). A cell type is named exactly as the connectome names it.
 - **A note named in front matter is written as a link in quotes**, one to a line. Obsidian does not link a bare name there:
 
 ```yaml

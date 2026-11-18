@@ -1,3 +1,7 @@
+---
+aliases:
+  - Özdil 2025
+---
 ## Sources
 
 Fetched: 2026-11-17
