@@ -39,3 +39,11 @@ Fetched: 2026-11-17
         - Directory: data/results_umap_and_clustering/flow/0000/umap_and_clustering/ (65 `.pickle` files, one per cell type)
 - Inside the zips the top folder is `results/`; here it is named after the zip.
 - The checkpoints and the `.pickle` files are not to be opened with `torch.load` or `pickle.load` as they are: both run code from the file. Read them with a loader that does not (`weights_only`), or a plain parser.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/2023-03-04080C-Supplementary Data/Lappalainen_et_al_SI_Data guide.docx` → `Lappalainen_et_al_SI_Data guide.md` beside it: 2,628 characters.
+- `data/supplementary/2023-03-04080C-Supplementary Data/Lappalainen_et_al_all_cell_type_neural_activity_predictions.pdf` → `Lappalainen_et_al_all_cell_type_neural_activity_predictions.md` beside it: 631,396 characters from 478 pages; pages with almost no text: 478.
+- `data/supplementary/41586_2024_7939_MOESM1_ESM.pdf` → `41586_2024_7939_MOESM1_ESM.md` beside it: 28,897 characters from 17 pages; 6 places to settle against the page.

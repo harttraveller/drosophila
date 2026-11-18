@@ -58,3 +58,10 @@ Fetched 2026-11-17. For every fly the bytes of stored chunks written equal the c
 ### Tables, compared later (2026-11-17)
 
 - The key resources table of the article matches the page (compared cell by cell by a helper agent). "DF/F" in the Methods was a misread ΔF/F and is corrected; the formula it stands in is printed flat on the page ("(1-e-t/4)*(-e-t/8)") and is left so.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/document-s1.pdf` → `document-s1.md` beside it: 12,636 characters.
+- `data/document-s2.pdf` → `document-s2.md` beside it: 125,632 characters from 34 pages; pages with almost no text: 30, 32; 23 places to settle against the page.

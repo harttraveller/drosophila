@@ -23,3 +23,10 @@ Fetched: 2026-11-17
 - Link: https://doi.org/10.17632/7g984jm2zc.1 ("Data for Namiki et al., A population of descending neurons that regulate the flight motor of Drosophila"; CC BY 4.0). By the article, all its data and its analysis code.
 - Fetched by the user in a browser, 2026-11-17 (the site's public record lists no files to a plain fetch).
 - Directory: data/mendeley-7g984jm2zc/ (163 MB, 11 files in three folders named for Figures 1, 3 and 4): four `.hdf5` datasets, four Python scripts of the analysis, and the same `README` (`.docx`) three times. None was opened or run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/document-s1.pdf` → `document-s1.md` beside it: 9,172 characters.
+- `data/document-s2.pdf` → `document-s2.md` beside it: 89,322 characters from 21 pages; 34 places to settle against the page.

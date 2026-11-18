@@ -37,3 +37,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://doi.org/10.5061/dryad.h44j0zpp8: not fetched: Dryad hands files out to a browser only
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-82587-mdarchecklist1.pdf` → `elife-82587-mdarchecklist1.md` beside it: 19,008 characters from 5 pages.

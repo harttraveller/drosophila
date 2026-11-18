@@ -19,3 +19,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 21 files, 9.5 MB. 8 are images (the article's figures among them).
 - The other files: `mmc1.pdf`, `mmc10.mp3`, `mmc11.mp3`, `mmc12.mp3`, `mmc13.zip`, `mmc2.mp3`, `mmc3.mp3`, `mmc4.mp3`, `mmc5.mp3`, `mmc6.mp3`, `mmc7.mp3`, `mmc8.mp3`, `mmc9.mp3`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 23,099 characters from 11 pages; 30 places to settle against the page.

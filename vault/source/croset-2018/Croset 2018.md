@@ -27,3 +27,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - The article's own statement, as the file has it: "Data availabilitySequencing data have been deposited in SRA under accession code SRP128516. Digital Expression Matrix is provided as supplementary file.The following dataset was generated:Croset VTreiber CDWaddell S2018Data from: Cellular diversity in the Drosophila midbrain revealed by single-cell transcriptomicshttps://www.ncbi.nlm.nih.gov/sra/SRP128516Publicly available at the NCBI Sequence Read Archive (accession no: SRP128516)"
 - https://www.ncbi.nlm.nih.gov/sra/SRP128516: named in the statement; not fetched.
 - https://www.ncbi.nlm.nih.gov/sra/SRP128516Publicly: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-34550-transrepform.docx` → `elife-34550-transrepform.md` beside it: 5,101 characters.

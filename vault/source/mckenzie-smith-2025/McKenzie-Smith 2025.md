@@ -41,3 +41,18 @@ Fetched: 2026-11-17
     - `tracks` (x and y of 14 body points a frame; 2.0 GB) and `node_names`;
     - attributes: frame rate, start time, lights on and off, arena centre, video quadrant.
 - **The time budget the index wants needs only the labels**, under 2 MB a fly; the body-point tracks are nearly all of each file. The tracks are kept as they come; they are not needed for the time budget.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/pcbi.1012753.s001.pdf` → `pcbi.1012753.s001.md` beside it: 1,540 characters from 1 pages.
+- `data/pcbi.1012753.s002.pdf` → `pcbi.1012753.s002.md` beside it: 820 characters from 1 pages; 2 places to settle against the page.
+- `data/pcbi.1012753.s003.pdf` → `pcbi.1012753.s003.md` beside it: 396 characters from 1 pages.
+- `data/pcbi.1012753.s004.pdf` → `pcbi.1012753.s004.md` beside it: 589 characters from 1 pages.
+- `data/pcbi.1012753.s005.pdf` → `pcbi.1012753.s005.md` beside it: 292 characters from 1 pages.
+- `data/pcbi.1012753.s006.pdf` → `pcbi.1012753.s006.md` beside it: 655 characters from 1 pages.
+- `data/pcbi.1012753.s007.pdf` → `pcbi.1012753.s007.md` beside it: 238 characters from 1 pages.
+- `data/pcbi.1012753.s008.pdf` → `pcbi.1012753.s008.md` beside it: 421 characters from 1 pages.
+- `data/pcbi.1012753.s009.pdf` → `pcbi.1012753.s009.md` beside it: 369 characters from 1 pages.
+- `data/pcbi.1012753.s010.pdf` → `pcbi.1012753.s010.md` beside it: 609 characters from 1 pages.

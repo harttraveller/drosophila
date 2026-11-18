@@ -57,3 +57,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/flyconnectome/hemibrain_olf_data: cloned into `repo/hemibrain_olf_data/` at 3a952a1b9526795a458e175809023cdd2f8fcaaa (2022-12-21), 31 MB, licence file `LICENSE`. Not run.
 - https://archive.softwareheritage.org/swh:1:rev:dcad3064b258bb807222c31d739c1c917ed309f6: named in the statement; not fetched.
 - https://archive.softwareheritage.org/swh:1:rev:73b386e7f6db7a565d2b5eb798c3b06e1d3e0092: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-66018-transrepform1.docx` → `elife-66018-transrepform1.md` beside it: 5,195 characters.

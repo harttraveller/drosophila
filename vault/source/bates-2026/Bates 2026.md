@@ -54,3 +54,11 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - 10.7910/dvn/7wth1n: Dataverse (dataverse.harvard.edu): not fetched: 379 files, 499.2 GB, over the limit of 15 GB for one deposit
 - 10.7910/DVN/8TFGGB: Dataverse (dataverse.harvard.edu): not fetched: 489 files, 251.9 GB, over the limit of 15 GB for one deposit
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2026_10735_MOESM13_ESM.pdf` → `41586_2026_10735_MOESM13_ESM.md` beside it: 205,674 characters from 48 pages; 8 places to settle against the page.
+- `data/supplementary/41586_2026_10735_MOESM1_ESM.pdf` → `41586_2026_10735_MOESM1_ESM.md` beside it: 35,938 characters from 10 pages.
+- `data/supplementary/41586_2026_10735_MOESM2_ESM.pdf` → `41586_2026_10735_MOESM2_ESM.md` beside it: 0 characters.

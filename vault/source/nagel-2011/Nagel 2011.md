@@ -22,3 +22,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/pmc/, from PubMed Central's public data set (the pmc-oa-opendata bucket): 9 files, 5.0 MB: `NIHMS255183-supplement-1.pdf`, `nihms-255183-f0001.jpg`, `nihms-255183-f0002.jpg`, `nihms-255183-f0003.jpg`, `nihms-255183-f0004.jpg`, `nihms-255183-f0005.jpg`, `nihms-255183-f0006.jpg`, `nihms-255183-f0007.jpg`, `nihms-255183-f0008.jpg`.
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 1 files, 0.0 MB. 1 are images (the article's figures among them).
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/pmc/NIHMS255183-supplement-1.pdf` → `NIHMS255183-supplement-1.md` beside it: 18,750 characters from 8 pages; 6 places to settle against the page.

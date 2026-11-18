@@ -25,3 +25,10 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Code availability.Code is available from the corresponding author upon request. Data availabilityThe data that support the findings of this study are available from the corresponding author upon request."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/pmc/NIHMS1531025-supplement-Suppl_1.pdf` → `NIHMS1531025-supplement-Suppl_1.md` beside it: 23,055 characters from 6 pages.
+- `data/pmc/NIHMS1531025-supplement-Suppl_2.doc` → `NIHMS1531025-supplement-Suppl_2.md` beside it: 6,836,957 characters.

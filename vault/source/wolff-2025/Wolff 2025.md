@@ -28,3 +28,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://www.janelia.org/split-gal4: named in the statement; not fetched.
 - https://flylight-raw.janelia.org/: named in the statement; not fetched.
 - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271123: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-104764-mdarchecklist1.docx` → `elife-104764-mdarchecklist1.md` beside it: 26,903 characters.

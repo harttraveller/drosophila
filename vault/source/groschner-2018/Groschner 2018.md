@@ -23,3 +23,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Contact for Reagent and Resource SharingRequests for resources and reagents should be directed to and will be fulfilled by the Lead Contact, Gero Miesenböck (gero.miesenboeck@cncb.ox.ac.uk)."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 24,888 characters from 6 pages.

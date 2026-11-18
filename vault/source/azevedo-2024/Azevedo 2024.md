@@ -48,3 +48,11 @@ Fetched: 2026-11-17
 ### Tables, compared later (2026-11-17)
 
 - The Supplementary Information's tables were compared with the pages, cell by cell, by a helper agent (edits checked: only table rows changed). Supplementary Table 1 matches. In Supplementary Table 2 the text of two cells that span two columns had been written in both. Tables A1 and A4, which continue over pages, had been cut into pieces with a data row as a header, and are whole again (21 and 19 rows). Table A3 had its first row as a header. Table A2, the matrix of driver lines by motor neurons, is three pictures in the transcription and was not transcribed. Two margin line numbers that stood in a heading and at the head of a paragraph were taken off.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7389_MOESM1_ESM.pdf` → `41586_2024_7389_MOESM1_ESM.md` beside it: 90,322 characters.
+- `data/supplementary/41586_2024_7389_MOESM2_ESM.pdf` → `41586_2024_7389_MOESM2_ESM.md` beside it: 0 characters.
+- `data/supplementary/41586_2024_7389_MOESM3_ESM.pdf` → `41586_2024_7389_MOESM3_ESM.md` beside it: 60,577 characters from 26 pages; 1 places to settle against the page.

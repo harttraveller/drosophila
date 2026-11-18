@@ -8,7 +8,7 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 - By Europe PMC's record: Reply to Letter to the Editor: "Critical Appraisal of Caval Valve Implantation Procedure in 7 Cases of Torrential Tricuspid Regurgitation". *Anatolian journal of cardiology*, 2025. Open access: no.
 - Directory: paper/
     - `WangChen_Spotlight_bioRxiv_v1.pdf`: the journal's PDF, from https://www.epfl.ch/labs/ramdya-lab/wp-content/uploads/2026/03/WangChen_Spotlight_bioRxiv_v1.pdf
-    - `WangChen_Spotlight_bioRxiv_v1.md`: the transcription, made from the PDF with `uv run transcribe pdf`. **Not compared with the pages**: a PDF's text can give signs, tables and formulas wrongly.
+    - `WangChen_Spotlight_bioRxiv_v1.md`: the transcription, made from the PDF with `uv run transcribe pdf`. **What was compared with the pages** (`WangChen_Spotlight_bioRxiv_v1.settled.txt`): 2026-11-18, in part. Pages 12 and 14 of 29, by a helper: equations 1 to 6 written in from the page; they agree term for term with the PDF's own text. Not compared: every other page. 14 formulas are still left out, and the powers of ten (one line reads '3 × 10-4' with its exponent run in), the lost signs and the units the checker lists were not looked at.
 
 ### Data and code
 

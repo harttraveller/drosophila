@@ -25,3 +25,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data availabilityAll data generated or analysed during this study are included in the manuscript and supporting files.The following previously published dataset was used: Allen AM, Neville MC, Birtles S, Croset V, Treiber CD, Waddell S, Goodwin SF. 2020. A single-cell transcriptomic atlas of the adult Drosophila ventral nerve cord. NCBI Gene Expression Omnibus. GSE141807 Data Availability StatementAll data generated or analysed during this study are included in the manuscript and supporting files.The following previously published dataset was used: Allen AM, Neville MC, Birtles S, Croset V, Treiber CD, Waddell S, Goodwin SF. 2020. A single-cell transcriptomic atlas of the adult Drosophila ventral nerve cord. NCBI Gene Expression Omnibus. GSE141807"
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-106042-mdarchecklist1.docx` → `elife-106042-mdarchecklist1.md` beside it: 28,695 characters.

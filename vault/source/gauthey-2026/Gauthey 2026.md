@@ -34,3 +34,12 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - 10.5281/zenodo.17613016: Zenodo record 17613016: not fetched: 3 files, 34.5 GB, over the limit of 15 GB for one deposit
 - 10.5281/zenodo.17618684: Zenodo record 17618684: not fetched: 1 files, 45.4 GB, over the limit of 15 GB for one deposit
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2026_72437_MOESM1_ESM.pdf` → `41467_2026_72437_MOESM1_ESM.md` beside it: 184 characters from 1 pages.
+- `data/supplementary/41467_2026_72437_MOESM2_ESM.pdf` → `41467_2026_72437_MOESM2_ESM.md` beside it: 19,282 characters from 15 pages; 9 places to settle against the page.
+- `data/supplementary/41467_2026_72437_MOESM3_ESM.pdf` → `41467_2026_72437_MOESM3_ESM.md` beside it: 8,276 characters from 3 pages.
+- `data/supplementary/41467_2026_72437_MOESM5_ESM.pdf` → `41467_2026_72437_MOESM5_ESM.md` beside it: 98,998 characters from 37 pages; 2 places to settle against the page.

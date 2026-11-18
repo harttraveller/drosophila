@@ -28,3 +28,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/janelia-flyem/ConnectomeHackathon2016/wiki/Accessing%20Optic%20Lobe%20Dataset%20using%20Google%20Cloud: cloned into `repo/ConnectomeHackathon2016/` at 7249748ae198ef85a9252d2347799722c38b1bb7 (2016-03-04), 0 MB, no licence file. Not run.
 - https://github.com/janelia-flyem/ConnectomeHackathon2016/wiki/Accessing%20Optic%20Lobe%20Dataset%20using%20Google%20Cloud.The: cloned into `repo/ConnectomeHackathon2016/` at 7249748ae198ef85a9252d2347799722c38b1bb7 (2016-03-04), 0 MB, no licence file. Not run.
 - https://emdata.janelia.org/: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-62953-transrepform.docx` → `elife-62953-transrepform.md` beside it: 4,929 characters.

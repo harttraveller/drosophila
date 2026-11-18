@@ -24,3 +24,9 @@ Fetched: 2026-11-17
 - Directory: data/
     - `document-s1.pdf`: Figures S1 to S5 with their legends (6 pages), with a transcription beside it (`document-s1.md`). It is the corrected file the erratum speaks of: its Figure S1 legend gives 50 µM, 5 µM and 50 µM. This PDF's text has its symbols right. Three dashes were put back by the tool and two more by hand from the PDF's text ("eLN-to-iLN", "broadly-expressed"); one exponent written on the line was corrected from the page (all odors at 10^-2 dilutions).
 - The article names nothing else: it cites Figures S1 to S5 and has no statement of data or code.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/document-s1.pdf` → `document-s1.md` beside it: 9,463 characters.

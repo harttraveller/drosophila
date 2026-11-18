@@ -34,3 +34,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - https://www.janelia.org/project-team/flyem/hemibrain: to be looked at by hand
 - https://doi.org/10.25378/janelia.11676099.v2: figshare record 11676099: the record lists no file
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-57443-transrepform.docx` → `elife-57443-transrepform.md` beside it: 5,636 characters.

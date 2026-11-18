@@ -20,3 +20,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 15 files, 5.4 MB. 14 are images (the article's figures among them).
 - The other files: `media-1.pdf`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/media-1.pdf` → `media-1.md` beside it: 2,311 characters from 19 pages; pages with almost no text: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, .

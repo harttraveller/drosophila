@@ -25,3 +25,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data availabilityAll data generated or analysed during this study are included in the manuscript and supporting files. Data Availability StatementAll data generated or analysed during this study are included in the manuscript and supporting files."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-54978-transrepform.docx` → `elife-54978-transrepform.md` beside it: 5,526 characters.

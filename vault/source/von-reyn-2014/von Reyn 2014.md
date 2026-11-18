@@ -21,3 +21,10 @@ Fetched: 2026-11-17
     - `41593_2014_BFnn3741_MOESM53_ESM.pdf`: Supplementary Information (9 pages), with a transcription beside it (`uv run transcribe pdf`; four dashes restored; every number in it is in the PDF's text; nothing listed to settle).
     - `41593_2014_BFnn3741_MOESM54_ESM.pdf`: the reporting checklist (12 pages). Not transcribed.
 - Not fetched: eight supplementary videos (`MOESM55` to `MOESM62`).
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41593_2014_BFnn3741_MOESM53_ESM.pdf` → `41593_2014_BFnn3741_MOESM53_ESM.md` beside it: 5,787 characters.
+- `data/supplementary/41593_2014_BFnn3741_MOESM54_ESM.pdf` → `41593_2014_BFnn3741_MOESM54_ESM.md` beside it: 37,341 characters from 12 pages.

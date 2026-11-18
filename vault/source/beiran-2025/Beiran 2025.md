@@ -24,3 +24,9 @@ Fetched: 2026-11-17
     - `data/Code_NN/`: the same archive unpacked by the user (128 files; names and sizes equal to the archive's). Python scripts by figure, with `.npz`, `.pt`, `.mat` and `.h5` data.
 - GitHub: https://github.com/emebeiran/connconstr, commit f5f397b88f8dd5c2a5c13558ce6039194a284586 (2025-07-30): repo/connconstr/ (996 kB), cloned by the user. No licence file.
 - None of the code was run. `.pt` and `.npz` files are not to be opened with a loader that runs code from the file.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41593_2025_2080_MOESM1_ESM.pdf` → `41593_2025_2080_MOESM1_ESM.md` beside it: 11,085 characters.

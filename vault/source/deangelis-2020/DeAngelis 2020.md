@@ -35,3 +35,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - https://doi.org/10.5061/dryad.nzs7h44nk: not fetched: Dryad hands files out to a browser only
 - https://doi.org/10.5061/dryad.3p9h20r: not fetched: Dryad hands files out to a browser only
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-54183-transrepform.docx` → `elife-54183-transrepform.md` beside it: 5,607 characters.

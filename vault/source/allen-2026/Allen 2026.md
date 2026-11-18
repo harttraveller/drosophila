@@ -33,3 +33,11 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - supplementary files the article lists that are in neither Europe PMC's archive nor PubMed Central's data set: GSE296540
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 26,094 characters from 36 pages.
+- `data/supplementary/mmc8.pdf` → `mmc8.md` beside it: 30,775 characters from 10 pages.
+- `data/supplementary/mmc9.pdf` → `mmc9.md` beside it: 174,756 characters from 64 pages; 16 places to settle against the page.

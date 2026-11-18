@@ -20,3 +20,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 20 files, 3.6 MB. 17 are images (the article's figures among them).
 - The other files: `41598_2020_74742_MOESM1_ESM.pdf`, `41598_2020_74742_MOESM2_ESM.xlsx`, `41598_2020_74742_MOESM3_ESM.xlsx`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41598_2020_74742_MOESM1_ESM.pdf` → `41598_2020_74742_MOESM1_ESM.md` beside it: 12,160 characters from 12 pages.

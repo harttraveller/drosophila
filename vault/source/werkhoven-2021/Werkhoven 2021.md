@@ -33,3 +33,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://lab.debivort.org/structure-of-behavioral-variability: to be looked at by hand
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-64988-transrepform1.pdf` → `elife-64988-transrepform1.md` beside it: 4,705 characters from 2 pages.

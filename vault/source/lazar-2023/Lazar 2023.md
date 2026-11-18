@@ -35,3 +35,14 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data AvailabilityAll data and code are open access and are available in a public repository.(https://github.com/TK-21st/AntennalLobeLLY22). Data Availability StatementAll data and code are open access and are available in a public repository.(https://github.com/TK-21st/AntennalLobeLLY22)."
 - https://github.com/TK-21st/AntennalLobeLLY22: cloned into `repo/AntennalLobeLLY22/` at e6b795471a32bba8c70c670d6244d0edacc3b98c (2022-02-28), 59 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pcbi.1011043.s001.pdf` → `pcbi.1011043.s001.md` beside it: 26,394 characters from 7 pages.
+- `data/supplementary/pcbi.1011043.s002.pdf` → `pcbi.1011043.s002.md` beside it: 9,174 characters from 4 pages.
+- `data/supplementary/pcbi.1011043.s003.docx` → `pcbi.1011043.s003.md` beside it: 10,882 characters.
+- `data/supplementary/pcbi.1011043.s004.pdf` → `pcbi.1011043.s004.md` beside it: 43,279 characters from 15 pages.
+- `data/supplementary/pcbi.1011043.s005.pdf` → `pcbi.1011043.s005.md` beside it: 1,685 characters from 1 pages.
+- `data/supplementary/pcbi.1011043.s006.pdf` → `pcbi.1011043.s006.md` beside it: 16,316 characters from 6 pages.

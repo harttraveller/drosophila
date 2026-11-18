@@ -28,3 +28,12 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/NeLy-EPFL/antennal-grooming: cloned into `repo/antennal-grooming/` at 65787ac7fa35aa5520addb6d3e4ac27887bbaf60 (2026-05-04), 72 MB, licence file `LICENSE`. Not run.
 - 10.7910/DVN/N8ITTG: Dataverse (dataverse.harvard.edu): fetched into `data/dataverse-n8ittg/`: 74 files, 5,243 MB, sizes as recorded
 - https://dataverse.harvard.edu/dataverse/ozdil_2024_antennal_grooming: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2026_72152_MOESM19_ESM.pdf` → `41467_2026_72152_MOESM19_ESM.md` beside it: 10,470 characters from 4 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2026_72152_MOESM1_ESM.pdf` → `41467_2026_72152_MOESM1_ESM.md` beside it: 26,326 characters from 19 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2026_72152_MOESM20_ESM.pdf` → `41467_2026_72152_MOESM20_ESM.md` beside it: 145,312 characters from 45 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2026_72152_MOESM2_ESM.pdf` → `41467_2026_72152_MOESM2_ESM.md` beside it: 9,815 characters from 5 pages.

@@ -19,3 +19,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 22 files, 2.4 MB. 20 are images (the article's figures among them).
 - The other files: `jgenphysiol_jgp.200509470_1.pdf`, `jgenphysiol_jgp.200509470_index.html`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/jgenphysiol_jgp.200509470_1.pdf` → `jgenphysiol_jgp.200509470_1.md` beside it: 14,607 characters from 4 pages; 4 places to settle against the page.

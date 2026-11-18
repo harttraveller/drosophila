@@ -34,3 +34,12 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - https://zenodo.org/doi/10.5281/zenodo.10361474: Zenodo record 10361475: not fetched: 1 files, 29.0 GB, over the limit of 15 GB for one deposit
 - https://github.com/silieslab/Cornean_Molina-Obando_etal_202474: not cloned (it may be private or gone): https://github.com/silieslab/Cornean_Molina-Obando_etal_202474
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2024_45971_MOESM1_ESM.pdf` → `41467_2024_45971_MOESM1_ESM.md` beside it: 2,648 characters from 5 pages.
+- `data/supplementary/41467_2024_45971_MOESM2_ESM.pdf` → `41467_2024_45971_MOESM2_ESM.md` beside it: 1,649 characters from 2 pages.
+- `data/supplementary/41467_2024_45971_MOESM3_ESM.pdf` → `41467_2024_45971_MOESM3_ESM.md` beside it: 349 characters from 1 pages.
+- `data/supplementary/41467_2024_45971_MOESM5_ESM.pdf` → `41467_2024_45971_MOESM5_ESM.md` beside it: 0 characters.

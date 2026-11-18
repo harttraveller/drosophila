@@ -19,3 +19,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 29 files, 9.6 MB. 22 are images (the article's figures among them).
 - The other files: `NIHMS60835-supplement-Supplementary_Movie_1.mov`, `NIHMS60835-supplement-Supplementary_Movie_2.mov`, `NIHMS60835-supplement-Supplementary_Movie_3.mov`, `NIHMS60835-supplement-Supplementary_Movie_4.mov`, `NIHMS60835-supplement-Supplementary_Movie_5.mov`, `NIHMS60835-supplement-Supplementary_Movie_6.mov`, `NIHMS60835-supplement-Supplementary_Video_Legends.docx`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHMS60835-supplement-Supplementary_Video_Legends.docx` → `NIHMS60835-supplement-Supplementary_Video_Legends.md` beside it: 3,134 characters.

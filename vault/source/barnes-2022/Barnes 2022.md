@@ -25,3 +25,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data AvailabilityThe supplemental material contains all the data tables and software scripts necessary to reproduce the figures. The raw data (volume electron microscopy of a whole Drosophila larval first instar central nervous system and associated reconstructed neurons) is accessible at the Virtual Fly Brain repository available online via the CATMAID web-based software at https://l1em.catmaid.virtualflybrain.org/?pid=1."
 - https://l1em.catmaid.virtualflybrain.org/?pid=1: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pone.0266064.s003.pdf` → `pone.0266064.s003.md` beside it: 8,609 characters from 4 pages.

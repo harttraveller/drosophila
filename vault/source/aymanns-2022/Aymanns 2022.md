@@ -28,3 +28,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://dataverse.harvard.edu/dataverse/DNs: named in the statement; not fetched.
 - https://github.com/NeLy-EPFL/DN_population_analysis: cloned into `repo/DN_population_analysis/` at 2374d51722612d3250b1ac81feeedd65e13ab330 (2022-10-27), 11 MB, licence file `LICENSE`. Not run.
 - https://archive.softwareheritage.org/swh:1:dir:33d032994f25ca9d123a8fd6828b3df0bcc2cfe6;origin=https://github.com/NeLy-EPFL/DN_population_analysis;visit=swh:1:snp:d78df23a50263dccb50c686dbe7bdaff200548dd;anchor=swh:1:rev:7c5527dae0d6ff760ddda657d3194cc19ccda3eb: cloned into `repo/DN_population_analysis/` at 2374d51722612d3250b1ac81feeedd65e13ab330 (2022-10-27), 11 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-81527-mdarchecklist1.pdf` → `elife-81527-mdarchecklist1.md` beside it: 19,420 characters from 6 pages.

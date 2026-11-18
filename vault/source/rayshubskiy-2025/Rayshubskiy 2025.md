@@ -33,3 +33,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://doi.org/10.7910/DVN/0NCLP1: Dataverse (dataverse.harvard.edu): not fetched: 380 files, 147.0 GB, over the limit of 15 GB for one deposit
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-102230-mdarchecklist1.pdf` → `elife-102230-mdarchecklist1.md` beside it: 18,706 characters from 5 pages.

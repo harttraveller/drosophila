@@ -24,3 +24,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data AvailabilityAll relevant data are within the manuscript and its Supporting Information files. Data Availability StatementAll relevant data are within the manuscript and its Supporting Information files."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pone.0209917.s001.doc` → `pone.0209917.s001.md` beside it: 1,208 characters.
+- `data/supplementary/pone.0209917.s002.docx` → `pone.0209917.s002.md` beside it: 11,322 characters.
+- `data/supplementary/pone.0209917.s003.docx` → `pone.0209917.s003.md` beside it: 4,528 characters.

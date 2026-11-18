@@ -25,3 +25,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data availabilityGait data are provided in Supplementary Data. The remaining Webots, robotics and D. melanogaster data sets and code are available from the corresponding author on reasonable request."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/ncomms14494-s1.pdf` → `ncomms14494-s1.md` beside it: 11,444 characters from 17 pages; pages with almost no text: 17; 8 places to settle against the page.

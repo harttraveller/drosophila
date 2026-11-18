@@ -37,3 +37,11 @@ Fetched: 2026-11-17
 - Commit: 10e7661bf414ba7b4c2edf795cd36d0f878c17c0 (2026-09-15)
 - Directory: repo/Pugliese_cpg_2025/ (409 MB)
 - No licence stated. By the paper, it holds the code of the connectome simulations, the results of the computational experiments and the scripts of the analyses. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2026_11195_MOESM1_ESM.pdf` → `41586_2026_11195_MOESM1_ESM.md` beside it: 29,483 characters.
+- `data/supplementary/41586_2026_11195_MOESM2_ESM.pdf` → `41586_2026_11195_MOESM2_ESM.md` beside it: 9,201 characters from 3 pages; 4 places to settle against the page.
+- `data/supplementary/41586_2026_11195_MOESM3_ESM.pdf` → `41586_2026_11195_MOESM3_ESM.md` beside it: 168,871 characters from 61 pages; 3 places to settle against the page.

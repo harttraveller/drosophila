@@ -33,3 +33,11 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - 10.6084/m9.figshare.2152114261: the figshare record did not answer (a collection, or gone)
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/42003_2023_4575_MOESM1_ESM.pdf` → `42003_2023_4575_MOESM1_ESM.md` beside it: 54,912 characters from 23 pages; 5 places to settle against the page.
+- `data/supplementary/42003_2023_4575_MOESM2_ESM.pdf` → `42003_2023_4575_MOESM2_ESM.md` beside it: 1,317 characters from 2 pages.
+- `data/supplementary/42003_2023_4575_MOESM3_ESM.pdf` → `42003_2023_4575_MOESM3_ESM.md` beside it: 1 characters from 8 pages; pages with almost no text: 1, 2, 3, 4, 5, 6, 7, 8.

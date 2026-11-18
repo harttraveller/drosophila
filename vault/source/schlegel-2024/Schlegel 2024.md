@@ -38,3 +38,12 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - 10.5281/zenodo.10676866: Zenodo record 10676866: fetched into `data/zenodo-10676866/`: 5 files, 10,106 MB, each with the record's md5
 - https://flyem.mrc-lmb.cam.ac.uk/flyconnectome/ann/flytable-info-783”: named in the statement; not fetched.
 - https://flyem.mrc-lmb.cam.ac.uk/flyconnectome/ann/flytable-info-783-all”: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7686_MOESM1_ESM.pdf` → `41586_2024_7686_MOESM1_ESM.md` beside it: 14,107 characters from 7 pages; 1 places to settle against the page.
+- `data/supplementary/41586_2024_7686_MOESM2_ESM.pdf` → `41586_2024_7686_MOESM2_ESM.md` beside it: 0 characters.
+- `data/supplementary/41586_2024_7686_MOESM3_ESM.pdf` → `41586_2024_7686_MOESM3_ESM.md` beside it: 9,080 characters from 3 pages.
+- `data/supplementary/41586_2024_7686_MOESM4_ESM.pdf` → `41586_2024_7686_MOESM4_ESM.md` beside it: 78,107 characters from 30 pages; 3 places to settle against the page.

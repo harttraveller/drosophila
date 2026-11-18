@@ -30,3 +30,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://data.mendeley.com/datasets/dh4vghvtpm/1: not fetched: Mendeley Data hands files out to a browser only
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 4,850 characters from 5 pages.

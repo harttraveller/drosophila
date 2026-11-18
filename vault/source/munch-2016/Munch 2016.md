@@ -32,3 +32,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - http://neuro.uni.kn/DoOR: to be looked at by hand
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/srep21841-s1.pdf` → `srep21841-s1.md` beside it: 141,761 characters from 9 pages.

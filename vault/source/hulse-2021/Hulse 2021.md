@@ -32,3 +32,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/jayaraman-lab/neuprintrExtra: cloned into `repo/neuprintrExtra/` at 64d40741cea708ccd64e8ebb473eda29d0aa6f1d (2021-08-25), 0 MB, licence file `LICENSE`. Not run.
 - https://.com/jayaraman-lab/CX-connectome-analysis: named in the statement; not fetched.
 - https://neuprint.janelia.org/: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-66039-transrepform1.docx` → `elife-66039-transrepform1.md` beside it: 4,839 characters.

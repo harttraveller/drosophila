@@ -22,3 +22,14 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 - Directory: data/pmc/, from PubMed Central's public data set (the pmc-oa-opendata bucket): 10 files, 41.1 MB: `NIHMS188477-supplement-1.pdf`, `NIHMS188477-supplement-2.doc`, `NIHMS188477-supplement-4.pdf`, `NIHMS188477-supplement-5.pdf`, `NIHMS188477-supplement-6.pdf`, `NIHMS188477-supplement-7.tif`, `nihms-188477-f0001.jpg`, `nihms-188477-f0002.jpg`, `nihms-188477-f0003.jpg`, `nihms-188477-f0004.jpg`.
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 1 files, 0.0 MB. 0 are images (the article's figures among them).
 - The other files: `NIHMS188477-supplement-3.doc`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/pmc/NIHMS188477-supplement-1.pdf` → `NIHMS188477-supplement-1.md` beside it: 11,971 characters from 7 pages; 4 places to settle against the page.
+- `data/pmc/NIHMS188477-supplement-2.doc` → `NIHMS188477-supplement-2.md` beside it: 212 characters.
+- `data/pmc/NIHMS188477-supplement-4.pdf` → `NIHMS188477-supplement-4.md` beside it: 126 characters from 1 pages; pages with almost no text: 1.
+- `data/pmc/NIHMS188477-supplement-5.pdf` → `NIHMS188477-supplement-5.md` beside it: 254 characters from 1 pages; pages with almost no text: 1.
+- `data/pmc/NIHMS188477-supplement-6.pdf` → `NIHMS188477-supplement-6.md` beside it: 254 characters from 1 pages; pages with almost no text: 1.
+- `data/supplementary/NIHMS188477-supplement-3.doc`: not transcribed (the transcription failed).

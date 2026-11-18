@@ -24,3 +24,21 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Availability of supporting dataAll supporting data are included as additional files."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/12862_2014_240_MOESM10_ESM.pdf` → `12862_2014_240_MOESM10_ESM.md` beside it: 128 characters from 1 pages; pages with almost no text: 1.
+- `data/supplementary/12862_2014_240_MOESM12_ESM.pdf` → `12862_2014_240_MOESM12_ESM.md` beside it: 9,438 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM13_ESM.pdf` → `12862_2014_240_MOESM13_ESM.md` beside it: 6,622 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM15_ESM.pdf` → `12862_2014_240_MOESM15_ESM.md` beside it: 714 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM16_ESM.pdf` → `12862_2014_240_MOESM16_ESM.md` beside it: 619 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM1_ESM.pdf` → `12862_2014_240_MOESM1_ESM.md` beside it: 2,770 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM2_ESM.pdf` → `12862_2014_240_MOESM2_ESM.md` beside it: 102 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM3_ESM.pdf` → `12862_2014_240_MOESM3_ESM.md` beside it: 154 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM4_ESM.pdf` → `12862_2014_240_MOESM4_ESM.md` beside it: 190 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM5_ESM.pdf` → `12862_2014_240_MOESM5_ESM.md` beside it: 159 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM6_ESM.pdf` → `12862_2014_240_MOESM6_ESM.md` beside it: 126 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM8_ESM.pdf` → `12862_2014_240_MOESM8_ESM.md` beside it: 8,033 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM9_ESM.pdf` → `12862_2014_240_MOESM9_ESM.md` beside it: 1,276 characters from 1 pages.

@@ -29,3 +29,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - http://www.inkscape.org: named in the statement; not fetched.
 - https://bitbucket.org/horizongir/bonsai.neuro: named in the statement; not fetched.
 - http://www.flypad.pt: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/ncomms5560-s1.pdf` → `ncomms5560-s1.md` beside it: 416 characters from 1 pages.

@@ -29,3 +29,12 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://archive.softwareheritage.org/swh:1:rev:c76013932b894c3c3abf60d24516d900b47dd9c7/: named in the statement; not fetched.
 - https://fafb.catmaid.virtualflybrain.org/: named in the statement; not fetched.
 - https://fafb.catmaid.virtualflybrain.org/.The: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-57685-supp1.docx` → `elife-57685-supp1.md` beside it: 15,407 characters.
+- `data/supplementary/elife-57685-supp2.docx` → `elife-57685-supp2.md` beside it: 4,921 characters.
+- `data/supplementary/elife-57685-supp3.pdf` → `elife-57685-supp3.md` beside it: 295 characters from 1 pages.
+- `data/supplementary/elife-57685-transrepform.docx` → `elife-57685-transrepform.md` beside it: 6,268 characters.

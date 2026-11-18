@@ -31,3 +31,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://doi.org/10.7910/DVN/BBNPYX: Dataverse (dataverse.harvard.edu): 258 of 259 files in `data/dataverse-bbnpyx/`; failed: 201217_bolt-Chr_Fly03_M_T002cam-1.mp4
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/DataSheet1.docx` → `DataSheet1.md` beside it: 5,180 characters.

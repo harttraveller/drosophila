@@ -29,3 +29,10 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - http://splitgal4.janelia.org/: named in the statement; not fetched.
 - https://doi.org/10.25378/janelia.5576101The: figshare record 5576101: fetched into `data/figshare-5576101/`: 1 files, 2,708 MB, each with the record's md5
 - https://figshare.com/projects/Gruntman_et_al_2017_Data/26347: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHMS919456-supplement-1.docx` → `NIHMS919456-supplement-1.md` beside it: 69,398 characters.
+- `data/supplementary/NIHMS919456-supplement-2.pdf` → `NIHMS919456-supplement-2.md` beside it: 2,571 characters from 1 pages.

@@ -25,3 +25,12 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data availabilityBehavioural data generated in this study have been deposited in the ISTA data repository: 10.15479/AT:ISTA:17488. Source data are provided with this paper. Materials availabilityTransgenic flies generated in this study are available on request. Code availabilityCode used for analysis is available at GitHub: https://github.com/joesch-lab/Bilateral-course-control. Data Availability StatementBehavioural data generated in this study have been deposited in the ISTA data repository: 10.15479/AT:ISTA:17488. Source data are provided with this paper.Transgenic flies generated in this study are available on request.Code used for analysis is available at GitHub: https://github.com/joesch-lab/Bilateral-course-control."
 - https://github.com/joesch-lab/Bilateral-course-control: cloned into `repo/Bilateral-course-control/` at 114dd16720501570ba0e6bfe27b04d6a39cba46b (2025-11-02), 7 MB, no licence file. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2024_53173_MOESM1_ESM.pdf` → `41467_2024_53173_MOESM1_ESM.md` beside it: 20,729 characters from 18 pages; pages with almost no text: 4.
+- `data/supplementary/41467_2024_53173_MOESM2_ESM.pdf` → `41467_2024_53173_MOESM2_ESM.md` beside it: 242,546 characters from 96 pages.
+- `data/supplementary/41467_2024_53173_MOESM3_ESM.pdf` → `41467_2024_53173_MOESM3_ESM.md` beside it: 669 characters from 1 pages.
+- `data/supplementary/41467_2024_53173_MOESM9_ESM.pdf` → `41467_2024_53173_MOESM9_ESM.md` beside it: 0 characters.

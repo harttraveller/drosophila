@@ -36,3 +36,11 @@ Fetched: 2026-11-17
 - Directory: data/figshare-25309105/, seven files, 4.33 GB: `dataset_fly-confocal-stack.zip` (1.24 GB, the confocal images the body was built from), `datasets_walking-imitation.zip` (3.02 GB), `datasets_flight-imitation.zip` (12.9 MB), `dataset_fly-grooming-poses.zip`, `trained-fly-policies.zip`, `flight-controller-reuse-checkpoints.zip`, `videos_fly-anatomy.zip`.
 - Fetched 2026-11-17; each file has the md5 figshare gives for it. Not unpacked; by their listings: the confocal stack is 14 `.tif` files (4.2 GB unpacked), the walking data two `.hdf5` files (6.5 GB unpacked), the flight data one `.hdf5` and one `.npy`, the anatomy videos 12 `.avi`, and the two archives of trained networks are TensorFlow checkpoints.
 - `dataset_fly-grooming-poses.zip` holds one `.pkl` file: it is not to be opened with `pickle.load`, which runs code from the file.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2025_9029_MOESM1_ESM.pdf` → `41586_2025_9029_MOESM1_ESM.md` beside it: 70,007 characters.
+- `data/supplementary/41586_2025_9029_MOESM2_ESM.pdf` → `41586_2025_9029_MOESM2_ESM.md` beside it: 0 characters.
+- `data/supplementary/41586_2025_9029_MOESM3_ESM.pdf` → `41586_2025_9029_MOESM3_ESM.md` beside it: 148,488 characters from 52 pages; 1 places to settle against the page.

@@ -21,3 +21,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 14 files, 41.5 MB. 12 are images (the article's figures among them).
 - The other files: `sciadv.abi7112_movie_s1.zip`, `sciadv.abi7112_sm.pdf`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/sciadv.abi7112_sm.pdf` → `sciadv.abi7112_sm.md` beside it: 8,732 characters from 8 pages; pages with almost no text: 3.

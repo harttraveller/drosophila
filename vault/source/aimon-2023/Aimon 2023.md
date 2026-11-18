@@ -33,3 +33,9 @@ Fetched: 2026-11-17
 - https://github.com/sophie63/Aimon2022, commit 944c8367d5eed1a4ef477c702e31f31997762d34 (2023-04-26): repo/Aimon2022/ (544 MB). The analysis notebooks and the small processed tables behind the figures. No licence file.
 - https://github.com/sophie63/FlyLFM, commit bd25fcf49cab49a668227d2619ca4c85d23e4301 (2023-04-26): repo/FlyLFM/ (3.6 GB). The light-field imaging pipeline. BSD-2-Clause.
 - None of the code was run. `.pkl` and `.npy` files there are not to be opened with a loader that runs code from the file.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/elife-85202-supp1-v2.docx` → `elife-85202-supp1-v2.md` beside it: 37,999 characters.

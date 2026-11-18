@@ -12,3 +12,9 @@
 
 - `data/supplementary-material.pdf`: the supplementary material from the article's PMC page (2 pages: Supplementary Figures 1 to 3 with their legends), fetched by the user in a browser, 2026-11-17, with a transcription beside it.
 - The PDF's plain text loses the signs of its two lines of statistics; the transcription has them ("p > 0.05, N = 24 and 18", seen on the page; "R² = 0.028, p = 0.44" and "R² = 0.0049, p = 0.75", by the converter's reading and not looked at).
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary-material.pdf` → `supplementary-material.md` beside it: 2,153 characters.

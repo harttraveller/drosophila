@@ -33,3 +33,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://flyem.mrc-lmb.cam.ac.uk/VNCatlas: named in the statement; not fetched.
 - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141807: named in the statement; not fetched.
 - https://github.com/FlyNeuroAtlas/DevSeqVNC: cloned into `repo/DevSeqVNC/` at bed37b484f2ef27fa52bec22e947f5770b4e3a38 (2026-07-20), 159 MB, no licence file. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2026_10797_MOESM1_ESM.pdf` → `41586_2026_10797_MOESM1_ESM.md` beside it: 12,632 characters from 10 pages.
+- `data/supplementary/41586_2026_10797_MOESM2_ESM.pdf` → `41586_2026_10797_MOESM2_ESM.md` beside it: 1 characters from 4 pages; pages with almost no text: 1, 2, 3, 4.
+- `data/supplementary/41586_2026_10797_MOESM4_ESM.pdf` → `41586_2026_10797_MOESM4_ESM.md` beside it: 93,417 characters from 29 pages; pages with almost no text: 26.

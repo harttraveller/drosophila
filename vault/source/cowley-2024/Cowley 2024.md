@@ -34,3 +34,10 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://dandiarchive.org/dandiset/000951/: not fetched: a DANDI set, usually large: to be chosen from by hand
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7451_MOESM1_ESM.pdf` → `41586_2024_7451_MOESM1_ESM.md` beside it: 4,704 characters from 3 pages.
+- `data/supplementary/41586_2024_7451_MOESM2_ESM.pdf` → `41586_2024_7451_MOESM2_ESM.md` beside it: 0 characters.

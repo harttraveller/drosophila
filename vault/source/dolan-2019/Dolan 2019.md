@@ -32,3 +32,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - http://jefferislab.org/resources: named in the statement; not fetched.
 - https://github.com/jefferis/nat: cloned into `repo/nat/` at 7d6bae3e56a0fabd20d47dcf702d90ace88beada (2026-09-30), 51 MB, no licence file. Not run.
 - https://github.com/elifesciences-publications/2018lhsplitcode: cloned into `repo/2018lhsplitcode/` at 9d5bc5273fa13dfeda1c3c4730e54c338d15825d (2019-04-29), 0 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-43079-transrepform.docx` → `elife-43079-transrepform.md` beside it: 4,800 characters.

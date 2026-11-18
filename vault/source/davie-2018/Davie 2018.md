@@ -27,3 +27,10 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - http://scope.aertslab.org: named in the statement; not fetched.
 - http://ncbi-geo:GSE107451: named in the statement; not fetched.
 - http://scenic.aertslab.org: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 20,554 characters from 3 pages.
+- `data/supplementary/mmc6.pdf` → `mmc6.md` beside it: 9,772 characters from 88 pages; pages with almost no text: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1.

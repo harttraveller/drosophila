@@ -27,3 +27,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - The article's own statement, as the file has it: "Data availabilityDetailed information about the split-GAL4s and available imagery is included in a supplemental database (Supplementary file 1). Image data are publicly available and all lines may be ordered at http://splitgal4.janelia.org.The following previously published datasets were used: Davie K, Janssens J, Koldere D, De Waegeneer M, Pech U, Kreft, Aibar S, Makhzami S, Christiaens V. 2018. A single-cell transcriptome atlas of the ageing Drosophila brain. SCope. Davie_et_al_Cell_2018%2FAerts_Fly_AdultBrain_Filtered_57k.loom Data Availability StatementDetailed information about the split-GAL4s and available imagery is included in a supplemental database (Supplementary file 1). Image data are publicly available and all lines may be ordered at http://splitgal4.janelia.org.The following previously published datasets were used: Davie K, Janssens J, Koldere D, De Waegeneer M, Pech U, Kreft, Aibar S, Makhzami S, Christiaens V. 2018. A single-cell transcriptome atlas of the ageing Drosophila brain. SCope. Davie_et_al_Cell_2018%2FAerts_Fly_AdultBrain_Filtered_57k.loom"
 - http://splitgal4.janelia.org: named in the statement; not fetched.
 - http://splitgal4.janelia.org.The: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-71679-transrepform1.pdf` → `elife-71679-transrepform1.md` beside it: 5,581 characters from 3 pages.

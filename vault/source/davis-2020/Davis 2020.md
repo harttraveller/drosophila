@@ -35,3 +35,10 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - http://www.opticlobe.com: to be looked at by hand
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-50901-supp2.docx` → `elife-50901-supp2.md` beside it: 113,003 characters.
+- `data/supplementary/elife-50901-transrepform.pdf` → `elife-50901-transrepform.md` beside it: 5,323 characters from 2 pages.

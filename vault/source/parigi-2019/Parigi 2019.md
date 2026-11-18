@@ -31,3 +31,10 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://figshare.com/articles/Drosophila_Behavioural_repertoire_under_predation_risk/8072171/3: figshare record 8072171: not fetched: 30 files, 23.1 GB, over the limit of 15 GB for one deposit
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pone.0216860.s001.pdf` → `pone.0216860.s001.md` beside it: 10,640 characters from 66 pages.
+- `data/supplementary/pone.0216860.s002.docx` → `pone.0216860.s002.md` beside it: 15,054 characters.

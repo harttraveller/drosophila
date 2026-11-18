@@ -25,3 +25,10 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data availabilityData are available at the Edmond Open Research Data Repository of the Max Planck Society (10.17617/3.8g). Source data are provided with this paper. Code availabilityCustom-written code is available at the Edmond Open Research Data Repository of the Max Planck Society (10.17617/3.8g)."
 - 10.17617/3.8g: Dataverse (edmond.mpg.de): fetched into `data/dataverse-3.8g/`: 74 files, 5,640 MB, sizes as recorded
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2022_4428_MOESM1_ESM.pdf` → `41586_2022_4428_MOESM1_ESM.md` beside it: 16,316 characters from 6 pages; 159 places to settle against the page.
+- `data/supplementary/41586_2022_4428_MOESM2_ESM.pdf` → `41586_2022_4428_MOESM2_ESM.md` beside it: 3 characters from 3 pages; pages with almost no text: 1, 2, 3.

@@ -51,3 +51,9 @@ Fetched: 2026-11-17
 - Commit: c98256a3add96fbed0c1606e752c882e52071336 (2023-05-17)
 - Directory: repo/BABAM/ (20 MB)
 - No licence file. MATLAB. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/document-s1.pdf` → `document-s1.md` beside it: 192,821 characters.

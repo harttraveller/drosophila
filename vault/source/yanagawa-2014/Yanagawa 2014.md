@@ -20,3 +20,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 15 files, 32.9 MB. 12 are images (the article's figures among them).
 - The other files: `DataSheet1.DOCX`, `Video1.AVI`, `Video2.AVI`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/DataSheet1.DOCX` → `DataSheet1.md` beside it: 11,528 characters.

@@ -28,3 +28,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://codex.flywire.ai: named in the statement; not fetched.
 - https://codex.flywire.ai/api/download: named in the statement; not fetched.
 - https://github.com/hsseung/OpticLobe.jl: cloned into `repo/OpticLobe.jl/` at 3352e97c37b0f96ab08f27b70b4420f3d4ac2726 (2025-10-22), 1 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7981_MOESM1_ESM.docx` → `41586_2024_7981_MOESM1_ESM.md` beside it: 403 characters.
+- `data/supplementary/41586_2024_7981_MOESM2_ESM.pdf` → `41586_2024_7981_MOESM2_ESM.md` beside it: 5,450 characters from 3 pages.
+- `data/supplementary/41586_2024_7981_MOESM3_ESM.pdf` → `41586_2024_7981_MOESM3_ESM.md` beside it: 104,920 characters from 41 pages.

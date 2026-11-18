@@ -27,3 +27,9 @@ Fetched: 2026-11-17
 ### Existing data the paper used
 
 - FlyWire, through Codex: https://codex.flywire.ai/api/download
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7982_MOESM1_ESM.pdf` → `41586_2024_7982_MOESM1_ESM.md` beside it: 38,440 characters.

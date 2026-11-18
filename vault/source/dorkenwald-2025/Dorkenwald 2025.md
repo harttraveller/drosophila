@@ -31,3 +31,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - http://github.com/caveconnectome: named in the statement; not fetched.
 - https://hub.docker.com/repositories/caveconnectome: named in the statement; not fetched.
 - https://github.com/CAVEconnectome/CAVEpaper/: cloned into `repo/CAVEpaper/` at ba93dcf98e431eb7e41ae47fd74d1daf10406d69 (2024-08-12), 158 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41592_2024_2426_MOESM1_ESM.pdf` → `41592_2024_2426_MOESM1_ESM.md` beside it: 11,326 characters from 4 pages.
+- `data/supplementary/41592_2024_2426_MOESM2_ESM.pdf` → `41592_2024_2426_MOESM2_ESM.md` beside it: 0 characters.
+- `data/supplementary/41592_2024_2426_MOESM3_ESM.pdf` → `41592_2024_2426_MOESM3_ESM.md` beside it: 15,749 characters from 6 pages.

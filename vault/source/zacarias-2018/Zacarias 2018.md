@@ -24,3 +24,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data availabilityThe data that support the findings of this study and the code used for analysis are available from the corresponding author upon reasonable request. Data Availability StatementThe data that support the findings of this study and the code used for analysis are available from the corresponding author upon reasonable request."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2018_5875_MOESM1_ESM.pdf` → `41467_2018_5875_MOESM1_ESM.md` beside it: 5,902 characters from 7 pages; 4 places to settle against the page.
+- `data/supplementary/41467_2018_5875_MOESM2_ESM.pdf` → `41467_2018_5875_MOESM2_ESM.md` beside it: 57,013 characters from 20 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2018_5875_MOESM3_ESM.pdf` → `41467_2018_5875_MOESM3_ESM.md` beside it: 1,037 characters from 1 pages.

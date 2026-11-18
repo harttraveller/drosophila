@@ -30,3 +30,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - https://doi.org/10.5281/zenodo.15047774: Zenodo record 15047774: not fetched: 3 files, 16.6 GB, over the limit of 15 GB for one deposit
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pnas.2407626122.sapp.pdf` → `pnas.2407626122.sapp.md` beside it: 55,724 characters from 25 pages; 84 places to settle against the page.

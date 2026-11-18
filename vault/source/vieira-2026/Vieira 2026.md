@@ -24,3 +24,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data, Materials, and Software Availability.tiff, .pkl, .npy, .py, .ipynb, .csv, and .txt data have been deposited in Zenodo (https://doi.org/10.5281/zenodo.20752905). Previously published data were used for this work (21, 22)."
 - https://doi.org/10.5281/zenodo.20752905: Zenodo record 20752905: fetched into `data/zenodo-20752905/`: 7 files, 2,895 MB, each with the record's md5
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/pnas.2610600123.sapp.pdf` → `pnas.2610600123.sapp.md` beside it: 35,846 characters from 14 pages; 16 places to settle against the page.

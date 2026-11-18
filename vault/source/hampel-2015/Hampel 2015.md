@@ -26,3 +26,12 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - supplementary files the article lists that are in neither Europe PMC's archive nor PubMed Central's data set: eLife.08758.031, eLife.08758.032, eLife.08758.033, eLife.08758.034
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife08758s001.pdf` → `elife08758s001.md` beside it: 2,505 characters from 1 pages.
+- `data/supplementary/elife08758s002.pdf` → `elife08758s002.md` beside it: 2,441 characters from 1 pages.
+- `data/supplementary/elife08758s003.pdf` → `elife08758s003.md` beside it: 13,120 characters from 4 pages.
+- `data/supplementary/elife08758s004.pdf` → `elife08758s004.md` beside it: 6,585 characters from 6 pages; pages with almost no text: 5, 6.

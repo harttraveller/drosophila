@@ -20,3 +20,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 19 files, 19.1 MB. 18 are images (the article's figures among them).
 - The other files: `NIHMS518347-supplement-1.docx`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHMS518347-supplement-1.docx` → `NIHMS518347-supplement-1.md` beside it: 1,799 characters.

@@ -24,3 +24,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data accessibilityExample code for running the algorithms can be found at https://github.com/gordonberman/MotionMapper. For access to raw image data, mail to J.W.S. at shaevitz@princeton.edu."
 - https://github.com/gordonberman/MotionMapper: cloned into `repo/MotionMapper/` at 1b7e84931beae780ffd765b850a4a7f7378acace (2020-09-08), 0 MB, no licence file. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/rsif20140672supp1.pdf` → `rsif20140672supp1.md` beside it: 7,878 characters from 9 pages.

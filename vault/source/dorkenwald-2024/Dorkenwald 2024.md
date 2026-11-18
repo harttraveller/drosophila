@@ -32,3 +32,13 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - 10.5281/zenodo.12588557: Zenodo record 12588557: fetched into `data/zenodo-12588557/`: 17 files, 24 MB, each with the record's md5
 - https://github.com/CAVEconnectome: named in the statement; not fetched.
 - https://github.com/murthylab/codex: cloned into `repo/codex/` at 3477b6cfccaf3bf976e6af0d40513ad221311a36 (2025-06-03), 19 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7558_MOESM1_ESM.docx` → `41586_2024_7558_MOESM1_ESM.md` beside it: 75,348 characters.
+- `data/supplementary/41586_2024_7558_MOESM2_ESM.pdf` → `41586_2024_7558_MOESM2_ESM.md` beside it: 128 characters from 3 pages; pages with almost no text: 1, 2, 3.
+- `data/supplementary/41586_2024_7558_MOESM3_ESM.pdf` → `41586_2024_7558_MOESM3_ESM.md` beside it: 8,856 characters from 3 pages.
+- `data/supplementary/41586_2024_7558_MOESM4_ESM.pdf` → `41586_2024_7558_MOESM4_ESM.md` beside it: 563 characters from 1 pages.
+- `data/supplementary/41586_2024_7558_MOESM5_ESM.pdf` → `41586_2024_7558_MOESM5_ESM.md` beside it: 98,256 characters from 35 pages; 3 places to settle against the page.

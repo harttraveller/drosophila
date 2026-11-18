@@ -27,3 +27,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - The article's own statement, as the file has it: "Data availabilityConnectomic data used for this work was accessed from https://codex.flywire.ai/?dataset=fafb.The following previously published dataset was used: FlyWire Consortium 2024. FlyWire Whole-brain Connectome Connectivity Data. Zenodo. Data Availability StatementConnectomic data used for this work was accessed from https://codex.flywire.ai/?dataset=fafb.The following previously published dataset was used: FlyWire Consortium 2024. FlyWire Whole-brain Connectome Connectivity Data. Zenodo."
 - https://codex.flywire.ai/?dataset=fafb: named in the statement; not fetched.
 - https://codex.flywire.ai/?dataset=fafb.The: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-108044-mdarchecklist1.docx` → `elife-108044-mdarchecklist1.md` beside it: 27,549 characters.

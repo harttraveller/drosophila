@@ -24,3 +24,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 ### Data and code
 
 - The article's own statement, as the file has it: "Data availabilityAll data are available in the main test or the supplementary materials. Source data are provided with this paper. Code availabilityCustom computer code is available from the corresponding authors on reasonable request."
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2021_22322_MOESM1_ESM.pdf` → `41467_2021_22322_MOESM1_ESM.md` beside it: 6,580 characters from 7 pages; 6 places to settle against the page.
+- `data/supplementary/41467_2021_22322_MOESM2_ESM.pdf` → `41467_2021_22322_MOESM2_ESM.md` beside it: 1,217 characters from 1 pages.
+- `data/supplementary/41467_2021_22322_MOESM5_ESM.pdf` → `41467_2021_22322_MOESM5_ESM.md` beside it: 3,806 characters from 2 pages; pages with almost no text: 2.

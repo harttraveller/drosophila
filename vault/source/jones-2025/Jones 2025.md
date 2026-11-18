@@ -30,3 +30,9 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - 10.5061/dryad.fbg79cp8k: not fetched: Dryad hands files out to a browser only
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHPP2025.10.28.684868v1-supplement-1.pdf` → `NIHPP2025.10.28.684868v1-supplement-1.md` beside it: 7,835 characters from 7 pages.

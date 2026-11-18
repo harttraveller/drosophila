@@ -59,3 +59,15 @@ Fetched: 2026-11-16
 ### Tables, compared later (2026-11-17)
 
 - The key resources table was compared with the page, cell by cell, by a helper agent (edits checked: only table rows changed). Rows and columns match; nine web addresses that wrap on the page had spaces in them, among them three with commit hashes, which were read character by character, and one accented name was joined.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/article-plus-supplemental-information.pdf` → `article-plus-supplemental-information.md` beside it: 195,830 characters from 50 pages; pages with almost no text: 32, 34, 36, 38, 39, 42, 46, 48; 65 places to settle against the page.
+- `data/data-s1.pdf` → `data-s1.md` beside it: 157,221 characters from 353 pages.
+- `data/data-s2.pdf` → `data-s2.md` beside it: 928,881 characters from 1106 pages.
+- `data/data-s3.pdf` → `data-s3.md` beside it: 924,489 characters from 1106 pages.
+- `data/data-s4.pdf` → `data-s4.md` beside it: 916,422 characters from 1107 pages.
+- `data/data-s5.pdf` → `data-s5.md` beside it: 914,424 characters from 1106 pages.
+- `data/data-s6.pdf` → `data-s6.md` beside it: 925,000 characters from 1107 pages.

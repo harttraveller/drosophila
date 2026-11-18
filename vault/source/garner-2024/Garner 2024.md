@@ -25,3 +25,13 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data availabilityAll raw data (FAFB) are available at FlyWire.ai (v.783) or Codex: FlyWire. Supplementary Data 2 and 3 provide neuron IDs. Supplementary Data 4 provides a microCT-based eye map. Because of the data size, the raw two-photon calcium imaging data will be available upon request. Source data for Fig. 5 are provided with this paper. Code availabilityAnalysis code can be downloaded from 10.5281/zenodo.13228138 (ref. 73)."
 - 10.5281/zenodo.13228138: Zenodo record 13228138: fetched into `data/zenodo-13228138/`: 1 files, 63 MB, each with the record's md5
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7967_MOESM1_ESM.pdf` → `41586_2024_7967_MOESM1_ESM.md` beside it: 6,268 characters from 3 pages.
+- `data/supplementary/41586_2024_7967_MOESM2_ESM.pdf` → `41586_2024_7967_MOESM2_ESM.md` beside it: 7,654 characters from 3 pages.
+- `data/supplementary/41586_2024_7967_MOESM3_ESM.pdf` → `41586_2024_7967_MOESM3_ESM.md` beside it: 296,780 characters from 441 pages; pages with almost no text: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1.
+- `data/supplementary/41586_2024_7967_MOESM4_ESM.pdf` → `41586_2024_7967_MOESM4_ESM.md` beside it: 15,836 characters from 15 pages.
+- `data/supplementary/41586_2024_7967_MOESM7_ESM.pdf` → `41586_2024_7967_MOESM7_ESM.md` beside it: 22,977 characters from 2 pages.

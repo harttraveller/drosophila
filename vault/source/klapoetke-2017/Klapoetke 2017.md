@@ -24,3 +24,13 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data and code availabilityAll imaging data and analysis code are available upon reasonable request from the authors. Representative image stacks used for anatomical analyses are available from http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi Data Availability StatementAll imaging data and analysis code are available upon reasonable request from the authors. Representative image stacks used for anatomical analyses are available from http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi"
 - http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHMS912463-supplement-1.pdf` → `NIHMS912463-supplement-1.md` beside it: 6,966 characters from 2 pages; 6 places to settle against the page.
+- `data/supplementary/NIHMS912463-supplement-2.docx` → `NIHMS912463-supplement-2.md` beside it: 741 characters.
+- `data/supplementary/NIHMS912463-supplement-912463_SuppTable1.pdf` → `NIHMS912463-supplement-912463_SuppTable1.md` beside it: 4,434 characters from 1 pages.
+- `data/supplementary/NIHMS912463-supplement-912463_SuppTable2.pdf` → `NIHMS912463-supplement-912463_SuppTable2.md` beside it: 37,895 characters from 1 pages.
+- `data/supplementary/NIHMS912463-supplement-912463_SuppTable3.pdf` → `NIHMS912463-supplement-912463_SuppTable3.md` beside it: 17,845 characters from 1 pages.

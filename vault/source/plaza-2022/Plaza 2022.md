@@ -34,3 +34,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/connectome-neuprint/neuPrint: cloned into `repo/neuPrint/` at 8ca2eb7113f4d7d5b4c3ca3cb8f336d8dc352fa4 (2022-10-12), 72 MB, licence file `LICENSE.txt`. Not run.
 - https://natverse.org/neuprintr: named in the statement; not fetched.
 - https://doi.org/10.5281/zenodo.6842208: Zenodo record 6842208: fetched into `data/zenodo-6842208/`: 37 files, 6,900 MB, each with the record's md5
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/Data_Sheet_1.PDF` → `Data_Sheet_1.md` beside it: 9,124 characters from 7 pages; 1 places to settle against the page.

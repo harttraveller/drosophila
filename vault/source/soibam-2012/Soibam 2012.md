@@ -19,3 +19,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 17 files, 2.2 MB. 16 are images (the article's figures among them).
 - The other files: `brb30002-0097-SD1.doc`.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/brb30002-0097-SD1.doc` → `brb30002-0097-SD1.md` beside it: 3,666 characters.

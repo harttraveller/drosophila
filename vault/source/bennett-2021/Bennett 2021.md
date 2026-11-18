@@ -31,3 +31,12 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 ### Still wanted
 
 - 10.5281/zenodo.453142075: the Zenodo record did not answer
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2021_22592_MOESM1_ESM.pdf` → `41467_2021_22592_MOESM1_ESM.md` beside it: 36,397 characters from 23 pages; 20 places to settle against the page.
+- `data/supplementary/41467_2021_22592_MOESM2_ESM.docx` → `41467_2021_22592_MOESM2_ESM.md` beside it: 275 characters.
+- `data/supplementary/41467_2021_22592_MOESM3_ESM.pdf` → `41467_2021_22592_MOESM3_ESM.md` beside it: 85,946 characters from 29 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2021_22592_MOESM6_ESM.pdf` → `41467_2021_22592_MOESM6_ESM.md` beside it: 0 characters.

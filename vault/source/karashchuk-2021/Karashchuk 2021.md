@@ -34,3 +34,10 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - https://datadryad.org/dataset/doi:10.5061/dryad.nzs7h44s4: not fetched: Dryad hands files out to a browser only
 - https://doi.org/10.5061/dryad.nzs7h44s4: not fetched: Dryad hands files out to a browser only
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/pmc/NIHMS1744538-supplement-1.pdf` → `NIHMS1744538-supplement-1.md` beside it: 10,238 characters from 10 pages.
+- `data/pmc/NIHMS1744538-supplement-4.pdf` → `NIHMS1744538-supplement-4.md` beside it: 148,633 characters from 37 pages; 100 places to settle against the page.

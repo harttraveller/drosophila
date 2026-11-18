@@ -27,3 +27,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://codex.flywire.ai/: named in the statement; not fetched.
 - https://github.com/murthylab/banc_connectivity_analysis: cloned into `repo/banc_connectivity_analysis/` at 6d4be1166ce080e9108aa6e384d5a8e5c4b6432d (2026-09-04), 365 MB, no licence file. Not run.
 - http://bit.ly/4uxGb4q: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/NIHPP2026.06.14.732053v2-supplement-1.pdf` → `NIHPP2026.06.14.732053v2-supplement-1.md` beside it: 20,224 characters from 14 pages; 2 places to settle against the page.

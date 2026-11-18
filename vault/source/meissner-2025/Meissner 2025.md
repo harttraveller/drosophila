@@ -37,3 +37,11 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 - https://splitgal4.janelia.org/cgi-bin/splitgal4.cgi: to be looked at by hand
 - https://doi.org/10.25378/janelia.21266625.v1: the figshare record only points elsewhere (https://data.janelia.org/5S4xE): by hand
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-98405-mdarchecklist1.docx` → `elife-98405-mdarchecklist1.md` beside it: 26,903 characters.
+- `data/supplementary/elife-98405-supp1.pdf` → `elife-98405-supp1.md` beside it: 94,682 characters from 192 pages; pages with almost no text: 192.
+- `data/supplementary/elife-98405-supp2.pdf` → `elife-98405-supp2.md` beside it: 11,359 characters from 18 pages.

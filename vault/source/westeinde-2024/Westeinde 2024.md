@@ -26,3 +26,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data availabilityThe datasets generated and/or analysed during the current study are available from the corresponding author on reasonable request. Code availabilityCode for data analysis and model implementation is available at https://github.com/wilson-lab/WesteindeWilson_AnalysisCode."
 - https://github.com/wilson-lab/WesteindeWilson_AnalysisCode: cloned into `repo/WesteindeWilson_AnalysisCode/` at df92d854c863f59c2f9c96358985516ab9dc095d (2024-02-08), 5 MB, no licence file. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7039_MOESM1_ESM.pdf` → `41586_2024_7039_MOESM1_ESM.md` beside it: 13,924 characters from 4 pages; 11 places to settle against the page.

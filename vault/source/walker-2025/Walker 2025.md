@@ -25,3 +25,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 - The article's own statement, as the file has it: "Data availabilityThe code and associated datasets needed to perform all analyses in this study are publicly available on GitHub at https://github.com/avdevineni/taste-connectome, and all data reported in this paper can be obtained using this code. Data files containing lists of second- and third-order neurons identified in this study (using the code described above) are also available in the same GitHub repository, and any additional data files will be shared upon request to the corresponding author."
 - https://github.com/avdevineni/taste-connectome: cloned into `repo/taste-connectome/` at 6c23ab0c94b61ce7f137f4c76c5325b30cade7a7 (2025-02-22), 78 MB, no licence file. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41598_2025_89088_MOESM1_ESM.pdf` → `41598_2025_89088_MOESM1_ESM.md` beside it: 1,603 characters from 2 pages.

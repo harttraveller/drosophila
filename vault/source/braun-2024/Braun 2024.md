@@ -33,3 +33,11 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 - 10.7910/DVN/INYAYV: Dataverse (dataverse.harvard.edu): fetched into `data/dataverse-inyayv/`: 62 files, 11,849 MB, sizes as recorded
 - 10.7910/DVN/HNGVGA: Dataverse (dataverse.harvard.edu): fetched into `data/dataverse-hngvga/`: 1 files, 8 MB, sizes as recorded
 - https://github.com/NeLy-EPFL/dn_networks: cloned into `repo/dn_networks/` at b9e66203ab825187e5d9bd651a63e46c2d5f0ab0 (2024-04-15), 21 MB, licence file `LICENSE`. Not run.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41586_2024_7523_MOESM1_ESM.pdf` → `41586_2024_7523_MOESM1_ESM.md` beside it: 42,536 characters from 15 pages.
+- `data/supplementary/41586_2024_7523_MOESM2_ESM.pdf` → `41586_2024_7523_MOESM2_ESM.md` beside it: 0 characters.
+- `data/supplementary/41586_2024_7523_MOESM3_ESM.pdf` → `41586_2024_7523_MOESM3_ESM.md` beside it: 95,575 characters from 32 pages; 1 places to settle against the page.

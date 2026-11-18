@@ -32,3 +32,11 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - 10.5281/zenodo.8277452: Zenodo record 8277452: fetched into `data/zenodo-8277452/`: 1 files, 7 MB, each with the record's md5
 - 10.5281/zenodo.8263548: Zenodo record 8263548: fetched into `data/zenodo-8263548/`: 1 files, 15 MB, each with the record's md5
 - 10.5281/zenodo.8263524: Zenodo record 8263524: fetched into `data/zenodo-8263524/`: 1 files, 142 MB, each with the record's md5
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/41467_2023_41261_MOESM1_ESM.pdf` → `41467_2023_41261_MOESM1_ESM.md` beside it: 10,782 characters from 7 pages.
+- `data/supplementary/41467_2023_41261_MOESM2_ESM.pdf` → `41467_2023_41261_MOESM2_ESM.md` beside it: 53,271 characters from 20 pages.
+- `data/supplementary/41467_2023_41261_MOESM3_ESM.pdf` → `41467_2023_41261_MOESM3_ESM.md` beside it: 0 characters.

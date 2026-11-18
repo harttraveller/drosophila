@@ -29,3 +29,9 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 - https://github.com/elifesciences-publications/VNC_scRNAseq: cloned into `repo/VNC_scRNAseq/` at a69a3d75f348854f53b24dcbf9eb1b2b723f7f8c (2021-02-14), 0 MB, licence file `LICENSE`. Not run.
 - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141807: named in the statement; not fetched.
 - https://www.omicsdi.org/dataset/omics_ena_project/PRJEB22205: named in the statement; not fetched.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/elife-54074-transrepform.docx` → `elife-54074-transrepform.md` beside it: 5,104 characters.

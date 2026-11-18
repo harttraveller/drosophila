@@ -7,8 +7,19 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 - Link: https://arxiv.org/abs/2610.10023
 - By Europe PMC's record: Reply to Letter to the Editor: "Critical Appraisal of Caval Valve Implantation Procedure in 7 Cases of Torrential Tricuspid Regurgitation". *Anatolian journal of cardiology*, 2025. Open access: no.
 - Directory: paper/
-    - `2610.10023.pdf`: the journal's PDF, from https://arxiv.org/pdf/2610.10023
+    - `2610.10023.pdf`: arXiv's PDF, from https://arxiv.org/pdf/2610.10023
     - `2610.10023.md`: the transcription, made from the PDF with `uv run transcribe pdf`. **Not compared with the pages**: a PDF's text can give signs, tables and formulas wrongly.
+    - `source/2610.10023.eprint`: **the authors' TeX source**, from https://arxiv.org/e-print/2610.10023, unpacked in `source/unpacked/` (6 files). Nothing in it was run.
+    - `2610.10023.source.md`: **the transcription to read for maths and tables**, made from the authors' LaTeX (`main.tex`) with `uv run transcribe tex`. Its maths and tables are the authors' own text, not read from the page. What the tool reported:
+        - citations written as numbers: 41
+        - citation keys that no bibliography has: 40
+        -     SupplementalMaterial
+        -     aso_mushroom_2014
+        -     atanas_brain-wide_2023
+        -     barabasi_genetic_2020
+        -     bengochea_numerical_2023
+        -     bullmore_economy_2012
+        -     chen_data_based_2022
 
 ### Data and code
 

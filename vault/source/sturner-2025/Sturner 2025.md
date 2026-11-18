@@ -35,3 +35,10 @@ Fetched: 2026-11-17
 ### Named and not fetched
 
 - The software the article lists (navis, fafbseg, malevnc, coconatfly, fancr and others) and the connectomes themselves.
+
+## Supplementary documents transcribed
+
+By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
+
+- `data/supplementary/2024-06-12178B-s1/2024-06-12178B-SIGuide.docx` → `2024-06-12178B-SIGuide.md` beside it: 5,495 characters.
+- `data/supplementary/41586_2025_8925_MOESM2_ESM.pdf` → `41586_2025_8925_MOESM2_ESM.md` beside it: 0 characters.
