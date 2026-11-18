@@ -117,7 +117,7 @@ def main() -> None:
             return
         if args.dismiss:
             total = mentions.dismiss(judged, root)
-            print(f"{len(judged)} turned down; {total} on record in vault/{mentions.DISMISSED}")
+            print(f"{len(judged)} turned down; {total} on record in {mentions.DISMISSED}")
             return
         if args.write:
             print(f"{len(sure)} links written in {mentions.write(sure)} notes")

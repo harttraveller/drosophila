@@ -385,11 +385,11 @@ def test_a_mention_turned_down_is_not_listed_again(tmp_path: Path) -> None:
     text = "The stance duration is long (Q021).\nNo fly's stance duration is this.\n"
     repository = mention_vault(tmp_path, text)
     root = repository / "vault"
-    (root / "agent" / "workflow").mkdir(parents=True)
     found = mentions.find(notes.read(root), root)
     doubtful = [m for m in found.mentions if not m.sure]
     assert [m.line for m in doubtful] == [1, 2]
     assert mentions.dismiss(doubtful[1:], root) == 1
+    assert (repository / "tmp" / "vault linking dismissed.tsv").is_file()
     mentions.write([m for m in found.mentions if m.sure])
     again = mentions.find(notes.read(root), root)
     assert [(m.line, m.text) for m in again.mentions] == [(1, "stance duration")]

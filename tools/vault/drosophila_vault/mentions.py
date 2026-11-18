@@ -320,7 +320,8 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
                 at = lowered.find(key, end)
 
 
-DISMISSED = Path("agent") / "workflow" / "vault linking dismissed.tsv"
+# In the repository's `tmp/`, not in the vault: it goes stale as notes change and may be deleted.
+DISMISSED = Path("tmp") / "vault linking dismissed.tsv"
 
 
 def dismissal(mention: Mention, root: Path) -> str:
@@ -333,7 +334,7 @@ def find(notes: list[Note], root: Path | None = None) -> Found:
     """Every mention in the vault that is not a link, in the order of the notes.
 
     With the vault's `root`, the doubtful mentions a reader has already turned down (the file
-    `DISMISSED` there) are left out.
+    `DISMISSED`, in the repository the vault is in) are left out.
     """
     targets = _Targets(notes)
     found = Found([], Counter(), Counter(), Counter())
@@ -342,7 +343,7 @@ def find(notes: list[Note], root: Path | None = None) -> Found:
         if note.path.parent.name != "vault" and note.kind != "workflow":
             _in_note(note, targets, found)
     found.mentions.sort(key=lambda m: (str(m.path), m.line, m.start))
-    record = root / DISMISSED if root is not None else None
+    record = root.parent / DISMISSED if root is not None else None
     if root is not None and record is not None and record.is_file():
         turned_down = set(record.read_text(encoding="utf-8").split("\n"))
         found.mentions = [
@@ -353,7 +354,8 @@ def find(notes: list[Note], root: Path | None = None) -> Found:
 
 def dismiss(mentions: list[Mention], root: Path) -> int:
     """Write these doubtful mentions down as turned down. How many are now on record."""
-    record = root / DISMISSED
+    record = root.parent / DISMISSED
+    record.parent.mkdir(exist_ok=True)
     known = set(record.read_text(encoding="utf-8").split("\n")) if record.is_file() else set[str]()
     known |= {dismissal(mention, root) for mention in mentions}
     known.discard("")
