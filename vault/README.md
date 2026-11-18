@@ -1,0 +1,140 @@
+# The vault
+
+What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It opens in Obsidian as a vault, and `uv run vault check` reads it without Obsidian.
+
+**A pilot, begun 2026-11-17 on the branch `restructuring`.** Sources and questions have moved in. Findings, measurements, deviations and limitations are still in `meta/agent/docs/` and are referred to by name.
+
+## Why it is laid out this way
+
+At the time something is built, only what a search finds gets read, and a search finds what is worded like the query. So each source is read once, in full, with no feature in mind, and what it says is filed under the thing it is about. A decision then starts from the page of each thing it touches and has to account for every claim on it.
+
+## The notes
+
+| Folder | One note is | Named |
+|---|---|---|
+| `source/` | A source (an article, a dataset, code): what was fetched and checked, and, once it has been read, its claims | `source/mendes-2013/mendes-2013.md` |
+| `subject/` | Something claims are about that is not a cell: a quantity, a region, a part of the body, a behaviour | `subject/stance-duration.md` |
+| `cell-type/` | A cell type of the connectome, named exactly as the connectome names it (`LgLG3` is 162 neurons, not one). Other names for it (a paper's nickname, its counterpart in the other dataset) are aliases. No notes yet | `cell-type/LgLG3.md` |
+| `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links. No notes yet | `population/leg-sugar-cells.md` |
+| `question/` | An open research question (the rules are in its `README.md`) | `question/Q021-body-constants.md` |
+| `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001-….md` |
+
+Every note has a name that no other note has, so `[[mendes-2013]]` and `[[stance-duration]]` each mean one thing. `README.md` and `index.md` are a folder's own pages and are not linked to by name. Nothing under a source's `paper/`, `data/` or `repo/` is a note.
+
+## A claim
+
+A claim is one thing one source says about the fly, or about a model of the fly, that the simulation could get right or wrong; or the definition of a quantity the source measures. It is a list item under `## Claims` in the source's note, with an id that never changes:
+
+```markdown
+- Stance duration falls with walking speed: 230 ms less 54 ms for each unit of the natural logarithm of the speed in mm/s. ^c05
+    - kind:: measurement
+    - where:: Table 2, "Stance duration (Figure 7F)", wild type; Statistical analyses
+    - quote:: "WT slope | 47.2 | 3.3 | 0.0 | −70.9 | 9.9 | 0.0 | −1.3 × 10−4"
+    - about:: [[stance-duration]], [[walking-speed]]
+    - note:: The table prints no unit. Seconds, by the axis of Figure 2B, looked at on the page.
+```
+
+It is referred to as `[[mendes-2013#^c05]]`.
+
+| Field | | What it holds |
+|---|---|---|
+| `kind` | required | `measurement` (a number from an experiment), `observation` (a result with no number), `anatomy` (structure, connection, identity), `model` (an assumption, a parameter or a result of the authors' model), `interpretation` (what the authors conclude beyond what they show), `definition` |
+| `where` | required | Section, figure or table, as the source names it |
+| `quote` | required | The source's own words, copied from the transcription named in the note's `text`. `…` joins pieces that are apart. A table row is copied with its `\|`. The check looks for every quote in the transcription, so a claim cannot say what the text does not |
+| `about` | required | One or more subjects |
+| `conditions` | | Only what differs from the note's `## Conditions` |
+| `note` | | What a reader must know to use it: a unit taken from a figure, a definition that differs from another source's, a doubt |
+| `supports`, `contradicts`, `qualifies` | | Another claim. Written once, on the claim written later |
+| `bears-on` | | A question |
+
+Rules for writing them:
+
+- **Everything the source shows goes in**, not what looks useful today: each result in the text, the tables and the figure legends, each definition of a measured quantity, and, for a model, each assumption and parameter. A limit the authors put on one result goes in that claim's `note`; a limit of the whole method goes under `## Conditions`.
+- **One statement, one place.** A sentence with two results is two claims.
+- **A number keeps its unit and says what it is a number of.** Where the source's definition of a quantity is not the obvious one, the claim says so.
+- **What the authors conclude is `interpretation`**, kept apart from what they measured.
+- **What the source reports of another source is not a claim.** It goes under `## Leads` with the reference, to be read there.
+- **How the study was done is not a claim.** Animal, strain, sex, age, temperature, preparation, apparatus and numbers of animals go once under `## Conditions`, and "not stated" is written where the source does not say.
+- **The statement is in plain words and can be read alone.** It does not say "the authors" or "this study".
+- A value read from the transcription of a PDF is looked at on the page before it is written (`source/README.md` says why). A value from the publisher's XML is taken as printed. The note's `read` says which was done.
+
+## A source's note
+
+```markdown
+---
+kind: source
+key: mendes-2013
+title: "…"
+authors: …
+year: 2013
+doi: 10.7554/eLife.00231
+stage: claims            # fetched, or claims once it has been read and its claims written
+text: paper/PMC3545443.md  # the transcription the quotes are from
+conditions: …            # one line: animal, sex, temperature, preparation, how it was measured. Printed above this source's claims on every subject's page
+read: 2026-11-17, the whole text; Figure 2 and Table 2 looked at on the page
+---
+# Mendes 2013
+
+Two or three lines: what was done, in what animal, by what means.
+
+## Conditions
+## Claims
+## Leads
+## Files            (what was fetched and what was checked)
+```
+
+A source that has been fetched and not yet read has no front matter and only the last section.
+
+## A subject
+
+One note for each thing claims are about. It is named in lower case with dashes (`stance-duration`). Before making one, look for one that already means the same, and add an alias to it instead. A cell type and a population are laid out the same way, in their own folders; there is no note for a single neuron, because sources and code speak of types (a cell that is alone of its kind is a type with one cell a side). The facts a dataset gives for a type (how many cells, class, predicted transmitter, nerve) are to be written into its note by the build, not typed.
+
+```markdown
+---
+kind: subject
+type: quantity          # quantity, region, body-part, behaviour
+aliases: [stance time]
+---
+# Stance duration
+
+What it is, in a line, with the definitions that sources differ on.
+
+## What the sources say      (written by hand, dated: where they agree, where they differ and by what)
+## In the project            (where the code holds it, as `code::` lines; limitations, questions, decisions)
+## Claims                    (written by `uv run vault build`; not edited by hand)
+```
+
+A line `- code:: crates/drosophila-core/src/sim/body.rs :: fn stance` names a file and a piece of text in it. The check fails when either is gone, so a subject cannot point at code that has moved.
+
+## A decision
+
+```markdown
+---
+kind: decision
+id: D001
+status: standing        # standing (in the code), proposed, replaced
+subjects: [stance-duration, swing-duration]
+---
+# D001: …
+
+What is done, and where.
+
+## Claims
+
+| Claim | | Why |
+|---|---|---|
+| [[deangelis-2019#^c04]] | used | … |
+| [[mendes-2013#^c05]] | set aside | … |
+```
+
+Every claim on each of the decision's subjects is in the table, marked `used`, `set aside` or `open` (not yet weighed). The check fails when one is missing, which is the point: a claim can be set aside, with a reason, but it cannot be overlooked. `uv run vault rows D001-…` adds the missing ones as `open`, so that a newly read source shows up in every decision it bears on.
+
+## The check
+
+- `uv run vault check`: every link leads to a note or a claim; every claim has its fields; every quote is in its source's text (where the text is on this machine: transcriptions are not committed); every `code::` line still finds its text; every decision accounts for every claim on its subjects. It then reports which subjects rest on one source and which sources have claims no decision has weighed.
+- `uv run vault build`: writes the `## Claims` section of every subject.
+- `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there.
+
+## In Obsidian
+
+Open `vault/` as a vault. In Settings, Files and links, add `source/*/data/` and `source/*/repo/` to "Excluded files": those folders hold other people's files, some of them Markdown, and they are not notes. `key:: value` lines are plain text to Obsidian and fields to the Dataview plugin.
