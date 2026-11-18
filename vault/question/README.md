@@ -73,3 +73,4 @@ Two or three sentences that say what is not known.
 | [[Q028 leg motor neurons\|Q028]] | Which leg motor neuron moves which joint which way, how hard, and at what tick can the brain hold a leg? | open | both | agent |
 | [[Q029 which animal is the body\|Q029]] | Which animal is the body, and how far is it from the male the connectome is of? | open | literature | agent |
 | [[Q030 the tick\|Q030]] | What should stand where the tick stands: how long does a fly take from a change at a sense to a change at a muscle, path by path? | open | both | user |
+| [[Q031 where glutamate excites\|Q031]] | Where in the fly does [[glutamate]] excite and where does it inhibit, and what does giving it one sign cost the model? | open | both | user |

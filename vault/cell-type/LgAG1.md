@@ -5,7 +5,7 @@ Taste cells of the leg bristles that ascend to the brain.
 
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 25.
@@ -15,9 +15,9 @@ Taste cells of the leg bristles that ascend to the brain.
 - `rootSide`: R (13), L (12).
 - `entryNerve`: ProLN (10), MetaLN (8), MesoLN (7).
 - `mancType`: SAch02 (25).
-- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (25).
-- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (25).
-- Transmitter the table settles on (`consensus_nt`): acetylcholine (25).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[acetylcholine]] (25).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[acetylcholine]] (25).
+- Transmitter the table settles on (`consensus_nt`): [[acetylcholine]] (25).
 
 ## What the sources say
 

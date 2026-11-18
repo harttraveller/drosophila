@@ -23,8 +23,18 @@ COLUMNS = [
     "exitNerve", "receptorType", "dimorphism", "fruDsx", "synonyms", "flywireType",
     "hemibrainType", "mancType",
 ]  # fmt: skip
+# The transmitters the tables name, and the note of each. `unclear` is not one.
+NAMED = {
+    "acetylcholine": "acetylcholine",
+    "gaba": "GABA",
+    "glutamate": "glutamate",
+    "histamine": "histamine",
+    "dopamine": "dopamine",
+    "serotonin": "serotonin",
+    "octopamine": "octopamine",
+}
 TITLE = "In the connectome"
-HEAD = "<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->"
+HEAD = "<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->"
 REST = """
 ## What the sources say
 
@@ -53,10 +63,18 @@ def read(path: Path, columns: list[str]) -> dict[str, list[object]]:
     return {name: table.column(name).to_pylist() for name in wanted}
 
 
-def _counted(values: list[object]) -> str:
+def _linked(value: str) -> str:
+    """A transmitter as a link to its note; anything else as it is."""
+    note = NAMED.get(value)
+    if note is None:
+        return value
+    return f"[[{note}]]" if note == value else f"[[{note}|{value}]]"
+
+
+def _counted(values: list[object], linked: bool = False) -> str:
     counts = Counter("none" if value is None else str(value) for value in values)
     ordered = sorted(counts.items(), key=lambda item: (item[0] == "none", -item[1], item[0]))
-    return ", ".join(f"{value} ({count})" for value, count in ordered)
+    return ", ".join(f"{_linked(v) if linked else v} ({count})" for v, count in ordered)
 
 
 def facts(sources: Path, names: list[str]) -> dict[str, list[str]]:
@@ -96,18 +114,62 @@ def facts(sources: Path, names: list[str]) -> dict[str, list[str]]:
         for column, words in said.items():
             values = predicted[name].get(column, [])
             if values:
-                lines.append(f"- {words} (`{column}`): {_counted(values)}.")
+                lines.append(f"- {words} (`{column}`): {_counted(values, linked=True)}.")
         out[name] = lines
     return out
 
 
-def write(folder: Path, name: str, lines: list[str]) -> Path:
-    """Put the section into the type's note, making the note if it is not there."""
+def transmitter_facts(sources: Path) -> dict[str, list[str]]:
+    """For each transmitter's note, the lines of its section: how much of the dataset uses it."""
+    annotations = read(sources / ANNOTATIONS, ["bodyId", "type"])
+    kind = dict(zip(annotations["bodyId"], annotations["type"], strict=True))
+    table = read(sources / TRANSMITTERS, ["body", "consensus_nt", "celltype_predicted_nt"])
+    neurons: Counter[str] = Counter()
+    by_type: dict[str, Counter[str]] = {}
+    predicted: dict[str, set[str]] = {}
+    rows = 0
+    for body, settled, for_type in zip(
+        table["body"], table["consensus_nt"], table["celltype_predicted_nt"], strict=True
+    ):
+        if body not in kind:
+            continue
+        rows += 1
+        name = kind[body]
+        if isinstance(settled, str):
+            neurons[settled] += 1
+            if isinstance(name, str):
+                by_type.setdefault(settled, Counter())[name] += 1
+        if isinstance(for_type, str) and isinstance(name, str):
+            predicted.setdefault(for_type, set()).add(name)
+    out: dict[str, list[str]] = {}
+    for value, note in NAMED.items():
+        most = by_type.get(value, Counter()).most_common(10)
+        with_most = ", ".join(f"`{name}` ({count:,})" for name, count in most)
+        types = len(predicted.get(value, set()))
+        out[note] = [
+            f"- Dataset: {DATASET} (`{TRANSMITTERS}`, for the neurons of `{ANNOTATIONS}`).",
+            f"- Neurons the table settles on it (`consensus_nt`): {neurons[value]:,} of the "
+            + f"{rows:,} that have a row; {len(kind):,} neurons are annotated.",
+            f"- Cell types predicted to use it (`celltype_predicted_nt`): {types:,}.",
+            f"- The types with most such neurons: {with_most}.",
+        ]
+    return out
+
+
+def write(
+    folder: Path,
+    name: str,
+    lines: list[str],
+    kind: str = "cell-type",
+    aliases: tuple[str, ...] = (),
+) -> Path:
+    """Put the section into the note, making the note if it is not there."""
     path = folder / f"{name}.md"
     text = "\n".join([f"## {TITLE}", "", HEAD, "", *lines])
     if not path.is_file():
         folder.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"---\nkind: cell-type\n---\n{text}\n{REST}", encoding="utf-8")
+        also = "".join(f"aliases:\n  - {alias}\n" for alias in aliases)
+        path.write_text(f"---\nkind: {kind}\n{also}---\n{text}\n{REST}", encoding="utf-8")
         return path
     old = path.read_text(encoding="utf-8").rstrip("\n")
     span = section(old, TITLE)

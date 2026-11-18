@@ -43,6 +43,6 @@ Both were silent: the report of `transcribe jats` was clean and whole figure leg
 
 ## Later still: Seki 2010 closed; what Dryad asks for
 
-- The user found [[Seki 2010]]'s supplement at the foot of the article page: one PDF, Supplemental Figs. 1 to 4 (8 pages), transcribed. Supplemental Fig. 4 is the GABA and ChAT staining behind the article's counts ([[Q012 lln1 bc sign|Q012]]). Ticked: 29 boxes.
+- The user found [[Seki 2010]]'s supplement at the foot of the article page: one PDF, Supplemental Figs. 1 to 4 (8 pages), transcribed. Supplemental Fig. 4 is the [[GABA]] and ChAT staining behind the article's counts ([[Q012 lln1 bc sign|Q012]]). Ticked: 29 boxes.
 - **Corrected: Dryad does not need an account.** The user showed the request a browser makes; the site hands files out through that request, behind a check a plain fetch does not pass, and only the API wants a token. Every README and index line that said "account" was changed. The download stays the user's: the browser's cookies and tokens were not replayed.
 - The user's request lists the six files of [[DeAngelis 2019]]'s dataset with their sizes, which sum to the record's 8,329,531,331 bytes; they are in that folder's README, to check the zip against when it arrives.

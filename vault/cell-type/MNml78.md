@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 6.
@@ -15,7 +15,7 @@ kind: cell-type
 - `mancType`: MNml78 (6).
 - Transmitter predicted for the type (`celltype_predicted_nt`): unclear (6).
 - Transmitter predicted neuron by neuron (`predicted_nt`): unclear (6).
-- Transmitter the table settles on (`consensus_nt`): glutamate (6).
+- Transmitter the table settles on (`consensus_nt`): [[glutamate]] (6).
 
 ## What the sources say
 

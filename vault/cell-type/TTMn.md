@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 2.
@@ -13,9 +13,9 @@ kind: cell-type
 - `somaNeuromere`: T2 (2).
 - `exitNerve`: PDMNp (2).
 - `mancType`: TTMn (2).
-- Transmitter predicted for the type (`celltype_predicted_nt`): histamine (2).
-- Transmitter predicted neuron by neuron (`predicted_nt`): histamine (1), unclear (1).
-- Transmitter the table settles on (`consensus_nt`): glutamate (2).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[histamine]] (2).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[histamine]] (1), unclear (1).
+- Transmitter the table settles on (`consensus_nt`): [[glutamate]] (2).
 
 ## What the sources say
 

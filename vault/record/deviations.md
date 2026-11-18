@@ -76,7 +76,7 @@ Added 2026-11-14.
 
 ## 4. Visual input at motion and loom cells
 
-The literature harness does not drive the photoreceptors. Image motion is measured by the body and injected at the motion-sensitive cells (T4, T5 and others), and a looming object at [[LC4]] and [[LPLC2]]. Vision from the photoreceptors does not work in this model ([[fidelity]], section [[fidelity#6. Sign choices|6]]: light produces the photoreceptors' own spikes and nothing downstream once histamine inhibits, as it does in the fly).
+The literature harness does not drive the photoreceptors. Image motion is measured by the body and injected at the motion-sensitive cells (T4, T5 and others), and a looming object at [[LC4]] and [[LPLC2]]. Vision from the photoreceptors does not work in this model ([[fidelity]], section [[fidelity#6. Sign choices|6]]: light produces the photoreceptors' own spikes and nothing downstream once [[histamine]] inhibits, as it does in the fly).
 
 - **Expected effect:** further from the fly at the eye, since the body does the eye's computation by hand. Closer downstream than the alternative, which is no visual behaviour at all.
 

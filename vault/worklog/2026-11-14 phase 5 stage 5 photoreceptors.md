@@ -8,7 +8,7 @@
 - **`sim/eye.rs`**: the eyes have the animal's ommatidia, named by their hex coordinates, in place of a regular lattice. The layout rule is in the code's documentation and in [[deviations|deviations.md]].
 - **`sim/world.rs`**: fills `ommatidium` from the eye. **`sim/creature.rs`**: the brain does not hear it unless asked.
 - **`tools/validate/drosophila_validate/literature.py`**: 1,332 entries from ommatidia to their R7 and R8 neurons. Harness id `f80da04ea32fd174`.
-- **`experiments/seeing-by-photoreceptors.json`**: the two paths, each alone, both, neither, and the photoreceptors with histamine excitatory.
+- **`experiments/seeing-by-photoreceptors.json`**: the two paths, each alone, both, neither, and the photoreceptors with [[histamine]] excitatory.
 - Tests: the annotation table, the channel list's third version, the eye of the animal, the world filling the channel; the pinned counts in the Rust and Python tests.
 
 ## Decisions

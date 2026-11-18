@@ -63,7 +63,7 @@ Not in the first version:
 - A GPU backend.
 - The female connectome, mating, and the evolutionary search itself.
 - Learning or plasticity. Six projects tried it and none showed improvement through the connectome. It is phase 9, and the kernel is built so it stays possible (rule 15).
-- Slow chemical modulation (dopamine, serotonin, octopamine, neuropeptides). The Shiu model has only fast connections. It is phase 10, and the graph file and the kernel are built so it can be added without rework (rule 16).
+- Slow chemical modulation ([[dopamine]], [[serotonin]], [[octopamine]], neuropeptides). The Shiu model has only fast connections. It is phase 10, and the graph file and the kernel are built so it can be added without rework (rule 16).
 - Vision from photoreceptors. It does not work in this model; visual signals are measured by the body and injected at motion and loom detecting cells.
 - Muscle-level control of legs and wings.
 
@@ -203,7 +203,7 @@ One rule keeps slow chemical signalling possible (asked for 2026-11-13; the goal
 
 | # | Rule | Phase |
 |---|---|---|
-| 16 | A connection can be of more than one kind. The fast, signed connection of the Shiu model is one kind. A second kind acts slowly on how strongly its target responds, which is what dopamine, serotonin and octopamine do. Two things follow now, before any such mechanism exists. The graph file keeps the connections of modulatory neurons as a separate set instead of discarding them when their fast sign is 0. The kernel gives every neuron of every fly a gain that something outside the fast network can drive. With nothing driving it the gain is neutral and results are bit-identical to the plain model | 2, 10 |
+| 16 | A connection can be of more than one kind. The fast, signed connection of the Shiu model is one kind. A second kind acts slowly on how strongly its target responds, which is what [[dopamine]], [[serotonin]] and [[octopamine]] do. Two things follow now, before any such mechanism exists. The graph file keeps the connections of modulatory neurons as a separate set instead of discarding them when their fast sign is 0. The kernel gives every neuron of every fly a gain that something outside the fast network can drive. With nothing driving it the gain is neutral and results are bit-identical to the plain model | 2, 10 |
 
 One rule keeps the Rust crate complete (asked for 2026-11-14):
 
@@ -217,7 +217,7 @@ One rule keeps the simulation honest (asked for 2026-11-14; in full in `AGENTS.m
 |---|---|---|
 | 18 | Nothing outside the simulated nervous system starts, stops, chooses or times a behaviour. When the fly does something a real fly would not, that is a finding and a ticket, resolved by research, and not something to correct with an added mechanism. The body and the world may hold stand-ins, which carry out what the brain asks at a grain they do not resolve; each is declared, listed in [[deviations]] and can be switched off. An input an experimenter applies is a stated condition of a run. A goal that could only be met by engineering a behaviour is reported as not met | 5 onward |
 
-Why rule 16 is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a dopamine neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
+Why rule 16 is a rule and not only a later phase: the limit is in the model, which we control, not in the connectome. The connectome says where a [[dopamine]] neuron connects and with how many contacts. It does not say which receptor the target has, how strong the effect is or how long it lasts. Those numbers have to come from published experiments (phase 10), and the model must have somewhere to put them.
 
 ---
 
@@ -318,11 +318,11 @@ What was built (2026-11-13). The format and every build rule are specified in [[
 - **One file per graph**, not a graph file with tables beside it. The neuron table, the unit table and the manifest are sections of the graph file, so they cannot be mismatched, and one content hash covers all of it.
 - **The neuron table is the whole MaleCNS annotation table** for the kept neurons (all 36 columns), plus `side`, `role`, `transmitter` and `sign`. Selectors written against the published column names work unchanged.
 - **Units are one cell type on one side**: 751 sensory, 367 motor, 951 descending and 1,093 ascending. Neurons with a role and no cell type are in no unit (937 sensory, 10 motor, 6 descending, 5 ascending); the manifest counts them. The coarser units the search may start from (organ and nerve) are not built yet; the table's selector column already allows them.
-- **Two sign policies are built in.** `shiu` is the published rule applied literally. `cautious` makes histamine inhibitory and gives dopamine, serotonin, octopamine and unpredicted neurons no fast effect. `data build` uses `shiu` because decision 3 makes the plain Shiu model the library default. Phase 3 chooses the default preset; the manifest already reports what each choice touches (for example, zeroing unpredicted neurons would remove 588,262 edges).
+- **Two sign policies are built in.** `shiu` is the published rule applied literally. `cautious` makes [[histamine]] inhibitory and gives [[dopamine]], [[serotonin]], [[octopamine]] and unpredicted neurons no fast effect. `data build` uses `shiu` because decision 3 makes the plain Shiu model the library default. Phase 3 chooses the default preset; the manifest already reports what each choice touches (for example, zeroing unpredicted neurons would remove 588,262 edges).
 - **The loader reads the file into memory** and checks every hash and rule on each open (0.19 s for MaleCNS). The layout allows memory-mapping; nothing needs it yet.
 - **FlyWire v783 and v630** are built from Shiu's files as published. The FlyWire downloads are now opt-in (`drosophila data download --flywire`).
 - **The verifier** (`tools/verify/`, `uv run verify-graph`) was written by a separate agent from the specification alone. It re-derives the neurons, the graph arrays, every account and the unit table from the raw tables, and agrees exactly with the builder on nine graphs built from the real data: the three defaults, and six with other neuron rules, sign policies, thresholds and type overrides. On synthetic data the two also produce byte-identical graph arrays, in every run of `uv run check`.
-- Changed the same day, ahead of phase 2 (rule 16): the file format is now version 2. A policy gives each transmitter one of four effects: fast excitation, fast inhibition, modulatory, or none. The connections of modulatory neurons are kept as a second edge set with unsigned counts, and `cautious` uses it for dopamine, serotonin and octopamine (541 neurons, 435,541 connections). The verifier was updated from the specification alone by a separate agent and passes on nine graphs built from the real data, four of them with modulatory edges.
+- Changed the same day, ahead of phase 2 (rule 16): the file format is now version 2. A policy gives each transmitter one of four effects: fast excitation, fast inhibition, modulatory, or none. The connections of modulatory neurons are kept as a second edge set with unsigned counts, and `cautious` uses it for [[dopamine]], [[serotonin]] and [[octopamine]] (541 neurons, 435,541 connections). The verifier was updated from the specification alone by a separate agent and passes on nine graphs built from the real data, four of them with modulatory edges.
 - Not done: annotations for FlyWire neurons (the published files have none; phase 3 uses Shiu's identifier lists), and graph positions for drawing (the annotation table's `somaLocation` is carried through for phase 6).
 
 ### Phase 2: kernel
@@ -412,7 +412,7 @@ Work:
 - Answer the open questions by experiment, each with a control:
   - Does the network settle into self-sustaining activity on MaleCNS, for which stimuli, after how long? Read per region, not only a global count.
   - Which weight scale, with which contact threshold? Projects disagree fourfold (0.075 to 0.32 mV). Sweep and look for a plateau on two pathways at once.
-  - Which sign for histamine, monoamines and unpredicted neurons, and how many neurons and edges each choice touches.
+  - Which sign for [[histamine]], monoamines and unpredicted neurons, and how many neurons and edges each choice touches.
   - Is a 0.5 ms step acceptable against 0.1 ms on the numbers above?
   - Do 32-bit and 64-bit state agree in population statistics over 10 s?
 - A Shiu-compatible entry point (`run_exp`), so the upstream validation runs on our kernel unchanged.
@@ -426,7 +426,7 @@ What was found (2026-11-13). Everything is in [[fidelity]]; the experiments are 
 - **FlyWire**: all five experiments the authors ship results for are reproduced inside their own spread ([[MN9]] at 67.6 ± 5.3 Hz against 67.0 ± 6.6, and so on), with the mean rates of all neurons correlating at 0.9995 or better. [[LC4]] to the Giant Fiber on v783 gives 133 Hz.
 - **MaleCNS, independent figure**: [[MN9]] left 50.6 ± 9.6 Hz against a reported 53.0, right 0.2 against 0.2, and total spikes within 0.3%.
 - **Self-sustaining activity**: at rest the network is silent. Under the published signs any input tested takes it to over a million spikes per second within 100 to 200 ms, and it stays there without input.
-- **Signs**: treating unpredicted neurons as excitatory is the largest single cause. Histamine decides whether light reaches anything beyond the photoreceptors. No sign choice alone removes the activity left after a smell.
+- **Signs**: treating unpredicted neurons as excitatory is the largest single cause. [[histamine|Histamine]] decides whether light reaches anything beyond the photoreceptors. No sign choice alone removes the activity left after a smell.
 - **Weight and threshold**: under the published signs no weight gives a sugar response without runaway. Under `cautious`, 0.2 mV is a working point between a dead pathway (0.15) and lasting activity (0.275). It is not a plateau. A contact threshold changes little.
 - **Step**: see decision 5. **Width**: 32-bit and 64-bit state agree in every statistic over 10 s.
 - **`run_exp`**: `drosophila.shiu.run_exp` has the authors' signature and result file.
@@ -754,13 +754,13 @@ After the first version. A pipeline that modifies connections, in two forms:
 - **Offline**: produce a changed graph file and simulate it. This reuses the derived-graph mechanism from the controls and the round trip in phase 4.
 - **Online**: weights change while the fly runs, through the per-fly overlay (rule 15) and a learning rule in the kernel.
 
-**Reward and punishment as a direct input** (decided 2026-11-14 to wait for this phase). Two sensor channels, `reward` and `punishment`, connected by the harness to the dopamine neurons of the mushroom body (316 in the PAM cluster, 16 in PPL1), with a one-line call in the Rust crate and in Python. It is built together with the first learning rule and not before: until a connection can change, the input has no effect that could be measured, and so nothing to check it against. Design notes are in [[backlog]].
+**Reward and punishment as a direct input** (decided 2026-11-14 to wait for this phase). Two sensor channels, `reward` and `punishment`, connected by the harness to the [[dopamine]] neurons of the mushroom body (316 in the PAM cluster, 16 in PPL1), with a one-line call in the Rust crate and in Python. It is built together with the first learning rule and not before: until a connection can change, the input has no effect that could be measured, and so nothing to check it against. Design notes are in [[backlog]].
 
 Start with the mushroom body, where a real fly's associative learning happens and the synapses involved can be identified in MaleCNS. Every result is compared with the same training on a shuffled graph. Six reference projects tried plasticity and none showed behaviour improving through it, so this is exploratory and has no "done when".
 
 ### Phase 10: modulation
 
-The Shiu model has one kind of connection: a fast push on the target's voltage. Real flies also signal slowly, through chemicals that change how strongly neurons respond over seconds to minutes. Phase 1 counted what is at stake in MaleCNS: 541 dopamine, serotonin and octopamine neurons with 435,541 outgoing connections, which the `shiu` policy treats as fast excitation and the `cautious` policy leaves out. Neither is what the fly does.
+The Shiu model has one kind of connection: a fast push on the target's voltage. Real flies also signal slowly, through chemicals that change how strongly neurons respond over seconds to minutes. Phase 1 counted what is at stake in MaleCNS: 541 [[dopamine]], [[serotonin]] and [[octopamine]] neurons with 435,541 outgoing connections, which the `shiu` policy treats as fast excitation and the `cautious` policy leaves out. Neither is what the fly does.
 
 The connectome cannot supply these mechanisms, so this phase is research first and code second.
 
@@ -773,7 +773,7 @@ Work, in order:
    - what is established, what is disputed and what is unknown. Every entry carries its citation.
 
    The same survey covers three related gaps in the fast model:
-   - fast transmitters whose sign depends on the receptor (glutamate excites some targets);
+   - fast transmitters whose sign depends on the receptor ([[glutamate]] excites some targets);
    - the 3,177 neurons with no usable transmitter prediction, where an experiment may have identified the transmitter;
    - neuropeptides, which the transmitter table does not cover at all.
 2. **Sign overrides from the survey**, as a named sign policy with a source for each override. This needs no new mechanism and can be tested as soon as phase 3 is done.

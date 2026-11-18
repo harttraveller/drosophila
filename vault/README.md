@@ -16,6 +16,7 @@ At the time something is built, only what a search finds gets read, and a search
 | `subject/` | Something claims are about that is not a cell: a quantity, a region, a part of the body, a behaviour | `subject/stance duration.md` |
 | `cell-type/` | A cell type of the connectome, named exactly as the connectome names it (`LgLG3` is 162 neurons, not one). Other names for it (a paper's nickname, its counterpart in the other dataset) are aliases | `cell-type/LgLG3.md` |
 | `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links | `population/leg sugar cells.md` |
+| `transmitter/` | A transmitter the connectome's tables name: what the dataset holds of it, the sign each policy of the model gives it, and the claims about what it does in the fly | `transmitter/glutamate.md` |
 | `question/` | An open research question (the rules are in its `README.md`) | `question/Q021 body constants.md` |
 | `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001 the stepping law of the gait stand-in.md` |
 | `record/` | The project's running records, each one list the whole project adds to: `findings`, `fidelity` (measurements), `deviations`, `limitations`, `references`, `saturation`, `benchmarks` | `record/limitations.md` |
@@ -181,6 +182,7 @@ Every claim on each of the decision's subjects is in the table, marked `used`, `
 - `uv run vault build`: writes the `## Claims` section of every subject, and the line number of every link into code.
 - `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there. The decision is given by its number (`D001`).
 - `uv run vault cell-type <type> …`: writes what the dataset says of each type into its note (above). It needs the tables, so it is run by hand and is not part of the check.
+- `uv run vault transmitter`: the same for the seven transmitters. A cell type's note links to the transmitters predicted for it.
 - `uv run vault mentions`: where a note is mentioned and not linked. `--write` links the mentions that are beyond doubt, `--judge` lists the doubtful ones and `--accept` links the ones a reader kept. `agent/workflow/vault linking.md` says how it is run.
 - `uv run vault orphans`: the notes that no other note links to, folder by folder. A source that nothing cites yet is one; so is any note that others only name in backticks.
 

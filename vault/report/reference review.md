@@ -152,16 +152,16 @@ Notes on selection:
 
 | Transmitter | Shiu (reconstructed from the file) | Others |
 |---|---|---|
-| Acetylcholine | +1 | +1 everywhere |
-| GABA, glutamate | -1 | -1 nearly everywhere |
-| Histamine | no such class in FlyWire predictions, so +1 | -1 in every MaleCNS project that names it |
-| Dopamine, serotonin, octopamine | +1 | 0 in `flyverse-core`, `Jhongdlp--FlyBrain`, `flyfear`, `desktop-fly`; a slow trace with no fast effect in `fly-wirehead` |
+| [[acetylcholine\|Acetylcholine]] | +1 | +1 everywhere |
+| [[GABA]], [[glutamate]] | -1 | -1 nearly everywhere |
+| [[histamine\|Histamine]] | no such class in FlyWire predictions, so +1 | -1 in every MaleCNS project that names it |
+| [[dopamine\|Dopamine]], [[serotonin]], [[octopamine]] | +1 | 0 in `flyverse-core`, `Jhongdlp--FlyBrain`, `flyfear`, `desktop-fly`; a slow trace with no fast effect in `fly-wirehead` |
 | No prediction | +1 (but those FlyWire neurons have no outputs) | +1, 0, edge dropped, or a class-based guess |
 
 - **On MaleCNS these choices are real.** 3,177 kept neurons have no usable prediction, including 477 [[TmY14]] cells and 390 motor neurons. 7,891 are histaminergic (mainly photoreceptors) and would be excitatory under Shiu's literal rule, which is the wrong sign.
-- **Reported effects.** Unknown-as-excitatory gave `flyverse-core` "a 300 Hz runaway" of the central brain and spread odour activity across the antennal lobe in `Lulzx--fly-brain`. Setting monoamines to 0 changed [[DNa02]]'s resting rate sixfold in `closed-loop-fly`. Driving dopamine neurons as fast excitation cut feeding from 28 to 2.5 Hz in `barfly`.
-- **Use `consensus_nt`, not `predicted_nt`.** They differ for 20,126 neurons. Kenyon cells are predicted dopamine but consensus acetylcholine.
-- **The `Model.strandbeest()` overrides are deviations from the published consensus.** [[lLN1_bc]] (30 cells) is acetylcholine in `consensus_nt`. `Lulzx--fly-brain` keeps it excitatory and says it is cholinergic by ground truth. The override may still be useful, but it must be labelled as an override.
+- **Reported effects.** Unknown-as-excitatory gave `flyverse-core` "a 300 Hz runaway" of the central brain and spread odour activity across the antennal lobe in `Lulzx--fly-brain`. Setting monoamines to 0 changed [[DNa02]]'s resting rate sixfold in `closed-loop-fly`. Driving [[dopamine]] neurons as fast excitation cut feeding from 28 to 2.5 Hz in `barfly`.
+- **Use `consensus_nt`, not `predicted_nt`.** They differ for 20,126 neurons. Kenyon cells are predicted [[dopamine]] but consensus [[acetylcholine]].
+- **The `Model.strandbeest()` overrides are deviations from the published consensus.** [[lLN1_bc]] (30 cells) is [[acetylcholine]] in `consensus_nt`. `Lulzx--fly-brain` keeps it excitatory and says it is cholinergic by ground truth. The override may still be useful, but it must be labelled as an override.
 - `Model.sign_overrides` cannot express "0", a transmitter-level table, or an override keyed by a pre- and post-type pair (`fly-wirehead` needs one).
 
 **Weight scale** (research doc section 5.3 gives 0.30 to 0.32 mV for MaleCNS):
@@ -416,7 +416,7 @@ Also missing:
 - `class` is set for 26,513 neurons, mostly sensory: visual, olfactory, gustatory, mechanosensory, mechanosensory_tactile, mechanosensory_proprioceptive, hygrosensory, thermosensory, Kenyon_Cell, and others.
 - `subclass` is overloaded: sense organ (`chordotonal organ`, `campaniform sensilla`, `hair plate`, `haltere`, `labellar bristle`, `wind_gravity`, `auditory`), body part, and motor or descending target codes.
 - Other useful columns: `instance`, `somaSide`, `rootSide`, `entryNerve`, `exitNerve`, `somaNeuromere`, `synonyms` (carries names such as oDN1, BDN2, aDN1), `flywireType` (filled for 86%, the bridge to FlyWire), `assignedOlHex1/2`, `statusLabel`.
-- Transmitter file: use `consensus_nt`. Counts among the 166,700: acetylcholine 103,720; glutamate 29,302; GABA 22,069; histamine 7,891; unclear 2,999; dopamine 392; octopamine 101; serotonin 48. The file also has per-neuron confidence and a `ground_truth` column that no project uses.
+- Transmitter file: use `consensus_nt`. Counts among the 166,700: [[acetylcholine]] 103,720; [[glutamate]] 29,302; [[GABA]] 22,069; [[histamine]] 7,891; unclear 2,999; [[dopamine]] 392; [[octopamine]] 101; [[serotonin]] 48. The file also has per-neuron confidence and a `ground_truth` column that no project uses.
 - Motor neurons by `subclass`: front, middle, hind leg (`fl`, `ml`, `hl`) 135 / 116 / 130; abdomen `ad` 214; wing `wm` 67; proboscis `pm` 67; neck `nm` 44; haltere `hm` 16; antenna `am` 13.
 - Leg motor neurons are typed by muscle (`Ti flexor MN`, `Tr extensor MN`, and so on). Pools are small and uneven: tibia flexors about 15 per leg, extensors 2 to 4. A muscle-to-joint table is in report D.
 
@@ -551,7 +551,7 @@ Ordered by how much each changes the prototype.
 1. **Refractory input: dropped or held?** A minimal Brian2 script settles it. It decides about 20% of spikes.
 2. **Does the self-sustaining state appear on our graph at 0.275 mV, for which stimuli, and after how long?** Run for several seconds and read per region, not only a global count.
 3. **Which weight, and with what graph threshold?** Sweep and look for a plateau on two pathways at once (sugar to [[MN9]], looming to Giant Fiber), each against a matched control.
-4. **Which sign policy for histamine, monoamines and unpredicted neurons?** Report how many neurons and edges each choice touches.
+4. **Which sign policy for [[histamine]], monoamines and unpredicted neurons?** Report how many neurons and edges each choice touches.
 5. **Does any forward signal exist under our encoders?** Read [[DNg100]], [[DNg97]] and [[DNp09]] under optic-flow and small-target drive.
 6. **Does tilt on the `wind_gravity` cells produce anything except grooming?**
 7. **Is the left-right bias in [[DNa02]] explained by unequal population sizes?** Normalise per side and compare.

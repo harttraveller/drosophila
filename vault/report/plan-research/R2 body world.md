@@ -301,13 +301,13 @@ The body is never the bottleneck when it is kinematic; it is the whole cost when
 
 | Project | Variable | Update | Coupling to brain |
 |---|---|---|---|
-| Lulzx | energy 0..1 | `dE/dt = -(1/240 + abs(v)/180 + 1/40 if flying)`; intake `0.15 * sugar * (0.3 + 0.7 pump)`; heat and zero energy drain health [S*] (`src/sim/fly.js:236-246`) | sugar gain `0.6 + 0.9 (1 - E)`, bitter gain `0.6 + 0.8 E`; hunger `(0.7 - E)/0.6`; AKH (5 s) and insulin (10 s) variables feed octopamine arousal [S*] |
+| Lulzx | energy 0..1 | `dE/dt = -(1/240 + abs(v)/180 + 1/40 if flying)`; intake `0.15 * sugar * (0.3 + 0.7 pump)`; heat and zero energy drain health [S*] (`src/sim/fly.js:236-246`) | sugar gain `0.6 + 0.9 (1 - E)`, bitter gain `0.6 + 0.8 E`; hunger `(0.7 - E)/0.6`; AKH (5 s) and insulin (10 s) variables feed [[octopamine]] arousal [S*] |
 | flyverse | energy 0..1, start 0.6 | `-(1/300 + 0.15 per metre walked)`; `+1/15` per second feeding; stop at 0.95, resume below 0.7 (`flyverse/body.py:183-216`) [S] | scales an odour-gated upwind program that is off by default |
 | minecraft | hunger 0..1 | empties in about 10 minutes; `+0.02 * nutrition` per contact tick | **none**; a design exists: sugar receptor rate `(40 + 160 hunger)` Hz [P] |
 | desktop-fly-linux | satiety | `+0.32/s` feeding, `-1/240` per second; stop at 0.75 [S*] | steering gain |
 | snedea | hunger, fear, fatigue, curiosity, groom | per 500 ms tick | pulses into a "drive group" of endocrine neurons [S*] |
 | gnat | circadian activity, sleep | piecewise table; idle timers | `activity_scale = (1 - 0.35 (1 - circ)) * 0.75 if sleepy`; a raw multiplier "silences the network" [P] |
-| barfly | intoxication | `+0.3` per drink, decays over 600 s | scales every GABA synapse up to 1.7x [S*] |
+| barfly | intoxication | `+0.3` per drink, decays over 600 s | scales every [[GABA]] synapse up to 1.7x [S*] |
 
 No repository has a calibrated energy budget, meal size, water balance or starvation death [S*]. Every time constant above is demo-scale; flyverse says so: "a full tank lasts ~4 min of walking, a meal takes ~15 s" [S].
 

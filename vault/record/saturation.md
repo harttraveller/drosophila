@@ -64,7 +64,7 @@ Ordered by how much of the effect I expect each to explain. "Status" says whethe
 
 ### H1. The published sign rule fails towards excitation
 
-The rule makes a neuron inhibitory if it is predicted to release GABA or glutamate, and excitatory otherwise. "Otherwise" covers acetylcholine, but also every neuron the prediction could not classify and every neuron that releases a modulator. Each of those is treated as fast excitation. An inhibitory neuron whose prediction failed therefore becomes an excitatory one.
+The rule makes a neuron inhibitory if it is predicted to release [[GABA]] or [[glutamate]], and excitatory otherwise. "Otherwise" covers [[acetylcholine]], but also every neuron the prediction could not classify and every neuron that releases a modulator. Each of those is treated as fast excitation. An inhibitory neuron whose prediction failed therefore becomes an excitatory one.
 
 - **Why it could matter more on MaleCNS:** MaleCNS has 588 thousand connections from unclassified neurons and 436 thousand from neurons that release a modulator. How that compares with FlyWire has not been counted.
 - **Status: measured, and it is the largest single factor.** Section 3, first two rows.
@@ -78,7 +78,7 @@ The weight of 0.275 mV per contact is the model's one free parameter, and the au
 
 ### H3. Single neurons with a wrong sign
 
-A transmitter prediction is made per neuron. When it is wrong for a neuron with many strong outputs, a whole inhibitory circuit turns excitatory. [[lLN1_bc]] is the measured example: 30 local neurons of the antennal lobe, predicted cholinergic, firing at 323 Hz in the loop that follows a smell. In the fly many local neurons of the antennal lobe release GABA and inhibit (Wilson and Laurent 2005).
+A transmitter prediction is made per neuron. When it is wrong for a neuron with many strong outputs, a whole inhibitory circuit turns excitatory. [[lLN1_bc]] is the measured example: 30 local neurons of the antennal lobe, predicted cholinergic, firing at 323 Hz in the loop that follows a smell. In the fly many local neurons of the antennal lobe release [[GABA]] and inhibit (Wilson and Laurent 2005).
 
 - **Against it for this cell type:** a population of cholinergic, excitatory local neurons does exist in the antennal lobe (Shang et al. 2007). [[lLN1_bc]] may be that population, in which case its predicted sign is right and making it inhibitory, as `settled` does, is a fix that works for the wrong reason. Not resolved: [[Q012 lln1 bc sign|Q012]].
 

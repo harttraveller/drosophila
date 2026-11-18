@@ -152,7 +152,7 @@ Brain-to-cord bridge, since the two circuits come from different animals: each F
 - **"The model produces no gait rhythm" (research doc 5.5, 7) is model-dependent.** True for plain Shiu on leg motor pools as Strandbeest reports. With adaptation and a body in the loop, this project gets sustained (irregular) stepping from a 1,045-neuron subgraph. The research doc's advice that legged robots get high-level commands only is still the safe default, but "no rhythm" should be stated as "no rhythm without adaptation and mechanical feedback, and no validated gait with them".
 - **Turn baseline time constant.** Research doc 7 says 4 to 5 s. This project uses 8 s on the left-minus-right difference (not on each rate) `[code main.swift:662-665]`.
 - **FlyWire licence.** Research doc 3.2 and 14 say "described as CC-BY by third parties". This repo, its Linux port and barfly all state CC BY-NC 4.0 for FlyWire-derived data `[claim data/DATA_LICENSE.md:6-10; barfly README]`. Still third-party, but three against two, and it matters for shipping a prebuilt FlyWire graph.
-- **Modulatory and unknown transmitters.** The MaleCNS path gives them weight zero and keeps the edge; 113 edges / 1,448 contacts, 93 neurons "unclear" `[code etl_malecns.py:54-57, 250; data/locomotor_report.json]`. The FlyWire path gives dopamine, serotonin and octopamine +0.5 and unknown +1 `[code etl.py:36, 128-131]`. Shiu's policy (all excitatory) is one of at least three in use; our `Model.sign_overrides` cannot express "zero".
+- **Modulatory and unknown transmitters.** The MaleCNS path gives them weight zero and keeps the edge; 113 edges / 1,448 contacts, 93 neurons "unclear" `[code etl_malecns.py:54-57, 250; data/locomotor_report.json]`. The FlyWire path gives [[dopamine]], [[serotonin]] and [[octopamine]] +0.5 and unknown +1 `[code etl.py:36, 128-131]`. Shiu's policy (all excitatory) is one of at least three in use; our `Model.sign_overrides` cannot express "zero".
 
 ### Details
 
@@ -271,7 +271,7 @@ Drives also act directly on behaviour selection without any neuron: feed if `hun
 ### Misunderstandings
 
 - **Not a Shiu model.** One step is one worker tick at 10 per second; leak 0.95 per tick; threshold 1; refractory 3 ticks; no synaptic variable, no delay `[code js/sim-worker.js:25-31, 264-327]`. This is the "at least one project uses a much larger step" case of research doc 11.6 taken to an extreme, and nothing was validated against it.
-- **Glutamate is excitatory here.** `NT_SIGN` has GLUT +1 and only GABA -1 `[code scripts/build_connectome.py:104-111]`. A third sign policy.
+- **[[glutamate|Glutamate]] is excitatory here.** `NT_SIGN` has GLUT +1 and only [[GABA]] -1 `[code scripts/build_connectome.py:104-111]`. A third sign policy.
 - **Sign is applied per connection row, not per presynaptic neuron.** FlyWire's `connections.csv` carries an `nt_type` per row; rows are summed with their own sign and pairs that cancel to zero are dropped `[code scripts/build_connectome.py:401-426]`. Our doc assumes one sign per presynaptic cell.
 
 ### Details
@@ -349,7 +349,7 @@ Inputs are clamped to 1.5. There are no other flies. The three specimens (Biolog
 - **Giant fibre body IDs in MaleCNS**: 10001 (`DNp01(GF)_R`) and 10010 (`DNp01(GF)_L`) `[code data/circuits/gf-v1/evidence/inputs/request.json; claim docs/PHASE3.md:9]`.
 - **Strong direct inputs to the giant fibre** (single cells with ≥ 100 contacts): 63 rows; after dropping six glutamatergic cells, 49 cells of types AN12B001, AVLP202, AVLP396, AVLP452, CB0307, CL367, DNp103, DNp11, DNp70, DNpe042, GNG300, LHAD1g1, PVLP062, PVLP122, PVLP123, PVLP151, SAD049/053/064/073/091/096/107/109. Of the 51 bodies including the two giant fibres, 32 are cholinergic and 19 GABAergic by `consensusNt` `[code data/circuits/gf-v1/circuit.json]`. No single [[LC4]] or [[LPLC2]] cell reaches 100 contacts: the looming input is many weak cells, the strong single inputs are other descending, ascending and auditory-region (SAD, AVLP, PVLP) cells.
 - **Flat file facts** `[claim docs/INGESTION.md]`: annotations 14,483,314 bytes; transmitters 43,282,834 bytes with columns `body, cell_type, predicted_nt, predicted_nt_confidence, consensus_nt, ground_truth`; weights 1,051,241,946 bytes with `body_pre, body_post, weight` (all int64). The bucket supports HTTP range requests, so footers and single record batches can be read without downloading the file.
-- **Sign policy**: acetylcholine +1, GABA -1, everything else rejected (not guessed). The earlier importer also required prediction confidence ≥ 0.8 `[claim docs/INGESTION.md; docs/PHASE3.md:58]`.
+- **Sign policy**: [[acetylcholine]] +1, [[GABA]] -1, everything else rejected (not guessed). The earlier importer also required prediction confidence ≥ 0.8 `[claim docs/INGESTION.md; docs/PHASE3.md:58]`.
 - **Shuffle control**: directed double-edge swaps between edges of equal weight whose sources have equal sign, 60 attempts per edge, no self-loops or duplicates; preserves in/out degree, signed degree and weight multisets `[code src/sim/network.ts:69-115]`.
 - **Control set beyond rewiring** `[code circuitExperiment.ts:79-107]`: no recurrence (all weights zero), population labels permuted, all-excitatory, unit weights (count ignored), stimulated population silenced. Results: no recurrence, permuted and unit weights each give 10 spikes and 0 giant-fibre spikes; all-excitatory gives the same as intact, so in this microcircuit inhibition does nothing for the pulse and contact counts do matter `[claim docs/PHASE3.md:66]`.
 - **Speed** `[claim docs/PHASE3_VERIFICATION.md]`: dense per-tick CPU LIF in Node on a Xeon E5-2680 v4: 61 ticks/s for a synthetic 166,700-neuron, 5.3 M-edge graph. At a 0.1 ms step that would be 0.006× real time, so a naive JavaScript loop is far from usable; consistent with research doc 11.4.
@@ -367,7 +367,7 @@ Inputs are clamped to 1.5. There are no other flies. The three specimens (Biolog
 
 ## barfly
 
-What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar. Underneath is the **full Shiu et al. model on FlyWire v783**: 138,639 neurons, 15,091,983 connections, published parameters, 0.1 ms step, nothing tuned. Two inputs (sugar taste neurons, looming detectors) and two outputs (proboscis motor neurons, giant fibre). A made-up "buzz" scalar scales all GABA weights. An LLM writes the fly's lines from a note about what the body did; nothing the LLM says goes back into the brain. Code MIT; brain data CC BY-NC 4.0. The engine is inherited from another project ("doodle-fly", MIT, by dtecx), which also had LC10a-to-steering. Numbers are one run, one seed.
+What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar. Underneath is the **full Shiu et al. model on FlyWire v783**: 138,639 neurons, 15,091,983 connections, published parameters, 0.1 ms step, nothing tuned. Two inputs (sugar taste neurons, looming detectors) and two outputs (proboscis motor neurons, giant fibre). A made-up "buzz" scalar scales all [[GABA]] weights. An LLM writes the fly's lines from a note about what the body did; nothing the LLM says goes back into the brain. Code MIT; brain data CC BY-NC 4.0. The engine is inherited from another project ("doodle-fly", MIT, by dtecx), which also had LC10a-to-steering. Numbers are one run, one seed.
 
 ### Sensory and motor channels
 
@@ -389,7 +389,7 @@ What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar
 
 ### Missed
 
-- **Global chemistry / state knob.** `setWeights(syn, scale)` multiplies every outgoing weight of chosen presynaptic neurons, here all 19,147 GABA neurons, by 1.0 to 1.7 while running `[code src/brain/engine.ts:133-141; src/brain/worker.ts:212-216; src/main.ts:56-58, 114-118]`. Our `Brain` has drive, fire and silence but no "scale the output of a population or transmitter class". This is the cleanest hook for internal state seen in these repositories.
+- **Global chemistry / state knob.** `setWeights(syn, scale)` multiplies every outgoing weight of chosen presynaptic neurons, here all 19,147 [[GABA]] neurons, by 1.0 to 1.7 while running `[code src/brain/engine.ts:133-141; src/brain/worker.ts:212-216; src/main.ts:56-58, 114-118]`. Our `Brain` has drive, fire and silence but no "scale the output of a population or transmitter class". This is the cleanest hook for internal state seen in these repositories.
 - **Runaway guard with automatic reset**: if brain-wide spikes exceed 250,000 per second (about 1.8 Hz mean per neuron) for 5 consecutive frames, the state is reset and a reset counter is reported with each frame `[code src/brain/worker.ts:22, 182-189]`. Marked "never observed with the published parameters, but cheap insurance".
 - **`reset()`** that returns all state to rest and keeps the stimulus list `[code engine.ts:220-230]`.
 - **Start-up left/right calibration** as an alternative to slow baseline subtraction: stimulate each side once (50 Hz for 600 ms, then 300 ms of quiet), measure the steering population's response, set `gain = mean / own response` per side `[code worker.ts:82-103]`. This removes a fixed wiring asymmetry (research doc 7: "turns left more readily than right") without a drifting baseline.
@@ -419,9 +419,9 @@ What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar
 - **Graph packing** `[code build_data.py:121-142]`: CSR by presynaptic index; targets delta-encoded then LEB128 varint; signed synapse counts zigzag varint; weights held as `Int16`. About 135 MB of source data packs to 34 MB gzipped `[claim README "Run it"]`. Source files are Shiu's own `Completeness_783.csv` and `Connectivity_783.parquet` (columns `Presynaptic_Index`, `Postsynaptic_Index`, `Excitatory x Connectivity`) `[code build_data.py:37-41, 122-124]`.
 - **Loop**: one request per 60 Hz frame for 16.67 ms of brain time (167 substeps); a new request is sent only when the previous frame has returned, and the time budget is capped at 4 frames, so a slow machine slows the fly instead of queueing `[code src/main.ts:9, 80-81, 138, 151-152]`. Inputs are sent only when they change `[code worker.ts:59-70]`.
 - **No measured speed** is given in the repository.
-- **Sensitivity to inhibition** `[claim README "What the beer does"; code scripts/drunk-probe.ts]`: scaling all GABA output weights:
+- **Sensitivity to inhibition** `[claim README "What the beer does"; code scripts/drunk-probe.ts]`: scaling all [[GABA]] output weights:
 
-  | GABA gain | Proboscis MNs with sugar | Giant fibre with looming |
+  | [[GABA]] gain | Proboscis MNs with sugar | Giant fibre with looming |
   |---|---|---|
   | 1.00 | 26.8 Hz | 266 Hz |
   | 1.25 | 17.5 | 240 |
@@ -431,7 +431,7 @@ What it is: a browser scene (TypeScript, three.js, web worker) of a fly at a bar
 
   A 25% change in inhibitory strength removes a third of the feeding response; doubling it abolishes feeding. The page caps the gain at 1.7. This supports research doc 5.3 (fragile parameters) with numbers, on the validated pathway.
 - **Cross-talk**: sugar alone 26.8 Hz; sugar and looming together 4.2 Hz; looming alone drives the mouth at 3.5 Hz `[claim README]`. Channels are not independent, which matters for our "any subset of features can be used alone" promise: alone yes, together they interact.
-- **Dead end with neuromodulators**: driving all dopamine neurons at 5 to 60 Hz in the background cut feeding from 28.0 to 2.5 Hz. The author's reading: "the model treats neuromodulators as plain fast synapses, so that result says more about the model than about dopamine" `[claim README; code drunk-probe.ts]`. An argument for a "modulatory = zero" sign option.
+- **Dead end with neuromodulators**: driving all [[dopamine]] neurons at 5 to 60 Hz in the background cut feeding from 28.0 to 2.5 Hz. The author's reading: "the model treats neuromodulators as plain fast synapses, so that result says more about the model than about [[dopamine]]" `[claim README; code drunk-probe.ts]`. An argument for a "modulatory = zero" sign option.
 - **Caveats the author lists** `[claim README]`: FlyWire is female; nothing compared with real animals; one run and one seed; "the door is not seen" (no eye); grooming not implemented.
 
 ### Design ideas
@@ -528,7 +528,7 @@ Nothing useful for the toolkit's design. Three facts worth keeping:
 1. **Internal state always lives outside the connectome and enters through one of four hooks.** The LIF network has no memory beyond tens of milliseconds, so every project that wants hunger, sleep, arousal or intoxication adds a scalar and an update rule, then couples it by:
    - a gain on a sensory encoder (`1 - satiety` on odour, desktop-fly-linux; sensory gate 0.55 when asleep, desktop-fly);
    - a global excitability scale on baseline and noise (circadian 0.84 to 1.0, desktop-fly), which must be compressed toward 1 or populations go silent;
-   - a scale on all output weights of a transmitter class (GABA × 1.0 to 1.7, barfly);
+   - a scale on all output weights of a transmitter class ([[GABA]] × 1.0 to 1.7, barfly);
    - steady drive on a named neuroendocrine or command population (46 pars intercerebralis cells for hunger, snedea--flybrain), or, when no such cells are found, a direct write into the behaviour layer.
 
    **Recommendation for the prototype:** add a small, explicit state concept. Named scalars (`fly.state.hunger`, `arousal`, `sleep`) that the user sets or that integrate from actions (`feed` raises satiety), each declaring which hook it uses, each marked `Evidence.PROPOSED`. Add `Brain.scale(population_or_transmitter, factor)` beside `drive`, `fire`, `silence`. Do not hide state inside encoders. Without this, a robot fed "sugar" will try to feed forever, and users will write their own gating in callbacks where `describe()` cannot see it.
@@ -547,8 +547,8 @@ Nothing useful for the toolkit's design. Three facts worth keeping:
 
 | Topic | Positions |
 |---|---|
-| Sign of glutamate | inhibitory (desktop-fly, barfly via Shiu's file); excluded as unknown (neuroterrarium); excitatory (snedea--flybrain) |
-| Modulatory and unknown transmitters | excitatory at full weight (Shiu, barfly); +0.5 (desktop-fly FlyWire path); zero, edge kept (desktop-fly MaleCNS path); rejected (neuroterrarium). Barfly's dopamine experiment argues against "excitatory" |
+| Sign of [[glutamate]] | inhibitory (desktop-fly, barfly via Shiu's file); excluded as unknown (neuroterrarium); excitatory (snedea--flybrain) |
+| Modulatory and unknown transmitters | excitatory at full weight (Shiu, barfly); +0.5 (desktop-fly FlyWire path); zero, edge kept (desktop-fly MaleCNS path); rejected (neuroterrarium). Barfly's [[dopamine]] experiment argues against "excitatory" |
 | Weight scale | fixed mV per contact (barfly, 0.275); normalised by each target's total input (desktop-fly MaleCNS); normalised by the global maximum (snedea--flybrain, which silences the network) |
 | Step | 0.1 ms exact (barfly); 1 ms (desktop-fly); 10 ms (neuroterrarium toy); 100 ms (snedea--flybrain) |
 | Input signal | forced Poisson spiking in Hz (barfly, as Shiu); current added to voltage every step (the other three) |

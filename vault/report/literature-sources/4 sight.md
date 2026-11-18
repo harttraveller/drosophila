@@ -126,11 +126,11 @@
   - priority: B
   - read: abstract; found with: PubMed
 
-- [ ] **Dau 2016.** Dau A, Friederich U, Dongre S, Li X, Bollepalli MK, Hardie RC, Juusola M. Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine. *Frontiers in Neural Circuits* 10:19, 2016.
+- [ ] **Dau 2016.** Dau A, Friederich U, Dongre S, Li X, Bollepalli MK, Hardie RC, Juusola M. Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter [[histamine|Histamine]]. *Frontiers in Neural Circuits* 10:19, 2016.
   - link: https://doi.org/10.3389/fncir.2016.00019
   - kind: article
   - access: open (PMC4801898)
-  - wanted for: R1-R6 recordings in a mutant with no histamine: without the inhibitory histamine input the interneurons are depolarised and their excitatory feedback depolarises the photoreceptors. Evidence, with voltages, that the photoreceptor's output is shaped by feedback from the lamina, and an experiment (no histamine) that could be encoded as a test. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], experiment library.
+  - wanted for: R1-R6 recordings in a mutant with no [[histamine]]: without the inhibitory [[histamine]] input the interneurons are depolarised and their excitatory feedback depolarises the photoreceptors. Evidence, with voltages, that the photoreceptor's output is shaped by feedback from the lamina, and an experiment (no [[histamine]]) that could be encoded as a test. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -230,7 +230,7 @@
   - link: https://doi.org/10.1074/jbc.M207133200
   - kind: article
   - access: unknown
-  - wanted for: Shows that the channel needed for transmission from photoreceptors to the lamina neurons [[limitations#^L1|L1]]/[[limitations#^L2|L2]] is the histamine-gated chloride channel encoded by ort; ort mutants lose the on and off transients of the electroretinogram. The source for the sign of the first synapse (histamine opens a chloride channel), which the published sign rule does not cover. Bears on: [[limitations#^A3|A3]], [[limitations#^E3|E3]], [[limitations#^B5|B5]], findings 30.
+  - wanted for: Shows that the channel needed for transmission from photoreceptors to the lamina neurons [[limitations#^L1|L1]]/[[limitations#^L2|L2]] is the histamine-gated chloride channel encoded by ort; ort mutants lose the on and off transients of the electroretinogram. The source for the sign of the first synapse ([[histamine]] opens a chloride channel), which the published sign rule does not cover. Bears on: [[limitations#^A3|A3]], [[limitations#^E3|E3]], [[limitations#^B5|B5]], findings 30.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -254,7 +254,7 @@
   - link: https://doi.org/10.1016/j.cub.2017.01.051
   - kind: article
   - access: unknown
-  - wanted for: The spatiotemporal response properties of all columnar input elements of T4 and T5, by two-photon calcium imaging, with large differences in temporal dynamics among them; and the shift of T4/T5 temporal tuning to higher frequencies under octopamine receptor activation, explained by the speeding of the inputs. The table of receptive fields and time constants per medulla cell type, and the state dependence of it. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], model.
+  - wanted for: The spatiotemporal response properties of all columnar input elements of T4 and T5, by two-photon calcium imaging, with large differences in temporal dynamics among them; and the shift of T4/T5 temporal tuning to higher frequencies under [[octopamine]] receptor activation, explained by the speeding of the inputs. The table of receptive fields and time constants per medulla cell type, and the state dependence of it. Bears on: [[limitations#^E1|E1]], [[limitations#^E3|E3]], [[limitations#^D4|D4]], [[Q009 image motion response|Q009]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -303,7 +303,7 @@
   - link: https://doi.org/10.1016/j.cell.2017.12.018
   - kind: article
   - access: unknown
-  - wanted for: Colour opponency is already present in the terminals of R7 and R8: the R7 and R8 of one ommatidium inhibit each other directly through HisCl1 histamine receptors and get further feedback inhibition that needs Ort. For the only photoreceptors the simulated eye drives, this gives the first connection (R7 to R8 and back), its sign and its receptor, and a measurable outcome (opponent responses in the terminals) that needs graded cells. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], findings 30, experiment library.
+  - wanted for: Colour opponency is already present in the terminals of R7 and R8: the R7 and R8 of one ommatidium inhibit each other directly through HisCl1 [[histamine]] receptors and get further feedback inhibition that needs Ort. For the only photoreceptors the simulated eye drives, this gives the first connection (R7 to R8 and back), its sign and its receptor, and a measurable outcome (opponent responses in the terminals) that needs graded cells. Bears on: [[limitations#^E3|E3]], [[limitations#^A3|A3]], [[limitations#^B2|B2]], findings 30, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -369,7 +369,7 @@
   - link: https://doi.org/10.1038/s41586-022-04428-3
   - kind: article
   - access: open (PMC8891015)
-  - wanted for: Membrane potentials of T4 and of its columnar input elements recorded in vivo, with conductance-based simulations: the multiplication-like step is the coincidence of cholinergic excitation with release from glutamatergic inhibition through the glutamate-gated chloride channel GluClα, which also shapes optomotor behaviour. A case where glutamate inhibits and release from inhibition carries the signal, which needs tonic activity the model lacks. Bears on: [[limitations#^B5|B5]], [[limitations#^B8|B8]], [[limitations#^E1|E1]], [[Q016 resting state|Q016]], model.
+  - wanted for: Membrane potentials of T4 and of its columnar input elements recorded in vivo, with conductance-based simulations: the multiplication-like step is the coincidence of cholinergic excitation with release from glutamatergic inhibition through the glutamate-gated chloride channel GluClα, which also shapes optomotor behaviour. A case where [[glutamate]] inhibits and release from inhibition carries the signal, which needs tonic activity the model lacks. Bears on: [[limitations#^B5|B5]], [[limitations#^B8|B8]], [[limitations#^E1|E1]], [[Q016 resting state|Q016]], model.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -716,11 +716,11 @@
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Suver 2012.** Suver MP, Mamiya A, Dickinson MH. Octopamine neurons mediate flight-induced modulation of visual processing in Drosophila. *Current Biology* 22(24):2294-302, 2012.
+- [ ] **Suver 2012.** Suver MP, Mamiya A, Dickinson MH. [[octopamine|Octopamine]] neurons mediate flight-induced modulation of visual processing in Drosophila. *Current Biology* 22(24):2294-302, 2012.
   - link: https://doi.org/10.1016/j.cub.2012.10.034
   - kind: article
   - access: unknown
-  - wanted for: Octopamine applied to a resting fly mimics the flight boost of VS cell responses; octopamine neurons that project to the optic lobes are more active in flight and are necessary and sufficient for the boost. Names the modulator and the cells that would carry a flight state to the visual system. Bears on: [[limitations#^D4|D4]], [[limitations#^B6|B6]], [[Q009 image motion response|Q009]], experiment library.
+  - wanted for: [[octopamine|Octopamine]] applied to a resting fly mimics the flight boost of VS cell responses; [[octopamine]] neurons that project to the optic lobes are more active in flight and are necessary and sufficient for the boost. Names the modulator and the cells that would carry a flight state to the visual system. Bears on: [[limitations#^D4|D4]], [[limitations#^B6|B6]], [[Q009 image motion response|Q009]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -992,7 +992,7 @@
 - **[[Q023 photoreceptor columns|Q023]], step 2 (a column for each R1-R6) probably cannot be done from this dataset.** [[Nern 2025]] says the lamina is the one optic lobe neuropil not wholly in the volume and that R1-6 are undercounted, with an estimated 2,777 lamina cells missing. No dataset with R1-R6 assigned was found. A suggestion, not a finding: since neural superposition brings the six receptors that look at one point onto one cartridge, a model could give each column one pooled R1-R6 input and need only the column-to-direction map of step 1; [[Lappalainen 2024]] is a working model that starts at the photoreceptors and runs graded cells to T4/T5, with code and pretrained weights.
 - **[[Q018 giant fiber 130 hz|Q018]]: the fly's giant fibre is described by the timing of one spike, not a rate.** The abstracts of [[von Reyn 2014]] and Ache 2019b both say that the timing of a single giant fibre spike decides the kind of take-off. A sustained 130 Hz has nothing in the animal to be compared with. Ache 2019b offers what can be compared: the giant fibre's response to a loom as a linear function of angular velocity (from [[LC4]]) plus a Gaussian function of angular size (from [[LPLC2]]), with its peak time.
 - **F6 and finding 29 (the order of the two escapes) should be read again against [[von Reyn 2014]] and Fotowat 2009.** By their abstracts the giant fibre circuit has the higher threshold, escape from looming stimuli does not rely on it, and it is the relative timing of the giant fibre spike and the parallel pathway that selects the short take-off. "The slow take-off pathway is recruited first" may therefore not be the reverse of the fly.
-- **[[Q009 image motion response|Q009]]: two results have the opposite sign to the model's.** Creamer 2018 (walking flies slow down with visual motion) and Busch 2018 (driving HS cells on both sides slows walking), where the model's fly speeds up under image motion. For the size of the response: Chiappe 2010 and Maimon 2010 give the gain of motion-sensitive cells by walking and flight state (doubling in flight), Suver 2012 names octopamine as the carrier, Theobald 2010 gives the optomotor filter in flight (about 20 ms delay, about 100 ms to peak), Schnell 2014 a slow integrating component, and Mano 2023 warns that long, slow, high-contrast rotation makes flies turn against the drum.
+- **[[Q009 image motion response|Q009]]: two results have the opposite sign to the model's.** Creamer 2018 (walking flies slow down with visual motion) and Busch 2018 (driving HS cells on both sides slows walking), where the model's fly speeds up under image motion. For the size of the response: Chiappe 2010 and Maimon 2010 give the gain of motion-sensitive cells by walking and flight state (doubling in flight), Suver 2012 names [[octopamine]] as the carrier, Theobald 2010 gives the optomotor filter in flight (about 20 ms delay, about 100 ms to peak), Schnell 2014 a slow integrating component, and Mano 2023 warns that long, slow, high-contrast rotation makes flies turn against the drum.
 - **E4 is partly the fly and partly not.** A copy of the fly's own movement reaches its optic flow cells in flight saccades (Kim 2015) and in walking (Fujiwara 2016), and small-object cells are turned down during walking saccades (Turner 2022), but motion vision is not suppressed during optomotor turns (Fenk 2021). So leaving self-motion in is right for course-stabilising turns and wrong for course-changing ones.
 - **A walking command neuron has a second published role.** Zacarias 2018: silencing [[DNp09]] (P9, which [[references|references.md]] lists as a command for forward walking with turning) disrupts freezing to looming stimuli and leaves fleeing, and activating both [[DNp09]] gives running and freezing depending on state. A loom shown to a walking fly should therefore be scored on freezing as well as on take-off.
 - **[[references|references.md]] can now cite the MaleCNS article in full.** See the entry [[Berg 2026]] under sub-area 3: Cell 189(18):5504-5526, 2026, doi 10.1016/j.cell.2026.08.015 (PubMed record 42691995), with the preprint at doi 10.1101/2025.10.09.680999. The companion on vision in the same dataset is [[Hoeller 2026]], in the same issue.

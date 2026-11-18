@@ -9,12 +9,13 @@ from pathlib import Path
 KINDS = {"measurement", "observation", "anatomy", "model", "interpretation", "definition"}
 REQUIRED = ("kind", "where", "quote", "about")
 RELATIONS = ("supports", "contradicts", "qualifies")
-ABOUT_KINDS = {"subject", "cell-type", "population"}
+ABOUT_KINDS = {"subject", "cell-type", "population", "transmitter"}
 FOLDER_KIND = {
     "source": "source",
     "subject": "subject",
     "cell-type": "cell-type",
     "population": "population",
+    "transmitter": "transmitter",
     "question": "question",
     "decision": "decision",
 }

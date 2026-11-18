@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 22.
@@ -14,9 +14,9 @@ kind: cell-type
 - `entryNerve`: MesoLN (11), MetaLN (8), ProLN (3).
 - `synonyms`: FeCO hook (3), none (19).
 - `mancType`: SNpp41 (22).
-- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (22).
-- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (22).
-- Transmitter the table settles on (`consensus_nt`): acetylcholine (22).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[acetylcholine]] (22).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[acetylcholine]] (22).
+- Transmitter the table settles on (`consensus_nt`): [[acetylcholine]] (22).
 
 ## What the sources say
 

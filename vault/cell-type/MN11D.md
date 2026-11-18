@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 3.
@@ -12,9 +12,9 @@ kind: cell-type
 - `somaSide`: R (2), L (1).
 - `exitNerve`: PhN (3).
 - `flywireType`: CB0700 (3).
-- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (3).
-- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (2), unclear (1).
-- Transmitter the table settles on (`consensus_nt`): acetylcholine (3).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[acetylcholine]] (3).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[acetylcholine]] (2), unclear (1).
+- Transmitter the table settles on (`consensus_nt`): [[acetylcholine]] (3).
 
 ## What the sources say
 

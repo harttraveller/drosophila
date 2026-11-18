@@ -14,7 +14,7 @@ It is one of three changes `settled` needs to come back to rest, and it has no s
 
 ## What is known
 
-- 30 neurons, predicted acetylcholine; they fire at 323 Hz in the loop that follows a smell ([[fidelity]], section [[fidelity#7. Activity that outlasts its input|7]]). One reference project made the same override.
+- 30 neurons, predicted [[acetylcholine]]; they fire at 323 Hz in the loop that follows a smell ([[fidelity]], section [[fidelity#7. Activity that outlasts its input|7]]). One reference project made the same override.
 - Many local neurons of the antennal lobe are GABAergic (Wilson and Laurent 2005).
 - A population of cholinergic, excitatory local neurons exists there (Shang et al. 2007). Whether [[lLN1_bc]] is that population is not known.
 - The second overridden type, [[GLNO]], has an unclear prediction.

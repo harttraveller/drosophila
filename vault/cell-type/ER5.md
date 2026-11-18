@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 21.
@@ -12,9 +12,9 @@ kind: cell-type
 - `somaSide`: L (11), R (10).
 - `flywireType`: ER5 (21).
 - `hemibrainType`: ER5 (21).
-- Transmitter predicted for the type (`celltype_predicted_nt`): gaba (21).
-- Transmitter predicted neuron by neuron (`predicted_nt`): gaba (21).
-- Transmitter the table settles on (`consensus_nt`): gaba (21).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[GABA|gaba]] (21).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[GABA|gaba]] (21).
+- Transmitter the table settles on (`consensus_nt`): [[GABA|gaba]] (21).
 
 ## What the sources say
 

@@ -44,11 +44,11 @@
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Ueno 2012.** Ueno T, Masuda N, Kume S, Kume K. Dopamine modulates the rest period length without perturbation of its power law distribution in Drosophila melanogaster. *PLoS One*, 2012.
+- [ ] **Ueno 2012.** Ueno T, Masuda N, Kume S, Kume K. [[dopamine|Dopamine]] modulates the rest period length without perturbation of its power law distribution in Drosophila melanogaster. *PLoS One*, 2012.
   - link: https://doi.org/10.1371/journal.pone.0032007
   - kind: article
   - access: open (PMC3281125)
-  - wanted for: Rest bout durations follow a power law and activity bouts do not; the fraction of time active rises in the subjective day and at high temperature by loss of long rests; raising dopamine signalling shortens rests. Distributions to compare with, and a statement of which variable an arousal signal changes. Bears on: [[limitations#^D1|D1]], [[limitations#^D2|D2]], [[limitations#^D5|D5]], plan phase 10.
+  - wanted for: Rest bout durations follow a power law and activity bouts do not; the fraction of time active rises in the subjective day and at high temperature by loss of long rests; raising [[dopamine]] signalling shortens rests. Distributions to compare with, and a statement of which variable an arousal signal changes. Bears on: [[limitations#^D1|D1]], [[limitations#^D2|D2]], [[limitations#^D5|D5]], plan phase 10.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -305,11 +305,11 @@
 
 ### Hunger, thirst and feeding state
 
-- [ ] **Inagaki 2012.** Inagaki HK, Ben-Tabou de-Leon S, Wong AM, Jagadish S, Ishimoto H, Barnea G, Kitamoto T, Axel R, Anderson DJ. Visualizing neuromodulation in vivo: TANGO-mapping of dopamine signaling reveals appetite control of sugar sensing. *Cell*, 2012.
+- [ ] **Inagaki 2012.** Inagaki HK, Ben-Tabou de-Leon S, Wong AM, Jagadish S, Ishimoto H, Barnea G, Kitamoto T, Axel R, Anderson DJ. Visualizing neuromodulation in vivo: TANGO-mapping of [[dopamine]] signaling reveals appetite control of sugar sensing. *Cell*, 2012.
   - link: https://doi.org/10.1016/j.cell.2011.12.022
   - kind: article
   - access: open (PMC3295637)
-  - wanted for: Hunger raises behavioural sensitivity to sugar at least in part through dopamine released onto the sugar-sensing taste neurons themselves, which raises their calcium response to sugar. Says where a hunger variable acts (the gain of a sensory neuron's output) and through what; it may have the size of the shift in threshold. Bears on: [[limitations#^D2|D2]], plan phase 10, [[Q026 leg sugar goes nowhere|Q026]].
+  - wanted for: Hunger raises behavioural sensitivity to sugar at least in part through [[dopamine]] released onto the sugar-sensing taste neurons themselves, which raises their calcium response to sugar. Says where a hunger variable acts (the gain of a sensory neuron's output) and through what; it may have the size of the shift in threshold. Bears on: [[limitations#^D2|D2]], plan phase 10, [[Q026 leg sugar goes nowhere|Q026]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -333,7 +333,7 @@
   - link: https://doi.org/10.7554/eLife.15693
   - kind: article
   - access: open (PMC5042652)
-  - wanted for: A starved fly walks more, and keeps doing so. The rise needs the receptor of adipokinetic hormone on a small group of octopamine neurons in the brain; silencing them abolishes it, activating them brings it on sooner, and insulin signalling on the same cells opposes it. Feeding more when starved is controlled separately. A reason to walk that comes from an energy reserve, which the body already keeps. Bears on: [[limitations#^D1|D1]], [[limitations#^D2|D2]], plan phase 10, experiment library.
+  - wanted for: A starved fly walks more, and keeps doing so. The rise needs the receptor of adipokinetic hormone on a small group of [[octopamine]] neurons in the brain; silencing them abolishes it, activating them brings it on sooner, and insulin signalling on the same cells opposes it. Feeding more when starved is controlled separately. A reason to walk that comes from an energy reserve, which the body already keeps. Bears on: [[limitations#^D1|D1]], [[limitations#^D2|D2]], plan phase 10, experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -407,7 +407,7 @@
   - link: https://doi.org/10.1038/nature19055
   - kind: article
   - access: open (PMC4998959)
-  - wanted for: Recordings from the sleep-promoting neurons of the dorsal fan-shaped body: electrically active with high input resistance and long time constants in sleep-deprived flies, silent in rested ones; dopamine hyperpolarises them within tens of milliseconds and suppresses their excitability within minutes through named potassium channels. A slow state variable with measured time scales and its mechanism, of the kind phase 10 needs. Read with De 2023. Bears on: [[limitations#^D2|D2]], plan phase 10, B (neuron parameters).
+  - wanted for: Recordings from the sleep-promoting neurons of the dorsal fan-shaped body: electrically active with high input resistance and long time constants in sleep-deprived flies, silent in rested ones; [[dopamine]] hyperpolarises them within tens of milliseconds and suppresses their excitability within minutes through named potassium channels. A slow state variable with measured time scales and its mechanism, of the kind phase 10 needs. Read with De 2023. Bears on: [[limitations#^D2|D2]], plan phase 10, B (neuron parameters).
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -435,11 +435,11 @@
   - priority: B
   - read: abstract; found with: Consensus
 
-- [ ] **Liang 2019.** Liang X, Ho MCW, Zhang Y, Li Y, Wu MN, Holy TE, Taghert PH. Morning and Evening Circadian Pacemakers Independently Drive Premotor Centers via a Specific Dopamine Relay. *Neuron*, 2019.
+- [ ] **Liang 2019.** Liang X, Ho MCW, Zhang Y, Li Y, Wu MN, Holy TE, Taghert PH. Morning and Evening Circadian Pacemakers Independently Drive Premotor Centers via a Specific [[dopamine|Dopamine]] Relay. *Neuron*, 2019.
   - link: https://doi.org/10.1016/j.neuron.2019.03.028
   - kind: article
   - access: open (PMC6533154)
-  - wanted for: How the clock reaches behaviour: ring neurons of the ellipsoid body show spontaneous morning and evening peaks of activity in the living fly that coincide with the bouts of locomotor activity, driven separately by the morning and evening clock cells through identified PPM3 dopamine neurons. A named path from time of day to walking, for the `time of day` channel that has nothing connected. Bears on: [[limitations#^D2|D2]], [[limitations#^D1|D1]], plan phase 10.
+  - wanted for: How the clock reaches behaviour: ring neurons of the ellipsoid body show spontaneous morning and evening peaks of activity in the living fly that coincide with the bouts of locomotor activity, driven separately by the morning and evening clock cells through identified PPM3 [[dopamine]] neurons. A named path from time of day to walking, for the `time of day` channel that has nothing connected. Bears on: [[limitations#^D2|D2]], [[limitations#^D1|D1]], plan phase 10.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -473,7 +473,7 @@
   - link: https://doi.org/10.7554/eLife.62576
   - kind: article
   - access: open (PMC7909955)
-  - wanted for: The mushroom body in a dense connectome: new parts of the circuit, large visual input, output neurons that connect directly to descending neurons, the structure of sensory input, and the inputs to the dopamine neurons including feedback from output neurons. The wiring account to check MaleCNS's mushroom body against before a learning rule is put on it. Bears on: [[limitations#^D3|D3]], plan phase 9.
+  - wanted for: The mushroom body in a dense connectome: new parts of the circuit, large visual input, output neurons that connect directly to descending neurons, the structure of sensory input, and the inputs to the [[dopamine]] neurons including feedback from output neurons. The wiring account to check MaleCNS's mushroom body against before a learning rule is put on it. Bears on: [[limitations#^D3|D3]], plan phase 9.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -481,15 +481,15 @@
   - link: https://doi.org/10.7554/eLife.04577
   - kind: article
   - access: open (PMC4273437)
-  - wanted for: The compartment plan: 21 output neuron types with dendrites in 15 compartments along the axons of about 2,000 Kenyon cells, and 20 dopamine neuron types each projecting to one or at most two compartments. The unit a plasticity rule acts on (one dopamine type, one compartment, its output neurons), and the companion of Aso et al. 2014 already in [[references|references.md]]. Bears on: [[limitations#^D3|D3]], plan phase 9.
+  - wanted for: The compartment plan: 21 output neuron types with dendrites in 15 compartments along the axons of about 2,000 Kenyon cells, and 20 [[dopamine]] neuron types each projecting to one or at most two compartments. The unit a plasticity rule acts on (one [[dopamine]] type, one compartment, its output neurons), and the companion of Aso et al. 2014 already in [[references|references.md]]. Bears on: [[limitations#^D3|D3]], plan phase 9.
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Handler 2019.** Handler A, Graham TGW, Cohn R, Morantte I, Siliciano AF, Zeng J, Li Y, Ruta V. Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning. *Cell*, 2019.
+- [ ] **Handler 2019.** Handler A, Graham TGW, Cohn R, Morantte I, Siliciano AF, Zeng J, Li Y, Ruta V. Distinct [[dopamine|Dopamine]] Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning. *Cell*, 2019.
   - link: https://doi.org/10.1016/j.cell.2019.05.040
   - kind: article
   - access: open (PMC9012144)
-  - wanted for: The timing rule: an odour association is written or reversed trial by trial according to the timing of dopamine against the odour, with matching depression or potentiation in the mushroom body; two dopamine receptors (DopR1, DopR2) through different second messengers give the two directions. The form of a dopamine-gated rule and, it may have, the time window in seconds. Bears on: [[limitations#^D3|D3]], plan phase 9.
+  - wanted for: The timing rule: an odour association is written or reversed trial by trial according to the timing of [[dopamine]] against the odour, with matching depression or potentiation in the mushroom body; two [[dopamine]] receptors (DopR1, DopR2) through different second messengers give the two directions. The form of a dopamine-gated rule and, it may have, the time window in seconds. Bears on: [[limitations#^D3|D3]], plan phase 9.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -513,7 +513,7 @@
   - link: https://doi.org/10.1038/s41467-021-22592-4
   - kind: article
   - access: open (PMC8105414)
-  - wanted for: A mushroom body model in which dopamine neurons signal prediction errors using feedback from output neurons, with plasticity rules stated; an experimentally constrained version and an augmented one reproduce a broad range of conditioning and blocking experiments. Candidate rules to write as variants, and a list of the conditioning experiments a model is expected to reproduce. Bears on: [[limitations#^D3|D3]], plan phase 9, experiment library.
+  - wanted for: A mushroom body model in which [[dopamine]] neurons signal prediction errors using feedback from output neurons, with plasticity rules stated; an experimentally constrained version and an augmented one reproduce a broad range of conditioning and blocking experiments. Candidate rules to write as variants, and a list of the conditioning experiments a model is expected to reproduce. Bears on: [[limitations#^D3|D3]], plan phase 9, experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -521,7 +521,7 @@
   - link: https://doi.org/10.48550/arXiv.2611.09930
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: By the summary read: a whole-brain leaky integrate-and-fire model of the FlyWire connectome in which the Kenyon cell to output neuron synapses are made plastic, dopamine weakening each synapse in proportion to its Kenyon cell's firing; pairing an odour with punishment lowers the approach neurons' response to that odour and little to others; reward learning could not be tested because sugar did not recruit the reward dopamine neurons. The same step plan phase 9 describes, on the same model, by one author and not peer reviewed: worth reading for what failed. Bears on: [[limitations#^D3|D3]], plan phase 9, model.
+  - wanted for: By the summary read: a whole-brain leaky integrate-and-fire model of the FlyWire connectome in which the Kenyon cell to output neuron synapses are made plastic, [[dopamine]] weakening each synapse in proportion to its Kenyon cell's firing; pairing an odour with punishment lowers the approach neurons' response to that odour and little to others; reward learning could not be tested because sugar did not recruit the reward [[dopamine]] neurons. The same step plan phase 9 describes, on the same model, by one author and not peer reviewed: worth reading for what failed. Bears on: [[limitations#^D3|D3]], plan phase 9, model.
   - data: code https://github.com/AllMites/neuroplasticfly ; archive https://doi.org/10.5281/zenodo.23017031 (address from the arXiv page as summarised; not opened)
   - priority: B
   - read: page (a summary of the arXiv abstract page); found with: alphaXiv
@@ -554,7 +554,7 @@
   - link: https://doi.org/10.1016/j.cell.2009.08.035
   - kind: article
   - access: open (PMC2780032)
-  - wanted for: A sugar memory is shown only by hungry flies. Stimulating neuropeptide F neurons mimics hunger and brings out the memory in fed flies; the peptide's receptor is needed in six dopamine neurons of the mushroom body, and blocking those neurons releases the memory in fed flies while stimulating them suppresses it in hungry ones. Hunger as a gate on a named set of neurons, with four manipulations and their outcomes. Bears on: [[limitations#^D2|D2]], [[limitations#^D3|D3]], plan phases 9 and 10, experiment library.
+  - wanted for: A sugar memory is shown only by hungry flies. Stimulating neuropeptide F neurons mimics hunger and brings out the memory in fed flies; the peptide's receptor is needed in six [[dopamine]] neurons of the mushroom body, and blocking those neurons releases the memory in fed flies while stimulating them suppresses it in hungry ones. Hunger as a gate on a named set of neurons, with four manipulations and their outcomes. Bears on: [[limitations#^D2|D2]], [[limitations#^D3|D3]], plan phases 9 and 10, experiment library.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -845,7 +845,7 @@
   - link: https://doi.org/10.1038/s41593-026-02412-y
   - kind: article
   - access: unknown
-  - wanted for: Four feeding motor neurons recorded at once in a feeding fly: food starts rhythmic firing in a leading motor neuron, whose glutamate excites its muscle and disinhibits a premotor neuron, which recruits the next, a wave that passes down the chain with millisecond precision and does not depend on the pumping rate. Firing patterns and timing of the pump's motor neurons. Bears on: [[Q025 pump rate|Q025]], [[Q030 the tick|Q030]], F (actions).
+  - wanted for: Four feeding motor neurons recorded at once in a feeding fly: food starts rhythmic firing in a leading motor neuron, whose [[glutamate]] excites its muscle and disinhibits a premotor neuron, which recruits the next, a wave that passes down the chain with millisecond precision and does not depend on the pumping rate. Firing patterns and timing of the pump's motor neurons. Bears on: [[Q025 pump rate|Q025]], [[Q030 the tick|Q030]], F (actions).
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -861,7 +861,7 @@
   - link: https://doi.org/10.1016/j.cub.2018.11.070
   - kind: article
   - access: unknown
-  - wanted for: How long a flight bout lasts is set by a chain: octopamine neurons of the subesophageal zone excite PAM dopamine neurons, which inhibit GABAergic output neurons of the mushroom body; blocking the first two or activating the last shortens flight bouts. The nearest thing found to "what keeps a flight going", with three manipulations and their outcomes. Bears on: [[Q020 alarm and landing|Q020]], [[limitations#^D4|D4]], [[limitations#^C5|C5]], experiment library.
+  - wanted for: How long a flight bout lasts is set by a chain: [[octopamine]] neurons of the subesophageal zone excite PAM [[dopamine]] neurons, which inhibit GABAergic output neurons of the mushroom body; blocking the first two or activating the last shortens flight bouts. The nearest thing found to "what keeps a flight going", with three manipulations and their outcomes. Bears on: [[Q020 alarm and landing|Q020]], [[limitations#^D4|D4]], [[limitations#^C5|C5]], experiment library.
   - priority: B
   - read: abstract; found with: Consensus
 
@@ -894,8 +894,8 @@
 - **The reference for "a fly left alone" exists as data.** [[McKenzie-Smith 2025]] deposits pose and behaviour labels for 47 flies over up to 7 days each, with the time of lights on and off. A time budget, bout length distributions and a transition matrix by time of day can be computed from it and used as the target the simulated fly is scored against. Maesani 2015 adds a small deposited set for flies deprived of sensory input, and Carey 2006 a hand-scored lifetime budget. Qiao 2018 gives one number to hold against finding 33: about 13% of waking time grooming.
 - **What is public from the screens, exactly.** [[Robie 2017]]: a MATLAB file of line-level statistics for 2,205 GAL4 lines (about 203 statistics a line), linked from the BABAM guide; the lines are broad, so each result is about a set of neurons that has to be worked out from the line's expression, and the files were not opened here. Cande 2018: movies only (2.21 GB); the cell type to behaviour table would have to be taken from the article's figures and supplement. Harris 2015 and Soffers 2025 give behaviour by nerve cord hemilineage, which is usable directly only if the MaleCNS neuron table carries hemilineage (not checked here). Wu 2016, Dolan 2019 and Lau 2021 give cell type or line to behaviour in the text. Zung 2025 is the key from a published descending neuron line to a connectome type. No source found offers a single downloadable table of "cell type, manipulation, behaviour, effect size".
 - **[[Q016 resting state|Q016]] has three new leads.** [[Li 2026]] (preprint) fits a FlyWire-constrained whole-brain model to recordings of spontaneous activity and reports that a sparse set of inhibitory hub neurons sustains it. [[Dallmann 2026]] (preprint) describes central brain neurons that start walking and carry a graded "walking drive". Maesani 2015 gives data and a fluctuation model for the timing of bouts. None gives firing rates of named neurons at rest; that part of the ticket's next step probably has to be assembled from single cell type papers in the other topics' lists.
-- **[[Q020 alarm and landing|Q020]]: nothing found supports a fading alarm that ends flight.** What was found is about what keeps flight going (Manjila 2019: octopamine to dopamine to GABAergic mushroom body output neurons sets bout length) and a separate, dedicated landing pathway (Liessem 2025). The ticket may be better put as "what maintains the flight state, and what removes it". For lasting states in general the best-described cells are in the male's courtship and aggression system (Hoopfer 2015; Jung 2020: P1 starts a state that pCd neurons hold for minutes), and MaleCNS, being male, has them.
-- **[[Q030 the tick|Q030]]: latencies read in abstracts.** Odour to a change in flight, within about 85 ms (Bhandawat 2010). First reflex after meeting an odour plume in free flight, 190 ± 75 ms (van Breugel 2014). Postural adjustments begin about 200 ms before an escape take-off (Card 2008b). Blowfly proboscis extension is triggered by summation over 20 ms after the first taste spike (Getting 1971). Dopamine hyperpolarises sleep-promoting neurons within tens of milliseconds and changes their excitability within minutes (Pimentel 2016). [[von Reyn 2014]], Bath 2014 and Williamson 2018 should hold more in their text.
+- **[[Q020 alarm and landing|Q020]]: nothing found supports a fading alarm that ends flight.** What was found is about what keeps flight going (Manjila 2019: [[octopamine]] to [[dopamine]] to GABAergic mushroom body output neurons sets bout length) and a separate, dedicated landing pathway (Liessem 2025). The ticket may be better put as "what maintains the flight state, and what removes it". For lasting states in general the best-described cells are in the male's courtship and aggression system (Hoopfer 2015; Jung 2020: P1 starts a state that pCd neurons hold for minutes), and MaleCNS, being male, has them.
+- **[[Q030 the tick|Q030]]: latencies read in abstracts.** Odour to a change in flight, within about 85 ms (Bhandawat 2010). First reflex after meeting an odour plume in free flight, 190 ± 75 ms (van Breugel 2014). Postural adjustments begin about 200 ms before an escape take-off (Card 2008b). Blowfly proboscis extension is triggered by summation over 20 ms after the first taste spike (Getting 1971). [[dopamine|Dopamine]] hyperpolarises sleep-promoting neurons within tens of milliseconds and changes their excitability within minutes (Pimentel 2016). [[von Reyn 2014]], Bath 2014 and Williamson 2018 should hold more in their text.
 - **Sleep experiments need care before encoding.** De 2023, and Jones et al. 2023 (PLoS Biol, doi:10.1371/journal.pbio.3002012, abstract read, not listed), report that the sleep effect of the usual dorsal fan-shaped body driver comes from neurons outside it, in the ventral nerve cord. Pimentel 2016 and the driver-based literature should be read with that.
 - **Two classics are already held.** The user's PDFs in `meta/research/paper/` are Quinn, Harris and Benzer 1974 (PNAS 71:708-12, doi:10.1073/pnas.71.3.708, PMID 4207071, PMC388082) and Tempel, Bonini, Dawson and Quinn 1983 (PNAS 80:1482-6, doi:10.1073/pnas.80.5.1482, PMID 6572401, PMC393622); citation details from PubMed. They are not listed above because nothing has to be fetched.
 - **Berg 2025 fills a gap in [[references|references.md]]**, which cites the MaleCNS article by name only: the PubMed record is the bioRxiv preprint (PMID 41279223).

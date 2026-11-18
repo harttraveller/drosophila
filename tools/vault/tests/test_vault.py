@@ -290,9 +290,9 @@ def test_a_cell_types_facts_are_counted_from_the_tables(tmp_path: Path) -> None:
         "- Neurons of this type: 3.",
         "- `class`: gustatory (2), none (1).",
         "- `rootSide`: L (2), R (1).",
-        "- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (3).",
-        "- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (2), glutamate (1).",
-        "- Transmitter the table settles on (`consensus_nt`): acetylcholine (3).",
+        "- Transmitter predicted for the type (`celltype_predicted_nt`): [[acetylcholine]] (3).",
+        "- Transmitter predicted neuron by neuron (`predicted_nt`): [[acetylcholine]] (2), [[glutamate]] (1).",
+        "- Transmitter the table settles on (`consensus_nt`): [[acetylcholine]] (3).",
     ]
     folder = tmp_path / "vault" / "cell-type"
     path = celltype.write(folder, "LgLG4", found["LgLG4"])
@@ -303,6 +303,20 @@ def test_a_cell_types_facts_are_counted_from_the_tables(tmp_path: Path) -> None:
     again = path.read_text()
     assert "- Neurons of this type: 4.\n\n## What the sources say\n\nWritten by hand." in again
     assert "- Neurons of this type: 3." not in again
+    by_transmitter = celltype.transmitter_facts(tmp_path)
+    assert by_transmitter["acetylcholine"][1:] == [
+        (
+            "- Neurons the table settles on it (`consensus_nt`): 3 of the 3 that have a row; "
+            "4 neurons are annotated."
+        ),
+        "- Cell types predicted to use it (`celltype_predicted_nt`): 1.",
+        "- The types with most such neurons: `LgLG4` (3).",
+    ]
+    assert by_transmitter["GABA"][1].startswith(
+        "- Neurons the table settles on it (`consensus_nt`): 0"
+    )
+    made = celltype.write(tmp_path / "vault" / "transmitter", "GABA", [], "transmitter", ("gaba",))
+    assert made.read_text().startswith("---\nkind: transmitter\naliases:\n  - gaba\n---\n")
 
 
 def mention_vault(tmp_path: Path, text: str, dated: str = "") -> Path:
@@ -393,3 +407,18 @@ def test_a_mention_turned_down_is_not_listed_again(tmp_path: Path) -> None:
     mentions.write([m for m in found.mentions if m.sure])
     again = mentions.find(notes.read(root), root)
     assert [(m.line, m.text) for m in again.mentions] == [(1, "stance duration")]
+
+
+def test_a_transmitter_is_linked_by_its_name_in_any_case(tmp_path: Path) -> None:
+    text = "Glutamate and gaba inhibit; a GABAergic, glutamate-gated cell is neither named.\n"
+    repository = mention_vault(tmp_path, text)
+    for name, front in (("glutamate", ""), ("GABA", "aliases:\n  - gaba\n")):
+        note = repository / "vault" / "transmitter" / f"{name}.md"
+        note.parent.mkdir(exist_ok=True)
+        note.write_text(f"---\nkind: transmitter\n{front}---\nA transmitter.\n")
+    found = mentions.find(notes.read(repository / "vault"))
+    named = [(m.text, m.link) for m in found.mentions if m.kind == "transmitter"]
+    assert named == [
+        ("Glutamate", "[[glutamate|Glutamate]]"),
+        ("gaba", "[[GABA|gaba]]"),
+    ]

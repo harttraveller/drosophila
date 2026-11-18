@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 76.
@@ -12,9 +12,9 @@ kind: cell-type
 - `somaSide`: L (4), none (72).
 - `rootSide`: R (41), L (35).
 - `flywireType`: R8 (76).
-- Transmitter predicted for the type (`celltype_predicted_nt`): histamine (76).
-- Transmitter predicted neuron by neuron (`predicted_nt`): histamine (57), unclear (19).
-- Transmitter the table settles on (`consensus_nt`): histamine (76).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[histamine]] (76).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[histamine]] (57), unclear (19).
+- Transmitter the table settles on (`consensus_nt`): [[histamine]] (76).
 
 ## What the sources say
 

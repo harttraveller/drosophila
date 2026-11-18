@@ -128,7 +128,7 @@
   - link: https://doi.org/10.1016/j.cub.2018.06.038
   - kind: article
   - access: unknown
-  - wanted for: Muscle ensemble imaging in song and in flight: most flight muscles and their motor neurons also shape song, the two behaviours exclude each other, the command for flight overrides that for song, and octopamine is a candidate for stabilising the flight pattern. Bears on: [[limitations#^D4|D4]], [[limitations#^F8|F8]] (wing extension and song share the wing muscles).
+  - wanted for: Muscle ensemble imaging in song and in flight: most flight muscles and their motor neurons also shape song, the two behaviours exclude each other, the command for flight overrides that for song, and [[octopamine]] is a candidate for stabilising the flight pattern. Bears on: [[limitations#^D4|D4]], [[limitations#^F8|F8]] (wing extension and song share the wing muscles).
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -214,7 +214,7 @@
   - priority: B
   - read: abstract; found with: PubMed
 
-- [ ] **Allen 2007.** Allen MJ, Murphey RK. The chemical component of the mixed GF-TTMn synapse in Drosophila melanogaster uses acetylcholine as its neurotransmitter. *The European journal of neuroscience* 26:439-45, 2007. PMID 17650116.
+- [ ] **Allen 2007.** Allen MJ, Murphey RK. The chemical component of the mixed GF-TTMn synapse in Drosophila melanogaster uses [[acetylcholine]] as its neurotransmitter. *The European journal of neuroscience* 26:439-45, 2007. PMID 17650116.
   - link: https://doi.org/10.1111/j.1460-9568.2007.05686.x
   - kind: article
   - access: open (PMC1974813)
@@ -290,7 +290,7 @@
   - link: https://doi.org/10.1242/jeb.01181
   - kind: article
   - access: unknown
-  - wanted for: The jump itself: peak force from the middle legs measured with a strain gauge (about 101 ± 4.4 for the main jump muscle in wild-type females; the unit, micro-something, was cut off in the part of the abstract read), jump distances in wild type and mutants, no large elastic store, and octopamine modulation. Numbers for the jump of either body. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], body.
+  - wanted for: The jump itself: peak force from the middle legs measured with a strain gauge (about 101 ± 4.4 for the main jump muscle in wild-type females; the unit, micro-something, was cut off in the part of the abstract read), jump distances in wild type and mutants, no large elastic store, and [[octopamine]] modulation. Numbers for the jump of either body. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], body.
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -312,11 +312,11 @@
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Suver 2012.** Suver MP, Mamiya A, Dickinson MH. Octopamine neurons mediate flight-induced modulation of visual processing in Drosophila. *Current biology : CB* 22:2294-302, 2012. PMID 23142045.
+- [ ] **Suver 2012.** Suver MP, Mamiya A, Dickinson MH. [[octopamine|Octopamine]] neurons mediate flight-induced modulation of visual processing in Drosophila. *Current biology : CB* 22:2294-302, 2012. PMID 23142045.
   - link: https://doi.org/10.1016/j.cub.2012.10.034
   - kind: article
   - access: unknown
-  - wanted for: Octopamine neurons projecting to the optic lobes become more active in flight and are both necessary and sufficient for the flight boost of the vertical-system motion neurons. A named modulatory population for the flight state. Bears on: [[limitations#^D4|D4]], [[Q020 alarm and landing|Q020]].
+  - wanted for: [[octopamine|Octopamine]] neurons projecting to the optic lobes become more active in flight and are both necessary and sufficient for the flight boost of the vertical-system motion neurons. A named modulatory population for the flight state. Bears on: [[limitations#^D4|D4]], [[Q020 alarm and landing|Q020]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -332,7 +332,7 @@
   - link: https://doi.org/10.1016/j.cub.2018.11.070
   - kind: article
   - access: unknown
-  - wanted for: What sustains a flight bout: octopamine neurons excite PAM dopamine neurons, which inhibit GABAergic mushroom body output neurons; blocking the first two or activating the last shortens flight bouts. A disinhibition after flight starts is proposed to hold the flight state. Bears on: [[Q020 alarm and landing|Q020]], [[limitations#^D4|D4]], experiment library.
+  - wanted for: What sustains a flight bout: [[octopamine]] neurons excite PAM [[dopamine]] neurons, which inhibit GABAergic mushroom body output neurons; blocking the first two or activating the last shortens flight bouts. A disinhibition after flight starts is proposed to hold the flight state. Bears on: [[Q020 alarm and landing|Q020]], [[limitations#^D4|D4]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -825,12 +825,12 @@
 - **[[Q024 wing power|Q024]]'s two lines from memory are confirmed by abstracts.** Power motor neurons fire far more slowly than the wings beat: about 5 Hz against about 200 Hz ([[Iyengar 2014]]); power rises and falls with the common firing rate of all fibres and with muscle calcium (Gordon 2006); DNg02 sets wingbeat amplitude by a population code ([[Namiki 2022]]). The model's 37 to 190 Hz in DLMn is therefore 7 to 40 times a flight rate. Palmer 2022 adds a caution: activating DNg02 on one side raises amplitude on both, so a turn cannot be read from DNg02 alone. Erickson 2026 names DNa10 for lift.
 - **[[Q008 escape direction|Q008]] looks answered by a thesis abstract** ([[Peek 2018]]): DNp11 gives forward jumps, [[DNp02]] with [[DNp04]] backward jumps, and these neurons give long-mode take-offs distinct from the Giant Fiber's. Pooling the three into one `takeoff` event removes exactly the direction signal.
 - **[[Q013 flight turn neurons|Q013]]:** PubMed lists the preprint of Ros et al. with a PubMed Central id (PMC10508747), so its full text can be read for the make-up and side of each couplet. Buchsbaum 2025 writes the saccade neurons as "DNaX and DNb01" and says they get no direct visual input; loom-evoked turns go through DNp03 (Croke 2026) and DNp06 (Kim 2023). The correspondence of DNaX, DNae014 and DNa15 should be checked when reading.
-- **D4 and [[Q020 alarm and landing|Q020]]: candidates for a flight-state signal were found, a fading alarm was not.** An ascending circuit reports wing motor state (Cheong 2024); octopamine neurons are necessary and sufficient for the flight boost in motion vision (Suver 2012); a disinhibition through dopamine neurons and mushroom body output neurons holds a flight bout (Manjila 2019). For what ends a flight the searches gave leg contact ([[Kuo 2026]]), fuel (Williams 1943) and the choice between turning away and landing (Croke 2026: the saccade hub inhibits the landing pathway). Liessem 2025 reconstructs the whole landing pathway in a whole-CNS connectome.
+- **D4 and [[Q020 alarm and landing|Q020]]: candidates for a flight-state signal were found, a fading alarm was not.** An ascending circuit reports wing motor state (Cheong 2024); [[octopamine]] neurons are necessary and sufficient for the flight boost in motion vision (Suver 2012); a disinhibition through [[dopamine]] neurons and mushroom body output neurons holds a flight bout (Manjila 2019). For what ends a flight the searches gave leg contact ([[Kuo 2026]]), fuel (Williams 1943) and the choice between turning away and landing (Croke 2026: the saccade hub inhibits the landing pathway). Liessem 2025 reconstructs the whole landing pathway in a whole-CNS connectome.
 - **[[Q002 leg contact and flight|Q002]]:** the Kuo preprint is in PubMed Central (PMC13596260) with a DOI; its full text should name the inhibitory ascending neurons and the leg mechanosensory pathways.
 - **[[Q003 loss of contact starts flight|Q003]] stays open and the literature looks thin.** Nothing found says that loss of contact starts flight in Drosophila.
 - **Electrical synapses are a recurring gap between this literature and a chemical connectome.** Four of the fastest paths in this topic depend on them: Giant Fiber to jump motor neuron (Allen 2007), neurons coupled to the Giant Fiber (Kennedy 2018), haltere afferents to the first basalar motor neuron (Trimarchi 1997), and the network of the five power motor neurons (Hürkey 2023, whose abstract makes the point about connectomics). This bears on the model section of [[limitations|limitations.md]] as well as on flight.
 - **[[Q030 the tick|Q030]], rows found for the timing table** (each from an abstract unless marked): loom to take-off about 215 ms in one condition (Card 2008b, from a web search snippet); nerve to steering muscle 1 ms, assumed by the authors (Lehmann 1996); perturbation to first wing response 5 ms and to recovery about 30 ms in roll and pitch (Beatus 2015, Whitehead 2015); antenna to wing loop about 20 ms and visual speed loop about 100 ms (Fuller 2014); a saccade of 90 degrees in about 70 ms (Bender 2006); tracking and simulation that conclude flies must sense once per wingbeat, about 5 ms (Chang 2014). Giant Fiber to muscle latencies are expected in Tanouye 1980, Augustin 2011, Allen 2007 and Trimarchi 1995a but are not in their abstracts.
 - **Species:** Williams 1943 is Drosophila funebris; the haltere physiology of Fayyazuddin 1999 and probably Chan 1998 is from blowflies; each entry says so. Left out for species: the body saccade kinematics of Muijres et al. 2015 (Drosophila hydei, PMID 25657212) and the blowfly steering muscle recordings of Tu and Dickinson 1996 (PMID 8667294), which give the rule that b1 fires once per wingbeat and steers by phase while b2 fires in bursts.
 - **Three of the references the MaleCNS table cites and the project has not checked are here with abstracts:** [[Namiki 2022]] (DNg02), Lima 2005 and Kennedy 2018 (the Giant Fiber).
-- **Left out to keep the list short, all found and relevant at lower priority** (PMIDs): Koenig and Ikeda 1980 on DLM firing patterns (6775035), Levine and Wyman 1973 (4197927), Lehmann et al. 2013 on power balancing (23486171), Ehrhardt et al. 2025 on wing premotor cell types (37398009), Teoh et al. 2025 on the tp1 muscle (41279419), Weir and Dickinson 2014 on flight-gated central complex neurons (24108792), Kim et al. 2015 and Fenk et al. 2021 on efference copy in flight (26237362, 34644548), Mongeau and Frye 2017 and Theobald et al. 2010 on optomotor and saccade dynamics (28943085, 20348349), van Breugel et al. 2014 on plume tracking and on octopamine (24440395, 24526725), Straw et al. 2010 and 2011 (20727759, 20630879), Verbe et al. 2024 and Rauscher et al. 2021 on halteres (39053466, 33499788), Maya et al. 2023, an open-source free-flight kinematics pipeline (37795876), Lehmann et al. 2000 on water loss in flight (10769223).
+- **Left out to keep the list short, all found and relevant at lower priority** (PMIDs): Koenig and Ikeda 1980 on DLM firing patterns (6775035), Levine and Wyman 1973 (4197927), Lehmann et al. 2013 on power balancing (23486171), Ehrhardt et al. 2025 on wing premotor cell types (37398009), Teoh et al. 2025 on the tp1 muscle (41279419), Weir and Dickinson 2014 on flight-gated central complex neurons (24108792), Kim et al. 2015 and Fenk et al. 2021 on efference copy in flight (26237362, 34644548), Mongeau and Frye 2017 and Theobald et al. 2010 on optomotor and saccade dynamics (28943085, 20348349), van Breugel et al. 2014 on plume tracking and on [[octopamine]] (24440395, 24526725), Straw et al. 2010 and 2011 (20727759, 20630879), Verbe et al. 2024 and Rauscher et al. 2021 on halteres (39053466, 33499788), Maya et al. 2023, an open-source free-flight kinematics pipeline (37795876), Lehmann et al. 2000 on water loss in flight (10769223).
 - **How the entries were read.** PubMed records were fetched through NCBI's E-utilities as well as through the PubMed tool; for long abstracts the first and last parts were read, so "read: abstract" means the opening and the conclusions, and a number quoted in an entry was seen in the text. DOIs of entries found with PubMed are PubMed's; those found with a web search or Consensus are marked, and Lehmann 1998's was seen on one aggregator only.

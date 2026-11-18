@@ -5,7 +5,7 @@ Taste cells of the leg bristles that end in the nerve cord. A member of [[leg su
 
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 43.
@@ -15,9 +15,9 @@ Taste cells of the leg bristles that end in the nerve cord. A member of [[leg su
 - `rootSide`: L (23), R (20).
 - `entryNerve`: ProLN (16), MetaLN (14), MesoLN (13).
 - `mancType`: SNch11 (41), none (2).
-- Transmitter predicted for the type (`celltype_predicted_nt`): acetylcholine (43).
-- Transmitter predicted neuron by neuron (`predicted_nt`): acetylcholine (22), glutamate (15), unclear (6).
-- Transmitter the table settles on (`consensus_nt`): acetylcholine (43).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[acetylcholine]] (43).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[acetylcholine]] (22), [[glutamate]] (15), unclear (6).
+- Transmitter the table settles on (`consensus_nt`): [[acetylcholine]] (43).
 
 ## What the sources say
 

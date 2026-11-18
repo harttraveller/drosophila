@@ -51,23 +51,23 @@ The strength of a connection still comes from its contact count. One constant in
 
 ## What is `shiu`, and how does it differ from `cautious`?
 
-`shiu` is the rule from the paper this model comes from (Shiu and colleagues, on the FlyWire connectome): GABA and glutamate inhibit, and every other neuron excites. `cautious` is the alternative built into this project.
+`shiu` is the rule from the paper this model comes from (Shiu and colleagues, on the FlyWire connectome): [[GABA]] and [[glutamate]] inhibit, and every other neuron excites. `cautious` is the alternative built into this project.
 
 | Transmitter | `shiu` | `cautious` | Neurons in MaleCNS | Their outgoing connections |
 |---|---|---|---|---|
-| Acetylcholine | +1 | +1 | 103,720 | 14,745,137 |
-| GABA | -1 | -1 | 22,069 | 4,925,557 |
-| Glutamate | -1 | -1 | 29,302 | 4,798,718 |
-| Histamine | +1 | -1 | 7,891 | 89,723 |
-| Dopamine | +1 | modulatory | 392 | 241,694 |
-| Serotonin | +1 | modulatory | 48 | 45,328 |
-| Octopamine | +1 | modulatory | 101 | 148,519 |
+| [[acetylcholine\|Acetylcholine]] | +1 | +1 | 103,720 | 14,745,137 |
+| [[GABA]] | -1 | -1 | 22,069 | 4,925,557 |
+| [[glutamate\|Glutamate]] | -1 | -1 | 29,302 | 4,798,718 |
+| [[histamine\|Histamine]] | +1 | -1 | 7,891 | 89,723 |
+| [[dopamine\|Dopamine]] | +1 | modulatory | 392 | 241,694 |
+| [[serotonin\|Serotonin]] | +1 | modulatory | 48 | 45,328 |
+| [[octopamine\|Octopamine]] | +1 | modulatory | 101 | 148,519 |
 | No usable prediction | +1 | 0 | 3,177 | 588,262 |
 
 The two agree on 93% of neurons. They differ on three groups:
 
-- **Histamine.** The FlyWire data the paper used had no histamine class, so "every other neuron excites" makes it excitatory by default. In the fly it is inhibitory, and it is mainly the transmitter of the photoreceptors. `cautious` makes those 89,723 connections inhibitory.
-- **Dopamine, serotonin and octopamine.** These are modulators (next question). `shiu` treats them as fast excitation. `cautious` gives them no fast effect and keeps their connections as modulatory edges.
+- **[[histamine|Histamine]].** The FlyWire data the paper used had no [[histamine]] class, so "every other neuron excites" makes it excitatory by default. In the fly it is inhibitory, and it is mainly the transmitter of the photoreceptors. `cautious` makes those 89,723 connections inhibitory.
+- **[[dopamine|Dopamine]], [[serotonin]] and [[octopamine]].** These are modulators (next question). `shiu` treats them as fast excitation. `cautious` gives them no fast effect and keeps their connections as modulatory edges.
 - **Neurons with no usable prediction.** `shiu` assumes they excite. `cautious` makes no claim and leaves their outputs out.
 
 Under `cautious` about 1.02 million connections, 4% of the total, are not in the graph the model runs on: 435,541 are kept as modulatory edges and 588,262 are left out.
@@ -76,16 +76,16 @@ Under `cautious` about 1.02 million connections, 4% of the total, are not in the
 
 Because the model has no way yet to represent what they do, and no fast effect is the less harmful of two wrong answers.
 
-In this model a connection can do one thing: push the target neuron's voltage up or down within a few milliseconds. Dopamine, serotonin and octopamine mostly do something else. They change how strongly other neurons respond, over seconds, through slower receptors.
+In this model a connection can do one thing: push the target neuron's voltage up or down within a few milliseconds. [[dopamine|Dopamine]], [[serotonin]] and [[octopamine]] mostly do something else. They change how strongly other neurons respond, over seconds, through slower receptors.
 
 So there are two approximations to choose from:
 
-- **+1** treats a dopamine neuron as an ordinary fast excitatory neuron. That adds drive the fly does not have.
+- **+1** treats a [[dopamine]] neuron as an ordinary fast excitatory neuron. That adds drive the fly does not have.
 - **No fast effect** leaves it out. The neuron still receives input and fires, but its output moves no voltage. The connections stay on record as modulatory edges for a later mechanism to use.
 
 Other projects that run this model on the same connectome report that the choice matters:
 
-- Driving dopamine neurons as fast excitation cut a feeding response from 28 to 2.5 spikes per second (`barfly`).
+- Driving [[dopamine]] neurons as fast excitation cut a feeding response from 28 to 2.5 spikes per second (`barfly`).
 - Treating neurons with no prediction as excitatory produced runaway activity (`flyverse-core`).
 - Setting the modulators to zero changed the resting rate of a steering neuron sixfold (`closed-loop-fly`).
 
@@ -97,9 +97,9 @@ Our own first measurement points the same way. Driving the 34 sugar neurons of M
 
 Mostly, but they are a simplification too.
 
-Whether a transmitter excites or inhibits is really a property of the **receptor** on the receiving neuron, not of the transmitter. Glutamate is the clearest case. It inhibits in most of the fly's central brain, but it excites at the muscles, and some central neurons carry excitatory glutamate receptors as well.
+Whether a transmitter excites or inhibits is really a property of the **receptor** on the receiving neuron, not of the transmitter. [[glutamate|Glutamate]] is the clearest case. It inhibits in most of the fly's central brain, but it excites at the muscles, and some central neurons carry excitatory [[glutamate]] receptors as well.
 
-Giving each transmitter one sign is the standard approximation. It is right most of the time for acetylcholine, GABA and glutamate.
+Giving each transmitter one sign is the standard approximation. It is right most of the time for [[acetylcholine]], [[GABA]] and [[glutamate]].
 
 ## Which policy is the default, and can I change it?
 
@@ -121,7 +121,7 @@ Both exist, and they are different limits.
 
 **The model, which we control.** The published model gives a connection exactly one behaviour: a fast push on the target's voltage. Nothing in the data forces that. A second kind of connection, one that slowly changes how strongly its target responds, can be added.
 
-**The dataset, which we do not control.** The connectome says where each dopamine neuron connects and with how many contacts. It does not say:
+**The dataset, which we do not control.** The connectome says where each [[dopamine]] neuron connects and with how many contacts. It does not say:
 
 - which receptor the receiving neuron has, which decides whether the effect raises or lowers its responsiveness;
 - how strong the effect is per contact;

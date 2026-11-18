@@ -20,7 +20,7 @@ Rust core (`crates/drosophila-core/src/`):
 Python (`python/`):
 
 - `src/harness.rs`, `rs.pyi`: `Rig`, `channels`, `channel_values`, `conditions`, `control_graph`, `harness_id`; `Population.set_current`.
-- `drosophila/vocabulary.py`, `drosophila/fly.py`: copies of `prototype/core.py` and `prototype/registration.py` with the imports changed. `Model.shiu()` there is the published rule applied literally (histamine excites), and `Model.settled()` is new. `Fly` builds a `KernelBrain` unless given a brain.
+- `drosophila/vocabulary.py`, `drosophila/fly.py`: copies of `prototype/core.py` and `prototype/registration.py` with the imports changed. `Model.shiu()` there is the published rule applied literally ([[histamine]] excites), and `Model.settled()` is new. `Fly` builds a `KernelBrain` unless given a brain.
 - `drosophila/brain.py`: `KernelBrain`.
 - `drosophila/harness.py`, `drosophila/harnesses/literature-malecns-v1.0.json`: the literature harness and helpers.
 - `drosophila/research.py`: the `rustworkx` export and return.

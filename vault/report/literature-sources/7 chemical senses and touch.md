@@ -46,7 +46,7 @@
   - link: <https://doi.org/10.1016/j.cub.2022.06.012>
   - kind: article
   - access: unknown
-  - wanted for: IR7c, with IR76b and IR25a, is the high-salt receptor of the glutamatergic Ppk23 cells and is essential for monovalent salt taste; misexpressed in sweet neurons it changes their tuning and with it the valence of a salt. Gives the molecular identity of the high-salt class, a mutant result to encode, and restates that these cells are glutamatergic, so what they do in the model rests on the sign given to glutamate at their targets. Bears on: [[Q004 high salt cells drive feeding|Q004]], [[limitations#^B5|B5]], experiment library.
+  - wanted for: IR7c, with IR76b and IR25a, is the high-salt receptor of the glutamatergic Ppk23 cells and is essential for monovalent salt taste; misexpressed in sweet neurons it changes their tuning and with it the valence of a salt. Gives the molecular identity of the high-salt class, a mutant result to encode, and restates that these cells are glutamatergic, so what they do in the model rests on the sign given to [[glutamate]] at their targets. Bears on: [[Q004 high salt cells drive feeding|Q004]], [[limitations#^B5|B5]], experiment library.
   - priority: A
   - read: abstract; found with: PubMed, WebSearch
 
@@ -208,7 +208,7 @@
   - link: <https://doi.org/10.1038/nn.3827>
   - kind: article
   - access: open (PMC4213141)
-  - wanted for: Thirst converts water avoidance into water seeking in naive flies; water learning needs water taste and a set of water-responsive dopamine neurons. Says that a fly that is not thirsty does not approach water, so the model's lack of a response to water may be the response of a fly with no thirst. Bears on: [[Q017 water does nothing|Q017]], [[limitations#^D2|D2]].
+  - wanted for: Thirst converts water avoidance into water seeking in naive flies; water learning needs water taste and a set of water-responsive [[dopamine]] neurons. Says that a fly that is not thirsty does not approach water, so the model's lack of a response to water may be the response of a fly with no thirst. Bears on: [[Q017 water does nothing|Q017]], [[limitations#^D2|D2]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -433,11 +433,11 @@
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Liu 2013.** Liu WW, Wilson RI. Glutamate is an inhibitory neurotransmitter in the Drosophila olfactory system. *Proceedings of the National Academy of Sciences of the United States of America*, 2013.
+- [ ] **Liu 2013.** Liu WW, Wilson RI. [[glutamate|Glutamate]] is an inhibitory neurotransmitter in the Drosophila olfactory system. *Proceedings of the National Academy of Sciences of the United States of America*, 2013.
   - link: <https://doi.org/10.1073/pnas.1220560110>
   - kind: article
   - access: open (PMC3690841)
-  - wanted for: A third of the antennal lobe's local neurons are glutamatergic, and glutamate hyperpolarises all its major cell types through a glutamate-gated chloride channel. Measured support for treating glutamate as inhibitory in this circuit. Bears on: [[limitations#^B5|B5]], [[Q012 lln1 bc sign|Q012]], [[limitations#^A3|A3]].
+  - wanted for: A third of the antennal lobe's local neurons are glutamatergic, and [[glutamate]] hyperpolarises all its major cell types through a glutamate-gated chloride channel. Measured support for treating [[glutamate]] as inhibitory in this circuit. Bears on: [[limitations#^B5|B5]], [[Q012 lln1 bc sign|Q012]], [[limitations#^A3|A3]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -851,7 +851,7 @@
 
 ### Notes for the reviewer
 
-- [[Q004 high salt cells drive feeding|Q004]] looks largely answered by two abstracts. [[Jaeger 2018]] and McDowell 2022: the high-salt cells are glutamatergic Ppk23 cells that carry IR7c, they drive avoidance, and their effect depends on prior salt consumption. So the label on [[LB3d]] is probably right and the model's result is about the sign of glutamate at their targets ([[limitations#^B5|B5]]) and a missing state ([[limitations#^D2|D2]]).
+- [[Q004 high salt cells drive feeding|Q004]] looks largely answered by two abstracts. [[Jaeger 2018]] and McDowell 2022: the high-salt cells are glutamatergic Ppk23 cells that carry IR7c, they drive avoidance, and their effect depends on prior salt consumption. So the label on [[LB3d]] is probably right and the model's result is about the sign of [[glutamate]] at their targets ([[limitations#^B5|B5]]) and a missing state ([[limitations#^D2|D2]]).
 - [[Q017 water does nothing|Q017]]: [[Lin 2014]] says thirst converts water avoidance into water seeking, and Jourjine 2016 that four neurons sensing osmolality gate water intake. The model's silence on water may be an unthirsty fly's. Cameron 2010 has the cells and the drinking result.
 - [[Q007 antennal mechanosensory subtypes|Q007]] and findings entry 5: [[Hampel 2020]] reports that activating Johnston's organ subpopulations elicits antennal grooming, and for some also backward locomotion or wing flapping; Yorozu 2009 that wind suppresses locomotion. Grooming and backing up on driving these cells may be what the fly does and less of an anomaly than the entry says. Kamikouchi 2006 counts 477 ± 24 neurons, against the connectome's 475.
 - [[Q012 lln1 bc sign|Q012]] is not answered by any abstract. What was found: excitatory local neurons excite projection neurons through gap junctions and also drive inhibitory local neurons ([[Yaksi 2010]]); cholinergic excitatory local neurons exist (Huang 2010); the type name comes from the hemibrain (Schlegel 2021); Virtual Fly Brain pages disagree on the transmitter. The override may stand in for a missing electrical and self-limiting connection.

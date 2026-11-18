@@ -165,7 +165,7 @@
   - link: <https://doi.org/10.1038/s41586-025-08746-0>
   - kind: article
   - access: open (PMC12119369)
-  - wanted for: The right optic lobe of the MaleCNS animal: about 53,000 neurons in 732 types. From the full text (read in part): the hexagonal column coordinates "correspond one-for-one to lenses on the compound eye, except for some edge lenses"; the eye's equator was found by counting photoreceptors in lamina cartridges; the lamina is the one neuropil not fully included, R1-R6 and R7/R8 are undercounted; new expression data by FISH and EASI-FISH for 66 more cell types; transmitters predicted are acetylcholine, glutamate, GABA, histamine, dopamine, octopamine and serotonin; Mi15 and R8 are named as cases with markers of two transmitters. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A3|A3]], [[limitations#^A6|A6]], [[limitations#^A7|A7]], [[limitations#^B2|B2]], [[limitations#^B5|B5]].
+  - wanted for: The right optic lobe of the MaleCNS animal: about 53,000 neurons in 732 types. From the full text (read in part): the hexagonal column coordinates "correspond one-for-one to lenses on the compound eye, except for some edge lenses"; the eye's equator was found by counting photoreceptors in lamina cartridges; the lamina is the one neuropil not fully included, R1-R6 and R7/R8 are undercounted; new expression data by FISH and EASI-FISH for 66 more cell types; transmitters predicted are [[acetylcholine]], [[glutamate]], [[GABA]], [[histamine]], [[dopamine]], [[octopamine]] and [[serotonin]]; Mi15 and R8 are named as cases with markers of two transmitters. Bears on: [[Q023 photoreceptor columns|Q023]], [[limitations#^A3|A3]], [[limitations#^A6|A6]], [[limitations#^A7|A7]], [[limitations#^B2|B2]], [[limitations#^B5|B5]].
   - data: neuPrint dataset `optic-lobe:v1.1`; <https://github.com/reiserlab/male-drosophila-visual-system-connectome-code> (GPL-3.0); cell type explorer <https://reiserlab.github.io/celltype-explorer-drosophila-male-cns/>
   - priority: A
   - read: abstract, and page (parts of the PMC full text, through a summarising fetch); found with: PubMed
@@ -226,7 +226,7 @@
   - link: <https://github.com/funkelab/drosophila_neurotransmitters>
   - kind: dataset
   - access: open (CC-BY-4.0, per the page)
-  - wanted for: `gt_data.csv`: one row per cell type and study, the transmitter(s) found (acetylcholine, glutamate, GABA, glycine, dopamine, serotonin, octopamine, tyramine, histamine, nitric oxide, each coded as positive, unknown or negative evidence), the study and a confidence of 0 to 5. The page counts over 900 cell types from 71 studies. It links cell types to MaleCNS among other datasets (`inst/extdata/cell_type_cross_matching.csv`), and the MaleCNS article names `gt_sources/male_cns/202509-male_cns_gt_data.csv` as its ground truth. This is the "identities from experiment, type by type" that [[limitations#^A3|A3]] says would lift it, and it records cotransmission. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], plan phase 10.
+  - wanted for: `gt_data.csv`: one row per cell type and study, the transmitter(s) found ([[acetylcholine]], [[glutamate]], [[GABA]], glycine, [[dopamine]], [[serotonin]], [[octopamine]], tyramine, [[histamine]], nitric oxide, each coded as positive, unknown or negative evidence), the study and a confidence of 0 to 5. The page counts over 900 cell types from 71 studies. It links cell types to MaleCNS among other datasets (`inst/extdata/cell_type_cross_matching.csv`), and the MaleCNS article names `gt_sources/male_cns/202509-male_cns_gt_data.csv` as its ground truth. This is the "identities from experiment, type by type" that [[limitations#^A3|A3]] says would lift it, and it records cotransmission. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], plan phase 10.
   - priority: A
   - read: page; found with: WebSearch
 
@@ -234,7 +234,7 @@
   - link: <https://doi.org/10.7554/eLife.43701>
   - kind: article
   - access: open (PMC6504232)
-  - wanted for: A transmitter map of the whole adult nerve cord by experiment: 34 hemilineages, each using one of acetylcholine, GABA or glutamate, with no neuron found to use more than one. An independent check, hemilineage by hemilineage, of the predicted signs of every nerve cord neuron in MaleCNS. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]].
+  - wanted for: A transmitter map of the whole adult nerve cord by experiment: 34 hemilineages, each using one of [[acetylcholine]], [[GABA]] or [[glutamate]], with no neuron found to use more than one. An independent check, hemilineage by hemilineage, of the predicted signs of every nerve cord neuron in MaleCNS. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -242,7 +242,7 @@
   - link: <https://doi.org/10.7554/eLife.50901>
   - kind: article
   - access: open (PMC7034979)
-  - wanted for: Transcriptomes of 67 visual system cell types from 100 driver lines, with which the authors identify transmitters, "including cases of apparent co-release", and generate hypotheses from receptor expression. A table of transmitter and receptor by named cell type for the part of the brain where the project's sign rule matters most (histamine, glutamate). Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^B2|B2]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]].
+  - wanted for: Transcriptomes of 67 visual system cell types from 100 driver lines, with which the authors identify transmitters, "including cases of apparent co-release", and generate hypotheses from receptor expression. A table of transmitter and receptor by named cell type for the part of the brain where the project's sign rule matters most ([[histamine]], [[glutamate]]). Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^B2|B2]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]].
   - data: <http://www.opticlobe.com> (named in the abstract; not opened)
   - priority: A
   - read: abstract; found with: PubMed
@@ -287,19 +287,19 @@
   - priority: B
   - read: abstract; found with: Consensus
 
-- [ ] **Liu 2013.** Liu WW, Wilson RI. Glutamate is an inhibitory neurotransmitter in the Drosophila olfactory system. *PNAS* 110(25):10294-10299, 2013.
+- [ ] **Liu 2013.** Liu WW, Wilson RI. [[glutamate|Glutamate]] is an inhibitory neurotransmitter in the Drosophila olfactory system. *PNAS* 110(25):10294-10299, 2013.
   - link: <https://doi.org/10.1073/pnas.1220560110>
   - kind: article
   - access: open (PMC3690841)
-  - wanted for: The primary evidence that glutamate inhibits in the central brain: iontophoresed glutamate hyperpolarises all major cell types of the antennal lobe, blocked by picrotoxin or by knockdown of the glutamate-gated chloride channel GluClα. The measured basis of the rule "glutamate inhibits", and the receptor on which it depends. Bears on: [[limitations#^B5|B5]], [[limitations#^A3|A3]].
+  - wanted for: The primary evidence that [[glutamate]] inhibits in the central brain: iontophoresed [[glutamate]] hyperpolarises all major cell types of the antennal lobe, blocked by picrotoxin or by knockdown of the glutamate-gated chloride channel GluClα. The measured basis of the rule "[[glutamate]] inhibits", and the receptor on which it depends. Bears on: [[limitations#^B5|B5]], [[limitations#^A3|A3]].
   - priority: A
   - read: abstract; found with: PubMed
 
-- [ ] **Pantazis 2008.** Pantazis A, Segaran A, Liu CH, Nikolaev A, Rister J, Thum AS, Roeder T, Semenov E, Juusola M, Hardie RC. Distinct roles for two histamine receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008.
+- [ ] **Pantazis 2008.** Pantazis A, Segaran A, Liu CH, Nikolaev A, Rister J, Thum AS, Roeder T, Semenov E, Juusola M, Hardie RC. Distinct roles for two [[histamine]] receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008.
   - link: <https://doi.org/10.1523/JNEUROSCI.1654-08.2008>
   - kind: article
   - access: open (PMC6670387)
-  - wanted for: Histamine is the photoreceptor transmitter and directly gates chloride channels on the large monopolar cells; the native receptor's sensitivity is given (EC50 25 micromolar for the HCLA homomer, close to native). The sign for the 7,891 histaminergic neurons that the published rule does not cover. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[Q023 photoreceptor columns|Q023]].
+  - wanted for: [[histamine|Histamine]] is the photoreceptor transmitter and directly gates chloride channels on the large monopolar cells; the native receptor's sensitivity is given (EC50 25 micromolar for the HCLA homomer, close to native). The sign for the 7,891 histaminergic neurons that the published rule does not cover. Bears on: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[Q023 photoreceptor columns|Q023]].
   - priority: A
   - read: abstract; found with: PubMed
 
@@ -631,7 +631,7 @@
   - link: <https://doi.org/10.1016/j.celrep.2019.12.018>
   - kind: article
   - access: unknown
-  - wanted for: Reporter lines in the genes of 75 transmitter receptors, with their expression profiled across the brain, and the subcellular place of dopamine receptors in named cell types. Which receptors are where, by experiment and not by transcript. Bears on: [[limitations#^B5|B5]], [[limitations#^B6|B6]].
+  - wanted for: Reporter lines in the genes of 75 transmitter receptors, with their expression profiled across the brain, and the subcellular place of [[dopamine]] receptors in named cell types. Which receptors are where, by experiment and not by transcript. Bears on: [[limitations#^B5|B5]], [[limitations#^B6|B6]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -647,7 +647,7 @@
   - link: <https://doi.org/10.7554/eLife.62953>
   - kind: article
   - access: open (PMC7655108)
-  - wanted for: Where the receptors GluClα, Rdl and Dα7 and the channels para and Ih sit within motion-sensing neurons. For T4 and T5, which inputs are inhibitory by glutamate or GABA and which excitatory by acetylcholine, and where voltage-gated channels are. Bears on: [[limitations#^B2|B2]], [[limitations#^B3|B3]], [[limitations#^B5|B5]].
+  - wanted for: Where the receptors GluClα, Rdl and Dα7 and the channels para and Ih sit within motion-sensing neurons. For T4 and T5, which inputs are inhibitory by [[glutamate]] or [[GABA]] and which excitatory by [[acetylcholine]], and where voltage-gated channels are. Bears on: [[limitations#^B2|B2]], [[limitations#^B3|B3]], [[limitations#^B5|B5]].
   - priority: B
   - read: abstract; found with: PubMed
 
@@ -706,7 +706,7 @@
 ### Not found
 
 - A second adult male brain connectome. FlyWire/FAFB, hemibrain and BANC are female; MANC is a second male nerve cord only. Nothing with a second male brain was found.
-- The accuracy of transmitter prediction for each transmitter separately. Eckstein et al.'s abstract gives only the figures for six transmitters together; the parts of the MaleCNS preprint that were read give the method and the "unclear" rule but no accuracy figures, and do not list which seven classes the classifier outputs (the optic lobe article lists seven: acetylcholine, glutamate, GABA, histamine, dopamine, octopamine, serotonin).
+- The accuracy of transmitter prediction for each transmitter separately. Eckstein et al.'s abstract gives only the figures for six transmitters together; the parts of the MaleCNS preprint that were read give the method and the "unclear" rule but no accuracy figures, and do not list which seven classes the classifier outputs (the optic lobe article lists seven: [[acetylcholine]], [[glutamate]], [[GABA]], [[histamine]], [[dopamine]], [[octopamine]], [[serotonin]]).
 - A published assignment of the R1-R6 photoreceptors to columns or lamina cartridges in any whole-brain connectome. MaleCNS and the male optic lobe say their R1-R6 and lamina are incomplete; a search result quotes the BANC article as saying its lamina is absent; whether FAFB's lamina has been typed by cartridge was not found.
 - A table of viewing direction per ommatidium as a file. The [[Zhao 2025|Zhao et al. 2025]] article, its micro-CT deposit and its code were found; whether the deposit or the repository's `data/` folder holds such a table was not confirmed.
 - A table of which electrically coupled cell-type pairs exist, brain-wide. Only a protein-level map (Ammer et al. 2022) and single identified cases were found. No method that reads gap junctions from the connectomes' images was found.
@@ -727,7 +727,7 @@
 - **[[Q023 photoreceptor columns|Q023]]: there is a published eye map, on the female brain.** [[Zhao 2025|Zhao et al. 2025]] match FAFB medulla columns one-to-one to ommatidia whose viewing directions were measured by micro-CT, and say the +h axis points to the posterior medulla, which is the anterior eye. The sampling is not uniform (finest at the front near the equator), the field runs from under 10 degrees across the midline to about 155 degrees behind, binocular overlap is under 20 degrees. [[Nern 2025|Nern et al. 2025]] say the male optic lobe's hex coordinates correspond one-for-one to lenses, "following the FAFB approach", so the map may carry over to MaleCNS; whether the two coordinate systems share an origin and orientation has to be checked in the two code repositories. For the second step of [[Q023 photoreceptor columns|Q023]], both male articles say the lamina is incomplete and R1-R6 are undercounted (Nern et al. estimate about 2,777 lamina cells missing), so R1-R6 cannot be completed from this dataset whatever rule is used.
 - **B4: the weight per contact is not portable between connectomes, and the dataset authors give a factor.** The MaleCNS methods scale male edge weights by 0.581 to compare with FlyWire, and [[Scheffer 2025]] reports FIB-SEM volumes showing over 40% more synapses than serial-section ones. Shiu et al.'s 0.275 mV was fitted on FlyWire. My arithmetic, not a source's: 0.275 x 0.581 is about 0.16 mV, below the 0.2 mV that `settled` uses "because it works". This suggests the runaway on MaleCNS ([[limitations#^C1|C1]], [[limitations#^C2|C2]], [[Q014 cause of runaway|Q014]]) may be partly a units error in the weight, and that an experiment arm at about 0.16 mV is worth writing. The same methods give thresholds for a reliable connection: about 60% of one-synapse connections in one hemisphere are absent from the other or from another brain; an edge needs more than 10 synapses for a 90% chance of being found in the female dataset.
 - **[[Q005 one sided sugar response|Q005]] and [[Q006 steering bias|Q006]] may be answerable from a file already in the supplementary repository.** `mcns_fw_edge_comp.feather` in `flyconnectome/2025malecns` compares edge weights between MaleCNS and FlyWire with the hemispheres as separate observations. The inputs of the two [[MN9]] and the two [[DNa02]] neurons can be read from it before any FlyWire graph is built. Yu et al. 2025 also report that re-detecting FlyWire's synapses improved left-right symmetry, so some asymmetries in a connectome are detection error.
-- **A3: experimental transmitter identities exist as a maintained table.** `drosophila_neurotransmitters/gt_data.csv` (CC-BY-4.0) holds over 900 cell types with the study and a confidence, and a file specific to MaleCNS. The MaleCNS `consensusNt` field already overrides the prediction with this ground truth where it exists and always sets octopamine and serotonin to "unclear"; neurons with fewer than 50 presynapses or confidence under 0.5 are "unclear". That is probably the origin of the project's 3,177 neurons with no usable prediction, and it says which of them are small and which are aminergic.
+- **A3: experimental transmitter identities exist as a maintained table.** `drosophila_neurotransmitters/gt_data.csv` (CC-BY-4.0) holds over 900 cell types with the study and a confidence, and a file specific to MaleCNS. The MaleCNS `consensusNt` field already overrides the prediction with this ground truth where it exists and always sets [[octopamine]] and [[serotonin]] to "unclear"; neurons with fewer than 50 presynapses or confidence under 0.5 are "unclear". That is probably the origin of the project's 3,177 neurons with no usable prediction, and it says which of them are small and which are aminergic.
 - **Second animals, in short.** Brain and cord together: BANC (female; Codex, Harvard Dataverse, CC BY 4.0). Brain: FlyWire/FAFB (female, CC BY 4.0 on Zenodo) and hemibrain (female, partial, CC-BY). Nerve cord: MANC (male, CC-BY) and FANC (female; the latest reconstruction is restricted to community members). Codex offers FAFB, BANC, MANC, the male optic lobe and MaleCNS v1.0 for download in one format, and a tutorial bucket holds five datasets in one schema (MaleCNS there is v0.9).
 - **Gap junctions are the thinnest sub-area.** One immunostaining map of innexins and a handful of identified coupled pairs (Giant Fiber outputs and inputs, antennal lobe excitatory local neurons to projection neurons, HS/H2, the flight power motor neurons, LC17). Three of these touch things the project already models (escape, flight power, lateral excitation in the antennal lobe).
 - **Timing ([[Q030 the tick|Q030]]).** This topic holds no latency measurements; nothing was found here on stimulus-to-response or motor delays.

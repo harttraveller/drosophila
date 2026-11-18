@@ -79,7 +79,7 @@ What the files settle about the model, each read off a file by a test:
 
 ## 4. An independent result on MaleCNS
 
-`uv run validate reference`. The project `drosophila-brain-mlx` drives the 17 sweet neurons of the right labellum ([[LB3b]] and [[LB3c]]) at 100 Hz for 30 trials of 1 s, on a MaleCNS graph in which only acetylcholine, GABA and glutamate have an effect. Its figures are its own; we built the same graph (24,469,412 edges) and ran 30 flies.
+`uv run validate reference`. The project `drosophila-brain-mlx` drives the 17 sweet neurons of the right labellum ([[LB3b]] and [[LB3c]]) at 100 Hz for 30 trials of 1 s, on a MaleCNS graph in which only [[acetylcholine]], [[GABA]] and [[glutamate]] have an effect. Its figures are its own; we built the same graph (24,469,412 edges) and ran 30 flies.
 
 | | Reported | Ours |
 |---|---|---|
@@ -112,9 +112,9 @@ Sugar: 34 neurons at 150 Hz.
 
 ## 6. Sign choices
 
-`uv run validate signs`. The published rule names three transmitters. MaleCNS has three groups it says nothing useful about: histamine (7,891 neurons, 89,723 connections), the monoamines dopamine, serotonin and octopamine (541 neurons, 435,541 connections), and neurons with no usable prediction (3,177 neurons, 588,262 connections). Every combination was built and driven for 0.5 s, then left for 0.5 s. Weight 0.275 mV, 12 flies. "During" is the second half of the input; "after" is from 0.25 s to 0.5 s after it ended. Thousands of spikes per second.
+`uv run validate signs`. The published rule names three transmitters. MaleCNS has three groups it says nothing useful about: [[histamine]] (7,891 neurons, 89,723 connections), the monoamines [[dopamine]], [[serotonin]] and [[octopamine]] (541 neurons, 435,541 connections), and neurons with no usable prediction (3,177 neurons, 588,262 connections). Every combination was built and driven for 0.5 s, then left for 0.5 s. Weight 0.275 mV, 12 flies. "During" is the second half of the input; "after" is from 0.25 s to 0.5 s after it ended. Thousands of spikes per second.
 
-| Histamine | Monoamines | Unpredicted | Sugar: during | Sugar: after | Light: during | Light: after | Smell: during | Smell: after | Sugar: [[MN9]], Hz |
+| [[histamine\|Histamine]] | Monoamines | Unpredicted | Sugar: during | Sugar: after | Light: during | Light: after | Smell: during | Smell: after | Sugar: [[MN9]], Hz |
 |---|---|---|---|---|---|---|---|---|---|
 | excites | excite | excite (the published rule) | 1,228 ± 4 | 1,214 ± 5 | 2,164 ± 367 | 1,034 ± 373 | 1,808 ± 4 | 1,197 ± 3 | 88.3 ± 5.5 |
 | excites | excite | none | 207 ± 299 | 187 ± 312 | 1,651 ± 387 | 526 ± 413 | 1,589 ± 3 | 886 ± 4 | 38.8 ± 6.6 |
@@ -127,7 +127,7 @@ Sugar: 34 neurons at 150 Hz.
 | none | none | none (section 4's graph) | 57 ± 3 | 34 ± 4 | 901 ± 2 | 0 | 1,305 ± 2 | 489 ± 6 | 33.7 ± 6.8 |
 
 - **Unpredicted neurons are the largest single factor for sugar.** Treating them as excitatory takes the sugar response from about 55 thousand to about 900 thousand or more.
-- **Histamine decides what light does.** Inhibitory or without effect, driving the photoreceptors produces their own 901 thousand spikes per second and nothing downstream. This matches the earlier report that vision from photoreceptors does not work in this model.
+- **[[histamine|Histamine]] decides what light does.** Inhibitory or without effect, driving the photoreceptors produces their own 901 thousand spikes per second and nothing downstream. This matches the earlier report that vision from photoreceptors does not work in this model.
 - **No sign choice removes the activity after a smell**, and none removes the smaller activity after sugar. Sections 7 and 8 take those up.
 - Where a cell shows a large spread (207 ± 299), some flies saturated and others did not.
 
@@ -212,8 +212,8 @@ The two agree in every statistic to within the spread between flies. 32-bit stat
 
 | Addition | What it changes |
 |---|---|
-| Histamine inhibits | 7,891 neurons, mostly photoreceptors, from exciting to inhibiting |
-| Monoamines are not fast | 541 dopamine, serotonin and octopamine neurons: no fast effect; their connections are kept as modulatory edges |
+| [[histamine\|Histamine]] inhibits | 7,891 neurons, mostly photoreceptors, from exciting to inhibiting |
+| Monoamines are not fast | 541 [[dopamine]], [[serotonin]] and [[octopamine]] neurons: no fast effect; their connections are kept as modulatory edges |
 | Unpredicted neurons have no effect | 3,177 neurons: their connections are left out |
 | Antennal lobe local neurons inhibit | The cell types [[lLN1_bc]] and [[GLNO]], predicted cholinergic, made inhibitory |
 | Weight 0.2 mV | The weight per contact, from 0.275 mV |
@@ -224,7 +224,7 @@ Each stimulus for 0.5 s, 12 flies. Thousands of spikes per second during the sec
 |---|---|---|---|---|---|---|---|---|---|---|
 | `shiu` | 1,228 | 1,214 (12) | 1,198 (12) | 1,034 (12) | 1,808 | 1,197 (12) | 1,114 (12) | 88.3 ± 5.5 | 0 | 311 |
 | `settled` | 19 | 0 (0) | 0 (1) | 0 (0) | 862 | 0 (2) | 4 (12) | 22.0 ± 4.2 | 0 | 296 |
-| without: histamine inhibits | 23 | 0 (0) | 0 (1) | 0 (0) | 862 | 0 (2) | 4 (12) | 31.3 ± 3.5 | 0 | 294 |
+| without: [[histamine]] inhibits | 23 | 0 (0) | 0 (1) | 0 (0) | 862 | 0 (2) | 4 (12) | 31.3 ± 3.5 | 0 | 294 |
 | without: monoamines are not fast | 19 | 0 (0) | 1 (3) | 0 (0) | 1,059 | 8 (12) | 9 (12) | 20.2 ± 5.3 | 0 | 294 |
 | without: unpredicted neurons have no effect | 164 | 141 (12) | 21 (12) | 0 (0) | 1,019 | 141 (12) | 9 (12) | 55.5 ± 6.3 | 0 | 294 |
 | without: antennal lobe local neurons inhibit | 19 | 0 (0) | 0 (1) | 0 (0) | 1,039 | 255 (12) | 4 (12) | 22.0 ± 4.2 | 0 | 294 |
@@ -232,7 +232,7 @@ Each stimulus for 0.5 s, 12 flies. Thousands of spikes per second during the sec
 
 - Under `settled` the sugar and looming pathways respond, bitter abolishes the sugar response at [[MN9]] as the paper reports for FlyWire, and the network is silent after sugar, bitter, light and smell.
 - Three additions are needed for that: without any one of "unpredicted neurons", "antennal lobe local neurons" or "weight 0.2 mV", activity outlasts some input in every fly.
-- Two are not needed for it and are there for other reasons. "Histamine inhibits" is what histamine does in the fly's eye; without it light adds 174 thousand spikes per second downstream but nothing lasts. "Monoamines are not fast" avoids treating modulators as fast excitation; without it a little activity lasts after smell.
+- Two are not needed for it and are there for other reasons. "[[histamine|Histamine]] inhibits" is what [[histamine]] does in the fly's eye; without it light adds 174 thousand spikes per second downstream but nothing lasts. "Monoamines are not fast" avoids treating modulators as fast excitation; without it a little activity lasts after smell.
 - **What `settled` does not fix**: after a loom the flight motor circuit keeps firing at about 4 thousand spikes per second in every fly. In 1 or 2 flies of 12 a few neurons keep firing after bitter or smell.
 - **What it costs**: [[MN9]]'s response to sugar is 22 Hz where the published signs give 88 Hz. No measurement from a fly on this connectome says which is nearer.
 
@@ -679,7 +679,7 @@ Costs are in [[benchmarks]].
 
 **The two paths compared.** `flybench run crates/drosophila-core/experiments/seeing-by-photoreceptors.json`: the `turn` scenario (a striped drum at 1 rad/s round a tethered, walking fly, 10 s), `settled`, 4 seeds. 3 of 4 expectations met.
 
-| Measure | Features (as before) | Photoreceptors only | Both | Blind | Photoreceptors only, histamine excites |
+| Measure | Features (as before) | Photoreceptors only | Both | Blind | Photoreceptors only, [[histamine]] excites |
 |---|---|---|---|---|---|
 | Turn gain | 6.08 ± 0.23 | 0.004 ± 0.016 | 6.11 ± 0.28 | 0 ± 0.005 | -0.003 ± 0.042 |
 | R7 and R8, Hz | 0 | 46.4 | 46.4 | 0 | 46.4 |
@@ -689,7 +689,7 @@ Costs are in [[benchmarks]].
 | Whole network, thousand spikes/s | 60.5 ± 3.7 | 132 ± 2 | 183 ± 4 | 11.9 | 144 ± 2 |
 
 - **The photoreceptors fire and nothing after them does.** Light on R7 and R8 adds 120 thousand spikes per second, all of it theirs. No motion cell fires and the fly does not turn. It is no different from a blind fly.
-- **Their sign is not the reason.** With histamine excitatory, as in the published rule, the result is the same.
+- **Their sign is not the reason.** With [[histamine]] excitatory, as in the published rule, the result is the same.
 - **The likely reasons**, none tested: R7 and R8 are the colour photoreceptors, and motion vision runs through R1 to R6 (from memory), which the dataset does not assign to ommatidia and the harness does not drive; and a spiking model has no way for a photoreceptor's steady signal to release its targets ([[Q023 photoreceptor columns|Q023]], [[Q016 resting state|Q016]]).
 - Adding the photoreceptors to the features changes nothing the features do.
 

@@ -152,12 +152,12 @@ In the manifest the fields of a policy are in the order given here, and the entr
 
 Two sign policies are built in:
 
-| Name | acetylcholine | gaba | glutamate | histamine | dopamine | serotonin | octopamine | unknown |
+| Name | [[acetylcholine]] | [[GABA\|gaba]] | [[glutamate]] | [[histamine]] | [[dopamine]] | [[serotonin]] | [[octopamine]] | unknown |
 |---|---|---|---|---|---|---|---|---|
 | `shiu` | 1 | -1 | -1 | 1 | 1 | 1 | 1 | 1 |
 | `cautious` | 1 | -1 | -1 | -1 | `"modulatory"` | `"modulatory"` | `"modulatory"` | 0 |
 
-`shiu` is the published rule of Shiu et al. applied literally; it has no modulatory edges. `cautious` makes histamine inhibitory, which it is in the fly, keeps the connections of dopamine, serotonin and octopamine neurons as modulatory edges, and leaves out the connections of neurons with no usable transmitter prediction.
+`shiu` is the published rule of Shiu et al. applied literally; it has no modulatory edges. `cautious` makes [[histamine]] inhibitory, which it is in the fly, keeps the connections of [[dopamine]], [[serotonin]] and [[octopamine]] neurons as modulatory edges, and leaves out the connections of neurons with no usable transmitter prediction.
 
 Edge rules are applied in this order, and an edge is counted under the first rule that removes it:
 
@@ -306,7 +306,7 @@ Edge account:
 - The account balances: `source` equals `kept` plus `modulatory` plus the sum of `removed`, in edges and in contacts.
 - `excitatory` and `inhibitory` split `kept` by the sign of the count. `max_contacts` is the largest magnitude among the fast edges, or 0 if there is none.
 
-Sign groups: for MaleCNS, neurons are grouped by transmitter and effect, with the transmitter name as the label. Groups are in the order acetylcholine, gaba, glutamate, histamine, dopamine, serotonin, octopamine, unclear, absent, and within a transmitter in the order `inhibitory`, `none`, `modulatory`, `excitatory`. Only groups with at least one neuron are listed. For FlyWire the groups are always `inhibitory`, `no_outputs` and `excitatory`, in that order, with the effects `inhibitory`, `none` and `excitatory`. Each group carries the `sign` and the `effect` of its neurons. In each group, `edges` and `contacts` count the edges leaving its neurons that pass edge rules 1 to 3. A `none` group therefore shows exactly what `zero_sign` removed, and a `modulatory` group shows what went to the modulatory edges.
+Sign groups: for MaleCNS, neurons are grouped by transmitter and effect, with the transmitter name as the label. Groups are in the order [[acetylcholine]], [[GABA|gaba]], [[glutamate]], [[histamine]], [[dopamine]], [[serotonin]], [[octopamine]], unclear, absent, and within a transmitter in the order `inhibitory`, `none`, `modulatory`, `excitatory`. Only groups with at least one neuron are listed. For FlyWire the groups are always `inhibitory`, `no_outputs` and `excitatory`, in that order, with the effects `inhibitory`, `none` and `excitatory`. Each group carries the `sign` and the `effect` of its neurons. In each group, `edges` and `contacts` count the edges leaving its neurons that pass edge rules 1 to 3. A `none` group therefore shows exactly what `zero_sign` removed, and a `modulatory` group shows what went to the modulatory edges.
 
 Identity: the SHA-256, as 64 hexadecimal digits, of this JSON written without any whitespace:
 
@@ -341,7 +341,7 @@ A table is written by a tool from a published source and never by hand. A neuron
 
 - The header has `M`, the number of modulatory edges, at offset 40. In version 1 those 8 bytes were zero.
 - Three sections are added after `counts`: `mod_row_ptr`, `mod_targets` and `mod_counts`. A file has ten sections.
-- An effect in a transmitter sign policy may be the text `"modulatory"` as well as 1, -1 or 0. The built-in `cautious` policy uses it for dopamine, serotonin and octopamine, where it had 0.
+- An effect in a transmitter sign policy may be the text `"modulatory"` as well as 1, -1 or 0. The built-in `cautious` policy uses it for [[dopamine]], [[serotonin]] and [[octopamine]], where it had 0.
 - The neuron table has a column `effect`, after `sign`.
 - The edge account has `modulatory`, and balances with it included.
 - Each sign group has `effect`. Within a transmitter, groups are ordered by effect.

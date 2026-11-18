@@ -59,7 +59,7 @@ What it is: MuJoCo quadrotor that searches for a coloured target from its own ca
 - neuPrint counts: 176,422 `:Neuron` nodes, 165,122 with status "Traced", 141,781 with `somaLocation` (`src/brain/connectome.py:59-66`). So "165,122" in our research doc 3.1 is the Traced subset, not a contact-count threshold.
 - Type names and counts (2026-09-16 query): `R1-R6` is one combined type, 3,377 cells; R7 d/p/y 82/332/482; R8 d/p/y 76/330/481; L1 to L5 about 1,770 to 1,790 each; [[Mi1]] 1,773; Tm1 1,777; T4a-d 1,684/1,690/1,778/1,709; T5a-d 1,664/1,715/1,720/1,620 (`pathways.py:157-162`).
 - Strong edges: [[LC4]] to [[DNp01]] about 6,362 total weight, [[LPLC2]] to [[DNp01]] about 4,862, T5d to [[LPLC2]] 4,817 connections / 19,165 weight (`pathways.py:100-114`).
-- LIF parameters: tau_m 15 ms, rest -52, threshold -45, refractory 2 ms, dt 1 ms, weight = `gain * count * sign` with gain 0.2 (unfit), one-step delay, no synaptic variable (`neurons.py:15-20`, `simulator.py:323-336`). Signs: ACh +, GABA/Glu/histamine -, DA/5-HT/OA/unclear + (`neurons.py:32-41`).
+- LIF parameters: tau_m 15 ms, rest -52, threshold -45, refractory 2 ms, dt 1 ms, weight = `gain * count * sign` with gain 0.2 (unfit), one-step delay, no synaptic variable (`neurons.py:15-20`, `simulator.py:323-336`). Signs: ACh +, [[GABA]]/Glu/[[histamine]] -, DA/5-HT/OA/unclear + (`neurons.py:32-41`).
 - neuPrint practicalities: `fetch_neurons` and `fetch_adjacencies` exhausted memory; lean Cypher with server-side `sum(c.weight)` fixed it (`connectome.py:21-25,111-127`). A cache keyed by name alone silently served a stale subnetwork after the type list changed (`connectome.py:106-109`).
 - Building the external-input tensor each step cost 83 % of closed-loop wall time; a persistent buffer with in-place index fills gave 792 to 1,126 steps/s (`simulator.py:358-366`).
 - Benchmark, N = 6 per condition, food-reach rate: connectome 0.167, lesion-10 0.0, lesion-20 0.167, lesion-30 0.0, rule-based 0.167, random 0.167 (`experiments/results/benchmark_summary.csv`). The connectome controller is indistinguishable from random.
@@ -233,7 +233,7 @@ What it is: browser Flappy Bird where a Web Worker steps all 166,700 MaleCNS neu
 
 ## flyt3
 
-What it is: MaleCNS v1.0 (166,700 neurons, flat feather files, doomfly node and edge policy) as a batched GPU threshold-unit network that plays tic-tac-toe (the README title still says Connect Four) and classifies wildfire images. Trained part: a linear readout by REINFORCE, or KC-to-MBON weights by a dopamine rule. No licence file. AI-written, deployed on a home k3s cluster. The "fire experiment" is image classification, not a fire-related circuit.
+What it is: MaleCNS v1.0 (166,700 neurons, flat feather files, doomfly node and edge policy) as a batched GPU threshold-unit network that plays tic-tac-toe (the README title still says Connect Four) and classifies wildfire images. Trained part: a linear readout by REINFORCE, or KC-to-MBON weights by a [[dopamine]] rule. No licence file. AI-written, deployed on a home k3s cluster. The "fire experiment" is image classification, not a fire-related circuit.
 
 ### Channels `[code]`
 
@@ -251,14 +251,14 @@ Board position bears no relation to retinal position; cells are spread by ID ord
 ### Learning, reward and internal state
 
 - REINFORCE with value baseline and entropy bonus on the linear readout; AdamW lr 3e-2; half self-play, half against random (`flyc4/train.py:46-113,147`). 62 % wins against a random player after 1,000,448 games (`MODEL_CARD.md:13`) `[claim]`.
-- **The dopamine pulse is decorative.** `punish()` runs a separate simulation whose result is discarded, and every `run()` re-initialises membrane state (`sim.py:80,117-122`; call at `train.py:85-89`). Nothing downstream can depend on it.
+- **The [[dopamine]] pulse is decorative.** `punish()` runs a separate simulation whose result is discarded, and every `run()` re-initialises membrane state (`sim.py:80,117-122`; call at `train.py:85-89`). Nothing downstream can depend on it.
 - Mushroom-body learner (`flyc4/mushroom.py`): a separate non-spiking model on two real count matrices, PN to KC and KC to MBON. Types: KC = type contains [[KC]]; MBON = `^MBON`; DANs = `^PAM`, `^PPL1`; PN = type contains `PN` minus the others (`mushroom.py:54-60`). KC code = top 200 of `PN @ pn_kc` (stand-in for APL inhibition; `mushroom.py:192-197`). MBON valence from DAN input: PAM-only gives "avoid", PPL1-only gives "approach", mixed resolved by lobe token in the instance name (`mushroom.py:79-99`). Value = approach drive minus avoid drive. Update: `dw = -eta * KC * signed_RPE`, weights kept in `[0, w0]` (`mushroom.py:270-286`), RPE = game outcome minus predicted value (`flyc4/train_mb.py:81-90`). Input is a fixed random sparse projection of the 99 board features plus an action code onto olfactory projection neurons (`mushroom.py:164-177`), so the entry point is arbitrary. 74 % wins against random after 1,000,000 games (`MODEL_CARD.md:14`) `[claim]`. Tic-tac-toe is solved; these are weak results.
 - Fire `[claim]`: aerial 3-class 55.2 % (chance 33 %); satellite 5-class 60.8 % against **85.7 % for a pooled-pixel MLP on the same 99 inputs with no circuit** (`MODEL_CARD.md:15-16,29-33`). An earlier artefact published as the circuit result was that pixel MLP, mislabelled. No rewired-graph control here; the README defers that to another repository.
 
 ### Misunderstandings
 
 - **The simulation appears to run the graph backwards.** The CSR is built with rows = presynaptic neuron and columns = postsynaptic (`connectome.py:80-84,132`), then used as `cur = torch.sparse.mm(W, s_prev)` (`sim.py:36-37,93`). That delivers current to the presynaptic neuron from the spikes of its postsynaptic partners. Thresholds scale with true in-degree while the effective fan-in is the out-degree, and the "top by outgoing synapses" readout choice then selects the cells that receive the most under the reversal. From reading only; not run. Compare flyfear, which builds `csr_matrix((w, (post, pre)))` for the same `W @ a` (`flyfear/brain/connectome.py:53`). Worth a guard in our kernel API: a unit test that a spike in A raises B for a known A to B edge.
-- Sign policy differs from everyone else: only GABA is negative; glutamate and histamine are excitatory (`connectome.py:59-61`).
+- Sign policy differs from everyone else: only [[GABA]] is negative; [[glutamate]] and [[histamine]] are excitatory (`connectome.py:59-61`).
 
 ### Details
 
@@ -317,7 +317,7 @@ Rates are per-population EMAs with alpha 1/120 per ms of `spikes * 1000 / popula
 
 - **FlyWire licence.** `data/DATA_LICENSE.md` states FlyWire Codex data is **CC BY-NC 4.0** and the derived circuit inherits it. Research doc 3.2 and 14 say "described as CC-BY". Non-commercial terms would matter for any FlyWire-derived graph we redistribute. Check at the source.
 - The DNa left/right asymmetry is persistent in FlyWire too: spontaneous [[DNa02]] L/R = 9.4 / 5.7 Hz (`README.md:58`, simtest output). With fly-brain-drone and FlyPong that makes three projects on two datasets. The 8 s adaptation here and the 4.5 s baseline in the Strandbeest rig are the same fix; it should be the default for any left-minus-right decoder, with the time constant exposed.
-- Escape is modelled as a **race**: excitation lands in the same millisecond, GABA and glutamate are delayed 4 ms, and LC-to-GF weights are boosted x 6 to stand in for gap junctions (`lif.rs:32-41,251-256,452-464`). "Slow ramps lose that race by design" (`README.md`). Shiu's single 1.8 ms delay has no such asymmetry; research doc 5.6 reports GF reaching 300 Hz under Shiu dynamics, so the two models get escape for different reasons. If our looming encoder ramps its drive, results will depend on which model is underneath.
+- Escape is modelled as a **race**: excitation lands in the same millisecond, [[GABA]] and [[glutamate]] are delayed 4 ms, and LC-to-GF weights are boosted x 6 to stand in for gap junctions (`lif.rs:32-41,251-256,452-464`). "Slow ramps lose that race by design" (`README.md`). Shiu's single 1.8 ms delay has no such asymmetry; research doc 5.6 reports GF reaching 300 Hz under Shiu dynamics, so the two models get escape for different reasons. If our looming encoder ramps its drive, results will depend on which model is underneath.
 - A reduced circuit is a legitimate product: 668 neurons, chosen as 9 core populations plus 330 strongest partners "so the command neurons are not driven by noise alone" (`README.md`, `crates/gnat-sim/src/circuit.rs:13-17`). Our design assumes the full graph.
 
 ### Details
@@ -362,7 +362,7 @@ Eye sides come from `rootSide`; the two eyes map onto overlapping halves of the 
 - Plastic synapses: all 7,835 existing KC to MBON07 / [[MBON11]] connections (`flywirehead/neural/circuit.py:12-28`; `docs/model.md:26`). Compartments: PAM11 (15 cells) with MBON07 (4), [[PPL101]] (2) with [[MBON11]] (2); counts asserted at load (`circuit.py:20-21`).
 - Rule (`flywirehead/neural/rule.py:27-64`), after Huang et al. 2024: in 10 ms bins, `drive = eta * (kc_hz * (G^T dan_trace) - (G^T dan_hz) * kc_trace)` with 1 s traces; a two-stage memory `u` (decay 1,800 s) filtered into `w` (0.05 s); efficacy kept within 0.1 to 2.0 of baseline; `eta = 0.001`; `G` = each DAN's share of DAN-to-MBON contacts (`circuit.py:31-45`). Weight applied as `baseline * (1 + w)` (`brain.py:344-347`). An older in-kernel depression rule is disabled (`brain.py:321-326`).
 - Kenyon cells get their own physiology: rest -60 mV (a 15 mV gap) and spike-frequency adaptation of 8 mV per spike decaying over 200 ms (`brain.py:29-31,107-108`; `flywirehead/neural/kernel.cpp:31-32,46-48`). Compare the Strandbeest preset's 21.5 mV gap.
-- **Modulatory neurons do not transmit as fast synapses.** Cells predicted dopamine, octopamine or serotonin deliver a slow "modulation" trace (tau 100 ms) to their targets instead of `g += w`; the trace is recorded and not used by the dynamics (`brain.py:129-131`, `kernel.cpp:62-81`). This departs from the Shiu policy in research doc 4.3 (modulators excitatory).
+- **Modulatory neurons do not transmit as fast synapses.** Cells predicted [[dopamine]], [[octopamine]] or [[serotonin]] deliver a slow "modulation" trace (tau 100 ms) to their targets instead of `g += w`; the trace is recorded and not used by the dynamics (`brain.py:129-131`, `kernel.cpp:62-81`). This departs from the Shiu policy in research doc 4.3 (modulators excitatory).
 - What it shows: with the current, PAM11 fires 87 to 93 Hz; without it, 0 spikes in 200 ms; 3,087 plastic edges changed after one stimulated trial (`docs/validation.md:84,134-138`) `[claim]`. No behaviour depends on any of it. "This is a mechanism check, not a claim of learned preference".
 
 ### Missed
@@ -395,7 +395,7 @@ Other points:
 - Kernel build: `c++ -O3 -std=c++17 -shared -fPIC`, one file of 96 lines, single-threaded (`brain.py:49-52`).
 - Activity level `[claim, docs/validation.md:83,124]`: median 61,731 spikes per 50 ms = 1.23 M spikes per simulated second, about 7.4 Hz averaged over all neurons, with video input plus the 12 mV lamina current. White versus black frame: 127,378 versus 92,952 spikes per 100 ms, so most activity is not the image.
 - Node policy (`flywirehead/neural/datasets.json`): every entry with an assigned superclass including `_tbc`, minus status Glia; all edges, self-connections and single-contact edges kept. Lineage audit numbers: 124,177,617 contacts; 10,299,701 single-contact connections; 101 self-connections; 3,718 cells with an ambiguous sign; mapped receptors are lopsided, 1,107 left and 2,228 right (`flyfear/research/neuroscience-review.md:42-51,90-92,167-169`) `[claim]`.
-- Sign rule: ACh +; GABA, glutamate, histamine -; a co-transmitter string with exactly one fast sign uses it; everything else takes an explicit `ambiguous_sign` parameter, +1 or -1, never dropped (`flywirehead/neural/transmitters.py:6-24`).
+- Sign rule: ACh +; [[GABA]], [[glutamate]], [[histamine]] -; a co-transmitter string with exactly one fast sign uses it; everything else takes an explicit `ambiguous_sign` parameter, +1 or -1, never dropped (`flywirehead/neural/transmitters.py:6-24`).
 - Step granularity: the Python wrapper calls the kernel in blocks of at most 100 steps (10 ms) so the plasticity rule sees 10 ms rate bins (`brain.py:318-350`).
 
 ### Design ideas
@@ -486,7 +486,7 @@ Pattern: where a non-connectome control was run on an arbitrary mapping, it matc
 | fly-brain-drone | MaleCNS via neuPrint | 31k | LIF, 1 ms, tau 15 ms | no synaptic variable, unfit gain 0.2, ambient drive on every cell, optional graded cells and per-type delays |
 | FlyPong | MaleCNS via neuPrint | 45k | dimensionless LIF | **unsigned**, count x 0.3, plasticity |
 | fly-flappy | MaleCNS via fly.ai | 166,700 | leaky threshold unit, 20 ms | no refractory, tonic + noise, log-quantised weights, edges into sensory cells removed |
-| flyt3 | MaleCNS flat files | 166,700 | leaky threshold unit, abstract tick | only GABA inhibitory, `log1p(count)/sqrt(outdeg)`, homeostatic threshold, state reset per decision, probably transposed |
+| flyt3 | MaleCNS flat files | 166,700 | leaky threshold unit, abstract tick | only [[GABA]] inhibitory, `log1p(count)/sqrt(outdeg)`, homeostatic threshold, state reset per decision, probably transposed |
 | fly-self-driving | MaleCNS (flyhard, Traced) | 165,122 | trainable tanh rate RNN | unsigned, row-normalised, learned gains and leaks |
 | flyfear | MaleCNS flat files | 166,700 | tanh rate iteration | row-normalised, modulators sign 0 |
 
@@ -522,7 +522,7 @@ Two warnings recur. First, the cure for silence takes over: in the DOOMFLY linea
 
 ### Disagreements between them
 
-- Sign of modulatory and unknown cells: + (fly-brain-drone, flyt3, Shiu), 0 (flyfear), removed from fast transmission (stonkfly lineage), explicit ± parameter for the ambiguous remainder (stonkfly lineage). Glutamate: inhibitory everywhere except flyt3. FlyPong and fly-self-driving ignore sign.
+- Sign of modulatory and unknown cells: + (fly-brain-drone, flyt3, Shiu), 0 (flyfear), removed from fast transmission (stonkfly lineage), explicit ± parameter for the ambiguous remainder (stonkfly lineage). [[glutamate|Glutamate]]: inhibitory everywhere except flyt3. FlyPong and fly-self-driving ignore sign.
 - Weight from contact count: linear x 0.275 mV (Shiu lineage), linear x 0.0008 of threshold (gnat), linear x 0.3 of threshold (FlyPong), `log1p / sqrt(outdeg)` (flyt3), divided by total input (flyfear, fly-self-driving).
 - State between decisions: carried (gnat, fly-wirehead, fly-self-driving, flyfear, fly-brain-drone) versus reset each decision (flyt3, original flyhard). fly-self-driving measured the difference: 3/20 versus 17/20.
 - Falling behind: slow the brain (gnat, cap 50 ms per frame), drop the tick (fly-flappy), ignore real time (fly-wirehead, fly-self-driving, fly-brain-drone).

@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 13.
@@ -14,9 +14,9 @@ kind: cell-type
 - `entryNerve`: ProLN (13).
 - `receptorType`: putative_ppk25 (13).
 - `mancType`: SNch16 (12), none (1).
-- Transmitter predicted for the type (`celltype_predicted_nt`): glutamate (13).
-- Transmitter predicted neuron by neuron (`predicted_nt`): glutamate (10), unclear (3).
-- Transmitter the table settles on (`consensus_nt`): glutamate (13).
+- Transmitter predicted for the type (`celltype_predicted_nt`): [[glutamate]] (13).
+- Transmitter predicted neuron by neuron (`predicted_nt`): [[glutamate]] (10), unclear (3).
+- Transmitter the table settles on (`consensus_nt`): [[glutamate]] (13).
 
 ## What the sources say
 

@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 14.
@@ -15,7 +15,7 @@ kind: cell-type
 - `receptorType`: putative_ppk25 (14).
 - `mancType`: SNch13 (10), SNxxxx (1), none (3).
 - Transmitter predicted for the type (`celltype_predicted_nt`): unclear (14).
-- Transmitter predicted neuron by neuron (`predicted_nt`): unclear (11), histamine (3).
+- Transmitter predicted neuron by neuron (`predicted_nt`): unclear (11), [[histamine]] (3).
 - Transmitter the table settles on (`consensus_nt`): unclear (14).
 
 ## What the sources say

@@ -69,7 +69,7 @@ class Mention:
     link: str
     """What `--write` puts in their place."""
     kind: str
-    """file, id, cite, type, mark or name."""
+    """file, id, cite, type, transmitter, mark or name."""
     sure: bool
     context: str = ""
     """A few words either side, links taken off: how a mention is known again after edits."""
@@ -96,6 +96,7 @@ class _Targets:
         self.ids: dict[str, str] = {}
         self.cites: dict[str, str] = {}
         self.types: list[str] = []
+        self.words: dict[str, str] = {}
         self.names: dict[str, str] = {}
         self.headings: dict[str, dict[str, str]] = {}
         self.marks: set[str] = set()
@@ -114,6 +115,9 @@ class _Targets:
                 self.ids[identifier.group(1)] = name
             if note.kind == "cell-type":
                 self.types.append(name)
+            if note.kind == "transmitter":
+                for word in [name, *note.listed("aliases")]:
+                    self.words[word.casefold()] = name
             dated = folder in DATED_FOLDERS
             if " " in name and not (dated or identifier or note.kind == "source"):
                 self.names[name.casefold()] = name
@@ -291,6 +295,12 @@ def _in_note(note: Note, targets: _Targets, found: Found) -> None:
             for typed in re.finditer(rf"(?<![\w-]){re.escape(name)}(?![\w-])", line):
                 if free(*typed.span()):
                     add(*typed.span(), name, "", name, "type", True)
+
+        # A transmitter by its name, in any case; `GABAergic` and `glutamate-gated` are not it.
+        for word, name in targets.words.items():
+            for said in re.finditer(rf"(?<![\w-]){re.escape(word)}(?![\w-])", line, re.IGNORECASE):
+                if free(*said.span()):
+                    add(*said.span(), name, "", said.group(0), "transmitter", True)
 
         # A letter and a number is a limitation where it is called one ("limitations H2 and
         # H7"), in a list of what a source is for or bears on, and inside `limitations` itself.

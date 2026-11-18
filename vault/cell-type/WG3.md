@@ -3,7 +3,7 @@ kind: cell-type
 ---
 ## In the connectome
 
-<!-- Written by `uv run vault cell-type` from the dataset's tables. Not edited by hand. -->
+<!-- Written by `uv run vault` from the dataset's tables. Not edited by hand. -->
 
 - Dataset: MaleCNS v1.0 (`body-annotations-male-cns-v1.0-minconf-0.5.feather`).
 - Neurons of this type: 96.
@@ -14,7 +14,7 @@ kind: cell-type
 - `entryNerve`: ADMN (96).
 - `receptorType`: putative_ppk25 (96).
 - Transmitter predicted for the type (`celltype_predicted_nt`): unclear (96).
-- Transmitter predicted neuron by neuron (`predicted_nt`): unclear (40), glutamate (34), acetylcholine (22).
+- Transmitter predicted neuron by neuron (`predicted_nt`): unclear (40), [[glutamate]] (34), [[acetylcholine]] (22).
 - Transmitter the table settles on (`consensus_nt`): unclear (96).
 
 ## What the sources say

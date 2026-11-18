@@ -42,6 +42,12 @@ def main() -> None:
     type_parser.add_argument(
         "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
     )
+    transmitter_parser = commands.add_parser(
+        "transmitter", help="write what the dataset says of each transmitter into its note"
+    )
+    transmitter_parser.add_argument(
+        "--sources", type=Path, default=Path.home() / ".drosophila", help="where the tables are"
+    )
     mention_parser = commands.add_parser(
         "mentions", help="find where a note is mentioned and not linked"
     )
@@ -96,6 +102,15 @@ def main() -> None:
             else:
                 print(f"no neuron of {celltype.DATASET} has the type {name}")
         sys.exit(0 if len(found) == len(set(args.names)) else 1)
+
+    if args.command == "transmitter":
+        for name, lines in celltype.transmitter_facts(args.sources).items():
+            aliases = tuple(
+                value for value, note in celltype.NAMED.items() if note == name != value
+            )
+            path = celltype.write(root / "transmitter", name, lines, "transmitter", aliases)
+            print(f"written: {path.relative_to(repository)}")
+        return
 
     if args.command == "mentions":
         found = mentions.find(read, root)

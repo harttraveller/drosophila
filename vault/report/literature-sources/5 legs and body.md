@@ -81,11 +81,11 @@
   - wanted for: All 507 motor neurons of the limbs reconstructed in a female nerve cord; a specific class of leg sensory neurons synapses directly onto the motor neurons with the largest axons on both sides of the body, "a unique pathway for fast limb control". The count (to set against MaleCNS's 381 leg and 67 wing) and a monosynaptic sensory-to-motor path that can be looked for in MaleCNS. Bears on: [[Q028 leg motor neurons|Q028]], [[Q030 the tick|Q030]], experiment library.
   - priority: B
   - read: abstract; found with: PubMed
-- [ ] **Sustar 2026.** Sustar A, Qiu C, Xiong Y, Dickman DK, Tuthill JC. Glutamate receptor composition at Drosophila neuromuscular junctions depends on developmental stage and muscle identity. *eLife* 15, 2026.
+- [ ] **Sustar 2026.** Sustar A, Qiu C, Xiong Y, Dickman DK, Tuthill JC. [[glutamate|Glutamate]] receptor composition at Drosophila neuromuscular junctions depends on developmental stage and muscle identity. *eLife* 15, 2026.
   - link: <https://doi.org/10.7554/eLife.111371>
   - kind: article
   - access: open (PMC13722416; eLife)
-  - wanted for: Adult leg and flight muscles express different glutamate receptors from larval muscle; adjacent flexor and extensor muscles of the femur differ; a glutamate-gated chloride channel is expressed outside the synapse. Says that the junction from motor neuron to muscle cannot be copied from the larva, and that muscles of one leg segment are not alike. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]].
+  - wanted for: Adult leg and flight muscles express different [[glutamate]] receptors from larval muscle; adjacent flexor and extensor muscles of the femur differ; a glutamate-gated chloride channel is expressed outside the synapse. Says that the junction from motor neuron to muscle cannot be copied from the larva, and that muscles of one leg segment are not alike. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^H4|H4]].
   - priority: B
   - read: abstract; found with: PubMed
 - [ ] **Özdil 2025.** Özdil PG, Ning C, Phelps JS, Wang-Chen S, Elisha G, Blanke A, Ijspeert A, Ramdya P. Musculoskeletal simulation of limb movement biomechanics in Drosophila melanogaster. *arXiv* 2509.06426, 2025 (a search result lists it at ICLR 2026).
@@ -632,7 +632,7 @@
   - link: <https://arxiv.org/abs/2609.38665>
   - kind: preprint
   - access: open (arXiv)
-  - wanted for: The leg motor systems of two connectomes simulated with synapse counts as weights and glutamate as inhibitory, against six families of rewired networks with pre-registered criteria: "rhythm is generic but antagonist coordination is not"; the real wiring coordinates antagonist motor pools more than any rewiring, most at the thorax-coxa joint, through reciprocal innervation. A warning for the baseline run (a rhythm in the motor neurons is not evidence) and a measure to adopt (antagonist coordination against a rewired graph). Not peer reviewed. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^L5|L5]], model.
+  - wanted for: The leg motor systems of two connectomes simulated with synapse counts as weights and [[glutamate]] as inhibitory, against six families of rewired networks with pre-registered criteria: "rhythm is generic but antagonist coordination is not"; the real wiring coordinates antagonist motor pools more than any rewiring, most at the thorax-coxa joint, through reciprocal innervation. A warning for the baseline run (a rhythm in the motor neurons is not evidence) and a measure to adopt (antagonist coordination against a rewired graph). Not peer reviewed. Bears on: [[Q028 leg motor neurons|Q028]], [[limitations#^L5|L5]], model.
   - priority: B
   - read: abstract; found with: alphaXiv
 - [ ] **[[Karashchuk 2025]].** Karashchuk L, Li JS, Chou GM, Walling-Bell S, Brunton SL, Tuthill JC, Brunton BW. Sensorimotor delays constrain robust locomotion in a 3D kinematic model of fly walking. *eLife* 13, 2025.
@@ -722,7 +722,7 @@
   - link: <https://doi.org/10.1242/jeb.01181>
   - kind: article
   - access: unknown
-  - wanted for: The jump, measured. A strain gauge on tethered flies: the peak force of the main jumping muscle through the middle legs of female Canton-S flies is 101 ± 4.4 µN, reached in 8.2 ms, constant for femur-tibia angles of 75 to 120 degrees and falling beyond; from a force-time model, time to take-off 5.0 ms and peak force 274 µN (137 µN a leg); jump distances for wild type and octopamine mutants (which jump less far, with about half the force). Sources for the jump speed and force the reduced body quotes without a citation, and the only measured force of a fly leg muscle found. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^F6|F6]], [[limitations#^H4|H4]], [[Q028 leg motor neurons|Q028]].
+  - wanted for: The jump, measured. A strain gauge on tethered flies: the peak force of the main jumping muscle through the middle legs of female Canton-S flies is 101 ± 4.4 µN, reached in 8.2 ms, constant for femur-tibia angles of 75 to 120 degrees and falling beyond; from a force-time model, time to take-off 5.0 ms and peak force 274 µN (137 µN a leg); jump distances for wild type and [[octopamine]] mutants (which jump less far, with about half the force). Sources for the jump speed and force the reduced body quotes without a citation, and the only measured force of a fly leg muscle found. Bears on: [[Q021 body constants|Q021]], [[limitations#^G4|G4]], [[limitations#^F6|F6]], [[limitations#^H4|H4]], [[Q028 leg motor neurons|Q028]].
   - priority: A
   - read: abstract; found with: PubMed
 - [ ] **Eldred 2010.** Eldred CC, Simeonov DR, Koppes RA, Yang C, Corr DT, Swank DM. The mechanical properties of Drosophila jump muscle expressing wild-type and embryonic Myosin isoforms. *Biophys J* 98(7):1218-26, 2010.

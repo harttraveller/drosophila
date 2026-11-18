@@ -700,7 +700,7 @@ Davis FP et al. A genetic, genomic, and computational resource for exploring neu
 
 #### [ ] Liu 2013
 
-Liu WW, Wilson RI. Glutamate is an inhibitory neurotransmitter in the Drosophila olfactory system. *PNAS* 110(25):10294-10299, 2013.
+Liu WW, Wilson RI. [[glutamate|Glutamate]] is an inhibitory neurotransmitter in the Drosophila olfactory system. *PNAS* 110(25):10294-10299, 2013.
 
 - **Link:** [doi:10.1073/pnas.1220560110](https://doi.org/10.1073/pnas.1220560110) · open (PMC3690841)
 - **Folder:** `liu-2013`
@@ -709,7 +709,7 @@ Liu WW, Wilson RI. Glutamate is an inhibitory neurotransmitter in the Drosophila
 
 #### [ ] Pantazis 2008
 
-Pantazis A et al. Distinct roles for two histamine receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008.
+Pantazis A et al. Distinct roles for two [[histamine]] receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008.
 
 - **Link:** [doi:10.1523/jneurosci.1654-08.2008](https://doi.org/10.1523/JNEUROSCI.1654-08.2008) · open (PMC6670387)
 - **Folder:** `pantazis-2008`
@@ -1551,7 +1551,7 @@ Sheeba V et al. Circadian- and light-dependent regulation of resting membrane po
 
 #### [ ] Ichinose 2017
 
-Ichinose T, Tanimoto H, Yamagata N. Behavioral Modulation by Spontaneous Activity of Dopamine Neurons. *Front Syst Neurosci*, 2017.
+Ichinose T, Tanimoto H, Yamagata N. Behavioral Modulation by Spontaneous Activity of [[dopamine|Dopamine]] Neurons. *Front Syst Neurosci*, 2017.
 
 - **Link:** [doi:10.3389/fnsys.2017.00088](https://doi.org/10.3389/fnsys.2017.00088) · open (PMC5732226)
 - **Folder:** `ichinose-2017`
@@ -1745,7 +1745,7 @@ Gu H, O'Dowd DK. Cholinergic synaptic transmission in adult Drosophila Kenyon ce
 
 #### [ ] Lee 2003
 
-Lee D, Su H, O'Dowd DK. GABA receptors containing Rdl subunits mediate fast inhibitory synaptic transmission in Drosophila neurons. *The Journal of neuroscience*, 2003.
+Lee D, Su H, O'Dowd DK. [[GABA]] receptors containing Rdl subunits mediate fast inhibitory synaptic transmission in Drosophila neurons. *The Journal of neuroscience*, 2003.
 
 - **Link:** [doi:10.1523/jneurosci.23-11-04625.2003](https://doi.org/10.1523/JNEUROSCI.23-11-04625.2003) · open (PMC6740792)
 - **Folder:** `lee-2003`
@@ -1801,7 +1801,7 @@ Molina-Obando S et al. ON selectivity in the Drosophila visual system is a multi
 
 #### [ ] Li 2016
 
-Li Y et al. Novel Functional Properties of Drosophila CNS Glutamate Receptors. *Neuron*, 2016.
+Li Y et al. Novel Functional Properties of Drosophila CNS [[glutamate|Glutamate]] Receptors. *Neuron*, 2016.
 
 - **Link:** [doi:10.1016/j.neuron.2016.10.058](https://doi.org/10.1016/j.neuron.2016.10.058) · open (PMC5145767)
 - **Folder:** `li-2016`
@@ -1839,7 +1839,7 @@ Oh Y et al. Histamine-HisCl1 receptor axis regulates wake-promoting signals in D
 
 #### [ ] Suver 2012
 
-Suver MP, Mamiya A, Dickinson MH. Octopamine neurons mediate flight-induced modulation of visual processing in Drosophila. *Current biology*, 2012.
+Suver MP, Mamiya A, Dickinson MH. [[octopamine|Octopamine]] neurons mediate flight-induced modulation of visual processing in Drosophila. *Current biology*, 2012.
 
 - **Link:** [doi:10.1016/j.cub.2012.10.034](https://doi.org/10.1016/j.cub.2012.10.034) · unknown (no PMC id)
 - **Folder:** `suver-2012`
@@ -1857,7 +1857,7 @@ Pimentel D et al. Operation of a homeostatic sleep switch. *Nature*, 2016.
 
 #### [ ] Yang 2015
 
-Yang Z et al. Octopamine mediates starvation-induced hyperactivity in adult Drosophila. *Proceedings of the National Academy of Sciences of the United States of America*, 2015.
+Yang Z et al. [[octopamine|Octopamine]] mediates starvation-induced hyperactivity in adult Drosophila. *Proceedings of the National Academy of Sciences of the United States of America*, 2015.
 
 - **Link:** [doi:10.1073/pnas.1417838112](https://doi.org/10.1073/pnas.1417838112) · open (PMC4413307)
 - **Folder:** `yang-2015`
@@ -1866,7 +1866,7 @@ Yang Z et al. Octopamine mediates starvation-induced hyperactivity in adult Dros
 
 #### [ ] Inagaki 2012
 
-Inagaki HK et al. Visualizing neuromodulation in vivo: TANGO-mapping of dopamine signaling reveals appetite control of sugar sensing. *Cell*, 2012.
+Inagaki HK et al. Visualizing neuromodulation in vivo: TANGO-mapping of [[dopamine]] signaling reveals appetite control of sugar sensing. *Cell*, 2012.
 
 - **Link:** [doi:10.1016/j.cell.2011.12.022](https://doi.org/10.1016/j.cell.2011.12.022) · open (PMC3295637)
 - **Folder:** `inagaki-2012`
@@ -1902,7 +1902,7 @@ Strother JA et al. Behavioral state modulates the ON visual motion pathway of Dr
 
 #### [ ] Schützler 2019
 
-Schützler N et al. Tyramine action on motoneuron excitability and adaptable tyramine/octopamine ratios adjust Drosophila locomotion to nutritional state. *Proceedings of the National Academy of Sciences of the United States of America*, 2019.
+Schützler N et al. Tyramine action on motoneuron excitability and adaptable tyramine/[[octopamine]] ratios adjust Drosophila locomotion to nutritional state. *Proceedings of the National Academy of Sciences of the United States of America*, 2019.
 
 - **Link:** [doi:10.1073/pnas.1813554116](https://doi.org/10.1073/pnas.1813554116) · open (PMC6397572)
 - **Folder:** `schutzler-2019`
@@ -2264,7 +2264,7 @@ Juusola M et al. Microsaccadic sampling of moving image information provides Dro
 
 #### [ ] Dau 2016
 
-Dau A et al. Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine. *Frontiers in Neural Circuits* 10:19, 2016.
+Dau A et al. Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter [[histamine|Histamine]]. *Frontiers in Neural Circuits* 10:19, 2016.
 
 - **Link:** [doi:10.3389/fncir.2016.00019](https://doi.org/10.3389/fncir.2016.00019) · open (PMC4801898)
 - **Folder:** `dau-2016`
@@ -3098,7 +3098,7 @@ Kuan AT, Phelps JS, Thomas LA, Nguyen TM, Han J, Chen CL, Azevedo AW, et al. (12
 
 #### [ ] Sustar 2026
 
-Sustar A et al. Glutamate receptor composition at Drosophila neuromuscular junctions depends on developmental stage and muscle identity. *eLife* 15, 2026.
+Sustar A et al. [[glutamate|Glutamate]] receptor composition at Drosophila neuromuscular junctions depends on developmental stage and muscle identity. *eLife* 15, 2026.
 
 - **Link:** [doi:10.7554/elife.111371](https://doi.org/10.7554/eLife.111371) · open (PMC13722416; eLife)
 - **Folder:** `sustar-2026`
@@ -3906,7 +3906,7 @@ King DG, Wyman RJ. Anatomy of the giant fibre pathway in Drosophila. I. Three th
 
 #### [ ] Allen 2007
 
-Allen MJ, Murphey RK. The chemical component of the mixed GF-TTMn synapse in Drosophila melanogaster uses acetylcholine as its neurotransmitter. *The European journal of neuroscience* 26:439-45, 2007. PMID 17650116.
+Allen MJ, Murphey RK. The chemical component of the mixed GF-TTMn synapse in Drosophila melanogaster uses [[acetylcholine]] as its neurotransmitter. *The European journal of neuroscience* 26:439-45, 2007. PMID 17650116.
 
 - **Link:** [doi:10.1111/j.1460-9568.2007.05686.x](https://doi.org/10.1111/j.1460-9568.2007.05686.x) · open (PMC1974813)
 - **Folder:** `allen-2007`
@@ -5181,7 +5181,7 @@ Qiao B et al. Automated analysis of long-term grooming behavior in Drosophila us
 
 #### [ ] Ueno 2012
 
-Ueno T et al. Dopamine modulates the rest period length without perturbation of its power law distribution in Drosophila melanogaster. *PLoS One*, 2012.
+Ueno T et al. [[dopamine|Dopamine]] modulates the rest period length without perturbation of its power law distribution in Drosophila melanogaster. *PLoS One*, 2012.
 
 - **Link:** [doi:10.1371/journal.pone.0032007](https://doi.org/10.1371/journal.pone.0032007) · open (PMC3281125)
 - **Folder:** `ueno-2012`
@@ -5346,7 +5346,7 @@ Hendricks JC et al. Rest in Drosophila is a sleep-like state. *Neuron*, 2000.
 
 #### [ ] Liang 2019
 
-Liang X et al. Morning and Evening Circadian Pacemakers Independently Drive Premotor Centers via a Specific Dopamine Relay. *Neuron*, 2019.
+Liang X et al. Morning and Evening Circadian Pacemakers Independently Drive Premotor Centers via a Specific [[dopamine|Dopamine]] Relay. *Neuron*, 2019.
 
 - **Link:** [doi:10.1016/j.neuron.2019.03.028](https://doi.org/10.1016/j.neuron.2019.03.028) · open (PMC6533154)
 - **Folder:** `liang-2019`
@@ -5429,7 +5429,7 @@ Aso Y, Hattori D, Yu Y, Johnston RM, Iyer NA, Ngo TT, Dionne H, Abbott LF, et al
 
 #### [ ] Handler 2019
 
-Handler A et al. Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning. *Cell*, 2019.
+Handler A et al. Distinct [[dopamine|Dopamine]] Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning. *Cell*, 2019.
 
 - **Link:** [doi:10.1016/j.cell.2019.05.040](https://doi.org/10.1016/j.cell.2019.05.040) · open (PMC9012144)
 - **Folder:** `handler-2019`

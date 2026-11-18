@@ -71,8 +71,8 @@ Lazy kernel, one fly. Two repeats.
 | | visual | 900,568 | 5,109,661 | 90 | 0.104 | 9.7 | `5205d453f2321dc1` |
 | FlyWire v783, as published (`8a5358d3d9048621`) | hubs | 50,957 | 72,057,522 | 809 | 0.382 | 2.6 | `ffffbf301d2c6076` |
 
-- The `cautious` policy differs from the published one in 11,609 neurons: histamine inhibits, and dopamine, serotonin, octopamine and unpredicted neurons do not act as fast excitation. With it the sugar condition gives 53 thousand spikes per second instead of 1.2 million.
-- Under `cautious` the visual condition is the 6,098 photoreceptors firing and nothing else, since histamine then inhibits their targets.
+- The `cautious` policy differs from the published one in 11,609 neurons: [[histamine]] inhibits, and [[dopamine]], [[serotonin]], [[octopamine]] and unpredicted neurons do not act as fast excitation. With it the sugar condition gives 53 thousand spikes per second instead of 1.2 million.
+- Under `cautious` the visual condition is the 6,098 photoreceptors firing and nothing else, since [[histamine]] then inhibits their targets.
 - The dense kernel takes 1.3 to 1.6 s per simulated second on all of these: its cost is the 1.67 billion neuron updates, whatever the activity.
 - FlyWire has no annotations in the published files, so only `hubs` can be run on it.
 
