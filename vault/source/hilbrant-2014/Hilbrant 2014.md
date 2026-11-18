@@ -1,0 +1,26 @@
+## Sources
+
+Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1186/s12862-014-0240-x
+- By Europe PMC's record: Sexual dimorphism and natural variation within and among species in the Drosophila retinal mosaic. *BMC evolutionary biology*, 2014. Open access: yes, licence cc by.
+- Directory: paper/
+    - `PMC4268811.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC4268811.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 0, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+    - `s12862-014-0240-x.pdf`: the journal's PDF, from https://link.springer.com/content/pdf/10.1186/s12862-014-0240-x.pdf
+
+### Figures and supplementary files
+
+- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 29 files, 8.9 MB. 15 are images (the article's figures among them).
+- The other files: `12862_2014_240_MOESM10_ESM.pdf`, `12862_2014_240_MOESM11_ESM.csv`, `12862_2014_240_MOESM12_ESM.pdf`, `12862_2014_240_MOESM13_ESM.pdf`, `12862_2014_240_MOESM15_ESM.pdf`, `12862_2014_240_MOESM16_ESM.pdf`, `12862_2014_240_MOESM1_ESM.pdf`, `12862_2014_240_MOESM2_ESM.pdf`, `12862_2014_240_MOESM3_ESM.pdf`, `12862_2014_240_MOESM4_ESM.pdf`, `12862_2014_240_MOESM5_ESM.pdf`, `12862_2014_240_MOESM6_ESM.pdf`, `12862_2014_240_MOESM8_ESM.pdf`, `12862_2014_240_MOESM9_ESM.pdf`.
+
+### Data and code
+
+- The article's own statement, as the file has it: "Availability of supporting dataAll supporting data are included as additional files."

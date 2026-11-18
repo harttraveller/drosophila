@@ -1,0 +1,25 @@
+## Sources
+
+Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1016/j.heliyon.2024.e29952
+- By Europe PMC's record: Octopaminergic descending neurons in <i>Drosophila</i>: Connectivity, tonic activity and relation to locomotion. *Heliyon*, 2024. Open access: yes, licence cc by-nc.
+- Directory: paper/
+    - `PMC11064449.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC11064449.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 0, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+
+### Figures and supplementary files
+
+- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 26 files, 96.4 MB. 16 are images (the article's figures among them).
+- The other files: `mmc1.pdf`, `mmc10.mp4`, `mmc2.pdf`, `mmc3.pdf`, `mmc4.pdf`, `mmc5.pdf`, `mmc6.pdf`, `mmc7.pdf`, `mmc8.mp4`, `mmc9.mp4`.
+
+### Data and code
+
+- The article's own statement, as the file has it: "4.1.Contact for reagent and resource sharingFurther information and requests for resources and reagents should be directed to and will be fulfilled by the lead contact, Dr. Vikas Bhandawat (vb468@drexel.edu). Data availabilitySource data are available upon request. Data Availability StatementSource data are available upon request."

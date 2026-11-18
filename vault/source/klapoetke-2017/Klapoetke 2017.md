@@ -1,0 +1,26 @@
+## Sources
+
+Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1038/nature24626
+- By Europe PMC's record: Ultra-selective looming detection from radial motion opponency. *Nature*, 2017. Open access: yes.
+- Directory: paper/
+    - `PMC7457385.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC7457385.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 11, of which displayed: 4
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+
+### Figures and supplementary files
+
+- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 36 files, 10.3 MB. 30 are images (the article's figures among them).
+- The other files: `NIHMS912463-supplement-1.pdf`, `NIHMS912463-supplement-2.docx`, `NIHMS912463-supplement-912463_SuppTable1.pdf`, `NIHMS912463-supplement-912463_SuppTable2.pdf`, `NIHMS912463-supplement-912463_SuppTable3.pdf`, `NIHMS912463-supplement-912463_SuppVideo1.mov`.
+
+### Data and code
+
+- The article's own statement, as the file has it: "Data and code availabilityAll imaging data and analysis code are available upon reasonable request from the authors. Representative image stacks used for anatomical analyses are available from http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi Data Availability StatementAll imaging data and analysis code are available upon reasonable request from the authors. Representative image stacks used for anatomical analyses are available from http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi"
+- http://splitgal4.janelia.org/cgi-bin/splitgal4.cgi: named in the statement; not fetched.

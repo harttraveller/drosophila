@@ -1,0 +1,29 @@
+## Sources
+
+Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1016/j.cell.2018.05.057
+- By Europe PMC's record: A Single-Cell Transcriptome Atlas of the Aging Drosophila Brain. *Cell*, 2018. Open access: yes, licence cc by-nc-nd.
+- Directory: paper/
+    - `PMC6086935.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC6086935.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 2, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+
+### Figures and supplementary files
+
+- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 36 files, 40.8 MB. 30 are images (the article's figures among them).
+- The other files: `mmc1.pdf`, `mmc2.xlsx`, `mmc3.xlsx`, `mmc4.xlsx`, `mmc5.xlsx`, `mmc6.pdf`.
+
+### Data and code
+
+- The article's own statement, as the file has it: "Contact for Reagent and Resource SharingFurther information and requests for resources and reagents should be directed to and will be fulfilled by the Lead Contact, Stein Aerts (stein.aerts@kuleuven.vib.be). Data and Software AvailabilitySCope is available online at http://scope.aertslab.org, and the code is released as open source code on Github. The scRNA-seq data has been deposited in GEO under accession code GEO: GSE107451. SCENIC for Drosophila is available at http://scenic.aertslab.org."
+- http://mailto:stein.aerts@kuleuven.vib.be: named in the statement; not fetched.
+- http://scope.aertslab.org: named in the statement; not fetched.
+- http://ncbi-geo:GSE107451: named in the statement; not fetched.
+- http://scenic.aertslab.org: named in the statement; not fetched.

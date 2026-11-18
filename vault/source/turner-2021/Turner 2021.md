@@ -24,3 +24,32 @@ Fetched: 2026-11-17
 - Commit: fac372f9e12b5879c72b8aababe8af08f3e6fa3e (2021-02-22)
 - Directory: repo/SC-FC/ (836 kB)
 - Licence: MIT. The analysis and figure code for the data above. Not run.
+
+## Unattended fetch
+
+Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1016/j.cub.2021.03.004
+- By Europe PMC's record: The connectome predicts resting-state functional connectivity across the Drosophila brain. *Current biology : CB*, 2021. Open access: no.
+- Directory: paper/
+    - `PMC8519013.xml`: the full text as JATS XML, from PubMed Central by NCBI's E-utilities.
+    - `PMC8519013.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 3, of which displayed: 3
+        - formulas lost in the conversion: 0
+        - figures and tables set apart from the text in the file, moved to its end: 6 (under the heading "Figures and tables (set apart from the text in the source file)")
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+
+### Data and code
+
+- The article's own statement, as the file has it: "Resource AvailabilityLead ContactRequests for resources and information not made available here should be directed to and will be fulfilled by the Lead Contact, Max Turner (mhturner@stanford.edu).Materials AvailabilityThis study did not generate new unique reagents.Data and Code AvailabilityAll analysis code can be accessed at https://github.com/mhturner/SC-FC. Data from the hemibrain connectome (v1.2)4 was accessed using the Python neuPrint bindings as well as the R natverse package neuprintr (see key resources table). Functional data and derived structural connectivity measures can be accessed via figshare (https://doi.org/10.6084/m9.figshare.13349282)."
+- https://doi.org/10.6084/m9.figshare.13349282: figshare record 13349282: fetched into `data/figshare-13349282/`: 5 files, 240 MB, each with the record's md5
+- https://github.com/mhturner/SC-FC: cloned into `repo/SC-FC/` at fac372f9e12b5879c72b8aababe8af08f3e6fa3e (2021-02-22), 1 MB, licence file `LICENSE`. Not run.
+
+### Still wanted
+
+- the supplementary files (1 listed in the article's XML)
+- the article's PDF, for its figures (https://doi.org/10.1016/j.cub.2021.03.004): the text is in
