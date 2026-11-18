@@ -6,8 +6,9 @@ vault/source/*/repo/
 vault/source/*/paper/
 
 # Obsidian: the state of one person's window
-vault/.obsidian/workspace*.json
-vault/.trash/
+
+.obsidian/workspace*.json
+.trash/
 
 # uv
 .python-version
