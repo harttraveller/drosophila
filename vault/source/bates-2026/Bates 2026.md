@@ -59,6 +59,6 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41586_2026_10735_MOESM13_ESM.pdf` → `41586_2026_10735_MOESM13_ESM.md` beside it: 205,674 characters from 48 pages; 8 places to settle against the page.
+- `data/supplementary/41586_2026_10735_MOESM13_ESM.pdf` → `41586_2026_10735_MOESM13_ESM.md` beside it: 205,780 characters from 48 pages. Compared with the pages: 2026-11-18. In part: pages 29, 44, 46 and 47 of 48, by a helper. The document is the correspondence with the reviewers. One formula written in (page 29) and the symbols of the paragraph before it; eight powers of ten written as printed (4.53x10⁻¹⁰ and the like). Not compared: the other pages. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
 - `data/supplementary/41586_2026_10735_MOESM1_ESM.pdf` → `41586_2026_10735_MOESM1_ESM.md` beside it: 35,938 characters from 10 pages.
 - `data/supplementary/41586_2026_10735_MOESM2_ESM.pdf` → `41586_2026_10735_MOESM2_ESM.md` beside it: 0 characters.

@@ -64,7 +64,7 @@ Fetched: 2026-11-16
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/article-plus-supplemental-information.pdf` → `article-plus-supplemental-information.md` beside it: 195,830 characters from 50 pages; pages with almost no text: 32, 34, 36, 38, 39, 42, 46, 48; 65 places to settle against the page.
+- `data/article-plus-supplemental-information.pdf` → `article-plus-supplemental-information.md` beside it: 195,907 characters from 50 pages; pages with almost no text: 32, 34, 36, 38, 39, 42, 46, 48; 5 places to settle against the page. Compared with the pages: 2026-11-18. In part: pages 3, 5, 6, 11, 21, 22, 24, 25, 27 to 30, 40 and 45 of 50, by a helper: every place the checker listed. Corrected: decimal points the text gave as colons (w = 0.1, p = 3.9 × 10⁻⁶, 7.9 × 10⁻¹⁹, 0.0039, 4.4 × 10⁻⁵⁵, N = 3.2 and 4.1, δ = −0.50), fourteen powers of ten, the symbols and four inline formulas of the Methods. Not compared: the other pages. Two names in the references keep a stray accent. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
 - `data/data-s1.pdf` → `data-s1.md` beside it: 157,221 characters from 353 pages.
 - `data/data-s2.pdf` → `data-s2.md` beside it: 928,881 characters from 1106 pages.
 - `data/data-s3.pdf` → `data-s3.md` beside it: 924,489 characters from 1106 pages.

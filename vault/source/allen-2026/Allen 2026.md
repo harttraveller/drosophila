@@ -40,4 +40,4 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 
 - `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 26,094 characters from 36 pages.
 - `data/supplementary/mmc8.pdf` → `mmc8.md` beside it: 30,775 characters from 10 pages.
-- `data/supplementary/mmc9.pdf` → `mmc9.md` beside it: 174,756 characters from 64 pages; 16 places to settle against the page.
+- `data/supplementary/mmc9.pdf` → `mmc9.md` beside it: 174,736 characters from 64 pages; 16 places to settle against the page. Compared with the pages: 2026-11-18. In part: pages 3, 4, 15 to 17, 23, 24 and 28 of 64 (the key resources table, methods and references of a Cell Press article), by a helper. Corrected: five degree signs, one minus sign, the accents of seven names in the references. Right as they stood: seven ratios and nine 'mL'. '200 mL pipette tips' is what the page prints (seen a second time). Not compared: the other pages; the cells of the key resources table on pages 21 and 22. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.

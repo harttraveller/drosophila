@@ -35,4 +35,4 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 
 - `data/supplementary/41586_2024_7981_MOESM1_ESM.docx` → `41586_2024_7981_MOESM1_ESM.md` beside it: 403 characters.
 - `data/supplementary/41586_2024_7981_MOESM2_ESM.pdf` → `41586_2024_7981_MOESM2_ESM.md` beside it: 5,450 characters from 3 pages.
-- `data/supplementary/41586_2024_7981_MOESM3_ESM.pdf` → `41586_2024_7981_MOESM3_ESM.md` beside it: 104,920 characters from 41 pages.
+- `data/supplementary/41586_2024_7981_MOESM3_ESM.pdf` → `41586_2024_7981_MOESM3_ESM.md` beside it: 104,920 characters from 41 pages. Compared with the pages: 2026-11-18. In part: page 17 of 41, by a helper. The document is the correspondence with the reviewers and has no formula or table. Nothing changed: the nine numbers the checker listed are inside the address of one link, which the Markdown repeats five times. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.

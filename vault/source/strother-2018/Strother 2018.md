@@ -24,4 +24,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/pnas.201703090SI.pdf` → `pnas.201703090SI.md` beside it: 44,038 characters from 10 pages; 21 places to settle against the page.
+- `data/supplementary/pnas.201703090SI.pdf` → `pnas.201703090SI.md` beside it: 41,144 characters from 10 pages; 19 places to settle against the page. Compared with the pages: 2026-11-18. All 10 pages, by a helper: two formulas written in; 'females 16 d' corrected to '1-6 d'; W/m² and mW/mm²; the subscripts of the salts and the symbols of pages 3 and 4; Table S1 (15 rows) rebuilt, its cells having been shifted between rows. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.

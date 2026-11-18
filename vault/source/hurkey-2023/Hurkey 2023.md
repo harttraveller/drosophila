@@ -31,5 +31,5 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41586_2023_6099_MOESM1_ESM.pdf` → `41586_2023_6099_MOESM1_ESM.md` beside it: 26,334 characters from 11 pages; 1 places to settle against the page.
+- `data/supplementary/41586_2023_6099_MOESM1_ESM.pdf` → `41586_2023_6099_MOESM1_ESM.md` beside it: 26,593 characters from 11 pages. Compared with the pages: 2026-11-18. All 11 pages, by a helper: one formula written in (the activation curve and the timescale of a gate); the parameter names of Tables 2 and 4 written with their subscripts; one header line the Markdown lacked put in. Every value of Tables 2, 4 and 5 right. The stacked genotypes of Table 1 are still on one line. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
 - `data/supplementary/41586_2023_6099_MOESM2_ESM.pdf` → `41586_2023_6099_MOESM2_ESM.md` beside it: 3 characters from 4 pages; pages with almost no text: 1, 2, 3, 4.

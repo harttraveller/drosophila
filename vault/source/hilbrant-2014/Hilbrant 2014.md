@@ -34,7 +34,7 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 - `data/supplementary/12862_2014_240_MOESM13_ESM.pdf` → `12862_2014_240_MOESM13_ESM.md` beside it: 6,622 characters from 1 pages.
 - `data/supplementary/12862_2014_240_MOESM15_ESM.pdf` → `12862_2014_240_MOESM15_ESM.md` beside it: 714 characters from 1 pages.
 - `data/supplementary/12862_2014_240_MOESM16_ESM.pdf` → `12862_2014_240_MOESM16_ESM.md` beside it: 619 characters from 1 pages.
-- `data/supplementary/12862_2014_240_MOESM1_ESM.pdf` → `12862_2014_240_MOESM1_ESM.md` beside it: 2,770 characters from 1 pages.
+- `data/supplementary/12862_2014_240_MOESM1_ESM.pdf` → `12862_2014_240_MOESM1_ESM.md` beside it: 2,770 characters from 1 pages. Compared with the pages: 2026-11-18. The one page, by a helper: one value (541) moved to the row it belongs to; every other cell right. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
 - `data/supplementary/12862_2014_240_MOESM2_ESM.pdf` → `12862_2014_240_MOESM2_ESM.md` beside it: 102 characters from 1 pages.
 - `data/supplementary/12862_2014_240_MOESM3_ESM.pdf` → `12862_2014_240_MOESM3_ESM.md` beside it: 154 characters from 1 pages.
 - `data/supplementary/12862_2014_240_MOESM4_ESM.pdf` → `12862_2014_240_MOESM4_ESM.md` beside it: 190 characters from 1 pages.

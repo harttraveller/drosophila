@@ -36,7 +36,7 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41467_2021_22592_MOESM1_ESM.pdf` → `41467_2021_22592_MOESM1_ESM.md` beside it: 36,397 characters from 23 pages; 20 places to settle against the page.
+- `data/supplementary/41467_2021_22592_MOESM1_ESM.pdf` → `41467_2021_22592_MOESM1_ESM.md` beside it: 40,269 characters from 23 pages. Compared with the pages: 2026-11-18. Pages 2 to 13, 15, 16 and 19 to 21 of 23, by a helper: 19 formulas written in from the page (the Supplementary Note on the two models), with their minus signs; two 'p < 10⁻⁴'; the symbols of several paragraphs written as maths. Not compared: pages 14, 17 and 18 (figures and their legends), the cover and the references. About a hundred short symbols in the legends are still flat (m+, d-), with their signs right. Supplementary Table 1 is a picture in the Markdown. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
 - `data/supplementary/41467_2021_22592_MOESM2_ESM.docx` → `41467_2021_22592_MOESM2_ESM.md` beside it: 275 characters.
 - `data/supplementary/41467_2021_22592_MOESM3_ESM.pdf` → `41467_2021_22592_MOESM3_ESM.md` beside it: 85,946 characters from 29 pages; 1 places to settle against the page.
 - `data/supplementary/41467_2021_22592_MOESM6_ESM.pdf` → `41467_2021_22592_MOESM6_ESM.md` beside it: 0 characters.

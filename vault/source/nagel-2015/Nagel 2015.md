@@ -27,4 +27,4 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
 - `data/pmc/NIHMS642753-supplement-1.doc` → `NIHMS642753-supplement-1.md` beside it: 12,216 characters.
-- `data/pmc/NIHMS642753-supplement-2.pdf` → `NIHMS642753-supplement-2.md` beside it: 27,672 characters from 10 pages.
+- `data/pmc/NIHMS642753-supplement-2.pdf` → `NIHMS642753-supplement-2.md` beside it: 27,672 characters from 10 pages. Compared with the pages: 2026-11-18. All 10 pages, by a helper: the document is the journal's reporting checklist. Nothing to correct; both tables of statistics right. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.

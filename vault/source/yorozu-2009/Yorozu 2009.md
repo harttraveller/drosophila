@@ -26,4 +26,4 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/pmc/NIHMS103026-supplement-1.pdf` → `NIHMS103026-supplement-1.md` beside it: 24,305 characters from 21 pages; 4 places to settle against the page.
+- `data/pmc/NIHMS103026-supplement-1.pdf` → `NIHMS103026-supplement-1.md` beside it: 24,302 characters from 21 pages; 4 places to settle against the page. Compared with the pages: 2026-11-18. Pages 1 to 5, 7 to 11, 13, 15 and 18 to 20 of 21, by a helper: '0.30.9m/second' corrected to '0.3-0.9' and '75100dB' to '75-100dB'; about twenty degree signs; Ca²⁺. Not compared: pages 6, 12, 14, 16, 17 and 21. The helper's changes were compared with a copy kept from before: the prose is the same but for what is named here, every word it added is in the PDF's own text, and every formula parses.
