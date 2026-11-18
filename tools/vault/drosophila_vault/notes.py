@@ -2,6 +2,7 @@
 
 import html
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -22,7 +23,7 @@ NOT_NOTES = {"paper", "data", "repo"}
 # A folder's own pages: read for their links, never linked to by name.
 FOLDER_PAGES = {"README", "index"}
 
-_LINK = re.compile(r"\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\\?\|([^\]]*))?\]\]")
+_LINK = re.compile(r"\[\[([^\]|#\\]+)(?:#([^\]|\\]+))?(?:\\?\|([^\]]*))?\]\]")
 _CLAIM = re.compile(r"^- (.+?) \^(c\d+)\s*$")
 _FIELD = re.compile(r"^\s{2,}- ([a-z-]+):: ?(.*)$")
 _FILE_LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\s]+)\)(?:\s+`([^`\n]+)`)?")
@@ -66,20 +67,45 @@ class Note:
     """The text after the front matter."""
     first_line: int
     """The line of the file the body starts on."""
+    front: str = ""
+    """The front matter as written, its `---` lines included."""
+    lists: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    """The front matter values written one to a line (`  - item`)."""
     claims: list[Claim] = field(default_factory=list[Claim])
     problems: list[tuple[int, str]] = field(default_factory=list[tuple[int, str]])
 
     def listed(self, key: str) -> list[str]:
-        """A front matter value written `[a, b]`, or one value, as a list."""
-        value = self.meta.get(key, "").strip()
-        if value.startswith("[") and value.endswith("]"):
-            value = value[1:-1]
-        return [item.strip().strip("\"'") for item in value.split(",") if item.strip()]
+        """A front matter value as a list, however written; a link gives the note it names.
+
+        `[a, b]` on the key's line, or one item to a line under it. Obsidian links a note
+        named in front matter only when it is written `"[[name]]"`, so that is read too.
+        """
+        if key in self.lists:
+            items = self.lists[key]
+        else:
+            value = self.meta.get(key, "").strip()
+            if value.startswith("[") and value.endswith("]") and not value.startswith("[["):
+                value = value[1:-1]
+            items = value.split(",")
+        found: list[str] = []
+        for item in items:
+            item = item.strip().strip("\"'").strip()
+            linked = links(item)
+            if linked:
+                found.append(linked[0].target)
+            elif item:
+                found.append(item)
+        return found
+
+
+def name_of(text: str) -> str:
+    """A note's name as it is compared: the same letter is the same however it is encoded."""
+    return unicodedata.normalize("NFC", text.strip())
 
 
 def links(text: str, line: int = 0) -> list[Link]:
     return [
-        Link(m.group(1).strip(), (m.group(2) or "").strip(), line) for m in _LINK.finditer(text)
+        Link(name_of(m.group(1)), (m.group(2) or "").strip(), line) for m in _LINK.finditer(text)
     ]
 
 
@@ -134,19 +160,26 @@ def section(body: str, title: str) -> tuple[int, int] | None:
     return start, end
 
 
-def _front_matter(text: str) -> tuple[dict[str, str], str, int]:
+def _front_matter(text: str) -> tuple[dict[str, str], dict[str, list[str]], str, str]:
+    """The values, the values written as lists, the front matter as written, and the body."""
     if not text.startswith("---\n"):
-        return {}, text, 1
+        return {}, {}, "", text
     close = text.find("\n---\n", 4)
     if close < 0:
-        return {}, text, 1
+        return {}, {}, "", text
     meta: dict[str, str] = {}
+    lists: dict[str, list[str]] = {}
+    last = ""
     for line in text[4:close].split("\n"):
+        item = re.match(r"\s+-\s+(.*)$", line)
         key, colon, value = line.partition(":")
-        if colon and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", key):
+        if item and last:
+            lists.setdefault(last, []).append(item.group(1).strip())
+        elif colon and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", key):
             value = re.sub(r"\s+#\s.*$", "", value.strip())
             meta[key] = value.strip("\"'") if not value.startswith("[") else value
-    return meta, text[close + 5 :], text[: close + 5].count("\n") + 1
+            last = key
+    return meta, lists, text[: close + 5], text[close + 5 :]
 
 
 def _claims(note: Note) -> None:
@@ -190,11 +223,12 @@ def read(root: Path) -> list[Note]:
             continue
         if parts[0] == "source" and len(parts) > 3 and parts[2] in NOT_NOTES:
             continue
-        meta, body, first_line = _front_matter(path.read_text(encoding="utf-8"))
+        meta, lists, front, body = _front_matter(path.read_text(encoding="utf-8"))
         kind = meta.get("kind") or (FOLDER_KIND.get(parts[0], "") if len(parts) > 1 else "")
         if path.stem in FOLDER_PAGES:
             kind = "page"
-        note = Note(path, path.stem, kind, meta, body, first_line)
+        first_line = front.count("\n") + 1
+        note = Note(path, name_of(path.stem), kind, meta, body, first_line, front, lists)
         if kind == "source":
             _claims(note)
         found.append(note)

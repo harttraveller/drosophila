@@ -32,7 +32,7 @@ def main() -> None:
         "--check", action="store_true", help="change nothing; fail if a list is out of date"
     )
     rows_parser = commands.add_parser("rows", help="add to a decision the claims it has not listed")
-    rows_parser.add_argument("decision", help="the decision's name, as in D001-the-stepping-law")
+    rows_parser.add_argument("decision", help="the decision's id (D001) or its note's name")
     args = parser.parse_args()
 
     repository = find_repository(Path.cwd())
@@ -51,7 +51,11 @@ def main() -> None:
         sys.exit(1 if args.check and changed else 0)
 
     if args.command == "rows":
-        decision = next((n for n in read if n.kind == "decision" and n.name == args.decision), None)
+        wanted = {args.decision, args.decision.removesuffix(".md")}
+        decision = next(
+            (n for n in read if n.kind == "decision" and wanted & {n.name, n.meta.get("id", "")}),
+            None,
+        )
         if decision is None:
             raise SystemExit(f"vault: no decision named {args.decision}")
         missing = build.missing_rows(decision, read)

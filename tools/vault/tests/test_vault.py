@@ -115,14 +115,15 @@ def test_what_the_check_finds(tmp_path: Path) -> None:
         {"a-2013": (bad, TEXT)},
         {
             "vault/subject/stance-duration.md": SUBJECT
-            + "\n- [body.rs](../../src/body.rs) `fn stance`\n- [gone](../../src/gone.rs)\n- [[a-2013#Nothing]] [[a-2013#^c09]]\n",
+            + "\n- [body.rs](../../src/body.rs) `fn stance`\n- [gone](../../src/gone.rs)\n- [[a-2013#Nothing]] [[a-2013#^c09]]\n"
+            + "\n| in a table |\n|---|\n| [[a-2013\\|the source]] [[gone\\|x]] |\n",
             "src/body.rs": "fn swing() {}\n",
         },
     )
     found = "\n".join(problems(repository))
     assert "^c01: not in paper/text.md" in found
     assert "a link to no note: [[nowhere]]" in found
-    assert "[[stance time]]" not in found, "an alias is a name"
+    assert "[[stance time]] is an alias: [[stance-duration|stance time]]" in found
     assert "^c02 has no `quote`" in found
     assert "`guess` is not a kind of claim" in found
     assert "a claim with no id" in found
@@ -130,6 +131,8 @@ def test_what_the_check_finds(tmp_path: Path) -> None:
     assert "a link to no file: ../../src/gone.rs" in found
     assert "no such heading: [[a-2013#Nothing]]" in found
     assert "a link to no such place: [[a-2013#^c09]]" in found
+    assert "a link to no note: [[gone]]" in found, "a bar escaped in a table ends the name"
+    assert "[[a-2013\\" not in found
 
 
 def test_a_decision_must_list_every_claim_on_its_subjects(tmp_path: Path) -> None:
@@ -139,7 +142,8 @@ def test_a_decision_must_list_every_claim_on_its_subjects(tmp_path: Path) -> Non
 kind: decision
 id: D001
 status: standing
-subjects: [stance-duration]
+subjects:
+  - "[[stance-duration]]"
 ---
 # D001: the stance law
 
@@ -215,3 +219,33 @@ def test_a_link_into_a_file_is_given_the_line_its_text_is_on(tmp_path: Path) -> 
     ]
     (repository / "src/body.rs").write_text("struct Shape {\n    swing: 0.036,\n}\n")
     assert problems(repository) == ["`swing: 0.03,` is no longer in body.rs"]
+
+
+def test_a_note_named_in_front_matter_is_a_link_and_is_checked(tmp_path: Path) -> None:
+    decision = """---
+kind: decision
+id: D002
+subjects:
+  - "[[stance-duration]]"
+  - "[[no such subject]]"
+---
+Nothing is decided.
+"""
+    repository = vault(
+        tmp_path,
+        {"Özdil 2025": (CLAIM, TEXT)},
+        {
+            "vault/subject/stance-duration.md": SUBJECT,
+            "vault/decision/D002 a name with spaces.md": decision,
+        },
+    )
+    read = notes.read(repository / "vault")
+    for path, text in build.render(read).items():
+        path.write_text(text)
+    (found,) = [note for note in read if note.kind == "decision"]
+    assert found.listed("subjects") == ["stance-duration", "no such subject"]
+    assert found.name == "D002 a name with spaces"
+    text = "\n".join(problems(repository))
+    assert "a link to no note: [[no such subject]]" in text
+    assert "1 claims about stance-duration are not in its table: Özdil 2025#^c01" in text
+    assert "`no such subject` in `subjects` is not a subject" in text

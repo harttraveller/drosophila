@@ -64,6 +64,7 @@ def check(repository: Path, notes: list[Note]) -> Report:
         report.problems.append(Problem(note.path.relative_to(repository), line, text))
 
     known = build.names(notes)
+    aliases: dict[str, Note] = {}
     by_name: dict[str, Note] = {}
     for note in notes:
         if note.kind == "page":
@@ -73,7 +74,8 @@ def check(repository: Path, notes: list[Note]) -> Report:
             problem(note, 1, f"another note has this name: {other}")
         by_name.setdefault(note.name, note)
         for alias in note.listed("aliases"):
-            if known.get(alias) is not note:
+            owner = aliases.setdefault(alias, note)
+            if owner is not note or known.get(alias, note) is not note:
                 problem(note, 1, f"the alias `{alias}` is another note's name or alias")
     blocks = {note.name: block_ids(note) for note in by_name.values()}
     heads = {note.name: headings(note) for note in by_name.values()}
@@ -81,12 +83,15 @@ def check(repository: Path, notes: list[Note]) -> Report:
     for note in notes:
         for line, text in note.problems:
             problem(note, line, text)
-        body = without_code(note.body)
-        for number, line in enumerate(body.split("\n")):
+        text = note.front + without_code(note.body)
+        for number, line in enumerate(text.split("\n")):
             for link in links(line):
                 target = known.get(link.target)
-                at = note.first_line + number
-                if target is None:
+                at = number + 1
+                if target is None and link.target in aliases:
+                    name = aliases[link.target].name
+                    problem(note, at, f"[[{link.target}]] is an alias: [[{name}|{link.target}]]")
+                elif target is None:
                     problem(note, at, f"a link to no note: [[{link.target}]]")
                 elif link.anchor.startswith("^") and link.anchor[1:] not in blocks[target.name]:
                     problem(note, at, f"a link to no such place: [[{link.target}#{link.anchor}]]")

@@ -17,15 +17,15 @@ _BACK = {"supports": "supported by", "contradicts": "contradicted by", "qualifie
 
 
 def names(notes: list[Note]) -> dict[str, Note]:
-    """Every name and alias a link can use, to its note. The first note to claim one keeps it."""
+    """Every name a link can use, to its note. The first note to have a name keeps it.
+
+    An alias is not here: Obsidian does not follow `[[an alias]]`. A link under another name
+    is written `[[the name|the alias]]`.
+    """
     known: dict[str, Note] = {}
     for note in notes:
         if note.kind != "page":
             known.setdefault(note.name, note)
-    for note in notes:
-        if note.kind != "page":
-            for alias in note.listed("aliases"):
-                known.setdefault(alias, note)
     return known
 
 
