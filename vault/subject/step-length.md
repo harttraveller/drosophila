@@ -13,7 +13,8 @@ Not yet written.
 
 ## In the project
 
-- The gait stand-in has no step length of its own: it follows from the speed and the two durations. `limitations.md`, G7, says the stance law makes the body travel about 0.9 mm in a stance at any speed. [[D001-the-stepping-law|D001]].
+- The gait stand-in has no step length of its own: it follows from the speed and the two durations. [[limitations#^G7|limitation G7]] says the stance law makes the body travel about 0.9 mm in a stance at any speed.
+- [[D001-the-stepping-law|D001]].
 
 ## Claims
 

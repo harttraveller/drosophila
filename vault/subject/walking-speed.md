@@ -13,9 +13,9 @@ Not yet written.
 
 ## In the project
 
-- code:: crates/drosophila-core/src/sim/body.rs :: walk_speed: 30.0,
-- code:: crates/drosophila-core/src/sim/body.rs :: stand_below: 0.5,
-- The reduced body's top walking speed (30 mm/s) and the speed below which it stands (0.5 mm/s). Quoted from reference projects and not read at a source until this vault: `limitations.md`, G4; [[Q021-body-constants|Q021]].
+- The reduced body's top walking speed: [body.rs:346](../../crates/drosophila-core/src/sim/body.rs#L346) `walk_speed: 30.0,`
+- The speed below which it stands: [body.rs:352](../../crates/drosophila-core/src/sim/body.rs#L352) `stand_below: 0.5,`
+- Both were quoted from reference projects and not read at a source until this vault: [[limitations#^G4|limitation G4]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

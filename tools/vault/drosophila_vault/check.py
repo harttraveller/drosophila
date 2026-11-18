@@ -11,7 +11,10 @@ from drosophila_vault.notes import (
     RELATIONS,
     REQUIRED,
     Note,
-    code_anchors,
+    block_ids,
+    file_links,
+    headings,
+    line_of,
     links,
     plain,
     quote_found,
@@ -20,6 +23,7 @@ from drosophila_vault.notes import (
 )
 
 STATUSES = {"used", "set aside", "open"}
+_NAMED = re.compile(r"`[^`\s]*[A-Za-z0-9_-]+\.(?:md|rs|py|json|toml)`")
 
 
 @dataclass(frozen=True)
@@ -71,7 +75,8 @@ def check(repository: Path, notes: list[Note]) -> Report:
         for alias in note.listed("aliases"):
             if known.get(alias) is not note:
                 problem(note, 1, f"the alias `{alias}` is another note's name or alias")
-    claim_refs = {claim.ref for note in notes for claim in note.claims}
+    blocks = {note.name: block_ids(note) for note in by_name.values()}
+    heads = {note.name: headings(note) for note in by_name.values()}
 
     for note in notes:
         for line, text in note.problems:
@@ -83,10 +88,12 @@ def check(repository: Path, notes: list[Note]) -> Report:
                 at = note.first_line + number
                 if target is None:
                     problem(note, at, f"a link to no note: [[{link.target}]]")
-                elif (
-                    link.anchor.startswith("^") and f"{target.name}#{link.anchor}" not in claim_refs
-                ):
-                    problem(note, at, f"a link to no claim: [[{link.target}#{link.anchor}]]")
+                elif link.anchor.startswith("^") and link.anchor[1:] not in blocks[target.name]:
+                    problem(note, at, f"a link to no such place: [[{link.target}#{link.anchor}]]")
+                elif not link.anchor or link.anchor.startswith("^"):
+                    continue
+                elif link.anchor.split("#")[-1] not in heads[target.name]:
+                    problem(note, at, f"no such heading: [[{link.target}#{link.anchor}]]")
 
     for note in notes:
         if not note.claims:
@@ -140,13 +147,17 @@ def check(repository: Path, notes: list[Note]) -> Report:
                     if not quote_found(quote, text):
                         problem(note, claim.line, f"^{claim.id}: not in {text_name}: {quote}")
 
+    named = 0
     for note in notes:
-        for line, path, text in code_anchors(note):
-            file = repository / path
-            if not file.is_file():
-                problem(note, line, f"no such file: {path}")
-            elif text not in file.read_text(encoding="utf-8", errors="replace"):
-                problem(note, line, f"`{text}` is no longer in {path}")
+        for link in file_links(note):
+            file = (note.path.parent / link.target).resolve()
+            if not file.exists() or repository.resolve() not in file.parents:
+                problem(note, link.line, f"a link to no file: {link.target}")
+            elif link.text and (not file.is_file() or not line_of(link.text, file)):
+                problem(note, link.line, f"`{link.text}` is no longer in {file.name}")
+        named += len(_NAMED.findall(without_code(note.body, inline=False)))
+    if named:
+        report.remarks.append(f"{named} places name a file in backticks and do not link it")
 
     about = build.claims_about(notes)
     weighed: set[str] = set()
@@ -184,7 +195,7 @@ def check(repository: Path, notes: list[Note]) -> Report:
             Problem(
                 path.relative_to(repository),
                 1,
-                "its Claims section is out of date: `uv run vault build`",
+                "out of date (its claims, or the line of a link): `uv run vault build`",
             )
         )
 

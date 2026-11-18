@@ -2,7 +2,7 @@
 
 What the project knows about the fly, where it knows it from, and where the code uses it, as notes that link to each other. It opens in Obsidian as a vault, and `uv run vault check` reads it without Obsidian.
 
-**A pilot, begun 2026-11-17 on the branch `restructuring`.** Sources and questions have moved in. Findings, measurements, deviations and limitations are still in `meta/agent/docs/` and are referred to by name.
+**A pilot, begun 2026-11-17 on the branch `restructuring`.** Sources, questions and the project's four records (findings, measurements, deviations, limitations) have moved in. Plans, designs and research reports are still in `meta/agent/docs/` and are linked by path.
 
 ## Why it is laid out this way
 
@@ -18,8 +18,31 @@ At the time something is built, only what a search finds gets read, and a search
 | `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links. No notes yet | `population/leg-sugar-cells.md` |
 | `question/` | An open research question (the rules are in its `README.md`) | `question/Q021-body-constants.md` |
 | `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001-….md` |
+| `record/` | The project's own record of its model: `findings` (what the model was seen to do), `fidelity` (measurements), `deviations` (departures from the published model), `limitations` (every place the simulated fly is known not to be the fly) | `record/limitations.md` |
 
 Every note has a name that no other note has, so `[[mendes-2013]]` and `[[stance-duration]]` each mean one thing. `README.md` and `index.md` are a folder's own pages and are not linked to by name. Nothing under a source's `paper/`, `data/` or `repo/` is a note.
+
+## A file that is named is linked
+
+Whatever a note refers to, it links to, and the check follows every link.
+
+| To | Written | Checked |
+|---|---|---|
+| A note | `[[stance-duration]]` | The note exists |
+| A section of a note | `[[deviations#7. The reduced body: stand-ins and supplied behaviours\|deviations, section 7]]` | A heading with exactly that text exists |
+| A marked place in a note: a claim, a limitation | `[[mendes-2013#^c05]]`, `[[limitations#^G7\|limitation G7]]` | A line of the note ends in `^c05`, `^G7` |
+| Any other file of the repository | `[plan.md](../../meta/agent/docs/plan.md)`, by its path from the note | The file exists |
+| A place in a file of code | The same, followed by the text to find there in backticks | The text is in the file |
+
+A place in code is written once, without a line number, with the text that marks it:
+
+```markdown
+The gait stand-in holds swing at 30 ms: [body.rs](../../crates/drosophila-core/src/sim/body.rs) `swing: 0.03,`
+```
+
+`uv run vault build` finds the text and writes its line into the link, `[body.rs:353](…/body.rs#L353)`, and writes it again whenever the line moves. The text, not the number, is what holds the link: a number goes on pointing somewhere after the code above it changes, while the text is either still there or not. When the code is changed so that the text is gone (the constant becomes `0.036`), the check fails at this note, which is how the vault learns that code it describes has changed. For a function, the text is its signature (`pub fn stance(`).
+
+Obsidian opens the first three kinds. Links by path open in an editor and on a code host; Obsidian cannot follow a path that leaves the vault's folder.
 
 ## A claim
 
@@ -100,11 +123,9 @@ aliases: [stance time]
 What it is, in a line, with the definitions that sources differ on.
 
 ## What the sources say      (written by hand, dated: where they agree, where they differ and by what)
-## In the project            (where the code holds it, as `code::` lines; limitations, questions, decisions)
+## In the project            (where the code holds it, as links into the code; limitations, questions, decisions)
 ## Claims                    (written by `uv run vault build`; not edited by hand)
 ```
-
-A line `- code:: crates/drosophila-core/src/sim/body.rs :: fn stance` names a file and a piece of text in it. The check fails when either is gone, so a subject cannot point at code that has moved.
 
 ## A decision
 
@@ -131,8 +152,8 @@ Every claim on each of the decision's subjects is in the table, marked `used`, `
 
 ## The check
 
-- `uv run vault check`: every link leads to a note or a claim; every claim has its fields; every quote is in its source's text (where the text is on this machine: transcriptions are not committed); every `code::` line still finds its text; every decision accounts for every claim on its subjects. It then reports which subjects rest on one source and which sources have claims no decision has weighed.
-- `uv run vault build`: writes the `## Claims` section of every subject.
+- `uv run vault check`: every link leads where it says (a note, a heading, a marked place, a file, a text in a file); every claim has its fields; every quote is in its source's text (where the text is on this machine: transcriptions are not committed); every decision accounts for every claim on its subjects. It then reports which subjects rest on one source, which sources have claims no decision has weighed, and how many places still name a file without linking it (the tickets and records written before the vault).
+- `uv run vault build`: writes the `## Claims` section of every subject, and the line number of every link into code.
 - `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there.
 
 ## In Obsidian

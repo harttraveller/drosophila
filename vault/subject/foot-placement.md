@@ -12,7 +12,8 @@ Not yet written.
 
 ## In the project
 
-- Hand-set in the reduced body (`Frame` in `crates/drosophila-core/src/sim/body.rs`); `limitations.md`, G7; [[Q021-body-constants|Q021]].
+- Where the feet sit on the reduced body is hand-set: [body.rs:326](../../crates/drosophila-core/src/sim/body.rs#L326) `impl Default for Frame`
+- [[limitations#^G7|limitation G7]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

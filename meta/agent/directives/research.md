@@ -17,10 +17,10 @@ A statement about the fly, or about what the model does, that someone could act 
 | What | Where |
 |---|---|
 | An article, with full citation, link, what it is cited for and how far it was read | `meta/agent/docs/references.md` |
-| A measurement, with its table and the command that reproduces it | `meta/agent/docs/fidelity.md` |
-| An observation, a hypothesis (yours or the user's) and the test for it | `meta/agent/docs/findings.md` |
-| A place where the project departs from the published model, with why and the expected effect on fidelity | `meta/agent/docs/deviations.md` |
-| A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | `meta/agent/docs/limitations.md` |
+| A measurement, with its table and the command that reproduces it | `vault/record/fidelity.md` |
+| An observation, a hypothesis (yours or the user's) and the test for it | `vault/record/findings.md` |
+| A place where the project departs from the published model, with why and the expected effect on fidelity | `vault/record/deviations.md` |
+| A place where the simulated fly is known not to be the fly, in one line with where the detail is and what would lift it | `vault/record/limitations.md` |
 | Something that should be changed and is not being changed now, where the answer is known | `meta/agent/docs/backlog.md` |
 | Something the project does not know yet: a question, the hypotheses about it, what was tried and the next step | A ticket in `vault/question/` |
 
@@ -33,6 +33,18 @@ A statement about the fly, or about what the model does, that someone could act 
 - A ticket's "When answered, update" list is written when the ticket is opened. It is step 2 of the procedure below, done in advance.
 - When a question is answered, close the ticket as its README says, and carry out that list.
 - A hypothesis the user proposes gets a ticket with `raised-by: user`.
+
+## Reading a source into the vault
+
+A pilot from 2026-11-17 (`vault/README.md` has the layout and the rules for writing a claim). It adds a step between fetching a source and using it:
+
+1. Read the whole source, with no feature in mind, and write everything it shows as claims in its note (`vault/source/<key>/<key>.md`), each with a quote from the transcription.
+2. File each claim under the subjects it is about; make a subject's note only when none already means the same.
+3. `uv run vault build`, then `uv run vault check`: every quote must be found in the transcription.
+4. For each decision whose subjects the source touches, `uv run vault rows <decision>`: the new claims appear there as `open`, to be weighed.
+5. Write what the sources now say together under "What the sources say" on each subject the source changed, dated.
+
+Before deciding how something is built, read the note of each subject it touches and account for every claim there in a decision's table, used or set aside with the reason. A search of the transcriptions is not a substitute: it finds what is worded like the query.
 
 ## Citing
 

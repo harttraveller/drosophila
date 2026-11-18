@@ -12,7 +12,7 @@ Not yet written.
 
 ## In the project
 
-- Not held anywhere in the reduced body. The jointed body's legs are not yet driven (`limitations.md`, H1).
+- Not held anywhere in the reduced body. The jointed body's legs are not yet driven: [[limitations#^H1|limitation H1]].
 
 ## Claims
 

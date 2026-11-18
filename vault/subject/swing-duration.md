@@ -13,8 +13,8 @@ Not yet written.
 
 ## In the project
 
-- code:: crates/drosophila-core/src/sim/body.rs :: swing: 0.03,
-- The gait stand-in holds swing at 30 ms at every speed. [[D001-the-stepping-law|D001]]; `limitations.md`, G4; [[Q021-body-constants|Q021]].
+- The gait stand-in holds swing at 30 ms at every speed: [body.rs:353](../../crates/drosophila-core/src/sim/body.rs#L353) `swing: 0.03,`
+- [[D001-the-stepping-law|D001]]; [[limitations#^G4|limitation G4]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

@@ -1,8 +1,16 @@
-"""Write the `## Claims` section of every subject, cell type and population from the sources."""
+"""Write what is written by program: each subject's claims, and the line of each link into a file."""
 
 from pathlib import Path
 
-from drosophila_vault.notes import ABOUT_KINDS, RELATIONS, Claim, Note, section
+from drosophila_vault.notes import (
+    ABOUT_KINDS,
+    RELATIONS,
+    Claim,
+    Note,
+    file_links_in,
+    line_of,
+    section,
+)
 
 HEAD = "<!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->"
 _BACK = {"supports": "supported by", "contradicts": "contradicted by", "qualifies": "qualified by"}
@@ -72,23 +80,47 @@ def claims_section(note: Note, claims: list[Claim], notes: list[Note]) -> str:
     return "\n".join(out)
 
 
+def with_lines(text: str, note: Path) -> str:
+    r"""The text with each link to a place in a file given that place's present line.
+
+    `[body.rs](../../crates/x/body.rs) \`swing: 0.03,\`` becomes
+    `[body.rs:353](../../crates/x/body.rs#L353) \`swing: 0.03,\``. A link whose file or text
+    is gone is left as it is, for the check to report.
+    """
+    out: list[str] = []
+    fenced = False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced:
+            for link in file_links_in(line):
+                file = note.parent / link.target
+                at = line_of(link.text, file) if link.text and file.is_file() else 0
+                if at:
+                    fresh = f"[{file.name}:{at}]({link.target}#L{at}) `{link.text}`"
+                    line = line.replace(link.written, fresh)
+        out.append(line)
+    return "\n".join(out)
+
+
 def render(notes: list[Note]) -> dict[Path, str]:
-    """The whole text each subject's file should have, for the files that would change."""
+    """The whole text each note should have, for the notes that would change."""
     about = claims_about(notes)
     changed: dict[Path, str] = {}
     for note in notes:
-        if note.kind not in ABOUT_KINDS:
-            continue
         text = note.path.read_text(encoding="utf-8")
-        front = text[: len(text) - len(note.body)]
-        new_section = claims_section(note, about.get(note.name, []), notes)
-        lines = note.body.rstrip("\n").split("\n")
-        span = section(note.body.rstrip("\n"), "Claims")
-        if span is None:
-            body = "\n".join([*lines, "", new_section])
-        else:
-            body = "\n".join([*lines[: span[0]], new_section, *lines[span[1] :]])
-        new_text = front + body.rstrip("\n") + "\n"
+        new_text = text
+        if note.kind in ABOUT_KINDS:
+            front = text[: len(text) - len(note.body)]
+            new_section = claims_section(note, about.get(note.name, []), notes)
+            lines = note.body.rstrip("\n").split("\n")
+            span = section(note.body.rstrip("\n"), "Claims")
+            if span is None:
+                body = "\n".join([*lines, "", new_section])
+            else:
+                body = "\n".join([*lines[: span[0]], new_section, *lines[span[1] :]])
+            new_text = front + body.rstrip("\n") + "\n"
+        new_text = with_lines(new_text, note.path)
         if new_text != text:
             changed[note.path] = new_text
     return changed

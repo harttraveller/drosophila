@@ -47,7 +47,7 @@ def main() -> None:
                 ("out of date: " if args.check else "written: ") + str(path.relative_to(repository))
             )
         if not changed:
-            print("every list of claims is up to date")
+            print("every note is up to date")
         sys.exit(1 if args.check and changed else 0)
 
     if args.command == "rows":

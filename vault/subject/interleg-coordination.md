@@ -13,8 +13,8 @@ Not yet written.
 
 ## In the project
 
-- code:: crates/drosophila-core/src/sim/body.rs :: pub(super) const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];
-- The gait stand-in steps the legs as two tripods exactly half a cycle apart, at every speed. `limitations.md`, G1. [[D001-the-stepping-law|D001]].
+- The gait stand-in steps the legs as two tripods exactly half a cycle apart, at every speed: [body.rs:38](../../crates/drosophila-core/src/sim/body.rs#L38) `pub(super) const TRIPOD: [f64; 6] = [0.0, 0.5, 0.0, 0.5, 0.0, 0.5];`
+- [[D001-the-stepping-law|D001]]; [[limitations#^G1|limitation G1]].
 
 ## Claims
 

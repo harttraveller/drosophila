@@ -25,7 +25,10 @@ FOLDER_PAGES = {"README", "index"}
 _LINK = re.compile(r"\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\\?\|([^\]]*))?\]\]")
 _CLAIM = re.compile(r"^- (.+?) \^(c\d+)\s*$")
 _FIELD = re.compile(r"^\s{2,}- ([a-z-]+):: ?(.*)$")
-_CODE = re.compile(r"^\s*- code:: (\S+) :: (.+?)\s*$", re.MULTILINE)
+_FILE_LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\s]+)\)(?:\s+`([^`\n]+)`)?")
+_SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+_BLOCK = re.compile(r"\s\^([A-Za-z0-9-]+)\s*$", re.MULTILINE)
+_HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
 _TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?>")
 
 
@@ -198,10 +201,55 @@ def read(root: Path) -> list[Note]:
     return found
 
 
-def code_anchors(note: Note) -> list[tuple[int, str, str]]:
-    """The `- code:: path :: text` lines of a note: (line, path, text)."""
-    body = without_code(note.body, inline=False)
+@dataclass(frozen=True)
+class FileLink:
+    """A Markdown link to a file of the repository, with the text to find in it, if any."""
+
+    line: int
+    label: str
+    target: str
+    """The path as written, relative to the note, without what follows a `#`."""
+    fragment: str
+    text: str
+    """The text in backticks after the link: what the link points at in the file. Or empty."""
+    written: str
+    """The link as it stands in the note, with its text."""
+
+
+def file_links_in(line: str, number: int = 0) -> list[FileLink]:
+    found: list[FileLink] = []
+    quoted = [m.span() for m in re.finditer(r"`[^`\n]*`", line)]
+    for m in _FILE_LINK.finditer(line):
+        target, _, fragment = m.group(2).partition("#")
+        if not target or _SCHEME.match(target):
+            continue
+        if any(start < m.start() < end for start, end in quoted):
+            continue  # a link shown as an example, in code
+        found.append(FileLink(number, m.group(1), target, fragment, m.group(3) or "", m.group(0)))
+    return found
+
+
+def file_links(note: Note) -> list[FileLink]:
+    """Every link from a note to a file by its path, outside fenced code."""
+    lines = without_code(note.body, inline=False).split("\n")
     return [
-        (note.first_line + body[: m.start()].count("\n"), m.group(1), m.group(2).strip("`"))
-        for m in _CODE.finditer(body)
+        link for i, line in enumerate(lines) for link in file_links_in(line, note.first_line + i)
     ]
+
+
+def line_of(text: str, file: Path) -> int:
+    """The first line of `file` that holds `text`, counted from 1, or 0."""
+    for number, line in enumerate(
+        file.read_text(encoding="utf-8", errors="replace").split("\n"), 1
+    ):
+        if text in line:
+            return number
+    return 0
+
+
+def block_ids(note: Note) -> set[str]:
+    return set(_BLOCK.findall(without_code(note.body)))
+
+
+def headings(note: Note) -> set[str]:
+    return set(_HEADING.findall(without_code(note.body, inline=False)))

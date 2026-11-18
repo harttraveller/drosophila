@@ -86,7 +86,9 @@ def test_a_sound_vault_has_no_problem_once_built(tmp_path: Path) -> None:
     repository = vault(
         tmp_path, {"a-2013": (CLAIM, TEXT)}, {"vault/subject/stance-duration.md": SUBJECT}
     )
-    assert problems(repository) == ["its Claims section is out of date: `uv run vault build`"]
+    assert problems(repository) == [
+        "out of date (its claims, or the line of a link): `uv run vault build`"
+    ]
     read = notes.read(repository / "vault")
     for path, text in build.render(read).items():
         path.write_text(text)
@@ -112,7 +114,8 @@ def test_what_the_check_finds(tmp_path: Path) -> None:
         tmp_path,
         {"a-2013": (bad, TEXT)},
         {
-            "vault/subject/stance-duration.md": SUBJECT + "\n- code:: src/body.rs :: fn stance\n",
+            "vault/subject/stance-duration.md": SUBJECT
+            + "\n- [body.rs](../../src/body.rs) `fn stance`\n- [gone](../../src/gone.rs)\n- [[a-2013#Nothing]] [[a-2013#^c09]]\n",
             "src/body.rs": "fn swing() {}\n",
         },
     )
@@ -123,7 +126,10 @@ def test_what_the_check_finds(tmp_path: Path) -> None:
     assert "^c02 has no `quote`" in found
     assert "`guess` is not a kind of claim" in found
     assert "a claim with no id" in found
-    assert "`fn stance` is no longer in src/body.rs" in found
+    assert "`fn stance` is no longer in body.rs" in found
+    assert "a link to no file: ../../src/gone.rs" in found
+    assert "no such heading: [[a-2013#Nothing]]" in found
+    assert "a link to no such place: [[a-2013#^c09]]" in found
 
 
 def test_a_decision_must_list_every_claim_on_its_subjects(tmp_path: Path) -> None:
@@ -175,3 +181,37 @@ def test_what_was_fetched_is_not_a_note(tmp_path: Path) -> None:
     names = [note.name for note in notes.read(repository / "vault")]
     assert names == ["README", "a-2013", "stance-duration"]
     assert not any("nothing" in found for found in problems(repository))
+
+
+def test_a_link_into_a_file_is_given_the_line_its_text_is_on(tmp_path: Path) -> None:
+    subject = (
+        SUBJECT
+        + "\n- Swing: [body.rs](../../src/body.rs) `swing: 0.03,` and [the text](../README.md).\n"
+    )
+    repository = vault(
+        tmp_path,
+        {"a-2013": (CLAIM, TEXT)},
+        {
+            "vault/subject/stance-duration.md": subject,
+            "vault/README.md": "Shown, not meant: `[gone](../src/gone.rs)`. In a fence nothing is rewritten:\n\n```\n[body.rs](../src/body.rs) `swing: 0.03,`\n```\n",
+            "src/body.rs": "struct Shape {\n    swing: 0.03,\n}\n",
+        },
+    )
+    changed = build.render(notes.read(repository / "vault"))
+    assert list(changed) == [repository / "vault/subject/stance-duration.md"]
+    for path, text in changed.items():
+        path.write_text(text)
+    written = (repository / "vault/subject/stance-duration.md").read_text()
+    assert (
+        "- Swing: [body.rs:2](../../src/body.rs#L2) `swing: 0.03,` and [the text](../README.md)."
+        in written
+    )
+    assert problems(repository) == []
+    (repository / "src/body.rs").write_text(
+        "// a new first line\nstruct Shape {\n    swing: 0.03,\n}\n"
+    )
+    assert problems(repository) == [
+        "out of date (its claims, or the line of a link): `uv run vault build`"
+    ]
+    (repository / "src/body.rs").write_text("struct Shape {\n    swing: 0.036,\n}\n")
+    assert problems(repository) == ["`swing: 0.03,` is no longer in body.rs"]

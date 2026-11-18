@@ -13,8 +13,8 @@ Not yet written.
 
 ## In the project
 
-- code:: crates/drosophila-core/src/sim/body.rs :: pub fn step_frequency(&self, speed: f64) -> f64
-- In the gait stand-in the period is not set: it is the stance law's value plus the constant swing. [[D001-the-stepping-law|D001]].
+- In the gait stand-in the period is not set: it is the stance law's value plus the constant swing. [body.rs:687](../../crates/drosophila-core/src/sim/body.rs#L687) `pub fn step_frequency(&self, speed: f64) -> f64`
+- [[D001-the-stepping-law|D001]].
 
 ## Claims
 

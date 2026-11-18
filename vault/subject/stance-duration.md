@@ -13,9 +13,9 @@ Not yet written.
 
 ## In the project
 
-- code:: crates/drosophila-core/src/sim/body.rs :: 0.9328 * speed.max(self.shape.stand_below).powf(-1.025)
-- code:: crates/drosophila-core/src/sim/body.rs :: let stance = 0.9328 * pace.powf(-1.025);
-- The gait stand-in's law for the time a foot is down, written in two places in the same file. [[D001-the-stepping-law|D001]]; `limitations.md`, G1, G4 and G7; [[Q021-body-constants|Q021]].
+- The gait stand-in's law for the time a foot is down: [body.rs:683](../../crates/drosophila-core/src/sim/body.rs#L683) `0.9328 * speed.max(self.shape.stand_below).powf(-1.025)`
+- The same law written a second time, where the legs are stepped: [body.rs:824](../../crates/drosophila-core/src/sim/body.rs#L824) `let stance = 0.9328 * pace.powf(-1.025);`
+- [[D001-the-stepping-law|D001]]; [[limitations#^G1|limitation G1]], [[limitations#^G4|limitation G4]], [[limitations#^G7|limitation G7]]; [[Q021-body-constants|Q021]].
 
 ## Claims
 

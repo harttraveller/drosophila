@@ -13,7 +13,7 @@ Not yet written.
 
 ## In the project
 
-- The literature harness drives the legs' movement sensors all alike, and this slows the model's walk: `limitations.md`, E8; `findings.md`, entry 19; [[Q002-leg-contact-and-flight|Q002]].
+- The literature harness drives the legs' movement sensors all alike, and this slows the model's walk: [[limitations#^E8|limitation E8]]; [[findings#19. The fly's own leg speed slows its walk|finding 19]]; [[Q002-leg-contact-and-flight|Q002]].
 
 ## Claims
 
