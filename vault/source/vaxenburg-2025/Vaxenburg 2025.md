@@ -43,4 +43,4 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 
 - `data/supplementary/41586_2025_9029_MOESM1_ESM.pdf` → `41586_2025_9029_MOESM1_ESM.md` beside it: 70,007 characters.
 - `data/supplementary/41586_2025_9029_MOESM2_ESM.pdf` → `41586_2025_9029_MOESM2_ESM.md` beside it: 0 characters.
-- `data/supplementary/41586_2025_9029_MOESM3_ESM.pdf` → `41586_2025_9029_MOESM3_ESM.md` beside it: 148,488 characters from 52 pages; 1 places to settle against the page.
+- `data/supplementary/41586_2025_9029_MOESM3_ESM.pdf` → `41586_2025_9029_MOESM3_ESM.md` beside it: 148,488 characters from 52 pages; 1 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 8 of 52, by a helper. The correspondence with the reviewers. One ratio: all right as they stood; nothing changed.

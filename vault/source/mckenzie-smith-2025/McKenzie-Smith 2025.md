@@ -47,7 +47,7 @@ Fetched: 2026-11-17
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
 - `data/pcbi.1012753.s001.pdf` → `pcbi.1012753.s001.md` beside it: 1,540 characters from 1 pages.
-- `data/pcbi.1012753.s002.pdf` → `pcbi.1012753.s002.md` beside it: 820 characters from 1 pages; 2 places to settle against the page.
+- `data/pcbi.1012753.s002.pdf` → `pcbi.1012753.s002.md` beside it: 820 characters from 1 pages; 2 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: the one page, by a helper. Two units: all right as they stood; nothing changed.
 - `data/pcbi.1012753.s003.pdf` → `pcbi.1012753.s003.md` beside it: 396 characters from 1 pages.
 - `data/pcbi.1012753.s004.pdf` → `pcbi.1012753.s004.md` beside it: 589 characters from 1 pages.
 - `data/pcbi.1012753.s005.pdf` → `pcbi.1012753.s005.md` beside it: 292 characters from 1 pages.

@@ -38,6 +38,6 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/42003_2023_4575_MOESM1_ESM.pdf` → `42003_2023_4575_MOESM1_ESM.md` beside it: 54,912 characters from 23 pages; 5 places to settle against the page.
+- `data/supplementary/42003_2023_4575_MOESM1_ESM.pdf` → `42003_2023_4575_MOESM1_ESM.md` beside it: 54,912 characters from 23 pages; 5 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 12, 14, 15 and 19 of 23, by a helper. The correspondence with the reviewers. Five places: all right as they stood; nothing changed.
 - `data/supplementary/42003_2023_4575_MOESM2_ESM.pdf` → `42003_2023_4575_MOESM2_ESM.md` beside it: 1,317 characters from 2 pages.
 - `data/supplementary/42003_2023_4575_MOESM3_ESM.pdf` → `42003_2023_4575_MOESM3_ESM.md` beside it: 1 characters from 8 pages; pages with almost no text: 1, 2, 3, 4, 5, 6, 7, 8.

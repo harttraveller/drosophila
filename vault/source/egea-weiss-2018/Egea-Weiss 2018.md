@@ -24,4 +24,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 23,099 characters from 11 pages; 30 places to settle against the page.
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 23,687 characters from 11 pages; 13 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1, 4, 5 and 7 to 11 of 11 (the others are figures), by a helper. 17 powers of ten written as printed (10⁻⁸ to 10⁻²); four formulas that are pictures in the PDF, and that the Markdown had only as pictures, written in beside them (pages 9 and 10: the detection accuracy and the three equations of the model neuron); four symbols the converter had dropped from the sentences of page 10. Table S1 right in every cell; 12 units and one ratio right as they stood.

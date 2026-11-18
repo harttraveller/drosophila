@@ -48,4 +48,4 @@ The index entry is for one table of this article, Supplementary Table 3. The art
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41586_2024_7854_MOESM1_ESM.pdf` → `41586_2024_7854_MOESM1_ESM.md` beside it: 12,874 characters from 4 pages; 4 places to settle against the page.
+- `data/supplementary/41586_2024_7854_MOESM1_ESM.pdf` → `41586_2024_7854_MOESM1_ESM.md` beside it: 12,874 characters from 4 pages; 4 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 3 of 4, by a helper. The journal's reporting form. Four dilutions: all right as they stood; nothing changed.

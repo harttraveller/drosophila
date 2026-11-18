@@ -40,5 +40,5 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 
 - `data/supplementary/41467_2026_69333_MOESM1_ESM.pdf` → `41467_2026_69333_MOESM1_ESM.md` beside it: 17,653 characters from 6 pages.
 - `data/supplementary/41467_2026_69333_MOESM2_ESM.pdf` → `41467_2026_69333_MOESM2_ESM.md` beside it: 953 characters from 1 pages.
-- `data/supplementary/41467_2026_69333_MOESM7_ESM.pdf` → `41467_2026_69333_MOESM7_ESM.md` beside it: 15,094 characters from 3 pages; 2 places to settle against the page.
-- `data/supplementary/41467_2026_69333_MOESM8_ESM.pdf` → `41467_2026_69333_MOESM8_ESM.md` beside it: 16,431 characters from 6 pages; 3 places to settle against the page.
+- `data/supplementary/41467_2026_69333_MOESM7_ESM.pdf` → `41467_2026_69333_MOESM7_ESM.md` beside it: 15,094 characters from 3 pages; 2 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 2 of 3, by a helper. The journal's reporting form. Two colons, in a time: all right as they stood; nothing changed.
+- `data/supplementary/41467_2026_69333_MOESM8_ESM.pdf` → `41467_2026_69333_MOESM8_ESM.md` beside it: 16,431 characters from 6 pages; 3 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1 and 5 of 6, by a helper. The correspondence with the reviewers. Three units: all right as they stood; nothing changed.

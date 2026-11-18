@@ -26,4 +26,4 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/pmc/NIHMS420147-supplement.pdf` → `NIHMS420147-supplement.md` beside it: 33,942 characters from 11 pages; 14 places to settle against the page.
+- `data/pmc/NIHMS420147-supplement.pdf` → `NIHMS420147-supplement.md` beside it: 33,939 characters from 11 pages; 11 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 2 to 5, 9 and 10 of 11, by a helper. Three powers of ten written as printed (10⁻², 10⁻³). Four dilutions and seven units right as they stood.

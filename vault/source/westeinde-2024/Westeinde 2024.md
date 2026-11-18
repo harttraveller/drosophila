@@ -31,4 +31,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41586_2024_7039_MOESM1_ESM.pdf` → `41586_2024_7039_MOESM1_ESM.md` beside it: 13,924 characters from 4 pages; 11 places to settle against the page.
+- `data/supplementary/41586_2024_7039_MOESM1_ESM.pdf` → `41586_2024_7039_MOESM1_ESM.md` beside it: 13,924 characters from 4 pages; 11 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 3 and 4 of 4, by a helper. The journal's reporting form. Eleven dilutions: all right as they stood; nothing changed.

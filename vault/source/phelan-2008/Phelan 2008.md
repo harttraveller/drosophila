@@ -25,4 +25,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 31,416 characters from 10 pages; 9 places to settle against the page.
+- `data/supplementary/mmc1.pdf` → `mmc1.md` beside it: 31,416 characters from 10 pages; 9 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1, 2 and 5 to 8 of 10, by a helper. Nine dilutions and Tables S1 to S3, cell by cell: all right as they stood; nothing changed.

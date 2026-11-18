@@ -33,7 +33,7 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41467_2026_72152_MOESM19_ESM.pdf` → `41467_2026_72152_MOESM19_ESM.md` beside it: 10,470 characters from 4 pages; 1 places to settle against the page.
-- `data/supplementary/41467_2026_72152_MOESM1_ESM.pdf` → `41467_2026_72152_MOESM1_ESM.md` beside it: 26,326 characters from 19 pages; 1 places to settle against the page.
-- `data/supplementary/41467_2026_72152_MOESM20_ESM.pdf` → `41467_2026_72152_MOESM20_ESM.md` beside it: 145,312 characters from 45 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2026_72152_MOESM19_ESM.pdf` → `41467_2026_72152_MOESM19_ESM.md` beside it: 10,515 characters from 4 pages; 1 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1 and 3 of 4, by a helper. The journal's reporting form. One sentence the Markdown lacked put in ('Blinding was not implemented in this study.'); one dilution right as it stood.
+- `data/supplementary/41467_2026_72152_MOESM1_ESM.pdf` → `41467_2026_72152_MOESM1_ESM.md` beside it: 26,325 characters from 19 pages. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 6 of 19, by a helper. '1.6 × 10-4' written as 1.6 × 10⁻⁴.
+- `data/supplementary/41467_2026_72152_MOESM20_ESM.pdf` → `41467_2026_72152_MOESM20_ESM.md` beside it: 145,312 characters from 45 pages; 1 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 8, 27 and 45 of 45, by a helper. The correspondence with the reviewers. One colon, in a reference: all right as they stood; nothing changed.
 - `data/supplementary/41467_2026_72152_MOESM2_ESM.pdf` → `41467_2026_72152_MOESM2_ESM.md` beside it: 9,815 characters from 5 pages.

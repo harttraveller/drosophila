@@ -29,6 +29,6 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/41467_2018_5875_MOESM1_ESM.pdf` → `41467_2018_5875_MOESM1_ESM.md` beside it: 5,902 characters from 7 pages; 4 places to settle against the page.
-- `data/supplementary/41467_2018_5875_MOESM2_ESM.pdf` → `41467_2018_5875_MOESM2_ESM.md` beside it: 57,013 characters from 20 pages; 1 places to settle against the page.
+- `data/supplementary/41467_2018_5875_MOESM1_ESM.pdf` → `41467_2018_5875_MOESM1_ESM.md` beside it: 5,898 characters from 7 pages; 4 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 2, 3 and 5 of 7, by a helper. Two powers written as printed (pix s⁻¹, mm s⁻¹); three other places right as they stood.
+- `data/supplementary/41467_2018_5875_MOESM2_ESM.pdf` → `41467_2018_5875_MOESM2_ESM.md` beside it: 57,019 characters from 20 pages; 1 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 19 of 20, by a helper. The correspondence with the reviewers. One formula of the running text written as maths ($f(x) = a e^{(bx - c)} + d$); one unit right as it stood.
 - `data/supplementary/41467_2018_5875_MOESM3_ESM.pdf` → `41467_2018_5875_MOESM3_ESM.md` beside it: 1,037 characters from 1 pages.

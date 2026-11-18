@@ -26,4 +26,4 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/pmc/NIHMS131153-supplement-1.pdf` → `NIHMS131153-supplement-1.md` beside it: 11,154 characters from 7 pages; 5 places to settle against the page.
+- `data/pmc/NIHMS131153-supplement-1.pdf` → `NIHMS131153-supplement-1.md` beside it: 11,154 characters from 7 pages; 5 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 5 and 6 of 7, by a helper. Two dilutions, one range and two units: all right as they stood; nothing changed.

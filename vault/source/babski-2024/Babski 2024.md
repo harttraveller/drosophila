@@ -32,6 +32,6 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 - `data/supplementary/mmc2.pdf` → `mmc2.md` beside it: 786 characters from 1 pages.
 - `data/supplementary/mmc3.pdf` → `mmc3.md` beside it: 679 characters from 1 pages.
 - `data/supplementary/mmc4.pdf` → `mmc4.md` beside it: 520 characters from 1 pages.
-- `data/supplementary/mmc5.pdf` → `mmc5.md` beside it: 412 characters from 1 pages; 2 places to settle against the page.
-- `data/supplementary/mmc6.pdf` → `mmc6.md` beside it: 544 characters from 1 pages; 3 places to settle against the page.
+- `data/supplementary/mmc5.pdf` → `mmc5.md` beside it: 412 characters from 1 pages; 2 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: the one page, by a helper. Two equals signs in a legend: all right as they stood; nothing changed.
+- `data/supplementary/mmc6.pdf` → `mmc6.md` beside it: 544 characters from 1 pages; 3 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: the one page, by a helper. Three equals signs in a legend: all right as they stood; nothing changed.
 - `data/supplementary/mmc7.pdf` → `mmc7.md` beside it: 460 characters from 1 pages.

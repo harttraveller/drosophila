@@ -43,5 +43,5 @@ Fetched: 2026-11-17
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
 - `data/supplementary/41586_2026_11195_MOESM1_ESM.pdf` → `41586_2026_11195_MOESM1_ESM.md` beside it: 29,483 characters.
-- `data/supplementary/41586_2026_11195_MOESM2_ESM.pdf` → `41586_2026_11195_MOESM2_ESM.md` beside it: 9,201 characters from 3 pages; 4 places to settle against the page.
-- `data/supplementary/41586_2026_11195_MOESM3_ESM.pdf` → `41586_2026_11195_MOESM3_ESM.md` beside it: 168,871 characters from 61 pages; 3 places to settle against the page.
+- `data/supplementary/41586_2026_11195_MOESM2_ESM.pdf` → `41586_2026_11195_MOESM2_ESM.md` beside it: 9,201 characters from 3 pages; 4 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 2 of 3, by a helper. The journal's reporting form. Four colons, in two times: all right as they stood; nothing changed.
+- `data/supplementary/41586_2026_11195_MOESM3_ESM.pdf` → `41586_2026_11195_MOESM3_ESM.md` beside it: 168,871 characters from 61 pages; 3 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 21, 22, 34 and 56 of 61, by a helper. The correspondence with the reviewers. One ratio, two equals signs in a command, and two tables: all right as they stood; nothing changed.

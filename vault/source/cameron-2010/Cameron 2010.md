@@ -27,7 +27,7 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/pmc/NIHMS188477-supplement-1.pdf` → `NIHMS188477-supplement-1.md` beside it: 11,971 characters from 7 pages; 4 places to settle against the page.
+- `data/pmc/NIHMS188477-supplement-1.pdf` → `NIHMS188477-supplement-1.md` beside it: 11,971 characters from 7 pages; 4 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 3, 5, 6 and 7 of 7, by a helper. Four rows of Table S1 whose two cells the converter had run together are split; the 32 rows of the table are right. Three dilutions and one range were right as they stood.
 - `data/pmc/NIHMS188477-supplement-2.doc` → `NIHMS188477-supplement-2.md` beside it: 212 characters.
 - `data/pmc/NIHMS188477-supplement-4.pdf` → `NIHMS188477-supplement-4.md` beside it: 126 characters from 1 pages; pages with almost no text: 1.
 - `data/pmc/NIHMS188477-supplement-5.pdf` → `NIHMS188477-supplement-5.md` beside it: 254 characters from 1 pages; pages with almost no text: 1.

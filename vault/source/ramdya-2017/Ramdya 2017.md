@@ -30,4 +30,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/ncomms14494-s1.pdf` → `ncomms14494-s1.md` beside it: 11,444 characters from 17 pages; pages with almost no text: 17; 8 places to settle against the page.
+- `data/supplementary/ncomms14494-s1.pdf` → `ncomms14494-s1.md` beside it: 11,444 characters from 17 pages; pages with almost no text: 17; 8 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1, 9, 10 and 12 to 17 of 17, by a helper. Three powers written as printed (1.236 x 10⁻⁵, 100 rad s⁻¹, 2.1 x 10⁻⁸ Nm). Tables 1 to 5 right in every cell; eight units right as they stood.

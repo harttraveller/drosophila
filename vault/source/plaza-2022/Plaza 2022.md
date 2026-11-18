@@ -39,4 +39,4 @@ Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/Data_Sheet_1.PDF` → `Data_Sheet_1.md` beside it: 9,124 characters from 7 pages; 1 places to settle against the page.
+- `data/supplementary/Data_Sheet_1.PDF` → `Data_Sheet_1.md` beside it: 9,124 characters from 7 pages; 1 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: page 4 of 7, by a helper. One ratio: all right as they stood; nothing changed.

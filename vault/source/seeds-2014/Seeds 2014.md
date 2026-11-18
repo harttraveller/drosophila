@@ -31,4 +31,4 @@ Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked a
 
 By `uv run intake --supplementary`. **Not compared with the pages** unless its line says so: a PDF's text can give signs, tables and formulas wrongly, and a page that is a picture has no text. Each has its report beside it (`.report.txt`).
 
-- `data/supplementary/elife02951s001.pdf` → `elife02951s001.md` beside it: 24,615 characters from 18 pages; 7 places to settle against the page.
+- `data/supplementary/elife02951s001.pdf` → `elife02951s001.md` beside it: 24,615 characters from 18 pages; 7 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 1, 3, 8, 11, 12, 15 and 18 of 18, by a helper. Engineering drawings. Seven scales (2:1, 5:1): all right as they stood; nothing changed.

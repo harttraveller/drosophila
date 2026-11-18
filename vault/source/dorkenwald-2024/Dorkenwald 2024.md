@@ -41,4 +41,4 @@ By `uv run intake --supplementary`. **Not compared with the pages** unless its l
 - `data/supplementary/41586_2024_7558_MOESM2_ESM.pdf` → `41586_2024_7558_MOESM2_ESM.md` beside it: 128 characters from 3 pages; pages with almost no text: 1, 2, 3.
 - `data/supplementary/41586_2024_7558_MOESM3_ESM.pdf` → `41586_2024_7558_MOESM3_ESM.md` beside it: 8,856 characters from 3 pages.
 - `data/supplementary/41586_2024_7558_MOESM4_ESM.pdf` → `41586_2024_7558_MOESM4_ESM.md` beside it: 563 characters from 1 pages.
-- `data/supplementary/41586_2024_7558_MOESM5_ESM.pdf` → `41586_2024_7558_MOESM5_ESM.md` beside it: 98,256 characters from 35 pages; 3 places to settle against the page.
+- `data/supplementary/41586_2024_7558_MOESM5_ESM.pdf` → `41586_2024_7558_MOESM5_ESM.md` beside it: 98,251 characters from 35 pages; 3 places to settle against the page. Compared with the pages: 2026-11-18. The places the checker listed, and no other page: pages 8 and 25 of 35, by a helper. The correspondence with the reviewers. Three cubes written as printed (0.0018 mm³, 1,800,000 µm³, m³); a reviewer's 'mm3' is printed flat and stays.
