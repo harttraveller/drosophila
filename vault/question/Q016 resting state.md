@@ -7,9 +7,6 @@ kind: both
 raised-by: user
 needs: plan phase 5 for the recording; the literature part can start now
 ---
-
-# Q016: What is a realistic resting state for the model?
-
 The model is silent with no input. A fly's brain is not, and a fly is never without input. What should the brain of a standing fly be doing?
 
 ## Why it matters

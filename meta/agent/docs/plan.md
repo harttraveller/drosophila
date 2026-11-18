@@ -586,7 +586,7 @@ Stage 5, built 2026-11-14: the photoreceptor path. The eye now reaches the brain
 
 Body:
 
-- **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a cycle law (stance time falls with speed by the fit of DeAngelis 2019; a swing of 30 ms, which is in no article read so far: `vault/decision/D001-the-stepping-law.md`), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.
+- **On the ground**: a kinematic walker at a 1 ms step. Forward and turn commands set speed and yaw rate through short lags. Leg phases follow a cycle law (stance time falls with speed by the fit of DeAngelis 2019; a swing of 30 ms, which is in no article read so far: `vault/decision/D001 the stepping law of the gait stand-in.md`), which gives about 12.6 steps per second at 17.5 mm/s. Tripod coordination. Stance feet stay fixed on the ground.
 - **In the air**: a rigid body of about 1 mg with stroke-averaged wing force (hover at amplitude 1, capped near 2.2 body weights), yaw torque from the left-right amplitude difference, linear drag, and an engineered roll and pitch stabiliser. Take-off as an impulse; landing on contact.
 - **Other actions**: proboscis extension and ingestion, grooming as scripted programs with a strength, wing extension. The body carries out every behaviour-level actuator channel in the table below, so that whatever the brain or a user commands can be seen.
 - **The urge to walk** (`walk_drive`) is not the body's to set (rule 18). A scenario sets it, as a condition of the experiment.

@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: agent
 ---
-
-# Q004: Are the cells typed "high salt" really high-salt cells, and why do they drive feeding?
-
 The taste cells typed LB3d, labelled high salt, are the strongest single input to the feeding motor neuron in the model, stronger than the sweet cells. In the fly high salt is avoided. Is the label wrong, the model, or both?
 
 ## Why it matters

@@ -7,9 +7,6 @@ kind: literature
 raised-by: agent
 needs: the flybody article read in full; the literature review planned after phase 8's first half
 ---
-
-# Q029: Which animal is the body, and how far is it from the male the connectome is of?
-
 The connectome is an adult male (MaleCNS). Both bodies take their mass from the flybody model, and the jointed body takes its legs from it segment by segment. It is not known to this project what animal that model was made from, and so not known how wrong its sizes and masses are for the male whose motor neurons are to drive it.
 
 ## Why it matters

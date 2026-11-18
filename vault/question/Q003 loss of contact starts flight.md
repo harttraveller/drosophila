@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q003: Does losing contact with the ground start flight in the fly?
-
 Several pages say that a fly with nothing under its legs starts to fly. Is that established for Drosophila, and by what?
 
 ## Why it matters

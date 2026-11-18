@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q017: Why does water on the proboscis do nothing?
-
 Water changes no action in the model, walking or standing. The published model reports a response to water-sensing neurons.
 
 ## Why it matters

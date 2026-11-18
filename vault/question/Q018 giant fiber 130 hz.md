@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q018: Is 130 Hz the published Giant Fiber rate for the LC4 experiment on FlyWire?
-
 The kernel gives 133 Hz in the Giant Fiber with the 104 LC4 neurons driven at 200 Hz on FlyWire v783. The comparison figure, about 130 Hz, comes from a reference project's description and not from the authors.
 
 ## Why it matters

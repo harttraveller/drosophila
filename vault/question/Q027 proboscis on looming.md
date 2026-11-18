@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q027: Why does the model's fly put its proboscis out when a ball looms?
-
 In the escape scenario the proboscis comes a fifth of the way out for about 0.4 s, starting 80 ms after the ball appears. Nothing is tasted. Whether a fly does this is not known to this project.
 
 ## Why it matters

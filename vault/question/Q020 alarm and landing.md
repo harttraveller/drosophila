@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: user
 ---
-
-# Q020: Is there a fading alarm that ends a flight?
-
 The user's hypothesis: after a threat a population keeps a slowly fading record of it; when it has faded the fly goes to land, and the flight motor circuit stops once landing is confirmed. What supports it in the fly, and can the model hold such a state?
 
 ## Why it matters

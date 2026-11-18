@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q011: Are the two walking pathways coupled in the model, and what is dMS9 doing?
-
 Under the same current DNg100 fires at its own rate and DNg97 at about half of it; on a rewired graph both fire fully. The song neuron dMS9 fires whenever the walking neurons do.
 
 ## Why it matters

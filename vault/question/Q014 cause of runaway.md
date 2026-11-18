@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: agent
 ---
-
-# Q014: What makes MaleCNS run away under the published model?
-
 On MaleCNS the published model goes from silence to a million spikes per second on any input and stays there. Which causes account for it, and in what shares?
 
 ## Why it matters

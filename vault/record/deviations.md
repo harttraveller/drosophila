@@ -1,5 +1,3 @@
-# Departures from the published model
-
 Every place where this project does something the model of Shiu et al. (2024) does not. Articles are cited as (Author Year) and listed in full in `references.md`. Each entry says what was added, why, whether it is on by default, and what it is expected to do to how closely the simulated fly matches a real one. "Expected" is a hypothesis unless a measurement is cited.
 
 With every entry here left unused, the kernel is the published model: it matches Brian2 spike for spike and its state is bit for bit the plain model's (`fidelity.md`, section 2). Add an entry when a departure is added.

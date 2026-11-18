@@ -38,7 +38,7 @@ A statement about the fly, or about what the model does, that someone could act 
 
 A pilot from 2026-11-17 (`vault/README.md` has the layout and the rules for writing a claim). It adds a step between fetching a source and using it:
 
-1. Read the whole source, with no feature in mind, and write everything it shows as claims in its note (`vault/source/<key>/<key>.md`), each with a quote from the transcription.
+1. Read the whole source, with no feature in mind, and write everything it shows as claims in its note (`vault/source/<key>/<Author Year>.md`), each with a quote from the transcription.
 2. File each claim under the subjects it is about; make a subject's note only when none already means the same.
 3. `uv run vault build`, then `uv run vault check`: every quote must be found in the transcription.
 4. For each decision whose subjects the source touches, `uv run vault rows <decision>`: the new claims appear there as `open`, to be weighed.

@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: agent
 ---
-
-# Q024: What should the harness read to know that the wings are beating?
-
 No harness entry reads wing power. The body therefore has nothing to fly on: by default a jump is a hop. Until 2026-11-14 the body supplied a hover by itself and ended every flight after two seconds. Both were engineered behaviour and are now off (`deviations.md`, section 7).
 
 ## Why it matters

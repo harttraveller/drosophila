@@ -7,9 +7,6 @@ kind: both
 raised-by: user
 needs: the literature review; the experiments run at more than one tick (begun 2026-11-15)
 ---
-
-# Q030: What should stand where the tick stands: how long does a fly take from a change at a sense to a change at a muscle, path by path?
-
 Brain and body exchange values once a tick. Every experiment so far has a tick of 20 ms. The user asked (2026-11-15) whether there is a reason for that number, and said that if it changes results it should be recorded and made to match whatever it stands for in the fly.
 
 ## Why it matters

@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: user
 ---
-
-# Q023: Which photoreceptors belong to which ommatidium, and where does each ommatidium look?
-
 The user asked on 2026-11-14 that the eye have two paths to the brain: measured features into the cells that carry them, and light into individual photoreceptors. The second needs to know, for every photoreceptor, which facet of the eye it sits behind, and which way that facet points.
 
 ## Why it matters

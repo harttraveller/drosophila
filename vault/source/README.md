@@ -5,7 +5,7 @@ One folder for each source of the literature: an article, a dataset or a body of
 ## Structure
 
 - Each folder is named for its source, author and year (`zhao-2025`). The name is the source's key everywhere in the vault.
-- Each folder has one tracked file, the source's note, named for the key (`zhao-2025/zhao-2025.md`). It says where each thing came from (the date fetched, the paper's DOI link, each repository's link and commit, each dataset's link and directory, what was left out and why) and what was checked. Once the source has been read, the note also holds its claims (`../README.md`).
+- Each folder has one tracked file, the source's note, named as the source is cited (`zhao-2025/Zhao 2025.md`); the folder's name is the plain key. It says where each thing came from (the date fetched, the paper's DOI link, each repository's link and commit, each dataset's link and directory, what was left out and why) and what was checked. Once the source has been read, the note also holds its claims (`../README.md`).
 - Each folder has up to three subfolders, none of them committed:
     - `paper`: the original paper and its Markdown transcription.
     - `data`: datasets that belong to the paper.

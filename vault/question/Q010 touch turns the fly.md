@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q010: Does touch on a leg turn the fly towards it?
-
 Touch on the left front leg stops the walk and gives a left turn of 0.95. Is that the wiring, and is it what a fly does?
 
 ## Why it matters

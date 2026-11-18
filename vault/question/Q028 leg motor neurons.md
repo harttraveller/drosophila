@@ -7,9 +7,6 @@ kind: both
 raised-by: agent
 needs: the jointed body (built 2026-11-15); the literature review planned after it
 ---
-
-# Q028: Which leg motor neuron moves which joint which way, how hard, and at what tick can the brain hold a leg?
-
 The jointed body has twelve muscle groups to a leg, a pair to each of six driven hinges (six groups and three joints until 2026-11-15). MaleCNS has 381 leg motor neurons in 38 types. Connecting the one to the other needs to know, for each type, the muscle, the joint it moves, the direction and the strength; and the body's stand-in for a muscle has two numbers that were set by hand.
 
 ## Why it matters

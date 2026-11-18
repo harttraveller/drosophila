@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q001: Which MaleCNS neuron is Foxglove?
-
 Sapkal et al. (2024) name a GABAergic neuron, Foxglove, that stops forward walking during feeding. Which neuron of MaleCNS is it?
 
 ## Why it matters

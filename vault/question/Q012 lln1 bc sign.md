@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q012: Is `lLN1_bc` excitatory or inhibitory in the fly?
-
 The `settled` preset makes the antennal lobe cell type `lLN1_bc`, predicted cholinergic, inhibitory, because that stops the activity that lasts after a smell. Is the override right?
 
 ## Why it matters

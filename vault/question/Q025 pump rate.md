@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: agent
 ---
-
-# Q025: Why does the fly pump at a twentieth of the full rate when it drinks?
-
 With sugar at its proboscis the simulated fly puts the proboscis out fully and takes in about 5% of what the body's pump could.
 
 ## Why it matters

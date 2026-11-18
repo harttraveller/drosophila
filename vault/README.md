@@ -12,15 +12,31 @@ At the time something is built, only what a search finds gets read, and a search
 
 | Folder | One note is | Named |
 |---|---|---|
-| `source/` | A source (an article, a dataset, code): what was fetched and checked, and, once it has been read, its claims | `source/mendes-2013/mendes-2013.md` |
-| `subject/` | Something claims are about that is not a cell: a quantity, a region, a part of the body, a behaviour | `subject/stance-duration.md` |
+| `source/` | A source (an article, a dataset, code): what was fetched and checked, and, once it has been read, its claims | `source/mendes-2013/Mendes 2013.md` |
+| `subject/` | Something claims are about that is not a cell: a quantity, a region, a part of the body, a behaviour | `subject/stance duration.md` |
 | `cell-type/` | A cell type of the connectome, named exactly as the connectome names it (`LgLG3` is 162 neurons, not one). Other names for it (a paper's nickname, its counterpart in the other dataset) are aliases. No notes yet | `cell-type/LgLG3.md` |
-| `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links. No notes yet | `population/leg-sugar-cells.md` |
-| `question/` | An open research question (the rules are in its `README.md`) | `question/Q021-body-constants.md` |
-| `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001-….md` |
+| `population/` | A group of cell types that a source or the project defines by what the cells do (the leg's sugar cells), with its member types as links. No notes yet | `population/leg sugar cells.md` |
+| `question/` | An open research question (the rules are in its `README.md`) | `question/Q021 body constants.md` |
+| `decision/` | A choice the project made or inherited, with every claim that bears on it | `decision/D001 the stepping law of the gait stand-in.md` |
 | `record/` | The project's own record of its model: `findings` (what the model was seen to do), `fidelity` (measurements), `deviations` (departures from the published model), `limitations` (every place the simulated fly is known not to be the fly) | `record/limitations.md` |
 
-Every note has a name that no other note has, so `[[mendes-2013]]` and `[[stance-duration]]` each mean one thing. `README.md` and `index.md` are a folder's own pages and are not linked to by name. Nothing under a source's `paper/`, `data/` or `repo/` is a note.
+Every note has a name that no other note has, so `[[Mendes 2013]]` and `[[stance duration]]` each mean one thing. `README.md` and `index.md` are a folder's own pages and are not linked to by name. Nothing under a source's `paper/`, `data/` or `repo/` is a note.
+
+## Names, titles and front matter
+
+- **A note's file name is its title**, written as it would be written in a sentence, with spaces: `stance duration`, `Mendes 2013`, `Q021 body constants`. A link to it then reads as prose. Folders keep lower case with dashes.
+- **A note has no heading of the first level.** Obsidian shows the file's name as the title; the note starts with its text, and its sections are `##` and below.
+- A subject is in lower case unless it is a proper name. A source is named as it is cited, author and year, with the author's own spelling (`Stürner 2025`); its folder keeps the plain key (`sturner-2025`). A question and a decision begin with their number (`Q021`, `D001`). A cell type is named exactly as the connectome names it.
+- **A note named in front matter is written as a link in quotes**, one to a line. Obsidian does not link a bare name there:
+
+```yaml
+subjects:
+  - "[[stance duration]]"
+  - "[[swing duration]]"
+```
+
+- **An alias is not a link target.** `[[stance time]]` leads nowhere in Obsidian even when `stance time` is an alias of a note; write `[[stance duration|stance time]]`. The check says so.
+- To rename a note, use `obsidian rename` (below), which rewrites every link to it, then `uv run vault build` and `uv run vault check`.
 
 ## A file that is named is linked
 
@@ -28,9 +44,9 @@ Whatever a note refers to, it links to, and the check follows every link.
 
 | To | Written | Checked |
 |---|---|---|
-| A note | `[[stance-duration]]` | The note exists |
+| A note | `[[stance duration]]` | The note exists |
 | A section of a note | `[[deviations#7. The reduced body: stand-ins and supplied behaviours\|deviations, section 7]]` | A heading with exactly that text exists |
-| A marked place in a note: a claim, a limitation | `[[mendes-2013#^c05]]`, `[[limitations#^G7\|limitation G7]]` | A line of the note ends in `^c05`, `^G7` |
+| A marked place in a note: a claim, a limitation | `[[Mendes 2013#^c05]]`, `[[limitations#^G7\|limitation G7]]` | A line of the note ends in `^c05`, `^G7` |
 | Any other file of the repository | `[plan.md](../../meta/agent/docs/plan.md)`, by its path from the note | The file exists |
 | A place in a file of code | The same, followed by the text to find there in backticks | The text is in the file |
 
@@ -53,11 +69,11 @@ A claim is one thing one source says about the fly, or about a model of the fly,
     - kind:: measurement
     - where:: Table 2, "Stance duration (Figure 7F)", wild type; Statistical analyses
     - quote:: "WT slope | 47.2 | 3.3 | 0.0 | −70.9 | 9.9 | 0.0 | −1.3 × 10−4"
-    - about:: [[stance-duration]], [[walking-speed]]
+    - about:: [[stance duration]], [[walking speed]]
     - note:: The table prints no unit. Seconds, by the axis of Figure 2B, looked at on the page.
 ```
 
-It is referred to as `[[mendes-2013#^c05]]`.
+It is referred to as `[[Mendes 2013#^c05]]`.
 
 | Field | | What it holds |
 |---|---|---|
@@ -99,8 +115,6 @@ text: paper/PMC3545443.md  # the transcription the quotes are from
 conditions: …            # one line: animal, sex, temperature, preparation, how it was measured. Printed above this source's claims on every subject's page
 read: 2026-11-17, the whole text; Figure 2 and Table 2 looked at on the page
 ---
-# Mendes 2013
-
 Two or three lines: what was done, in what animal, by what means.
 
 ## Conditions
@@ -113,7 +127,7 @@ A source that has been fetched and not yet read has no front matter and only the
 
 ## A subject
 
-One note for each thing claims are about. It is named in lower case with dashes (`stance-duration`). Before making one, look for one that already means the same, and add an alias to it instead. A cell type and a population are laid out the same way, in their own folders; there is no note for a single neuron, because sources and code speak of types (a cell that is alone of its kind is a type with one cell a side). The facts a dataset gives for a type (how many cells, class, predicted transmitter, nerve) are to be written into its note by the build, not typed.
+One note for each thing claims are about, named as above (`stance duration`). Before making one, look for one that already means the same, and add an alias to it instead. A cell type and a population are laid out the same way, in their own folders; there is no note for a single neuron, because sources and code speak of types (a cell that is alone of its kind is a type with one cell a side). The facts a dataset gives for a type (how many cells, class, predicted transmitter, nerve) are to be written into its note by the build, not typed.
 
 ```markdown
 ---
@@ -121,8 +135,6 @@ kind: subject
 type: quantity          # quantity, region, body-part, behaviour, model (a published model of the fly)
 aliases: [stance time]
 ---
-# Stance duration
-
 What it is, in a line, with the definitions that sources differ on.
 
 ## What the sources say      (written by hand, dated: where they agree, where they differ and by what)
@@ -137,27 +149,27 @@ What it is, in a line, with the definitions that sources differ on.
 kind: decision
 id: D001
 status: standing        # standing (in the code), proposed, replaced
-subjects: [stance-duration, swing-duration]
+subjects:
+  - "[[stance duration]]"
+  - "[[swing duration]]"
 ---
-# D001: …
-
 What is done, and where.
 
 ## Claims
 
 | Claim | | Why |
 |---|---|---|
-| [[deangelis-2019#^c04]] | used | … |
-| [[mendes-2013#^c05]] | set aside | … |
+| [[DeAngelis 2019#^c04]] | used | … |
+| [[Mendes 2013#^c05]] | set aside | … |
 ```
 
-Every claim on each of the decision's subjects is in the table, marked `used`, `set aside` or `open` (not yet weighed). The check fails when one is missing, which is the point: a claim can be set aside, with a reason, but it cannot be overlooked. `uv run vault rows D001-…` adds the missing ones as `open`, so that a newly read source shows up in every decision it bears on.
+Every claim on each of the decision's subjects is in the table, marked `used`, `set aside` or `open` (not yet weighed). The check fails when one is missing, which is the point: a claim can be set aside, with a reason, but it cannot be overlooked. `uv run vault rows D001` adds the missing ones as `open`, so that a newly read source shows up in every decision it bears on.
 
 ## The check
 
 - `uv run vault check`: every link leads where it says (a note, a heading, a marked place, a file, a text in a file); every claim has its fields; every quote is in its source's text (where the text is on this machine: transcriptions are not committed); every decision accounts for every claim on its subjects. It then reports which subjects rest on one source, which sources have claims no decision has weighed, and how many places still name a file without linking it (the tickets and records written before the vault).
 - `uv run vault build`: writes the `## Claims` section of every subject, and the line number of every link into code.
-- `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there.
+- `uv run vault rows <decision>`: adds to a decision's table, as `open`, each claim on its subjects that is not there. The decision is given by its number (`D001`).
 
 ## In Obsidian
 
@@ -166,3 +178,15 @@ Open the folder `vault/` as the vault. The repository's root was tried on 2026-1
 - Links between notes, to headings and to marked places open in Obsidian. **A link by path to code, or to a document outside `vault/`, does not**: Obsidian cannot follow a path that leaves its vault. Those open in an editor and on a code host, where the line (`#L353`) is followed too.
 - In Settings, Files and links, add `source/*/data/` and `source/*/repo/` to "Excluded files": they hold other people's files, some of them Markdown, and none is a note. If Obsidian is still slow, those two folders are what to move out of the vault.
 - `key:: value` lines are plain text to Obsidian and fields to the Dataview plugin.
+
+### The `obsidian` command
+
+Where the user has installed it (`obsidian --help`), Obsidian answers questions about the vault from the command line, with the app running. It reads Obsidian's own index, so it is a second opinion on the check, and it does some things the check does not:
+
+- `obsidian backlinks file="stance duration" counts`: every note that links to a note.
+- `obsidian links file="Mendes 2013"`: every link out of a note.
+- `obsidian unresolved verbose`: links Obsidian cannot follow. Links by path to code are among them, as expected.
+- `obsidian rename file="…" name="…"` and `obsidian move`: rename or move a note and rewrite the links to it.
+- `obsidian property:read`, `property:set`, `search`, `orphans`, `aliases`.
+
+Its counts take in the fetched files under `source/*/data/` and `source/*/repo/` (on 2026-11-17, 154 of 158 unresolved links and nearly all of 86,762 orphans were theirs), so a list from it is read with those folders left out.

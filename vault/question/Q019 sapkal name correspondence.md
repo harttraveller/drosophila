@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q019: Do the MaleCNS types match the neurons named in Sapkal et al. 2024?
-
 The walking drive and several comparisons rest on BDN2 being DNg100, oDN1 being DNg97, Bluebell being DNg60 and the Brake neurons being AN19A018. The first three come from MaleCNS's `synonyms` column and the fourth is inferred. Does the article's own identifier table agree?
 
 ## Why it matters

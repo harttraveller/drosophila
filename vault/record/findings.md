@@ -1,5 +1,3 @@
-# Findings
-
 Things noticed about how the model behaves that are interesting or may be useful, with what each might mean and how to test it. This is the notebook; `fidelity.md` holds the measurements and their tables. Newest at the bottom. Add to it whenever a run shows something worth a second look, whether or not it was the point of the run.
 
 Each entry says what was **seen** and what it **might mean**. What is still to be found out is not written here: each entry names its **open question**, a ticket in `vault/question/` that holds the hypotheses, what was tried and the next step. Articles are cited as (Author Year) and listed in full, with what was checked, in `references.md`. "From memory" marks a statement about the fly that has not been checked at a source. Unless stated, results are for the `settled` preset on MaleCNS.

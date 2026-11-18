@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q021: Are the reduced body's physical constants right at their sources?
-
 The reduced body's numbers (mass, walking speed, the stepping law, turning rates, jump speed, flight speed) are the ones the reference projects quote, with the citations they give. None was read at its source.
 
 ## Why it matters
@@ -34,7 +31,7 @@ The plan's physical checks compare the body with "the real range". If a quoted n
 - Nothing yet.
 - 2026-11-16: sources listed for the review (`meta/research/review/index.md`). Leads from their abstracts as a search agent read them, none yet read by the project (`docs/literature-sources/5-legs-and-body.md`, "Notes for the reviewer"): the abstract of Strauss and Heisenberg 1990 says step length increases with step frequency and swing duration increases with step period up to about 110 ms. Both are against what the gait stand-in assumes (`limitations.md`, G7).
 - 2026-11-17: Strauss and Heisenberg 1990 could not be had (behind the publisher's paywall, no open copy; the user). The abstract, as the search returned it, stays the only part seen, and it is not to be cited for more. Fetched in its place for the same measurements, and not yet read: Mendes 2013 and DeAngelis 2019 (`meta/research/review/mendes-2013/`, `deangelis-2019/`).
-- 2026-11-17: Mendes 2013 and DeAngelis 2019 read in full and written into the vault claim by claim ([[mendes-2013]], 36 claims; [[deangelis-2019]], 94). The stepping numbers are set against them in [[D001 the stepping law of the gait stand-in|D001]]. **The stance law is at its source**: DeAngelis 2019 gives 932.8 ms and -1.025 (R² = 0.59), for females at 34 °C, with stance decided by a leg's speed and not by contact. **The 30 ms swing is not in Mendes 2013**, whose own fit is 36 ms less 0.13 ms for each mm/s. The top walking speed of 30 mm/s is close to the 97.5th percentile of forward velocity in DeAngelis 2019 (30.4 mm/s); Mendes 2013 filmed straight walks averaging up to 44.7 mm/s. Mendes 2013 also gives a law for stance of its own, which meets DeAngelis's at about 7 mm/s, its slowest walk, and is longer above that (46 ms against 29 ms at 30 mm/s, our arithmetic). Nothing in the code was changed ([[limitations#^G8|limitation G8]]; [backlog.md](../../meta/agent/docs/backlog.md), "The gait stand-in after its sources were read"). Still unread: the sources for mass, turning rates, jump and flight.
+- 2026-11-17: Mendes 2013 and DeAngelis 2019 read in full and written into the vault claim by claim ([[Mendes 2013]], 36 claims; [[DeAngelis 2019]], 94). The stepping numbers are set against them in [[D001 the stepping law of the gait stand-in|D001]]. **The stance law is at its source**: DeAngelis 2019 gives 932.8 ms and -1.025 (R² = 0.59), for females at 34 °C, with stance decided by a leg's speed and not by contact. **The 30 ms swing is not in Mendes 2013**, whose own fit is 36 ms less 0.13 ms for each mm/s. The top walking speed of 30 mm/s is close to the 97.5th percentile of forward velocity in DeAngelis 2019 (30.4 mm/s); Mendes 2013 filmed straight walks averaging up to 44.7 mm/s. Mendes 2013 also gives a law for stance of its own, which meets DeAngelis's at about 7 mm/s, its slowest walk, and is longer above that (46 ms against 29 ms at 30 mm/s, our arithmetic). Nothing in the code was changed ([[limitations#^G8|limitation G8]]; [backlog.md](../../meta/agent/docs/backlog.md), "The gait stand-in after its sources were read"). Still unread: the sources for mass, turning rates, jump and flight.
 
 ## Next step
 

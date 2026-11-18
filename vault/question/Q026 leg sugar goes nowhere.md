@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q026: Why does sugar on the legs neither stop the model's fly nor bring its proboscis out?
-
 With the leg taste cells the literature names connected, the model's fly walks across sugar as if it were not there. A fly stops and feeds.
 
 ## Why it matters

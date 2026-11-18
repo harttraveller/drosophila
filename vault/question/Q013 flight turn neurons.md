@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q013: Which neurons make a left turn in flight?
-
 The harness reads turns in flight from DNa15 and DNb01, adding the two of a side. DNb01 is inhibitory. Which combination signals which turn?
 
 ## Why it matters

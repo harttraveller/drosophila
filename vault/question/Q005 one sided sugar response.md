@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q005: Why does the sugar response come out on one side?
-
 Sweet neurons on both sides drive the left MN9 and not the right. A fly extends its proboscis straight.
 
 ## Why it matters

@@ -61,3 +61,15 @@ Searched the repository for "Mendes", "DeAngelis", "0.9328", "1.025" and "swing"
 - The remaining documents of `meta/agent/docs/` are outside the vault and are linked by path.
 - No cell-type note exists yet; the facts a dataset gives for a type are to be written by the build, which does not do it yet.
 - `.obsidian/` at the repository's root, left from the trial of the root as the vault, is the user's to remove.
+
+## Later the same day: names as titles, links in front matter, the `obsidian` command
+
+The user, after reading D001 in Obsidian:
+
+- **A note's file name is its title**, written with spaces (`stance duration.md`, `Mendes 2013.md`, `Q021 body constants.md`); folders keep dashes; a note has no heading of the first level. 87 notes renamed, 546 links rewritten, 50 top headings removed. A source's note is named as the source is cited, so the citation in a sentence is the link.
+- **A note named in front matter is a link in quotes**, one to a line, or Obsidian does not link it. The check now reads such lists and follows their links. Both rules are in `vault/README.md` ("Names, titles and front matter") and in `AGENTS.md`.
+- **An alias is not a link target in Obsidian**, and the check had been treating it as one. It now reports `[[an alias]]` and says what to write.
+- **The `obsidian` command is installed** and answers from Obsidian's own index. Its list of unresolved links agreed with the check on every note: the only links it cannot follow from a note are the links by path to code and to documents outside the vault, as expected. The other 154 of its 158 come from fetched files under `data/` and `repo/`, and so do nearly all of its 86,762 orphans, so its lists need those folders left out.
+- Obsidian opens `vault/` only. Source-reading agents are to run on a smaller model (the user is on a personal account).
+
+`uv run check` passes.

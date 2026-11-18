@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q015: Do neurons held by one current overstate what they drive?
-
 Every neuron given the same held current fires at the same instants. Does that make downstream responses larger than the same firing rate would in a fly?
 
 ## Why it matters

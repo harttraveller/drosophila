@@ -154,7 +154,7 @@ What must exist before step 5 is worth doing: a simulation general enough that t
 
 ## The gait stand-in after its sources were read
 
-On 2026-11-17 the two articles behind the stand-in's stepping law were read (`vault/decision/D001-the-stepping-law.md`; `limitations.md`, G8). The code was left as it is, and it now disagrees with its sources in three places. Each is a change to a stand-in, the same for every fly, and none was made because which way to go is a choice:
+On 2026-11-17 the two articles behind the stand-in's stepping law were read (`vault/decision/D001 the stepping law of the gait stand-in.md`; `limitations.md`, G8). The code was left as it is, and it now disagrees with its sources in three places. Each is a change to a stand-in, the same for every fly, and none was made because which way to go is a choice:
 
 - **Swing.** `swing: 0.03` in `crates/drosophila-core/src/sim/body.rs` is in neither article. Mendes 2013 fits 36 ms less 0.13 ms for each mm/s; DeAngelis 2019 gives no number and has swing rising slightly with speed.
 - **Stance.** The law in `Body::stance` is DeAngelis 2019's, from females at 34 °C with stance decided by a leg's speed. Mendes 2013's law, from feet seen on glass at room temperature, meets it at about 7 mm/s and is longer above that (46 ms against 29 ms at 30 mm/s). Taking stance and swing from one study would at least make the period a sum of two things measured alike.

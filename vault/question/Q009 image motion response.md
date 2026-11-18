@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q009: How much of the response to image motion survives a weaker stimulus and a flight state?
-
 Image motion on one eye turns the fly the right way, but also speeds it up and fires the landing neurons while it stands.
 
 ## Why it matters

@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: literature
 raised-by: agent
 ---
-
-# Q022: Which leg taste cells carry sugar, and which carry each other taste?
-
 ## Answer
 
 2026-11-14. The user supplied the article. Sugar: `LgLG3` and `LgLG4`, which end in the nerve cord, and `LgAG2`, which ascends. Bitter: `LgAG1`. Pheromones: `LgLG1a`, `LgLG1b`, `LgLG2`, `LgLG5` to `LgLG8`, and `LgAG1` again. Each is the authors' proposal from matching a type to labelled receptor lines (Tastekin et al. 2026, text read); `references.md` has the detail. No leg type was assigned to water.

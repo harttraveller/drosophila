@@ -1,5 +1,3 @@
-# Fidelity
-
 A living record of how the simulation compares with published results and with the fly, and of what was decided from it. Newest section at the bottom. Every table can be regenerated with `uv run validate <experiment>` (`tools/validate/`); the experiment's name is given with each.
 
 Throughout: "spikes/s" is spikes per second over the whole network; "Hz" is spikes per second per neuron; a value such as 67.6 ± 5.3 is a mean and standard deviation over flies with different seeds. Input is the published model's: random events at a given rate to each driven neuron.

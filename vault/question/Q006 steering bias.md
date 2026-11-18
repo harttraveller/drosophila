@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q006: Is the left bias of the steering neurons in the animal or in the reconstruction?
-
 The same input to both eyes gives 100 Hz in the left DNa02 and 82 Hz in the right.
 
 ## Why it matters

@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: experiment
 raised-by: agent
 ---
-
-# Q007: What does each kind of antennal wind and gravity cell do in the model?
-
 The harness drives all 475 cells annotated "wind and gravity" alike, and gets grooming, backing up and a landing event, and nothing that would correct a tilt.
 
 ## Why it matters

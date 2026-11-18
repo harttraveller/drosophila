@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: user
 ---
-
-# Q002: What should leg contact do to flight, and why does the model do the opposite?
-
 In the model, driving the legs' touch neurons raises the firing of the flight motor neurons. In the fly, contact on the legs stops flight. Which leg sensors should carry "standing", and what is wrong in the model?
 
 ## Why it matters

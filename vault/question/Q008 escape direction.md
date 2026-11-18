@@ -6,9 +6,6 @@ opened: 2026-11-14
 kind: both
 raised-by: agent
 ---
-
-# Q008: Does the model's escape carry a direction?
-
 A loom on the left turns the fly to the right and fires the take-off neurons. Is the direction of the escape in the wiring, as it is in the fly?
 
 ## Why it matters
