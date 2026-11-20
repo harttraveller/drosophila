@@ -716,7 +716,7 @@ Davis FP et al. A genetic, genomic, and computational resource for exploring neu
 - **Data and code:** <http://www.opticlobe.com> (named in the abstract; not opened)
 - **Folder:** `davis-2020` · [[Davis 2020]]
 - A · article
-- For: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^B2|B2]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], [[limitations#^E3|E3]], model
+- For: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[limitations#^B2|B2]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]], [[limitations#^E3|E3]], model, [[Q031 where glutamate excites|Q031]]
 
 #### [ ] Liu 2013
 
@@ -726,7 +726,7 @@ Liu WW, Wilson RI. [[glutamate|Glutamate]] is an inhibitory neurotransmitter in 
 - **Still wanted (2026-11-18, after an unattended fetch):** the article itself (https://doi.org/10.1073/pnas.1220560110): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
 - **Folder:** `liu-2013` · [[Liu 2013]]
 - A · article
-- For: [[limitations#^B5|B5]], [[limitations#^A3|A3]], [[Q012 lln1 bc sign|Q012]], [[limitations#^B4|B4]]
+- For: [[limitations#^B5|B5]], [[limitations#^A3|A3]], [[Q012 lln1 bc sign|Q012]], [[limitations#^B4|B4]], [[Q031 where glutamate excites|Q031]]
 
 #### [ ] Pantazis 2008
 
@@ -1070,7 +1070,7 @@ Cachero S et al. A global molecular code for birth order and neuronal identity i
 - **Link:** [doi:10.1038/s41586-026-10797-w](https://doi.org/10.1038/s41586-026-10797-w) · open (PMC13538039)
 - **Folder:** `cachero-2026` · [[Cachero 2026]]
 - B · article
-- For: [[limitations#^B1|B1]], [[limitations#^B5|B5]], [[limitations#^A3|A3]], plan phase 10
+- For: [[limitations#^B1|B1]], [[limitations#^B5|B5]], [[limitations#^A3|A3]], plan phase 10, [[Q031 where glutamate excites|Q031]]
 
 #### [ ] Allen 2026
 
@@ -1109,7 +1109,17 @@ Li H et al. Fly Cell Atlas: A single-nucleus transcriptomic atlas of the adult f
 - **Link:** [doi:10.1038/s41586-020-2879-3](https://doi.org/10.1038/s41586-020-2879-3) · open (PMC7790857)
 - **Folder:** `ozel-2021` · [[Ozel 2021]]
 - B · article
-- For: [[limitations#^B2|B2]], [[limitations#^B5|B5]], [[limitations#^A3|A3]]
+- For: [[limitations#^B2|B2]], [[limitations#^B5|B5]], [[limitations#^A3|A3]], [[Q031 where glutamate excites|Q031]]
+
+#### [ ] Kurmangaliyev 2020
+
+Kurmangaliyev YZ et al. Transcriptional Programs of Circuit Assembly in the Drosophila Visual System. *Neuron*, 2020.
+
+- **Why:** a further set of optic lobe transcriptomes by cell type, to check receptor expression against [[Ozel 2021]] and [[Davis 2020]] (from memory that it resolves identified cell types; not from the article). Title, first author, year and journal as Crossref gives them for the DOI (2026-11-20).
+- **Link:** [doi:10.1016/j.neuron.2020.10.006](https://doi.org/10.1016/j.neuron.2020.10.006) · unknown
+- **Folder:** `kurmangaliyev-2020`
+- B · article · added 2026-11-20 from the reading for the model's footing
+- For: [[Q031 where glutamate excites|Q031]], [[limitations#^B5|B5]]
 
 #### [ ] Kondo 2020
 
@@ -1119,7 +1129,7 @@ Kondo S et al. Neurochemical Organization of the Drosophila Brain Visualized by 
 - **Still wanted (2026-11-18, after an unattended fetch):** the article itself (https://doi.org/10.1016/j.celrep.2019.12.018): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
 - **Folder:** `kondo-2020` · [[Kondo 2020]]
 - B · article
-- For: [[limitations#^B5|B5]], [[limitations#^B6|B6]]
+- For: [[limitations#^B5|B5]], [[limitations#^B6|B6]], [[Q031 where glutamate excites|Q031]]
 
 #### [ ] Sanfilippo 2024
 
@@ -1138,7 +1148,7 @@ Fendl S, Vieira RM, Borst A. Conditional protein tagging methods reveal highly s
 - **Link:** [doi:10.7554/elife.62953](https://doi.org/10.7554/eLife.62953) · open (PMC7655108)
 - **Folder:** `fendl-2020` · [[Fendl 2020]]
 - B · article
-- For: [[limitations#^B2|B2]], [[limitations#^B3|B3]], [[limitations#^B5|B5]]
+- For: [[limitations#^B2|B2]], [[limitations#^B3|B3]], [[limitations#^B5|B5]], [[Q031 where glutamate excites|Q031]]
 
 #### [x] Davie 2018
 
@@ -1147,7 +1157,7 @@ Davie K et al. A Single-Cell Transcriptome Atlas of the Aging Drosophila Brain. 
 - **Link:** [doi:10.1016/j.cell.2018.05.057](https://doi.org/10.1016/j.cell.2018.05.057) · open (PMC6086935)
 - **Folder:** `davie-2018` · [[Davie 2018]]
 - C · article
-- For: [[limitations#^A3|A3]], [[limitations#^B5|B5]]
+- For: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[Q031 where glutamate excites|Q031]]
 
 ### 1.7. Software and data tools
 

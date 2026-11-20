@@ -14,7 +14,45 @@ A modulator: its effect in the fly is slow and depends on the receptor (from mem
 
 ## What the sources say
 
-*2026-11-17.* No source on it has been read into the vault, so it has no claims yet. [[Eckstein 2024]] (how the transmitters were predicted) and [[Transmitter ground truth]] are fetched and unread.
+*2026-11-20, from 9 sources.*
+
+- **No source here measured what serotonin does to a neuron.** There is no recording of a serotonergic synapse, receptor or postsynaptic effect among these claims. What they hold is calcium imaging of serotonergic neurons (fluorescence, not spikes), predictions of which neurons use serotonin from electron microscopy, and what models assume about its sign.
+
+- **What was measured in the fly (calcium imaging, adult, head-fixed, walking on a ball).** The line is Trh-Gal4 for serotonergic neurons in [[Aimon 2023]] (adult females, whole-brain light field imaging of neuropil, regressed on walk); fluorescence is not a firing rate.
+  - Serotonergic neurons are less activated globally during spontaneous walk than dopaminergic and octopaminergic ones ([[Aimon 2023#^c15]]).
+  - The maps for the aminergic lines are distinctly patterned, unlike the pan-neuronal, GABA, glutamate and acetylcholine lines ([[Aimon 2023#^c16]]).
+  - The strongest walk correlation is negative and lies in the AVLP: these neurons are inhibited during walk ([[Aimon 2023#^c17]]). An AVLP component found mostly with Trh-Gal4 falls clearly as soon as the fly starts to walk, while the anterior and medial AVLP components rise ([[Aimon 2023#^c21]], [[Aimon 2023#^c22]]).
+  - Some serotonergic neurons are activated during walk, so the class is not uniform ([[Aimon 2023#^c18]]).
+- **A second imaging study used a mixed driver.** TH-Gal4 with DDC-Gal4 labels dopamine and serotonin neurons together. With it the walking-locked rise was also seen, with more background activity unrelated to behaviour ([[Aimon 2019#^c08]]), and spike-like signals were particularly clear ([[Aimon 2019#^c18]]). Because the driver covers both transmitters, these two claims do not separate serotonin from dopamine.
+
+- **How reliable the serotonin label is.** This is a prediction from synapse images, not a measurement of activity.
+
+| Source | What it says | Preparation | Claim |
+|---|---|---|---|
+| [[Eckstein 2024]] | Serotonin is the least reliable prediction: 33% of known cell types correct in FlyWire, 38% in HemiBrain | EM, network trained on cell types with a literature transmitter; female brain, partial brain | [[Eckstein 2024#^c04]] |
+| [[Eckstein 2024]] | About 20% of olfactory sensory neurons in HemiBrain and 25% in FlyWire are likely mispredicted as serotonergic instead of cholinergic | same | [[Eckstein 2024#^c08]] |
+| [[Berg 2026]] | All octopamine and serotonin results are set to unclear in the recommended transmitter property, for want of validation data | male CNS, one animal, EM | [[Berg 2026#^c34]] |
+
+- **Shares of serotonergic neurons (predicted, female FlyWire).** Neurons predicted dopaminergic, octopaminergic or serotonergic together are about 7 percent across the volume ([[Shiu 2024#^c30]]). Serotonergic ones are 2.9 percent of 613 neurons that respond in the taste experiments ([[Shiu 2024#^c31]]). Given the Eckstein accuracy figures, these counts include an unknown number of wrong labels.
+- **One downstream cell type of the taste-peg gustatory neurons is predicted serotonergic**; all others examined were predicted to release acetylcholine, glutamate or GABA ([[Tastekin 2025#^c01]]). This is a prediction; no recording backs it.
+
+- **What models assume for its sign.** The sources do not agree.
+
+| Source | Sign given to serotonin | Basis | Claim |
+|---|---|---|---|
+| [[Shiu 2024]] | excitatory (with dopamine and octopamine) | model of adult female FlyWire brain | [[Shiu 2024#^c29]] |
+| [[Minnick 2026]] | +1 (with acetylcholine, dopamine, octopamine, tyramine) | model of BANC, parameters of Shiu et al. | [[Minnick 2026#^c11]] |
+| [[Pospisil 2024]] | negative (with GABA, glutamate, octopamine) | rate and linear models on FlyWire v783 | [[Pospisil 2024#^c03]] |
+| [[Braun 2024]] | left out; neuromodulators not counted, for simplicity | cluster analysis, FlyWire snapshot 630 | [[Braun 2024#^c13]] |
+
+  These are choices made in models, not findings about the fly. Shiu and Pospisil pick opposite signs for the same neurons, and no source here tests either.
+- **Shiu's own caution:** dopaminergic and serotonergic neurons will be modelled less well by an excitatory or inhibitory spiking neuron than GABAergic and cholinergic ones ([[Shiu 2024#^c45]]). This is an interpretation, not a test.
+
+- **Not settled by these:** the sign or time course of serotonin's effect on any named cell type; whether the serotonin prediction is right for any given neuron (Berg 2026 withholds it); whether the AVLP inhibition seen with walking is a change in serotonin release or in the cells' activity; what serotonergic neurons do in a resting fly.
+
+- **Against the model's assumption** that a neuron not GABA or glutamate is fast and excitatory (serotonin counted as excitatory in [[Shiu 2024#^c29]], [[Minnick 2026#^c11]]): Pospisil gives it a negative sign ([[Pospisil 2024#^c03]]); Braun leaves it out ([[Braun 2024#^c13]]); Shiu says a spiking excitatory or inhibitory unit fits it less well ([[Shiu 2024#^c45]]); and the label itself is the least reliable of the six predictions ([[Eckstein 2024#^c04]]) and is withheld in the male CNS ([[Berg 2026#^c34]]).
+- **Against the model's assumption of silence without drive:** the imaging shows serotonergic neurons changing with walk in both directions ([[Aimon 2023#^c17]], [[Aimon 2023#^c18]]), so some are active in a behaving fly. This is calcium signal in a walking fly, not a resting brain, and bears on Q016 only as far as it goes.
+- **For it:** nothing here supports serotonin as a fast excitatory transmitter, other than that two models chose it ([[Shiu 2024#^c29]], [[Minnick 2026#^c11]]).
 
 ## In the project
 

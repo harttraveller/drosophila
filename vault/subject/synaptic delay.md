@@ -7,11 +7,45 @@ The time between an action potential in one neuron and the start of its effect i
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 13 sources.*
+
+- **No source measures the delay of one fly synapse as a number the model could take.** Every figure for it in these notes is a model's setting, bar one near measurement of about 1 ms ([[Ho 2022#^c17]]).
+- **What was measured in the fly.**
+  - In an ex vivo brain (adult female, 4 to 10 days old, recording temperature not stated), the onset of a unitary EPSP in an EPG (compass) neuron after a spike in an R5 ring neuron was about 1 ms. It did not change with sleep need ([[Ho 2022#^c17]]). Onset is counted from the peak of the R5 spike to 10% of the EPSP peak ([[Ho 2022#^c19]]). The source calls this comparable to monosynaptic connections in the antennal lobe; the note on the claim says it is taken as showing a monosynaptic connection. It is one pair of cell types.
+  - In vivo, in antennal lobe projection neurons (adult female, room temperature not stated), the arrival of a synaptic current differed by 0.3 ms (s.e.m. 0.10, 3 recordings) between the two sides, with one antenna removed ([[Kazama 2009#^c22]]). This is a difference in axonal conduction time between two sides. It is not the delay of one synapse.
+  - The delay from an EPSP to a spike in EPG neurons is shorter after sleep deprivation ([[Ho 2022#^c07]]). It is a different quantity (EPSP to spike in the receiving cell, [[Ho 2022#^c20]]) and not a synaptic delay.
+- **Measurements that look like delays and are not.**
+  - Time to peak of a unitary EPSP in lateral horn neurons (ex vivo): 11.9 ± 1.7 ms for VL2a onto local5, 7.1 ± 0.2 ms for VA6 onto local5, 7.9 ± 0.3 ms for VL2a onto V2 ([[Liu 2022#^c13]]). This is a rise time that cable filtering shapes, not a latency.
+  - A song-pulse-triggered GCaMP8m signal peaked about 9 ms after a pulse ([[Gauthey 2026#^c09]]). This is a calcium indicator's signal rebuilt from 60 volumes a second, in whole-brain imaging. It is not a neural or synaptic latency.
+- **What models assume.**
+
+| Source | Value | What it is | Claim |
+|---|---|---|---|
+| [[Shiu 2024]] | 1.8 ms | spike to change in the receiving neuron's potential; LIF, FlyWire female brain | [[Shiu 2024#^c14]] |
+| [[An 2026]] | 1.8 ms | LIF, FlyWire female brain, after Shiu et al. 2024 | [[An 2026#^c06]] |
+| [[Minnick 2026]] | 1.8 ms, every connection | LIF, BANC connectome | [[Minnick 2026#^c07]] |
+| [[FPGAFly 2026]] | 1.8 ms (18 steps of 0.1 ms), all synapses | frozen fixed-point LIF, MaleCNS | [[FPGAFly 2026#^c08]] |
+| [[Pospisil 2024]] | 1 ms, fixed | linear estimator tests, FlyWire | [[Pospisil 2024#^c14]] |
+| [[Schuecker 2017]] | 1.5 ms (spread 0.75) excitatory, 0.75 ms (spread 0.375) inhibitory | macaque cortex, not the fly | [[Schuecker 2017#^c12]] |
+| [[Lappalainen 2024]] | none: release is instantaneous | non-spiking optic lobe model | [[Lappalainen 2024#^c07]] |
+
+  - The four 1.8 ms models share one value for every connection. Nothing in the notes says where the value came from beyond Shiu et al. 2024. The notes of the other three give it as a setting.
+  - In [[Schuecker 2017]] the delay differs by sign of the sending cell, and delays between areas are distance divided by 3.5 m/s ([[Schuecker 2017#^c13]]). That is a macaque model.
+  - In a rate model fitted to calcium imaging, the integration step is 1/1.2 s, the imaging interval ([[Li 2026#^c07]]). There is no separate delay.
+  - [[Shiu 2024#^c53]]: robustness to the delay (with the membrane time constant and the refractory period) was not tested, on the argument that these only change overall firing rates. This is the authors' argument, not a test.
+  - Where a model can say what the delay does, one gives the time for spikes to cross its silent network: within 24 ms of an odour pulse from receptor neurons to leg motor pools, within 12 ms to the lateral horn and descending neurons, within 18 ms to the mushroom body, in 6 ms bins ([[Minnick 2026#^c45]]). It is a result of the model, with its 1.8 ms delay, not a measurement.
+- **Where a delay is suggested as an explanation.** In T4 neurons, a passive model with the input cells' conductances shifted in time by edge direction differed from the recordings. The source says the differences could be due to selective synaptic delays or to inputs the model left out ([[Groschner 2022#^c25]], [[Groschner 2022#^c23]]). This is an interpretation, not a measured delay.
+- **Not settled by these.**
+  - A measured, cell-type-resolved synaptic delay in the fly, and its spread between connections. The one fly figure is about 1 ms for one pair of cell types, at an unstated temperature.
+  - Whether 1.8 ms, shared by every connection, is a value of the fly or only the value the first model took.
+  - How much of a real delay is axonal conduction. [[Kazama 2009#^c22]] gives only a 0.3 ms side-to-side difference, and the other fly sources do not count conduction.
+- **For the model's assumption of one delay of 1.8 ms.** Only that the one fly measurement, about 1 ms ([[Ho 2022#^c17]]), is of the same order, and that three other connectome models use the same value ([[An 2026#^c06]], [[Minnick 2026#^c07]], [[FPGAFly 2026#^c08]]). Agreement among models is not evidence about the fly.
+- **Against it.** A single value is a choice no fly measurement here supports: the measured figure is 1 ms against 1.8 ms, in one cell pair, and a delay that differs with the sending cell is used in the macaque model ([[Schuecker 2017#^c12]]), though not shown for the fly.
 
 ## In the project
 
-Not yet written.
+- One value for every connection, in milliseconds, whatever the distance: [model.rs:74](../../crates/drosophila-core/src/kernel/model.rs#L74) `delay: 1.8,`
+- [[limitations#^B4|limitation B4]]. No decision has weighed these claims yet.
 
 ## Claims
 

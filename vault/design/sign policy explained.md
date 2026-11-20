@@ -97,9 +97,9 @@ Our own first measurement points the same way. Driving the 34 sugar neurons of M
 
 Mostly, but they are a simplification too.
 
-Whether a transmitter excites or inhibits is really a property of the **receptor** on the receiving neuron, not of the transmitter. [[glutamate|Glutamate]] is the clearest case. It inhibits in most of the fly's central brain, but it excites at the muscles, and some central neurons carry excitatory [[glutamate]] receptors as well.
+Whether a transmitter excites or inhibits is really a property of the **receptor** on the receiving neuron, not of the transmitter. [[glutamate|Glutamate]] is the clearest case. Where it has been put on a fly neuron and the cell recorded (two cell types), it inhibited, through a chloride channel. It is concluded to be the transmitter at the adult's muscles, where the receptors are of the excitatory kind, and about four in five central brain neurons carry the message for both an inhibitory and an excitatory [[glutamate]] receptor. No recording of [[glutamate]] exciting a fly neuron has been read into the vault ([[glutamate]], as of 2026-11-20; [[Q031 where glutamate excites|Q031]]).
 
-Giving each transmitter one sign is the standard approximation. It is right most of the time for [[acetylcholine]], [[GABA]] and [[glutamate]].
+Giving each transmitter one sign is the standard approximation, and every model of the fly's brain read so far makes it ([[sign of transmission]]). How often it is right is not known for [[glutamate]]: the model's own authors call it an assumption.
 
 ## Which policy is the default, and can I change it?
 

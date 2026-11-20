@@ -7,11 +7,40 @@ The membrane voltage at which a neuron fires an action potential.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 14 sources.*
+
+- **No source measured a spike threshold in a fly.** The one fly measurement that names it gives no value: the threshold of EPG (compass) neurons, recorded from the cell body in an ex vivo brain, did not change after sleep deprivation ([[Ho 2022#^c03]]). Every number below is a model's setting or an assumption.
+- **The models agree on a value close to the project's.** Four leaky integrate-and-fire models of the fly use −45 mV, 7 mV above a rest of −52 mV, and say it is the Shiu et al. setting ([[Shiu 2024#^c08]], [[An 2026#^c02]], [[Minnick 2026#^c05]], [[Kakaria 2017#^c05]]). Two of these are the same model on other connectomes, so they are not independent checks. Shiu et al. say they did not test robustness to rest or threshold, because scaling the synaptic weight is the same as scaling the distance between them ([[Shiu 2024#^c52]]).
+
+| Source | Threshold | Reset or rest | What it is | Claim |
+|---|---|---|---|---|
+| Shiu 2024 | −45 mV | reset −52 mV | LIF, FlyWire female brain | [[Shiu 2024#^c07]], [[Shiu 2024#^c08]] |
+| An 2026 | −45 mV | rest and reset −52 mV | same model, run again | [[An 2026#^c02]] |
+| Minnick 2026 | −45 mV | reset −52 mV | LIF, BANC connectome | [[Minnick 2026#^c05]] |
+| Kakaria 2017 | −45 mV | 7 mV below threshold | LIF, 60 compass-circuit neurons | [[Kakaria 2017#^c05]] |
+| FPGAFly 2026 | 896 in fixed-point units (7 in drive units, our arithmetic from the source's note) | reset to 0 | fixed-point LIF, MaleCNS | [[FPGAFly 2026#^c05]] |
+| Gouwens 2009 | about −40 mV at the spike initiation zone, assumed | rest about −60 mV | passive model of an antennal lobe projection neuron | [[Gouwens 2009#^c34]] |
+| Liu 2022 | −40 mV at the spike initiation zone (15 mV above rest) | rest implied about −55 mV (our arithmetic) | passive compartment model of a lateral horn neuron | [[Liu 2022#^c37]] |
+| Schuecker 2017 | −50 mV | held at reset for the refractory period | LIF, macaque cortex, not the fly | [[Schuecker 2017#^c08]], [[Schuecker 2017#^c09]] |
+
+- **Where the compartment models differ from the point models.** Gouwens and Liu put the threshold at the spike initiation zone, away from the cell body, near −40 mV, and say the −40 mV is assumed or taken from earlier work, not measured here ([[Gouwens 2009#^c34]], [[Liu 2022#^c37]]). In the same models a step at the cell body is seen at 40 to 70% of its size at the zone ([[Gouwens 2009#^c28]]), and the spike starts near the beginning of the axon ([[Gouwens 2009#^c27]]). The point models use one value for the whole cell.
+- **What a threshold does in those models.** In Gouwens's arithmetic, about 6 mV of summed input at the zone and a −40 mV threshold mean three nearly synchronous receptor spikes would fire a projection neuron, if inputs summed linearly; nothing tests that ([[Gouwens 2009#^c34]]). In the Liu model only the strongest connections fire the cell alone, and weaker ones need coincident input ([[Liu 2022#^c37]]). Input to the axon arbor alone does not bring the zone to threshold ([[Liu 2022#^c38]]).
+- **Recorded neurons often do not reach spikes from synaptic input.** Fast and intermediate leg motor neurons did not reliably spike when current was injected at the cell body, and sensory-evoked potentials usually did not make them spike ([[Azevedo 2020#^c07]], [[Azevedo 2020#^c24]]). The authors attribute it to electrical isolation of the cell body from the spike zone ([[Azevedo 2020#^c08]]); that is their reading. Light on the dendrites did evoke spikes ([[Azevedo 2020#^c09]]). Lateral horn neurons were usually not driven to spike by stimulating one projection neuron ([[Liu 2022#^c50]]). These are single cell types, one a motor neuron.
+- **Where a threshold shows in a fly.** A projection neuron of a palp glomerulus has large spontaneous potentials, some of which trigger spikes ([[Kazama 2009#^c17]]). Weak odours that add 10 to 30 spikes a second raise correlation between projection neurons as much as strong ones that add over 150 ([[Kazama 2009#^c13]]); the authors read this as a mechanism near threshold ([[Kazama 2009#^c14]]), an argument from another study, not a threshold measurement.
+- **Spikes seen at the cell body can be small.** In projection neurons of the antennal lobe they are 5 to 15 mV, against over 40 mV in local neurons ([[Gouwens 2009#^c13]]). So a voltage at the cell body does not stand for the voltage at the zone.
+- **Not every model has a threshold.** The optic lobe model uses passive non-spiking cells, because many early visual neurons do not spike ([[Lappalainen 2024#^c01]]). Ozdil's network releases the voltage rectified at zero, with no spike ([[Ozdil 2026#^c04]]). Li's rate network has a rectifier, so output is zero when summed input is zero or below ([[Li 2026#^c02]]). These are models; no source here measures a graded fly neuron.
+- **Not settled by these:** the real threshold of any central neuron in volts; whether one value suits every cell type; and how far the cell body's voltage tells the voltage at the spike zone.
+
+**Against the model's assumption** (one threshold of −45 mV for every neuron): the compartment models put the threshold elsewhere in the cell and near −40 mV ([[Gouwens 2009#^c34]], [[Liu 2022#^c37]]); the cell-body recordings show cells where current at the cell body does not fire them ([[Azevedo 2020#^c07]]); spike size at the cell body differs by cell type ([[Gouwens 2009#^c13]]). All are in cell types other than most of the brain, and the −40 mV values are assumed.
+
+**For it:** four fly models use the same value ([[Shiu 2024#^c08]], [[An 2026#^c02]], [[Minnick 2026#^c05]], [[Kakaria 2017#^c05]]), and it is 7 mV from rest. That is agreement of settings, not evidence from a fly. Ho 2022 found one threshold for EPG neurons stable across sleep states, with no value given ([[Ho 2022#^c03]]).
+
+**On Q014 and Q016:** a silent resting brain is not contradicted here, but one projection neuron kept spontaneous firing with the cell body held below −70 mV ([[Gouwens 2009#^c12]]), and palp projection neurons fire spontaneously ([[Kazama 2009#^c17]]). Both are olfactory projection neurons recorded in living flies (Gouwens removed the antennae in most experiments).
 
 ## In the project
 
-Not yet written.
+- One value for every neuron, 7 mV above rest: [model.rs:70](../../crates/drosophila-core/src/kernel/model.rs#L70) `v_threshold: -45.0,`
+- Every neuron spikes: [[limitations#^B1|limitation B1]], [[limitations#^B2|limitation B2]]. No decision has weighed these claims yet.
 
 ## Claims
 

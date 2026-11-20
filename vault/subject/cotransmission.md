@@ -7,11 +7,40 @@ One neuron releasing more than one transmitter, or a transmitter and a peptide.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 9 sources.*
+
+- **No source measured cotransmission in the fly with a physiology experiment that bears on the model.** Most of what the sources say is about how their own models handle it, or about predictions from electron microscopy. The one direct test in a fly is negative: L1 shows no sign of releasing GABA with glutamate [[Molina-Obando 2019#^c24]].
+- **Where they agree: cotransmission is expected but not resolved.** One source expects cotransmission of fast transmitters with neuropeptides and neuromodulators to be common, while examples for single cell types are sparse [[Eckstein 2024#^c17]]. The same source expects monoamines and neuropeptides to be released together with acetylcholine, glutamate or GABA, and takes those three as mutually exclusive in one neuron [[Eckstein 2024#^c16]]. Another says there are known examples in the fly and that it is unclear how widespread it is [[Lin 2024#^c09]]. These are authors' expectations, not measurements.
+- **What models assume.** Four connectome-based models give each neuron one transmitter, used for all its connections:
+    - one transmitter per neuron (Dale's law), with a neuron called uncertain if its top two synapse-level predictions differ by under 10% [[Eckstein 2024#^c15]] and [[Lin 2024#^c09]];
+    - the transmitter of a connection is the majority over its synapses [[Braun 2024#^c16]];
+    - the transmitter most often predicted for a neuron is used for all its connections, in a leaky-integrator model of head and antennal movement [[Ozdil 2026#^c10]];
+    - each neuron is exclusively inhibitory or exclusively excitatory, and the model leaves out neuropeptides and neuromodulation [[Shiu 2024#^c27]], [[Shiu 2024#^c44]].
+- **The predictors are trained so that they cannot report it.** In the male CNS predictor, cell types with evidence of cotransmission, or with both positive and negative evidence for one transmitter, were removed from the training data [[Berg 2026#^c27]]. In the FlyWire predictor, all presynapses of a training neuron were assumed to use the one small-molecule transmitter reported for the cell type [[Eckstein 2024#^c36]]. A one-transmitter output therefore does not test the one-transmitter assumption.
+- **What the predictions show (anatomy only, no activity measured).** Of 183 secondary hemilineages per hemisphere in FlyWire, 163 were predicted to express one fast transmitter, 19 two and 3 three, and 88% were strongly biased toward one [[Eckstein 2024#^c14]]. These are predicted labels, so they carry the classifier's error rate; the authors read the exceptions partly as real switches in development and partly as mispredictions. Antennal lobe local neurons of the hemilineage ALl1 dorsal were predicted GABAergic (143), cholinergic (48), dopaminergic (13), glutamatergic (14) and serotonergic (37), which breaks the expectation of one transmitter per type [[Eckstein 2024#^c18]]. The authors think the dopamine and serotonin labels are probably mispredictions, so this is not shown to be cotransmission.
+- **Fly measurements, all indirect.**
+    - GABA and ChAT signal were both found on R5 axons in the ellipsoid body ring of the female fly brain [[Ho 2022#^c12]]. Two signals on the same axons do not show that one neuron releases both.
+    - L1 expresses high levels of genes for glutamate synthesis, has no GABA-synthesis enzymes and no anti-GABA signal in terminals or cell bodies, while C2 and C3 are GABA positive [[Molina-Obando 2019#^c23]]. The authors find no evidence that L1 releases GABA with glutamate [[Molina-Obando 2019#^c24]]. This is one cell type, for GABA with glutamate only.
+    - The model does not predict the strong activation and silencing phenotype of the Usnea cell type. Knockdown of a neuropeptide-processing gene copied its silencing phenotype, so Usnea may be neuropeptidergic [[Shiu 2024#^c61]]. This is a suggestion from one phenotype.
+- **A model that does assume two transmitters.** The model of the optic lobe motion pathways (non-spiking, not a measurement) predicts that R8 photoreceptors release both acetylcholine and histamine. Their output is made depolarising or hyperpolarising by whether the target cell type is known to express the histamine-gated chloride channel gene ort [[Lappalainen 2024#^c15]]. The prediction is the authors' model choice.
+- **Not settled by these.** The sources give no measure of how many fly neurons release two fast transmitters. They name outstanding items before connection signs are accurate: other transmitters (histamine, tyramine, glycine, nitric oxide, about 53 neuropeptides), monoaminergic and peptidergic cotransmission, receptor expression and gap junctions [[Eckstein 2024#^c42]]. Whether a neuron's second transmitter changes the sign of any connection is not measured here.
+
+**Against the model's assumption** (one transmitter and one sign per neuron)
+
+- Cotransmission with neuropeptides and neuromodulators is expected to be common [[Eckstein 2024#^c17]], and the model leaves out neuropeptides [[Shiu 2024#^c44]]. The Usnea result is consistent with a missed peptidergic effect [[Shiu 2024#^c61]].
+- The predictors cannot report cotransmission, because of how they were trained [[Berg 2026#^c27]], [[Eckstein 2024#^c36]].
+- R8 is modelled with two transmitters of opposite effect on different targets [[Lappalainen 2024#^c15]].
+
+**For it**
+
+- Most hemilineages (163 of 183) were predicted to use one fast transmitter [[Eckstein 2024#^c14]], though these are predictions.
+- In the one cell type tested directly, L1, there is no sign of GABA with glutamate [[Molina-Obando 2019#^c24]].
+- Acetylcholine, glutamate and GABA are taken as mutually exclusive in a neuron [[Eckstein 2024#^c16]], an expectation and not a measurement.
 
 ## In the project
 
-Not yet written.
+- The model gives a neuron one transmitter, the dataset's consensus prediction, and so one sign.
+- [[limitations#^A3|limitation A3]], [[limitations#^B5|limitation B5]]. No decision has weighed these claims yet.
 
 ## Claims
 

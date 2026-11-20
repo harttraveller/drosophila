@@ -6,11 +6,42 @@ How much a neuron's voltage changes for a given steady current.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 11 sources.*
+
+- **What was measured in the fly.** Five whole-cell, in vivo recordings give an input resistance at the soma, all in adult females. They span about 150 MΩ to about 5 GΩ, a factor of about 35 (our arithmetic). The table lists them.
+- **Different cell types differ widely, and so do cells of one kind.** The three tibia flexor motor neurons span 150 to 700 MΩ ([[Azevedo 2020#^c06]]). The authors conclude a systematic link between anatomy, input resistance, resting potential and spontaneous rate ([[Azevedo 2020#^c32]]); that is their conclusion from a few cells. Among octopaminergic descending neurons, those with smaller cell bodies typically had 1 to 1.5 GΩ and the others lower ([[Babski 2024#^c21]]).
+- **Methods differ.** Azevedo used a −5 pA step ([[Azevedo 2020#^c06]]). Groschner used 1 s steps of hyperpolarising current from −10 pA in 2 pA steps, with linear fits ([[Groschner 2022#^c12]]). Gouwens measured with the antennae removed ([[Gouwens 2009#^c01]]). Babski's range is an inclusion criterion (400 MΩ to 1.5 GΩ), so it is chosen and gives no mean ([[Babski 2024#^c21]]).
+
+| Cell type | Input resistance | Preparation | Claim |
+|---|---|---|---|
+| Tibia flexor motor neuron, fast | 150 MΩ | in vivo, front-leg nerve cord, not moving | [[Azevedo 2020#^c06]] |
+| Tibia flexor motor neuron, intermediate | 300 MΩ | same | [[Azevedo 2020#^c06]] |
+| Tibia flexor motor neuron, slow | 700 MΩ | same | [[Azevedo 2020#^c06]] |
+| One other flexor motor neuron (one cell) | 486 MΩ | same | [[Azevedo 2020#^c29]] |
+| Antennal lobe projection neurons (mostly DM1) | 598.0 ± 69.3 MΩ (mean ± s.e.m., n = 14) | in vivo, antennae removed | [[Gouwens 2009#^c01]] |
+| Octopaminergic descending neurons | 400 MΩ to 1.5 GΩ (accepted range) | in vivo, head-fixed | [[Babski 2024#^c21]] |
+| T4 neuron, wild type, dark | 5.28 ± 0.12 GΩ (mean ± s.e.m.) | in vivo, 21 to 23 °C | [[Groschner 2022#^c05]] |
+| T4 neuron, GluClα silenced, dark | 6.70 ± 0.16 GΩ | same | [[Groschner 2022#^c05]] |
+
+- **Input resistance is not fixed in one cell.** In T4 a glutamate puff on the dendrites lowered it by 25.27%, fully reversible, and repeated puffs switched the cell between high and low ([[Groschner 2022#^c02]]). With GluClα silenced the baseline already equalled the peaks of wild-type cells ([[Groschner 2022#^c28]]). Before a preferred-direction ON edge it rose to about 147% of its initial value, and under all other conditions tested it showed, if anything, a dip ([[Groschner 2022#^c27]]). Over a whole recording it changed little (0.28 ± 0.56 GΩ, 30 cells; [[Groschner 2022#^c06]]). In Azevedo's slow motor neurons, the authors suppose, large synaptic conductances during prolonged flexion lowered it ([[Azevedo 2020#^c21]]); this is a supposition, not a measurement.
+- **Recording artefacts bear on it.** In small neurons the seal conductance of a whole-cell recording can depolarise the cell, so a hyperpolarising current was often injected ([[Liu 2015#^c05]]). An equivalent-circuit model predicts a depolarisation of several millivolts that depends on input resistance, seal resistance and ongoing synaptic current ([[Gouwens 2009#^c19]]). Seal resistance was 10.1 ± 1.6 GΩ in that study (n = 13; [[Gouwens 2009#^c02]]).
+- **What models assume.** The models set membrane resistance in different ways.
+  - Specific (per area) membrane resistance, fitted: 20.8 kΩ cm² for one projection neuron, 8.3 and 20.4 for two others ([[Gouwens 2009#^c03]], [[Gouwens 2009#^c04]]); it rose with a larger model tuft, 19.2 to 26.4 ([[Gouwens 2009#^c06]]). Tobin reused 20.8 for all neurons of a glomerulus ([[Tobin 2017#^c33]]) and found the result held with two other recorded cells' constants ([[Tobin 2017#^c41]]). Liu 2022 fitted 17.2 kΩ cm², one value for every lateral horn neuron ([[Liu 2022#^c24]], [[Liu 2022#^c27]]). Groschner assumed 28 kΩ cm² for T4 ([[Groschner 2022#^c14]]), and varying it over a plausible range had negligible effect ([[Groschner 2022#^c16]]).
+  - With one specific resistance everywhere, whole-cell input resistance comes from size and shape alone ([[Liu 2022#^c19]], [[Liu 2022#^c27]]). An arbor's local input gain was almost completely predicted by its membrane resistance (r² = 0.87; [[Liu 2022#^c34]]). In Tobin's models right projection neurons had a lower dendritic input resistance than left ([[Tobin 2017#^c25]]).
+  - Whole-cell values in network models: 10 MΩ for every neuron in the central complex model ([[Kakaria 2017#^c04]]); "1" (units not given here) in Pospisil's toy conductance model ([[Pospisil 2024#^c16]]). Shiu set 10 kΩ cm², a specific resistance ([[Shiu 2024#^c09]]). Hurkey's single motoneuron model has a leak conductance of 0.008624 µS ([[Hurkey 2023#^c42]]), about 116 MΩ (our arithmetic).
+  - Hurkey's model says gap junctions act as an extra leak ([[Hurkey 2023#^c56]]).
+- **Not settled by these.** No source measured input resistance for most cell types, and none in the central brain beyond projection neurons and the descending neurons above. Tobin's cells were not recorded ([[Tobin 2017#^c25]]). Liu 2022 gives arbor values only by figure axes. The sources do not say whether one input resistance per cell type is enough, given the swings in T4. Several recordings give no temperature (Azevedo, Babski, Gouwens).
+
+**Against the model's assumption of identical constants.** Measured input resistances differ by about a factor of 35 between cell types ([[Azevedo 2020#^c06]], [[Groschner 2022#^c05]]), and 4.7-fold among three motor neurons of one muscle (our arithmetic from [[Azevedo 2020#^c06]]). A fixed 20 ms time constant with one weight for all cells does not follow from these; the sources that fit models use one specific membrane resistance and let size set the rest ([[Liu 2022#^c27]]).
+
+**Against a fixed, ongoing-activity-free neuron.** T4 input resistance changes with stimulus and with glutamate ([[Groschner 2022#^c02]], [[Groschner 2022#^c27]]). This bears on Q031: glutamate acting through GluClα lowers T4 input resistance, which is a shunt, an inhibitory effect ([[Groschner 2022#^c02]], [[Groschner 2022#^c05]]), in one cell type.
+
+**For it.** The same specific membrane resistance (about 17 to 21 kΩ cm²) was fitted by two studies in different cell types ([[Gouwens 2009#^c03]], [[Liu 2022#^c24]]), and one value per neuron gave good fits in lateral horn neurons ([[Liu 2022#^c23]]). That supports uniform constants in a passive model, not in a spiking one.
 
 ## In the project
 
-Not yet written.
+- The model has none: a neuron is a point with a voltage and a time constant, and a contact moves the voltage by a fixed amount whatever the cell's size ([model.rs:75](../../crates/drosophila-core/src/kernel/model.rs#L75) `weight: 0.275,`).
+- [[limitations#^B1|limitation B1]], [[limitations#^B3|limitation B3]], [[limitations#^B4|limitation B4]]; hypothesis H6 of [[saturation]]. No decision has weighed these claims yet.
 
 ## Claims
 

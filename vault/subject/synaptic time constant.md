@@ -7,11 +7,43 @@ How long the current or the voltage change of one synaptic event lasts.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 14 sources.*
+
+- **Every measurement of the time course of a synaptic event in these sources is either from a reduced preparation or is a model's input.** No source here measured the decay of a synaptic current in an intact fly neuron and reported it as a number. What was measured is listed below, apart from what models assume.
+- **What was measured in the fly.**
+    - Olfactory projection neuron to lateral horn neuron (ex vivo brain explant, current clamp): each unitary EPSP has a fast rise and a slow decay ([[Liu 2022#^c51]]). The time to peak was 11.9 ± 1.7 ms for VL2a onto local5, 7.1 ± 0.2 ms for VA6 onto local5 and 7.9 ± 0.3 ms for VL2a onto V2 ([[Liu 2022#^c13]]). That is a voltage at the soma, shaped by the cell's cable; the authors read the slow case as filtering and not as slower release.
+    - The model of the same synapse is said to overestimate the EPSP time courses modestly, and its waveform was not tuned ([[Liu 2022#^c28]]).
+    - A motoneuron spike gives the flight muscle fibre a depolarisation decaying with about 1.7 ms and about 14 ms (3 animals; [[Hurkey 2023#^c37]]). This is a neuromuscular junction on a muscle fibre, not a synapse between neurons.
+- **Measured in an expression system, not a fly neuron.** The kainate receptor DKaiR1D of Drosophila, in HEK cell patches, opens with a 10-90% rise of 217 ± 6 µs and deactivates with a rate constant of 2523 ± 218 s<sup>-1</sup> after 1 ms of glutamate ([[Li 2016#^c02]]); our arithmetic: 1/2523 s<sup>-1</sup> is about 0.4 ms. The AMPA-type receptor DGluR1A activates very slowly with Drosophila stargazin and faster with Apis stargazin ([[Li 2016#^c15]]). In oocytes, wild-type GluClα gives fast activating, rapidly inactivating currents, and the S278T mutant's are less inactivating ([[Molina-Obando 2019#^c26]], [[Molina-Obando 2019#^c27]]). The authors relate the peak of a visual response to GluClα desensitising fast and the plateau to GABA receptors that stay open while transmitter is present ([[Molina-Obando 2019#^c44]]); that is their reading of calcium imaging, not a synaptic current.
+- **What models assume.** The brain-scale models of the connectome give every synapse one value, 5 ms, whatever the transmitter. Small-circuit models use other values.
+
+| Source | Value | Of | Claim |
+|---|---|---|---|
+| [[Shiu 2024]] | 5 ms decay of the conductance g, exponential | LIF, FlyWire whole brain | [[Shiu 2024#^c13]], [[Shiu 2024#^c03]] |
+| [[An 2026]] | 5 ms, alpha-shaped current | LIF, FlyWire | [[An 2026#^c04]], [[An 2026#^c01]] |
+| [[Minnick 2026]] | 5 ms, every neuron | LIF, BANC | [[Minnick 2026#^c04]] |
+| [[FPGAFly 2026]] | 5 ms, every neuron | LIF, MaleCNS | [[FPGAFly 2026#^c04]] |
+| [[Kakaria 2017]] | decay half-life 5 ms, rise 2 ms (text says "2 s") | LIF, 60 central complex neurons | [[Kakaria 2017#^c07]], [[Kakaria 2017#^c08]] |
+| [[Gouwens 2009]] | rise 0.2 ms, decay 1.1 ms (25 sites); rise 0.01 ms, decay 0.6 ms (one site) | passive model of an antennal lobe projection neuron | [[Gouwens 2009#^c31]], [[Gouwens 2009#^c32]] |
+| [[Tobin 2017]] | rise 0.2 ms, decay 1.1 ms, adapted from an earlier study | passive model, projection neurons of DM6 | [[Tobin 2017#^c34]] |
+| [[Liu 2022]] | rise 0.2 ms, decay 1.1 ms, not fitted | passive model, lateral horn neurons | [[Liu 2022#^c28]] |
+| [[Schuecker 2017]] | 0.5 ms postsynaptic current | LIF, macaque visual cortex, not a fly | [[Schuecker 2017#^c05]] |
+| [[Higuchi 2022]] | double exponential, value not in the claim | Hodgkin-Huxley, 18,728 neurons | [[Higuchi 2022#^c01]] |
+| [[Lappalainen 2024]] | none: release is instantaneous | non-spiking optic lobe model | [[Lappalainen 2024#^c07]] |
+
+- **The 5 ms of the brain models is a model's value, and the claims here do not trace it to a fly measurement.** [[An 2026]], [[Minnick 2026]] and [[FPGAFly 2026]] repeat the 5 ms of [[Shiu 2024]] (Minnick says it takes Shiu's parameters). The claims do not say where Shiu's 5 ms comes from.
+- **The values differ by a factor of about five between the two fly traditions.** The whole-brain models use 5 ms; the three models of olfactory synapses use a decay of 1.1 ms (and one 0.6 ms), taken in two of them from an earlier study ([[Tobin 2017#^c34]], [[Liu 2022#^c28]]). Kakaria's 5 ms is a half-life, not a time constant; our arithmetic: 5 ms / ln 2 is about 7.2 ms as an exponential time constant. The models also differ in shape: single exponential on a conductance, alpha-shaped current, double exponential, templated current.
+- **The models are not for the same quantity.** The 5 ms of the whole-brain models sits on a point neuron that has no cable; the 1.1 ms sits on a compartment model where the cable also shapes the EPSP. [[Gouwens 2009#^c33]] gives a rise of about 1 ms for a miniature EPSC at the soma in its 25-site model, a result of the model that the authors say matches measured miniature EPSCs.
+- **Not settled by these:** what the decay of a synaptic current is at an identified synapse in the fly, and whether it differs by transmitter or cell type. No claim here gives it.
+
+**Against the model's assumption** (one 5 ms for every connection, whatever the sender): no claim here measures a fly synapse at 5 ms. The fly-specific values that are used in other models are shorter (1.1 ms, [[Liu 2022#^c28]], [[Tobin 2017#^c34]], [[Gouwens 2009#^c31]]), and the one comparison of such a model with recordings says its EPSPs run modestly too long ([[Liu 2022#^c28]]). The receptor measurements in expression systems show that glutamate-gated channels differ in speed ([[Li 2016#^c15]], [[Molina-Obando 2019#^c26]]), which bears on one value for every transmitter.
+
+**For it:** none of the claims shows that a single value is wrong for the fly; no source measured the decay in intact fly neurons in enough detail to say, and the 5 ms is shared across models of three connectomes ([[Minnick 2026#^c04]], [[FPGAFly 2026#^c04]], [[An 2026#^c04]]).
 
 ## In the project
 
-Not yet written.
+- One value for every connection, in milliseconds: [model.rs:72](../../crates/drosophila-core/src/kernel/model.rs#L72) `tau_synapse: 5.0,`
+- [[limitations#^B4|limitation B4]]. No decision has weighed these claims yet.
 
 ## Claims
 

@@ -7,11 +7,72 @@ What the nervous system as a whole does with no stimulus given: how much of it i
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 32 sources.*
+
+Almost all of the fly work here is calcium imaging or field potential, with a few patch recordings. A calcium signal is slow and is not a firing rate. A field potential does not say which cells fire.
+
+**Where they agree: the resting fly's brain is not silent.**
+
+- Cells fire with no stimulus, in recordings of single cells. Antennal lobe projection neurons fire 1 to 5 spikes a second with no odour ([[Kazama 2009#^c01]], [[Gouwens 2009#^c10]]). They receive "an ongoing barrage" of spontaneous synaptic currents, driven by spontaneously firing olfactory receptor neurons ([[Kazama 2009#^c06]], [[Kazama 2009#^c07]], [[Gouwens 2009#^c11]]). Clock neurons (lLNv) in an explant fire tonically or in bursts ([[McCarthy 2011#^c11]]). Tonic firing of cool-pathway neurons depends partly on input from the antenna ([[Liu 2015#^c13]], [[Liu 2015#^c14]]).
+- Cells that do not spike still get input. Tibia flexor motor neurons follow the probe's movement in their membrane potential in periods with no spikes ([[Azevedo 2020#^c15]]).
+- Whole-brain calcium imaging at rest, with no stimulus, shows large slow excursions and structured correlations between regions ([[Mann 2017#^c01]], [[Mann 2017#^c05]], [[Turner 2021#^c02]]). The calcium fluctuations are not a single time constant: the spectrum is 1/f^alpha with alpha 1.15 ([[Mann 2021#^c02]]) and the autocorrelation halves after about 90 s ([[Mann 2021#^c03]]).
+- Tetrodotoxin, which blocks spikes, markedly reduces these fluctuations and largely removes the stereotyped correlations ([[Mann 2021#^c04]], [[Mann 2021#^c05]]). So in that preparation they depend on spikes.
+
+**Numbers for firing at rest.** Few cells have been recorded. The model rows are what a model gives, not a measurement.
+
+| Source | Value | Of what | Preparation | Claim |
+|---|---|---|---|---|
+| Kazama 2009 | 1 to 5 spikes/s, "typical" | antennal lobe projection neurons, several glomeruli, no odour | in vivo fly, patch | [[Kazama 2009#^c01]] |
+| Dallmann 2026 | about 6 Hz at rest; about 12 Hz walking | one cell type (Roadrunner neurons) | head-fixed fly on a ball, patch | [[Dallmann 2026#^c01]] |
+| Higuchi 2022 | 3.2 Hz, spread 8.6 Hz | all 18,728 modelled neurons, noise current injected | model, not the fly | [[Higuchi 2022#^c10]] |
+| An 2026 | 4.3 Hz mean; median 0; 25.5% of neurons active | whole-brain integrate-and-fire model, noise 3.5 mV | model, not the fly | [[An 2026#^c15]] |
+
+The two fly rows are for one cell class each. Neither says what the median neuron does.
+
+**Fraction of the brain that is active.** One study counted this by a calcium rule. About a quarter of imaged neurons were "active" in waking flies, 24.05 ± 4.25 % ([[Tainton-Heap 2020#^c02]], rule at [[Tainton-Heap 2020#^c01]]). That is a calcium threshold, not spikes. The same cells are not the same from epoch to epoch: overlap between successive 5 min waking epochs was 23% ([[Tainton-Heap 2020#^c06]]). An imaging study found at most several hundred components out of about 10^5 neurons, and gives silent neurons as one reason for the gap ([[Aimon 2019#^c20]], [[Aimon 2019#^c21]]). Nearly one-third of ascending neurons examined were unresponsive ([[Chen 2023#^c02]]), and nearly all imaged descending neurons sit at their lowest calcium level when the fly rests, apart from a few ([[Braun 2024#^c02]]).
+
+**Activity changes with what the fly is doing.**
+
+- Walking raises activity across most of the brain, in head-fixed flies on a ball, by calcium imaging ([[Aimon 2019#^c01]], [[Aimon 2023#^c01]], [[Aimon 2023#^c04]], [[Schaffer 2023#^c07]], [[Brezovec 2024#^c02]]). Brezovec found walking-correlated signal in 39% of brain volume ([[Brezovec 2024#^c02]]).
+- Walking explains only part of it: about 20% of regional variance (median R-squared 0.194) in [[Aimon 2023#^c03]]; a mean r-squared of 0.39 in [[Schaffer 2023#^c21]], who find the remaining activity of about the same size ([[Schaffer 2023#^c21]]).
+- Not vision: the rise stays in a visually impaired mutant and with painted eyes ([[Aimon 2019#^c03]], [[Aimon 2023#^c09]]). It cuts across transmitter classes: cholinergic, GABAergic and glutamatergic lines all rise, with near-identical maps ([[Aimon 2023#^c11]], [[Aimon 2023#^c12]], [[Aimon 2023#^c13]]). Aminergic lines differ, and some serotonergic neurons fall during walking ([[Aimon 2023#^c16]], [[Aimon 2023#^c17]], [[Aimon 2023#^c18]]; also [[Schaffer 2023#^c10]] for a negatively correlated minority).
+- Grooming raises activity only in some regions ([[Aimon 2019#^c04]], [[Aimon 2023#^c05]]); [[Schaffer 2023#^c20]] reads the pattern as tied to arousal or vigour across limbs, not to a kind of movement. That is the authors' reading.
+- In descending neurons, about 60% encode walking and about 15% head grooming; only a very small fraction encode resting ([[Aymanns 2022#^c04]], [[Aymanns 2022#^c05]], [[Aymanns 2022#^c06]]). Roadrunner neurons rise before walking starts ([[Dallmann 2026#^c02]]).
+- The source of the global rise is disputed. Brain-to-nerve-cord cutting leaves hardly any brain activity in forced walking ([[Aimon 2023#^c29]]); the authors propose movement and proprioceptive input ([[Aimon 2023#^c32]]). Others suggest ascending signals ([[Chen 2023#^c18]]), neuromodulators ([[Aimon 2019#^c09]]), or recurrent connectivity ([[Schaffer 2023#^c36]], [[Lin 2024#^c30]]). None of these is tested as a cause in the fly in the claims here.
+- Sleep: pooled sleep and wake had about the same share of active neurons, but the sets of active neurons differ greatly, and activity falls through a sleep bout ([[Tainton-Heap 2020#^c02]], [[Tainton-Heap 2020#^c03]], [[Tainton-Heap 2020#^c13]]). Field-potential power is lower in sleep ([[Yap 2017#^c04]]), with a 7 to 10 Hz oscillation mostly in immobile sleeping flies ([[Yap 2017#^c06]], [[Yap 2017#^c07]]). These two sleep results measure different things and differ in direction in places (activation of dorsal fan-shaped body neurons: no change in % active, [[Tainton-Heap 2020#^c12]]; raised field potential, [[Yap 2017#^c21]]).
+- Ongoing structure after removing behaviour: the residual is high-dimensional and about as complex in quiescent as in running flies ([[Schaffer 2023#^c23]], [[Schaffer 2023#^c27]]); the authors conclude it is largely independent of state ([[Schaffer 2023#^c30]]). Region-to-region correlations rise only slightly in leg-movement bouts, map unchanged ([[Mann 2021#^c11]]).
+
+**Where they differ.**
+
+- Preparation changes the baseline. Removing the head capsule reduces background activity ([[Mann 2021#^c13]]); an immobilised, dissected fly ([[Mann 2017#^c01]]) is not a fly on a ball. Mann 2017 reads the resting brain without behaviour; Aimon, Schaffer and Brezovec have behaviour in the recording, so "rest" is defined differently ([[Li 2026#^c13]] for one definition).
+- Cell-type results do not transfer. Octopaminergic VPM neurons rise in locomotor bouts; VUMd1 to 3 do not ([[Babski 2024#^c02]], [[Babski 2024#^c14]]).
+- Regions that sound or visual stimuli engage are found throughout the brain ([[Gauthey 2026#^c01]]), and calcium imaging cannot tell one neuron from the neuropil it sits in ([[Gauthey 2026#^c10]], [[Lin 2022#^c04]]).
+
+**What models assume or give.**
+
+- Silent at rest: the Shiu et al. model has 0 Hz baseline ([[Shiu 2024#^c24]]); a BANC model has no spontaneous activity ([[Minnick 2026#^c20]]); [[An 2026#^c12]] says every neuron is silent at rest.
+- Added noise or background makes models active, with different results. Membrane noise of 2.5 mV gives almost no spikes; 3.5 mV gives 25.5% active and a heavy tail, which its author allows may partly be artefact ([[An 2026#^c14]], [[An 2026#^c15]], [[An 2026#^c18]]). In the BANC model a 2 to 10 Hz Poisson background lets inhibitory-signed pathways act ([[Minnick 2026#^c43]]), but DNp09 and MDN act by suppression, "the opposite of the sign measured in the animal for DNp09" ([[Minnick 2026#^c44]]).
+- Another model of the bridge and ellipsoid body needs 5 Hz Poisson background; its drift vanishes with no spike noise ([[Kakaria 2017#^c16]], [[Kakaria 2017#^c25]]). A rate model of walking bouts needs noise to ever walk ([[Maesani 2015#^c29]]). A rate model fitted to one resting fly keeps irregular activity ([[Li 2026#^c21]]); its neuropil avalanches match the recording (exponents 1.67 and 1.62, [[Li 2026#^c23]], [[Li 2026#^c24]]), while its low-frequency dominance partly comes from the calcium filter ([[Li 2026#^c40]]).
+- Another thing a model gave: in the as-read BANC network, 67% of Kenyon cells fire with no receptor input after a warm-up and 5 Hz input switches activity on for good ([[Minnick 2026#^c23]]).
+
+**Against the model's assumption of no ongoing activity.**
+
+- In the fly, projection neurons, receptor neurons, clock neurons and a walking-related cell type fire at rest ([[Kazama 2009#^c01]], [[Kazama 2009#^c07]], [[McCarthy 2011#^c11]], [[Dallmann 2026#^c01]]). About a quarter of imaged neurons are calcium-active in waking flies ([[Tainton-Heap 2020#^c02]]).
+- A silent baseline cannot lower a rate already zero, so inhibition acts only on active cells ([[Minnick 2026#^c41]]); the model authors expect poor results where basal inhibition matters ([[Shiu 2024#^c46]], [[Shiu 2024#^c60]]).
+- Inhibitory neurons are broadly active during walking ([[Aimon 2023#^c11]]), which the authors say is inconsistent with global disinhibition ([[Aimon 2023#^c14]]).
+
+**For it, or not settled.**
+
+- Many neurons look quiet: descending neurons at rest ([[Braun 2024#^c02]]), mid-range claw neurons expected silent in a stationary fly ([[Mamiya 2018#^c06]], [[Mamiya 2018#^c08]]), only a very small fraction of descending neurons encoding rest ([[Aymanns 2022#^c06]]). These are subsets, and calcium floors are not zero spikes.
+- Median firing in a resting fly is not given by any source here. The single-cell rates are for cell types likely to have input (receptors, projection neurons, a command-like type). How much of the resting brain's spontaneous firing is intrinsic, and how much comes from sensory or body input, is not settled: antennal input explains part for some cells ([[Liu 2015#^c13]], [[Kazama 2009#^c16]]).
+- The noise level for a model to match the fly is not fixed by any fly measurement in these claims ([[An 2026#^c15]] has no fly number to compare).
+
+**On Q014.** The as-read BANC network is active with no input and stays on after brief input ([[Minnick 2026#^c23]]); an integrate-and-fire model with noise gives 78 to 93% of neurons firing in stimulated runs ([[An 2026#^c16]]). The sources do not say how much activity a fly brain with no stimulus has in these terms.
 
 ## In the project
 
-Not yet written.
+- The model has none of its own: its two states on MaleCNS are silence and a saturated state that no input changes ([[saturation]]).
+- [[limitations#^B8|limitation B8]], [[limitations#^C1|limitation C1]], [[limitations#^C4|limitation C4]]; [[findings#33. Under the published model the fly stops walking and grooms without end; the user finds it more like a fly|finding 33]], [[findings#35. Given only the nose's own spontaneous firing, the settled preset rests at a low, steady rate and the published model runs away|finding 35]]; [[Q016 resting state|Q016]]. No decision has weighed these claims yet.
 
 ## Claims
 

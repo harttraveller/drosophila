@@ -7,11 +7,30 @@ Neurons that signal with a continuously varying voltage and release, with no act
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 11 sources.*
+
+- **Measured in the fly: graded signals exist in the optic lobe.** Light field imaging of fluorescence (not voltage in mV, not spikes) in a fly on a ball showed graded-potential-like components in the optic lobe, with light onset and offset ([[Aimon 2019#^c17]]). Whole-cell recordings in the optic lobe (T4 inputs, 21 to 23 °C, young females) found the membrane potentials of Tm3, Mi1, Mi4 and C3 following luminance and Mi9 opposing it ([[Groschner 2022#^c09]]). Mi9 was continuously active in darkness and went quiet when light fell on the centre of its receptive field; the authors give this as their reading ([[Groschner 2022#^c08]]).
+- **Measured in the fly: one cell type that needs spikes.** In antennal lobe projection neurons (mostly DM1, in vivo patch clamp, a fitted passive model), synaptic potentials at the dendrites do not change the voltage at the axon terminals much, so spikes carry the output ([[Gouwens 2009#^c35]]). This is a model result for that cell type, not a general rule.
+- **A fitted model of graded input.** In a passive conductance model of T4, the measured voltages of the input cells were turned into conductances by a threshold and a gain per cell type ([[Groschner 2022#^c20]]). The single-compartment model reproduced the T4 voltage responses to all four edge stimuli ([[Groschner 2022#^c24]]). This shows the inputs can be treated as graded; it does not show that they release transmitter without spikes.
+- **Authors' readings, not measurements.** The glutamate input to Mi1 and Tm3 carries both ON and OFF information, which the authors take to fit a graded signal from L1 ([[Molina-Obando 2019#^c04]]; calcium and glutamate imaging, not voltage). They suggest that release from cool-sensing local neurons may depend on both membrane potential and firing rate ([[Liu 2015#^c27]]). In a fitted passive model of a lateral horn neuron, input to the axon arbor alone strongly depolarises the axon but cannot bring the spike initiation zone to threshold ([[Liu 2022#^c38]]).
+- **What models assume.** The optic-lobe motion model has every neuron passive, leaky, linear and non-spiking, because many early visual neurons do not spike ([[Lappalainen 2024#^c01]]). Release is a threshold-linear function of presynaptic voltage ([[Lappalainen 2024#^c06]]), and the output voltage is rectified ([[Lappalainen 2024#^c28]]). A leaky-integrator head and antennal movement model also releases the rectified voltage, max(0, x), with no spike ([[Ozdil 2026#^c04]]). These are choices; no claim here tests them against recordings of release.
+- **What a model gives.** In a 60-neuron model of the protocerebral bridge and ellipsoid body, a non-spiking version kept a bump with no input, but without the quick bump formation, precision or strong choice between competitors of the spiking version ([[Kakaria 2017#^c32]]). It was checked only against published calcium imaging.
+- **Omitted by whole-brain models.** The leaky integrate-and-fire whole-brain model treats every neuron as spiking and has no non-spiking neurons ([[Shiu 2024#^c23]], [[Shiu 2024#^c42]]). The rate model fitted to one fly's neuropil calcium signals leaves out graded transmission, because FlyWire v783 does not give it ([[Li 2026#^c09]]). Its authors name that omission as shaping whole-brain computation and call their mechanisms hypotheses ([[Li 2026#^c10]]).
+- **Not settled by these.** Which neurons are non-spiking is not listed: the measurements cover a few optic lobe cell types and one antennal lobe type. Nothing here says how many neurons outside the visual system signal gradedly, or how much transmitter a graded cell releases at a given voltage.
+
+**Against the model's assumption** (no graded neurons)
+
+- Optic lobe neurons show graded, luminance-following potentials in vivo ([[Groschner 2022#^c09]], [[Aimon 2019#^c17]]), and other models of that region choose non-spiking cells for that reason ([[Lappalainen 2024#^c01]]). The evidence is for the visual system only.
+- Two whole-brain models say that graded transmission is missing from them ([[Shiu 2024#^c42]], [[Li 2026#^c10]]).
+
+**For it**
+
+- In the one cell type tested for it, antennal lobe projection neurons, output needs spikes ([[Gouwens 2009#^c35]]). The non-spiking circuit model performed worse than the spiking one ([[Kakaria 2017#^c32]]), but that is a model result for one circuit.
 
 ## In the project
 
-Not yet written.
+- The model has none: a neuron has no effect on another until it crosses threshold, and then its full effect.
+- [[limitations#^B2|limitation B2]]; hypothesis H4 of [[saturation]]; [[findings#36. The model's taste result needs glutamate to inhibit in the central brain, and does not care what it does elsewhere|finding 36]] for what it means for the eye ([[Q023 photoreceptor columns|Q023]]). No decision has weighed these claims yet.
 
 ## Claims
 

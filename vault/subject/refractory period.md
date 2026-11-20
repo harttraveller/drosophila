@@ -6,11 +6,37 @@ The time after an action potential in which a neuron cannot fire another.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 7 sources.*
+
+- **No source measured a refractory period in a fly.** Every claim on this page is about a model: six connectome or circuit models and one macaque model. What the fly's own refractory period is, in any cell type, is not in these sources.
+- **They agree on the number the whole-brain models use.** Four fly connectome models set it to 2.2 ms. Shiu 2024 sets it ([[Shiu 2024#^c10]]). An 2026, which runs the Shiu 2024 model on the FlyWire connectome, gives the same value ([[An 2026#^c05]]). Minnick 2026 gives it for the BANC connectome ([[Minnick 2026#^c06]]). FPGAFly 2026 gives it as 22 steps of 0.1 ms, our arithmetic for 2.2 ms ([[FPGAFly 2026#^c06]]). An 2026 runs Shiu 2024's model, and Minnick 2026 uses the parameters of Shiu et al. 2023, so these are one choice repeated and not independent findings.
+- **Other models choose differently.**
+
+| Source | Value | What it is of | Claim |
+|---|---|---|---|
+| Shiu 2024 | 2.2 ms | all neurons, FlyWire female brain model | [[Shiu 2024#^c10]] |
+| An 2026 | 2.2 ms | the same model, FlyWire, Brian2 | [[An 2026#^c05]] |
+| Minnick 2026 | 2.2 ms | BANC female brain and nerve cord model | [[Minnick 2026#^c06]] |
+| FPGAFly 2026 | 22 steps (2.2 ms at 0.1 ms) | MaleCNS model, fixed-point | [[FPGAFly 2026#^c06]] |
+| Schuecker 2017 | 2 ms, absolute | macaque visual cortex model, not the fly | [[Schuecker 2017#^c04]] |
+| Tobin 2017 | 4 ms (a spike closer than this to the last is rejected) | the model's olfactory receptor neurons, a Poisson input; a modelling choice | [[Tobin 2017#^c39]] |
+
+- **What the models do in the refractory time.** After a spike the potential is reset and held ([[Shiu 2024#^c21]], [[Schuecker 2017#^c09]]). In Minnick 2026 synaptic input in that time is discarded ([[Minnick 2026#^c06]]). In FPGAFly 2026 the neuron holds u = g = 0 and does not take up a delivered event ([[FPGAFly 2026#^c07]]). So an event that arrives in the window is lost, not stored.
+- **A spike is not the same as a refractory period.** Kakaria 2017 inserts a templated spike 2 ms long into the voltage trace of its model neurons ([[Kakaria 2017#^c06]]). That claim gives a spike length, not a refractory period.
+- **A refractory period caps a neuron's rate.** Minnick 2026 works out that a driven neuron with a refractory period gives r/(1 + 0.0022 r) spikes per second, 259 per second at 600 Hz ([[Minnick 2026#^c18]]). Schuecker 2017 says the cap is 500 spikes/s for its 2 ms ([[Schuecker 2017#^c24]]). The first is for a neuron that fires at every input event, as in Minnick 2026's drive ([[Minnick 2026#^c17]]).
+- **Some driven neurons have none.** Minnick 2026 drives sensory and visual-projection neurons spike for spike with no refractory period, so that each event fires them ([[Minnick 2026#^c17]]). The source note says this is for olfactory receptor, LC and LPLC neurons; other driven neurons keep it. This is a choice of that model's input, not a finding about those neurons.
+- **Not settled by these:** the real value in fly neurons, and whether it differs between cell types or between spiking and graded cells. Where the 2.2 ms came from is not in these claims beyond two references Shiu 2024 cites for it ([[Shiu 2024#^c10]]), which were not read here. Shiu 2024 did not test how much results depend on it, on the argument that it only changes overall firing rates ([[Shiu 2024#^c53]]). That is an argument and not a test.
+
+**Against the model's assumption / For it**
+
+- **For, weakly.** The 2.2 ms is the value used in the four fly connectome models above, and in a macaque model a similar 2 ms ([[Schuecker 2017#^c04]]). That shows agreement among modellers, not a measurement.
+- **Bearing on runaway (Q014).** In the runaway high-activity state of the macaque model, neurons fire regularly at close to the reciprocal of their refractory period ([[Schuecker 2017#^c25]]). There the refractory period only matters at very high input, where it caps the rate ([[Schuecker 2017#^c24]]). That is a model of another animal; whether it holds for the fly runaway is not shown.
+- **Against, the one claim:** Shiu 2024 leaves the value untested ([[Shiu 2024#^c53]]), so nothing here shows the fly model's results are robust to it.
 
 ## In the project
 
-Not yet written.
+- One value for every neuron, in milliseconds: [model.rs:73](../../crates/drosophila-core/src/kernel/model.rs#L73) `refractory: 2.2,`
+- A driven sensory neuron is not held to it ([[limitations#^B9|limitation B9]]). No decision has weighed these claims yet.
 
 ## Claims
 

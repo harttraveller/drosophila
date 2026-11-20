@@ -7,11 +7,54 @@ How many synaptic contacts a connection, a neuron or a dataset has, and how far 
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 22 sources.*
+
+- **They agree that the count differs between datasets, and that FIB-SEM finds more synapses than serial-section TEM.** [[Scheffer 2025#^c01]] puts it at typically more than 40%; across pairs of large reconstructions the ratio of estimated human-visible counts runs 0.89 to 1.95, mean 1.44 ([[Scheffer 2025#^c02]]). Mi1 output synapses per cell peak near 2300 (FAFB2), 2500 (FAFB) and 3300 (male CNS) ([[Scheffer 2025#^c07]]). [[Berg 2026#^c13]] and [[Berg 2026#^c14]] found the male CNS has generally more synapses than the female brain and scaled its edge weights by 0.79 to compare. [[Eckstein 2024#^c40]] finds median presynapses per neuron of 202 (FAFB-FlyWire) and 386 (HemiBrain).
+- **They differ on the cause.** [[Berg 2026#^c15]] attributes it mostly to technical reasons. [[Scheffer 2025#^c19]] prefers fewer synapses found perpendicular to the cutting plane in SS-TEM, with angle bands of 78/19/2.3% in FAFB against 35/35/30% in the hemibrain ([[Scheffer 2025#^c17]], [[Scheffer 2025#^c18]]). It says sex does not explain it: Mi1 counts match between a female sample and the male CNS ([[Scheffer 2025#^c08]], [[Scheffer 2025#^c09]]). It also says sample size is not enough ([[Scheffer 2025#^c20]]). Fly-to-fly differences of up to 30% appear even among identically raised flies ([[Scheffer 2025#^c05]]).
+- **Detected counts depend on the detector, less so after correction.** Two detectors on the same FAFB images differ by 46% in detected synapses ([[Scheffer 2025#^c15]]); for Mi1 by 34% raw and 8% corrected ([[Scheffer 2025#^c16]]). Of FlyWire presynapses, 32% were erroneous on human review of 4,306 ([[Eckstein 2024#^c39]]).
+
+| Dataset | Detected synapses | Recall | Precision | Claim |
+|---|---|---|---|---|
+| FAFB (first set) | 130.1M | 0.65 | 0.95 | [[Scheffer 2025#^c12]] |
+| FAFB2 | 187.9M | 0.95 | 0.82 | [[Scheffer 2025#^c12]] |
+| hemibrain | 64.1M | 0.80 | 0.80 | [[Scheffer 2025#^c13]] |
+| MANC | 74.5M | 0.80 | 0.80 | [[Scheffer 2025#^c13]] |
+| male CNS | 311.8M | 0.80 | 0.80 | [[Scheffer 2025#^c13]] |
+| FANC | 45.1M | 0.73 | 0.71 | [[Scheffer 2025#^c14]] |
+| BANC | 213.8M | 0.95 | 0.68 | [[Scheffer 2025#^c14]] |
+
+- The same male CNS is given there recall and precision of 0.80 each; [[Berg 2026#^c01]] reports 0.81 and 0.82, with 46 million presynapses and 312 million postsynapses. [[Minnick 2026#^c15]] gives 35.7 million synapses for BANC, against 213.8M detected in the table; the claims do not say why they differ.
+- **Many synapses are not attached to proofread neurons.** Completion rate (both sides proofread) is 41.9% FAFB, 35.25% hemibrain, 40.10% male CNS, 44.43% MANC, 13.67% BANC ([[Scheffer 2025#^c24]]); [[Berg 2026#^c08]] gives 40.1% for the male CNS, and 94% of presynapses against 42% of postsynapses ([[Berg 2026#^c07]], [[Berg 2026#^c09]]). Synapses were not proofread ([[Berg 2026#^c05]]). [[Lin 2024#^c03]] notes unattached synapses and a rate that differs between regions.
+- **Weak connections are unreliable between animals.** Around 60% of single-synapse connections in one hemisphere are absent from another ([[Berg 2026#^c18]]). A connection needs more than 10 synapses in the male for a 90% chance of being in the female, more than 7 the other way ([[Berg 2026#^c19]]). Edges under 11 (male) or 8 (FAFB) synapses are treated as noise, removing 80% of cross-matched connections and about 90% of synapses kept ([[Berg 2026#^c20]]). Left and right sides differ in counts for paired neurons ([[Ozdil 2026#^c17]], [[Berg 2026#^c16]], [[Tobin 2017#^c12]]). By a model, a 20-synapse connection is reported as strong (5 or more) in 1.9% of cases in BANC and 70.55% in MANC ([[Scheffer 2025#^c27]]); that is a model with an arbitrary 0.9 factor ([[Scheffer 2025#^c25]]).
+- **Thresholds in use.** Five synapses: [[Lin 2024#^c02]] (2.6M of 14.7M connections kept), [[Braun 2024#^c15]], [[Dallmann 2026#^c11]], [[Pospisil 2024#^c01]]; two: [[Tastekin 2025#^c13]]. [[Lin 2024#^c06]] saw network statistics not change much with the threshold. [[An 2026#^c26]] says half of the model's connections are single synapses holding 14% of the count, and sugar output is unchanged without them; it holds to up to 5 removed and falls at up to 20 ([[An 2026#^c27]]); on v783 the plateau is lower ([[An 2026#^c33]]). That is a model result.
+
+**Counts per connection, measured in the fly (anatomy):**
+
+| Connection | Synapses | Animal and dataset | Claim |
+|---|---|---|---|
+| ORN to PN, DM6 | about 23 mean | one female, serial-section EM | [[Tobin 2017#^c01]] |
+| PN to PN, DM6 | about 11 mean | same | [[Tobin 2017#^c02]] |
+| one ORN onto one PN | 10 and 36 | same | [[Tobin 2017#^c08]] |
+| thresholded whole-brain connection | 12.6 mean; 5 to 2358 | FlyWire v630 | [[Lin 2024#^c05]] |
+| type-to-type connection (optic lobe) | half under 1.6 | FIB-25/FIB-19 derived | [[Lappalainen 2024#^c24]] |
+| CB0041 left to right and back | 59 and 43 | FlyWire v783 | [[Tastekin 2025#^c04]] |
+
+- Counts per connection span more than two orders of magnitude ([[Liu 2022#^c06]]). Reciprocal connections have more synapses than unidirectional ones ([[Lin 2024#^c21]]); GABAergic connections more than cholinergic ([[Eckstein 2024#^c30]]); the two directions of a pair are weakly correlated or not at all ([[Lin 2024#^c20]]). Inhibitory neurons give more synapses each ([[Ozdil 2026#^c19]]). Most first-hop connections of four pathways have 2 or fewer synapses in 55 to 79% ([[An 2026#^c30]]).
+- **What a synapse is.** A hemibrain annotation is one contact site ([[Liu 2022#^c35]]); a T-bar faces several postsynaptic profiles ([[Tobin 2017#^c07]], [[Scheffer 2025#^c22]]); in FAFB each PSD is its own point ([[Scheffer 2025#^c22]]). Berg detects T-bars and partners only ([[Berg 2026#^c06]]).
+- **For count as strength, in the fly.** In DM6 model units, EPSP size at the soma rose with count (r 0.993 to 0.999, [[Tobin 2017#^c21]]); Tobin concludes count is the dominant factor for ipsilateral against contralateral ([[Tobin 2017#^c28]]). In the lateral horn, synapse density (count over the receiving neuron's surface) predicts mean uEPSP, r² = 0.77 over 135 pairs ([[Liu 2022#^c09]]), falling to 0.42 with the zero points and the five strongest removed ([[Liu 2022#^c11]]); count alone is not density. 54% of pairs sit at zero synapses and zero response ([[Liu 2022#^c15]]). Per-synapse contact area did not vary with count ([[Tobin 2017#^c30]]).
+- **Against count as strength.** In the same lateral-horn data one high-density connection had a smaller response than predicted ([[Liu 2022#^c12]]); location matters ([[Liu 2022#^c18]]). Tobin's right-side PNs have more synapses a connection but a smaller miniature EPSP, with the unitary EPSP the same ([[Tobin 2017#^c26]], [[Tobin 2017#^c27]]). A dendritic synapse's potential decays to 10% at the soma in one model ([[Gouwens 2009#^c29]]). [[Lappalainen 2024#^c08]], [[Lappalainen 2024#^c09]] and [[Lappalainen 2024#^c40]] make strength count times a per-cell-type-pair scale, and say counts give relative not absolute strength. [[Li 2026#^c05]] fits every connection freely and says individual magnitudes are not identified ([[Li 2026#^c17]]). [[Pospisil 2024#^c20]] says a linear effect is proportional to the connectome only in narrow situations ([[Pospisil 2024#^c19]]). Resting activity correlation between regions follows cell count, and synapse counts predict it no better ([[Turner 2021#^c06]], [[Turner 2021#^c18]]); this is calcium imaging of regions, not firing.
+- **What models do with counts.** One weight times count: [[An 2026#^c07]], [[An 2026#^c09]], [[Minnick 2026#^c08]], [[Shiu 2024#^c18]], [[Lin 2024#^c01]] (a proxy), and [[Minnick 2026#^c10]] on the assumption it tracks contact area. Others use the log ([[Ozdil 2026#^c07]]), a tanh ([[Pospisil 2024#^c23]]), the sign alone ([[Pospisil 2024#^c32]]), or a trained scale ([[Lappalainen 2024#^c16]]). With shuffled weights MN9 fired in 1 of 100 runs against 100 of 100 ([[Shiu 2024#^c56]]); [[Shiu 2024#^c48]] says model accuracy is limited by synapse detection. [[Minnick 2026#^c38]]: pathways supplying 2% or more of a neuron's input conduct in the model; those supplying 0.03% or less do not. Both are model results. [[Gouwens 2009#^c34]] and [[Kazama 2009#^c29]] give release-site numbers for olfactory neurons, from models fitted to recordings.
+- **Not settled by these:** which dataset's count is nearer the true count; whether any single weight per synapse holds across cell types; how many true synapses a connection of one to four has, since [[Berg 2026#^c18]] says most single ones differ between hemispheres.
+
+**Against the model's assumption (strength is count times one weight):** [[Liu 2022#^c12]], [[Tobin 2017#^c26]], [[Lappalainen 2024#^c09]], [[Li 2026#^c17]], [[Pospisil 2024#^c20]], [[Turner 2021#^c06]], and the dataset differences above ([[Scheffer 2025#^c02]]).
+
+**For it:** [[Tobin 2017#^c21]], [[Liu 2022#^c09]] (density, not count), [[Shiu 2024#^c56]] (a model result), [[Pospisil 2024#^c32]] on the dimensionality of dynamics.
 
 ## In the project
 
-Not yet written.
+- A connection's strength is its count of contacts times the weight; the counts are the dataset's, unscaled ([[graph file format]]).
+- MaleCNS has 1.9 times the input contacts per neuron of the FlyWire graph the weight was fitted on ([[plan]], section [[plan#8. Risks|8]]); what the sources give for the ratio, and what the model does at each, is in [[fidelity]], section [[fidelity#23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group|23]].
+- [[limitations#^A1|limitation A1]], [[limitations#^B4|limitation B4]]; [[Q014 cause of runaway|Q014]]. No decision has weighed these claims yet.
 
 ## Claims
 
@@ -50,6 +93,13 @@ A theory and simulation study of firing-rate recurrent networks (a "teacher" and
 - [[Beiran 2025#^c25|c25]] *model*. The predictive result held when Gaussian noise was added to the weights and spurious connections were added, the error rising smoothly with the noise.
 - [[Beiran 2025#^c27|c27]] *interpretation*. A connectome gives the structure, the transmitter identities and a count-based or volume-based strength, but leaves unset the neuromodulatory environment, electrical synapses and the properties of single neurons and synapses.
 
+### [[Berg 2025]]
+
+The preprint of the MaleCNS article ([[Berg 2026]] is the published version). One adult male's central nervous system by FIB-SEM, compared with the female FlyWire brain counted from its newer synapse predictions (materialisation 783).
+
+- [[Berg 2025#^c01|c01]] *measurement*. To compare with the female FlyWire brain, all male connection weights (synapse counts) were multiplied by 0.581, a factor from a principal component analysis of the systematic difference between the two datasets; there are more synapses in the male CNS.
+    - qualifies [[Berg 2026#^c13]]
+
 ### [[Berg 2026]]
 
 Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), whole CNS fixed and imaged by eFIB-SEM at 8 nm; synapses and transmitters predicted by networks; compared with the female FAFB/FlyWire brain (v783) and the hemibrain. Anatomy only: no physiology, no model.
@@ -67,6 +117,7 @@ Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), w
 - [[Berg 2026#^c11|c11]] *anatomy*. Keeping only connections of at least 5 synapses leaves 6.24M edges between 165,536 neurons, of the 25.58M edges between 166,483 neurons.
 - [[Berg 2026#^c12|c12]] *anatomy*. There are 84.6 million orphan fragments in the dataset not joined to a neuron, most with very few synapses; 5,207 have 100 or more synaptic partners.
 - [[Berg 2026#^c13|c13]] *measurement*. To compare with the female FlyWire brain, male edge weights (synapse counts) were multiplied by 0.79, the slope of a principal-component fit to male against female weights of edges between isomorphic types; there are generally more synapses in the male CNS.
+    - qualified by [[Berg 2025#^c01]]
 - [[Berg 2026#^c14|c14]] *observation*. Synapse counts for the same connections differ systematically between datasets, and the male counts were scaled down to match the female before they were compared.
 - [[Berg 2026#^c15|c15]] *interpretation*. The systematic difference in synapse counts between datasets is attributed mostly to technical reasons.
 - [[Berg 2026#^c16|c16]] *measurement*. One connection, vpoEN to aSP10C_a, has 420 synapses in the male and 237 in the female, yet the difference is not significant (p = 0.55) once the variation between hemispheres is allowed for.

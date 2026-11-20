@@ -7,11 +7,36 @@ The charge a neuron's membrane holds for each volt, for the whole cell or for ea
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 8 sources.*
+
+- **No source measured membrane capacitance as a number of its own in a fly neuron.** Every value on this page is a model constant. The one source with recordings (Gouwens 2009) fitted a passive model to whole-cell recordings of antennal lobe projection neurons, and the capacitance is a fitted parameter of that model [[Gouwens 2009#^c03]] [[Gouwens 2009#^c04]]. The other fly values are chosen or copied for models [[Groschner 2022#^c15]] [[Liu 2022#^c25]] [[Tobin 2017#^c33]] [[Kakaria 2017#^c02]] [[Shiu 2024#^c11]] [[Hurkey 2023#^c41]].
+- **Specific capacitance (per area), as the sources give it:**
+
+| Source | Value | What it is | Cell type, preparation | Claim |
+|---|---|---|---|---|
+| Gouwens 2009, Cell 3 | 0.8 μF cm⁻² | fitted | projection neuron, in vivo recording, model fitted in NEURON | [[Gouwens 2009#^c03]] |
+| Gouwens 2009, Cells 1 and 2 | 2.6 and 1.5 μF cm⁻² | fitted | two other cells, same morphology | [[Gouwens 2009#^c04]] |
+| Gouwens 2009, tuft of 511, 1,023, 2,047 branches | 0.80, 0.79, 0.61 μF cm⁻² | fitted | Cell 3 model with a larger tuft | [[Gouwens 2009#^c06]] |
+| Tobin 2017 | 0.8 μF/cm² | taken from Gouwens 2009 (DM1 projection neurons) | DM6 projection neurons, models on an EM reconstruction | [[Tobin 2017#^c33]] |
+| Liu 2022 | 0.6 μF/cm² | fitted, one value for every neuron | lateral horn neurons, brain explant, models | [[Liu 2022#^c25]] |
+| Groschner 2022 | 1 μF cm⁻² | assumed | T4 neuron, passive models | [[Groschner 2022#^c15]] |
+| Shiu 2024 | 2 μF cm⁻² | set | whole-brain integrate-and-fire model | [[Shiu 2024#^c11]] |
+| Kakaria 2017 | 0.002 μF on 10^-3 cm^2, so 2 μF cm⁻² (our arithmetic) | set | 60-neuron central complex model | [[Kakaria 2017#^c02]] |
+
+- **Whole-cell capacitance** is given by two models: 0.13 nF for a flight motoneuron in a single-compartment model [[Hurkey 2023#^c41]], and 250 pF in a model of macaque cortex, which is not the fly [[Schuecker 2017#^c06]].
+- **Where they agree.** The fitted or assumed per-area values lie between 0.6 and 2.6 μF cm⁻², and most cluster near 1 [[Gouwens 2009#^c03]] [[Gouwens 2009#^c04]] [[Liu 2022#^c25]] [[Groschner 2022#^c15]] [[Shiu 2024#^c11]].
+- **Where they differ, and by what.** The fits to three cells of one type gave 0.8, 1.5 and 2.6 μF cm⁻², and all were called physiologically realistic [[Gouwens 2009#^c04]] [[Gouwens 2009#^c05]]. Tuft size in the model moved the fitted value from 0.80 to 0.61 μF cm⁻² [[Gouwens 2009#^c06]]. The value also depends on the other two constants: resistance, capacitance and intracellular resistivity can trade off against each other, so the time constant and electrotonic distances are better determined than the three raw values [[Gouwens 2009#^c09]]. The spread between models is therefore partly a spread in fits and not necessarily in membranes.
+- **What models assume.** Liu 2022 holds the constants uniform within and between neurons, so cells differ only in size and shape [[Liu 2022#^c27]]. Kakaria 2017 and Shiu 2024 give every neuron one value [[Kakaria 2017#^c02]] [[Shiu 2024#^c11]]. Tobin 2017 reused DM1 values for DM6 neurons, and its conclusions held with the constants of two other recorded cells, apart from a small left to right difference in one unitary EPSP [[Tobin 2017#^c33]] [[Tobin 2017#^c41]].
+- **Neglected in one model.** Groschner 2022 left capacitance out of its single-compartment model of T4 because the neuron is electrically compact, and put 1 μF cm⁻² in its compartment model [[Groschner 2022#^c11]] [[Groschner 2022#^c15]].
+- **Gap junctions.** In the Hurkey 2023 model, gap junctions act as an effective extra leak and capacitance, so coupling changes firing rates [[Hurkey 2023#^c56]]. This is a model result, not a measurement.
+- **Not settled by these.** No source gives the capacitance of one named cell type from a direct measurement, nor any value for a neuron outside the antennal lobe, optic lobe, lateral horn and flight motor circuits. No source tests whether the capacitance differs between cell types.
+- **For the model's assumption of one set of constants for every neuron.** Several fly models do the same with one capacitance [[Liu 2022#^c27]] [[Kakaria 2017#^c02]] [[Shiu 2024#^c11]]. These are other models' assumptions and are not evidence that cells are alike.
+- **Against it.** Fits to three cells of one type gave different values [[Gouwens 2009#^c04]] [[Gouwens 2009#^c05]], so the constants are not known to be the same even within a type. Because the constants trade off, the time constant is the better-determined quantity [[Gouwens 2009#^c09]].
 
 ## In the project
 
-Not yet written.
+- The model has none of its own: only the product with the resistance appears, as the time constant ([model.rs:71](../../crates/drosophila-core/src/kernel/model.rs#L71) `tau_membrane: 20.0,`).
+- [[limitations#^B1|limitation B1]]. No decision has weighed these claims yet.
 
 ## Claims
 

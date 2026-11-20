@@ -7,11 +7,56 @@ Whether a connection raises or lowers the receiving neuron's voltage, and what d
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 29 sources.*
+
+- **Where they agree: acetylcholine excites and GABA inhibits.** In recordings from fly neurons, acetylcholine depolarised and drove firing of the large ventrolateral clock neurons (lLNv) in an explant ([[McCarthy 2011#^c20]], [[McCarthy 2011#^c21]]; reversal near −9 mV, [[McCarthy 2011#^c25]]). R5 spikes evoked small depolarisations in a paired compass neuron (EPG), nearly abolished by mecamylamine ([[Ho 2022#^c13]]). GABA stopped lLNv firing, with a current reversing at −48 mV against a calculated chloride potential of −48.1 mV ([[McCarthy 2011#^c27]], [[McCarthy 2011#^c30]]). Knocking down GABA-A receptors in flight motoneurons raised their firing ([[Hurkey 2023#^c21]]). These are a few cell types.
+- **Every whole-brain or circuit model uses that rule as given.** Acetylcholine is positive and GABA negative in [[Shiu 2024#^c20]], [[An 2026#^c09]], [[Braun 2024#^c11]], [[Ozdil 2026#^c09]], [[Minnick 2026#^c11]], [[Pospisil 2024#^c02]], [[Pospisil 2024#^c03]], [[Dallmann 2026#^c13]] and [[Li 2026#^c03]]. The sign is the sending neuron's, from a predicted transmitter, and a neuron is taken to use one transmitter ([[Eckstein 2024#^c15]], [[Lin 2024#^c09]]). Sources that read the receiving cell as well do so only in a minority of cases ([[Lappalainen 2024#^c11]], [[Lappalainen 2024#^c14]]).
+- **Where they differ: glutamate.** The whole-brain models call it inhibitory ([[Shiu 2024#^c32]], [[Minnick 2026#^c12]], [[Lin 2024#^c08]], [[Braun 2024#^c13]]). The same sources say it can be either ([[Shiu 2024#^c32]], [[Lin 2024#^c08]], [[Braun 2024#^c12]]), and that the sign depends on the receptor ([[Eckstein 2024#^c23]], [[Tastekin 2025#^c06]]). Nobody here predicts it at brain scale ([[Shiu 2024#^c33]]).
+- **Where they differ: the other transmitters.** Dopamine, serotonin and octopamine are excitatory in [[Shiu 2024#^c29]] and [[Minnick 2026#^c11]], but dopamine only in [[Pospisil 2024#^c02]] and [[Ozdil 2026#^c09]], with serotonin and octopamine negative in [[Pospisil 2024#^c03]]. Histamine is inhibitory in [[Minnick 2026#^c11]] and [[Lappalainen 2024#^c12]]. [[Braun 2024#^c13]] leaves neuromodulators out and [[Dallmann 2026#^c13]] gives unreliable predictions weight zero. [[Shiu 2024#^c45]] says an excitatory or inhibitory spiking neuron will model them less well.
+
+| Fly measurement of glutamate | Cell | Result | Claim |
+|---|---|---|---|
+| Explant, patch clamp, bath 1 mM | lLNv | firing stopped, potential −57.0 to −40.8 mV; current reverses at −44.1 ± 0.6 mV, tracking chloride | [[McCarthy 2011#^c32]], [[McCarthy 2011#^c33]], [[McCarthy 2011#^c34]] |
+| In vivo, puff on dendrites | T4 | hyperpolarised 3.72 ± 0.61 mV; gone with GluClα RNAi | [[Groschner 2022#^c01]], [[Groschner 2022#^c03]] |
+| In vivo calcium imaging, GluClα null | Mi1, Tm3 | light responses largely absent (a calcium signal, not voltage) | [[Molina-Obando 2019#^c36]] |
+| Expression system (not a fly neuron) | two fly glutamate receptors | cation channels opened by glutamate; no chloride channel among the six tried | [[Li 2016#^c22]] |
+
+- **What was measured for glutamate in the fly** all points to inhibition in those cells: lLNv and T4 above, and the GluClα results in the visual system ([[Molina-Obando 2019#^c32]], [[Molina-Obando 2019#^c43]]). In lLNv the cell is inhibited while depolarised ([[McCarthy 2011#^c32]]). Where glutamate excites is inferred, not recorded: from kainate-receptor expression in Tm5c ([[Karuppudurai 2014#^c13]]), from the suspected MBON26 to DNa03 route ([[Eckstein 2024#^c26]]), and from 80% of central-brain neurons expressing both GluClα and an excitatory ionotropic receptor ([[Eckstein 2024#^c22]], by the authors' calculation from RNA sequencing). The authors in [[Liu 2015#^c18]] took glutamatergic local neurons as inhibitory without testing.
+- **Muscle and motoneurons:** GluClα sits outside the synapse in adult leg and flight muscle, and is thought unlikely to carry fast inhibition there ([[Sustar 2026#^c14]], [[Sustar 2026#^c16]]).
+- **The sign is not always the transmitter's.** The same receptor, mAChR-A, excites antennal-lobe local neurons and inhibited Kenyon cells ([[Rozenfeld 2019#^c10]]). Dopamine's sign is said to depend on the cell ([[Ichinose 2017#^c05]]). A chloride-channel histamine receptor may excite PDF neurons, by the authors' suggestion ([[Oh 2013#^c22]]). A proprioceptive input that usually excites a motor neuron sometimes inhibited it ([[Azevedo 2020#^c27]]). The authors in [[Hurkey 2023#^c36]] conclude that an electrical synapse can reverse the sign of an input. The connectome itself holds no sign ([[Turner 2021#^c01]], [[Tobin 2017#^c19]]).
+
+| Transmitter prediction from images | Accuracy | Claim |
+|---|---|---|
+| FlyWire, six transmitters | 87% per synapse, 94% per neuron, 91% per known type | [[Eckstein 2024#^c01]] |
+| Held-out neurons, MaleCNS | 99.6% acetylcholine, 94.1% GABA, 98.9% glutamate | [[Berg 2026#^c35]] |
+| Same, as used by [[Lin 2024]] | 87% per synapse | [[Lin 2024#^c11]] |
+
+- **The predictions fail in known places.** Glutamate and GABA are the commonest confusion ([[Eckstein 2024#^c06]]). Of 5,700 optic-lobe neurons from known glutamatergic types, 61% were called glutamate and 30% GABA ([[Eckstein 2024#^c05]]). Kenyon cells were called dopaminergic in 99.9% of cases ([[Eckstein 2024#^c07]]). Serotonin was right for 33% of known types ([[Eckstein 2024#^c04]]). Where the connectome's verified transmitter is recorded, it disagrees in sign with the prediction for 2,732 of 60,448 neurons, mostly in the optic lobe ([[Minnick 2026#^c16]]). Transmitters outside the six are forced into one of them ([[Eckstein 2024#^c10]]), and one type may carry several ([[Eckstein 2024#^c18]]).
+- **What the sign decides, in models.** Signing every antennal-lobe local neuron inhibitory gave 1.4% of Kenyon cells active, below the fly's range ([[Minnick 2026#^c29]]); the two APL neurons, predicted cholinergic, excite in the model although the annotation lists GABA ([[Minnick 2026#^c31]], [[Minnick 2026#^c32]]). Accurate preferred contrast in an optic-lobe model needs the signs and not the counts ([[Lappalainen 2024#^c34]]). A circuit search found nearly every class could be reversed except two ([[Kakaria 2017#^c31]]).
+- **Share inhibitory.** 40% of connections ([[An 2026#^c29]]); 42.5% of synapses ([[Minnick 2026#^c14]]); 0.6 of neurons excitatory ([[Li 2026#^c04]]); in one network 77% of neurons but 55% of synapses excitatory ([[Ozdil 2026#^c19]]).
+- **Not settled by these:** where glutamate excites in the fly brain; the sign for dopamine, serotonin, octopamine, histamine and unpredicted transmitters; how often one cell type uses more than one transmitter; and which predictions to trust below the confidence levels in [[Eckstein 2024#^c38]].
+
+**Against the model's assumption** (sign from the sending neuron's predicted transmitter, GABA and glutamate inhibit):
+
+- Glutamate in the fly is measured as inhibitory in lLNv and T4, but not as inhibitory everywhere; no source here measured excitation by glutamate in a fly neuron. Excitation is inferred ([[Karuppudurai 2014#^c13]], [[Eckstein 2024#^c26]]) and several sources say it can occur ([[Braun 2024#^c12]], [[Shiu 2024#^c32]]).
+- The same receptor, or the same transmitter, can have different signs in different cells ([[Rozenfeld 2019#^c10]], [[Ichinose 2017#^c05]], [[Lappalainen 2024#^c15]]).
+- The predictions err in sign for some neurons ([[Minnick 2026#^c16]]).
+- A model with no ongoing activity cannot show inhibition: seven regions evoked nothing, three of them because 71 to 100% of their output synapses came from cells signed inhibitory ([[Minnick 2026#^c41]], [[Minnick 2026#^c42]]).
+- Removing weak edges turned bitter suppression into enhancement, and disinhibited a silent pathway ([[An 2026#^c22]], [[An 2026#^c25]], [[An 2026#^c28]]). The noiseless version held ([[An 2026#^c23]]). This bears on Q014 as a model result, not a fly one.
+- The model failed for neurons predicted inhibitory (Tentacular, Phantom) ([[Shiu 2024#^c78]]).
+- No electrical synapses: they are weak but present between flight motoneurons ([[Hurkey 2023#^c25]]), and are listed as outstanding ([[Eckstein 2024#^c42]]).
+
+**For it:**
+
+- Making glutamate excitatory raised the activation screen's false positives from 1% to 16% ([[Shiu 2024#^c35]]), and the bitter and Ir94e inhibition was lost ([[Shiu 2024#^c34]]). That is 106 cell types, not a test of any one synapse.
+- The model's calls held where checked: JO-CE but not JO-F drives aBN1 ([[Shiu 2024#^c76]]); activating c23 neurons, inhibitory in the model, suppressed grooming ([[Ozdil 2026#^c29]]).
+- Changing the inhibitory to excitatory weight ratio by 50% changed little ([[Shiu 2024#^c51]]), and net excitation to descending neurons was the same with glutamatergic interneurons taken either way ([[Dallmann 2026#^c14]]).
 
 ## In the project
 
-Not yet written.
+- A connection takes its sign from the predicted transmitter of the sending neuron. The published rule: [policy.rs:203](../../crates/drosophila-core/src/data/policy.rs#L203) `glutamate: Effect::Inhibitory,` and [policy.rs:208](../../crates/drosophila-core/src/data/policy.rs#L208) `unknown: Effect::Excitatory,`
+- A sign can be given to one cell type ([policy.rs:209](../../crates/drosophila-core/src/data/policy.rs#L209) `by_type: BTreeMap::new(),`) and, in an experiment, to any group of neurons or to the connections from one group to another ([[bench]]). It cannot be read from the receiving cell's receptors: no table of them is in the project.
+- [[sign policy explained]]; [[limitations#^A3|limitation A3]], [[limitations#^B5|limitation B5]]; hypotheses H1 and H3 of [[saturation]]; [[Q031 where glutamate excites|Q031]], [[Q012 lln1 bc sign|Q012]]. No decision has weighed these claims yet.
 
 ## Claims
 

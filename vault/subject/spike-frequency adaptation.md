@@ -7,11 +7,29 @@ A neuron firing less for the same input the longer the input lasts, and the slow
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 5 sources.*
+
+The claims here are thin. No source in the fly measured spike-frequency adaptation of a neuron as such (a fall in firing during a constant current step, with its time course). What the page holds is adaptation at the level of sense organs and circuits, a few remarks on sustained firing, and one model's note on what it lacks.
+
+- **Adaptation of the response to a steady stimulus is common in the fly.** In the leg's stretch-sense neurons, two kinds stay active for as long as the leg is held (tonic, non-adapting) and three respond only during movement (phasic, adapting) ([[Mamiya 2018#^c01]]). Claw neurons held their calcium response through the hold ([[Mamiya 2018#^c02]]); hook neurons responded only at the start of a movement and the response fell away quickly ([[Mamiya 2018#^c03]]); club neurons responded in bursts to each movement ([[Mamiya 2018#^c04]]). This is a calcium signal in axons, not voltage or spikes, and it is the response of a sense organ and its axon, not of a cell's own current.
+- **Temperature-sensing projection neurons adapt, by type.** The baseline firing rate of every projection neuron type adapted almost completely, within a few minutes, to a change in bath temperature within 23 to 25 °C ([[Liu 2015#^c06]]). Fast-cool neurons adapted strongly to a sustained decrease and slow-cool neurons little ([[Liu 2015#^c28]]). Warm neurons adapted to prolonged increases, and warm-cool neurons adapted strongly to sustained stimuli ([[Liu 2015#^c29]]). Slow-cool neurons adapt little to large steps, yet their responses to small steps adapt strongly ([[Liu 2015#^c30]]). These are whole-cell recordings in the fly, but the stimulus acted on the antenna, so the adaptation may lie in the sense organ, in the synapses, or in the cell; the claims do not say which.
+- **A slower and a faster process are told apart in the antennal lobe.** The authors distinguish a slower effect of a receptor, on the scale of seconds, from the faster intrinsic transience of the local neurons (hundreds of milliseconds), and describe a slow presynaptic depression over tens of seconds in olfactory receptor neurons ([[Rozenfeld 2019#^c25]]). This is an interpretation, not a measurement in the claim itself.
+- **Current injection gave no clear sign of adaptation in the cells tested.** Flight motoneurons respond to a constant injected current with slow tonic firing ([[Hurkey 2023#^c09]]). Constant light activation of the same cells gave a few spikes and then silence, which the authors think was a depolarization block, not adaptation ([[Hurkey 2023#^c23]]). Evoked spiking in compass (EPG) neurons did not rise overall after sleep deprivation, but was higher at 100 pA ([[Ho 2022#^c04]]); the authors read this as no change in the cell's own excitability ([[Ho 2022#^c08]]). That bears on excitability, not on adaptation, and no values are in the claims.
+- **What a model assumes.** A spiking model of macaque visual cortex has no short-term synaptic plasticity, synaptic scaling or spike-frequency adaptation, and its authors suggest these may keep a real network out of the high-activity state ([[Schuecker 2017#^c37]]). This is a model of another animal and a suggestion, not a result.
+
+**Not settled by these:**
+- How much a fly neuron's firing falls under a constant current, and over what time. No claim gives it.
+- Whether the slow adaptation in projection neurons ([[Liu 2015#^c06]]) is a property of the cell or of its inputs.
+- Which fly neurons have slow currents at all.
+
+**Against the model's assumption of no adaptation.** The fly's sense organs and some second-order neurons adapt to steady stimuli ([[Mamiya 2018#^c01]], [[Liu 2015#^c06]], [[Liu 2015#^c29]]), so a steady input does not stay steady further in. The evidence is for sensory and circuit adaptation, not for adaptation inside a neuron. Weak evidence that adaptation could bear on runaway activity comes only from a model of a macaque ([[Schuecker 2017#^c37]]).
+
+**For it.** Flight motoneurons gave slow tonic firing to constant current ([[Hurkey 2023#^c09]]), and claw stretch neurons held their response ([[Mamiya 2018#^c02]]). Neither shows a fall over time, but neither is a test for one.
 
 ## In the project
 
-Not yet written.
+- The model has none: a neuron under steady input fires at a steady rate.
+- [[limitations#^B6|limitation B6]], [[limitations#^B10|limitation B10]]; hypothesis H7 of [[saturation]]. No decision has weighed these claims yet.
 
 ## Claims
 

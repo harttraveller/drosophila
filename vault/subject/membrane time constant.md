@@ -6,11 +6,46 @@ How fast a neuron's membrane voltage relaxes after a small input: its resistance
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 17 sources.*
+
+No source in this set measured a membrane time constant in a fly neuron and printed it. The only fly measurement is one study of antennal lobe projection neurons, and it gives resistance and capacitance per area, not a time constant. Everything else is a model's setting.
+
+- **Measured in the fly (one cell type, one study).** In adult female antennal lobe projection neurons (mostly glomerulus DM1), in vivo whole-cell recording, a passive compartmental model was fitted to each cell's responses to small current pulses. It gave one uniform specific membrane resistance and capacitance per cell ([[Gouwens 2009#^c03]], [[Gouwens 2009#^c04]], [[Gouwens 2009#^c07]]). The paper prints no time constant. Resistance times capacitance gives 16.6, 21.6 and 30.6 ms for the three cells (our arithmetic). That is a spread of about two-fold among cells of one type ([[Gouwens 2009#^c05]]).
+- **The raw values trade off.** The three fitted values can trade against each other and give the same time constant, so the time constant and electrotonic distances are better determined than the raw values ([[Gouwens 2009#^c09]]). Enlarging the model's synthetic dendritic tuft moved resistance and capacitance in opposite ways and left the electrotonic structure little changed ([[Gouwens 2009#^c06]]). The model assumes no voltage-gated amplification on the way to the soma, and the authors say they cannot rule it out ([[Gouwens 2009#^c40]]).
+- **Other fly values are assumptions inside models.** A T4 model assumed a membrane resistance of 28 kΩ cm² ([[Groschner 2022#^c14]]). The model of the DM6 projection neurons reused the DM1 values from the study above ([[Tobin 2017#^c33]]). A lateral horn neuron model used 0.6 μF/cm² ([[Liu 2022#^c25]]). A flight motoneuron model gave a leak conductance of 0.008624 µS and a leak reversal of -60 mV ([[Hurkey 2023#^c42]]). A central complex model gave every neuron 10 MΩ membrane resistance ([[Kakaria 2017#^c04]]). None of these claims states a time constant.
+- **Where the time constant is neglected.** For T4 neurons, which are electrically compact, the single-compartment model dropped capacitance and computed voltage as a conductance-weighted mean of reversal potentials, because capacitive currents and their time constants were short compared with the steady-state and synaptic currents ([[Groschner 2022#^c11]], [[Groschner 2022#^c17]]). Varying axial and membrane resistance over a plausible range changed the compartmental model's output little ([[Groschner 2022#^c16]]).
+
+### Values set in network models
+
+| Source | Value | Of what | Kind of model | Claim |
+|---|---|---|---|---|
+| An 2026 | 20 ms | every neuron, FlyWire female brain | leaky integrate-and-fire | [[An 2026#^c03]] |
+| FPGAFly 2026 | 20 ms | every neuron, MaleCNS | fixed-point leaky integrate-and-fire | [[FPGAFly 2026#^c03]] |
+| Minnick 2026 | 20 ms | every neuron, BANC | leaky integrate-and-fire, Shiu parameters | [[Minnick 2026#^c03]] |
+| Schuecker 2017 | 10 ms | every neuron, macaque visual cortex (not the fly) | leaky integrate-and-fire | [[Schuecker 2017#^c03]] |
+| Pospisil 2024 | 0.5 ms | simulated circuits, tuned by hand | rate model | [[Pospisil 2024#^c12]] |
+| Pospisil 2024 | 10 ms | toy conductance model | conductance model | [[Pospisil 2024#^c16]] |
+| Ozdil 2026 | 30 ms start, kept 0 to 150 ms | each neuron, trained | leaky integrator | [[Ozdil 2026#^c06]] |
+| Lappalainen 2024 | 50 ms start, trained | each cell type, optic lobe | non-spiking, threshold-linear | [[Lappalainen 2024#^c19]] |
+| Maesani 2015 | allowed 0.05 to 50 (unit not given on the page) | each neuron, 1 to 5 neurons | rate network fitted to walking bouts | [[Maesani 2015#^c16]] |
+| Beiran 2025 | 1 (unit of time); 0.2 for premotor and motor neurons in one teacher | all neurons | firing-rate network | [[Beiran 2025#^c01]], [[Beiran 2025#^c10]] |
+
+- **The whole-brain spiking models share one constant.** Three whole-brain models of different connectomes use 20 ms for every neuron ([[An 2026#^c03]], [[FPGAFly 2026#^c03]], [[Minnick 2026#^c03]]). Minnick 2026 says it uses the parameters of Shiu et al. The origin model defines the constant as membrane capacitance times membrane resistance ([[Shiu 2024#^c12]]). It relaxes the voltage towards rest plus the conductance variable ([[Shiu 2024#^c02]]).
+- **Models that fit the time constant give different values from the same start.** Per-neuron or per-type constants were trained in four models ([[Li 2026#^c06]], [[Lappalainen 2024#^c05]], [[Ozdil 2026#^c06]], [[Maesani 2015#^c16]]). In the whole-brain rate model fitted to one fly's neuropil calcium signals, training shortened the constants of lamina cell L1, which made up about 28% of the shortened tail ([[Li 2026#^c37]]). The authors say this matches the neurons with the shortest documented temporal kernels ([[Li 2026#^c38]]). This rests on calcium signals of one resting fly, not on recordings of single neurons.
+- **Shared constants did worse in the optic lobe model.** Merging 63 cell types into three types with shared time constants, resting potentials and synapse strengths gave predictions as poor as random parameters ([[Lappalainen 2024#^c36]]). No integration step smaller than 20 ms improved task performance ([[Lappalainen 2024#^c29]]). This is a non-spiking model of the optic lobe, not a measurement.
+- **Not settled by these.** The values in the table range from 0.5 ms to 50 ms, with different units and model types, and are not a measurement. No source gives a membrane time constant for any cell type other than antennal lobe projection neurons. Another study says the parameters needed to evaluate the fly's dynamics, including membrane time constants, are not available ([[Pospisil 2024#^c21]]). It adds that differences in membrane time constant between neurons can break the proportionality of the dynamics to the connectome ([[Pospisil 2024#^c20]]).
+
+### Against the model's assumption / For it
+
+- **For 20 ms as an order of magnitude.** The three cells' products of 16.6 to 30.6 ms (our arithmetic) bracket 20 ms ([[Gouwens 2009#^c03]], [[Gouwens 2009#^c04]]). This is one cell type, in the antennal lobe, in vivo.
+- **Against one value for every neuron.** The three cells of one type differ about two-fold ([[Gouwens 2009#^c05]]). Where constants were fitted, they moved by cell type and by neuron ([[Li 2026#^c37]], [[Lappalainen 2024#^c36]]). A rate-model study says neuron-to-neuron differences can break the link between connectome and dynamics ([[Pospisil 2024#^c20]]).
+- **Robustness not tested.** The origin model did not test sensitivity to the time constant, on the argument that it only changes overall firing rates ([[Shiu 2024#^c53]]). That is an argument and not a test.
+- **Questions Q014, Q016, Q031.** No claim here bears on them directly.
 
 ## In the project
 
-Not yet written.
+- One value for every neuron, in milliseconds: [model.rs:71](../../crates/drosophila-core/src/kernel/model.rs#L71) `tau_membrane: 20.0,`
+- [[limitations#^B1|limitation B1]]. No decision has weighed these claims yet.
 
 ## Claims
 

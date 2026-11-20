@@ -747,3 +747,58 @@ Costs are in [[benchmarks]].
 
 What this does not show: that a tick of 1 ms is right. It shows that these experiments' conclusions do not hang on the tick, and which of their numbers do.
 
+## 23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group
+
+2026-11-20, for [[Q014 cause of runaway|Q014]], [[Q016 resting state|Q016]] and [[Q031 where glutamate excites|Q031]], after the sources of the model's footing were read into the vault. Five experiments written before they were run, in `crates/drosophila-core/experiments/`; the brain alone, graph `48585d6a`, harness `f80da04e`, 6 seeds each but for the two of the weight (12), `flybench run`. No model was changed. Rates are spikes per second per neuron; `spikes` is the whole network's spikes per second.
+
+**The weight carried to another connectome** (`the-weight-carried-to-another-connectome.json`, `the-weight-carried-and-the-sugar-pathway.json`). The published signs; sugar on the labellum for 300 ms; the weight per contact scaled by four ratios between MaleCNS's contact counts and FlyWire's.
+
+| Weight per contact | Where the ratio is from | `spikes` 200 to 700 ms after the sugar ended | [[MN9]] while the sugar is on |
+|---|---|---|---|
+| 0.275 mV | the published value | 1,212,944 ± 3,713 | 85.8 ± 6.2 |
+| 0.217 mV (× 0.79) | the factor the dataset's authors apply to compare with FlyWire v783 ([[Berg 2026#^c13]]) | 838,737 ± 2,992 | 60.8 ± 7.6 |
+| 0.185 mV (÷ 1.49) | the male CNS has 1.49 times the synapses of FAFB's newer synapse set ([[Scheffer 2025#^c03]]) | 628,786 ± 1,384 | 45.0 ± 8.1 |
+| 0.160 mV (× 0.581) | the factor the same authors' preprint gives for the same step ([[Berg 2025#^c01]]) | 486,630 ± 1,750 | 41.0 ± 6.1 |
+| 0.145 mV (÷ 1.9) | this project's count against the FlyWire v630 graph the weight was fitted on ([[plan]], section [[plan#8. Risks|8]]) | 151,996 ± 187,844 | 29.4 ± 5.7 |
+
+- These two experiments were run with 12 seeds. At the three published ratios the network still fires without end after the input is gone. At the project's own ratio the spread is larger than the mean: some flies run away and some fall silent.
+- The sugar pathway works at every one of these weights.
+- The Kenyon cells fire at 122, 79.8, 56.5, 39.8 and 11.0 Hz in the five arms after the input has ended, and the projection neurons of the antennal lobe at 128, 109, 97.9, 88.8 and 34.6 Hz.
+
+**The nose's own firing** (`the-noses-own-firing-settled.json`, `the-noses-own-firing-shiu.json`). Nothing is done to the fly. Every olfactory receptor neuron (2,639) is given random spikes at a spontaneous rate measured in the fly: 3.44 Hz ([[Kazama 2009#^c02]], DM4 receptor neurons) or 2.2 Hz ([[Tobin 2017#^c38]], DM6, inferred). Two further arms force random spikes on every neuron at 2 or 5 Hz, as [[Minnick 2026#^c43]] did: an experimenter's input. Measured over the second second of two.
+
+| | Receptor neurons | Projection neurons | Local neurons of the antennal lobe | Kenyon cells | Descending neurons | `spikes` |
+|---|---|---|---|---|---|---|
+| `settled`, nothing | 0 | 0 | 0 | 0 | 0 | 0 |
+| `settled`, receptor neurons at 3.44 Hz | 3.44 | 0.63 ± 0.32 | 4.70 ± 1.26 | 0.000 | 0.044 | 12,254 ± 1,625 |
+| `settled`, receptor neurons at 2.2 Hz | 2.21 | 0.26 ± 0.02 | 2.11 ± 0.06 | 0 | 0.008 | 7,096 ± 57 |
+| `settled`, 2 Hz forced on every neuron | 2.01 | 2.48 ± 0.39 | 6.75 ± 1.09 | 1.99 | 4.24 | 433,736 ± 3,921 |
+| `settled`, 5 Hz forced on every neuron | 5.01 | 12.1 ± 1.5 | 27.4 ± 2.7 | 5.00 | 9.70 | 1,030,973 ± 5,045 |
+| `shiu`, receptor neurons at 3.44 Hz | 14.3 | 132 | 184 | 124 | 9.65 | 1,231,188 ± 1,818 |
+| `shiu`, receptor neurons at 2.2 Hz | 12.8 | 131 | 183 | 123 | 9.57 | 1,223,075 ± 1,726 |
+| `shiu`, 2 Hz forced on every neuron | 39.3 | 559 | 955 | 133 | 36.4 | 3,659,327 ± 4,518 |
+| `shiu`, 5 Hz forced on every neuron | 41.4 | 561 | 957 | 135 | 38.9 | 4,210,219 ± 4,358 |
+
+- In the fly the projection neurons fire at 1 to 5 spikes a second with no odour ([[Kazama 2009#^c01]]). Under `settled` they fire at 0.63 and 0.26: below it. Under `shiu` at 131 and 132: the runaway.
+- Under `settled` the network stays where the input puts it. With the receptor neurons at 3.44 Hz, 9,078 of the 12,254 spikes a second are the receptor neurons' own (our arithmetic: 2,639 × 3.44) and about 3,200 are everything else. Forced spikes at 2 Hz on 166,700 neurons are 333 thousand a second, and the network adds about 100 thousand; at 5 Hz, 834 thousand and about 200 thousand.
+- Under `shiu` the receptor neurons' own firing is enough to start the runaway, and the receptor neurons themselves are then driven to 13 to 14 Hz by what comes back to them.
+
+**What one sign of glutamate costs** (`what-one-sign-of-glutamate-costs.json`). `settled`; sugar, or sugar and bitter, on the labellum; the glutamate neurons of one group at a time made excitatory, the rest left inhibitory. The result looked for is the one the published article ties to the sign of glutamate: bitter lowers [[MN9]]'s answer to sugar ([[Shiu 2024#^c66]], [[Shiu 2024#^c34]]).
+
+| Glutamate excites | Neurons | [[MN9]], sugar | [[MN9]], sugar and bitter | `spikes`, sugar |
+|---|---|---|---|---|
+| nowhere (the model as it is) | 0 | 22.8 ± 2.7 | 0 | 18,382 ± 1,151 |
+| everywhere | 29,443 | 0.5 ± 0.6 | 22.2 ± 2.5 | 3,116,821 ± 12,160 |
+| in the central brain (`cb_intrinsic`) | 6,705 | 0.8 ± 1.8 | 39.8 ± 12.7 | 2,011,117 ± 79,028 |
+| in the optic lobes (`ol_intrinsic`, `visual_projection`, `visual_centrifugal`) | 19,921 | 15.2 ± 5.5 | 0 | 140,413 ± 10,983 |
+| in the nerve cord (`vnc_intrinsic`) | 2,104 | 24.6 ± 1.3 | 0 | 19,145 ± 1,167 |
+| in ascending and descending neurons | 231 | 23.4 ± 2.5 | 0 | 18,718 ± 826 |
+| in motor neurons | 306 | 24.7 ± 6.7 | 0 | 21,412 ± 7,799 |
+
+- The counts of neurons are from the dataset's table (`consensus_nt` glutamate, by `superclass`); the graph file has 29,302 glutamate neurons ([[sign policy explained]]), so a few of each group are not in it.
+- Bitter abolishes the answer to sugar unless the glutamate neurons of the central brain excite. With those excitatory the network runs away (2 to 3 million spikes a second) and what [[MN9]] then does is not a response to taste.
+- The sign of glutamate in the nerve cord, in ascending and descending neurons and in motor neurons makes no difference to this result. In the optic lobes it lowers the answer to sugar (15.2 against 22.8) and raises the whole network's firing eightfold with no light on the eye, and bitter still abolishes the answer.
+
+What this does not show: what the sign of glutamate is in the fly, anywhere. It shows which groups this one result depends on.
+
+Twenty-five expectations were written and fifteen were met. The ten not met: the four of the weight (the network does not fall quiet at any of the four ratios), the two lower bounds on the projection neurons under `settled` (they fire below the fly's 1 to 5 spikes a second), the two upper bounds under `shiu` (they fire at 130), and the two glutamate arms in which the network runs away.

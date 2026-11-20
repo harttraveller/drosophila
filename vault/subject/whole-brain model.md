@@ -7,11 +7,74 @@ A published simulation of all or most of the adult fly's brain or nerve cord bui
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 20 sources.*
+
+These are models, not fly measurements. Nearly every claim below is about what a model assumes or gives. Where a claim is about a fly it says so. Models differ in kind: leaky integrate-and-fire (LIF) on a connectome, rate networks fitted to data, multi-compartment Hodgkin-Huxley, and non-spiking linear networks.
+
+- **The LIF whole-brain models agree on their constants.** All use one neuron model for every neuron, with the same constants ([[Shiu 2024#^c01]], [[Shiu 2024#^c23]], [[Minnick 2026#^c01]], [[FPGAFly 2026#^c01]]). [[An 2026#^c08]] takes all parameters from Shiu 2024 and tunes none. [[Shiu 2024#^c17]] says its other parameters come from earlier modelling or electrophysiology; only the synaptic weight is free ([[Shiu 2024#^c15]]).
+
+| Source | Rest, reset | Threshold | Membrane τ | Synaptic τ | Refractory | Delay | Connection strength | Claims |
+|---|---|---|---|---|---|---|---|---|
+| Minnick 2026 (BANC, female) | −52 mV | −45 mV | 20 ms | 5 ms | 2.2 ms, input discarded | 1.8 ms | synapses × sign × 0.275 mV | [[Minnick 2026#^c02]], [[Minnick 2026#^c03]], [[Minnick 2026#^c04]], [[Minnick 2026#^c05]], [[Minnick 2026#^c06]], [[Minnick 2026#^c07]], [[Minnick 2026#^c08]] |
+| FPGAFly 2026 (MaleCNS, fixed point) | reset to 0 in its own units | 896 in its own units | 20 ms | 5 ms | 2.2 ms, no input taken | 1.8 ms | one signed 18-bit weight per connection | [[FPGAFly 2026#^c03]], [[FPGAFly 2026#^c04]], [[FPGAFly 2026#^c05]], [[FPGAFly 2026#^c06]], [[FPGAFly 2026#^c07]], [[FPGAFly 2026#^c08]], [[FPGAFly 2026#^c10]] |
+| Shiu 2024 (FlyWire v630, female) | not in these claims | not in these claims | not in these claims | not in these claims | not in these claims | not in these claims | W_syn 0.275 mV, the one free parameter | [[Shiu 2024#^c15]] |
+
+- **How the one weight was set.** [[Shiu 2024#^c16]]: W_syn was chosen so that sugar-neuron drive at 100 Hz gave roughly 80 percent of maximal MN9 firing. [[Minnick 2026#^c09]] says the same of the original model. The weight is therefore fitted to one behaviour, not measured.
+- **Sign comes from the predicted transmitter of the sender in four models** ([[Minnick 2026#^c08]], [[Li 2026#^c03]], [[Ozdil 2026#^c07]], [[Pospisil 2024#^c01]]). In [[Minnick 2026#^c14]] 42.5% of synapses come out inhibitory. None of the claims here treats glutamate on its own.
+- **Strength differs between models.** Count times one weight: [[Minnick 2026#^c08]], [[Pospisil 2024#^c05]]. A free strength for each connection, about 1.5 × 10^7 of them: [[Li 2026#^c05]], which says plainly that this is not count times one weight. A trained strength times the log of the mean count between cell types, shared across a cluster: [[Ozdil 2026#^c07]], [[Ozdil 2026#^c12]]. Constants per cell type and one scale per type pair: [[Lappalainen 2024#^c22]].
+- **Wrong signs are named as a cause of failures.** [[Shiu 2024#^c62]] lists wrong transmitter predictions among possible causes; [[Shiu 2024#^c78]] says the model failed for neurons predicted inhibitory (Tentacular, Phantom). [[Eckstein 2024#^c41]] says receptor expression could make brain models more accurate.
+
+### Silence and drive
+
+| Model | Drive | Spontaneous activity | Claims |
+|---|---|---|---|
+| Shiu 2024, FlyWire LIF | Poisson input to chosen neurons, 10 to 260 Hz | baseline 0 Hz | [[Shiu 2024#^c24]], [[Shiu 2024#^c36]], [[Shiu 2024#^c37]] |
+| An 2026, same model | Poisson, 100 Hz, weight 250 times the gain; also with added noise | none assumed | [[An 2026#^c10]], [[An 2026#^c11]] |
+| Minnick 2026, BANC LIF | Poisson to sensory neurons; also 2 to 10 Hz to every neuron | none | [[Minnick 2026#^c20]], [[Minnick 2026#^c43]] |
+| FPGAFly 2026 | constant drive to lamina; pulse code | none stated | [[FPGAFly 2026#^c11]] |
+| Higuchi 2022, Hodgkin-Huxley, 18,728 neurons | Gaussian white-noise current into one compartment per cell | 3.2 Hz mean, spread 8.6 Hz | [[Higuchi 2022#^c08]], [[Higuchi 2022#^c09]], [[Higuchi 2022#^c10]] |
+| Li 2026, rate network | independent noise per neuron plus a shared offset | rectified rates, fitted to a resting fly | [[Li 2026#^c08]], [[Li 2026#^c02]] |
+| Ozdil 2026, 827-neuron rate network | noise on each neuron; external input only to Johnston's organ neurons | not stated | [[Ozdil 2026#^c02]], [[Ozdil 2026#^c03]] |
+
+- **For silence at rest (a model assumption, not a fly measurement).** Shiu 2024 and An 2026 build it in ([[Shiu 2024#^c24]], [[An 2026#^c11]]). [[Minnick 2026#^c22]]: the as-read network fires none of its Kenyon cells from silence.
+- **Where silence fails, by the authors' own account.** [[Shiu 2024#^c46]] expects poor simulation of circuits with extensive basal inhibition, because basal firing is zero. [[Shiu 2024#^c60]]: the model cannot reproduce Phantom, which probably inhibits an inhibitory neuron, with zero basal firing. [[Minnick 2026#^c43]]: with 2 to 10 Hz Poisson input to every neuron, the steering neurons act by suppression, which a silent network could not do.
+- **Against silence, in models.** Higuchi 2022 gets resting activity with injected noise and judges its mean rate to match reported resting rates, 4 ± 0.7 Hz for antennal lobe projection neurons and 4.0 to 16.8 Hz for local interneurons ([[Higuchi 2022#^c10]], [[Higuchi 2022#^c11]]). That comparison is the authors' own reading; the model is multi-compartment and is not the LIF model. [[Pospisil 2024#^c31]] suggests a resting state with each neuron firing stochastically at a similar rate. [[Li 2026#^c18]] fits a noise-driven rate network to neuropil calcium from one fly at rest, reaching a correlation of about 0.8 on the half it was trained on; [[Li 2026#^c19]] on the held-out half, r = 0.423 against 0.473 between the recording's own halves. A calcium trace is not a firing rate, and neuropil traces do not say which neurons fire.
+- **Silence is not stable in every case.** [[Minnick 2026#^c23]]: after a warm-up with no receptor input the as-read network still fires 67% of its Kenyon cells, and 5 Hz of input switches the activity on so that it stays on once the input is removed. [[Minnick 2026#^c24]]: 68% of Kenyon cells fire to either odour, against a fly range the model matched only after the cholinergic local neurons' output was scaled to 0.15 ([[Minnick 2026#^c27]], [[Minnick 2026#^c28]]).
+- **A macaque model shows the same trouble.** [[Schuecker 2017#^c18]]: with the original drive, some excitatory populations were almost or wholly silent, unlike empirical data. This is another animal and another model; it bears on the method, not on the fly.
+
+### Runaway and stability
+
+- **Several models report stability as something they had to arrange.** [[Pospisil 2024#^c24]]: tuned to be stable, and a stronger stimulus would push it into chaos. [[Lappalainen 2024#^c25]]: resting potentials trained with a penalty to avoid zero or exploding activity. [[Ozdil 2026#^c31]]: parameters started in plausible ranges to keep any group from dominating. [[Li 2026#^c28]]: with source cluster S1 ablated the rates leave the bounded regime; [[Li 2026#^c29]]: it has no clipping, and losses above 10^16 are numerical divergence after perturbations that break excitation-inhibition balance.
+- **The LIF output depends on the operating point.** [[An 2026#^c31]]: sugar output is 65.0 Hz on v783 and 68.3 Hz on v630, and 35.7 and 81.0 Hz with gain scaled by 0.8 and 1.2. [[An 2026#^c32]]: the place where the output collapses as edges are removed moves with the gain. [[An 2026#^c33]]: v783 has a lower plateau. These are model results, not tests against the fly.
+- **Activity spreads widely.** [[Shiu 2024#^c54]]: 45 of 127,400 neurons respond at 10 Hz sugar drive and 455 at 200 Hz. [[An 2026#^c13]]: 361 respond in the full model. [[Minnick 2026#^c47]]: in the body loop 77% of the mushroom body is active per step. [[Minnick 2026#^c49]]: the model fly moves 97.2% of the time or more in every condition, but the body is driven by hand-written rules ([[Minnick 2026#^c50]], [[Minnick 2026#^c51]]).
+- **Not settled by these:** the claims do not say why one connectome runs away and another does not (Q014). They show only that stability depends on gain, drive and which edges are kept.
+
+### What was checked against the fly
+
+- **Shiu 2024 is the only LIF model with a broad test.** [[Shiu 2024#^c77]]: 91 percent of 164 predictions agreed, 84 percent without the optogenetic screen. [[Shiu 2024#^c63]]: 10 of 11 predicted activators of MN9 produced rostrum extension. [[Shiu 2024#^c64]]: 4 of 95 predicted non-activators did, and five more at 200 Hz. [[Shiu 2024#^c65]] states above 90 percent; that is the authors' summary. The tests are for the proboscis and antennal grooming circuits only; [[An 2026#^c36]] says visual and navigational functions were not tested.
+- **Failures.** [[Shiu 2024#^c60]], [[Shiu 2024#^c61]], [[Shiu 2024#^c72]], [[Shiu 2024#^c78]]. [[Shiu 2024#^c40]]: absolute firing rates are unlikely to be accurate; differences between conditions are read instead.
+- **Minnick 2026.** [[Minnick 2026#^c40]]: of 15 pathways of known role, seven conduct, die under the shuffle and carry the sign measured in the animal; four fail.
+- **Overstated or untested.** [[An 2026#^c37]] calls the model the only validated one. [[Kakaria 2017#^c34]] checks a small LIF model only qualitatively against calcium imaging. [[FPGAFly 2026#^c15]] checks against its own uncompressed version. [[Pospisil 2024#^c25]]: mechanisms "remain untested".
+
+### Other assumptions
+
+- **Same constants for every neuron.** Assumed in [[Kakaria 2017#^c20]] (with a note that dynamics can differ widely with channel expression), [[Liu 2022#^c27]] and [[Schuecker 2017#^c02]]. Against, in models: [[Lappalainen 2024#^c36]] (merging cell types into three, with shared constants, predicted as poorly as random parameters); [[Li 2026#^c06]] gives each neuron its own time constant.
+- **One compartment.** [[Liu 2022#^c21]]: single-compartment fits to lateral horn uEPSPs in an explant had an RMS error of 0.95 mV, underpredicting dendritic and overpredicting axonal inputs; [[Liu 2022#^c22]]: multi-compartment, 0.68 mV. [[Gouwens 2009#^c07]] uses one uniform passive value per cell. [[Tobin 2017#^c32]]: every synapse gets the same conductance event, for convenience.
+- **Non-spiking neurons.** [[Lappalainen 2024#^c01]] uses non-spiking cells because many early visual neurons do not spike; the claim gives no measurement. [[Shiu 2024#^c42]], [[Li 2026#^c09]] and [[Minnick 2026#^c20]] leave out non-spiking neurons, gap junctions or graded transmission. [[Lappalainen 2024#^c41]] cannot account for electrical synapses.
+- **Plasticity and neuromodulation.** [[An 2026#^c11]] and [[Minnick 2026#^c20]] omit them; [[Minnick 2026#^c21]] says each omission matters. [[Higuchi 2022#^c14]] implements spike-timing dependent plasticity in the mushroom body lobes.
+- **The connectome alone.** [[Lin 2022#^c01]], [[Lin 2024#^c31]], [[Berg 2026#^c40]], [[Pospisil 2024#^c21]] and [[Beiran 2025#^c19]] say the wiring does not fix activity: gains, biases and state are needed ([[Beiran 2025#^c32]]).
+
+### Against the model's assumptions, and for them
+
+- **Against silence at rest (Q016).** Models with noise give resting activity ([[Higuchi 2022#^c10]], [[Li 2026#^c18]]), and silence cannot lower a rate or run inhibition-driven circuits ([[Shiu 2024#^c46]], [[Minnick 2026#^c43]]). No claim here measures a resting fly's firing.
+- **For identical constants and signed counts.** The LIF models work for the proboscis and grooming circuits ([[Shiu 2024#^c77]]) with no tuning but one weight ([[An 2026#^c08]]). Against: [[Lappalainen 2024#^c36]], [[Liu 2022#^c21]], [[Li 2026#^c05]].
+- **Glutamate (Q031).** Nothing here bears on it.
 
 ## In the project
 
-Not yet written.
+- The kernel is the published model of Shiu et al. 2024, constant for constant: [model.rs:65](../../crates/drosophila-core/src/kernel/model.rs#L65) `pub fn shiu() -> Self {`
+- It is checked against Brian2 spike for spike and against the published results on FlyWire ([[fidelity]], sections [[fidelity#2. The kernel against Brian2|2]] and [[fidelity#3. The published results on FlyWire|3]]).
+- Where it departs from the published model: [[deviations]]. Where it is known not to be the fly: [[limitations]], section B. No decision has weighed these claims yet.
 
 ## Claims
 

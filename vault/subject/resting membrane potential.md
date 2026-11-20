@@ -7,11 +7,44 @@ The voltage across a neuron's membrane when it is not being driven.
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 18 sources.*
+
+- **What was measured in the fly is a spread, not one number.** Recordings in fly neurons give rest from about −68 mV to about −40 mV, by cell type and by method (table). No source measures one value for "the fly".
+- **They agree** that fly neurons rest well above the potassium reversal potential ([[Gouwens 2009#^c21]]: −97 mV in the solutions used, projection neurons far above it even after correction), and that a sodium leak is part of the reason ([[Gouwens 2009#^c22]], [[Gouwens 2009#^c26]]; [[Babski 2024#^c23]] says the same, stated without a measurement).
+- **They differ by cell type, even within one preparation.** The three tibia flexor motor neurons of one leg rest at −68, −60 and −48 mV ([[Azevedo 2020#^c03]]), a 20 mV spread (our arithmetic), and the authors tie resting potential to anatomy, input resistance and spontaneous rate ([[Azevedo 2020#^c32]], an interpretation). Each type was stereotyped across flies ([[Azevedo 2020#^c31]]).
+
+| Source | Cell type | Rest | Preparation and method | Claim |
+|---|---|---|---|---|
+| [[Azevedo 2020]] | tibia flexor motor neurons, fast / intermediate / slow | −68 / −60 / −48 mV (means, 15 / 11 / 14 cells) | in vivo whole-cell, fly not moving its leg; corrected by −13 mV | [[Azevedo 2020#^c03]] |
+| [[Azevedo 2020]] | other flexor motor neurons, one cell each | −55 (silent), about −53 (12 Hz), about −51 mV (28 Hz) | same | [[Azevedo 2020#^c29]] |
+| [[Gouwens 2009]] | antennal lobe projection neurons (mostly DM1) | −47.8 ± 1.6 mV raw whole-cell; −57.8 ± 1.5 mV needed to fire at the cell-attached rate (12 cells) | in vivo whole-cell, +13 mV junction potential subtracted | [[Gouwens 2009#^c16]] |
+| [[Gouwens 2009]] | same | about −55 to −60 mV with olfactory input; about −65 mV without | estimate from firing rate and an equivalent-circuit model, corrected for seal conductance | [[Gouwens 2009#^c17]] |
+| [[Liu 2015]] | thermosensory projection and local neurons | about −40 mV | in vivo, estimated by matching whole-cell to cell-attached spike rate; not corrected for the junction potential | [[Liu 2015#^c02]], [[Liu 2015#^c04]] |
+| [[McCarthy 2011]] | large ventrolateral clock neurons | −57.0 ± 2.43 mV (trough, 5 cells); one cell oscillated −55 to −40 mV | brain explant, whole-cell | [[McCarthy 2011#^c07]], [[McCarthy 2011#^c04]] |
+| [[Hurkey 2023]] | flight motoneurons | about −60 mV | dissected nerve cord, whole-cell, soma | [[Hurkey 2023#^c12]] |
+| [[Babski 2024]] | octopaminergic descending neurons | −40 to −20 mV: an inclusion criterion, not a measurement | in vivo whole-cell | [[Babski 2024#^c22]] |
+
+- **The methods are not the same, and the differences are of the size of the spread.** A junction potential of 13 mV was measured by [[Gouwens 2009#^c18]] and subtracted there and in [[Azevedo 2020#^c01]]; [[Liu 2015#^c04]] did not correct, and [[Kazama 2009#^c19]] did not correct its held voltages. A whole-cell patch can depolarise a cell through the seal conductance ([[Gouwens 2009#^c19]], [[Gouwens 2009#^c20]], [[Liu 2015#^c05]]), and [[Gouwens 2009#^c15]] saw firing rise at once on break-in. [[Azevedo 2020#^c02]] took rest from periods of a still leg; [[Groschner 2022#^c10]] took it as the most negative value in the first 2 minutes after break-in. For the Liu value, corrected as the other two did, we get about −53 mV (our arithmetic, assuming the same sign of correction).
+- **Rest depends on what the cell is receiving.** Projection neurons rest about 5 to 10 mV lower with olfactory input removed than with it intact ([[Gouwens 2009#^c17]], our arithmetic). Blocking synaptic inhibition depolarised warm projection neurons by 6 ± 1 mV and warm-cool projection neurons by 8 ± 4 mV ([[Liu 2015#^c07]], [[Liu 2015#^c08]]). Silencing the glutamate-gated chloride channel GluClα in T4 neurons depolarised them by 11.94 mV in the dark ([[Groschner 2022#^c04]]). Rest did not change in EPG neurons after sleep deprivation ([[Ho 2022#^c03]], ex vivo).
+- **Which ions set it.** In projection neurons, lowering external sodium hyperpolarised by about 10 mV, partly through TTX-sensitive and partly through TTX-insensitive channels ([[Gouwens 2009#^c22]], [[Gouwens 2009#^c23]]), also with the pump blocked ([[Gouwens 2009#^c25]]); lowering chloride did nothing ([[Gouwens 2009#^c24]]). The authors estimate a sodium-to-potassium permeability ratio of 0.080 and suggest NALCN as the leak ([[Gouwens 2009#^c26]]; an estimate resting on the assumption that only these two ions pass, and a suggestion).
+- **What models assume.** The leaky integrate-and-fire models of the fly use one rest for every neuron: −52 mV in [[Shiu 2024#^c06]], [[An 2026#^c02]], [[Minnick 2026#^c02]] and [[Kakaria 2017#^c03]]; −55 mV in the passive lateral horn model of [[Liu 2022#^c30]]; −60 mV for the flight motoneuron model, set to match the recorded cells ([[Hurkey 2023#^c42]], [[Hurkey 2023#^c12]]); a leak reversal of −65.0 mV in the T4 model ([[Groschner 2022#^c19]]). A macaque cortex model, not of the fly, uses −65 mV ([[Schuecker 2017#^c07]]). Models with trained rest give each cell type its own: starting values with mean 0.5 in arbitrary units, trained further ([[Lappalainen 2024#^c18]], [[Lappalainen 2024#^c25]]), and a value drawn around 40 mV, trained ([[Ozdil 2026#^c05]]). Each cell type of [[Lappalainen 2024#^c05]] has one rest; merging cell types into three, with shared rest, gave predictions as poor as random parameters ([[Lappalainen 2024#^c36]]; a model of non-spiking optic lobe neurons).
+- **Not settled by these.** Which of the recorded values is the rest of an intact fly neuron: the raw, the corrected or the estimated one. Whether any one value fits most central neurons. [[Pospisil 2024#^c21]] says the average voltage of the fly's neurons is not available; [[Pospisil 2024#^c20]] says differences in voltage between neurons can break the link between connectome and dynamics. [[Shiu 2024#^c52]] did not test the model's robustness to rest, because scaling the synaptic weight scales the distance between rest and threshold.
+
+**Against the model's assumption** (one rest, −52 mV, for every neuron):
+
+- The fly recordings that compare cell types or input conditions find differences, from −68 to −48 mV in one set of motor neurons ([[Azevedo 2020#^c03]]), and from −65 to −55 mV in one type of projection neuron by input ([[Gouwens 2009#^c17]]). One value for all neurons has no fly measurement behind it.
+- The model's distance to threshold is 7 mV ([[An 2026#^c02]]). The recorded rests above would put cells from 3 mV below −45 mV (the slow motor neuron, −48 mV, [[Azevedo 2020#^c03]]) to 20 mV or more below it (our arithmetic, taking the model's −45 mV threshold, which none of these papers measured). Whether the fly's threshold is −45 mV is not in these claims.
+- Cells at rest are not silent: projection neurons, flexor motor neurons and clock neurons fired spontaneously ([[Gouwens 2009#^c16]], [[Azevedo 2020#^c29]], [[McCarthy 2011#^c04]]), and warm projection neurons were under tonic inhibition ([[Liu 2015#^c07]]). This bears on a model that has no ongoing activity (Q016), though these are single cell types and mostly in dissected or fixed flies.
+
+**For it:**
+
+- The −52 mV lies inside the measured range: it is near the −51 to −55 mV of three of the single flexor motor neurons ([[Azevedo 2020#^c29]]) and the −53 mV of the corrected Liu value (our arithmetic above). The slow flexor motor neuron, at −48 mV and 3 mV from the model's threshold, is the nearest fly cell to the model's 7 mV gap in these claims ([[Azevedo 2020#^c03]]).
+- [[Babski 2024#^c22]] and [[Liu 2015#^c02]] put rest far more depolarised (−40 to −20 mV; −40 mV) than any model here; one is a selection rule and the other an uncorrected estimate, so neither is a firm measurement against the model.
 
 ## In the project
 
-Not yet written.
+- One value for every neuron, which is also the value a neuron is reset to after a spike: [model.rs:68](../../crates/drosophila-core/src/kernel/model.rs#L68) `v_rest: -52.0,`
+- [[limitations#^B1|limitation B1]]. No decision has weighed these claims yet.
 
 ## Claims
 

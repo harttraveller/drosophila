@@ -7,11 +7,45 @@ The receptors through which glutamate acts on a neuron or a muscle: the chloride
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 20 sources.*
+
+- **Where they agree: glutamate inhibits through GluClα in the cells where it was recorded.** In a living fly, a glutamate puff on T4 dendrites hyperpolarised the cell and lowered its input resistance, and RNAi against GluClα removed both effects ([[Groschner 2022#^c01]], [[Groschner 2022#^c02]], [[Groschner 2022#^c03]]). In a brain explant, glutamate on the large ventrolateral clock neurons (lLNv) gave a current that reversed near the chloride equilibrium potential and followed the bath chloride ([[McCarthy 2011#^c33]], [[McCarthy 2011#^c34]], [[McCarthy 2011#^c35]]). GluClα is the only glutamate-gated chloride channel gene in the genome ([[Molina-Obando 2019#^c15]]).
+- **What was measured in a fly neuron is one cell type each, and the two differ in detail.** In T4, glutamate hyperpolarised by 3.72 ± 0.61 mV ([[Groschner 2022#^c01]]). In lLNv, with firing blocked, the membrane potential moved from -57.0 to -40.8 mV, that is, it rose, and the reversal potential was -44.1 ± 0.6 mV ([[McCarthy 2011#^c32]], [[McCarthy 2011#^c33]]). The effect is called inhibitory because it stopped firing and clamped the cell near the chloride potential, not because it hyperpolarised ([[McCarthy 2011#^c31]], [[McCarthy 2011#^c35]]). The lLNv work is in an explant at 22 °C; whether endogenous glutamate input matters there was not tested ([[McCarthy 2011#^c36]]).
+- **GluClα can hold a cell down at rest.** Silencing GluClα in T4 depolarised the resting potential by 11.94 mV in the dark ([[Groschner 2022#^c04]]), and raised baseline input resistance to the wild-type peak ([[Groschner 2022#^c28]]). The authors read this as persistent glutamate release onto T4 ([[Groschner 2022#^c07]]). That is an interpretation. The model they used took the glutamate reversal potential as -71 mV ([[Groschner 2022#^c19]]).
+- **In visual neurons, GluClα carries ON signals.** In a GluClα null, Mi1 and Tm3 calcium responses to light were largely absent and all T4/T5 ON-edge responses were abolished, with OFF responses kept ([[Molina-Obando 2019#^c36]], [[Molina-Obando 2019#^c39]]). Removing it from one cell type left Mi1 and Tm3 responses present ([[Molina-Obando 2019#^c33]], [[Molina-Obando 2019#^c34]]). Blocking metabotropic receptors did not reduce Mi1 or Tm3 light responses ([[Molina-Obando 2019#^c05]], [[Molina-Obando 2019#^c06]]). These are calcium signals, not voltages. The authors conclude that glutamate and GABA inhibition together mediate the ON responses ([[Molina-Obando 2019#^c32]]), and read a small fall in Mi1 calcium in the null as possibly coming from excitatory glutamate receptors ([[Molina-Obando 2019#^c37]]).
+- **Excitatory receptors are expressed, with one case of fast excitation proposed.** About 80% of central-brain neurons express RNA for GluClα and for at least one excitatory ionotropic receptor, by the authors' calculation from single-cell RNA sequencing ([[Eckstein 2024#^c22]]). Tm5c expresses four kainate-type subunits and no GluClα or metabotropic receptor, so it is said to get fast excitatory input from Dm8 ([[Karuppudurai 2014#^c12]], [[Karuppudurai 2014#^c13]]). That conclusion rests on expression and a phototaxis assay, with no recording. Knocking down Clumsy alone reduced UV preference; the other three subunits did so only together ([[Karuppudurai 2014#^c14]], [[Karuppudurai 2014#^c15]]). Motor neurons express GluClα and a set of kainate, AMPA, NMDA and metabotropic receptors ([[Sustar 2026#^c11]]).
+- **Expression-system work gives channel properties, not signs in the fly.** Of six fly ionotropic glutamate receptors tried in HEK cells and oocytes, only the kainate receptor DKaiR1D and the AMPA receptor DGluR1A gave glutamate-gated currents, and both were cation channels ([[Li 2016#^c01]], [[Li 2016#^c22]]). Glutamate is a very low affinity agonist of DKaiR1D, EC50 10.7 ± 0.5 mM ([[Li 2016#^c09]]); of DGluR1A with Apis stargazin, EC50 136 ± 8 µM ([[Li 2016#^c17]]). DKaiR1D desensitizes by 94 ± 1.5% ([[Li 2016#^c03]]). NMDA blocks it instead of activating it ([[Li 2016#^c11]]). The fly receptors differ in pharmacology from vertebrate ones ([[Li 2016#^c21]]). No fly neuron was recorded there. No GluCl was tested ([[Li 2016#^c22]]).
+- **Muscle is a separate matter.** Adult leg and flight muscle express GluClα broadly, around the fibre edges and not at active zones ([[Sustar 2026#^c12]], [[Sustar 2026#^c14]]); it is the top glutamate receptor gene in leg muscle in single-nucleus RNA-seq ([[Sustar 2026#^c13]]). Indirect flight muscle showed none of the five GluRII subunits, but Clumsy is found broadly ([[Sustar 2026#^c03]], [[Sustar 2026#^c07]]). No junction was recorded ([[Sustar 2026#^c19]]). Proposed roles for muscle GluClα, tonic hyperpolarisation by ambient glutamate or negative feedback, are hypotheses ([[Sustar 2026#^c17]], [[Sustar 2026#^c18]]). Knocking down GluClα or GABA-A receptors in the flight motoneurons raised their firing rates ([[Hurkey 2023#^c21]]).
+
+**How the models sign glutamate**
+
+| Source | What it is | Rule for glutamate | Claim |
+|---|---|---|---|
+| Shiu 2024 | LIF model, FlyWire brain | inhibitory by default, though "can be excitatory or inhibitory" | [[Shiu 2024#^c32]] |
+| An 2026 | LIF model, FlyWire brain | weight times -1 | [[An 2026#^c09]] |
+| Minnick 2026 | LIF model, BANC | inhibitory, citing the earlier model and an antennal lobe measurement | [[Minnick 2026#^c12]] |
+| Ozdil 2026 | leaky-integrator network | inhibitory | [[Ozdil 2026#^c09]] |
+| Lappalainen 2024 | non-spiking optic-lobe model | hyperpolarizing; a few signs changed from receptor expression | [[Lappalainen 2024#^c12]], [[Lappalainen 2024#^c14]] |
+| Kakaria 2017 | LIF ring model | Pintr inhibitory, as glutamatergic and by connectivity | [[Kakaria 2017#^c15]] |
+| Lin 2024 | graph analysis | inhibitory in motif analysis | [[Lin 2024#^c08]] |
+
+- **Where they differ: the sign of glutamate between neurons is called unsettled by the sources that looked.** The sign depends on the receptor subtype, unknown for most connections ([[Braun 2024#^c12]]), and may depend on receptor position and ratio at the receiving site ([[Eckstein 2024#^c23]]). In a MBON26 to DNa03 circuit through the predicted glutamatergic LAL051, the authors suspect glutamate excites DNa03 and inhibits MBON26 ([[Eckstein 2024#^c26]]). Tastekin 2025 gives a similar reading for CB0041, as an explanation, not a test ([[Tastekin 2025#^c06]]). Shiu 2022 takes Scapula as inhibiting because glutamate is "often inhibitory" ([[Shiu 2022#^c08]]); Liu 2015 did not test the sign of its glutamatergic local neurons ([[Liu 2015#^c18]]).
+- **Not settled by these.** Brainwide prediction of the sign of one glutamatergic connection is not possible at present ([[Shiu 2024#^c33]]). Postsynaptic receptor expression is listed as outstanding, and may make brain models more accurate ([[Eckstein 2024#^c41]], [[Eckstein 2024#^c42]]); more receptor information is named as a possible later version ([[Shiu 2024#^c79]]). No source gives which receptor a given central connection uses. Fly-neuron recordings cover T4 and lLNv only.
+
+**For the model's assumption (glutamate inhibits)**
+
+- Both recordings of glutamate on a fly neuron found inhibition through a chloride channel ([[Groschner 2022#^c01]], [[McCarthy 2011#^c35]]). Every model in the table signs it inhibitory.
+- In one test, the descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or excitatory ([[Dallmann 2026#^c14]]). This is a model result for one analysis.
+
+**Against the model's assumption**
+
+- Sources say glutamate can excite or inhibit in the fly ([[Eckstein 2024#^c23]], [[Lin 2024#^c08]], [[Shiu 2024#^c32]]). Tm5c is proposed as an excitatory glutamate target ([[Karuppudurai 2014#^c13]]), and the MBON26 to DNa03 circuit as one ([[Eckstein 2024#^c26]]). All of these rest on expression or suspicion, not on a recorded excitatory glutamate response in a fly neuron.
+- A fixed negative sign gives no cell-type dependence. About 80% of central-brain neurons express both GluClα RNA and an excitatory ionotropic receptor RNA ([[Eckstein 2024#^c22]]), so most neurons could in principle respond either way.
 
 ## In the project
 
-Not yet written.
+- The model has no receptors: the sending neuron's transmitter gives the sign ([[sign of transmission]]).
+- Which cell types carry which glutamate receptors is the table [[Q031 where glutamate excites|Q031]] lacks. [[glutamate]] has what was measured in the model on 2026-11-20.
 
 ## Claims
 

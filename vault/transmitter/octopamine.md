@@ -14,7 +14,22 @@ A modulator: its effect in the fly is slow and depends on the receptor (from mem
 
 ## What the sources say
 
-*2026-11-17.* No source on it has been read into the vault, so it has no claims yet. [[Eckstein 2024]] (how the transmitters were predicted) and [[Transmitter ground truth]] are fetched and unread.
+*2026-11-20, from 8 sources.*
+
+- **Measured in the fly (octopaminergic neurons, not their synapses).** Three octopaminergic descending-neuron types spike on their own in whole-cell recordings from head-fixed females: VPM1 and VPM2 fire tonically as single spikes ([[Babski 2024#^c01]]), all VUMd neurons recorded spiked spontaneously ([[Babski 2024#^c07]]), and VL1 and VL2 fire rhythmically with a low interspike-interval coefficient of variation ([[Babski 2024#^c17]]). No burst was seen in the first two groups. These are voltage recordings of descending neurons only, not of the other octopaminergic cell types.
+- **Whole-brain calcium imaging** (neuropil signal in walking females, not firing rates): octopaminergic neurons are more active globally during spontaneous walk than serotonergic ones ([[Aimon 2023#^c15]]), and the aminergic lines give distinctly patterned walk maps unlike the pan-neuronal, GABA, glutamate and acetylcholine lines ([[Aimon 2023#^c16]]). An octopaminergic neuron, OA-VPM3, is part of the forward-velocity network ([[Brezovec 2024#^c21]], anatomy; calcium signal, not voltage).
+- **Anatomy, from predictions.** About 7 percent of neurons in the FlyWire volume are predicted dopaminergic, octopaminergic or serotonergic together ([[Shiu 2024#^c30]]). Among 613 neurons that respond in the taste experiments, 0.2 percent are predicted octopaminergic ([[Shiu 2024#^c31]]).
+- **The models do not agree on the sign.** Shiu 2024 counts octopaminergic neurons as excitatory ([[Shiu 2024#^c29]]), and so does Minnick 2026, which gives octopamine +1 with acetylcholine, dopamine, serotonin and tyramine ([[Minnick 2026#^c11]]). Pospisil 2024 gives octopamine a negative weight, with GABA, serotonin and glutamate ([[Pospisil 2024#^c03]]). Braun 2024 leaves neuromodulators out of its cluster analysis for simplicity ([[Braun 2024#^c13]]). These are modelling choices; none rests on a recording of an octopaminergic synapse.
+- **The prediction itself.** In the male CNS release, the recommended transmitter is set to unclear for all octopamine and serotonin results, for want of validation data ([[Berg 2026#^c34]]).
+- **Not settled by these:** the effect of octopamine on its targets in the fly (no claim here measures it, so the sign is open), whether octopaminergic neurons other than the descending ones fire on their own, and how much of the transmitter prediction for octopamine can be trusted.
+
+**Against the model's assumption** (that octopamine is fast excitation, as the published rule has it):
+
+- The only sources that fix a sign disagree: excitatory in [[Shiu 2024#^c29]] and [[Minnick 2026#^c11]], inhibitory in [[Pospisil 2024#^c03]]. Both are assumptions, with no physiology behind them. The connectome's own prediction is withheld for octopamine for lack of validation ([[Berg 2026#^c34]]).
+
+**Against the model's assumption** (no ongoing activity):
+
+- The octopaminergic descending neurons recorded spiked spontaneously, tonically or rhythmically ([[Babski 2024#^c01]], [[Babski 2024#^c07]], [[Babski 2024#^c17]]). This is for those cell types in head-fixed females; it bears on the question of what a resting brain does (Q016) but does not say what the rest do.
 
 ## In the project
 

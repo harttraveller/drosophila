@@ -7,11 +7,77 @@ Whether activity in a model of the nervous system, or in the nervous system, sta
 
 ## What the sources say
 
-Not yet written.
+*2026-11-20, from 19 sources.*
+
+Nearly everything here is a model result. The only measurements in a fly are a few single-cell recordings and a connectome count. No source measured runaway activity in a living fly brain.
+
+**Measured in the fly (few, single-cell or anatomy)**
+
+- **Anatomy.** In the FlyWire v630 brain, about two in three neurons (77,607 of 127,978) are in a reciprocal connection, and 93.3 percent are in one strongly connected component [[Lin 2024#^c15]] [[Lin 2024#^c16]]. Recurrent three-neuron motifs are over-represented [[Lin 2024#^c17]]. Among descending neurons downstream of command-like neurons there is strong recurrent connectivity, including some inhibition [[Braun 2024#^c17]].
+- **Who is paired with whom.** Reciprocal pairs of acetylcholine with GABA or with glutamate (an excitatory with an inhibitory neuron) are the most common and occur more often than chance [[Lin 2024#^c18]]. Excitatory-excitatory and inhibitory-inhibitory reciprocal pairs are under-represented [[Lin 2024#^c19]]. Neurons of very high degree are mostly GABAergic [[Lin 2024#^c23]] [[Lin 2024#^c24]], and rich-club neurons are more often GABAergic than the whole brain [[Lin 2024#^c28]]. These are counts on predicted transmitters; they are not activity.
+- **Oscillation without inhibition.** In warm-cool projection neurons, blocking synaptic inhibition tended to induce membrane-potential oscillations (adult female, whole-cell, one cell class) [[Liu 2015#^c09]]. In large ventrolateral clock neurons in an explant, the authors conclude the oscillation comes from synchronised excitatory and inhibitory synaptic input, not from a cell pacemaker [[McCarthy 2011#^c13]].
+- **Depolarisation block.** In flight motoneurons, constant CsChrimson activation gave a few spikes then silence, which the authors think was depolarisation block [[Hurkey 2023#^c23]]. In a slow tibia motor neuron, spikes became very small during large current injection, and the authors do not think it was depolarisation block [[Azevedo 2020#^c20]]. The two are different cells, different drives and different readings of the same sign.
+- **Proposed feedback.** GluClα is proposed as a negative-feedback controller in muscle, lowering excitability when glutamate builds up; this is a proposal from expression data, with no electrophysiology [[Sustar 2026#^c18]].
+
+**Where the connectome models run away, or fall silent**
+
+- **Leaky integrate-and-fire on FlyWire (Shiu-type model).** With no noise, the Minnick 2026 BANC version is silent from silence [[Minnick 2026#^c22]]. With receptor input of 5 Hz, activity switches on and stays on after the input is removed [[Minnick 2026#^c23]]. After warm-up with no input, 67 percent of Kenyon cells still fire [[Minnick 2026#^c23]], and 68 percent fire to either of two odours [[Minnick 2026#^c24]]. The authors trace this to a loop between projection neurons and cholinergic local neurons [[Minnick 2026#^c25]] (their interpretation). Scaling that local neurons' output to 0.15 brings Kenyon-cell activity into the range measured in the fly [[Minnick 2026#^c27]], and over gains from 1 down to 0 the share active falls from 43 to 1.8 percent (the claim does not say which gain gives which value) [[Minnick 2026#^c28]]. Signing every antennal-lobe local neuron inhibitory gives 1.4 percent, below the fly's range [[Minnick 2026#^c29]].
+- **Noise and weak edges (An 2026, FlyWire v630).** Noise switches the network on where the threshold distance (7 mV) is two to three times the steady-state spread of the voltage [[An 2026#^c17]]. The heavy-tailed spontaneous rates include recurrent amplification, and the author allows part may be a noise artefact [[An 2026#^c18]]. After weak edges are removed, failure is over-excitation and lost inhibition, not lost output [[An 2026#^c20]] [[An 2026#^c21]].
+
+| Edges removed up to (synapses) | Full | 2 | 5 | 10 | 31 |
+|---|---|---|---|---|---|
+| Suppression of sugar response by bitter (index) [[An 2026#^c22]] | 0.83 | 0.91 | 0.72 | 0.40 | -0.61 |
+| MN9 rate, sugar and bitter (Hz) [[An 2026#^c24]] | 5.9 ± 2.9 | 3.5 | 15.1 | 31.0 | 48.1 |
+
+  Both rows: model, noisy (3.5 mV), 10 trials, MN9 output. At k = 31, bitter raises the output. The place of the cliff moves with gain: edges of up to about 13 synapses can go at gain 1.2, fewer than 5 at gain 0.8 [[An 2026#^c32]]. With noise of 3.5 mV the sugar-evoked MN9 rate varies from trial to trial, with a standard deviation 69 percent of the full-model mean [[An 2026#^c19]].
+- **Rate model fitted to one resting fly (Li 2026, v783).** The connectome model stays bounded and irregular on held-out data [[Li 2026#^c21]], where a same-size model with no connectome decays toward quiescence or drifts into large excursions [[Li 2026#^c20]]. It has no clipping or saturation; losses above 10^16 are numerical divergence after perturbations that break excitation-inhibition balance [[Li 2026#^c29]]. Silencing the top 5 percent of inhibitory neurons by summed outgoing weight drives the loss to effectively unbounded values; no other bin does [[Li 2026#^c32]]. Silencing single inhibitory cell types (MBON06, LPi15, ILN2F_b) alone does the same, their excitatory partner alone does nothing, and both together return to baseline [[Li 2026#^c35]]. The authors read this as disinhibition [[Li 2026#^c36]]. Blocking excitatory-inhibitory or inhibitory-excitatory synapses inside source cluster S1 (20 to 100 percent) loses boundedness; the same in S2 or S3 does not [[Li 2026#^c33]]. Blocking excitatory-excitatory synapses in S1 raises the loss with rates still bounded [[Li 2026#^c34]]. A freely learned readout destabilised training [[Li 2026#^c22]].
+- **Silencing in the 827-neuron trained model (Ozdil 2026).** Silencing inhibitory clusters WED and c6 amplified network activity more widely, in all seeds [[Ozdil 2026#^c26]]. "Activity" there counts only neurons that rose to more than five times their intact value [[Ozdil 2026#^c25]]. The free parameters were set to start in plausible ranges so no group dominates [[Ozdil 2026#^c31]].
+
+**Scaling that keeps a model stable (assumption, not fly data)**
+
+| Source | What was scaled | Value | Model |
+|---|---|---|---|
+| Beiran 2025 | central-complex weights, largest eigenvalue real part | 0.8 [[Beiran 2025#^c08]] | rate network, hemibrain |
+| Pospisil 2024 | signed-count matrix, maximum eigenvalue | 1 [[Pospisil 2024#^c11]] | linear and rate circuits, v783 |
+| Kakaria 2017 | bridge-to-E-PG excitation | stronger gives too-stable bumps then seizure [[Kakaria 2017#^c29]] | 60-neuron spiking model |
+
+- Linear networks are stable only if all eigenvalue real parts are below one; this is assumed [[Beiran 2025#^c16]]. Pospisil says the scale from synapse count to effect is unknown; zero gives no computation, too large is unstable [[Pospisil 2024#^c11]]. The conductance simulation was tuned to be stable and a stronger stimulation would push it to chaos [[Pospisil 2024#^c24]]. Pospisil's first eigenvector is a set of mutually inhibiting neurons with a negative eigenvalue, which inactivate quickly after activation [[Pospisil 2024#^c27]]. Pospisil states that identifying realistic dynamics is outside what was done [[Pospisil 2024#^c30]].
+- Beiran: diverging student networks were retrained from a new seed [[Beiran 2025#^c17]]; an L2 penalty was added against instabilities [[Beiran 2025#^c18]]; central-complex weights with untrained gains and biases did not give a stable attractor [[Beiran 2025#^c19]].
+- Lappalainen kept activity neither zero nor exploding by a penalty on resting potentials [[Lappalainen 2024#^c25]] [[Lappalainen 2024#^c26]], and split the large cell CT1 because the joined model with electrical synapses often oscillated [[Lappalainen 2024#^c03]].
+
+**Other models, other animals (what they show about mechanism only)**
+
+- **Macaque cortex (Schuecker 2017, spiking, not fly).** With the original drive, layer 5 and 6 excitatory populations are almost silent (5E 0.09 spikes/s, 6E 2e-5 spikes/s) [[Schuecker 2017#^c18]] [[Schuecker 2017#^c19]]. Raising drive by a few percent gives unrealistic high rates, because the low-activity basin shrinks [[Schuecker 2017#^c20]] [[Schuecker 2017#^c23]]. Excitatory loops give a low and a high state together [[Schuecker 2017#^c21]], and in the high state neurons fire near the reciprocal of the refractory period [[Schuecker 2017#^c25]]. Changing indegrees by 11.3 percent and removing 35 of 603 connections kept the low state stable up to 1.15 times the drive [[Schuecker 2017#^c28]] [[Schuecker 2017#^c29]]. The authors take this to mean the network is near an instability [[Schuecker 2017#^c30]], and judge that no extra stabilising mechanism is needed [[Schuecker 2017#^c38]]; they also note the model has no short-term plasticity, scaling or adaptation, which may prevent a real network entering the high state [[Schuecker 2017#^c37]].
+- **Central-complex spiking model (Kakaria 2017).** A single upstream spike starts a bump that lasts indefinitely [[Kakaria 2017#^c22]], and activity can vanish for tens of ms and return [[Kakaria 2017#^c23]]. Of 24,000 circuits with perturbed strengths, most seized or were silent in some class and about 1.5 percent worked as a ring attractor [[Kakaria 2017#^c27]]. Modest changes of up to 50 percent in one class seldom changed the mode [[Kakaria 2017#^c28]]. Strengthening inhibition onto P-EN or P-EG silenced them [[Kakaria 2017#^c30]].
+- **Walking-bout rate models (Maesani 2015).** Without noise, the best model stays at stable points below the walking threshold and never walks [[Maesani 2015#^c29]]. Noise moves it between equilibria [[Maesani 2015#^c28]]. The authors propose the post-odour dip is a changed trajectory in a fixed network [[Maesani 2015#^c34]]. These networks are not meant to match fly anatomy [[Maesani 2015#^c13]].
+
+**Robustness of predictions**
+
+- In the Shiu 2024 model, changing the synaptic weight by 30 percent, with sensory input compensated, kept 90.2 percent (decrease) and 95 percent (increase) agreement with default predictions [[Shiu 2024#^c49]] [[Shiu 2024#^c50]]. Changing the inhibitory to excitatory ratio by 50 percent made little difference [[Shiu 2024#^c51]]. Membrane time constant, delay and refractory period were not tested [[Shiu 2024#^c53]]. These are agreement of predictions, not a test of boundedness without drive. Silencing single neurons changed MN9 most at low drive [[Shiu 2024#^c55]].
+- In flies, silencing single proboscis-extension neuron types or MN9 mostly left yeast feeding unchanged [[Tastekin 2025#^c11]] (authors read this as robustness).
+
+**Against the model's assumption** (silent without drive, one weight, fixed sign, no adaptation)
+
+- Where the same constants were used on a connectome, a loop of cholinergic local neurons and projection neurons sustains activity with no receptor input [[Minnick 2026#^c23]], and output depends on gain more than on the connectome version [[An 2026#^c32]]. Both are for LIF models, not flies.
+- Excitation-inhibition balance matters in the models that tested it: removing weak edges, silencing a few inhibitory cells, or blocking cross-type synapses in one cluster each give runaway [[An 2026#^c21]] [[Li 2026#^c35]] [[Li 2026#^c33]]. This bears on Q014.
+- Schuecker suggests adaptation and plasticity may keep a real network out of the high state [[Schuecker 2017#^c37]]; this is a suggestion in a macaque model.
+
+**For it**
+
+- Shiu 2024 predictions held under 30 percent weight changes and 50 percent changes in inhibitory ratio [[Shiu 2024#^c49]] [[Shiu 2024#^c51]]. Li 2026 got stable, irregular fits with no clipping and no adaptation [[Li 2026#^c21]] [[Li 2026#^c29]].
+
+**Not settled by these**
+
+- Whether any real fly brain network has a runaway state, and what holds it back. No source measured it.
+- How much of An 2026's spontaneous firing is noise artefact [[An 2026#^c18]].
+- What a resting brain does: Li 2026 fitted one fly at neuropil level, and calcium is not firing rate.
+- Where glutamate excites or inhibits: no claim here bears on it beyond the transmitter counts in Lin 2024.
 
 ## In the project
 
-Not yet written.
+- On MaleCNS the published model runs away from any input and does not come back; `settled` is the fewest changes found that stop it ([[saturation]]; `crates/drosophila-core/presets/settled.json`).
+- Measured on 2026-11-20 at the weights the sources' ratios give, and with glutamate's sign changed by group: [[fidelity]], section [[fidelity#23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group|23]].
+- [[limitations#^B7|limitation B7]], [[limitations#^C1|limitation C1]], [[limitations#^C2|limitation C2]]; [[Q014 cause of runaway|Q014]]. No decision has weighed these claims yet.
 
 ## Claims
 
