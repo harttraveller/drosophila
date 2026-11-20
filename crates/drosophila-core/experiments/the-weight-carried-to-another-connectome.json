@@ -1,0 +1,108 @@
+{
+  "name": "the weight carried to another connectome",
+  "about": "Hypothesis H2 of the runaway (vault/record/saturation.md): the published weight of 0.275 mV per contact was fitted on FlyWire v630, and MaleCNS counts more contacts for the same connection, so the same weight gives every neuron more input. Each arm scales the weight by a published ratio between the two ways of counting, with the published signs unchanged. Sugar is on the labellum for the first 300 ms and the measures are taken after it has ended, from 500 ms to 1 s. The same arms with the measures taken while the sugar is on are in `the-weight-carried-and-the-sugar-pathway.json`.",
+  "source": "Shiu et al. 2024; Berg et al. 2025; Berg et al. 2026; Scheffer et al. 2025",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "weight times 0.79",
+      "about": "The factor the MaleCNS authors apply to male connection weights to compare them with FlyWire v783 (Berg 2026, claim c13): 0.275 mV x 0.79.",
+      "model": {
+        "weight": 0.21725
+      }
+    },
+    {
+      "name": "weight divided by 1.49",
+      "about": "The male CNS has 1.49 times the synapses of FAFB with its newer synapse set, over the compartments in common (Scheffer 2025, claim c03): 0.275 mV / 1.49.",
+      "model": {
+        "weight": 0.18456
+      }
+    },
+    {
+      "name": "weight times 0.581",
+      "about": "The factor the preprint of the MaleCNS article gives for the same step (Berg 2025, claim c01): 0.275 mV x 0.581.",
+      "model": {
+        "weight": 0.15978
+      }
+    },
+    {
+      "name": "weight divided by 1.9",
+      "about": "This project's own count: MaleCNS has 1.9 times the input contacts per neuron of the FlyWire v630 graph the weight was fitted on (vault/plan/plan.md, section 8): 0.275 mV / 1.9.",
+      "model": {
+        "weight": 0.14474
+      }
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.5,
+        1.0
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "spikes",
+      "variant": "weight times 0.79",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What H2 predicts: with the weight corrected for the count, the network falls quiet when the input ends, as it does on FlyWire v630 (about 9,700 spikes per second while sugar is on)",
+      "source": "this project: vault/record/saturation.md, H2"
+    },
+    {
+      "measure": "spikes",
+      "variant": "weight divided by 1.49",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "the same",
+      "source": "this project: vault/record/saturation.md, H2"
+    },
+    {
+      "measure": "spikes",
+      "variant": "weight divided by 1.9",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "the same",
+      "source": "this project: vault/record/saturation.md, H2"
+    },
+    {
+      "measure": "spikes",
+      "variant": "weight times 0.581",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "the same",
+      "source": "this project: vault/record/saturation.md, H2"
+    }
+  ],
+  "seeds": 12
+}

@@ -1,0 +1,342 @@
+{
+  "name": "what one sign of glutamate costs",
+  "about": "The model makes every glutamate neuron inhibitory. The user's hypothesis (Q031, H1): glutamate excites in some parts of the nervous system and inhibits in others, so the sign could be set by the group the sending neuron belongs to. Each pair of arms makes the glutamate neurons of one group excitatory and leaves the rest inhibitory, and asks whether the one result the published article ties to glutamate's sign survives: bitter on the labellum lowers the proboscis motor neuron's answer to sugar. It says which groups' sign this result depends on. It cannot say what the sign is in the fly.",
+  "source": "Shiu et al. 2024",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "sugar",
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "sugar and bitter",
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "sugar, glutamate excites everywhere",
+      "about": "The published article's own test: every glutamate neuron made excitatory (Shiu 2024, claim c34).",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites everywhere",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar, glutamate excites in the central brain",
+      "about": "6,705 neurons.",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "cb_intrinsic"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites in the central brain",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "cb_intrinsic"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar, glutamate excites in the optic lobes",
+      "about": "19,921 neurons.",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "ol_intrinsic",
+              "visual_projection",
+              "visual_centrifugal"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites in the optic lobes",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "ol_intrinsic",
+              "visual_projection",
+              "visual_centrifugal"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar, glutamate excites in the nerve cord",
+      "about": "2,104 neurons.",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "vnc_intrinsic"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites in the nerve cord",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "vnc_intrinsic"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar, glutamate excites of ascending and descending neurons",
+      "about": "231 neurons.",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "ascending_neuron",
+              "descending_neuron"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites of ascending and descending neurons",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "ascending_neuron",
+              "descending_neuron"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar, glutamate excites of motor neurons",
+      "about": "306 neurons.",
+      "extends": [
+        "sugar"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "vnc_motor",
+              "cb_motor"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "sugar and bitter, glutamate excites of motor neurons",
+      "extends": [
+        "sugar and bitter"
+      ],
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "glutamate"
+            ],
+            "superclass": [
+              "vnc_motor",
+              "cb_motor"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.5,
+      "window": [
+        0.5,
+        1.5
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter",
+      "is": "lower",
+      "than": "sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites everywhere",
+      "is": "lower",
+      "than": "sugar, glutamate excites everywhere",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites in the central brain",
+      "is": "lower",
+      "than": "sugar, glutamate excites in the central brain",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites in the optic lobes",
+      "is": "lower",
+      "than": "sugar, glutamate excites in the optic lobes",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites in the nerve cord",
+      "is": "lower",
+      "than": "sugar, glutamate excites in the nerve cord",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites of ascending and descending neurons",
+      "is": "lower",
+      "than": "sugar, glutamate excites of ascending and descending neurons",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "sugar and bitter, glutamate excites of motor neurons",
+      "is": "lower",
+      "than": "sugar, glutamate excites of motor neurons",
+      "in_fly": "bitter suppresses proboscis extension to sugar; the published model loses this when every glutamate neuron is made excitatory",
+      "source": "Shiu et al. 2024 (claims c34, c66)"
+    }
+  ],
+  "seeds": 6
+}

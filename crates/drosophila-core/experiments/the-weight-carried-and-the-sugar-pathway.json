@@ -1,0 +1,116 @@
+{
+  "name": "the weight carried and the sugar pathway",
+  "about": "The arms of `the-weight-carried-to-another-connectome.json`, with the measures taken while sugar is on the labellum (100 to 300 ms). It asks whether, at each scaled weight, the published model's headline pathway still works: sugar-sensing neurons driving the motor neuron of proboscis extension.",
+  "source": "Shiu et al. 2024; Berg et al. 2026; Scheffer et al. 2025",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "weight times 0.79",
+      "about": "The factor the MaleCNS authors apply to male connection weights to compare them with FlyWire v783 (Berg 2026, claim c13): 0.275 mV x 0.79.",
+      "model": {
+        "weight": 0.21725
+      }
+    },
+    {
+      "name": "weight divided by 1.49",
+      "about": "The male CNS has 1.49 times the synapses of FAFB with its newer synapse set, over the compartments in common (Scheffer 2025, claim c03): 0.275 mV / 1.49.",
+      "model": {
+        "weight": 0.18456
+      }
+    },
+    {
+      "name": "weight times 0.581",
+      "about": "The factor the preprint of the MaleCNS article gives for the same step (Berg 2025, claim c01): 0.275 mV x 0.581.",
+      "model": {
+        "weight": 0.15978
+      }
+    },
+    {
+      "name": "weight divided by 1.9",
+      "about": "This project's own count: MaleCNS has 1.9 times the input contacts per neuron of the FlyWire v630 graph the weight was fitted on (vault/plan/plan.md, section 8): 0.275 mV / 1.9.",
+      "model": {
+        "weight": 0.14474
+      }
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.1,
+        0.3
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "intact",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "weight times 0.79",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "weight divided by 1.49",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "weight divided by 1.9",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "weight times 0.581",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    }
+  ],
+  "seeds": 12
+}

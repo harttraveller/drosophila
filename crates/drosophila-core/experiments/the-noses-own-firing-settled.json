@@ -1,0 +1,170 @@
+{
+  "name": "the nose's own firing, under settled",
+  "about": "The model is silent when nothing drives it. In the fly the olfactory receptor neurons fire with no odour, and the projection neurons they reach fire at 1 to 5 spikes a second because of it (Kazama and Wilson 2009; Gouwens and Wilson 2009; Tobin et al. 2017). The first two arms give every olfactory receptor neuron random spikes at a measured spontaneous rate and nothing else: a part of the fly the model lacks, not a stimulus. The last two give every neuron of the network a background of random spikes, as one published study of the same model did to make inhibition visible (Minnick et al. 2026): that is an experimenter's input and is labelled so. No arm is a change to the model. Measures are taken over the second second of two.",
+  "source": "Kazama and Wilson 2009; Tobin et al. 2017; Minnick et al. 2026",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "receptor neurons at 3.44 Hz",
+      "about": "The mean spontaneous rate of DM4 receptor neurons (Kazama 2009, claim c02), given to every olfactory receptor neuron.",
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "receptor neurons at 2.2 Hz",
+      "about": "The spontaneous rate of DM6 receptor neurons inferred from the synaptic currents of their projection neurons (Tobin 2017, claim c38), given to every olfactory receptor neuron.",
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 2.2
+        }
+      ]
+    },
+    {
+      "name": "experimenter's background, 2 Hz on every neuron",
+      "about": "Random spikes at 2 Hz forced on every neuron (Minnick 2026, claim c43). An experimenter's input, not part of the fly.",
+      "hold": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "rate": 2.0
+        }
+      ]
+    },
+    {
+      "name": "experimenter's background, 5 Hz on every neuron",
+      "about": "The same at 5 Hz.",
+      "hold": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "rate": 5.0
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 2.0,
+      "window": [
+        1.0,
+        2.0
+      ]
+    }
+  },
+  "read": {
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "receptor neurons": {
+      "class": [
+        "olfactory"
+      ]
+    },
+    "descending neurons": {
+      "superclass": [
+        "descending_neuron"
+      ]
+    },
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "projection neurons",
+      "variant": "receptor neurons at 3.44 Hz",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "receptor neurons at 3.44 Hz",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "receptor neurons at 2.2 Hz",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "receptor neurons at 2.2 Hz",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    }
+  ],
+  "seeds": 6
+}
