@@ -92,6 +92,17 @@ Lappalainen JK et al. Connectome-constrained networks predict neural activity ac
 
 ### The model, its signs and its resting state
 
+#### [ ] Shiu 2024
+
+Shiu PK, Sterne GR, Spiller N, et al. A Drosophila computational brain model reveals sensorimotor processing. *Nature* 634:210-219, 2024.
+
+- **Why first:** The model this project implements. Until 2026-11-20 only its abstract had been read ([[references]]); its neuron model, its constants and what it was checked against are the first claims the model's footing needs.
+- **Link:** [doi:10.1038/s41586-024-07763-9](https://doi.org/10.1038/s41586-024-07763-9) · open (PMID 39358519)
+- **Still wanted (2026-11-20, after an unattended fetch):** https://edmond.mpdl.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.CZODIW: Dataverse (edmond.mpg.de): 9 of 10 files in `data/dataverse-3.czodiw/`; failed: results.zip.
+- **Folder:** `shiu-2024` · [[Shiu 2024]]
+- A · article
+- For: [[Q014 cause of runaway|Q014]], [[Q016 resting state|Q016]], [[Q031 where glutamate excites|Q031]], [[Q030 the tick|Q030]]
+
 #### [x] Berg 2026
 
 Berg S et al. Sexual dimorphism in the complete Drosophila male central nervous system connectome. *Cell* 189(18):5504-5526.e15, 2026.

@@ -225,7 +225,10 @@ def read(root: Path) -> list[Note]:
         if parts[0] == "source" and len(parts) > 3 and parts[2] in NOT_NOTES:
             continue
         meta, lists, front, body = _front_matter(path.read_text(encoding="utf-8"))
-        kind = meta.get("kind") or (FOLDER_KIND.get(parts[0], "") if len(parts) > 1 else "")
+        # The folder says what a note is. A ticket's own `kind` says what kind of question it
+        # is (literature, experiment, both), which is another thing.
+        folder_kind = FOLDER_KIND.get(parts[0], "") if len(parts) > 1 else ""
+        kind = folder_kind or meta.get("kind", "")
         if path.stem in FOLDER_PAGES:
             kind = "page"
         first_line = front.count("\n") + 1

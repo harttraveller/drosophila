@@ -440,3 +440,16 @@ def test_a_quote_may_be_in_any_of_the_texts_a_note_names(tmp_path: Path) -> None
         note.read_text().replace("text: paper/text.md", "text: paper/text.md, data/methods.md")
     )
     assert not any("20 ms" in found for found in problems(repository))
+
+
+def test_a_ticket_is_a_question_whatever_kind_of_question_it_says_it_is(tmp_path: Path) -> None:
+    claim = CLAIM.replace("    - about::", "    - bears-on:: [[Q001 the stance]]\n    - about::", 1)
+    repository = vault(
+        tmp_path,
+        {"a-2013": (claim, TEXT)},
+        {
+            "vault/subject/stance-duration.md": SUBJECT,
+            "vault/question/Q001 the stance.md": "---\nid: Q001\nkind: both\n---\nWhat is it?\n",
+        },
+    )
+    assert not any("not a question" in found for found in problems(repository))

@@ -1,4 +1,364 @@
-## Sources
+---
+kind: source
+key: minnick-2026
+title: "Sensorimotor behaviour from an untrained brain-and-nerve-cord connectome"
+authors: Minnick JR, Gonzalez-Ferrer J, Geng J, Eshraghian JK, Mostajo-Radji MA, Haussler D, Teodorescu M
+year: 2026
+journal: arXiv 2610.33881 (preprint, version 1, 24 October 2026)
+doi: not stated in the text (arXiv 2610.33881)
+stage: partial
+text: paper/2610.33881.source.md
+conditions: A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
+read: 2026-11-20, for the model's footing; the Abstract, Results, Discussion, Methods, figure legends, the Supplementary Discussion and the legends and tables of the supplement (Supplementary Tables 3 to 8 only looked over); from the authors' LaTeX.
+---
+A published leaky integrate-and-fire brain model (Shiu et al.), with every parameter kept, is applied unchanged to the whole brain-and-nerve-cord connectome BANC, signed by predicted transmitter. It is driven outside the body at 15 identified pathways and read at identified neurons, then placed in a simulated body through two hand-written rules and made to navigate to odour sources, with a rewired control. Along the way it reports where the untrained network is silent, where it runs on without input (the antennal lobe and the mushroom body) and what it did about it.
+
+## Conditions
+
+- A model of an adult female *Drosophila* brain and ventral nerve cord: BANC; 172,433 neurons, 11,752,828 connections, 35,733,096 synapses. The neuron table, connection list and per-neuron transmitter prediction are those distributed with the connectome. Every neuron in the connection list is simulated, glia and trachea labels included.
+- Neuron model: leaky integrate-and-fire with the constants of Shiu et al.; one weight per synapse; see [[Minnick 2026#^c01]] to [[Minnick 2026#^c12]]. Simulated in Brian 2 (2.7.1) at 0.1 ms.
+- Inputs: independent Poisson spike trains, one per driven neuron, each event depolarising its target by 68.75 mV. Outside the body, populations driven at 40 to 1,500 Hz for 3 s (the background ladder adds Poisson input to every neuron at 0 to 20 Hz); "undriven control" runs have no input at all. In the body the loop runs every 50 ms: receptor drive 120 ± 80a Hz, looming drive up to 150 Hz.
+- Reference data: the model is checked against behavioural roles of 15 identified pathways known from fly experiments (taken from the cited studies; no data of its own from animals), and against the range of Kenyon-cell activity in the fly.
+- Seeds: nine per outside-the-body test; 20 per in-body condition (a seed sets the Poisson input and the physics reset).
+- No animal, no temperature, no age: not applicable.
+- The rewired control permutes the postsynaptic ends of all connections, keeping each neuron's in- and out-degree and the sign and synapse count of each connection.
+
+## Claims
+
+- The neuron is a leaky integrate-and-fire unit whose voltage and synaptic variable obey two first-order equations, with the synaptic variable added to the voltage and no other current. ^c01
+    - kind:: model
+    - where:: Methods, "The connectome and the network model", equation (1)
+    - quote:: "$$\tau_m\,\frac{\mathrm{d}v}{\mathrm{d}t} = v_0 - v + g, \qquad \tau_s\,\frac{\mathrm{d}g}{\mathrm{d}t} = -g, \tag{1}$$"
+    - about:: [[whole-brain model]]
+    - note:: The equations and constants are those of Shiu et al., kept unchanged (see Leads).
+- The resting potential of every neuron is −52 mV. ^c02
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "with $v_0 = -52$ mV, $\tau_m = 20$ ms and $\tau_s = 5$ ms."
+    - about:: [[resting membrane potential]], [[whole-brain model]]
+    - note:: The same value is the reset potential after a spike ([[Minnick 2026#^c05]]). Every neuron has the same value.
+- The membrane time constant of every neuron is 20 ms. ^c03
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "with $v_0 = -52$ mV, $\tau_m = 20$ ms and $\tau_s = 5$ ms."
+    - about:: [[membrane time constant]], [[whole-brain model]]
+- The time constant of the synaptic variable of every neuron is 5 ms. ^c04
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "with $v_0 = -52$ mV, $\tau_m = 20$ ms and $\tau_s = 5$ ms."
+    - about:: [[synaptic time constant]], [[whole-brain model]]
+- A neuron spikes when its voltage exceeds −45 mV, and is then reset to −52 mV with its synaptic variable set to zero. ^c05
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "A spike is emitted when $v$ exceeds $-45$ mV; $v$ is then reset to $-52$ mV, $g$ to zero"
+    - about:: [[spike threshold]], [[whole-brain model]]
+- After a spike a neuron is refractory for 2.2 ms, and synaptic input in that time is discarded. ^c06
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "and the neuron is refractory for 2.2 ms"
+    - quote:: "when synaptic input is discarded"
+    - about:: [[refractory period]], [[whole-brain model]]
+- A presynaptic spike reaches the postsynaptic neuron 1.8 ms later, for every connection. ^c07
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "A presynaptic spike adds to the postsynaptic $g$, 1.8 ms later,"
+    - about:: [[synaptic delay]], [[whole-brain model]]
+- The size of a synaptic step is the number of synapses of the connection times a sign times 0.275 mV, the same weight for every synapse. ^c08
+    - kind:: model
+    - where:: Methods, "The connectome and the network model", equation (2)
+    - quote:: "$$\Delta g = s\,n \times 0.275\ \mathrm{mV}, \tag{2}$$"
+    - about:: [[synaptic strength per contact]], [[synapse count]], [[whole-brain model]]
+- The one parameter of the original brain model that was fitted is the synaptic weight, set so that sugar input drives the proboscis motor neuron. ^c09
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "except the synaptic weight, their one free parameter, which they set so that sugar input drives the proboscis motor neuron and showed robust to a 30% change"
+    - about:: [[synaptic strength per contact]], [[whole-brain model]]
+    - note:: This describes the origin of the weight in Shiu et al.; the paper itself retunes nothing.
+- Synapse counts are used as the strength of a connection on the assumption that they approximate synaptic contact area. ^c10
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "synapse counts approximate synaptic contact area [80]"
+    - about:: [[synapse count]], [[synaptic strength per contact]]
+    - note:: Cited to another study; see Leads.
+- The sign of a neuron's output is +1 for acetylcholine, dopamine, serotonin, octopamine and tyramine and −1 for GABA, glutamate and histamine. ^c11
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "$+1$ for acetylcholine, dopamine, serotonin, octopamine and tyramine, $-1$ for GABA, glutamate and histamine."
+    - about:: [[sign of transmission]], [[acetylcholine]], [[dopamine]], [[serotonin]], [[octopamine]], [[GABA]], [[glutamate]], [[histamine]]
+- Glutamate is signed as inhibitory, on the grounds of the earlier brain model and a measurement in the fly's antennal lobe. ^c12
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "Glutamate is signed as inhibitory, as in the brain model [22]"
+    - about:: [[glutamate receptors]], [[sign of transmission]], [[glutamate]]
+    - bears-on:: [[Q031 where glutamate excites]]
+    - note:: Only the citation is given as evidence ([22] and [59]; see Leads). No test of this sign is reported.
+- The 7,213 simulated neurons without a transmitter prediction have their 10,000 connections (29,865 synapses) signed excitatory. ^c13
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "The 7,213 simulated neurons without a prediction have their 10,000 connections (29,865 synapses) signed $+1$."
+    - about:: [[sign of transmission]]
+- 42.5% of all synapses of the network carry an inhibitory sign under this rule. ^c14
+    - kind:: model
+    - where:: Supplementary Fig. 3, legend
+    - quote:: "42.5% of all synapses carry an inhibitory sign"
+    - about:: [[sign of transmission]], [[whole-brain model]]
+- The network has 172,433 neurons, 11.75 million connections and 35.7 million synapses. ^c15
+    - kind:: anatomy
+    - where:: Results, "The connectome as a spiking network inside a body"
+    - quote:: "172,433 neurons, 11.75 million connections and 35.7 million synapses"
+    - about:: [[synapse count]], [[whole-brain model]]
+    - note:: BANC, a female. Mean synapses per connection is 3.04 (our arithmetic).
+- In the connectome's own annotation the verified transmitter disagrees in sign with the predicted one for 2,732 of the 60,448 neurons with a single verified transmitter, 1.5% of all synapses, most of them in the optic lobe. ^c16
+    - kind:: observation
+    - where:: Discussion
+    - quote:: "The verified column disagrees with the prediction"
+    - quote:: "for 2,732 of the 60,448 neurons whose entry names one transmitter, 1.5% of all synapses, 82% of them in the optic lobe"
+    - about:: [[sign of transmission]]
+    - note:: 82% of the disagreements are in the optic lobe. The paper reads "the prediction's sign" with the model's sign rule applied to both.
+- Sensory and visual-projection neurons are driven spike for spike with no refractory period, and each Poisson event raises a driven neuron by 68.75 mV, so that it fires at every event outside its refractory period. ^c17
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "Each event depolarises its target by 68.75 mV ($250 \times 0.275$ mV), so the neuron fires at every event that does not fall in its refractory period."
+    - about:: [[whole-brain model]], [[refractory period]]
+    - note:: The text says the olfactory receptor, LC and LPLC neurons have no refractory period; all other driven neurons keep it.
+- With the refractory period, a drive of rate r gives r/(1 + 0.0022 r) spikes per second, 259 spikes per second at 600 Hz. ^c18
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "so a drive of rate $r$ gives $r/(1 + 0.0022\,r)$ spikes per second: 259 at 600 Hz."
+    - about:: [[refractory period]], [[whole-brain model]]
+- About 160 synapses from a neuron onto itself would fire a neuron on its own in the model. ^c19
+    - kind:: model
+    - where:: Methods, "The connectome and the network model"
+    - quote:: "the roughly 160 synapses that fire a neuron on their own"
+    - about:: [[synaptic strength per contact]], [[synapse count]]
+    - note:: The text states the number for self-connections of sensory neurons and gives no derivation.
+- The network has no spontaneous activity, no neuromodulation, only chemical synapses, point neurons with one sign each, and one animal as its source. ^c20
+    - kind:: model
+    - where:: Discussion
+    - quote:: "point neurons with one sign each, chemical synapses only, no neuromodulation, no spontaneous activity, one animal."
+    - about:: [[ongoing brain activity]], [[spontaneous firing rate]], [[electrical synapses]], [[whole-brain model]]
+- Each of these omissions is known to matter, by the authors' account. ^c21
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "Each omission is known to matter."
+    - about:: [[whole-brain model]], [[ongoing brain activity]]
+    - note:: Cited there to [16] and [76]; see Leads.
+- The network with no input is silent: the as-read network fires none of its Kenyon cells when started from silence. ^c22
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "It fires none when started from silence."
+    - about:: [[ongoing brain activity]], [[network stability]], [[whole-brain model]]
+- With no receptor input, after a warm-up, the as-read network still fires 67% of its Kenyon cells, and 5 Hz of receptor input switches the activity on so that it stays on once the input is removed. ^c23
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "The as-read network fires 67% of its Kenyon cells after the warm-up with no receptor input at all, 68% at 5 Hz and 77% at 120 Hz."
+    - quote:: "Receptor input at 5 Hz switches it on, and it then stays on (67% once the input is removed)."
+    - about:: [[network stability]], [[ongoing brain activity]], [[whole-brain model]]
+    - bears-on:: [[Q014 cause of runaway]]
+    - note:: The warm-up is 80 Hz receptor drive for 0.5 s, then silence (Methods, "The odour probe").
+- The as-read network fires 68% of its Kenyon cells to either of two odours of five glomeruli each, and 74% of the projection neurons. ^c24
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "Either odour fires 68% of the Kenyon cells"
+    - quote:: "The projection-neuron layer is already 74% active"
+    - about:: [[whole-brain model]], [[network stability]]
+    - bears-on:: [[Q014 cause of runaway]]
+    - note:: Odours were driven at 150 Hz on five glomeruli for 1 s. The fly's value is in Leads.
+- The dense code and the self-sustained activity come from a loop between the antennal lobe's projection neurons and its cholinergic local neurons. ^c25
+    - kind:: interpretation
+    - where:: Results, "The antennal lobe as read is bistable"; Discussion
+    - quote:: "The dense code comes from the loop between the projection and local neurons."
+    - quote:: "This closes a loop between projection and local neurons that sustains itself once started"
+    - about:: [[network stability]], [[electrical synapses]], [[sign of transmission]]
+    - bears-on:: [[Q014 cause of runaway]]
+- The model has no electrical synapses and reads every chemical synapse of the cholinergic local neurons as full-strength excitation. ^c26
+    - kind:: model
+    - where:: Discussion
+    - quote:: "The model has no electrical synapses and reads each chemical synapse of these cells as full-strength excitation."
+    - about:: [[electrical synapses]], [[acetylcholine]], [[sign of transmission]]
+- Scaling the output of the cholinergic local neurons to 0.15 of its value brings the Kenyon-cell activity into the range measured in the fly. ^c27
+    - kind:: model
+    - where:: Discussion; Results, "The antennal lobe as read is bistable"
+    - quote:: "Scaling that one class of synapse to 0.15 of its face value brings the Kenyon-cell code into the fly"
+    - about:: [[network stability]], [[synaptic strength per contact]], [[whole-brain model]]
+    - bears-on:: [[Q014 cause of runaway]]
+    - note:: A change made by hand to one class of connection, chosen by a rule (largest gain that gives 3 to 15% of Kenyon cells active with overlap at most 0.5), not a parameter of the published model.
+- Scaled by gains 1, 0.5, 0.25, 0.15, 0.1, 0.075, 0.05 and 0, the share of Kenyon cells active falls from 43% to 1.8%, and below the gain of 1 the matched code follows its input (4.2% at 0 Hz, 8.3% at 5 Hz, 43% at 40 Hz, 68% at 120 Hz). ^c28
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "The matched variant follows its input: 4.2%, 8.3%, 43% and 68% at 0, 5, 40 and 120 Hz, and 4.2% again after (Fig. 3g)."
+    - about:: [[network stability]], [[whole-brain model]]
+- Signing every antennal-lobe local neuron inhibitory instead gives 1.4% of the Kenyon cells active, below the fly's range. ^c29
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "Signing every local neuron inhibitory instead gives 1.4% of the Kenyon cells active"
+    - about:: [[sign of transmission]], [[network stability]]
+- The antennal-lobe local neurons are, by predicted transmitter, 161 glutamatergic, 146 GABAergic, 105 cholinergic, 14 serotonergic and 3 octopaminergic. ^c30
+    - kind:: anatomy
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "161 glutamatergic, 146 GABAergic, 105 cholinergic, 14 serotonergic and 3 octopaminergic"
+    - about:: [[sign of transmission]], [[glutamate]], [[GABA]], [[acetylcholine]]
+    - note:: Predicted, not verified. The text says the cholinergic class makes the most synapses (median 3,029 per cell against 456 GABAergic and 304 glutamatergic).
+- Both APL neurons are predicted cholinergic, so in the model they excite the Kenyon cells, while the connectome's own annotation lists GABA as verified for the APL. ^c31
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"
+    - quote:: "Both are predicted cholinergic, so in the model they excite the Kenyon cells"
+    - about:: [[sign of transmission]], [[acetylcholine]], [[GABA]]
+- Silencing the labelled APL lowers the share of Kenyon cells active from 68% to 61%; signing both APL cells GABAergic lowers it from 68% to 42%, as does applying every verified sign. ^c32
+    - kind:: model
+    - where:: Results, "The antennal lobe as read is bistable"; Discussion
+    - quote:: "Silencing the labelled APL lowers the share of Kenyon cells active, as read, from 68% to 61%."
+    - quote:: "lower the share of Kenyon cells active, as read, from 68% to 42%"
+    - about:: [[sign of transmission]], [[network stability]], [[GABA]]
+    - note:: The second run was exploratory and not pre-registered.
+- Taste: sugar receptor neurons supply 7.6% of the proboscis motor neuron MN9's input synapses, and driving them fires MN9 at 1.9 Hz at 200 Hz drive and not at 100 Hz or below. ^c33
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "The labellar sugar receptor neurons supply 7.6% of MN9"
+    - quote:: "Driving them fires MN9 at 1.9 Hz at 200 Hz drive and not at 100 Hz or below."
+    - about:: [[synaptic strength per contact]], [[synapse count]], [[whole-brain model]]
+- Bitter receptor drive lowers MN9's response to sugar in the model (0.76 and 0.02 Hz at 100 and 200 Hz), although the bitter path onto MN9 is mostly excitatory at one hop. ^c34
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "Adding bitter receptor drive at 100 and 200 Hz lowers the response to 0.76 and 0.02 Hz"
+    - quote:: "because the bitter path onto MN9 is mostly excitatory at one hop; it held."
+    - about:: [[sign of transmission]], [[synapse count]]
+    - note:: The suppression is lost when the tastant's outgoing connections alone are shuffled.
+- The giant fibre's output onto the tergotrochanteral motor neuron is 13 chemical synapses, 0.5% of that neuron's input, and the pathway does not conduct. ^c35
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "own output onto the tergotrochanteral motor neuron is 13 chemical synapses, 0.5% of that neuron"
+    - quote:: "and it does not conduct."
+    - about:: [[electrical synapses]], [[synapse count]]
+- Adding one connection by hand, standing for the electrical part, makes the motor neuron follow the giant fibre from 104 synapse equivalents (7.9% of its input, 19 Hz) and one for one from 208. ^c36
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "The motor neuron follows the giant fibre once one connection is added by hand to stand for the electrical part: from 104 synapse equivalents (7.9% of its input, 19 Hz), and one for one from 208 (Fig. 2f)."
+    - about:: [[electrical synapses]], [[synaptic strength per contact]]
+    - note:: The only hand-placed connection in the paper.
+- The connectome holds only the chemical part of the giant-fibre-to-motor-neuron connection. ^c37
+    - kind:: anatomy
+    - where:: Discussion
+    - quote:: "The connectome holds only the chemical part, and one connection added by hand restores the pathway."
+    - about:: [[electrical synapses]]
+- Every pathway tested onto an identified neuron conducts at some drive if it supplies at least 2% of that neuron's input, and the seven supplying 0.03% or less do not. ^c38
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "Every pathway tested onto an identified neuron conducts at some drive if it supplies at least 2% of that neuron"
+    - quote:: "and the seven supplying 0.03% or less do not (Fig. 2f)."
+    - about:: [[synaptic strength per contact]], [[synapse count]], [[whole-brain model]]
+    - note:: The authors state that the 2% boundary is "an empirical result of this model, obtained with the synaptic weight and threshold of Shiu et al." and not a value from the literature.
+- LC4 alone, supplying 2.2% of the giant fibre's input, is silent at 40 Hz drive and conducts from 80 Hz; LPLC2, supplying 6.5%, drives it at 44.7 Hz. ^c39
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "LPLC2, which supplies 6.5% of the giant fibre"
+    - quote:: "LC4 alone (2.2%) is silent at 40 Hz drive and conducts from 80 Hz"
+    - about:: [[synaptic strength per contact]], [[synapse count]]
+- Of the 15 pathways of known behavioural role, seven conduct, die under the shuffle and carry the sign measured in the animal; four fail. ^c40
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "Of the 15 pathways, seven conduct, die under the shuffle and carry the sign measured in the animal: sugar, bitter, LPLC2, LC4 with LPLC2, DNa02, PFL3 and DNg12 (Fig. 2h)."
+    - quote:: "Four fail the test: leg sugar, which supplies 0.02% of MN9"
+    - about:: [[whole-brain model]], [[synapse count]]
+- With no background activity, a neuron cannot lower a rate that is already zero, so inhibitory-signed pathways show nothing: seven regions evoke no response elsewhere, three of them (noduli, protocerebral bridge, rest of the central complex) because 71 to 100% of their output synapses come from cells signed inhibitory. ^c41
+    - kind:: model
+    - where:: Results, "The connectome as a spiking network inside a body"
+    - quote:: "71 to 100% of their synapses onto other regions come from cells signed inhibitory, which lower nothing in a silent network."
+    - about:: [[sign of transmission]], [[tonic inhibition]], [[ongoing brain activity]]
+    - bears-on:: [[Q016 resting state]]
+    - note:: The other four silent regions are the motor groups.
+- The steering neurons act on a silent network only by excitation of the driven side, and the authors attribute the misses to the absence of ongoing activity. ^c42
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "A silent network cannot lower a rate that is already zero, so it shows only excitation of the driven side, and a silent body turns away from that side."
+    - about:: [[ongoing brain activity]], [[tonic inhibition]], [[sign of transmission]]
+    - bears-on:: [[Q016 resting state]]
+- Adding independent Poisson input of 2 to 10 Hz to every neuron keeps LPLC2 driving the giant fibre (24.5, 14.2 and 5.2 Hz above control at 2, 5 and 10 Hz) and lets the steering neurons act by suppression. ^c43
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "LPLC2 still drives the giant fibre with independent 2 to 10 Hz input to every neuron (24.5, 14.2 and 5.2 Hz above control at 2, 5 and 10 Hz)"
+    - quote:: "On that background the steering neurons act by suppression."
+    - about:: [[ongoing brain activity]], [[tonic inhibition]], [[whole-brain model]]
+    - bears-on:: [[Q016 resting state]]
+    - note:: The background is applied by the experimenter and is not part of the model's default. The sugar response falls to 0.35 Hz at 2 Hz background and fails its guard.
+- On a 2 Hz background, DNp09 and MDN act by suppression of leg drive, the opposite of the sign measured in the animal for DNp09. ^c44
+    - kind:: model
+    - where:: Results, "Pathways of known behavioural role conduct"
+    - quote:: "DNp09 clears its guard at 2 Hz with suppression (2.21 Hz below control; twin $-0.20$), the opposite of the sign measured in the animal"
+    - about:: [[ongoing brain activity]], [[sign of transmission]]
+- Spikes cross the silent network from the receptor neurons to the leg motor pools within 24 ms of a 60 ms odour pulse (lateral horn and descending neurons within 12 ms, mushroom body within 18 ms). ^c45
+    - kind:: model
+    - where:: Results, "The connectome as a spiking network inside a body"
+    - quote:: "reaches the lateral horn and the descending neurons within 12 ms of its onset, the mushroom body within 18 ms and the leg motor pools within 24 ms"
+    - about:: [[synaptic delay]], [[whole-brain model]]
+    - note:: Bins of 6 ms; the odour pulse was 400 Hz at the receptor neurons.
+- Driving each region alone at 40 Hz makes 139 of the 552 region pairs respond at 0.1 Hz per neuron or more, a sparser map than the 358 pairs joined by synapses. ^c46
+    - kind:: model
+    - where:: Results, "The connectome as a spiking network inside a body"; Discussion
+    - quote:: "139 of the 552 region pairs respond at 0.1 Hz per neuron or more"
+    - quote:: "358 are joined by at least one synapse"
+    - about:: [[whole-brain model]], [[ongoing brain activity]]
+- In the body, the intact network's mushroom body fires 1.93 spikes per neuron per 50 ms step with 77% of its neurons active, and the lateral horn 1.30, while the receptor neurons are driven at about 5.9 spikes per step. ^c47
+    - kind:: model
+    - where:: Results, "The connectome in the body navigates around obstacles"
+    - quote:: "the intact mushroom body fires 1.93 spikes per neuron per 50 ms step with 77% of its neurons active, and the lateral horn 1.30"
+    - quote:: "5.92 spikes per receptor neuron per step, 99.7% of them active"
+    - about:: [[whole-brain model]], [[ongoing brain activity]]
+    - note:: One run per condition (arena i, seed 0). Driven by the body's 120 Hz mean receptor drive; no fly measurement is compared.
+- With the rewired network the mushroom body is silent under the same receptor drive (0.006 spikes per neuron, 2% active). ^c48
+    - kind:: model
+    - where:: Results, "The connectome in the body navigates around obstacles"
+    - quote:: "The rewiring leaves the mushroom body silent (0.006 spikes per neuron, 2% active)"
+    - about:: [[network stability]], [[synapse count]], [[whole-brain model]]
+- The model fly keeps walking in all conditions: 97.2%, 99.6% and 99.2% of time moving (intact, rewired, lesioned), at median speeds of 8.9, 12.8 and 11.8 mm/s. ^c49
+    - kind:: model
+    - where:: Results, "The connectome in the body navigates around obstacles"
+    - quote:: "The median speed is 8.9, 12.8 and 11.8 mm/s for the intact, rewired and lesioned fly, with 97.2%, 99.6% and 99.2% of time moving"
+    - about:: [[spontaneous behaviour]], [[whole-brain model]]
+    - note:: The receptor drive is held at 120 Hz mean, and the gait is the body model's with amplitudes set by the leg motor pools ([[Minnick 2026#^c51]]); no fly's time budget is compared.
+- The body is driven through hand-written rules: receptor rate 120 ± 80a Hz with a the left-right odour asymmetry, looming input 250 times the dark fraction capped at 150 Hz, and a loop of 50 ms. ^c50
+    - kind:: model
+    - where:: Methods, "The body and its coupling to the network"
+    - quote:: "sets the receptor drive of the left and right antennae to $120 + 80a$ and $120 - 80a$ Hz"
+    - quote:: "each side’s LC and LPLC neurons receive 250 times this value, capped at 150 Hz"
+    - about:: [[whole-brain model]]
+    - note:: The looming signal is 1 minus the mean brightness over the upper 45% of each eye's rows.
+- The body is coupled to the network by two hand-written rules with fixed constants, so that the embodied claims test only what the connectome supplies to them. ^c51
+    - kind:: model
+    - where:: Discussion
+    - quote:: "The body is coupled to the network by two hand-written rules with fixed constants"
+    - about:: [[whole-brain model]]
+- The valence that sets approach or avoidance is the spike count of the approach-driving MBONs minus that of the avoidance-driving MBONs; of the 104 MBONs, 75 drive approach, 25 avoidance, 4 unsigned. ^c52
+    - kind:: model
+    - where:: Methods, "The body and its coupling to the network"
+    - quote:: "Of the 104 MBONs read, 75 drive approach, 25 avoidance and 4 are unsigned"
+    - about:: [[whole-brain model]], [[glutamate]], [[GABA]], [[acetylcholine]]
+    - note:: Which MBONs approach or avoid is set from their transmitter, after the finding of another study that a glutamatergic MBON repels flies and a GABAergic or cholinergic one attracts them (see Leads); this is a rule of the interface, not of the neuron model.
+- Dopamine-gated depression of the Kenyon-cell to MBON synapses of the aversive compartments takes their mean weight from 0.513 to 0.138 mV after six paired episodes. ^c53
+    - kind:: model
+    - where:: Results, "Dopamine-gated depression in the loop"
+    - quote:: "take the mean weight of the 8,377 plastic connections from 0.513 to 0.138 mV"
+    - about:: [[synaptic strength per contact]], [[dopamine]]
+    - note:: The only plasticity in the model; the eligibility trace decays with a 200 ms time constant (Methods, "Learning in the loop").
+- In the network as read the depression is not associative, because the as-read Kenyon cells fire without the odour (67% at 0 Hz receptor input). ^c54
+    - kind:: model
+    - where:: Results, "Dopamine-gated depression in the loop"
+    - quote:: "The as-read Kenyon cells fire without the odour: 67% of them at 0 Hz of receptor input, and 68% at the 5 Hz the arena supplies when the odour is withheld (Fig. 3g)."
+    - about:: [[network stability]], [[ongoing brain activity]]
+
+## Leads
+
+- The model's equations, constants and one fitted weight are from Shiu et al. [22] (the published brain model; "values from earlier models and recordings"); read there for the source of each constant: resting potential, threshold, membrane and synaptic time constants, refractory period, delay, weight, and the sign rule.
+- Synapse count as an approximation of contact area: reference [80] as numbered in the paper.
+- Glutamate inhibits in the fly's antennal lobe: [59]. Antennal-lobe local neurons are diverse in transmitter [57], many GABAergic [58], a third glutamatergic and inhibitory [59], with excitatory ones [60, 61]. Their cholinergic excitation of projection neurons passes through electrical synapses and survives a block of chemical transmission [74], with a cholinergic component in paired recordings [61]; inhibition dominates between glomeruli [75].
+- 5 to 10% of Kenyon cells respond to an odour in the fly [64, 65, 62]; the APL is GABAergic [63] and sparsens the code [62].
+- MBON valence: activating a glutamatergic MBON repels flies and a GABAergic or cholinergic one attracts them [41]; MBONs encode odour valence [41, 42, 43]; learning depresses KC-to-MBON synapses [34]; compartment map and MBON transmitters [78].
+- Giant fibre and tergotrochanteral motor neuron coupled by gap junctions [49] that accompany the chemical synapses [50]; DNa02 shortens strides of its own side's legs and bilateral activation slows walking [27]; steering signals of the two hemispheres change in opposite directions [28].
+- Neuromodulators reconfigure what a fixed wiring does [16]; connection strength depends on the density and location of synapses as well as their number [76]; the activity that walking evokes across the brain [77]; a connectome often leaves recurrent dynamics under-determined [24, 20]; measured signal propagation in C. elegans departs from anatomy [25].
+- The paper's reference list is in `paper/2610.33881.md` (the PDF's transcription), not in the transcription read here.
+- Supplementary Tables 3 to 8 (descending-neuron drive at three receptor rates, the odour code against gain, MBON signs, the two valence readouts, the learning arms, the group definitions) were only looked over, not written as claims.
+
+## Files
 
 Fetched: 2026-11-17
 
