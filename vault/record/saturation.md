@@ -75,7 +75,7 @@ The rule makes a neuron inhibitory if it is predicted to release [[GABA]] or [[g
 The weight of 0.275 mV per contact is the model's one free parameter, and the authors set it on FlyWire. MaleCNS records 1.9 times as many input contacts per neuron ([[plan]], section [[plan#8. Risks|8]]). The same weight then gives every neuron about twice the input, and a recurrent network has a sharp boundary between activity that dies out and activity that grows.
 
 - **What the sources give for the ratio (read 2026-11-20):** the dataset's authors scale male connection weights by 0.79 to compare them with FlyWire's newer synapse set ([[Berg 2026#^c13]]), and by 0.581 in the preprint of the same article ([[Berg 2025#^c01]]); the male CNS has 1.49 times the synapses of FAFB's newer set ([[Scheffer 2025#^c03]]); identically raised flies differ by up to 30% ([[Scheffer 2025#^c05]]). None of these compares MaleCNS with the older FlyWire synapse set the weight was fitted on.
-- **Status: measured.** With the weight scaled by each of those ratios the network still fires 490 to 840 thousand spikes a second after the input has ended; at this project's 1/1.9 it is at its boundary, some flies running away and some not ([[fidelity]], section [[fidelity#23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group|23]]). The boundary on MaleCNS under the published signs lies between 0.125 and 0.15 mV, about half the published value, which is what a doubling of contacts predicts. But lowering the weight alone gives no working point (section 3), so this is not the whole cause.
+- **Status: measured.** With the weight scaled by each of those ratios the network still fires 490 to 840 thousand spikes a second after the input has ended; at this project's 1/1.9 it is at its boundary, some flies running away and some not ([[fidelity]], section [[fidelity#23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group|23]]). The boundary on MaleCNS under the published signs lies between 0.125 and 0.15 mV, about half the published value, which is what a doubling of contacts predicts. But by the rule the authors chose the weight with, one motor neuron's rate at 100 Hz of sugar, MaleCNS wants the published weight to within a tenth ([[fidelity]], section [[fidelity#24. The runaway: the loop through the nerve cord, and the authors' rule for the weight|24]]): the path to the motor neuron and the brain's loops do not scale alike between the two connectomes. But lowering the weight alone gives no working point (section 3), so this is not the whole cause.
 
 ### H3. Single neurons with a wrong sign
 
@@ -99,7 +99,7 @@ Several of the fly's main sources of inhibition do not fire spikes. They release
 FlyWire is a brain. MaleCNS is a brain and a nerve cord, with the ascending neurons that carry signals back up. That closes loops (brain, descending neurons, cord, ascending neurons, brain) that do not exist in the graph the model was tuned on.
 
 - **Against it:** the runaway state sits in the central brain at 33 Hz while the cord is at 3 Hz.
-- **Status: not tested.** The test is cheap: silence the 1,846 ascending neurons and repeat `onset`.
+- **Status: tested 2026-11-20 and not the cause.** With the ascending neurons silenced, or the whole nerve cord, the central brain still runs away to the same 33 Hz a neuron ([[fidelity]], section [[fidelity#24. The runaway: the loop through the nerve cord, and the authors' rule for the weight|24]]; [[findings#37. The runaway is the brain's own: taking away the nerve cord does not end it, and the authors' rule for the weight gives the published weight again|finding 37]]).
 
 ### H6. A connection's strength grows without limit with its contact count
 
@@ -127,8 +127,8 @@ This is less a cause than the reason the other causes are fatal. With adaptation
 
 | Test | Hypothesis | Cost |
 |---|---|---|
-| Silence the ascending neurons and repeat `onset` | H5 | Minutes |
 | Count the share of connections from unclassified and modulatory neurons on FlyWire v630 | H1 | Minutes |
+| Compare the contact counts of the central brain's recurrent connections with FlyWire's, cell type by cell type | H2 | An hour |
 | Record which cell classes fire in the first 100 ms, in order, to find where growth starts | H1, H3, H4 | An hour |
 | A graph policy that compresses contact counts; repeat `weights` | H6 | Hours |
 | Sign overrides from published transmitter identities | H3 | The literature survey of plan phase 10 |

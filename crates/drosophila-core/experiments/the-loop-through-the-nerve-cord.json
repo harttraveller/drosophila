@@ -1,0 +1,106 @@
+{
+  "name": "the loop through the nerve cord",
+  "about": "Hypothesis H5 of the runaway (vault/record/saturation.md): MaleCNS has a nerve cord and the ascending neurons that carry signals back to the brain, which FlyWire, the brain the model was made for, has not; the loop they close could be what sustains activity. Each arm takes one part of that loop out, with the published signs and weight. Sugar is on the labellum for the first 300 ms and the measures are taken after it has ended, from 500 ms to 1 s.",
+  "source": "this project: vault/record/saturation.md, H5",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "ascending neurons silenced",
+      "silence": [
+        {
+          "superclass": [
+            "ascending_neuron",
+            "sensory_ascending",
+            "efferent_ascending"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "descending neurons silenced",
+      "silence": [
+        {
+          "superclass": [
+            "descending_neuron",
+            "sensory_descending",
+            "efferent_descending"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the nerve cord silenced",
+      "about": "Every neuron of the cord and every ascending neuron: what is left is a brain, as FlyWire is.",
+      "silence": [
+        {
+          "superclass": [
+            "vnc_intrinsic",
+            "vnc_sensory",
+            "vnc_motor",
+            "vnc_efferent",
+            "vnc_endocrine",
+            "ascending_neuron",
+            "sensory_ascending",
+            "efferent_ascending"
+          ]
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.5,
+        1.0
+      ]
+    }
+  },
+  "read": {
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    },
+    "nerve cord": {
+      "superclass": [
+        "vnc_intrinsic"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "spikes",
+      "variant": "ascending neurons silenced",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What H5 predicts: without the way back from the cord the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H5"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the nerve cord silenced",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "the same",
+      "source": "this project: vault/record/saturation.md, H5"
+    }
+  ],
+  "seeds": 6
+}

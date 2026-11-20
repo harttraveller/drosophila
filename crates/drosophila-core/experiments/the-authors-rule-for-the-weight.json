@@ -1,0 +1,88 @@
+{
+  "name": "the authors' rule for the weight, on MaleCNS",
+  "about": "The published weight was chosen so that sugar-sensing neurons at 100 Hz gave about 80% of the proboscis motor neuron's greatest firing (Shiu 2024, claim c16). On FlyWire with that weight the motor neuron fires at about 67 Hz at 100 Hz of sugar (this project's run, vault/record/fidelity.md, section 3; An 2026, claim c13, gives 68.3). The arms ask at which weight MaleCNS gives the same, with the published signs, and what the whole network does there. Sugar is held at 100 Hz for the whole second; measures are taken over its second half. MaleCNS's sugar cells of the labellum are 34 against FlyWire's 21, so the inputs are not the same.",
+  "source": "Shiu et al. 2024; An et al. 2026",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "sugar at 100 Hz, 0.275 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      }
+    },
+    {
+      "name": "sugar at 100 Hz, 0.25 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      },
+      "model": {
+        "weight": 0.25
+      }
+    },
+    {
+      "name": "sugar at 100 Hz, 0.225 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      },
+      "model": {
+        "weight": 0.225
+      }
+    },
+    {
+      "name": "sugar at 100 Hz, 0.2 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      },
+      "model": {
+        "weight": 0.2
+      }
+    },
+    {
+      "name": "sugar at 100 Hz, 0.175 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      },
+      "model": {
+        "weight": 0.175
+      }
+    },
+    {
+      "name": "sugar at 100 Hz, 0.15 mV",
+      "sensors": {
+        "taste_labellum.sugar": 0.6667
+      },
+      "model": {
+        "weight": 0.15
+      }
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "window": [
+        0.5,
+        1.0
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "sugar at 100 Hz, 0.275 mV",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    }
+  ],
+  "seeds": 12
+}

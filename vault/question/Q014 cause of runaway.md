@@ -32,12 +32,14 @@ It decides what the default model can be used for, how fast the kernel runs, and
     - *H6 and H7 have support from the fly and no test here.* Strength goes with the count inside one receiving cell ([[Tobin 2017#^c21]]) and not between cells: larger cells get less from each synapse and have more of them ([[Tobin 2017#^c26]]), and it is the count over the cell's surface that predicts a measured connection ([[Liu 2022#^c09]]). The one synapse measured at rest depresses with use ([[Kazama 2009#^c23]]). [[synaptic strength per contact]] and [[short-term plasticity]] have the claims.
     - *H4, the brakes that do not spike:* confirmed for the optic lobe by recordings ([[graded transmission]]); for the mushroom body nothing was read (Lin 2014 and Amin 2020 are cited in [[saturation]] from abstracts).
     - *Listed for this and not read:* none of the sources the index lists for Q014 was left unread but those with no text on this machine; `uv run intake --list` names them.
+- 2026-11-20, later: two of the next steps were run ([[fidelity]], section [[fidelity#24. The runaway: the loop through the nerve cord, and the authors' rule for the weight|24]]; [[findings#37. The runaway is the brain's own: taking away the nerve cord does not end it, and the authors' rule for the weight gives the published weight again|finding 37]]). *H5 is not the cause:* silencing the ascending neurons, the descending neurons or the whole nerve cord leaves the central brain at 33 Hz a neuron. *The authors' rule for the weight gives the published weight again on MaleCNS* (67 Hz of [[MN9]] at 100 Hz of sugar is reached between 0.25 and 0.275 mV), while stability asks for half of it: the path to the motor neuron and the brain's loops do not scale alike between the two connectomes.
 
 ## Next step
 
-- The authors' own rule for the weight, applied to MaleCNS as an arm: the weight at which sugar-sensing neurons at 100 Hz give about 80% of [[MN9]]'s greatest firing ([[Shiu 2024#^c16]]), and whether the network comes back to rest there.
-- H6 as an arm: a graph policy that compresses contact counts, repeated at the weights of [[fidelity]], section 23. It needs a rule in the bench for a function of the count; the bench has only a scale.
-- The tests of [[saturation]], section [[saturation#6. Next tests, in order of cost|6]], still not run: silence the ascending neurons and repeat `onset` (H5); count the share of connections from unclassified and modulatory neurons on FlyWire v630 (H1).
+- Compare the contact counts of the central brain's recurrent connections with FlyWire's, cell type by cell type: whether the extra contacts of MaleCNS sit in the loops and not in the paths to the motor neurons. Both graphs are on this machine.
+- Record which cell classes fire, in order, in the 100 ms it takes to saturate, to find where the growth starts (H1, H3, H4).
+- Count the share of connections from unclassified and modulatory neurons on FlyWire v630 (H1).
+- H6 as an arm: a graph policy that compresses contact counts. It needs a rule in the bench for a function of the count; the bench has only a scale.
 - H7 (depression at the receptor neurons' synapse, with the two constants [[Kazama 2009#^c28]] gives) is a change to the neuron model and goes in as a named variant, off by default.
 
 ## When answered, update

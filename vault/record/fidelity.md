@@ -802,3 +802,34 @@ What this does not show: that a tick of 1 ms is right. It shows that these exper
 What this does not show: what the sign of glutamate is in the fly, anywhere. It shows which groups this one result depends on.
 
 Twenty-five expectations were written and fifteen were met. The ten not met: the four of the weight (the network does not fall quiet at any of the four ratios), the two lower bounds on the projection neurons under `settled` (they fire below the fly's 1 to 5 spikes a second), the two upper bounds under `shiu` (they fire at 130), and the two glutamate arms in which the network runs away.
+
+## 24. The runaway: the loop through the nerve cord, and the authors' rule for the weight
+
+2026-11-20, for [[Q014 cause of runaway|Q014]]. Two experiments written before they were run (`the-loop-through-the-nerve-cord.json`, 6 seeds; `the-authors-rule-for-the-weight.json`, 12 seeds); the brain alone, the published signs, graph `48585d6a`, harness `f80da04e`.
+
+**The loop through the nerve cord** (hypothesis H5 of [[saturation]]). Sugar on the labellum for 300 ms at the published weight; measures from 200 to 700 ms after it ended.
+
+| | `spikes` | Central brain, Hz per neuron | Nerve cord, Hz per neuron | Kenyon cells, Hz |
+|---|---|---|---|---|
+| Nothing silenced | 1,211,819 ± 4,318 | 32.9 | 3.44 | 122 |
+| Ascending neurons silenced | 1,197,614 ± 6,525 | 32.7 | 3.67 | 122 |
+| Descending neurons silenced | 1,144,404 ± 4,741 | 33.3 | 0.03 | 123 |
+| The whole nerve cord and the ascending neurons silenced | 1,133,655 ± 3,737 | 32.8 | 0 | 122 |
+
+- The central brain fires at 33 Hz a neuron whether or not the cord is there. What the cord adds is its own 3 Hz.
+
+**The authors' rule for the weight.** The published weight was chosen so that sugar-sensing neurons at 100 Hz gave about 80% of the proboscis motor neuron's greatest firing ([[Shiu 2024#^c16]]); on FlyWire with that weight [[MN9]] fires at 67.0 ± 4.7 Hz in this project's run (section [[fidelity#3. The published results on FlyWire|3]]) and at 68.3 ± 3.6 in another group's ([[An 2026#^c13]]). Here sugar is held at 100 Hz on MaleCNS for a second and the measures are taken over its second half.
+
+| Weight per contact | [[MN9]], Hz | `spikes` |
+|---|---|---|
+| 0.275 mV | 79.2 ± 7.2 | 1,219,272 ± 4,136 |
+| 0.25 mV | 61.4 ± 9.7 | 1,086,984 ± 6,645 |
+| 0.225 mV | 49.6 ± 5.1 | 944,288 ± 4,389 |
+| 0.2 mV | 37.5 ± 6.3 | 738,160 ± 4,612 |
+| 0.175 mV | 35.3 ± 8.7 | 367,728 ± 272,615 |
+| 0.15 mV | 14.4 ± 4.1 | 43,819 ± 112,277 |
+
+- [[MN9]] reaches FlyWire's 67 Hz between 0.25 and 0.275 mV: by the authors' own rule the weight for MaleCNS is the published one to within a tenth.
+- At every weight from 0.2 mV up the network is in its saturated state while the sugar is on; at 0.175 and 0.15 mV some flies are and some are not.
+- The inputs are not the same on the two connectomes: 34 sugar cells of the labellum here against the 21 the published model drives on FlyWire. And [[MN9]]'s rate here is read in a saturated network, which FlyWire's is not.
+
