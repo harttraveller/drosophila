@@ -16,8 +16,130 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c03|c03]] *model*. The membrane time constant is 20 ms.
+
+### [[Beiran 2025]]
+
+A theory and simulation study of firing-rate recurrent networks (a "teacher" and a "student" with the same weights and different single-neuron gains and biases); no animal was measured. Three teachers built from connectomes: larval Drosophila premotor-motor circuit (178 premotor, 52 motor neurons), adult Drosophila central complex (hemibrain, 153 neurons), larval zebrafish hindbrain. Teacher activity is synthetic.
+
+- [[Beiran 2025#^c01|c01]] *model*. All neurons of the networks share one time constant, which is set to one so that other times are in units of it.
+- [[Beiran 2025#^c10|c10]] *model*. In that teacher a different tonic input is given for each kind of motion, and the time constant of premotor and motor neurons is 0.2 (in the units of the study).
+
+### [[FPGAFly 2026]]
+
+A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
+
+- [[FPGAFly 2026#^c02|c02]] *model*. A non-refractory neuron is updated each step by u' = u + R(1307(I-u) + 2588g) and g' = g + R(-5191g), where R is a rounding and I is the input drive.
+- [[FPGAFly 2026#^c03|c03]] *model*. Every neuron has the same membrane time constant, 20 ms.
+
+### [[Gouwens 2009]]
+
+Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
+
+- [[Gouwens 2009#^c03|c03]] *model*. A model projection neuron fitted to one cell (Cell 3) has a specific membrane resistance of 20.8 kΩ cm², a specific membrane capacitance of 0.8 μF cm⁻² and an intracellular resistivity of 266.1 Ω cm.
+- [[Gouwens 2009#^c04|c04]] *model*. Two other cells fitted with the same morphology gave a specific membrane resistance of 8.3 and 20.4 kΩ cm², a specific membrane capacitance of 2.6 and 1.5 μF cm⁻², and an intracellular resistivity of 163.9 and 102.5 Ω cm (Cells 1 and 2).
+- [[Gouwens 2009#^c05|c05]] *observation*. The fits to three cells of one type converged to somewhat different values and gave somewhat different electrotonic structures, though all fitted parameters were in a physiologically realistic range.
+- [[Gouwens 2009#^c06|c06]] *model*. Enlarging the model's dendritic tuft (511, 1,023 or 2,047 branches) raised the fitted specific membrane resistance (19.2, 20.8, 26.4 kΩ cm²), lowered the capacitance (0.80, 0.79, 0.61 μF cm⁻²) and raised the intracellular resistivity (224, 266, 311 Ω cm), with little effect on the overall electrotonic structure.
+- [[Gouwens 2009#^c07|c07]] *model*. The model gives the whole cell one value each of specific membrane resistance, capacitance and intracellular resistivity, passive and uniform, fitted to the cell's responses.
+- [[Gouwens 2009#^c08|c08]] *model*. Fitted to responses to small current pulses, the same models also predicted the responses to white-noise current injection.
+- [[Gouwens 2009#^c09|c09]] *interpretation*. Values of specific membrane resistance, capacitance and intracellular resistivity can trade off against each other to give the same time constant and electrotonic distances, which are therefore better determined than the three raw values.
+- [[Gouwens 2009#^c40|c40]] *model*. The model assumes synaptic potentials are not amplified by voltage-gated conductances on the way to the soma and the spike initiation zone, and the authors say they cannot rule out active amplification.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c11|c11]] *model*. The T4 neuron's electrically compact shape led the authors to neglect its membrane capacitance in the single-compartment model.
+- [[Groschner 2022#^c14|c14]] *model*. The same model assumed a membrane resistance of 28 kΩ cm².
+- [[Groschner 2022#^c16|c16]] *model*. Varying the axial resistivity and the membrane resistance over a biophysically plausible range had negligible effects on the output of the compartmental model.
+- [[Groschner 2022#^c17|c17]] *model*. In the single-compartment model the small capacitive currents and their short time constants, compared with the steady-state amplitudes and the synaptic currents, made a differential equation for the voltage unnecessary, so the voltage was computed as the conductance-weighted mean of the reversal potentials.
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c04|c04]] *model*. Every model neuron has a membrane resistance of 10 MΩ.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c04|c04]] *model*. Each neuron's voltage follows a first-order equation: the time constant times the rate of change of voltage equals minus the voltage plus the summed synaptic input, plus a resting potential, plus an external input. The authors call it mathematically equivalent to common firing-rate models.
+- [[Lappalainen 2024#^c05|c05]] *model*. All neurons of one cell type share one time constant and one resting potential.
+- [[Lappalainen 2024#^c19|c19]] *model*. Time constants start at 50 ms, and all 50 models start from the same parameter values.
+- [[Lappalainen 2024#^c20|c20]] *model*. During training a time constant is kept at or above the integration step, so that the Euler integration stays valid.
+- [[Lappalainen 2024#^c29|c29]] *model*. No integration step smaller than 20 ms gave better task performance or more realistic tuning.
+- [[Lappalainen 2024#^c36|c36]] *model*. Merging all 37 excitatory, 22 inhibitory and 4 mixed cell types into three types, with shared time constants, resting potentials and unitary synapse strengths, gave predictions as poor as those of random parameters.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c06|c06]] *model*. Each neuron has its own time constant, a free parameter initialised from independent uniform draws and refined during training.
+- [[Li 2026#^c37|c37]] *model*. Training shortened the time constants of lamina cell L1 so that L1 made up about 28% of the shortened tail, roughly two-thirds of all L1 cells.
+- [[Li 2026#^c38|c38]] *interpretation*. The authors say the fitted time constant converged onto the neurons with the shortest documented temporal kernels, though it was a free parameter.
+
+### [[Liu 2022]]
+
+Adult Drosophila melanogaster, sex, age and temperature not stated here (recordings are those of Jeanne et al. 2018); ex vivo brain explant, whole-cell current clamp of lateral horn neurons during two-photon photostimulation of single olfactory projection neurons, matched to the hemibrain EM connectome v1.1; passive single- and multi-compartment models fitted to the peak uEPSP amplitudes.
+
+- [[Liu 2022#^c25|c25]] *model*. The fitted specific membrane capacitance of the model LHNs is 0.6 μF/cm², one value for every neuron.
+
+### [[Maesani 2015]]
+
+Behaviour of adult female Canton-S and DGRP flies, 2 to 5 days old, starved 4 to 6 h, 25 °C, walking alone in a flat arena 50 mm x 10 mm x 1.3 mm, tracked at 20 frames a second; no neurons were recorded. The model is a continuous-time recurrent network of 1 to 5 rate neurons with noise, fitted to the lengths of walking and stationary bouts.
+
+- [[Maesani 2015#^c16|c16]] *model*. The time constant tau of each neuron was allowed to range from 0.05 to 50.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
 
 - [[Minnick 2026#^c03|c03]] *model*. The membrane time constant of every neuron is 20 ms.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c01|c01]] *model*. Each neuron of the network is a leaky integrator whose voltage is driven by its resting potential, by the weighted rectified voltages of its presynaptic neurons, by an external input and by noise.
+- [[Ozdil 2026#^c06|c06]] *model*. The membrane time constant is set to 30 ms for every neuron at the start of training, is trained, and is kept between 0 and 150 ms.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c12|c12]] *model*. The membrane time constant of the simulated circuits was set by hand to 0.5 ms so as to reproduce the qualitative findings of earlier work.
+- [[Pospisil 2024#^c13|c13]] *model*. The eigencircuit simulations use a discrete step of 10 ms and a sampling period of 1 ms, with a rectifying nonlinearity on the activity plus input.
+- [[Pospisil 2024#^c16|c16]] *model*. A toy conductance model with fixed membrane time constant 10 ms and membrane resistance 1 was used to say what the linear estimate converges to.
+- [[Pospisil 2024#^c20|c20]] *interpretation*. The best linear account of the nonlinear dynamics is proportional to the connectome only in a narrow set of situations; differences in voltage, reversal potential, conductance and membrane time constant between neurons can all break the proportionality.
+- [[Pospisil 2024#^c21|c21]] *interpretation*. The parameters needed to evaluate the fly's dynamics, including average voltage, membrane time constants and postsynaptic currents of the synapse types, are not available.
+
+### [[Schuecker 2017]]
+
+A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
+
+- [[Schuecker 2017#^c03|c03]] *model*. The membrane time constant is 10 ms, the same for every neuron.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c02|c02]] *model*. The membrane potential v of neuron i relaxes towards the resting potential plus the conductance variable g, with the membrane time scale T_mbr.
+- [[Shiu 2024#^c12|c12]] *definition*. The membrane time scale is the product of the membrane capacitance and the membrane resistance.
+- [[Shiu 2024#^c53|c53]] *interpretation*. Robustness to the membrane time constant, the delay and the refractory period was not tested, on the argument that they only change overall firing rates.
+
+### [[Tobin 2017]]
+
+Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
+
+- [[Tobin 2017#^c33|c33]] *model*. Model membrane: uniform, passive, with specific membrane resistance 20.8 kΩ cm², specific capacitance 0.8 µF/cm² and axial resistivity 266.1 Ω cm, all taken from whole-cell recordings of DM1 PNs in another study.

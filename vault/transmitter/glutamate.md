@@ -33,6 +33,130 @@ A fast transmitter whose effect in the fly depends on the receptor of the cell t
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[Aimon 2023]]
+
+Adult female Drosophila melanogaster, 1 to 4 days old, raised at 25 °C, room at about 28 °C, most starved 24 or 48 h; head fixed, posterior head capsule opened, legs free on a ball or a motor-driven treadmill; whole-brain calcium imaging (GCaMP, light field microscopy, 2 to 98 Hz) of neuropil, regressed on walk; 84 flies.
+
+- [[Aimon 2023#^c12|c12]] *observation*. Glutamatergic (Vglut-Gal4) neurons also increase in activity during walk, in all regions.
+- [[Aimon 2023#^c13|c13]] *measurement*. The maps of walk-related activity of cholinergic, glutamatergic and GABAergic neurons are very alike (cosine similarity 0.98 to 0.99).
+
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c09|c09]] *model*. A connection's weight is the number of synapses from one neuron to the other, multiplied by -1 if the sending neuron is predicted GABAergic or glutamatergic.
+- [[An 2026#^c29|c29]] *model*. Of the model's connections 40% are inhibitory by the sign rule, and the median share of inhibition in a neuron's input is 0.44 to 0.46.
+
+### [[Berg 2026]]
+
+Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), whole CNS fixed and imaged by eFIB-SEM at 8 nm; synapses and transmitters predicted by networks; compared with the female FAFB/FlyWire brain (v783) and the hemibrain. Anatomy only: no physiology, no model.
+
+- [[Berg 2026#^c36|c36]] *observation*. Feedforward connections between superclasses have predominantly excitatory transmitter compositions, while feedback connections (for example central brain to optic lobes) are more inhibitory.
+
+### [[Braun 2024]]
+
+Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
+
+- [[Braun 2024#^c12|c12]] *interpretation*. Whether glutamate excites or inhibits is unclear, because it depends on the receptor subtype, which is unknown for most connections.
+- [[Braun 2024#^c13|c13]] *model*. In the cluster analysis glutamate is counted as inhibitory and neuromodulators are left out, for simplicity.
+
+### [[Dallmann 2026]]
+
+Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
+
+- [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
+- [[Dallmann 2026#^c14|c14]] *observation*. The descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or as excitatory.
+
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c03|c03]] *measurement*. Known cholinergic, glutamatergic, GABAergic, dopaminergic and octopaminergic cell types were predicted correctly in 85% to 100% of cases, in both FlyWire and HemiBrain.
+- [[Eckstein 2024#^c05|c05]] *observation*. Of 5,700 optic-lobe neurons from known glutamatergic types (L1, Dm1, Dm3, Dm4, Dm11, Dm12), only 61% were predicted glutamate and 30% GABA, though all were put in a putative inhibitory class; only 3% of Dm9 neurons were predicted glutamate.
+- [[Eckstein 2024#^c06|c06]] *observation*. Glutamate and GABA are the classifier's most common confusion, and the HemiBrain network is more likely than the FAFB one to call glutamate GABA.
+- [[Eckstein 2024#^c19|c19]] *observation*. The hemilineage ALv2 of antennal lobe local neurons was predicted to contain 133 glutamatergic neurons and 28 potentially cholinergic ones, and one GABAergic neuron on each side.
+- [[Eckstein 2024#^c21|c21]] *observation*. Most neurons in the central brain were predicted cholinergic, with smaller fractions glutamatergic and GABAergic; putative excitatory neurons predominate.
+- [[Eckstein 2024#^c22|c22]] *measurement*. About 80% of central brain neurons express RNA for GluClAlpha and for at least one excitatory ionotropic glutamate receptor, by the authors' calculation from single-cell RNA sequencing.
+- [[Eckstein 2024#^c23|c23]] *interpretation*. In the fly glutamate can excite or inhibit, whereas acetylcholine excites and GABA inhibits; the sign of a glutamatergic connection may depend on the position and ratio of receptors at the receiving site.
+- [[Eckstein 2024#^c24|c24]] *interpretation*. Glutamate may be used for specific long-range feedforward inhibition and GABA for local divisive inhibition.
+- [[Eckstein 2024#^c25|c25]] *interpretation*. In the early olfactory system a greater share of neurons is GABAergic, with glutamatergic neurons rising later, so neurons in deeper layers are likely to be inhibited by glutamate.
+- [[Eckstein 2024#^c26|c26]] *interpretation*. In a circuit from the mushroom body output neuron MBON26 to the descending neuron DNa03 through the predicted glutamatergic LAL051, the authors suspect that glutamate excites DNa03 and inhibits MBON26, so that glutamate both excites and inhibits in one circuit.
+- [[Eckstein 2024#^c27|c27]] *observation*. In the fan-shaped body, row-wise tangential input is about 84% glutamatergic, and almost all column-wise input, intrinsic and output types are predicted cholinergic (about 87%, 88% and 96%); the authors report no inhibitory local neurons in the structure.
+- [[Eckstein 2024#^c33|c33]] *definition*. Excitation-inhibition balance is defined as the proportion of excitatory (acetylcholine) input minus the proportion of inhibitory (GABA, glutamate) input.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c01|c01]] *measurement*. Puffing glutamate on T4 dendrites hyperpolarised the cell by 3.72 ± 0.61 mV (mean ± s.e.m.), in a 100 ms pulse, in a living fly.
+- [[Groschner 2022#^c07|c07]] *interpretation*. Glutamate is released persistently in the dark onto T4, which keeps GluClα channels open and holds the cell's membrane potential near the chloride equilibrium potential, so that excitation is curtailed unless the glutamatergic Mi9 neurons are switched off first.
+    - supports [[Groschner 2022#^c04]]
+    - supported by [[Groschner 2022#^c27]]
+- [[Groschner 2022#^c19|c19]] *model*. The reversal potentials used for the model were −71 mV for glutamate, −21 mV for acetylcholine and −68 mV for GABA, with a leak reversal potential of −65.0 mV.
+
+### [[Ho 2022]]
+
+Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
+
+- [[Ho 2022#^c11|c11]] *observation*. No R5 neuron carried a reporter for the vesicular glutamate transporter, and no vGluT signal was seen in the ellipsoid body ring.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c15|c15]] *model*. The Pintr neurons are taken as inhibitory because they are glutamatergic and their connectivity resembles that of other inhibitory local neurons.
+
+### [[Karuppudurai 2014]]
+
+Adult Drosophila melanogaster, sex, age and temperature of the tests not stated (stocks kept at 23 to 25 °C). Cell-type identity and transmitter by GRASP, immunostaining and single-cell RT-PCR of isolated cells; function by tetanus toxin, shibire-ts and RNAi in a T-maze phototaxis assay. No electrophysiology.
+
+- [[Karuppudurai 2014#^c07|c07]] *observation*. Of all the diagnostic genes for known transmitters, only the vesicular glutamate transporter transcript was detected in isolated Dm8 and Tm5c cells.
+- [[Karuppudurai 2014#^c08|c08]] *measurement*. Dm8 and Tm5c cells carry about 5,800 and 6,100 copies of VGlut transcript per cell, close to the level of a ribosomal protein gene.
+- [[Karuppudurai 2014#^c10|c10]] *interpretation*. Dm8 and Tm5c are concluded to be glutamatergic, and Tm5a and Tm5b cholinergic, from the presence of the transporter or the synthetic enzyme.
+- [[Karuppudurai 2014#^c11|c11]] *observation*. Knocking down VGlut in Dm8 reduces the UV preference of flies, and knocking it down in Tm5c reduces it but does not abolish it.
+- [[Karuppudurai 2014#^c13|c13]] *interpretation*. Tm5c was found to express kainate-type receptors but not the glutamate-gated chloride channel GluClα or metabotropic receptors, and on that ground Tm5c is said to receive fast excitatory glutamate input from Dm8.
+- [[Karuppudurai 2014#^c21|c21]] *interpretation*. Dm8 receives inhibitory histamine input from about 16 R7 photoreceptors and gives excitatory glutamate input to one Tm5c neuron, or at most a few.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c12|c12]] *model*. The sign rule: the output of histaminergic, GABAergic and glutamatergic neurons is hyperpolarizing and the output of cholinergic neurons is depolarizing.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c35|c35]] *model*. Silencing the inhibitory cell types MBON06, LPi15 or ILN2F_b alone (two to four cells each) drives the loss to unbounded values; silencing the excitatory partner alone leaves it at baseline, and silencing both returns it to baseline.
+
+### [[Lin 2024]]
+
+Not an experiment on a fly and not a dynamical model. Graph analysis of the FlyWire v630 snapshot of one 7-day-old adult female brain (w1118 x Canton-S G1 cross), 127,978 neurons, with a threshold of 5 synapses per connection and per-neuron transmitter predictions from a neural network.
+
+- [[Lin 2024#^c08|c08]] *interpretation*. The authors state that in the fly acetylcholine is excitatory and GABA is inhibitory, and take glutamate as inhibitory in their motif analysis; they write that glutamate "can be either excitatory or inhibitory".
+- [[Lin 2024#^c18|c18]] *anatomy*. The most common reciprocal pairing of transmitters is acetylcholine with GABA and the second is acetylcholine with glutamate; both pair an excitatory with an inhibitory neuron, and both occur more often than chance.
+- [[Lin 2024#^c25|c25]] *anatomy*. 1,863 neurons are intrinsic, highly reciprocal and make most of their connections inside one neuropil; 54 percent of them are GABAergic and another 10 percent glutamatergic. The authors name the mushroom body APL neurons, the lobula CT1 neurons and the antennal lobe local neurons as known examples that give feedback inhibition.
+- [[Lin 2024#^c27|c27]] *anatomy*. Internal connections within a neuropil are more likely than external ones to be inhibitory (GABAergic or glutamatergic); neurotransmitter composition differs between regions.
+
+### [[Liu 2015]]
+
+Adult female Drosophila melanogaster, 6 hours to 2 days after eclosion, raised at 25 °C; in vivo whole-cell current-clamp recordings from somata of identified central neurons, head rotated 180°, bath 23 to 25 °C; temperature steps delivered to the antenna only.
+
+- [[Liu 2015#^c16|c16]] *observation*. Tonically active cool local neurons were found among both GABAergic and glutamatergic neurons.
+- [[Liu 2015#^c17|c17]] *observation*. All six glutamatergic local neurons recorded were excited by cooling and inhibited by warming, like the cool local neurons.
+- [[Liu 2015#^c18|c18]] *interpretation*. The glutamatergic local neurons were taken to be inhibitory, with GABA and glutamate named as the two main inhibitory transmitters of the brain; the authors did not test the sign of the glutamatergic neurons' output in this paper.
+
+### [[McCarthy 2011]]
+
+Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
+
+- [[McCarthy 2011#^c31|c31]] *observation*. Bath-applied 1 mM glutamate blocked lLNv action potentials at once and held the membrane potential at around -40 mV; reversible (n = 5).
+- [[McCarthy 2011#^c32|c32]] *measurement*. Glutamate raised the lLNv membrane potential from -57.0 ± 2.43 mV to -40.8 ± 1.97 mV (p = 0.0008) while it stopped firing.
+- [[McCarthy 2011#^c33|c33]] *measurement*. In TTX, glutamate evoked an inward current at -45 mV or below and an outward one at -40 mV or above, with a reversal potential of -44.1 ± 0.6 mV (n = 8), close to the chloride equilibrium potential.
+- [[McCarthy 2011#^c35|c35]] *interpretation*. Glutamate-gated chloride channels are concluded to be present in lLNv and to contribute to their synaptic inhibition.
+- [[McCarthy 2011#^c36|c36]] *observation*. No specific blocker of glutamate-gated chloride channels is available, so whether endogenous glutamate input matters for lLNv synchrony was not tested.
+- [[McCarthy 2011#^c38|c38]] *observation*. Glutamate abolished the synchronous membrane activity of lLNv pairs (n = 5); in 4 of 5 pairs synchronised bursting returned on washout.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
@@ -57,3 +181,56 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
     - supports [[Molina-Obando 2019#^c23]]
 - [[Molina-Obando 2019#^c25|c25]] *interpretation*. The Mi1 and Tm3 responses to light ON do not arise through the connection from L1 alone, but a GABAergic synapse involving Rdl is likely involved upstream of Mi1 and Tm3.
 - [[Molina-Obando 2019#^c32|c32]] *interpretation*. The authors conclude that glutamatergic inhibition through GluClα and GABAergic inhibition through Rdl together mediate ON responses, and that GluClα is likely the receptor on all neurons postsynaptic to L1.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c09|c09]] *model*. The sign rule: GABA and glutamate neurons are inhibitory, acetylcholine and dopamine neurons excitatory.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c03|c03]] *model*. Neurons with GABA, serotonin, glutamate or octopamine as transmitter are given negative weights on their downstream neurons.
+
+### [[Rozenfeld 2019]]
+
+Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imaging (GCaMP6f) of the antennal lobe, and in vivo whole-cell current clamp of GH298-GAL4 local neurons in 2 to 4 day old flies; drugs applied locally to the exposed brain; some behaviour at 25 °C. Not a spiking record except the patch recordings.
+
+- [[Rozenfeld 2019#^c06|c06]] *anatomy*. An average of 50.83 cells (STD 23.9, n = 6 flies) of the GABA-positive neurons in the lateral cluster of the antennal lobe were labelled by the mAChR-A driver; 20.2 antennal-lobe cells (STD 8.16, n = 5) that stained for choline acetyltransferase, and only 3.4 (STD 1.14, n = 5) that stained for the vesicular glutamate transporter, were also labelled.
+
+### [[Shiu 2022]]
+
+Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
+
+- [[Shiu 2022#^c08|c08]] *interpretation*. Scapula is predicted (by the same classifier) to release glutamate, and the authors take this to mean it inhibits Roundup and Rounddown, since glutamate is often inhibitory in the fly.
+- [[Shiu 2022#^c09|c09]] *observation*. In food-deprived flies, the calcium response of the premotor neuron Roundup to optogenetic activation of sugar GRNs was dramatically smaller when bitter GRNs were activated with them; bitter GRNs alone gave no response.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c27|c27]] *model*. GABAergic and glutamatergic neurons are assumed inhibitory and each neuron is assumed exclusively inhibitory or exclusively excitatory.
+- [[Shiu 2024#^c28|c28]] *model*. A neuron is called inhibitory if more than half of its presynaptic sites have GABA or glutamate as the top prediction (cleft score cutoff 50).
+- [[Shiu 2024#^c30|c30]] *anatomy*. Across the FlyWire volume about 55 percent of neurons are predicted cholinergic, 24 percent glutamatergic, 14 percent GABAergic and 7 percent dopaminergic, octopaminergic or serotonergic.
+- [[Shiu 2024#^c31|c31]] *anatomy*. Among 613 neurons that respond in the taste experiments, 52 percent are predicted cholinergic, 25.9 percent GABAergic, 17 percent glutamatergic, 2.9 percent serotonergic, 2.0 percent dopaminergic and 0.2 percent octopaminergic.
+- [[Shiu 2024#^c32|c32]] *model*. Glutamate is assumed inhibitory by default, though glutamate can be excitatory or inhibitory in the fly.
+- [[Shiu 2024#^c33|c33]] *interpretation*. Whether a particular glutamatergic connection excites or inhibits cannot at present be predicted at brainwide scale.
+- [[Shiu 2024#^c34|c34]] *observation*. With glutamate made excitatory instead, many predictions stay the same, but the model's result that bitter and Ir94e taste neurons are inhibitory is lost.
+- [[Shiu 2024#^c35|c35]] *observation*. With glutamate made excitatory, the false positive rate of the optogenetic activation screen rises from 1 percent to 16 percent.
+
+### [[Sustar 2026]]
+
+Third-instar larvae and adult Drosophila (2 to 4 days after eclosion; whole females for the adult hemisections), raised at 25 °C. Expression of glutamate receptor genes in muscle and motor neurons by GAL4 reporters, antibody staining, tagged proteins and published single-nucleus RNA-seq; fixed tissue, no electrophysiology.
+
+- [[Sustar 2026#^c09|c09]] *interpretation*. From Neto at every adult neuromuscular junction, glutamate is concluded to be the main transmitter at all adult NMJs, with some adult muscles perhaps using a receptor composition not yet characterised.
+
+### [[Tastekin 2025]]
+
+Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
+
+- [[Tastekin 2025#^c01|c01]] *anatomy*. Every downstream cell type of the taste-peg gustatory neurons that was examined was predicted to release acetylcholine, glutamate or GABA, except one that was predicted to release serotonin.
+- [[Tastekin 2025#^c03|c03]] *anatomy*. The neuron type CB0041 is a putative glutamatergic neuron, one cell per hemisphere.
+- [[Tastekin 2025#^c05|c05]] *observation*. Silencing the putatively glutamatergic neuron CB0041 slightly lengthened yeast feeding bursts in yeast-deprived flies (p = 0.06, not significant) and significantly lengthened them in fully fed flies, with no change in sucrose burst length.
+- [[Tastekin 2025#^c06|c06]] *interpretation*. The authors say a glutamatergic neuron may act as an inhibitory or an excitatory one depending on the glutamate receptors of its targets, so silencing it could have complex consequences; they offer this to explain why silencing CB0041 lengthens bursts although its dorsal taste-peg inputs are excitatory and silencing those inputs shortens them.

@@ -28,8 +28,52 @@ A fast transmitter, the photoreceptors' among others (from memory). The publishe
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c09|c09]] *observation*. 114 photoreceptor neurons R1-8, which may express histamine and possibly acetylcholine, are predicted octopamine in FlyWire.
+
+### [[Karuppudurai 2014]]
+
+Adult Drosophila melanogaster, sex, age and temperature of the tests not stated (stocks kept at 23 to 25 °C). Cell-type identity and transmitter by GRASP, immunostaining and single-cell RT-PCR of isolated cells; function by tetanus toxin, shibire-ts and RNAi in a T-maze phototaxis assay. No electrophysiology.
+
+- [[Karuppudurai 2014#^c17|c17]] *observation*. Tm5c expresses the histamine-gated chloride channel Ort.
+- [[Karuppudurai 2014#^c18|c18]] *observation*. A GRASP signal is found at R8 terminals on Tm5c, and none at R7 terminals.
+- [[Karuppudurai 2014#^c19|c19]] *observation*. Restoring Ort in Tm5c in ort mutant flies strengthens their preference for green light.
+- [[Karuppudurai 2014#^c20|c20]] *interpretation*. Tm5c is said to receive inhibitory histamine input directly from R8, and both the direct R8 path and the indirect R7, Dm8, Tm5c path are said to give sign-inverting signals to Tm5c.
+- [[Karuppudurai 2014#^c21|c21]] *interpretation*. Dm8 receives inhibitory histamine input from about 16 R7 photoreceptors and gives excitatory glutamate input to one Tm5c neuron, or at most a few.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c12|c12]] *model*. The sign rule: the output of histaminergic, GABAergic and glutamatergic neurons is hyperpolarizing and the output of cholinergic neurons is depolarizing.
+- [[Lappalainen 2024#^c15|c15]] *model*. R8 photoreceptors are predicted to release both acetylcholine and histamine; their output is made depolarizing or hyperpolarizing according to whether the target cell type is known to express the histamine receptor gene ort, which encodes a histamine-gated chloride channel.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
 
 - [[Minnick 2026#^c11|c11]] *model*. The sign of a neuron's output is +1 for acetylcholine, dopamine, serotonin, octopamine and tyramine and −1 for GABA, glutamate and histamine.
+
+### [[Oh 2013]]
+
+Adult D. melanogaster, mostly 4 to 6 day old females (males in a supplementary figure), 25 °C, 12 h light and 12 h dark or constant darkness; one fly to a glass tube with 4% sucrose and 2% agar; sleep from beam crossings in Drosophila Activity Monitors, with sleep defined as over 5 min of inactivity. Mutants, RNAi, Gal4 drivers and fed histamine. No electrophysiology.
+
+- [[Oh 2013#^c01|c01]] *measurement*. Flies with a hypomorphic histidine decarboxylase gene (hdc), which make less histamine, slept about 200 min more in the daytime than wild type; sleep at night rose less.
+- [[Oh 2013#^c02|c02]] *observation*. The hdc mutants moved as much as wild type while awake, so the longer sleep was not from general inactivity.
+- [[Oh 2013#^c05|c05]] *observation*. The hdc mutants still slept more than wild type in constant darkness, so the longer sleep does not come from the loss of vision.
+- [[Oh 2013#^c07|c07]] *measurement*. Flies lacking the histamine-gated chloride channel subunit HisCl1 (two deletion mutants) slept about 150 min more in the daytime than wild type, and more at night to a lesser degree.
+- [[Oh 2013#^c10|c10]] *observation*. Flies lacking the other histamine receptor, Ort, slept like their controls by day and by night.
+- [[Oh 2013#^c12|c12]] *observation*. Pan-neuronal knockdown of hdc or hisCl1 by RNAi raised sleep, and knockdown of ort did not.
+- [[Oh 2013#^c13|c13]] *observation*. Knockdown of hisCl1 in the PDF clock neurons alone raised day and night sleep, while knockdown in ort-expressing neurons did not.
+- [[Oh 2013#^c14|c14]] *observation*. Putting hisCl1 back in the clock neurons (tim-Gal4 or pdf-Gal4) of hisCl1 mutants brought daytime sleep back to wild-type level; putting it back in dilp2-Gal4 neurons, or ort in PDF neurons, did not.
+- [[Oh 2013#^c15|c15]] *anatomy*. Histamine staining overlaps in part with the PDF neurons.
+- [[Oh 2013#^c16|c16]] *measurement*. Feeding wild-type flies 250 mM histamine cut day and night sleep; 100 mM cut daytime sleep by an amount that was not significant.
+- [[Oh 2013#^c18|c18]] *measurement*. Fed histamine (250 mM) lowered sleep by 150 to 200 min in both day and night. After the histamine food was removed, wild-type flies slept more the next day, then like unfed flies.
+- [[Oh 2013#^c19|c19]] *observation*. Histamine feeding cut sleep in ort mutants but not in hisCl1 mutants, and not in flies with pan-neuronal hisCl1 knockdown.
+- [[Oh 2013#^c20|c20]] *observation*. Fed histamine restored a wild-type sleep pattern in hdc mutants for the day of feeding; by the second day after, their sleep was long again.
+- [[Oh 2013#^c21|c21]] *observation*. Fed histamine did not cut sleep in flies whose PDF neurons were ablated (hid, rpr) or silenced (shibire ts at 29 °C), while it did in controls and in ort-neuron-ablated flies.
+- [[Oh 2013#^c22|c22]] *interpretation*. The HisCl1 receptor is a chloride channel, which would be expected to inhibit a neuron. Yet it is needed in PDF neurons to promote wake, so the authors suggest it may excite them, as chloride channels have been said to do elsewhere.
+- [[Oh 2013#^c23|c23]] *interpretation*. The fly's histamine receptors are histamine-gated chloride channels, unlike the G-protein-coupled receptors of mammals; the authors say a metabotropic histamine receptor is being sought in the fly.

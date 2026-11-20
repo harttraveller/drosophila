@@ -17,11 +17,63 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c06|c06]] *model*. The synaptic delay is 1.8 ms.
+
+### [[FPGAFly 2026]]
+
+A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
+
+- [[FPGAFly 2026#^c08|c08]] *model*. All synapses share one delay of 18 steps, 1.8 ms.
+
+### [[Gauthey 2026]]
+
+Female D. melanogaster, 3 to 6 days old, pan-neuronal cytoplasmic GCaMP6f (28 volumes/s, whole brain) or GCaMP8m (60 volumes/s, central brain); head-fixed on an air-supported ball, walking, with courtship-song pulse trains played to one side; two-photon light beads microscopy; temperature not stated.
+
+- [[Gauthey 2026#^c09|c09]] *measurement*. Rebuilt from samples within 18 ms either side of each song pulse, the pulse-triggered average of the selected ROIs' GCaMP8m signal peaked about 9 ms after a pulse, and not when the activity was shuffled.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c23|c23]] *model*. The input cells' conductances were shifted in time with edge direction: those of Mi9 advanced, and those of Mi4 and C3 delayed, relative to Mi1 and Tm3, by the inter-ommatidial angle (4.8°) times the cosine of the edge angle, divided by the edge velocity (30° s⁻¹).
+- [[Groschner 2022#^c25|c25]] *interpretation*. The differences between the model and the recordings could be due to selective synaptic delays or to the 15% of dendritic inputs from wide-field TmY15 and CT1 neurons that the model left out.
+
+### [[Ho 2022]]
+
+Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
+
+- [[Ho 2022#^c07|c07]] *measurement*. The delay from an EPSP to a spike in EPG neurons is shorter after sleep deprivation.
+- [[Ho 2022#^c17|c17]] *measurement*. The onset of a unitary EPSP in an EPG neuron after an R5 spike was about 1 ms, and did not change with sleep need.
+- [[Ho 2022#^c19|c19]] *definition*. The onset time of a unitary EPSP is the time from the peak of the presynaptic spike to the time the EPSP reaches 10% of its peak.
+- [[Ho 2022#^c20|c20]] *definition*. EPSP-spike coupling is the time from a presynaptic R5 spike to the following EPG EPSP; a unitary EPSP is counted when a clear depolarization, typically over 0.2 mV, rises monotonically and is phase-locked to an R5 spike.
+
 ### [[Kazama 2009]]
 
 Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C on a 12 h light/12 h dark cycle. In vivo recordings from antennal lobe projection neurons (cell-attached for spikes, whole-cell for currents and voltages) and from olfactory receptor neurons (extracellular, from the sensillum); room temperature during recording not stated. A simple model of ORN-to-PN synaptic transmission driven by recorded ORN spike trains.
 
 - [[Kazama 2009#^c22|c22]] *measurement*. A synaptic current in one projection neuron arrives 0.3 ms (s.e.m. 0.10, 3 recordings) before or after its twin in the projection neuron on the other side, measured with one antenna removed.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c07|c07]] *model*. Synaptic release is instantaneous: the model has no synaptic time course and no synaptic delay.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c07|c07]] *model*. The model is integrated with an exponential Euler step of 1/1.2 s, the imaging interval.
+
+### [[Liu 2022]]
+
+Adult Drosophila melanogaster, sex, age and temperature not stated here (recordings are those of Jeanne et al. 2018); ex vivo brain explant, whole-cell current clamp of lateral horn neurons during two-photon photostimulation of single olfactory projection neurons, matched to the hemibrain EM connectome v1.1; passive single- and multi-compartment models fitted to the peak uEPSP amplitudes.
+
+- [[Liu 2022#^c13|c13]] *measurement*. The VL2a to local5 uEPSP had a slower time to peak (11.9 ± 1.7 ms) than the VA6 to local5 uEPSP (7.1 ± 0.2 ms) and than VL2a onto a different LHN, V2 (7.9 ± 0.3 ms).
 
 ### [[Minnick 2026]]
 
@@ -29,3 +81,29 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 
 - [[Minnick 2026#^c07|c07]] *model*. A presynaptic spike reaches the postsynaptic neuron 1.8 ms later, for every connection.
 - [[Minnick 2026#^c45|c45]] *model*. Spikes cross the silent network from the receptor neurons to the leg motor pools within 24 ms of a 60 ms odour pulse (lateral horn and descending neurons within 12 ms, mushroom body within 18 ms).
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c20|c20]] *model*. The fictive sensory feedback to JO-C and JO-E is the antennal movement delayed by 40 ms, to stand for the sensorimotor delay.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c14|c14]] *model*. In the linear estimator tests the interaction between neurons is taken to take a fixed 1 ms.
+
+### [[Schuecker 2017]]
+
+A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
+
+- [[Schuecker 2017#^c12|c12]] *model*. Local excitatory transmission delay is 1.5 ms with a spread of 0.75 ms; local inhibitory delay is 0.75 ms with a spread of 0.375 ms.
+- [[Schuecker 2017#^c13|c13]] *model*. Delays between areas are the distance divided by a transmission speed of 3.5 m/s.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c14|c14]] *model*. The delay from a spike to the change in the receiving neuron's potential is set to 1.8 ms.
+- [[Shiu 2024#^c53|c53]] *interpretation*. Robustness to the membrane time constant, the delay and the refractory period was not tested, on the argument that they only change overall firing rates.

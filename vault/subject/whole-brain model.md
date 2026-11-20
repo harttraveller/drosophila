@@ -17,6 +17,202 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c01|c01]] *model*. The neurons of the model are single-compartment leaky integrate-and-fire units with alpha-shaped synaptic currents.
+- [[An 2026#^c08|c08]] *model*. All parameters were taken from Shiu et al. and none was tuned.
+- [[An 2026#^c10|c10]] *model*. Sensory neurons are driven by independent Poisson input of weight 250 times the synaptic gain, at 100 Hz in the protocols used.
+- [[An 2026#^c11|c11]] *model*. The model omits neuromodulation, electrical synapses, plasticity and morphology, and assumes no firing at rest.
+- [[An 2026#^c13|c13]] *model*. Without added noise, the sugar stimulus makes 361 neurons fire, falling to 322 after removal of edges of one synapse and 269 after removal of edges of up to 10 synapses; the full model's MN9 rate is 68.3 ± 3.6 Hz.
+- [[An 2026#^c27|c27]] *model*. Sugar output holds at 0.95 and 0.79 of the full model with edges of up to 5 and up to 10 synapses removed (14% and 6% of edges kept), then falls to 0.11, 0.09 and 0 at up to 20, 31 and 50.
+- [[An 2026#^c31|c31]] *model*. A model neuron's response to its drive moves with the synaptic gain: the sugar output of the full model is 65.0 Hz on connectome version 783 and 68.3 Hz on 630, and 35.7 and 81.0 Hz with the gain scaled by 0.8 and 1.2.
+- [[An 2026#^c32|c32]] *model*. The place of the cliff in the model's sugar output depends on the gain and so on the model's operating point: edges of up to about 13 synapses can be removed at gain 1.2, fewer than 5 at gain 0.8.
+- [[An 2026#^c33|c33]] *model*. The sugar-evoked output on connectome version 783 has a lower plateau than on 630 (0.71 and 0.70 at up to 5 and 10 synapses removed, against 0.95 and 0.79) and falls at the same budget.
+- [[An 2026#^c35|c35]] *interpretation*. The sugar circuit survives removal of most weak edges because 21 sensory neurons converge on it and it has 286 intermediates.
+- [[An 2026#^c36|c36]] *model*. Which validated circuits the model was tested against: sugar-evoked proboscis extension and its bitter suppression, and grooming pathway specificity; visual and navigational functions were not tested.
+- [[An 2026#^c37|c37]] *interpretation*. The model is called the only whole-brain model whose function has been validated experimentally.
+
+### [[Beiran 2025]]
+
+A theory and simulation study of firing-rate recurrent networks (a "teacher" and a "student" with the same weights and different single-neuron gains and biases); no animal was measured. Three teachers built from connectomes: larval Drosophila premotor-motor circuit (178 premotor, 52 motor neurons), adult Drosophila central complex (hemibrain, 153 neurons), larval zebrafish hindbrain. Teacher activity is synthetic.
+
+- [[Beiran 2025#^c01|c01]] *model*. All neurons of the networks share one time constant, which is set to one so that other times are in units of it.
+- [[Beiran 2025#^c02|c02]] *model*. A neuron's input follows a leaky first-order equation with the weighted rates of the other neurons, an external input and, optionally, private white noise; the rate is a function of the input.
+- [[Beiran 2025#^c03|c03]] *model*. Firing rates are a non-negative smooth function of the input current, and the unknown single-neuron parameters are a gain and a bias for each neuron.
+- [[Beiran 2025#^c10|c10]] *model*. In that teacher a different tonic input is given for each kind of motion, and the time constant of premotor and motor neurons is 0.2 (in the units of the study).
+- [[Beiran 2025#^c11|c11]] *model*. Gains were bounded to lie between 0.5 and 5 when the larval teacher was trained.
+- [[Beiran 2025#^c14|c14]] *model*. The step of the simulation was 0.1 of the single-neuron time constant, and noise of standard deviation 0.002 was injected at each step.
+- [[Beiran 2025#^c19|c19]] *model*. Students for the central complex, with the right weights but gains and biases that did not come from the teacher, did not behave as ring attractors: the connectivity alone does not give a stable attractor.
+- [[Beiran 2025#^c20|c20]] *model*. Recording a handful of neurons was enough to put the central-complex student in the right dynamical regime and to predict the unrecorded neurons.
+- [[Beiran 2025#^c21|c21]] *model*. With the same weights but unknown gains and biases, a student trained on the teacher's task readout alone does not reproduce the teacher's single-neuron activity.
+- [[Beiran 2025#^c22|c22]] *model*. In the synthetic network of 300 neurons the error for unrecorded neurons falls to the level of recorded ones when more than 30 neurons are recorded.
+- [[Beiran 2025#^c23|c23]] *model*. In the larval premotor teacher the error for unrecorded neurons falls when about 10 neurons are recorded.
+- [[Beiran 2025#^c24|c24]] *model*. Even when the activity of unrecorded neurons is well predicted, the gains and biases are not recovered.
+- [[Beiran 2025#^c25|c25]] *model*. The predictive result held when Gaussian noise was added to the weights and spurious connections were added, the error rising smoothly with the noise.
+- [[Beiran 2025#^c26|c26]] *model*. A mismatch in the shape of the activation function raises the error, strongest when the student's function has hardly any rectification.
+- [[Beiran 2025#^c28|c28]] *interpretation*. Systems driven largely by neuropeptides or gap-junction coupling may be too far from the model for it to work.
+- [[Beiran 2025#^c29|c29]] *interpretation*. Systems that rely on spike synchrony, on compartmentalised interactions or on specific ion channels are said to be out of reach of a rate model.
+- [[Beiran 2025#^c30|c30]] *interpretation*. All results assume that the time-varying external input and the initial state are known; connectomes are not expected to constrain strongly input-driven activity when the input is not controlled.
+- [[Beiran 2025#^c31|c31]] *interpretation*. The gains and biases are said not to stand for one biophysical process but for the combined effect of several.
+- [[Beiran 2025#^c32|c32]] *interpretation*. Because gains and biases may reflect state-dependent modulation, parameters inferred in one state may not hold in another behavioural state.
+
+### [[Berg 2026]]
+
+Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), whole CNS fixed and imaged by eFIB-SEM at 8 nm; synapses and transmitters predicted by networks; compared with the female FAFB/FlyWire brain (v783) and the hemibrain. Anatomy only: no physiology, no model.
+
+- [[Berg 2026#^c24|c24]] *model*. A probabilistic graph traversal from the sensory neurons treats a neuron as certain to be reached when its upstream neuron makes up 30% or more of its inputs, with a linear rise in probability below that.
+- [[Berg 2026#^c40|c40]] *interpretation*. A connectome is a structural wiring diagram: functional analysis is needed to confirm what it predicts about information flow and behaviour, and it is a snapshot of the lifetime of one animal.
+- [[Berg 2026#^c41|c41]] *interpretation*. The authors name brain-scale simulation studies as the recent success to build on, and expect in silico manipulation of connectivity and activity to help understand dimorphic elements.
+
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c41|c41]] *interpretation*. Simulating connectomes at whole-nervous-system scale may be possible with these predictions, but adding postsynaptic receptor expression can make brain models more accurate.
+
+### [[FPGAFly 2026]]
+
+A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
+
+- [[FPGAFly 2026#^c01|c01]] *model*. The neuron is a frozen fixed-point leaky integrate-and-fire model with a membrane state u and a synaptic state g, built on the MaleCNS v1.0 connectome.
+- [[FPGAFly 2026#^c02|c02]] *model*. A non-refractory neuron is updated each step by u' = u + R(1307(I-u) + 2588g) and g' = g + R(-5191g), where R is a rounding and I is the input drive.
+- [[FPGAFly 2026#^c03|c03]] *model*. Every neuron has the same membrane time constant, 20 ms.
+- [[FPGAFly 2026#^c04|c04]] *model*. Every neuron has the same synaptic time constant, 5 ms.
+- [[FPGAFly 2026#^c05|c05]] *model*. A neuron spikes when its membrane state u' exceeds 896 (a fixed-point number with seven fractional bits), and is then reset to u = g = 0.
+- [[FPGAFly 2026#^c06|c06]] *model*. After a spike a neuron is refractory for 22 steps, 2.2 ms at a step of 0.1 ms.
+- [[FPGAFly 2026#^c07|c07]] *model*. A refractory neuron holds u = g = 0 and does not take up a delivered event.
+- [[FPGAFly 2026#^c08|c08]] *model*. All synapses share one delay of 18 steps, 1.8 ms.
+- [[FPGAFly 2026#^c09|c09]] *model*. A delivered event adds the connection's weight w to the target's synaptic state g, so a connection's effect is one fixed amount for each presynaptic spike.
+- [[FPGAFly 2026#^c10|c10]] *model*. The connections are stored as 25.6M neuron-pair connections, each with a signed 18-bit weight.
+- [[FPGAFly 2026#^c11|c11]] *model*. Neurons receive input only from spikes through weights and, for the lamina, a constant background drive I; a pulse encoder drives 3335 visual input neurons from an image.
+- [[FPGAFly 2026#^c12|c12]] *model*. The model saturates and quantizes each neuron's states on every delivered event, so that the order in which events arrive changes the trajectories.
+- [[FPGAFly 2026#^c13|c13]] *model*. The range of u and g treated as normal is u from -4096 to 896 and g from -1024 to 1023; states outside it can occur and are clipped or quantized.
+- [[FPGAFly 2026#^c15|c15]] *model*. Compressing each neuron's state to a shared 24-bit code keeps the compressed model close to the uncompressed one: population correlation in 5 ms bins 0.9904 to 0.9995 and firing-rate mean absolute error over active neurons 0.0709 to 0.231 Hz, with an exact spike match of 42.17%.
+- [[FPGAFly 2026#^c16|c16]] *model*. A model in which independent fixed-point fields of 24 bits hold the states suppresses 62.6% of spikes and loses its population dynamics (correlation as low as -0.0017).
+- [[FPGAFly 2026#^c17|c17]] *model*. The model, run on the readout task, classifies 16x16 MNIST images at 86.91% accuracy from 554 selected neurons by a linear readout.
+
+### [[Gouwens 2009]]
+
+Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
+
+- [[Gouwens 2009#^c07|c07]] *model*. The model gives the whole cell one value each of specific membrane resistance, capacitance and intracellular resistivity, passive and uniform, fitted to the cell's responses.
+
+### [[Higuchi 2022]]
+
+A model, not an experiment. Female adult Drosophila whole brain, 18,728 neurons from FlyCircuit v1.2 (light-microscopy morphologies), multi-compartment Hodgkin-Huxley neurons, synapses placed by Peter's rule from distances, run on the supercomputer Fugaku with the NEURON K+ simulator; "Resting State" driven by Gaussian white noise current into one compartment per cell.
+
+- [[Higuchi 2022#^c01|c01]] *model*. The neurons are multi-compartment Hodgkin-Huxley models and each chemical synapse is a double exponential decay synapse.
+- [[Higuchi 2022#^c02|c02]] *model*. The model has 18,728 neurons and 344,861 synapses, an average of 36.8 synapses per neuron, with a fat-tailed distribution of synapses over neurons.
+- [[Higuchi 2022#^c03|c03]] *model*. The number of output synapses of each neuron was set to about 10 to 100: each neuron's number of synapses was normalized into that range.
+- [[Higuchi 2022#^c04|c04]] *model*. The existence and number of synapses between two neurons come from Peter's rule: more synapses where the output (axon) and input (dendrite) regions of two neurons are closer.
+- [[Higuchi 2022#^c08|c08]] *model*. The "Resting State" is defined as no external input such as sensory input, and was produced by injecting Gaussian white noise current into every cell.
+- [[Higuchi 2022#^c09|c09]] *model*. The noise current was injected into one compartment per cell: the centre of a local interneuron, or the end of a dendrite for other neuron types.
+- [[Higuchi 2022#^c10|c10]] *model*. In the Resting State simulation the average spike firing rate was 3.2 Hz with a spread of 8.6 Hz.
+    - supported by [[Higuchi 2022#^c11]]
+- [[Higuchi 2022#^c11|c11]] *interpretation*. The model's resting rate is judged to reproduce the overall behaviour of resting neurons in the fly brain, by comparison with a reported mean rate of 4 ± 0.7 Hz for antennal lobe projection neurons and 4.0 to 16.8 Hz for antennal lobe local interneurons.
+    - supports [[Higuchi 2022#^c10]]
+- [[Higuchi 2022#^c12|c12]] *model*. The projection neurons and local interneurons of the antennal lobe were given their physiological properties by adjusting maximal conductances of Na+, K+, Ca2+ and AHP channels heuristically; the other neurons were built as the rest of the model.
+- [[Higuchi 2022#^c13|c13]] *model*. Olfactory receptor neurons were built as rods and driven by Poisson processes to reproduce time courses reported for coeloconic sensilla.
+- [[Higuchi 2022#^c14|c14]] *model*. A standard spike-timing dependent plasticity rule was implemented in the mushroom body lobes, and the synaptic weights between Kenyon cells and MBON6 rose during training with a reward signal on dopamine neurons.
+- [[Higuchi 2022#^c15|c15]] *interpretation*. Many biophysical parameters of the model are not known: the spatial distribution and kinetics of ion channels, and the synaptic weights of each synapse, were determined heuristically, and the authors expect error in them.
+- [[Higuchi 2022#^c16|c16]] *model*. A time step of 0.25 ms in place of 0.025 ms let the model run 1 s of activity in 0.97 s on Fugaku.
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c40|c40]] *model*. Each motoneuron is modelled as a single compartment with sodium and potassium currents and a leak, fitted to the channels measured in these cells.
+- [[Hurkey 2023#^c58|c58]] *model*. The model's parameters come from a published motoneuron model, corrected from its authors' code, and were then checked against current-clamp and voltage-clamp recordings made in the authors' laboratory.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c01|c01]] *model*. The model neurons are leaky integrate-and-fire units, integrated by Euler's method with a step of 0.1 ms.
+- [[Kakaria 2017#^c17|c17]] *model*. Each spike upstream of an E-PG gives it the current of one postsynaptic current, and a cue is represented by Poisson spikes at rates peaking at 120 Hz in some E-PG inputs.
+- [[Kakaria 2017#^c20|c20]] *model*. Every neuron is assumed to have the same integration and firing dynamics, though the authors note that dynamics can differ widely with ion channel expression.
+- [[Kakaria 2017#^c21|c21]] *model*. The constants were chosen to match a generic spiking neuron, and the authors say they agree with various Drosophila measurements or with measurements of PB neurons in other species.
+- [[Kakaria 2017#^c34|c34]] *model*. The model was checked only against the published calcium recordings of the E-PG neurons, qualitatively, by the likeness of its bump behaviours.
+- [[Kakaria 2017#^c35|c35]] *interpretation*. The authors name three assumptions of the model that may not hold: the direction of information flow, that overlap means connection, and that a contact is a functional synapse.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c01|c01]] *model*. Every neuron is a passive, leaky, linear, non-spiking cell; the choice is made because many neurons in the early visual system do not spike.
+- [[Lappalainen 2024#^c02|c02]] *model*. A neuron is one electrical compartment, on the ground that a single compartment was found a good approximation for the small neurons of the optic lobe.
+- [[Lappalainen 2024#^c04|c04]] *model*. Each neuron's voltage follows a first-order equation: the time constant times the rate of change of voltage equals minus the voltage plus the summed synaptic input, plus a resting potential, plus an external input. The authors call it mathematically equivalent to common firing-rate models.
+- [[Lappalainen 2024#^c21|c21]] *model*. Voltages and currents of the model are in arbitrary units.
+- [[Lappalainen 2024#^c22|c22]] *model*. Only two constants per cell type and one scale factor per type-to-type connection are free, which reduces 45,669 neurons and 1,513,231 connections to 734 free parameters.
+- [[Lappalainen 2024#^c25|c25]] *model*. Resting potentials were additionally trained, for 150,000 iterations, with a penalty on the time-averaged response of the central cell of every type, so as to give configurations with activity that is neither zero nor exploding in any neuron.
+- [[Lappalainen 2024#^c27|c27]] *model*. At the start of each training epoch the network is set to a steady state after 500 ms of grey screen, and flash and edge tests also begin from a steady state after grey.
+- [[Lappalainen 2024#^c28|c28]] *model*. The voltage handed to the decoder is rectified, so that the network does not use negative values to carry information.
+- [[Lappalainen 2024#^c29|c29]] *model*. No integration step smaller than 20 ms gave better task performance or more realistic tuning.
+- [[Lappalainen 2024#^c30|c30]] *model*. The median ensemble predicts the correct ON or OFF preference for all 32 cell types whose preference is known, and the best-performing single model gets 30 of the 32.
+- [[Lappalainen 2024#^c31|c31]] *model*. The ensemble predicts that T4 cells are ON-motion selective and T5 cells OFF-motion selective, and no motion tuning in the inputs to T4 and T5.
+- [[Lappalainen 2024#^c32|c32]] *model*. The model gets the response of one cell type wrong: Tm4 is predicted to depolarize in the single-ommatidium flash test, which the authors call incorrect; the temporal response of every other tested cell type was correct.
+- [[Lappalainen 2024#^c33|c33]] *model*. Models with random cell and synapse parameters but the full connectome predict preferred contrast well and direction selectivity poorly.
+- [[Lappalainen 2024#^c36|c36]] *model*. Merging all 37 excitatory, 22 inhibitory and 4 mixed cell types into three types, with shared time constants, resting potentials and unitary synapse strengths, gave predictions as poor as those of random parameters.
+- [[Lappalainen 2024#^c37|c37]] *model*. Models with a lower task error predict direction selectivity better.
+- [[Lappalainen 2024#^c38|c38]] *model*. The ensemble of 50 trained models found a variety of parameter configurations, and for many cell types their predicted responses fall into clusters (for T4c, three: two direction-selective with opposite preferences and one not tuned).
+- [[Lappalainen 2024#^c41|c41]] *interpretation*. The model cannot account for electrical synapses, nonlinear chemical synapses or neuromodulation.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c01|c01]] *model*. Each model neuron is a first-order rate unit driven by the rates of its connectome inputs and by its own independent noise.
+- [[Li 2026#^c02|c02]] *model*. The activation is a rectifier, so a neuron's rate cannot be negative and is zero when its summed input is zero or below.
+- [[Li 2026#^c03|c03]] *model*. The sign of a connection is the sign of the sending neuron, frozen from the predicted neurotransmitter, and only its magnitude is learned.
+- [[Li 2026#^c05|c05]] *model*. Every connection has its own learned strength: about 1.5 x 10^7 magnitudes, one for each synapse pair, are free parameters beside each neuron's time constant. Strength is not the number of contacts times one weight.
+- [[Li 2026#^c06|c06]] *model*. Each neuron has its own time constant, a free parameter initialised from independent uniform draws and refined during training.
+- [[Li 2026#^c07|c07]] *model*. The model is integrated with an exponential Euler step of 1/1.2 s, the imaging interval.
+- [[Li 2026#^c08|c08]] *model*. The drive is a scalar noise scale and a scalar offset, shared by all neurons, plus independent standard Gaussian noise for each neuron at each step.
+- [[Li 2026#^c09|c09]] *model*. The model leaves out gap junctions, graded transmission and neuropeptide signalling, which FlyWire v783 does not give, and has no variable for neuromodulatory state, which is folded into the fixed effective weights.
+- [[Li 2026#^c10|c10]] *interpretation*. The authors name the omissions of gap junctions, graded transmission and neuromodulation as shaping whole-brain computation, and say the mechanisms found are hypotheses for in vivo testing.
+- [[Li 2026#^c11|c11]] *model*. The target the model is fitted to is a deconvolution of neuropil calcium traces, with a GCaMP6s decay time constant of 1.5 s taken as a pure decay.
+- [[Li 2026#^c12|c12]] *model*. The deconvolved target is rescaled so that its mean over all neuropils and times is 1 Hz; the unit of the model's rates is therefore set by convention, not measured.
+- [[Li 2026#^c18|c18]] *model*. With every part of the connectome kept, the fitted model reaches a loss of about 0.25 and a correlation of about 0.8 with the recorded neuropil traces on the half of the recording it was trained on and then run against.
+- [[Li 2026#^c19|c19]] *model*. On the held-out half of the recording the model's functional connectivity correlates with the recorded one at r = 0.423, against r = 0.473 between the recording's own two halves.
+- [[Li 2026#^c24|c24]] *model*. Avalanche durations in the model's neuropil rates follow a power law with exponent 1.67 (KS = 0.09), close to the recording; in single neurons of the model the exponent is steeper, 2.79 (KS = 0.01).
+- [[Li 2026#^c28|c28]] *model*. In the model, the outgoing synapses of the 14 neuropils of source cluster S1 (medulla, lobula, lobula plate, ventrolateral neuropils, fan-shaped body, among others) are needed for bounded activity: with S2, S3 or both kept and S1 ablated, rates leave the bounded regime.
+- [[Li 2026#^c29|c29]] *model*. The model has no clipping or saturation at any stage; losses above 10^16 are numerical divergence of the rates after perturbations that break excitation-inhibition balance.
+
+### [[Lin 2022]]
+
+A review of whole-brain imaging in C. elegans, adult and larval Drosophila and larval zebrafish. No data of its own; every result on the fly is reported from other studies, by calcium imaging.
+
+- [[Lin 2022#^c01|c01]] *interpretation*. The same connectome can give rise to functional correlations between neurons and between brain regions that change dramatically with environmental context and behavioural state; the wiring diagram alone does not fix them.
+- [[Lin 2022#^c02|c02]] *interpretation*. The computational properties of the brain are held to lie in synaptic and in non-synaptic pathways of communication, across spatial scales from micro-circuits to the whole nervous system and temporal scales from seconds to a lifetime.
+- [[Lin 2022#^c03|c03]] *interpretation*. Connectomes combined with whole-brain activity at the cellular and synaptic level are held to be essential for modelling brain activity.
+
+### [[Lin 2024]]
+
+Not an experiment on a fly and not a dynamical model. Graph analysis of the FlyWire v630 snapshot of one 7-day-old adult female brain (w1118 x Canton-S G1 cross), 127,978 neurons, with a threshold of 5 synapses per connection and per-neuron transmitter predictions from a neural network.
+
+- [[Lin 2024#^c15|c15]] *anatomy*. Of 127,978 neurons, 77,607, about two in three, take part in at least one reciprocal connection, and the probability that a connection has a returning connection is 0.138.
+- [[Lin 2024#^c16|c16]] *anatomy*. The brain is highly recurrent: 93.3 percent of neurons are in one strongly connected component, in which the average shortest directed path is 4.42 hops and every neuron is reachable within 13.
+- [[Lin 2024#^c29|c29]] *model*. The information-flow model used to rank neurons by distance from sensory inputs ignores the sign of connections and takes the chance of a neuron joining the traversed set as rising linearly with the fraction of its synapses coming from neurons already in it.
+- [[Lin 2024#^c31|c31]] *interpretation*. The authors write that the synaptic connectome is not a complete picture of information flow, and that the direction of information flow in a given circuit must be settled by experiment.
+
+### [[Liu 2022]]
+
+Adult Drosophila melanogaster, sex, age and temperature not stated here (recordings are those of Jeanne et al. 2018); ex vivo brain explant, whole-cell current clamp of lateral horn neurons during two-photon photostimulation of single olfactory projection neurons, matched to the hemibrain EM connectome v1.1; passive single- and multi-compartment models fitted to the peak uEPSP amplitudes.
+
+- [[Liu 2022#^c21|c21]] *model*. Single-compartment models fitted to all uEPSP amplitudes with one set of constants gave a root-mean-square error of 0.95 mV, underpredicting dendritic and overpredicting axonal uEPSPs.
+- [[Liu 2022#^c22|c22]] *model*. Multi-compartment models built from the hemibrain morphology and synapse locations, with the same constants for every LHN, predicted the uEPSP amplitudes with a root-mean-square error of 0.68 mV.
+- [[Liu 2022#^c27|c27]] *model*. The biophysical constants are assumed uniform within and between neurons; whole-cell properties vary only through size and shape.
+
+### [[Maesani 2015]]
+
+Behaviour of adult female Canton-S and DGRP flies, 2 to 5 days old, starved 4 to 6 h, 25 °C, walking alone in a flat arena 50 mm x 10 mm x 1.3 mm, tracked at 20 frames a second; no neurons were recorded. The model is a continuous-time recurrent network of 1 to 5 rate neurons with noise, fitted to the lengths of walking and stationary bouts.
+
+- [[Maesani 2015#^c13|c13]] *model*. The networks are not intended to correspond to the anatomy of the fly's action-selection circuits; they are meant as predictions about emergent dynamics.
+- [[Maesani 2015#^c25|c25]] *model*. The fit was scored by a normalised cost that is 0 for a perfect match and 1 for a virtual fly that is always walking or always stationary.
+- [[Maesani 2015#^c37|c37]] *interpretation*. The authors state that the anatomy and physiology of the fly's action-selection circuits are not yet well enough known to build detailed models, and that relying on one type of network model is a limit.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
@@ -53,3 +249,141 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 - [[Minnick 2026#^c50|c50]] *model*. The body is driven through hand-written rules: receptor rate 120 ± 80a Hz with a the left-right odour asymmetry, looming input 250 times the dark fraction capped at 150 Hz, and a loop of 50 ms.
 - [[Minnick 2026#^c51|c51]] *model*. The body is coupled to the network by two hand-written rules with fixed constants, so that the embodied claims test only what the connectome supplies to them.
 - [[Minnick 2026#^c52|c52]] *model*. The valence that sets approach or avoidance is the spike count of the approach-driving MBONs minus that of the avoidance-driving MBONs; of the 104 MBONs, 75 drive approach, 25 avoidance, 4 unsigned.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c01|c01]] *model*. Each neuron of the network is a leaky integrator whose voltage is driven by its resting potential, by the weighted rectified voltages of its presynaptic neurons, by an external input and by noise.
+- [[Ozdil 2026#^c02|c02]] *model*. The only neurons that receive an external input are the Johnston's organ neurons JO-C, JO-E and JO-F (the optogenetic stimulus and fictive sensory feedback); every other neuron has none, so nothing drives it but the network and noise.
+- [[Ozdil 2026#^c03|c03]] *model*. Each neuron has intrinsic noise drawn from a normal distribution with mean 0 and the second parameter 0.01 (as the source writes it, N(0,0.01)).
+- [[Ozdil 2026#^c05|c05]] *model*. Resting potentials are first drawn from a normal distribution with mean 40 mV and standard deviation 5 mV, with a floor of 0 mV, and are then trained; neurons of the same cluster share one.
+- [[Ozdil 2026#^c06|c06]] *model*. The membrane time constant is set to 30 ms for every neuron at the start of training, is trained, and is kept between 0 and 150 ms.
+- [[Ozdil 2026#^c07|c07]] *model*. The weight of a connection is the sign of the sending neuron's transmitter, times a trained non-negative strength, times the natural logarithm of the average synapse count between the two cell types.
+- [[Ozdil 2026#^c11|c11]] *model*. Neurons of a cluster are all excitatory or all inhibitory; the clustering was chosen so that this holds.
+- [[Ozdil 2026#^c12|c12]] *model*. The 827 neurons are grouped by the similarity of their connections into 104 clusters, and the neurons of a cluster share every neuron parameter and every synaptic strength.
+- [[Ozdil 2026#^c13|c13]] *model*. The trained model has 208 parameters for neuron dynamics (a resting potential and a time constant for each of 104 clusters) and 624 for weights, 832 in all; it is trained by backpropagation through time with AMSGrad, learning rate 10⁻⁴, batch size 16, 5000 iterations, at a 1 ms time step.
+- [[Ozdil 2026#^c14|c14]] *model*. The model is trained so that the movement read from motor-neuron voltages matches measured head and antennal pitch; the measured data are from flies being stimulated, and the loss counts only the stimulus periods.
+- [[Ozdil 2026#^c15|c15]] *model*. The model was checked against measured head and antennal movement on held-out trials; training converged to small loss values in all 30 seeds.
+- [[Ozdil 2026#^c16|c16]] *model*. Networks with the connection counts symmetrised to the larger of each left-right pair, or shuffled in their targets, had the smallest test errors; the network with the smaller count of each pair did worst; the unsymmetrised connectome was in between.
+- [[Ozdil 2026#^c18|c18]] *anatomy*. The antennal grooming network has 827 neurons and 2195 connected pairs, a sparsity of 0.3%.
+- [[Ozdil 2026#^c21|c21]] *model*. In 6 of the 30 trained models (10, 11, 13, 16, 22, 23) the motor neuron aMN4 responded on the side opposite to the more strongly stimulated antenna; the other models were not used for the screen.
+- [[Ozdil 2026#^c22|c22]] *model*. In the three models studied further (11, 16 and 22), a slight asymmetry of the left and right JO-F input gave a fully unilateral aMN4 response, and equal input gave no aMN4 activity.
+- [[Ozdil 2026#^c23|c23]] *model*. The input to JO-F in the screens is a pair of current values (left, right), for instance (1.5, 1.5) for symmetric input, (3, 5) for the silencing screen, and (10, 0) added to one neuron in the activation screen, for 2 s.
+- [[Ozdil 2026#^c24|c24]] *model*. A neuron is silenced in the model by setting all its postsynaptic connections to zero.
+- [[Ozdil 2026#^c27|c27]] *model*. Some neurons or clusters of the model (the inhibitory DN52 and c62, and the neck premotor cluster c64) are inactive in the intact network during JO-F stimulation, and others were not effective when silenced, which the authors put down to redundancy or to inactivity.
+- [[Ozdil 2026#^c31|c31]] *model*. The authors designed the free parameters so that they start in plausible ranges, to keep any group of neurons from dominating the network by abnormally high activity at the start.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c01|c01]] *model*. The connectome matrix has, for each pair of neurons, the number of synapses from the sending to the receiving neuron times a sign, and any connection of fewer than five synapses is set to zero.
+- [[Pospisil 2024#^c05|c05]] *model*. In the simulation that tests the estimator, the weights between neurons are set proportional to the synapse count, positive for excitatory and negative for inhibitory synapses.
+- [[Pospisil 2024#^c06|c06]] *model*. The whole-brain estimator test used 121,327 connected neurons.
+- [[Pospisil 2024#^c09|c09]] *model*. In the whole-brain dynamics analysis the weight matrix is the scaled, signed synaptic count matrix, and activity follows a linear recurrent rule, each step the matrix times the last.
+- [[Pospisil 2024#^c10|c10]] *model*. The matrix of signed counts is "scaled for stability" before use as the prior mean and in the eigendecomposition.
+- [[Pospisil 2024#^c13|c13]] *model*. The eigencircuit simulations use a discrete step of 10 ms and a sampling period of 1 ms, with a rectifying nonlinearity on the activity plus input.
+- [[Pospisil 2024#^c15|c15]] *model*. The circuit simulations are driven by a step input to chosen neurons, of a hand-tuned size and lasting 150 ms: a maximum of 0.01 in the opponent motion circuit, and 0.01 to the winner and 0.006 to the others in the ellipsoid body circuit.
+- [[Pospisil 2024#^c17|c17]] *model*. In the toy conductance model the firing rate is a sigmoidal function of membrane voltage, the reversal potential of all synapses is 0 mV so that all are excitatory, and the conductances between neurons are drawn from a uniform distribution of 0.01 to 0.02.
+- [[Pospisil 2024#^c19|c19]] *model*. In the toy conductance model, when the average voltages of neurons are similar the linear effect between neurons is close to proportional to the conductance (r² = 0.87); when the average voltages differ widely the two are not proportional.
+- [[Pospisil 2024#^c21|c21]] *interpretation*. The parameters needed to evaluate the fly's dynamics, including average voltage, membrane time constants and postsynaptic currents of the synapse types, are not available.
+- [[Pospisil 2024#^c22|c22]] *model*. In the conductance model the effect of a perturbation varies with the state of the network.
+- [[Pospisil 2024#^c24|c24]] *model*. A hand-tuned conductance simulation is kept stable by choice: the authors state that they tuned it so that dynamics are stable, and that a stronger stimulation would push it into chaotic regimes.
+- [[Pospisil 2024#^c25|c25]] *interpretation*. The two circuits are checked against earlier accounts only qualitatively and by simulation; the authors say the dynamical mechanisms "remain untested" and that the recovery of known sub-circuits is "a mild confirmation" of an untested assumption.
+- [[Pospisil 2024#^c26|c26]] *model*. The eigenvalues of the signed-count matrix decay slowly: the 1,000th has about a tenth of the magnitude of the largest.
+- [[Pospisil 2024#^c29|c29]] *model*. In the opponent motion circuit, simulated drive of VCH and DCH from one side kept them active, and the same drive to both sides suppressed them.
+- [[Pospisil 2024#^c30|c30]] *interpretation*. Identifying biophysically realistic models of neural dynamics from the connectome and measured activity is stated to be outside what was done.
+- [[Pospisil 2024#^c31|c31]] *interpretation*. The analysis that gives the high dimension of the dynamics assumes private white-noise input to each neuron, which the authors say may correspond to a resting state with each neuron firing stochastically at a similar rate.
+
+### [[Schuecker 2017]]
+
+A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
+
+- [[Schuecker 2017#^c01|c01]] *model*. Every neuron is a leaky integrate-and-fire neuron whose synaptic currents decay exponentially.
+- [[Schuecker 2017#^c02|c02]] *model*. All neurons in one population are given identical parameters.
+- [[Schuecker 2017#^c17|c17]] *model*. Inputs not in the model (from subcortical and non-visual cortical areas) are replaced by Poisson spike trains whose rate is one free, global parameter.
+- [[Schuecker 2017#^c18|c18]] *observation*. With the original external drive, excitatory populations 5E and 6E in most areas are almost or wholly silent, unlike empirical data, while layers 2/3 and 4 reach realistic activity.
+- [[Schuecker 2017#^c27|c27]] *interpretation*. The method needs only two weak constraints on activity, that no population is silent and that the network is globally stable, and these suffice to obtain realistic layer- and area-specific rates.
+- [[Schuecker 2017#^c32|c32]] *measurement*. After the connectivity was changed, the model could be driven at 1.125 times the original drive with inhibition reduced to g = -11; population 5E then fires at 3.0 spikes/s on average and 6E at 0.4 spikes/s.
+- [[Schuecker 2017#^c33|c33]] *measurement*. All populations of the modified model fire between 0.05 and 30 spikes/s, where in the original model a considerable fraction of excitatory neurons were silent.
+- [[Schuecker 2017#^c34|c34]] *observation*. The mean-field prediction of population rates agrees closely with the full spiking simulation, apart from small differences attributed to the Poisson-statistics assumption.
+- [[Schuecker 2017#^c35|c35]] *model*. The mean-field theory requires high indegrees and small synaptic efficacies, which the multi-area model satisfies.
+
+### [[Shiu 2022]]
+
+Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
+
+- [[Shiu 2022#^c18|c18]] *interpretation*. Inhibiting single second-order neurons reduced proboscis extension to sucrose but inhibiting single third-order or premotor neurons did not, and every neuron of the circuit elicits extension on activation; the authors conclude that several routes lead from sugar GRNs to MN9.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c01|c01]] *model*. The model is a leaky integrate-and-fire network with alpha-synapse dynamics: three equations, one for the membrane potential, one for a conductance variable that decays, and a jump of that variable at each presynaptic spike.
+- [[Shiu 2024#^c02|c02]] *model*. The membrane potential v of neuron i relaxes towards the resting potential plus the conductance variable g, with the membrane time scale T_mbr.
+- [[Shiu 2024#^c03|c03]] *model*. The conductance variable g decays exponentially with the time scale tau.
+- [[Shiu 2024#^c04|c04]] *model*. When neuron j fires, g of each postsynaptic neuron i is increased by the connection weight w(j,i).
+- [[Shiu 2024#^c05|c05]] *model*. A change in g changes the potential that the neuron decays towards; once g has decayed back to 0 the membrane potential decays back to rest.
+- [[Shiu 2024#^c15|c15]] *model*. The synaptic weight W_syn, the change in the receiving neuron's potential from one synapse, is 0.275 mV, and is the single free parameter of the model.
+- [[Shiu 2024#^c16|c16]] *model*. W_syn was chosen so that activation of sugar-sensing neurons at 100 Hz gave roughly 80 percent of maximal MN9 firing.
+- [[Shiu 2024#^c17|c17]] *model*. All other parameters are taken from earlier modelling or electrophysiology, the synapse counts from FlyWire and the transmitters from predictions.
+- [[Shiu 2024#^c22|c22]] *model*. The conductance variable g starts at 0 mV when the network is initialised and after the neuron fires.
+- [[Shiu 2024#^c23|c23]] *model*. Every neuron is treated identically as a spiking neuron; morphology and the dynamics of different receptors are ignored.
+- [[Shiu 2024#^c24|c24]] *model*. The baseline firing of each neuron in the model is 0 Hz.
+- [[Shiu 2024#^c36|c36]] *model*. Experimenter-driven neurons are given Poisson-distributed input, in 30 simulations of 1,000 ms for each experiment.
+- [[Shiu 2024#^c37|c37]] *model*. Sugar-sensing neurons were driven at 10 to 200 Hz and water-sensing neurons at 20 to 260 Hz, on the left side only.
+- [[Shiu 2024#^c38|c38]] *model*. 147 Johnston's organ neurons were driven at 20 to 220 Hz to model the antennal grooming circuit.
+- [[Shiu 2024#^c39|c39]] *definition*. A neuron counts as activated if it fires at more than 0 Hz.
+- [[Shiu 2024#^c40|c40]] *interpretation*. Absolute firing rates of the model are unlikely to be accurate; the authors read differences between conditions across a range of input rates instead.
+- [[Shiu 2024#^c41|c41]] *definition*. Computational silencing of a neuron is done by removing all its output.
+- [[Shiu 2024#^c42|c42]] *model*. The model does not include gap junctions, non-spiking neurons, internal state or long-range neuropeptides.
+- [[Shiu 2024#^c44|c44]] *model*. The model does not account for neuropeptides or neuromodulation.
+- [[Shiu 2024#^c46|c46]] *interpretation*. The model is expected to simulate poorly circuits with extensive basal inhibition (because basal firing is zero) and circuits with extensive neuromodulation or extrasynaptic signalling.
+- [[Shiu 2024#^c47|c47]] *interpretation*. Precise dynamics may be poorly simulated by the model.
+- [[Shiu 2024#^c54|c54]] *model*. Of the 127,400 neurons modelled, 45 respond to 10 Hz sugar-neuron activation and 455 to 200 Hz.
+- [[Shiu 2024#^c55|c55]] *observation*. Silencing single neurons changed MN9 firing most when the sugar neurons were driven at low rates, which the authors read as more redundancy at stronger stimulation.
+- [[Shiu 2024#^c57|c57]] *observation*. Unilateral sugar-neuron activation drives the MN9 on the opposite side more strongly than the MN9 on the same side, as in fly behaviour.
+- [[Shiu 2024#^c58|c58]] *observation*. The model predicts that all ten cell classes shown in a fly to respond to sugar respond; eight of the ten are correctly predicted sufficient to activate MN9.
+- [[Shiu 2024#^c59|c59]] *observation*. Of five cell types required for sugar feeding initiation in the fly, the model predicts a decrease of more than 20 percent in MN9 firing on silencing for three, and a smaller significant decrease for a fourth.
+- [[Shiu 2024#^c60|c60]] *observation*. The model fails to predict that the Phantom cell type activates MN9; Phantom is predicted inhibitory, and the authors suspect it acts by inhibiting an inhibitory neuron (Scapula), which cannot work in the model with zero basal firing.
+- [[Shiu 2024#^c61|c61]] *observation*. The model does not predict the strong activation and silencing phenotype of the Usnea cell type; knockdown of a neuropeptide-processing gene copied its silencing phenotype, so Usnea may be neuropeptidergic.
+- [[Shiu 2024#^c62|c62]] *interpretation*. Neuromodulation, wrong transmitter predictions and other assumptions are named as possible causes of the wrong predictions.
+- [[Shiu 2024#^c63|c63]] *observation*. In a screen of 106 identified cell types driven at 50 Hz, 11 were predicted to activate MN9 and 10 of those 11 produced rostrum extension when activated in the fly.
+- [[Shiu 2024#^c64|c64]] *observation*. Of 95 cell types predicted not to elicit extension at 50 Hz, 4 had non-zero rostrum extension; at 200 Hz five more false positives appear.
+- [[Shiu 2024#^c65|c65]] *interpretation*. The accuracy of the model for this unbiased sample of cell types is stated as above 90 percent.
+- [[Shiu 2024#^c66|c66]] *observation*. Bitter-neuron activity added to sugar-neuron activity inhibits MN6 and MN9 in the model, as bitter does to proboscis extension.
+- [[Shiu 2024#^c67|c67]] *observation*. The model predicts that Ir94e taste neurons inhibit MN9, and optogenetic activation of Ir94e neurons inhibited proboscis extension to 50 mM sucrose, as for bitter neurons.
+- [[Shiu 2024#^c68|c68]] *observation*. Strong bitter activation is predicted to abolish MN9 firing to strong sugar and strong Ir94e activation is not; in the fly, bitter activation abolished consumption of 1 M sucrose and Ir94e activation did not.
+- [[Shiu 2024#^c69|c69]] *model*. At a rate where each pathway gives 40 Hz MN9 firing, the sugar pathway activates 377 neurons and the water pathway 391, 250 shared.
+- [[Shiu 2024#^c70|c70]] *model*. Only two neurons were common between the sugar and bitter responses and 30 between sugar and Ir94e, at the minimal activation that reduces 40 Hz MN9 firing to 1 Hz.
+- [[Shiu 2024#^c71|c71]] *observation*. Of six neurons predicted to have a water silencing phenotype, five decreased proboscis extension to water when silenced; of five predicted not to, four did not.
+- [[Shiu 2024#^c72|c72]] *observation*. Bract and Roundup are predicted to respond to water and sugar and are required for water consumption in the fly, but earlier calcium imaging did not show water responses in them; and the model wrongly predicts that Usnea responds to sugar.
+- [[Shiu 2024#^c73|c73]] *observation*. The model predicts that sugar and water activation work synergistically on MN9, and silencing sugar neurons reduced the fraction of flies that extend the proboscis to water.
+- [[Shiu 2024#^c74|c74]] *observation*. Driving 147 Johnston's organ neurons makes the model's antennal grooming neurons aBN1, aBN2, aDN1 and aDN2 respond.
+- [[Shiu 2024#^c75|c75]] *observation*. Only a few neurons besides aDN1 were found that elicit aDN1 activity (aBN1, aDN2 and two others at under 2 Hz) or reduce it by more than 20 percent when silenced (aBN1, a descending BN2-class neuron and aDN2).
+- [[Shiu 2024#^c76|c76]] *observation*. The model predicts that JO-CE neurons drive aBN1 and JO-F neurons do not, despite 78 synapses onto it; calcium imaging in the fly agreed.
+- [[Shiu 2024#^c77|c77]] *observation*. Across 164 predictions tested, 91 percent agreed with the experiments; 84 percent excluding the optogenetic screen.
+- [[Shiu 2024#^c78|c78]] *observation*. The model failed to predict behaviour for neurons predicted inhibitory (Tentacular, Phantom) or neuromodulatory (Usnea).
+- [[Shiu 2024#^c79|c79]] *interpretation*. The model is described as a tool for perturbations that are easily interpreted, and further versions might add more complete transmitter or receptor information and neuron morphology.
+
+### [[Tastekin 2025]]
+
+Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
+
+- [[Tastekin 2025#^c17|c17]] *definition*. Effective connectivity, the measure used to predict which motor neurons a neuron reaches, counts monosynaptic and polysynaptic connections normalised by the total flux through the neurons, over at most 8 layers; the set of neurons downstream of the tpGRNs stops growing after 6 to 9 hops at a synapse threshold of 5.
+- [[Tastekin 2025#^c18|c18]] *observation*. The effective-connectivity prediction was borne out in a known case: it gave the neuron Rattle (CB0499) a high connectivity with MN9 and MN2D, which are involved in rostrum movement for proboscis extension, as earlier work found.
+- [[Tastekin 2025#^c19|c19]] *interpretation*. The circuit analysis predicted the swallowing hub, not the proboscis-extension hub, to control the length of yeast feeding bursts, contrary to the authors' expectation, and silencing experiments agreed.
+
+### [[Tobin 2017]]
+
+Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
+
+- [[Tobin 2017#^c32|c32]] *model*. The model gives every synapse the same conductance event, as if a presynaptic spike always opened a fixed number of receptors; this is a simplification chosen for convenience.
+- [[Tobin 2017#^c40|c40]] *model*. In the simulations a classifier on the time-averaged PN voltage detected an increase of one spike over 12 in 200 ms poorly, and did markedly better when synapses were reassigned so that every ORN had equal counts.
+
+### [[Turner 2021]]
+
+Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
+
+- [[Turner 2021#^c13|c13]] *measurement*. The mesoscale structural network has a clustering coefficient 23% higher than random graphs of matched connection probability and a path length 3% longer, as in a small-world network.

@@ -134,7 +134,9 @@ Two or three lines: what was done, in what animal, by what means.
 ## Files            (what was fetched and what was checked)
 ```
 
-A source that has been fetched and not yet read has no front matter and only the last section.
+A source that has been fetched and not yet read has no front matter and only the last section. That section is headed `## Files` in a note a reader wrote and `## Unattended fetch` where `uv run intake` wrote it and no reader has gone through it.
+
+`text` may name more than one transcription, with commas between (`text: paper/PMC123.md, data/supplementary/mmc1.md`), when claims quote a supplementary file as well as the article. A quote is looked for in all of them. `agent/workflow/reading a source.md` is the workflow for reading sources into the vault for one matter.
 
 ## A subject
 

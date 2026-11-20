@@ -17,6 +17,132 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c09|c09]] *model*. A connection's weight is the number of synapses from one neuron to the other, multiplied by -1 if the sending neuron is predicted GABAergic or glutamatergic.
+
+### [[Braun 2024]]
+
+Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
+
+- [[Braun 2024#^c12|c12]] *interpretation*. Whether glutamate excites or inhibits is unclear, because it depends on the receptor subtype, which is unknown for most connections.
+
+### [[Dallmann 2026]]
+
+Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
+
+- [[Dallmann 2026#^c14|c14]] *observation*. The descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or as excitatory.
+
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c22|c22]] *measurement*. About 80% of central brain neurons express RNA for GluClAlpha and for at least one excitatory ionotropic glutamate receptor, by the authors' calculation from single-cell RNA sequencing.
+- [[Eckstein 2024#^c23|c23]] *interpretation*. In the fly glutamate can excite or inhibit, whereas acetylcholine excites and GABA inhibits; the sign of a glutamatergic connection may depend on the position and ratio of receptors at the receiving site.
+- [[Eckstein 2024#^c26|c26]] *interpretation*. In a circuit from the mushroom body output neuron MBON26 to the descending neuron DNa03 through the predicted glutamatergic LAL051, the authors suspect that glutamate excites DNa03 and inhibits MBON26, so that glutamate both excites and inhibits in one circuit.
+- [[Eckstein 2024#^c41|c41]] *interpretation*. Simulating connectomes at whole-nervous-system scale may be possible with these predictions, but adding postsynaptic receptor expression can make brain models more accurate.
+- [[Eckstein 2024#^c42|c42]] *interpretation*. Before connection signs are accurate, the authors list as outstanding the transmitter mispredictions, other transmitters (histamine, tyramine, glycine, nitric oxide, about 53 neuropeptides), monoaminergic and peptidergic co-transmission, postsynaptic receptor expression and gap junctions.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c01|c01]] *measurement*. Puffing glutamate on T4 dendrites hyperpolarised the cell by 3.72 ± 0.61 mV (mean ± s.e.m.), in a 100 ms pulse, in a living fly.
+- [[Groschner 2022#^c02|c02]] *measurement*. The same glutamate puff lowered the input resistance of T4 by 25.27%, fully reversible, and repeated puffs switched the cell between high and low resistance.
+- [[Groschner 2022#^c03|c03]] *measurement*. RNAi against the glutamate-gated chloride channel gene GluClα in T4 blocked the glutamate-gated whole-cell currents and abolished the effect of glutamate on membrane potential and input resistance, and left the cell's shape intact at the light-microscope level.
+- [[Groschner 2022#^c04|c04]] *measurement*. In the dark, silencing GluClα in T4 depolarised the resting membrane potential by 11.94 mV on average.
+    - supported by [[Groschner 2022#^c05]]
+    - supported by [[Groschner 2022#^c07]]
+- [[Groschner 2022#^c07|c07]] *interpretation*. Glutamate is released persistently in the dark onto T4, which keeps GluClα channels open and holds the cell's membrane potential near the chloride equilibrium potential, so that excitation is curtailed unless the glutamatergic Mi9 neurons are switched off first.
+    - supports [[Groschner 2022#^c04]]
+    - supported by [[Groschner 2022#^c27]]
+- [[Groschner 2022#^c19|c19]] *model*. The reversal potentials used for the model were −71 mV for glutamate, −21 mV for acetylcholine and −68 mV for GABA, with a leak reversal potential of −65.0 mV.
+- [[Groschner 2022#^c28|c28]] *measurement*. With GluClα silenced, the baseline input resistance of T4 was already equal to the peak values reached by wild-type cells.
+    - supports [[Groschner 2022#^c05]]
+- [[Groschner 2022#^c29|c29]] *measurement*. The peak voltage response of T4 to the ON edge was 18.10 ± 0.77 mV in wild type (53 cells) and 13.63 ± 1.05 mV with GluClα silenced (30 cells, P = 0.0008).
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c21|c21]] *observation*. Knocking down GABA-A receptors or the glutamate-gated chloride channel in the motoneurons raises their firing rates and leaves the phase relationships similar.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c15|c15]] *model*. The Pintr neurons are taken as inhibitory because they are glutamatergic and their connectivity resembles that of other inhibitory local neurons.
+
+### [[Karuppudurai 2014]]
+
+Adult Drosophila melanogaster, sex, age and temperature of the tests not stated (stocks kept at 23 to 25 °C). Cell-type identity and transmitter by GRASP, immunostaining and single-cell RT-PCR of isolated cells; function by tetanus toxin, shibire-ts and RNAi in a T-maze phototaxis assay. No electrophysiology.
+
+- [[Karuppudurai 2014#^c12|c12]] *observation*. Tm5c expresses four kainate-type ionotropic glutamate receptor subunits: Clumsy, DKaiRIC, DKaiRID and CG11155.
+- [[Karuppudurai 2014#^c13|c13]] *interpretation*. Tm5c was found to express kainate-type receptors but not the glutamate-gated chloride channel GluClα or metabotropic receptors, and on that ground Tm5c is said to receive fast excitatory glutamate input from Dm8.
+- [[Karuppudurai 2014#^c14|c14]] *observation*. Of the four kainate subunits in Tm5c, knocking down Clumsy alone reduces the UV preference; knocking down any one of the other three does not.
+- [[Karuppudurai 2014#^c15|c15]] *observation*. Knocking down the other three subunits together reduces UV preference to about the level of the Clumsy knockdown, which is taken to show that those three are redundant with each other.
+- [[Karuppudurai 2014#^c16|c16]] *interpretation*. Chloride ions are noted as a known modulator of kainate receptors, and the photoreceptor input to Tm5c acts through a chloride channel.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c11|c11]] *model*. The sign of each cell-type connection was set from the transmitter and the receptors the receiving cell is known to express.
+- [[Lappalainen 2024#^c12|c12]] *model*. The sign rule: the output of histaminergic, GABAergic and glutamatergic neurons is hyperpolarizing and the output of cholinergic neurons is depolarizing.
+- [[Lappalainen 2024#^c14|c14]] *model*. In a few cases the predicted sign was changed on the basis of known patterns of neurotransmitter receptor expression.
+
+### [[Li 2016]]
+
+Two Drosophila central-nervous-system ionotropic glutamate receptors (the kainate receptor DKaiR1D and the AMPA receptor DGluR1A) made in HEK293 cells and Xenopus oocytes; outside-out patches and two-electrode voltage clamp at -60 mV, temperature not stated; no fly neuron was recorded.
+
+- [[Li 2016#^c01|c01]] *observation*. Of six Drosophila central-nervous-system ionotropic glutamate receptors tried, only the kainate receptor DKaiR1D and the AMPA receptor DGluR1A gave glutamate-activated currents in HEK293 cells or oocytes.
+- [[Li 2016#^c02|c02]] *measurement*. Glutamate applied for 1 ms to DKaiR1D in outside-out patches from HEK cells opened the channel with a 10-90% rise time of 217 ± 6 μs (n = 9) and the response deactivated with a rate constant of 2523 ± 218 s<sup>-1</sup> (n = 9).
+- [[Li 2016#^c03|c03]] *measurement*. DKaiR1D desensitizes by 94 ± 1.5 % (n = 9) during a long glutamate application, the decay fitting two exponentials with rate constants of 1317 ± 105 s<sup>-1</sup> (fast, 90 ± 2.5 % of the amplitude) and 107 ± 22 s<sup>-1</sup> (slow).
+- [[Li 2016#^c04|c04]] *measurement*. Recovery of DKaiR1D from desensitization was complete within a second, described by two exponentials with rate constants of 122 s<sup>-1</sup> (fast, 88 % of the amplitude) and 9.9 ± 22 s<sup>-1</sup> (slow).
+- [[Li 2016#^c05|c05]] *observation*. DKaiR1D is calcium permeable: with 2 mM extracellular Ca<sup>2+</sup> the glutamate response in oocytes had a large transient inward current (from the oocyte's own calcium-activated chloride channels), which was abolished by Ba<sup>2+</sup> or by 50 μM Ca<sup>2+</sup>, and by the Q604R mutation of the pore.
+- [[Li 2016#^c06|c06]] *observation*. Current through DKaiR1D rectifies inward, blocked by cytoplasmic polyamines at positive potentials; the Q604R mutant does not rectify.
+- [[Li 2016#^c07|c07]] *observation*. Wild-type DKaiR1D responses to glutamate were blocked by extracellular philanthotoxin, with several minutes needed for full recovery; the Q604R mutant was not blocked.
+- [[Li 2016#^c08|c08]] *measurement*. Glutamate, kainate and quisqualate, but not AMPA, aspartate or NMDA, activated DKaiR1D; at 10 mM the responses to kainate and quisqualate were 0.37 ± 0.03 and 0.78 ± 0.03 of that to glutamate (n = 7).
+- [[Li 2016#^c09|c09]] *measurement*. Glutamate is a very low affinity agonist of DKaiR1D, with an EC50 of 10.7 ± 0.5 mM (n = 8).
+- [[Li 2016#^c10|c10]] *measurement*. Kainate is a potent but weak partial agonist of DKaiR1D, EC50 39 ± 1 μM (n = 8), reaching only 16 % of the glutamate response at saturation.
+- [[Li 2016#^c11|c11]] *measurement*. NMDA, which activates vertebrate NMDA receptors, does not activate DKaiR1D and instead blocks it: 10 mM NMDA blocked 79.2 ± 2.2 % (n = 6) of the response to 10 mM glutamate, with an IC50 of 0.9 mM.
+- [[Li 2016#^c12|c12]] *measurement*. Both D-AP5 and L-AP5 inhibit DKaiR1D; at 10 mM D-AP5 blocked 16.6 ± 1.0 % (n = 5) of the response to 10 mM glutamate and 22.7 ± 0.8 % (n = 8) of the response to 1 mM glutamate.
+- [[Li 2016#^c13|c13]] *measurement*. DKaiR1D responses to glutamate are not strongly modulated by sodium: the peak amplitude in 150 mM CsCl was 88.1 ± 2.8 % of that in 150 mM NaCl (5 patches), unlike the vertebrate GluK2, and the rate of onset of desensitization did not change much with CsCl or with NaMeSO<sub>3</sub> for chloride.
+- [[Li 2016#^c14|c14]] *observation*. The Drosophila AMPA receptor DGluR1A gave no current when expressed alone in oocytes, and responded to glutamate and kainate only when coexpressed with Drosophila or Apis stargazin.
+- [[Li 2016#^c15|c15]] *observation*. DGluR1A responses to glutamate activate very slowly with Drosophila stargazin and faster with Apis stargazin.
+- [[Li 2016#^c16|c16]] *observation*. DGluR1A with stargazin shows strong biphasic inward rectification, and outward current stays strongly inhibited at positive potentials, unlike vertebrate AMPA receptors with stargazin.
+- [[Li 2016#^c17|c17]] *measurement*. DGluR1A with Apis stargazin is activated by glutamate with an EC50 of 136 ± 8 μM (n = 6) and by kainate with an EC50 of 125 ± 4 μM (n = 8); kainate responses were 4.1 ± 0.3 times larger than glutamate responses (n = 4).
+- [[Li 2016#^c18|c18]] *measurement*. AMPA and quisqualate are weak agonists of DGluR1A: 40 ± 4 % and 41 ± 3 % of the glutamate response (n = 4); NMDA does not activate it and aspartate gives 28 ± 8 %.
+- [[Li 2016#^c19|c19]] *anatomy*. The ligand-binding domain of DGluR1A, in a glutamate complex, has a structure nearly identical to that of the vertebrate GluA2, but a tyrosine (Tyr792) in the binding pocket where vertebrate AMPA receptors have a threonine, and all seven insect AMPA receptor subunits compared have the tyrosine.
+- [[Li 2016#^c20|c20]] *interpretation*. The Drosophila genome has fourteen ionotropic glutamate receptor genes, and Q/R-site RNA editing is absent from Drosophila iGluR mRNAs, so most insect iGluRs are likely to be calcium permeable and inhibited by cytoplasmic polyamines.
+- [[Li 2016#^c21|c21]] *interpretation*. Sequence and structure similarity do not give vertebrate-like pharmacology: the fly ionotropic glutamate receptors tested show agonist and antagonist selectivity very different from the vertebrate ones.
+- [[Li 2016#^c22|c22]] *observation*. Every channel formed by the two fly receptors that worked was a cation channel opened by glutamate (inward current at -60 mV); no glutamate-gated chloride channel was among the six tried, and none was tested.
+
+### [[Lin 2024]]
+
+Not an experiment on a fly and not a dynamical model. Graph analysis of the FlyWire v630 snapshot of one 7-day-old adult female brain (w1118 x Canton-S G1 cross), 127,978 neurons, with a threshold of 5 synapses per connection and per-neuron transmitter predictions from a neural network.
+
+- [[Lin 2024#^c08|c08]] *interpretation*. The authors state that in the fly acetylcholine is excitatory and GABA is inhibitory, and take glutamate as inhibitory in their motif analysis; they write that glutamate "can be either excitatory or inhibitory".
+
+### [[Liu 2015]]
+
+Adult female Drosophila melanogaster, 6 hours to 2 days after eclosion, raised at 25 °C; in vivo whole-cell current-clamp recordings from somata of identified central neurons, head rotated 180°, bath 23 to 25 °C; temperature steps delivered to the antenna only.
+
+- [[Liu 2015#^c18|c18]] *interpretation*. The glutamatergic local neurons were taken to be inhibitory, with GABA and glutamate named as the two main inhibitory transmitters of the brain; the authors did not test the sign of the glutamatergic neurons' output in this paper.
+
+### [[McCarthy 2011]]
+
+Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
+
+- [[McCarthy 2011#^c31|c31]] *observation*. Bath-applied 1 mM glutamate blocked lLNv action potentials at once and held the membrane potential at around -40 mV; reversible (n = 5).
+- [[McCarthy 2011#^c32|c32]] *measurement*. Glutamate raised the lLNv membrane potential from -57.0 ± 2.43 mV to -40.8 ± 1.97 mV (p = 0.0008) while it stopped firing.
+- [[McCarthy 2011#^c33|c33]] *measurement*. In TTX, glutamate evoked an inward current at -45 mV or below and an outward one at -40 mV or above, with a reversal potential of -44.1 ± 0.6 mV (n = 8), close to the chloride equilibrium potential.
+- [[McCarthy 2011#^c34|c34]] *measurement*. Lowering the chloride concentration of the bath moved the reversal potential of the glutamate-evoked current to more depolarised values, tracking the predicted chloride equilibrium potential (p < 0.001, ANOVA).
+- [[McCarthy 2011#^c35|c35]] *interpretation*. Glutamate-gated chloride channels are concluded to be present in lLNv and to contribute to their synaptic inhibition.
+- [[McCarthy 2011#^c36|c36]] *observation*. No specific blocker of glutamate-gated chloride channels is available, so whether endogenous glutamate input matters for lLNv synchrony was not tested.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
@@ -58,3 +184,53 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c43|c43]] *interpretation*. Mi1 and Tm3 ON responses are lost whenever GluClα is disrupted in the whole visual system and kept when it is disrupted in one cell type.
 - [[Molina-Obando 2019#^c44|c44]] *interpretation*. GluClα rescues mainly the peak part of the ON response and Rdl mainly the plateau, which the authors relate to GluClα desensitising fast while GABA receptors stay open as long as transmitter is present.
 - [[Molina-Obando 2019#^c45|c45]] *interpretation*. Both GluClα and Rdl are ionotropic ligand-gated chloride channels, and the authors argue ionotropic inhibition suits fast processing in insects.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c09|c09]] *model*. The sign rule: GABA and glutamate neurons are inhibitory, acetylcholine and dopamine neurons excitatory.
+
+### [[Shiu 2022]]
+
+Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
+
+- [[Shiu 2022#^c08|c08]] *interpretation*. Scapula is predicted (by the same classifier) to release glutamate, and the authors take this to mean it inhibits Roundup and Rounddown, since glutamate is often inhibitory in the fly.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c32|c32]] *model*. Glutamate is assumed inhibitory by default, though glutamate can be excitatory or inhibitory in the fly.
+- [[Shiu 2024#^c33|c33]] *interpretation*. Whether a particular glutamatergic connection excites or inhibits cannot at present be predicted at brainwide scale.
+- [[Shiu 2024#^c79|c79]] *interpretation*. The model is described as a tool for perturbations that are easily interpreted, and further versions might add more complete transmitter or receptor information and neuron morphology.
+
+### [[Sustar 2026]]
+
+Third-instar larvae and adult Drosophila (2 to 4 days after eclosion; whole females for the adult hemisections), raised at 25 °C. Expression of glutamate receptor genes in muscle and motor neurons by GAL4 reporters, antibody staining, tagged proteins and published single-nucleus RNA-seq; fixed tissue, no electrophysiology.
+
+- [[Sustar 2026#^c01|c01]] *anatomy*. All five GluRII subunits (GluRIIA to GluRIIE) are found at the neuromuscular junctions of larval body wall muscle.
+- [[Sustar 2026#^c02|c02]] *anatomy*. Adult abdominal muscle shows the larval pattern of the five GluRII subunits, with weaker labelling of GluRIIB and GluRIIE than in the larva.
+- [[Sustar 2026#^c03|c03]] *anatomy*. In adult indirect flight muscle none of the five GluRII subunits was detected by antibody staining or endogenous tagging; the GAL4 reporters were undetectable, or for GluRIIE extremely faint.
+- [[Sustar 2026#^c04|c04]] *anatomy*. Leg coxa muscles express subsets of the GluRII subunits that differ between muscle subtypes, and the pattern is the same across flies.
+- [[Sustar 2026#^c05|c05]] *anatomy*. In the adult front-leg femur, GluRIIB is found at the neuromuscular junctions of the tibia extensor but not of the accessory tibia flexors, and GluRIIC at the accessory tibia flexors but not at the more proximal muscles.
+- [[Sustar 2026#^c06|c06]] *anatomy*. Within the tibia extensor, GluRIIB is found in proximal fibers, which the fast extensor motor neuron (FETi) innervates, and not in the distal fibers, which the slow extensor motor neuron (SETi) innervates.
+- [[Sustar 2026#^c07|c07]] *anatomy*. The kainate-type receptor Clumsy is the one iGluR found broadly through adult muscle (leg, proboscis, neck, haltere, direct and indirect flight muscle); it was not detected in larval muscle and only weakly in abdominal muscle.
+- [[Sustar 2026#^c08|c08]] *anatomy*. Neto, the auxiliary subunit that iGluR function needs, is expressed at all adult neuromuscular junctions examined, including those of indirect flight muscle and all femur muscles.
+- [[Sustar 2026#^c09|c09]] *interpretation*. From Neto at every adult neuromuscular junction, glutamate is concluded to be the main transmitter at all adult NMJs, with some adult muscles perhaps using a receptor composition not yet characterised.
+- [[Sustar 2026#^c10|c10]] *measurement*. The single-nucleus RNA-seq of adult muscle clusters shows low transcription of the GluRII genes in leg and indirect flight muscle and only slightly higher in abdominal muscle, and high transcription of GluClα and Clumsy in all three.
+- [[Sustar 2026#^c11|c11]] *anatomy*. Motor neurons express GluClα, and a set of kainate, AMPA, NMDA and metabotropic receptors that does not overlap with what muscle expresses.
+- [[Sustar 2026#^c12|c12]] *anatomy*. The glutamate-gated chloride channel GluClα is found broadly in adult leg and flight muscles, but not in larval body wall muscle or adult abdominal muscle.
+- [[Sustar 2026#^c13|c13]] *measurement*. GluClα is the glutamate receptor gene with the highest expression in leg muscle in the single-nucleus RNA-seq data.
+- [[Sustar 2026#^c14|c14]] *anatomy*. GluClα protein in adult leg and indirect flight muscle lies around the edges of the muscle fibres and not at the synaptic active zones.
+- [[Sustar 2026#^c15|c15]] *interpretation*. The function of the extrasynaptic GluClα in muscle is unknown; the finding is consistent with older recordings in other invertebrates (locust, beetle, lobster) of hyperpolarising responses to glutamate put on the muscle outside the synapse.
+- [[Sustar 2026#^c16|c16]] *interpretation*. GluClα is unlikely to carry fast, target-specific inhibition at the neuromuscular junction, because it is extrasynaptic and not apposed to active zones.
+- [[Sustar 2026#^c17|c17]] *interpretation*. Ambient glutamate in the hemolymph is hypothesised to activate extrasynaptic GluClα and so to hyperpolarise muscle tonically, raising the threshold for contraction.
+- [[Sustar 2026#^c18|c18]] *interpretation*. GluClα is also proposed as a negative-feedback controller: glutamate built up in intense motor activity would activate it and lower muscle excitability.
+- [[Sustar 2026#^c19|c19]] *observation*. No recording from an adult neuromuscular junction was made; the functional result of the receptor patterns, and the transmission properties of these junctions, are not tested.
+
+### [[Tastekin 2025]]
+
+Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
+
+- [[Tastekin 2025#^c06|c06]] *interpretation*. The authors say a glutamatergic neuron may act as an inhibitory or an excitatory one depending on the glutamate receptors of its targets, so silencing it could have complex consequences; they offer this to explain why silencing CB0041 lengthens bursts although its dorsal taste-peg inputs are excitatory and silencing those inputs shortens them.

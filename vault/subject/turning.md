@@ -18,6 +18,13 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[Aimon 2019]]
+
+Adult Drosophila, sex and age not stated, reared at 25 °C; head fixed and tilted, back of the head opened, legs free on an air-supported ball; room temperature not stated. Light field microscopy of pan-neuronal or restricted-driver GCaMP6 (100 Hz) or ArcLight (200 Hz), about one minute a recording; fluorescence, not spikes or voltage in mV.
+
+- [[Aimon 2019#^c11|c11]] *measurement*. Some walking-related components correlated with turning left or right: Pearson's R of 0.63 (SD 0.16, 12 components) and 0.59 (SD 0.20, 8 components).
+- [[Aimon 2019#^c12|c12]] *measurement*. Of two components correlated with turning toward one side, the V-shaped one led the other: the peak of the cross-correlation was at 68 ms for GCaMP6F (SEM 11 ms, 6 pairs), and about 80 ms with a Cha-Gal4 driver.
+
 ### [[DeAngelis 2019]]
 
 Females, wild type of a strain not named, at 34 °C. Free walking in groups on glass in a round arena, turns included. 150 frames a second; a leg is in stance while its tracked point moves slower than 20 mm/s over the ground, which is not contact with the ground.

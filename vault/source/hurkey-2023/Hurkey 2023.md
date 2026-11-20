@@ -1,4 +1,395 @@
-## Sources
+---
+kind: source
+key: hurkey-2023
+title: "Gap junctions desynchronize a neural circuit to stabilize insect flight"
+authors: Hürkey S, Niemeyer N, Schleimer J-H, Ryglewski S, Schreiber S, Duch C
+year: 2023
+journal: Nature (2023)
+doi: 10.1038/s41586-023-06099-0
+stage: partial
+text: paper/PMC10232364.md, data/supplementary/41586_2023_6099_MOESM1_ESM.md
+conditions: Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+read: 2026-11-20, for the model's footing; the whole main text, Methods and Extended Data legends, and Supplementary Tables 2 and 4, from the publisher's XML (the supplementary file from a PDF transcription that was compared with its pages on 2026-11-18). Muscle calcium, wingbeat and bifurcation-theory passages were read and left out as not on the matter.
+---
+Five motoneurons of the adult fly's flight muscle (the DLM) fire tonically in flight and are coupled by weak electrical synapses. Their spikes were recorded in tethered flight and in paired patch recordings; the electrical synapse was removed or strengthened by genetics; and a one-compartment conductance-based model with gap junctions was fitted to their channels. The finding is that weak electrical coupling gives out-of-phase ("splay") firing and strong coupling gives synchrony. The preparation is the efferent end of the nervous system, not the brain, but it gives measured values for a fly neuron's resting potential, coupling and tonic firing, and a published parameter set for a spiking model.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*, adult males; Canton-S as wild type, and split-GAL4 (GMR23H06-AD, GMR30A07-DBD) lines that express in the five motoneurons MN1-5 only. Reared at 25 °C, 60% humidity, 12 h light and 12 h dark. Flight recordings: 2 to 5 days old; patch recordings and dye fills: 2 to 3 days old.
+- Flight preparation: cold-anaesthetised, glued by head and thorax to a tungsten hook, 10 minutes of recovery, tethered; a tarsal contact with a bead kept the fly from flying until it was removed. Spikes of MN1-5 taken extracellularly from the muscle fibres (each fibre is innervated by one motoneuron, so each muscle spike is one motoneuron spike). Wingbeat by a laser light barrier. The first and last 3 s of each flight bout were discarded.
+- Patch preparation: legs and wings removed, ventral nerve cord exposed in saline (128 mM NaCl, 2 mM KCl, 1.8 mM CaCl2, 4 mM MgCl2, 5 mM HEPES, about 35.5 mM sucrose, pH 7.24, 300 mOsm/kg), whole-cell current clamp, somata of MN1-4, holding potential -70 mV. Temperature: not stated.
+- Numbers of animals are given with each claim where the source gives them; Fig. 1 has n = 8 animals for the splay states and n = 100 for firing against wingbeat frequency.
+- Optogenetic activation (channelrhodopsin XXL, constant blue light on the ventral thorax) and gene knock-down or over-expression are conditions of experiment, not the fly at rest: the claims say so.
+- Model: single-compartment Na and K conductance model after a published motoneuron model (ref. 39 of the article, see Leads), with parameters in Supplementary Tables 2 and 4. Simulated in Brian2 2.4.2. Everything the model was checked against is in vivo recordings of the same five motoneurons.
+- The tonic firing here is during flight, driven by the fly's own premotor input; it is not rest.
+
+## Claims
+
+- Each of the five flight motoneurons fires once in about every 20th to 40th wingbeat in tethered flight. ^c01
+    - kind:: measurement
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1a-c
+    - quote:: "each MN fires only every approximately 20th to 40th wingbeat"
+    - about:: [[spontaneous firing rate]], [[ongoing brain activity]]
+    - note:: Tethered flight, not rest. Wingbeat frequency is not given in this sentence.
+- The average firing rate of the flight motoneurons in tethered flight is about 3 to 12 Hz. ^c02
+    - kind:: measurement
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1c
+    - quote:: "working range observed during tethered flight (approximately 3–12 Hz; Fig. 1c)"
+    - about:: [[spontaneous firing rate]]
+    - note:: The Methods give the same range as "3—15 Hz during normal flight" (see the next claim). Flight bouts that were driven by the fly's own premotor input.
+- The Methods give the firing range of the motoneurons during normal flight as 3 to 15 Hz, and the range of their current-to-rate curves as 0 to 40 Hz. ^c03
+    - kind:: measurement
+    - where:: Methods, "Shab-induced bifurcations"; Fig. 1e
+    - quote:: "which operates between 0–40 Hz (3—15 Hz during normal flight; Fig. 1e)"
+    - about:: [[spontaneous firing rate]], [[spike threshold]]
+    - qualifies:: [[Hurkey 2023#^c02]]
+    - note:: Differs from the 3 to 12 Hz of the Results; the text does not explain it.
+- Within one animal and one power demand, all five motoneurons fire at the same rate. ^c04
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1b
+    - quote:: "within a given animal and power demand, all five MNs always fire at the same frequencies"
+    - about:: [[spontaneous firing rate]], [[ongoing brain activity]]
+- The interspike intervals of each flight motoneuron in flight vary little: a coefficient of variation of 0.22 ± 0.07 (mean ± s.d.). ^c05
+    - kind:: measurement
+    - where:: Results, "Asynchronous flight motor patterns"
+    - quote:: "coefficient of variation is 0.22 ± 0.07 (mean ± s.d.) for each MN"
+    - about:: [[spontaneous firing rate]]
+- In one animal, the firing rate of the motoneurons rises and falls in proportion to the wingbeat frequency as the fly's power demand changes. ^c06
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1c
+    - quote:: "in single animals, alterations in power demands go along with changes in MN1–5 firing frequency that are proportional to wingbeat frequency changes"
+    - about:: [[ongoing brain activity]], [[spontaneous firing rate]]
+- Across 100 animals the firing rate is also linearly related to wingbeat frequency, with a lower correlation than within one animal. ^c07
+    - kind:: measurement
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1c legend (r2 = 0.63 within animals, r2 = 0.31 across animals)
+    - quote:: "recordings in 100 animals, although interanimal variability yields a lower correlation between MN firing rate and wingbeat frequency"
+    - about:: [[ongoing brain activity]]
+- At the start of a flight bout the motoneurons fire faster and most irregularly; at the end of a bout their rate falls. ^c08
+    - kind:: observation
+    - where:: Methods, "Electromyography/extracellular recording of MNs"
+    - quote:: "At the beginning of flight bouts, the MN spikes occur at higher frequency and with the highest irregularity, whereas, at the end of a flight bout, the firing frequency decreases."
+    - about:: [[ongoing brain activity]], [[spontaneous firing rate]]
+- Flight motoneurons respond to a constant injected current with slow tonic firing. ^c09
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1d
+    - quote:: "MN1–5 respond to constant input with slow tonic firing (Fig. 1d)"
+    - about:: [[tonic inhibition]], [[spike-frequency adaptation]], [[spike threshold]]
+    - note:: Somatic current injection in the patch preparation. The text gives no sign of adaptation, and does not discuss it.
+- The firing rate of flight motoneurons rises nearly linearly with injected current over 3 to 30 Hz, a range that includes the rates seen in flight. ^c10
+    - kind:: measurement
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1e and legend (2-30 Hz, n = 15 animals)
+    - quote:: "a nearly linear input–output relationship as observed in *f*–*I* curves (3–30 Hz; Fig. 1e)"
+    - about:: [[spike threshold]], [[spontaneous firing rate]]
+    - note:: The legend says 2 to 30 Hz.
+- A flight motoneuron model whose spike onset is through a high-frequency (Hopf-type) route is ruled out for the real motoneurons because it would start firing at about 47 Hz, above the measured range of the motoneurons. ^c11
+    - kind:: interpretation
+    - where:: Methods, "Shab-induced bifurcations"
+    - quote:: "this is at around 47 Hz and therefore above the dynamic range of the in vivo measures *f*–*I* curves from the MNs"
+    - about:: [[spike threshold]]
+    - note:: Says the real cells can fire at low rates (class I-like excitability); the 47 Hz is a model value.
+- Resting membrane potential of the flight motoneurons in the dissected preparation is about -60 mV. ^c12
+    - kind:: measurement
+    - where:: Methods, "Double patch-clamp recordings of MN pairs"
+    - quote:: "Resting membrane potential was around −60 mV without current injection."
+    - about:: [[resting membrane potential]]
+    - note:: Whole-cell recording of the soma, with a K-gluconate pipette solution. The cells were held at -70 mV with under 100 pA before the current-clamp recordings. No spread or number of cells is given.
+- With an unpatterned excitatory cholinergic drive, the five motoneurons fire in a fixed out-of-phase ("splay") arrangement: their spikes are spread through the interspike interval at about equal distances. ^c13
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1g
+    - quote:: "their spikes are splayed-out in time with firing phases across neurons dispersed approximately equidistantly"
+    - about:: [[ongoing brain activity]]
+    - note:: In flight, driven by the fly's own input.
+- The pairs of flight motoneurons all show a gap in their phase histogram around phase zero, that is, they avoid firing together. ^c14
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"
+    - quote:: "The phase relationships of all MN1–5 pairs show a gap around phase zero, indicating out-of-phase firing."
+    - about:: [[ongoing brain activity]], [[electrical synapses]]
+- The order in which the motoneurons fire changes from time to time in flight, but returns to one or two preferred orders, and the same orders are preferred in different animals. ^c15
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"; Fig. 1f
+    - quote:: "the sequence of MN1–5 firing can change intermittently, but the CPG robustly slides back into one or two of the most preferred splay states"
+    - quote:: "the same splay states are preferred across animals (Fig. 1f)"
+    - about:: [[ongoing brain activity]], [[network stability]]
+- Simultaneous spikes of two motoneurons occur only when the firing order is switching, not within a stable order. ^c16
+    - kind:: observation
+    - where:: Results, "Asynchronous flight motor patterns"
+    - quote:: "synchronous spikes between MN pairs occasionally occur during switches between different splay states, but not within a stable splay state"
+    - about:: [[ongoing brain activity]]
+- Constant optogenetic activation of the cholinergic neurons upstream of the motoneurons raises the motoneurons' firing rates and leaves their phase relationships unchanged. ^c17
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Extended Data Fig. 3
+    - quote:: "unpatterned optogenetic activation of excitatory, cholinergic input to MN1–5 increases MN firing frequencies without changing their phase relationships"
+    - about:: [[acetylcholine]], [[ongoing brain activity]]
+    - note:: An experimenter's input (channelrhodopsin XXL, constant blue light on the ventral thorax, 11 animals), not part of the fly. Red-light CsChrimson was not used because of a depolarization block (see below).
+- The flight motoneurons receive excitatory cholinergic input to their dendrites, shown by an activity-dependent split-GFP (GRASP) signal and earlier physiology. ^c18
+    - kind:: anatomy
+    - where:: Results, "Network splay states produced by a minimal CPG"; Extended Data Fig. 4a,b
+    - quote:: "MNs receive excitatory cholinergic input to their dendrites"
+    - about:: [[acetylcholine]], [[sign of transmission]]
+- All five motoneurons share common synaptic input: paired recordings of two of them show highly similar patterns of postsynaptic potentials. ^c19
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Extended Data Fig. 4c,d (MN3 and MN4; 4 animals)
+    - quote:: "all MNs share common synaptic input"
+    - about:: [[synapse count]]
+- Trans-synaptic labelling and a presynaptic active-zone marker give no sign of output synapses from the five motoneurons in the ventral nerve cord. ^c20
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Extended Data Fig. 7
+    - quote:: "neither trans-synaptic mapping nor genetic markers for central output synapses from MN1–5 provide evidence for postsynaptic partners in the ventral nerve cord (VNC; Extended Data Fig. 7)"
+    - about:: [[electrical synapses]]
+    - note:: A negative result by two methods (Trans-Tango, 6 animals; Brp-short, 4 animals). It does not exclude them.
+- Knocking down GABA-A receptors or the glutamate-gated chloride channel in the motoneurons raises their firing rates and leaves the phase relationships similar. ^c21
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Extended Data Fig. 6e,f
+    - quote:: "Knockdown (KD) of receptors for inhibitory transmitter (GABA A receptors (GABA-ARs) and glutamate-gated chloride channel (GluCl)) increases MN firing frequencies, but the phase relationships remain similar"
+    - about:: [[tonic inhibition]], [[GABA]], [[glutamate receptors]], [[sign of transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: RNAi in the five motoneurons only, in flight (GluCl 10 animals, Rdl 8 animals by the legend; the Methods say 8 and 10). It shows that the motoneurons carry GluCl and Rdl receptors and that some inhibition through them holds their rate down; the source of the inhibition is not shown.
+- Chemical lateral inhibition among the motoneurons is not required for the splay pattern. ^c22
+    - kind:: interpretation
+    - where:: Results, "Network splay states produced by a minimal CPG"
+    - quote:: "Lateral inhibition through chemical synapses is therefore not required for pattern generation."
+    - about:: [[tonic inhibition]], [[electrical synapses]]
+- Constant red-light activation with CsChrimson in the motoneurons gave a few spikes followed by silence, which the authors think was a depolarization block. ^c23
+    - kind:: observation
+    - where:: Methods, "Optogenetics"
+    - quote:: "UAS-CsChrimson for red light activation caused few MN spikes followed by silence, probably caused by a depolarization block"
+    - about:: [[spike-frequency adaptation]], [[network stability]]
+    - note:: An experimenter's input; the claim is that these motoneurons fall silent under strong sustained drive. The cause is the authors' guess.
+- Knocking down the gap-junction protein ShakB in the five motoneurons reduces electrical coupling below the detection limit of paired patch recordings. ^c24
+    - kind:: measurement
+    - where:: Results, "Network splay states produced by a minimal CPG"; Fig. 2g (3 animals)
+    - quote:: "reduces electrical coupling below the detection threshold in paired patch-clamp recordings"
+    - about:: [[electrical synapses]]
+- Electrical synapses between the flight motoneurons are weak, work in both directions and do not rectify. ^c25
+    - kind:: observation
+    - where:: Results, "Electrical coupling within the CPG"; Fig. 2d
+    - quote:: "electrical synapses are weak, bidirectional and non-rectifying"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - note:: Tested with 20 ms depolarizing and hyperpolarizing current pulses into one cell while the other was recorded.
+- The charge passed through the electrical synapses is linear in the charge injected. ^c26
+    - kind:: observation
+    - where:: Results, "Electrical coupling within the CPG"; Fig. 2e,f
+    - quote:: "The relationship between presynaptic and postsynaptic charge is linear (Fig. 2e,f)."
+    - about:: [[electrical synapses]]
+- The coupling coefficient between flight motoneurons is 0.023 ± 0.003 for the pairs MN1-MN2 and MN3-MN4 and 0.01 ± 0.0027 for the other pairs among MN1-4, twice as strong in the first group. ^c27
+    - kind:: measurement
+    - where:: Results, "Electrical coupling within the CPG"; Fig. 2f
+    - quote:: "coupling is twice as strong for the MN1–MN2 and MN3–MN4 pairs (coupling coefficients (CC) = 0.023 ± 0.003) compared with all of the other possible combinations of MN1–4 pairs (CC = 0.01 ± 0.0027; Fig. 2f)"
+    - about:: [[electrical synapses]], [[synaptic strength per contact]]
+    - note:: Fig. 2f legend: 5 animals with strong coupling (MN1-MN2, MN3-MN4) and 10 animals with weak coupling; the legend gives the mean as ± s.e.m. (left) and ± s.d. (right). Paired recordings in the dissected nerve cord.
+- The coupling coefficient is measured as the postsynaptic peak voltage divided by the presynaptic peak voltage (Fig. 2f legend); the text defines it as the postsynaptic charge over the presynaptic charge. ^c28
+    - kind:: definition
+    - where:: Fig. 2 legend, f; Results, "Electrical coupling within the CPG"
+    - quote:: "The mean CC (postsynaptic peak voltage divided by presynaptic peak voltage; right)"
+    - quote:: "CCs (postsynaptic charge/presynaptic charge<sup>[29]</sup>)"
+    - about:: [[electrical synapses]]
+    - note:: Two definitions in one article; the model's is a third (a steady-state voltage ratio, see below).
+- The afterhyperpolarization of a motoneuron spike crosses the electrical synapse better (coupling coefficient 0.042 ± 0.04) than the brief spike overshoot (0.01 ± 0.004). ^c29
+    - kind:: measurement
+    - where:: Results, "Electrical coupling within the CPG"; Fig. 2h
+    - quote:: "the AHP of MN spikes is transmitted more effectively (CC, 0.042 ± 0.04) through ShakB-mediated electrical synapses than the brief spike overshoot (CC, 0.01 ± 0.004; Fig. 2h)"
+    - about:: [[electrical synapses]], [[graded transmission]]
+    - note:: Shows that an electrical synapse passes slow voltage changes more than a spike. The spread is as printed, and its kind is not stated.
+- In tonically firing coupled motoneurons the firing of one can be depressed during and shortly after the afterhyperpolarization of the other. ^c30
+    - kind:: observation
+    - where:: Results, "Electrical coupling within the CPG"; Fig. 2i
+    - quote:: "firing of one MN can depress firing of the other during and shortly after the AHP (Fig. 2i)"
+    - about:: [[electrical synapses]]
+    - note:: Paired recording with firing set to 3 to 8 Hz by somatic current.
+- Dye coupling between the flight motoneurons is seen only when the fragile-X protein (FMRP) is knocked down to increase dye uptake; it was not seen before. ^c31
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Fig. 2c
+    - quote:: "we have previously not observed diffusion of small dye tracer molecules through gap junctions between MN1–5"
+    - quote:: "dye coupling of MNs is reliably observed (Fig. 2c)"
+    - about:: [[electrical synapses]]
+    - note:: Evidence that the coupling is weak. It also says that a dye or a tracer can miss weak gap junctions, which bears on finding them in anatomy.
+- Removing ShakB electrical synapses from the motoneurons destroys the splay state without changing their firing rates. ^c32
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Fig. 2a,b
+    - quote:: "disrupts the splay state without affecting the firing frequencies"
+    - about:: [[electrical synapses]], [[ongoing brain activity]]
+    - note:: RNAi in MN1-5, tethered flight; the MN4-MN5 pair, 10 animals per genotype in the Fig. 2 legend (the text says 7 controls).
+- Strengthening the electrical coupling by over-expressing ShakB in the motoneurons makes them fire together. ^c33
+    - kind:: observation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Fig. 2a,b
+    - quote:: "increasing electrical coupling by overexpression of ShakB in MN1–5 causes firing synchronization"
+    - about:: [[electrical synapses]], [[network stability]]
+- In flight the MN4-MN5 synchronization index is 0.56 (median, 11 animals) in controls and 0.84 (7 animals) with ShakB over-expressed. ^c34
+    - kind:: measurement
+    - where:: Fig. 3 legend, d; Methods, "Comparing synchronization indices"
+    - quote:: "experimental (exp.; purple) synchronization indices are significantly lower in the controls (median = 0.56, 11 animals) compared with the ShakB-overexpression group (median = 0.84, 7 animals, P = 0.0008)"
+    - about:: [[electrical synapses]]
+- The authors conclude that weak electrical synapses desynchronize firing and stronger ones synchronize it. ^c35
+    - kind:: interpretation
+    - where:: Results, "Network splay states produced by a minimal CPG"; Discussion of Fig. 2
+    - quote:: "Thus, the in vivo data indicate that weak electrical synapses cause firing desynchronization, but stronger coupling synchronizes firing."
+    - quote:: "This contradicts the common notion that electrical synapses function to synchronize network activity"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+- The authors conclude that an electrical synapse can reverse the sign of an input and desynchronize an ensemble. ^c36
+    - kind:: interpretation
+    - where:: Results, last paragraph
+    - quote:: "Electrical synapses can therefore be used for operations such as sign-reversal and ensemble firing desynchronization"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - note:: The model of the project gives a connection its sign by the sender's transmitter; this claim is that a signless, non-rectifying coupling can act as an inhibition-like influence on the phase of firing, in cells of the right excitability class.
+- A single motoneuron spike gives the muscle fibre a fast depolarization that decays with a fast time constant of about 1.7 ms and a slow one of about 14 ms. ^c37
+    - kind:: measurement
+    - where:: Fig. 4 legend, b (3 animals)
+    - quote:: "DLM fibre voltage response to one MN spike is fast (top; decay τ<sub>fast</sub> ~ 1.7 ms, τ<sub>slow</sub> ~14 ms; 3 animals)"
+    - about:: [[synaptic time constant]]
+    - note:: A neuromuscular junction on a muscle fibre, not a synapse between neurons.
+- Shab channels carry about half of the delayed-rectifier current of the flight motoneurons. ^c38
+    - kind:: measurement
+    - where:: Extended Data Fig. 10 (title and legend; 6 control animals)
+    - quote:: "Shab constitutes 50% of the delayed rectifier current in MN1–5"
+    - about:: [[spike threshold]]
+    - note:: Voltage-clamp step currents with quinidine to isolate the Shab current; the other half is not named.
+- Over-expressing Shab nearly doubles the Shab current and leaves the other delayed-rectifier current unchanged. ^c39
+    - kind:: measurement
+    - where:: Results, "The mechanistic core of the splay state"; Extended Data Fig. 10
+    - quote:: "Targeted overexpression of Shab in MN1–5 causes a near doubling of Shab delayed rectifier current (Fig. 3f)"
+    - about:: [[spike threshold]]
+    - note:: A genetic manipulation, not the normal fly.
+- Each motoneuron is modelled as a single compartment with sodium and potassium currents and a leak, fitted to the channels measured in these cells. ^c40
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "Individual MNs are described by a single-compartment model with spike generating Na<sup>+</sup> and K<sup>+</sup> currents"
+    - quote:: "further refined on the basis of in situ current clamp and voltage clamp recordings from our laboratory"
+    - about:: [[whole-brain model]]
+    - note:: A model of five cells, not a brain. The neuron model is conductance-based, not a leaky integrate-and-fire neuron.
+- The membrane capacitance of a model motoneuron is 0.13 nF. ^c41
+    - kind:: model
+    - where:: Supplementary Table 2
+    - quote:: "| $C_m$          | 0.13 nF     |"
+    - about:: [[membrane capacitance]]
+    - note:: A model parameter after a published model, checked by the authors against their own recordings (see the validation claim below). Not a measurement.
+- The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV. ^c42
+    - kind:: model
+    - where:: Supplementary Table 2
+    - quote:: "| $g_L$          | 0.008624 µS |"
+    - quote:: "| $E_L$          | -60 mV      |"
+    - about:: [[input resistance]], [[membrane time constant]], [[resting membrane potential]]
+    - note:: Our arithmetic: 0.13 nF over 8.624 nS gives a passive membrane time constant of about 15 ms, and the input resistance 1/gL is about 116 MΩ. The text does not state either. The -60 mV matches the measured resting potential of the same cells.
+- The reversal potentials of the model are 55 mV for sodium and -72 mV for potassium. ^c43
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "the reversal potential *E*<sub>Na</sub> is 55 mV"
+    - quote:: "the reversal potential *E*<sub>K</sub> is −72 mV"
+    - about:: [[spike threshold]], [[resting membrane potential]]
+- The maximal sodium conductance of the model is 0.4312 µS and the maximal Shab potassium conductance is varied between 0.13768216 µS and 0.34496 µS. ^c44
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "The maximal sodium conductance *g*<sub>Na</sub> is 0.4312 µS"
+    - quote:: "the maximal potassium conductance *g*<sub>shab</sub> is varied between 0.13768216 µS and 0.34496 µS throughout the paper"
+    - about:: [[spike threshold]]
+- The half-activation voltages of the model's sodium channel are -33 mV (activation gate) and -39.14 mV (inactivation gate); that of the potassium channel is -42.14 mV. ^c45
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"; Supplementary Table 2
+    - quote:: "the half-activation voltage of the activation gate is −33 mV, the half-activation voltage of the inactivation gate is −39.14 mV"
+    - quote:: "the half-activation voltage is −42.14 mV"
+    - about:: [[spike threshold]]
+- The model neuron is driven by a constant input current, set near spike onset: 330 pA (Hopf type), 175 pA (SNIC) or 108.75 pA (homoclinic, near saddle-node loop), with the potassium conductance 0.34496, 0.2156 or 0.13768216 µS. ^c46
+    - kind:: model
+    - where:: Supplementary Table 4; Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "| $g_{shab}$       | 0.34496 µS | 0.2156 µS | 0.13768216 µS |"
+    - quote:: "| $I_{in}$         | 330 pA     | 175 pA    | 108.75 pA     |"
+    - quote:: "the input current was adjusted to move the system close to onset"
+    - about:: [[spike threshold]], [[spontaneous firing rate]]
+    - note:: The input current is chosen by the authors to put each model near its spike onset; the model has no spontaneous firing at rest.
+- The model's noise is a zero-mean white-noise current of strength 0.949 pA ms^1/2; the stochastic runs used the Heun method with a 3 µs step. ^c47
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "a zero-mean white-noise current was added to the current balance equation (using the brian2 xi variable) with a noise strength of $\sigma =0.949\;\mathrm{pA}\sqrt{\mathrm{ms}}$"
+    - quote:: "For stochastic simulations, the Heun method was used with a time step of 3 µs."
+    - about:: [[network stability]]
+- A gap junction in the model is a linear, non-rectifying conductance between two cells: current proportional to the voltage difference. ^c48
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"; equation (1)
+    - quote:: "bidirectional, non-rectifying gap junctions with linear charge transfer (Fig. 2e,f) are described by the following current"
+    - quote:: "g_{\mathrm{gap}}^{ij}\left(v_j-v_i\right)"
+    - about:: [[electrical synapses]]
+- The model's gap-junction conductance is 43.5 pS for every pair in the homogeneous case, 86.59 pS for MN1-MN2 and MN3-MN4 in the heterogeneous case, and 3 nS for strong coupling. ^c49
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "a coupling strength of $g_{\mathrm{gap}}^{ij}\;=\;43.5\;\mathrm{pS}$ for all *i* ≠ *j* was used"
+    - quote:: "$g_{\mathrm{gap}}^{12}=g_{\mathrm{gap}}^{21}=g_{\mathrm{gap}}^{34}=g_{\mathrm{gap}}^{43}=86.59\;\mathrm{pS}$"
+    - quote:: "The coupling strength in the case of strong coupling (Fig. 3d) was chosen to be 3 nS for all connections."
+    - about:: [[electrical synapses]], [[synaptic strength per contact]]
+    - note:: Our arithmetic from the model's CC formula: 43.5 pS gives a CC of about 0.005 (the legend's "weak CC (0.005)"), 86.59 pS about 0.01, and 3 nS about 0.258 (the legend's strong CC).
+- In the model the coupling coefficient of a pair at hyperpolarized voltage is g_gap / (g_gap + g_L); in the simulated measurement it is the voltage change of the coupled cell over that of the uncoupled one. ^c50
+    - kind:: model
+    - where:: Methods, "Calculating model coupling coefficients"
+    - quote:: "\mathrm{C}\mathrm{C}=\frac{g_{\mathrm{g}\mathrm{a}\mathrm{p}}}{g_{\mathrm{g}\mathrm{a}\mathrm{p}}+g_{\mathtt{L}}}"
+    - quote:: "\mathrm{CC}=\frac{v_1-v_3}{v_2-v_3}"
+    - about:: [[electrical synapses]], [[input resistance]]
+    - note:: Valid with all voltage-gated channels closed; a base current of -150 pA and steps of -5 to 5 pA were used.
+- In the model, weak coupling (coupling coefficient under 0.05) gives splayed firing, intermediate coupling (0.05 to 0.21) lowers the splay and gives several stable states, and coupling above 0.21 gives synchrony. ^c51
+    - kind:: model
+    - where:: Fig. 3 legend, c
+    - quote:: "Weak CCs (&lt;0.05) cause high splayness indices (Methods); intermediate CCs (0.05–0.21) decrease splayness and yield multiple stable network states; CCs of &gt;0.21 yield network synchrony (splayness = 0"
+    - about:: [[electrical synapses]], [[network stability]]
+    - note:: 200 simulations per coupling coefficient.
+- In the model, 60 s of simulation gave an MN4-MN5 synchronization index of 0.54 (median) at a coupling coefficient of 0.005 and 1.0 at 0.258. ^c52
+    - kind:: model
+    - where:: Fig. 3 legend, d
+    - quote:: "(green, 10 simulations per condition) with a weak CC (0.005) yields significantly lower MN4–MN5 synchronization indices (Methods; median = 0.54) compared with strong coupling (CC = 0.258; median = 1.0"
+    - about:: [[electrical synapses]], [[network stability]]
+    - supports:: [[Hurkey 2023#^c34]]
+    - note:: The model matches the animals' controls (0.56) and ShakB over-expression (0.84) in direction; the model's strong-coupling value is higher.
+- In the model, spike shape has no pronounced afterhyperpolarization, yet the model splays, so the afterhyperpolarization is not necessary for the splay state. ^c53
+    - kind:: model
+    - where:: Results, "Coupling strength and excitability class"
+    - quote:: "Note that the minimal conductance-based model does not contain a pronounced AHP (Fig. 3b (spike shape)), showing that the presynaptic AHP is not mandatory for network desynchronization."
+    - about:: [[electrical synapses]], [[spike threshold]]
+- Increasing the Shab conductance in the model moves spike onset from the homoclinic type through SNIC to Hopf, and the coupled model then synchronizes instead of splaying. ^c54
+    - kind:: model
+    - where:: Results, "The mechanistic core of the splay state"; Fig. 3e
+    - quote:: "increases in total Shab channel conductance, *g*<sub>shab</sub>, induce several transitions in excitability class<sup>[37]</sup>, from HOM (at low *g*<sub>shab</sub>), through the SNL point into a SNIC (medium *g*<sub>shab</sub>) and a Hopf bifurcation (high *g*<sub>shab</sub>"
+    - about:: [[spike threshold]], [[electrical synapses]], [[network stability]]
+    - note:: What a neuron's firing does to a weakly coupled partner depends on the cell's own excitability class, not only on the coupling. A leaky integrate-and-fire cell has no such class.
+- In the model with the same coupling for every pair, no preferred firing order appears; with the pair-to-pair coupling measured in situ the model gives the preferred orders seen in the animals. ^c55
+    - kind:: model
+    - where:: Results, "Sequence preference requires heterogenous coupling"; Fig. 3i,j
+    - quote:: "homogenous electrical coupling does not show sequence preference"
+    - quote:: "heterogenous electrical coupling between MN1–5 (Fig. 3i) as observed in situ (Fig. 2f) produces the same preferred splay states with similar sequence statistics (Fig. 3j (right)) as observed in vivo across animals (Fig. 1f)"
+    - about:: [[electrical synapses]], [[ongoing brain activity]]
+    - supports:: [[Hurkey 2023#^c15]]
+    - note:: 5 minute simulations with noise, 10 per condition.
+- In the model, gap junctions act as an effective extra leak and capacitance, so they change the firing rates of the coupled cells. ^c56
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "they act as effective leak and capacitance changes"
+    - about:: [[electrical synapses]], [[input resistance]], [[membrane capacitance]]
+- The model has no mechanism that keeps the firing rate steady, and at intermediate coupling it gives firing rates the authors call biologically implausible. ^c57
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "As frequency homeostasis is not part of this model, we accept biologically implausible firing frequencies in the intermediate range."
+    - about:: [[network stability]], [[spontaneous firing rate]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+    - note:: Frequency homeostasis would be done in the cell by other channels, energy use or ion concentrations, the authors say; none is modelled.
+- The model's parameters come from a published motoneuron model, corrected from its authors' code, and were then checked against current-clamp and voltage-clamp recordings made in the authors' laboratory. ^c58
+    - kind:: model
+    - where:: Methods, "Conductance-based MN model and gap junctional circuit model"
+    - quote:: "These updated parameters were validated using additional current-clamp and voltage-clamp recordings from our laboratory."
+    - about:: [[whole-brain model]], [[spike threshold]]
+    - note:: What the check compared and how well the model did is not shown in the text.
+- The motoneurons are driven into tonic spiking by cholinergic input, which is the reason given for treating them as phase oscillators. ^c59
+    - kind:: interpretation
+    - where:: Methods, "Phase-reduced circuit model with repulsive coupling"
+    - quote:: "This is warranted because the cholinergic inputs drive MN1–5 into a tonically spiking regime."
+    - about:: [[tonic inhibition]], [[acetylcholine]]
+
+## Leads
+
+- Coupling coefficients of "common" electrical synapses in other neuron types are given in the article as 0.02 to 0.2, from its reference 29 (the article's citation of "[29]" for coupling coefficient). To be read there.
+- The single-neuron model, whose parameters were corrected from the authors' code: reference 39 of the article, to be read there ("a three-dimensional conductance-based neuron model fitted to MN sodium and delayed rectifier ion channel kinetics").
+- Electrical coupling of cerebellar Golgi cells that desynchronizes them for sparse input, reference 34 of the article (a transient effect attributed to the afterhyperpolarization). To be read there.
+- Earlier work that suggested electrical coupling among these motoneurons (refs 22 to 24) and lateral inhibition by chemical synapses (ref. 15), and the control of wing power by the motoneuron rate (ref. 1, Gordon and Dickinson 2006). To be read there.
+- The ChR XXL channel's slow off time constant of 76 ± 12 s (ref. 48), as the article gives it.
+- The supplementary tables 1, 3 and 5 hold the gate formulas, strains and primers; the activation-curve formula of the gates (Supplementary Table 3) was not made into a claim.
+- The Extended Data and the figures themselves (phase histograms, f-I curves) were not looked at on the page; values were taken from the text and legends only.
+- The data and code at Zenodo (10.5281/zenodo.7737730 and 10.5281/zenodo.7740678, fetched into `data/`) hold the recordings and the model code; they were not read.
+
+## Unattended fetch
 
 Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

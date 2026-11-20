@@ -17,12 +17,86 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c01|c01]] *model*. The neurons of the model are single-compartment leaky integrate-and-fire units with alpha-shaped synaptic currents.
+- [[An 2026#^c04|c04]] *model*. The synaptic time constant is 5 ms.
+
+### [[Azevedo 2020]]
+
+Female D. melanogaster, 1 to 4 days after eclosion, raised at 25 °C; ventral nerve cord of the front-leg segment (T1) exposed in a fixed, dissected fly, in saline at room temperature (no number given); in vivo whole-cell patch clamp of three identified tibia flexor motor neurons (fast, intermediate, slow) in current clamp, with extracellular leg recordings and a force probe; intrinsic properties taken from periods when the fly was not moving.
+
+- [[Azevedo 2020#^c23|c23]] *observation*. The slope of the rising phase of the PSP grew with the rate of extension.
+
+### [[FPGAFly 2026]]
+
+A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
+
+- [[FPGAFly 2026#^c02|c02]] *model*. A non-refractory neuron is updated each step by u' = u + R(1307(I-u) + 2588g) and g' = g + R(-5191g), where R is a rounding and I is the input drive.
+- [[FPGAFly 2026#^c04|c04]] *model*. Every neuron has the same synaptic time constant, 5 ms.
+
+### [[Gouwens 2009]]
+
+Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
+
+- [[Gouwens 2009#^c31|c31]] *model*. The simulated EPSPs for the 25-site model used a reversal potential of −10 mV, a rise time constant of 0.2 ms, a decay time constant of 1.1 ms and a maximum conductance of 2.7×10<sup>−4</sup> S for each of the 25 branches.
+- [[Gouwens 2009#^c32|c32]] *model*. The one-site model used a rise time constant of 0.01 ms, a decay time constant of 0.6 ms and a maximum conductance of 0.1 nS.
+- [[Gouwens 2009#^c33|c33]] *model*. From the 25-site model, a single quantal conductance should give a miniature EPSC at the soma (held at −65 mV) of about 1.5 pA with a rise time of about 1 ms, which the authors say matches measured miniature EPSCs in TTX.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c17|c17]] *model*. In the single-compartment model the small capacitive currents and their short time constants, compared with the steady-state amplitudes and the synaptic currents, made a differential equation for the voltage unnecessary, so the voltage was computed as the conductance-weighted mean of the reversal potentials.
+
+### [[Higuchi 2022]]
+
+A model, not an experiment. Female adult Drosophila whole brain, 18,728 neurons from FlyCircuit v1.2 (light-microscopy morphologies), multi-compartment Hodgkin-Huxley neurons, synapses placed by Peter's rule from distances, run on the supercomputer Fugaku with the NEURON K+ simulator; "Resting State" driven by Gaussian white noise current into one compartment per cell.
+
+- [[Higuchi 2022#^c01|c01]] *model*. The neurons are multi-compartment Hodgkin-Huxley models and each chemical synapse is a double exponential decay synapse.
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c37|c37]] *measurement*. A single motoneuron spike gives the muscle fibre a fast depolarization that decays with a fast time constant of about 1.7 ms and a slow one of about 14 ms.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c07|c07]] *model*. A spike adds to the sending neuron's output current a templated postsynaptic current with an amplitude of 5 nA and a decay half-life of 5 ms.
+- [[Kakaria 2017#^c08|c08]] *model*. The rise of the postsynaptic current is given as lasting 2 ms in the equation, and the text calls it "2 s of rise time".
+
 ### [[Kazama 2009]]
 
 Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C on a 12 h light/12 h dark cycle. In vivo recordings from antennal lobe projection neurons (cell-attached for spikes, whole-cell for currents and voltages) and from olfactory receptor neurons (extracellular, from the sensillum); room temperature during recording not stated. A simple model of ORN-to-PN synaptic transmission driven by recorded ORN spike trains.
 
 - [[Kazama 2009#^c26|c26]] *model*. In the model of the ORN-to-PN synapse the size of each current is B(N,p) times q times A(t): release sites drawn from a binomial, times the quantal size, times a depression factor that falls to a fraction α of its value at each ORN spike and recovers with time constant τ.
 - [[Kazama 2009#^c28|c28]] *model*. The model's depression parameters are α = 0.72 (the fraction left after each spike) and τ = 2.4 s (the recovery time constant), from a least-squares fit to stimulation at the ORNs' mean spontaneous rate.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c07|c07]] *model*. Synaptic release is instantaneous: the model has no synaptic time course and no synaptic delay.
+
+### [[Li 2016]]
+
+Two Drosophila central-nervous-system ionotropic glutamate receptors (the kainate receptor DKaiR1D and the AMPA receptor DGluR1A) made in HEK293 cells and Xenopus oocytes; outside-out patches and two-electrode voltage clamp at -60 mV, temperature not stated; no fly neuron was recorded.
+
+- [[Li 2016#^c02|c02]] *measurement*. Glutamate applied for 1 ms to DKaiR1D in outside-out patches from HEK cells opened the channel with a 10-90% rise time of 217 ± 6 μs (n = 9) and the response deactivated with a rate constant of 2523 ± 218 s<sup>-1</sup> (n = 9).
+- [[Li 2016#^c15|c15]] *observation*. DGluR1A responses to glutamate activate very slowly with Drosophila stargazin and faster with Apis stargazin.
+
+### [[Liu 2022]]
+
+Adult Drosophila melanogaster, sex, age and temperature not stated here (recordings are those of Jeanne et al. 2018); ex vivo brain explant, whole-cell current clamp of lateral horn neurons during two-photon photostimulation of single olfactory projection neurons, matched to the hemibrain EM connectome v1.1; passive single- and multi-compartment models fitted to the peak uEPSP amplitudes.
+
+- [[Liu 2022#^c13|c13]] *measurement*. The VL2a to local5 uEPSP had a slower time to peak (11.9 ± 1.7 ms) than the VA6 to local5 uEPSP (7.1 ± 0.2 ms) and than VL2a onto a different LHN, V2 (7.9 ± 0.3 ms).
+- [[Liu 2022#^c28|c28]] *model*. The PN to LHN synaptic conductance is a sum of two exponentials, rise time constant 0.2 ms and decay time constant 1.1 ms, taken from a model of the ORN-PN synapse and not fitted.
+- [[Liu 2022#^c51|c51]] *observation*. Each uEPSP has an asymmetric waveform with a fast rise and a slow decay.
 
 ### [[Minnick 2026]]
 
@@ -39,3 +113,29 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c27|c27]] *measurement*. The GluClα S278T mutant gives glutamate-induced currents in oocytes that are less inactivating than wild type and not sensitive to picrotoxin.
 - [[Molina-Obando 2019#^c44|c44]] *interpretation*. GluClα rescues mainly the peak part of the ON response and Rdl mainly the plateau, which the authors relate to GluClα desensitising fast while GABA receptors stay open as long as transmitter is present.
 - [[Molina-Obando 2019#^c45|c45]] *interpretation*. Both GluClα and Rdl are ionotropic ligand-gated chloride channels, and the authors argue ionotropic inhibition suits fast processing in insects.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c14|c14]] *model*. In the linear estimator tests the interaction between neurons is taken to take a fixed 1 ms.
+
+### [[Schuecker 2017]]
+
+A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
+
+- [[Schuecker 2017#^c05|c05]] *model*. The postsynaptic current has a time constant of 0.5 ms.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c03|c03]] *model*. The conductance variable g decays exponentially with the time scale tau.
+- [[Shiu 2024#^c05|c05]] *model*. A change in g changes the potential that the neuron decays towards; once g has decayed back to 0 the membrane potential decays back to rest.
+- [[Shiu 2024#^c13|c13]] *model*. The synaptic decay time scale is set to 5 ms.
+
+### [[Tobin 2017]]
+
+Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
+
+- [[Tobin 2017#^c34|c34]] *model*. Model synaptic conductance: a sum of two exponentials with a rise time constant of 0.2 ms and a decay time constant of 1.1 ms, adapted from an earlier study.

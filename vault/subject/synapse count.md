@@ -17,6 +17,172 @@ Not yet written.
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c07|c07]] *model*. A presynaptic spike raises the synaptic variable of the receiving neuron by the connection's weight times 0.275 mV.
+- [[An 2026#^c09|c09]] *model*. A connection's weight is the number of synapses from one neuron to the other, multiplied by -1 if the sending neuron is predicted GABAergic or glutamatergic.
+- [[An 2026#^c26|c26]] *model*. Half of the model's connections are single synapses, and they hold 14% of the synapse count; removing them leaves the sugar output unchanged.
+- [[An 2026#^c27|c27]] *model*. Sugar output holds at 0.95 and 0.79 of the full model with edges of up to 5 and up to 10 synapses removed (14% and 6% of edges kept), then falls to 0.11, 0.09 and 0 at up to 20, 31 and 50.
+- [[An 2026#^c28|c28]] *anatomy*. The synapses from the intermediates of the JON-F pathway onto aBN1 are 222 excitatory and 671 inhibitory, and the 671 are spread over 78 connections.
+- [[An 2026#^c30|c30]] *anatomy*. Most first-hop connections of the four validated pathways are weak: 55% of those from sugar neurons to MN9, 68% from bitter neurons to MN9, 59% from JON-CE to aBN1 and 79% from JON-F to aBN1 have two synapses or fewer.
+- [[An 2026#^c33|c33]] *model*. The sugar-evoked output on connectome version 783 has a lower plateau than on 630 (0.71 and 0.70 at up to 5 and 10 synapses removed, against 0.95 and 0.79) and falls at the same budget.
+- [[An 2026#^c34|c34]] *interpretation*. Randomly placing the same strong edges, or giving the retained positions typical magnitudes (median 23), loses the sugar output; the author concludes that placement and strength are both needed.
+- [[An 2026#^c35|c35]] *interpretation*. The sugar circuit survives removal of most weak edges because 21 sensory neurons converge on it and it has 286 intermediates.
+
+### [[Babski 2024]]
+
+Female D. melanogaster, 2 to 3 days old, reared at 25 °C (recording temperature not stated); tdc2-Gal4 > GFP; in vivo whole-cell patch clamp (current clamp) of octopaminergic descending neurons, head-fixed, legs free (flailing) or on an air-floating ball; 16 VMmd, 19 VMlb and 6 VL neurons recorded, of which 7, 11 and 6 were confirmed descending.
+
+- [[Babski 2024#^c28|c28]] *anatomy*. Octopaminergic descending neurons of the VL and VMmd clusters make synapses inside the brain, onto mostly central interneurons, while VUMd neurons make few.
+- [[Babski 2024#^c29|c29]] *observation*. Neurons of the same type and similar shape can receive quite different inputs: the two VUMd2 neurons receive highly different inputs, and VL1 and VL2 differ strikingly, whereas the two VUMd1 neurons share similar inputs.
+- [[Babski 2024#^c30|c30]] *measurement*. The input partners of VL neurons are less than 2 % similar to those of the VMmd and VMlb neurons.
+- [[Babski 2024#^c31|c31]] *measurement*. Both VL1 neurons receive about half of their input from ascending neurons, more than the other octopaminergic descending neurons.
+
+### [[Beiran 2025]]
+
+A theory and simulation study of firing-rate recurrent networks (a "teacher" and a "student" with the same weights and different single-neuron gains and biases); no animal was measured. Three teachers built from connectomes: larval Drosophila premotor-motor circuit (178 premotor, 52 motor neurons), adult Drosophila central complex (hemibrain, 153 neurons), larval zebrafish hindbrain. Teacher activity is synthetic.
+
+- [[Beiran 2025#^c06|c06]] *model*. In the same teacher, the strength of each connection is proportional to its number of synapses.
+- [[Beiran 2025#^c09|c09]] *model*. In the larval fly premotor-motor teacher, weights come from existing synapses, signed by transmitter identity where it is known, and normalised by the percent of input received by the receiving neuron.
+- [[Beiran 2025#^c13|c13]] *model*. In the same teacher half of the weights are set to zero at random and are not trained (fraction p = 0.5), and the rest start as Gaussian draws.
+- [[Beiran 2025#^c25|c25]] *model*. The predictive result held when Gaussian noise was added to the weights and spurious connections were added, the error rising smoothly with the noise.
+- [[Beiran 2025#^c27|c27]] *interpretation*. A connectome gives the structure, the transmitter identities and a count-based or volume-based strength, but leaves unset the neuromodulatory environment, electrical synapses and the properties of single neurons and synapses.
+
+### [[Berg 2026]]
+
+Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), whole CNS fixed and imaged by eFIB-SEM at 8 nm; synapses and transmitters predicted by networks; compared with the female FAFB/FlyWire brain (v783) and the hemibrain. Anatomy only: no physiology, no model.
+
+- [[Berg 2026#^c01|c01]] *measurement*. The male CNS volume has 46 million presynapses connected to 312 million postsynapses, detected with a precision of 0.82 and a recall of 0.81.
+- [[Berg 2026#^c02|c02]] *measurement*. Synapse prediction was validated on 114 cubes of 300 x 300 x 300 voxels spanning 81 regions, holding 2,303 annotated T-bars and 16,870 annotated postsynaptic partners.
+- [[Berg 2026#^c03|c03]] *measurement*. Accuracy of synapse prediction varies between regions: it is generally above 0.8 recall for T-bars alone and 0.7 recall for synapses.
+- [[Berg 2026#^c04|c04]] *observation*. In the lamina, recall of presynapse detection was initially poor, because some lamina presynapses have a morphology that was not in the training set; a separate T-bar detector was added there.
+- [[Berg 2026#^c05|c05]] *definition*. Individual synapses were not proofread; only the neurons were.
+- [[Berg 2026#^c06|c06]] *anatomy*. Detection is of presynaptic T-bars and of postsynaptic partners; the text names no other kind of synapse.
+- [[Berg 2026#^c07|c07]] *measurement*. Of the synapses in the volume, 94% of presynapses and 42% of postsynapses belong to proofread neurons.
+- [[Berg 2026#^c08|c08]] *measurement*. Of all predicted synaptic connections, 40.1% have a proofread neuron on both the presynaptic and the postsynaptic side.
+- [[Berg 2026#^c09|c09]] *observation*. Connection completeness is approximately the product of presynaptic completeness and postsynaptic completeness.
+- [[Berg 2026#^c10|c10]] *anatomy*. The proofread connectome has 124.2M synaptic connections in a graph of 25.6M edges between 166,483 neurons.
+- [[Berg 2026#^c11|c11]] *anatomy*. Keeping only connections of at least 5 synapses leaves 6.24M edges between 165,536 neurons, of the 25.58M edges between 166,483 neurons.
+- [[Berg 2026#^c12|c12]] *anatomy*. There are 84.6 million orphan fragments in the dataset not joined to a neuron, most with very few synapses; 5,207 have 100 or more synaptic partners.
+- [[Berg 2026#^c13|c13]] *measurement*. To compare with the female FlyWire brain, male edge weights (synapse counts) were multiplied by 0.79, the slope of a principal-component fit to male against female weights of edges between isomorphic types; there are generally more synapses in the male CNS.
+- [[Berg 2026#^c14|c14]] *observation*. Synapse counts for the same connections differ systematically between datasets, and the male counts were scaled down to match the female before they were compared.
+- [[Berg 2026#^c15|c15]] *interpretation*. The systematic difference in synapse counts between datasets is attributed mostly to technical reasons.
+- [[Berg 2026#^c16|c16]] *measurement*. One connection, vpoEN to aSP10C_a, has 420 synapses in the male and 237 in the female, yet the difference is not significant (p = 0.55) once the variation between hemispheres is allowed for.
+- [[Berg 2026#^c17|c17]] *interpretation*. Connectivity varies between individuals of the same sex, from both biological variability and technical noise in imaging, segmentation, proofreading and annotation.
+- [[Berg 2026#^c18|c18]] *measurement*. Around 60% of single-synapse connections in one hemisphere are absent from another hemisphere, whether of the same brain or of another.
+- [[Berg 2026#^c19|c19]] *measurement*. For an isomorphic edge in the male to have a 90% probability of being present in the female, it needs more than 10 synapses; in the other direction, more than 7.
+- [[Berg 2026#^c20|c20]] *definition*. Edges weaker than 11 synapses in the male CNS (8 in FAFB/FlyWire) are treated as noise; this removes 80% of cross-matched connections but keeps about 90% of synapses.
+- [[Berg 2026#^c21|c21]] *observation*. Of edges between two isomorphic cell types, 0.4% (12.9k) were flagged as significantly different between the sexes; most such differences were explained by segmentation issues or inconsistent cell type definitions across datasets.
+- [[Berg 2026#^c22|c22]] *interpretation*. Edge-level statistics of connectivity are noisy and affected by artefacts of each dataset, so expert review of the neurons is needed for robust conclusions.
+- [[Berg 2026#^c23|c23]] *definition*. Input normalization of a connection is the synapses from A to B divided by the total synapses received by B; output normalization divides by the total synapses given by A.
+- [[Berg 2026#^c24|c24]] *model*. A probabilistic graph traversal from the sensory neurons treats a neuron as certain to be reached when its upstream neuron makes up 30% or more of its inputs, with a linear rise in probability below that.
+- [[Berg 2026#^c39|c39]] *observation*. The cell type LHPV6q1 shows no wiring difference between male and female connectomes, although it is documented to differ between the sexes in electrophysiological properties including spontaneous firing rate.
+
+### [[Braun 2024]]
+
+Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
+
+- [[Braun 2024#^c08|c08]] *observation*. The imaged descending neurons responded in a spatially distinct way to the three command-like neurons and with different strength: DNp09 strongest, aDN2 slightly weaker, MDN weakest.
+- [[Braun 2024#^c09|c09]] *anatomy*. In the female brain connectome, the command-like neurons DNp09, aDN2 and MDN have 32, 23 and 14 downstream descending neurons.
+- [[Braun 2024#^c14|c14]] *model*. Between a pair of neurons the synapses of both directions are added, as positive numbers for excitatory and negative for inhibitory, and the number of synapses between two clusters is divided by the number of neurons in the receiving cluster.
+- [[Braun 2024#^c15|c15]] *model*. Two neurons are counted as connected only if they share at least five synapses, the Codex default.
+- [[Braun 2024#^c21|c21]] *observation*. Cluster 3 neurons of the right and the left hemisphere fall mostly into different clusters (3 and 9), because the two sides' connectivity differs, in bilateral symmetry and in the inputs from the posterior slope and lateral accessory lobe.
+
+### [[Brezovec 2024]]
+
+Female D. melanogaster, 3-4 days after eclosion, pan-neuronal GCaMP6f, head-fixed on an air-suspended ball in darkness, posterior head cuticle removed, saline at 30 °C, whole-brain two-photon volumes at 1.8 Hz for 30 min, 9 flies; calcium signal, not voltage.
+
+- [[Brezovec 2024#^c23|c23]] *definition*. Connectivity between two regions of the connectome was defined as the number of pre-synapses of a neuron in one times its post-synapses in the other, summed over neurons and divided by the two regions' volumes.
+- [[Brezovec 2024#^c24|c24]] *measurement*. Pairs of clusters 5 μm apart had an average normalised connection strength of 0.71 and pairs 100 μm apart 0.01.
+
+### [[Dallmann 2026]]
+
+Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
+
+- [[Dallmann 2026#^c09|c09]] *anatomy*. Of the output synapses of the two RRNs, 15% are directly onto descending neurons and 85% onto intermediate neurons, of whose output 31% is onto descending neurons.
+- [[Dallmann 2026#^c10|c10]] *anatomy*. In the public FlyWire release v783 one of the two RRNs lacked its contralateral branch and a fraction of its input synapses.
+- [[Dallmann 2026#^c11|c11]] *model*. Connections of fewer than five synapses were left out of the connectome analyses, in FlyWire and in MANC.
+- [[Dallmann 2026#^c12|c12]] *model*. The net excitation of a descending neuron from RRN was computed by normalising all synapse weights to input fractions, so that the inputs to each cell sum to 1, then multiplying the matrix by itself and adding it to the original matrix, giving a 2-hop effective connectivity.
+
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c29|c29]] *observation*. GABAergic neurons have more input neurons and more downstream targets than cholinergic ones, are smaller by cable length, more local and less polarized.
+- [[Eckstein 2024#^c30|c30]] *observation*. GABAergic connections show a greater synaptic count than cholinergic ones, and sit slightly closer to the target neuron's primary branch point.
+- [[Eckstein 2024#^c32|c32]] *observation*. Cholinergic neurons often have large inhibitory inputs onto their axons (median excitation-inhibition balance of -0.16), while GABAergic neurons receive more excitatory than inhibitory drive onto their dendrites compared with cholinergic neurons.
+- [[Eckstein 2024#^c34|c34]] *measurement*. Most presynapses are on the axon (median 76% in FlyWire, 70% in HemiBrain), but neurons place a large proportion of their output sites on their dendrites (median 23% and 30%).
+- [[Eckstein 2024#^c35|c35]] *measurement*. Of the synaptic budget, axo-dendritic connections take 55% in FlyWire and 48% in HemiBrain, axo-axonic 22% and 20%, and dendro-dendritic 19% and 21%; putative inhibitory connections are two-thirds of the axo-axonic sub-budget.
+- [[Eckstein 2024#^c39|c39]] *measurement*. Of automatically detected presynapses in FAFB-FlyWire, 32% were erroneous on human review of 4,306 sampled; the chosen cleft-score threshold removes about 13% of valid and about 60% of erroneous detections.
+- [[Eckstein 2024#^c40|c40]] *measurement*. After filtering, the raw number of presynapses per neuron differs between datasets: median 202 in FAFB-FlyWire and median 386 in HemiBrain.
+
+### [[FPGAFly 2026]]
+
+A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
+
+- [[FPGAFly 2026#^c10|c10]] *model*. The connections are stored as 25.6M neuron-pair connections, each with a signed 18-bit weight.
+- [[FPGAFly 2026#^c14|c14]] *anatomy*. The largest fan-out of a neuron in the network is 11.2 thousand connections, and fan-out is heavy-tailed.
+
+### [[Gouwens 2009]]
+
+Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
+
+- [[Gouwens 2009#^c29|c29]] *model*. In the model, a unitary synaptic potential from a conductance at one dendritic branch decays to 10% of its size at the soma, and even a dendritic potential at the reversal potential gives a somatic potential only half the recorded unitary one.
+- [[Gouwens 2009#^c30|c30]] *model*. A unitary connection from one olfactory receptor neuron to a projection neuron is best matched in the model by 25 equal conductances spread over 25 terminal dendritic branches, and the authors conclude a single axon spreads its release sites over many branches.
+- [[Gouwens 2009#^c34|c34]] *interpretation*. With 25 dendritic events of about 15 mV each making a unitary EPSP, the model gives about 6 mV at the spike initiation zone; with rest at about −60 mV and a threshold at the zone near −40 mV (assumed), three nearly synchronous receptor neuron spikes would drive a projection neuron spike if unitary EPSPs summed linearly.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c25|c25]] *interpretation*. The differences between the model and the recordings could be due to selective synaptic delays or to the 15% of dendritic inputs from wide-field TmY15 and CT1 neurons that the model left out.
+
+### [[Higuchi 2022]]
+
+A model, not an experiment. Female adult Drosophila whole brain, 18,728 neurons from FlyCircuit v1.2 (light-microscopy morphologies), multi-compartment Hodgkin-Huxley neurons, synapses placed by Peter's rule from distances, run on the supercomputer Fugaku with the NEURON K+ simulator; "Resting State" driven by Gaussian white noise current into one compartment per cell.
+
+- [[Higuchi 2022#^c02|c02]] *model*. The model has 18,728 neurons and 344,861 synapses, an average of 36.8 synapses per neuron, with a fat-tailed distribution of synapses over neurons.
+- [[Higuchi 2022#^c03|c03]] *model*. The number of output synapses of each neuron was set to about 10 to 100: each neuron's number of synapses was normalized into that range.
+- [[Higuchi 2022#^c04|c04]] *model*. The existence and number of synapses between two neurons come from Peter's rule: more synapses where the output (axon) and input (dendrite) regions of two neurons are closer.
+- [[Higuchi 2022#^c05|c05]] *model*. A synapse was allowed between compartments only up to a distance of 3.2 µm, chosen because the registration error of the standard brain is 1.1 µm on average (standard deviation 0.2 µm).
+
+### [[Ho 2022]]
+
+Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
+
+- [[Ho 2022#^c15|c15]] *measurement*. In paired recordings R5 spikes gave a response in the EPG neuron in a minority of control pairs (4 of 30) and in more after sleep deprivation (8 of 25).
+- [[Ho 2022#^c21|c21]] *observation*. After sleep deprivation R5 neurons show more bouton-like puncta in single-cell dye fills, and a thicker ring; 12 h of recovery sleep reverses both.
+- [[Ho 2022#^c22|c22]] *measurement*. The GRASP signal between R5 and EPG neurons, relative to a tdTomato label, is larger after sleep deprivation.
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c19|c19]] *observation*. All five motoneurons share common synaptic input: paired recordings of two of them show highly similar patterns of postsynaptic potentials.
+
+### [[Kakaria 2017]]
+
+A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
+
+- [[Kakaria 2017#^c11|c11]] *model*. All synapses between two classes of neurons are assumed to have the same strength, and the strengths and signs of these class-to-class connections are the free parameters of the model.
+- [[Kakaria 2017#^c12|c12]] *model*. A model connection exists wherever an axonal arbor and a dendritic arbor overlap in one neuropil compartment, though the authors note that this is not necessarily a connection.
+- [[Kakaria 2017#^c35|c35]] *interpretation*. The authors name three assumptions of the model that may not hold: the direction of information flow, that overlap means connection, and that a contact is a functional synapse.
+
+### [[Karuppudurai 2014]]
+
+Adult Drosophila melanogaster, sex, age and temperature of the tests not stated (stocks kept at 23 to 25 °C). Cell-type identity and transmitter by GRASP, immunostaining and single-cell RT-PCR of isolated cells; function by tetanus toxin, shibire-ts and RNAi in a T-maze phototaxis assay. No electrophysiology.
+
+- [[Karuppudurai 2014#^c01|c01]] *observation*. Single Dm8 neurons form clustered synaptic puncta with Tm5c in the centre of the Dm8 dendritic field, and only sparse puncta in the periphery.
+- [[Karuppudurai 2014#^c02|c02]] *measurement*. The Dm8 dendritic field spans about 16 medulla columns, while the region with clustered synaptic puncta covers about one column.
+- [[Karuppudurai 2014#^c03|c03]] *observation*. Most GRASP puncta between a single Dm8 and Tm5c neurons coincide with the active-zone marker of Dm8, and some active-zone puncta have no GRASP signal.
+- [[Karuppudurai 2014#^c04|c04]] *interpretation*. Each Dm8 neuron has multiple synaptic contacts to one Tm5c neuron, or at most a few, in the centre of its dendritic field, and sparse contacts in the periphery.
+- [[Karuppudurai 2014#^c05|c05]] *interpretation*. A Dm8 neuron receives input from about 16 R7 photoreceptors, and a single Tm5c is present in most medulla columns and receives retinotopic input from R8.
+- [[Karuppudurai 2014#^c06|c06]] *interpretation*. Pooling 16 R7 inputs into one Tm5c could raise UV sensitivity up to 16-fold at some cost in spatial resolution.
+- [[Karuppudurai 2014#^c18|c18]] *observation*. A GRASP signal is found at R8 terminals on Tm5c, and none at R7 terminals.
+- [[Karuppudurai 2014#^c21|c21]] *interpretation*. Dm8 receives inhibitory histamine input from about 16 R7 photoreceptors and gives excitatory glutamate input to one Tm5c neuron, or at most a few.
+
 ### [[Kazama 2009]]
 
 Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C on a 12 h light/12 h dark cycle. In vivo recordings from antennal lobe projection neurons (cell-attached for spikes, whole-cell for currents and voltages) and from olfactory receptor neurons (extracellular, from the sensillum); room temperature during recording not stated. A simple model of ORN-to-PN synaptic transmission driven by recorded ORN spike trains.
@@ -26,6 +192,68 @@ Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C 
 - [[Kazama 2009#^c20|c20]] *measurement*. Between 96 and 99.6 per cent of the spontaneous synaptic currents of a projection neuron have a time-locked partner in another projection neuron of the same glomerulus: 99.6 per cent (s.e.m. 0.1) in DM4 (3 pairs, all on opposite sides) and 96.1 per cent in DM6 (2 pairs).
 - [[Kazama 2009#^c21|c21]] *interpretation*. Each ORN axon is concluded to contact every projection neuron in its glomerulus.
 - [[Kazama 2009#^c29|c29]] *model*. In the model the number of release sites differs from ORN axon to ORN axon (Gaussian, mean 51, standard deviation 11), and 22 ORN fibres were given to each projection neuron, the result not depending on that number.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c08|c08]] *model*. A connection's weight is proportional to its number of synapses, times a scale factor that stands for the strength of one synapse.
+- [[Lappalainen 2024#^c09|c09]] *model*. The scale factor and the sign are the same for every pair of neurons with the same presynaptic and postsynaptic cell types, so the strength of one synapse varies between cell-type pairs but not within one.
+- [[Lappalainen 2024#^c10|c10]] *model*. Five synapses from an Mi1 neuron to a T4 neuron are assumed to be exactly half as strong as ten synapses between another pair of the same two types.
+- [[Lappalainen 2024#^c16|c16]] *model*. Synapse counts and signs were held fixed during training; the scale factor was trained and kept non-negative.
+- [[Lappalainen 2024#^c23|c23]] *model*. The synapse count between two neurons is taken to be the same for all pairs with the same presynaptic and postsynaptic type and the same offset on the lattice, because the circuit is tiled periodically.
+- [[Lappalainen 2024#^c24|c24]] *anatomy*. Half of the type-to-type connections in the derived connectome have fewer than 1.6 synapses and half have 1.6 up to hundreds.
+- [[Lappalainen 2024#^c34|c34]] *model*. Accurate preferred contrast needs the connection signs to be known; with the signs given it does not need the synapse counts or strengths to be known.
+- [[Lappalainen 2024#^c35|c35]] *model*. Direction selectivity (not the preferred direction) was predicted from cell connectivity alone, without synapse counts.
+- [[Lappalainen 2024#^c39|c39]] *model*. In synthetic networks, when only which neurons connect is known, the median correlation with the true network falls from 0.85 at 10% connectivity to 0.38 at 80%; when a noisy estimate of connection strength is also known, it is above 0.9 at all connectivities.
+- [[Lappalainen 2024#^c40|c40]] *interpretation*. Synapse counts give relative strengths between pairs of neurons of the same cell-type pair but not absolute strengths, so the fly model falls between the two synthetic cases.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c05|c05]] *model*. Every connection has its own learned strength: about 1.5 x 10^7 magnitudes, one for each synapse pair, are free parameters beside each neuron's time constant. Strength is not the number of contacts times one weight.
+- [[Li 2026#^c17|c17]] *interpretation*. Individual synapse magnitudes are not separately identified by the fit; only relative weights are interpretable, and all fits come from one fly.
+
+### [[Lin 2024]]
+
+Not an experiment on a fly and not a dynamical model. Graph analysis of the FlyWire v630 snapshot of one 7-day-old adult female brain (w1118 x Canton-S G1 cross), 127,978 neurons, with a threshold of 5 synapses per connection and per-neuron transmitter predictions from a neural network.
+
+- [[Lin 2024#^c01|c01]] *model*. The strength of a connection is taken to be the number of synapses from one neuron to the other; the authors call it a proxy.
+- [[Lin 2024#^c02|c02]] *model*. Connections of fewer than five synapses were dropped for most analyses, which left 2.6 million connections out of 14.7 million with no threshold.
+- [[Lin 2024#^c03|c03]] *interpretation*. Synapses were detected by an algorithm with a "non-negligible error rate", and not every synapse is attached to a neuron; the rate of attachment differs between brain regions.
+- [[Lin 2024#^c04|c04]] *interpretation*. Some low-synapse connections may be spurious, but some probably persist across individuals; the authors say the fly brain is likely more strongly interconnected than their thresholded graph shows.
+- [[Lin 2024#^c05|c05]] *measurement*. A connection in the thresholded graph has on average 12.6 synapses, and connection strengths run from 5 to 2358 synapses.
+- [[Lin 2024#^c06|c06]] *observation*. Varying the synapse threshold did not substantially change the authors' network statistics (reciprocity, connection probability, clustering coefficient, connected components, sparsity).
+- [[Lin 2024#^c07|c07]] *anatomy*. The snapshot used had 127,978 neurons and 2,613,129 thresholded connections; the later snapshot, with optic lobes completed, had 139,255 neurons and 2,701,601 thresholded connections.
+- [[Lin 2024#^c20|c20]] *observation*. The strengths (synapse counts) of the two connections in an acetylcholine-GABA or acetylcholine-glutamate reciprocal pair are only weakly correlated; those of acetylcholine-acetylcholine pairs are uncorrelated.
+- [[Lin 2024#^c21|c21]] *observation*. Reciprocal connections have more synapses on average than unidirectional ones, in the whole brain and in most neuropils; the protocerebral bridge, mushroom body calyces and bulbs are exceptions.
+- [[Lin 2024#^c29|c29]] *model*. The information-flow model used to rank neurons by distance from sensory inputs ignores the sign of connections and takes the chance of a neuron joining the traversed set as rising linearly with the fraction of its synapses coming from neurons already in it.
+
+### [[Liu 2022]]
+
+Adult Drosophila melanogaster, sex, age and temperature not stated here (recordings are those of Jeanne et al. 2018); ex vivo brain explant, whole-cell current clamp of lateral horn neurons during two-photon photostimulation of single olfactory projection neurons, matched to the hemibrain EM connectome v1.1; passive single- and multi-compartment models fitted to the peak uEPSP amplitudes.
+
+- [[Liu 2022#^c02|c02]] *measurement*. Of 135 PN-LHN type pairs with reliable physiology, 29 had uEPSPs reliably detected over multiple recordings and 106 showed no synaptic response and were counted as 0 mV.
+- [[Liu 2022#^c04|c04]] *measurement*. Variability between the mean uEPSP amplitudes of different connection types was greater than between repeated recordings (different flies) of the same type (ANOVA, F = 8.8, p = 3.3 × 10^-13).
+- [[Liu 2022#^c05|c05]] *interpretation*. Occasional differences between recordings of the same connection type in different flies may reflect fly-to-fly variability in synapse counts, long-term plasticity or neuromodulatory state.
+- [[Liu 2022#^c06|c06]] *anatomy*. The number of synapses per connection in the hemibrain spans more than two orders of magnitude, and the surface areas of LHNs about one order of magnitude.
+- [[Liu 2022#^c07|c07]] *anatomy*. The hemibrain annotates 100 PNs and 1,496 LHNs with 17,506 connections between them; most of the 149,600 PN-LHN pairs are not connected.
+- [[Liu 2022#^c08|c08]] *observation*. Connections of the same PN-LHN type have similar synapse counts, and LHNs of the same type have similar surface areas, although there is some diversity.
+- [[Liu 2022#^c09|c09]] *measurement*. Synapse density (synapse count divided by the surface area of the receiving LHN) predicts the average uEPSP amplitude of a connection across 135 PN-LHN pairs, r² = 0.77, p = 1.0 × 10^-43.
+- [[Liu 2022#^c10|c10]] *measurement*. Excluding the axo-axonic VL2a to local5 connection, so that only dendritic connections are fitted, the correlation between synapse density and uEPSP amplitude rises to r² = 0.84.
+- [[Liu 2022#^c11|c11]] *measurement*. The correlation between synapse density and uEPSP amplitude persists with fewer points: without the 5 strongest connections r² = 0.55, without the pairs of zero density and zero amplitude r² = 0.72, and without both sets r² = 0.42.
+- [[Liu 2022#^c12|c12]] *observation*. One connection, VL2a PN onto local5 LHNs, had a smaller uEPSP than its high synapse density predicts, while VA6 PN onto the same local5 LHNs, with similar density, had a large one.
+- [[Liu 2022#^c15|c15]] *measurement*. Points with uEPSP of 0 mV and synapse density 0 were 73 of 135 pairs (54%); points with a uEPSP and no synapses were 4 of 135 (2.9%).
+- [[Liu 2022#^c16|c16]] *interpretation*. The authors take the points on the axes to be due to measurement limits and not to silent synapses or indirect connections.
+- [[Liu 2022#^c18|c18]] *interpretation*. Synapse density and location both matter for the somatic uEPSP amplitude, but the role of location is not a simple linear function of distance.
+- [[Liu 2022#^c32|c32]] *model*. A uEPSP in the model is made by opening the conductance at every synapse of the presynaptic PN at once, and single-synapse potentials (mEPSPs) by opening one.
+- [[Liu 2022#^c35|c35]] *definition*. A hemibrain synapse annotation is one contact site; a connection is all the synapses between two neurons; connections consist of multiple contacts of fairly similar physical size.
+- [[Liu 2022#^c36|c36]] *definition*. Synapse density is the ratio of synapse count to the surface area of the receiving neuron, with the area taken from the cylindrical approximation of each segment.
+- [[Liu 2022#^c37|c37]] *model*. In the model LHN, with a spike threshold 15 mV above rest at the spike initiation zone (−40 mV), a strong dendritic input (0.03 synapses/μm²) driven at 100 Hz reaches threshold and a weaker one (0.0075 synapses/μm²) does not; only the strongest connections evoke spikes alone and weaker ones need coincident inputs.
+- [[Liu 2022#^c40|c40]] *model*. The sequence of inputs matters to the model LHN: a spike on the axon followed by one on the dendrite gives a larger peak depolarization at the spike initiation zone than the opposite order.
+- [[Liu 2022#^c45|c45]] *observation*. PN to Kenyon cell uEPSPs, from published recordings, were highly consistent with the PN-LHN relation between synapse density and amplitude, though modestly lower than predicted.
+- [[Liu 2022#^c46|c46]] *interpretation*. The relationship between synapse density and uEPSP amplitude is broadly similar across cell classes (PN-LHN, ORN-PN, PN-KC), but short-term plasticity matters to it.
 
 ### [[Minnick 2026]]
 
@@ -49,3 +277,161 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 
 - [[Molina-Obando 2019#^c14|c14]] *interpretation*. T4/T5 still show ON responses at 2.5 µM picrotoxin when the responses of their main inputs Mi1 and Tm3 are gone, which the authors take to mean other neurons and a lack of local inhibition contribute to T4 responses.
 - [[Molina-Obando 2019#^c42|c42]] *interpretation*. ON selectivity is a multisynaptic computation that is robust to perturbations at individual synapses.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c07|c07]] *model*. The weight of a connection is the sign of the sending neuron's transmitter, times a trained non-negative strength, times the natural logarithm of the average synapse count between the two cell types.
+- [[Ozdil 2026#^c08|c08]] *model*. The strength starts at 0.1 divided by the log synapse count, so that each connection's weight starts at 0.1 times its sign, whatever its count.
+- [[Ozdil 2026#^c16|c16]] *model*. Networks with the connection counts symmetrised to the larger of each left-right pair, or shuffled in their targets, had the smallest test errors; the network with the smaller count of each pair did worst; the unsymmetrised connectome was in between.
+- [[Ozdil 2026#^c17|c17]] *anatomy*. The left and right brain hemispheres differ in synapse counts for neurons that are paired, which the authors attribute to biological variability and to imperfections of the dataset.
+- [[Ozdil 2026#^c18|c18]] *anatomy*. The antennal grooming network has 827 neurons and 2195 connected pairs, a sparsity of 0.3%.
+- [[Ozdil 2026#^c19|c19]] *anatomy*. By the predicted transmitter, about 77% of the neurons of the network are excitatory but they give about 55% of its synapses, so inhibitory neurons give more synapses each.
+
+### [[Pool 2014]]
+
+Adult female D. melanogaster, 3 to 5 days old for recording, live fly with the brain exposed at the suboesophageal zone; loose-patch (cell-attached) extracellular recording of DSOG1 neurons identified by GFP, temperature of the recording not stated. Behaviour by silencing (Kir2.1, TNT, shibire-ts) and activating (dTRPA1) the neurons.
+
+- [[Pool 2014#^c15|c15]] *anatomy*. DSOG1 does not contact the feeding motor neurons E49 or MN11 directly, so its inhibition works through circuits upstream of them.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c01|c01]] *model*. The connectome matrix has, for each pair of neurons, the number of synapses from the sending to the receiving neuron times a sign, and any connection of fewer than five synapses is set to zero.
+- [[Pospisil 2024#^c07|c07]] *model*. The prior on each weight is a Gaussian with mean proportional to the signed synapse count and variance equal to the absolute value of the mean plus a small constant, so that weights of neurons with no known synapse are held near zero and the weights of connected neurons are only weakly held to the scaled count.
+- [[Pospisil 2024#^c08|c08]] *interpretation*. The linear estimate of a connection's effect "may have a weak relationship with the connectome" and "will probably depend on the state of the nervous system".
+- [[Pospisil 2024#^c09|c09]] *model*. In the whole-brain dynamics analysis the weight matrix is the scaled, signed synaptic count matrix, and activity follows a linear recurrent rule, each step the matrix times the last.
+- [[Pospisil 2024#^c19|c19]] *model*. In the toy conductance model, when the average voltages of neurons are similar the linear effect between neurons is close to proportional to the conductance (r² = 0.87); when the average voltages differ widely the two are not proportional.
+- [[Pospisil 2024#^c20|c20]] *interpretation*. The best linear account of the nonlinear dynamics is proportional to the connectome only in a narrow set of situations; differences in voltage, reversal potential, conductance and membrane time constant between neurons can all break the proportionality.
+- [[Pospisil 2024#^c23|c23]] *model*. Replacing the counts with a saturating function (tanh) of them, scaled by the largest count, degraded the dominant circuits of the matrix gradually, and early circuits were quite robust to noise added to the counts and later ones less so.
+- [[Pospisil 2024#^c32|c32]] *model*. With every connection set to its sign alone (+1, 0 or -1) the dimensionality of the matrix's dynamics was similar to that with the counts.
+
+### [[Rozenfeld 2019]]
+
+Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imaging (GCaMP6f) of the antennal lobe, and in vivo whole-cell current clamp of GH298-GAL4 local neurons in 2 to 4 day old flies; drugs applied locally to the exposed brain; some behaviour at 25 °C. Not a spiking record except the patch recordings.
+
+- [[Rozenfeld 2019#^c28|c28]] *model*. Model result: with the same depression rule, iLNs fed ORN input of differing and asynchronous rates depressed more than ePNs fed uniform input; matching the average input rate removed the difference, and raising onset asynchrony at equal rates greatly increased the depression.
+- [[Rozenfeld 2019#^c29|c29]] *anatomy*. Model assumption stated about wiring: each ePN is usually uniglomerular and receives input from all or most ORNs of one class, while iLNs are multiglomerular and sample fewer ORNs of the same class, so ePNs receive a more homogeneous input.
+
+### [[Scheffer 2025]]
+
+Comparison of published raw synapse counts (not new measurements on animals) of the adult Drosophila EM reconstructions FAFB, FAFB2, hemibrain, MANC, male CNS, BANC, FANC and small optic-lobe samples; female and male, 1 to 7 days old; serial-section TEM against FIB-SEM; counts corrected to "human-visible" synapses with each data set's published recall and precision.
+
+- [[Scheffer 2025#^c01|c01]] *measurement*. Isotropic FIB-SEM reconstructions show more human-visible synapses than microtome-sliced (SS-TEM) reconstructions of the same kind of volume, typically by more than 40%.
+    - qualified by [[Scheffer 2025#^c19]]
+- [[Scheffer 2025#^c02|c02]] *measurement*. Across the pairs of large reconstructions in which both imaging methods were used, the ratio of estimated human-visible synapse counts (FIB-SEM over SS-TEM) ran from 0.89 to 1.95, with a mean of 1.44 and a geometric mean of 1.49.
+- [[Scheffer 2025#^c03|c03]] *measurement*. Over the compartments in common, the male CNS has 1.49 times the estimated human-visible synapses of FAFB2 (the new synapse set), with individual compartments scattered about that value.
+- [[Scheffer 2025#^c04|c04]] *measurement*. Table 4 gives the ratio of estimated human-visible synapse counts over common compartments as 1.26 for FAFB (original synapses) against the male CNS, and 1.34 for the hemibrain (internal compartments) against the male CNS.
+- [[Scheffer 2025#^c05|c05]] *measurement*. Flies of the hemibrain, male CNS and MANC data sets, raised and prepared identically by the same researcher, differ in synapse count by up to 30%.
+- [[Scheffer 2025#^c06|c06]] *anatomy*. The number of Mi1 cells differs by about 12% between samples: 1580 in FAFB (both sides), 1773 in the male CNS (both sides) and 1654 in BANC (twice the 827 of one proofread side).
+- [[Scheffer 2025#^c07|c07]] *measurement*. The estimated human-visible output synapse count of Mi1 cells is much higher in the male CNS (FIB-SEM) than in FAFB (SS-TEM) and FAFB2: the histograms in Figure 4 peak at about 2300 (FAFB2), 2500 (FAFB) and 3300 (CNS) estimated PSDs per cell.
+- [[Scheffer 2025#^c08|c08]] *measurement*. Seven fully reconstructed Mi1 cells of the female FIB19 sample have 3398 plus or minus 256 estimated human-visible PSDs, and their counts are identical, within the limits of that small sample, to those of the 1773 Mi1 cells of the male CNS.
+    - supported by [[Scheffer 2025#^c09]]
+- [[Scheffer 2025#^c09|c09]] *interpretation*. Mi1 is not sexually dimorphic in synapse count, so the difference between FAFB and the male CNS cannot be put down to sex.
+    - supports [[Scheffer 2025#^c08]]
+- [[Scheffer 2025#^c10|c10]] *measurement*. Where one optic-lobe column was reconstructed by SS-TEM (1C) and seven by FIB-SEM (7C) from samples prepared identically, the FIB-SEM reconstruction showed roughly 1.5 times more synapses.
+- [[Scheffer 2025#^c11|c11]] *definition*. The number of human-visible synapses is estimated as the number detected times precision over recall, where recall is the fraction of all human-visible synapses the software finds and precision the fraction of found synapses that are real, both measured on subvolumes annotated by humans.
+- [[Scheffer 2025#^c12|c12]] *measurement*. The first synapse set for FAFB has 130.1 million detected synapses with recall 0.65 and precision 0.95, giving 190.1 million estimated human-visible synapses; the second set (FAFB2) has 187.9 million detected, recall 0.95, precision 0.82, giving 162.2 million.
+- [[Scheffer 2025#^c13|c13]] *measurement*. The hemibrain (64.1 million detected), MANC (74.5 million) and male CNS (311.8 million) synapse sets are each given recall 0.80 and precision 0.80, so their detected and estimated human-visible counts are equal.
+- [[Scheffer 2025#^c14|c14]] *measurement*. The FANC set has 45.1 million detected synapses (recall 0.73, precision 0.71, 43.9 million human-visible) and the BANC set 213.8 million (recall 0.95, precision 0.68, 153.0 million human-visible).
+- [[Scheffer 2025#^c15|c15]] *observation*. The two FAFB synapse sets, run on the same images, differ by 46% in detected synapses but are much closer after the human-visible estimate, except for a few small compartments such as OCG and LA.
+- [[Scheffer 2025#^c16|c16]] *measurement*. Over all Mi1 cells, the mean number of synapses from two detection algorithms on the same FAFB images differs by 34% in raw detected counts and by 8% in estimated human-visible counts.
+- [[Scheffer 2025#^c17|c17]] *measurement*. Synapse counts are divided into three equal-area bands by angle between the pre-to-post vector and the cutting plane; in the ellipsoid body, FIB-SEM (hemibrain) gives 35%, 35% and 30% of 729298 synapses in the three bands, nearly isotropic.
+- [[Scheffer 2025#^c18|c18]] *measurement*. In the ellipsoid body of FAFB (SS-TEM) 78%, 19% and 2.3% of 447892 detected synapses fall in the three angle bands, strongly concentrated in the cutting plane. The human-made ground truth used to train the FAFB detector gives 71.5%, 18.7% and 9.9%.
+- [[Scheffer 2025#^c19|c19]] *interpretation*. Synapses are found less often perpendicular to the cutting plane in SS-TEM data, and this is the explanation preferred for the lower counts in SS-TEM reconstructions.
+    - qualifies [[Scheffer 2025#^c01]]
+- [[Scheffer 2025#^c20|c20]] *interpretation*. Sample size differences, measured with 2 micron cubes touched by synapses and CT-calibrated voxel sizes, are not enough to account for the differences in synapse count.
+- [[Scheffer 2025#^c21|c21]] *interpretation*. The additional PSDs found with FIB-SEM are judged real and not machine-learning artefacts: they correlate with synapses already known, and in the hemibrain the nearest mitochondrion is closer and bigger as the putative PSD count rises.
+- [[Scheffer 2025#^c22|c22]] *anatomy*. In FIB-SEM reconstructions one presynaptic T-bar is explicitly linked to several postsynaptic densities (PSDs), the number being its fanout; in FAFB each PSD is linked to its own point in the presynaptic neurite and the T-bars are not identified.
+- [[Scheffer 2025#^c23|c23]] *interpretation*. The missing synapses of each method appear to be randomly selected from all synapses, so sufficiently strong paths in one reconstruction almost always appear in another, although their absolute strength is unknown.
+- [[Scheffer 2025#^c24|c24]] *measurement*. The completion rate (share of synapses with both sides in proofread neurons) is 41.90% for FAFB, 40.95% for FAFB2, 35.25% for the hemibrain, 40.10% for the male CNS, 44.43% for MANC and 13.67% for BANC (16.02% for BANC without the optic lobes).
+- [[Scheffer 2025#^c25|c25]] *model*. Model of reporting a connection: the visibility of each synapse is independent, giving a binomial distribution of reported counts; the best data set is assumed to find only 0.9 of all synapses (an arbitrary factor); a connection is built of N independent fragments (N from 1 to 5, mostly shown for N = 2) with a constant number of synapses each; and the completion rates of Table 6 give the chance each fragment is connected.
+- [[Scheffer 2025#^c26|c26]] *model*. By that model a connection with 20 true synapses is seen at all in 48.69% of cases in BANC, 91.51% in FAFB, 95.31% in the hemibrain, 97.46% in the male CNS and 98.48% in MANC.
+- [[Scheffer 2025#^c27|c27]] *model*. By that model a connection with 20 true synapses is reported as strong (5 or more synapses) in 1.90% of cases in BANC, 33.45% in FAFB, 48.52% in the hemibrain, 62.11% in the male CNS and 70.55% in MANC.
+- [[Scheffer 2025#^c28|c28]] *interpretation*. Reconstructions with completion rates much below 40% are, by that model, quite likely to miss connections of biological strength 20 to 50 synapses.
+- [[Scheffer 2025#^c29|c29]] *interpretation*. Differences in rearing between the FAFB and CNS flies (sex, light schedule, temperature, food, age) are all known to affect connectivity, but the author argues the temperature difference predicts more synapses in FAFB than in the CNS, the opposite of what is observed.
+
+### [[Schuecker 2017]]
+
+A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
+
+- [[Schuecker 2017#^c15|c15]] *model*. The inflow to a population is the sum over sources of indegree times synaptic efficacy times rate, so a connection's strength is its count of connections times one efficacy.
+- [[Schuecker 2017#^c16|c16]] *definition*. An area's indegree from a source area is defined as the number of synapses between them divided by the number of neurons in the receiving area.
+- [[Schuecker 2017#^c29|c29]] *model*. To do this the average total indegrees were changed by 11.3%, and 35 of 603 inter-area connections were removed.
+- [[Schuecker 2017#^c36|c36]] *measurement*. The size of the changes to the structure is within the spread between individuals: the inter-individual standard deviation of the logarithmic FLN is 2.17 against an average modification of 1.34; intra-areal connection probabilities vary by 30% across experiments and were modified by 9%.
+
+### [[Shiu 2022]]
+
+Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
+
+- [[Shiu 2022#^c01|c01]] *anatomy*. The 15 sugar-taste second-order neurons that were traced by hand receive 21% of the synaptic outputs of the 17 candidate sugar GRNs.
+- [[Shiu 2022#^c02|c02]] *observation*. The number of synapses per second-order target of the sugar GRNs falls off with a very long tail, which the authors put down in part to small neural fragments that are hard to reconstruct.
+- [[Shiu 2022#^c03|c03]] *definition*. In the manual FAFB reconstruction a chemical synapse was called when at least three of its four elements were seen: a T-bar, a postsynaptic density, synaptic vesicles and a synaptic cleft.
+- [[Shiu 2022#^c04|c04]] *definition*. In the Flywire (automatic) synapse table, synapses of "fairly high confidence" were taken as those with a cleft score of 100 or more.
+- [[Shiu 2022#^c05|c05]] *anatomy*. The premotor neurons of the feeding circuit supply about 13% of the synaptic input onto the proboscis motor neuron MN9.
+- [[Shiu 2022#^c07|c07]] *anatomy*. The bitter-taste second-order neuron Scapula receives over 150 synapses from bitter GRNs and synapses directly onto two premotor neurons, Roundup and Rounddown, but not onto second- or third-order appetitive taste neurons.
+- [[Shiu 2022#^c13|c13]] *observation*. The second-order neurons Usnea and Phantom responded to water taste (Usnea only to water; Phantom equally to water and sugar), although they are connected to candidate sugar GRNs.
+- [[Shiu 2022#^c14|c14]] *anatomy*. The second-order neurons that receive input from sugar GRNs also receive input from candidate water and high-salt GRNs, but not from candidate bitter or low-salt GRNs.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c18|c18]] *model*. A connection's weight is the FlyWire synaptic connectivity weight, times +1 if the sending neuron is excitatory or -1 if inhibitory, times W_syn. So strength is proportional to the count of synapses.
+- [[Shiu 2024#^c48|c48]] *interpretation*. The accuracy of the model is limited by the accuracy of the synapse detection and the transmitter predictions.
+- [[Shiu 2024#^c56|c56]] *observation*. Shuffling the connectivity weights, keeping their distribution, abolished MN9 activation: the true connectome activated MN9 in 100 percent of simulations with sugar neurons at 100 Hz, shuffled ones in 1 of 100.
+- [[Shiu 2024#^c76|c76]] *observation*. The model predicts that JO-CE neurons drive aBN1 and JO-F neurons do not, despite 78 synapses onto it; calcium imaging in the fly agreed.
+
+### [[Tastekin 2025]]
+
+Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
+
+- [[Tastekin 2025#^c04|c04]] *anatomy*. The two CB0041 cells are strongly connected to each other: 59 synapses from left to right and 43 from right to left.
+- [[Tastekin 2025#^c13|c13]] *definition*. A neuron's synaptic weight is the number of synapses between a pair in FlyWire v783 as counted with a cleft threshold of 50; partners with fewer than two synapses were left out of the analysis.
+- [[Tastekin 2025#^c14|c14]] *anatomy*. One cell type receives 8% (219 of 2678) of its total inputs from CB0041, and another 2.8% (184 of 6490).
+- [[Tastekin 2025#^c15|c15]] *anatomy*. The tpGRN types were found to number 37 per hemisphere in the FlyWire brain, against 42 ± 4 per labial palp by light and transmission electron microscopy.
+- [[Tastekin 2025#^c16|c16]] *anatomy*. The number of claw taste-peg gustatory neurons is higher in females than in males, by an accompanying study of the male CNS.
+
+### [[Tobin 2017]]
+
+Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
+
+- [[Tobin 2017#^c06|c06]] *definition*. All the synapses between one presynaptic cell and one postsynaptic cell are counted as a unitary connection, and most such connections were made of several synapses, each a separate contact with its own presynaptic specialization.
+- [[Tobin 2017#^c07|c07]] *anatomy*. One presynaptic T-bar of an ORN usually faces more than one postsynaptic profile, often one PN profile and one or two profiles of other cells; the size of a T-bar goes with the number of profiles it faces.
+- [[Tobin 2017#^c01|c01]] *anatomy*. An ORN to PN connection in glomerulus DM6 had about 23 synapses on average.
+- [[Tobin 2017#^c02|c02]] *anatomy*. A PN to PN connection in DM6 had about 11 synapses on average; ORN to ORN and PN to ORN connections typically had one or two.
+- [[Tobin 2017#^c08|c08]] *anatomy*. The number of synapses an ORN makes onto one PN varies widely among ORNs of one antenna: one left PN received 10 synapses from one ipsilateral ORN and 36 from another.
+- [[Tobin 2017#^c09|c09]] *measurement*. Each ORN's share of the ORN synapses a PN receives has a coefficient of variation of 0.31 across connections.
+- [[Tobin 2017#^c10|c10]] *observation*. The number of synapses of a connection goes with how much of the ORN axon lies close to the PN dendrite (Pearson's r 0.67 to 0.74 for each PN).
+- [[Tobin 2017#^c11|c11]] *anatomy*. PNs received more synapses from ipsilateral ORNs than from contralateral ORNs: 35% more per connection.
+- [[Tobin 2017#^c12|c12]] *anatomy*. The number of ORN synapses received by a PN was 53% higher on the side with two PNs than on the side with three, while the total number of ORN to PN synapses was similar on the two sides.
+- [[Tobin 2017#^c13|c13]] *observation*. The number of PNs in glomerulus DM6 varies between flies and between the two sides of one brain: usually three, sometimes two or four.
+- [[Tobin 2017#^c14|c14]] *measurement*. Synapse-count correlation between PNs of the same glomerulus holds only on the same side of the brain: 7 of 8 same-side pairs correlated (r 0.44 to 0.78), none of the 12 pairs across the midline (r from −0.21 to 0.34).
+- [[Tobin 2017#^c15|c15]] *measurement*. The percentage of profiles presynaptic to PNs that could not be joined to any neuron ("orphans") was 6.8 ± 1.5% (mean ± SEM), 4.4% for the left glomerulus and 10.4% for the right.
+- [[Tobin 2017#^c16|c16]] *anatomy*. Most of the PN's input synapses (about 75%) come from ORNs and about 20% from multiglomerular neurons.
+- [[Tobin 2017#^c17|c17]] *anatomy*. Almost all (about 90%) of the output synapses of PNs within DM6 go to multiglomerular neurons.
+- [[Tobin 2017#^c18|c18]] *anatomy*. ORNs delivered about one-third of their output synapses to PNs and most of the rest to multiglomerular neurons.
+- [[Tobin 2017#^c21|c21]] *model*. In a model with the same conductance at every synapse, the voltage at the PN's cell body for a spike in one ORN (the unitary EPSP) rose in step with the number of synapses of the connection: Pearson's r from 0.993 to 0.999 for each PN.
+    - supported by [[Tobin 2017#^c24]]
+- [[Tobin 2017#^c22|c22]] *model*. In the models, the unitary EPSPs of different ORNs onto the same PN ranged from 1.6 to 10 mV, so that the strongest ORNs outweigh the weakest by almost ten times.
+- [[Tobin 2017#^c26|c26]] *model*. In the models a miniature EPSP at the soma was much smaller for the right PNs than for the left, but the unitary EPSP was almost the same on both sides, because the right PNs had more synapses a connection.
+- [[Tobin 2017#^c27|c27]] *interpretation*. The differences in synapse number between the two sides are said to balance the differences in dendrite size, so that the response to one ORN spike is the same; whether this is homeostasis or a fixed allocation of synapses is not known.
+- [[Tobin 2017#^c28|c28]] *interpretation*. The strength of a connection is said to depend on three things: the conductance of each synapse, the number of synapses, and the filtering by the dendrite. The text concludes that the number of synapses is the dominant one for the difference between ipsilateral and contralateral connections.
+- [[Tobin 2017#^c29|c29]] *model*. In the models, ipsilateral unitary EPSPs were 27% stronger on average than contralateral ones, and there was no ipsilateral to contralateral difference in the miniature EPSP at the soma.
+- [[Tobin 2017#^c30|c30]] *measurement*. The mean T-bar volume and the mean postsynaptic contact area of a connection were not correlated with the number of synapses of that connection; averaged over a connection, they vary far less than over single synapses.
+- [[Tobin 2017#^c37|c37]] *interpretation*. A spike of an ORN is said to cause a quantal count of release that the average number of synapses (23) matches in earlier quantal analysis.
+- [[Tobin 2017#^c40|c40]] *model*. In the simulations a classifier on the time-averaged PN voltage detected an increase of one spike over 12 in 200 ms poorly, and did markedly better when synapses were reassigned so that every ORN had equal counts.
+
+### [[Turner 2021]]
+
+Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
+
+- [[Turner 2021#^c01|c01]] *observation*. The hemibrain connectome holds no information on neuromodulators, the sign of each synapse or electrical synapses.
+- [[Turner 2021#^c03|c03]] *measurement*. The correlation of resting activity between two regions rises with the number of cells that connect them: Pearson r=0.74 between the functional correlation and the log-transformed cell count connectivity, over the 37 regions.
+- [[Turner 2021#^c06|c06]] *measurement*. Connectivity metrics that include the number of synapses (T-bar count, weighted synapse count) predict the correlation of resting activity between regions no better than the cell count alone.
+- [[Turner 2021#^c07|c07]] *measurement*. Across regions, synapse count connectivity is highly correlated with cell count connectivity (r=0.86), and the T-bar connectivity matrix is very similar to the cell count matrix (r=0.86).
+- [[Turner 2021#^c10|c10]] *observation*. Connectome reconstruction completeness was unrelated to functional connectivity, and incompleteness did not lower cell count connectivity.
+- [[Turner 2021#^c12|c12]] *measurement*. The outgoing connection strengths from every region follow a log-normal distribution, by cell count and by T-bar count, so that they span several orders of magnitude.
+- [[Turner 2021#^c18|c18]] *interpretation*. The authors conclude that synapse-level connectivity does not much constrain functional connectivity at the mesoscale, though synapse count matters for smaller, functionally defined circuits.

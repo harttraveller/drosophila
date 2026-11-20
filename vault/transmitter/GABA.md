@@ -29,12 +29,129 @@ A fast transmitter. The sign a neuron's connections get in the model follows fro
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[Aimon 2023]]
+
+Adult female Drosophila melanogaster, 1 to 4 days old, raised at 25 °C, room at about 28 °C, most starved 24 or 48 h; head fixed, posterior head capsule opened, legs free on a ball or a motor-driven treadmill; whole-brain calcium imaging (GCaMP, light field microscopy, 2 to 98 Hz) of neuropil, regressed on walk; 84 flies.
+
+- [[Aimon 2023#^c11|c11]] *observation*. Lines for excitatory (cholinergic) and inhibitory (GABAergic) neurons both show an increase in global activity during walk.
+- [[Aimon 2023#^c13|c13]] *measurement*. The maps of walk-related activity of cholinergic, glutamatergic and GABAergic neurons are very alike (cosine similarity 0.98 to 0.99).
+- [[Aimon 2023#^c14|c14]] *interpretation*. That inhibitory neurons are also broadly active during walk is, in the authors' words, inconsistent with a global disinhibition as the cause of the broad rise in activity.
+
+### [[An 2026]]
+
+A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-brain model of Shiu et al. 2024 on the FlyWire female adult brain connectome (materialisation 630, 127,400 neurons, 14,687,178 edges; also v783 for a check), run in Brian2 with Poisson drive to sensory neurons, silent (no noise) or with added membrane noise, after edges were removed by six rules.
+
+- [[An 2026#^c09|c09]] *model*. A connection's weight is the number of synapses from one neuron to the other, multiplied by -1 if the sending neuron is predicted GABAergic or glutamatergic.
+- [[An 2026#^c29|c29]] *model*. Of the model's connections 40% are inhibitory by the sign rule, and the median share of inhibition in a neuron's input is 0.44 to 0.46.
+
+### [[Azevedo 2020]]
+
+Female D. melanogaster, 1 to 4 days after eclosion, raised at 25 °C; ventral nerve cord of the front-leg segment (T1) exposed in a fixed, dissected fly, in saline at room temperature (no number given); in vivo whole-cell patch clamp of three identified tibia flexor motor neurons (fast, intermediate, slow) in current clamp, with extracellular leg recordings and a force probe; intrinsic properties taken from periods when the fly was not moving.
+
+- [[Azevedo 2020#^c33|c33]] *observation*. The authors find no GABAergic axons in the fly leg: a Gad1-Gal4 line for GABAergic neurons does not label any axons there, so the motor neurons do not inhibit the leg muscles directly.
+
+### [[Berg 2026]]
+
+Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), whole CNS fixed and imaged by eFIB-SEM at 8 nm; synapses and transmitters predicted by networks; compared with the female FAFB/FlyWire brain (v783) and the hemibrain. Anatomy only: no physiology, no model.
+
+- [[Berg 2026#^c36|c36]] *observation*. Feedforward connections between superclasses have predominantly excitatory transmitter compositions, while feedback connections (for example central brain to optic lobes) are more inhibitory.
+- [[Berg 2026#^c37|c37]] *interpretation*. The cell type vPN1 is strongly predicted to be GABAergic, which is taken to mean it cannot directly excite pC1, though it is reported to appear to excite them; a disinhibitory route (vPN1 inhibits a male-specific mAL, which inhibits pC1) is proposed.
+
+### [[Braun 2024]]
+
+Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
+
+- [[Braun 2024#^c11|c11]] *model*. The sign of a connection in the authors' network analysis is excitatory for the transmitter acetylcholine and inhibitory for GABA.
+
+### [[Dallmann 2026]]
+
+Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
+
+- [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
+
+### [[Eckstein 2024]]
+
+Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
+
+- [[Eckstein 2024#^c03|c03]] *measurement*. Known cholinergic, glutamatergic, GABAergic, dopaminergic and octopaminergic cell types were predicted correctly in 85% to 100% of cases, in both FlyWire and HemiBrain.
+- [[Eckstein 2024#^c06|c06]] *observation*. Glutamate and GABA are the classifier's most common confusion, and the HemiBrain network is more likely than the FAFB one to call glutamate GABA.
+- [[Eckstein 2024#^c18|c18]] *observation*. Antennal lobe local neurons of the hemilineage ALl1 dorsal were predicted GABAergic (143), cholinergic (48), dopaminergic (13), glutamatergic (14) and serotonergic (37), which breaks the expectation of one transmitter per type.
+- [[Eckstein 2024#^c21|c21]] *observation*. Most neurons in the central brain were predicted cholinergic, with smaller fractions glutamatergic and GABAergic; putative excitatory neurons predominate.
+- [[Eckstein 2024#^c24|c24]] *interpretation*. Glutamate may be used for specific long-range feedforward inhibition and GABA for local divisive inhibition.
+- [[Eckstein 2024#^c25|c25]] *interpretation*. In the early olfactory system a greater share of neurons is GABAergic, with glutamatergic neurons rising later, so neurons in deeper layers are likely to be inhibited by glutamate.
+- [[Eckstein 2024#^c29|c29]] *observation*. GABAergic neurons have more input neurons and more downstream targets than cholinergic ones, are smaller by cable length, more local and less polarized.
+- [[Eckstein 2024#^c30|c30]] *observation*. GABAergic connections show a greater synaptic count than cholinergic ones, and sit slightly closer to the target neuron's primary branch point.
+- [[Eckstein 2024#^c31|c31]] *interpretation*. GABAergic neurons contain more mitochondria per volume than cholinergic or glutamatergic ones, and the authors take this as a possible sign of higher energy use and activity; they suggest that GABAergic neurons are more active and inhibit a wider array of targets, gating the output of cholinergic axons.
+
+### [[Groschner 2022]]
+
+Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
+
+- [[Groschner 2022#^c19|c19]] *model*. The reversal potentials used for the model were −71 mV for glutamate, −21 mV for acetylcholine and −68 mV for GABA, with a leak reversal potential of −65.0 mV.
+- [[Groschner 2022#^c30|c30]] *interpretation*. Currents evoked in T4 by GABA showed inward rectification, which the authors suggest could be due to GABA-B receptors coupled to inwardly rectifying potassium channels.
+
+### [[Ho 2022]]
+
+Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
+
+- [[Ho 2022#^c09|c09]] *measurement*. About 30% of R5 neurons were labelled by an antibody to GABA: 6.8 of 22.8 R5 neurons per brain.
+- [[Ho 2022#^c12|c12]] *observation*. GABA and ChAT signal were both found on R5 axons in the ellipsoid body ring.
+
+### [[Hurkey 2023]]
+
+Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
+
+- [[Hurkey 2023#^c21|c21]] *observation*. Knocking down GABA-A receptors or the glutamate-gated chloride channel in the motoneurons raises their firing rates and leaves the phase relationships similar.
+
 ### [[Kazama 2009]]
 
 Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C on a 12 h light/12 h dark cycle. In vivo recordings from antennal lobe projection neurons (cell-attached for spikes, whole-cell for currents and voltages) and from olfactory receptor neurons (extracellular, from the sensillum); room temperature during recording not stated. A simple model of ORN-to-PN synaptic transmission driven by recorded ORN spike trains.
 
 - [[Kazama 2009#^c18|c18]] *observation*. The correlation between spikes of two projection neurons of one glomerulus is largely unaffected by 5 µM picrotoxin, a blocker of GABA-A receptors.
 - [[Kazama 2009#^c35|c35]] *observation*. No odour-evoked oscillations were seen in the antennal lobe in these recordings, and the correlations found are non-oscillatory and not GABA-A dependent.
+
+### [[Lappalainen 2024]]
+
+A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
+
+- [[Lappalainen 2024#^c12|c12]] *model*. The sign rule: the output of histaminergic, GABAergic and glutamatergic neurons is hyperpolarizing and the output of cholinergic neurons is depolarizing.
+
+### [[Li 2026]]
+
+A model, not a measurement. FlyWire v783 whole brain (138,639 neurons) as a rate network, fitted by gradient descent to neuropil-level GCaMP6s recordings (1.2 volumes a second, 73 neuropils) of one head-fixed fly at rest, taken from Turner et al.; five models trained on that one fly.
+
+- [[Li 2026#^c32|c32]] *model*. Silencing the top 5% of inhibitory neurons ranked by the size of their summed outgoing weight drives the loss to effectively unbounded values; no other 5% to 100% bin does.
+- [[Li 2026#^c35|c35]] *model*. Silencing the inhibitory cell types MBON06, LPi15 or ILN2F_b alone (two to four cells each) drives the loss to unbounded values; silencing the excitatory partner alone leaves it at baseline, and silencing both returns it to baseline.
+
+### [[Lin 2024]]
+
+Not an experiment on a fly and not a dynamical model. Graph analysis of the FlyWire v630 snapshot of one 7-day-old adult female brain (w1118 x Canton-S G1 cross), 127,978 neurons, with a threshold of 5 synapses per connection and per-neuron transmitter predictions from a neural network.
+
+- [[Lin 2024#^c08|c08]] *interpretation*. The authors state that in the fly acetylcholine is excitatory and GABA is inhibitory, and take glutamate as inhibitory in their motif analysis; they write that glutamate "can be either excitatory or inhibitory".
+- [[Lin 2024#^c18|c18]] *anatomy*. The most common reciprocal pairing of transmitters is acetylcholine with GABA and the second is acetylcholine with glutamate; both pair an excitatory with an inhibitory neuron, and both occur more often than chance.
+- [[Lin 2024#^c22|c22]] *anatomy*. Most unidirectional connections are predicted cholinergic, while reciprocal connections contain fewer cholinergic and more GABAergic edges.
+- [[Lin 2024#^c23|c23]] *anatomy*. Neurons with a reciprocal degree above 100 are mostly GABAergic, and neurons of high total degree are mostly GABAergic; for many of these, over half their connections are reciprocal.
+- [[Lin 2024#^c24|c24]] *anatomy*. The neurons with the very highest degree (above about 100) are not preferentially connected to each other, and most of them are GABAergic.
+- [[Lin 2024#^c25|c25]] *anatomy*. 1,863 neurons are intrinsic, highly reciprocal and make most of their connections inside one neuropil; 54 percent of them are GABAergic and another 10 percent glutamatergic. The authors name the mushroom body APL neurons, the lobula CT1 neurons and the antennal lobe local neurons as known examples that give feedback inhibition.
+- [[Lin 2024#^c27|c27]] *anatomy*. Internal connections within a neuropil are more likely than external ones to be inhibitory (GABAergic or glutamatergic); neurotransmitter composition differs between regions.
+- [[Lin 2024#^c28|c28]] *anatomy*. Rich-club neurons (total degree above 37, 30 percent of neurons) are less likely to be cholinergic and more likely to be GABAergic than the whole brain; integrators are 49 percent cholinergic and broadcasters 75 percent.
+
+### [[Liu 2015]]
+
+Adult female Drosophila melanogaster, 6 hours to 2 days after eclosion, raised at 25 °C; in vivo whole-cell current-clamp recordings from somata of identified central neurons, head rotated 180°, bath 23 to 25 °C; temperature steps delivered to the antenna only.
+
+- [[Liu 2015#^c16|c16]] *observation*. Tonically active cool local neurons were found among both GABAergic and glutamatergic neurons.
+
+### [[McCarthy 2011]]
+
+Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
+
+- [[McCarthy 2011#^c27|c27]] *observation*. Bath-applied 1 mM GABA rapidly blocked lLNv action potentials (n = 5) without significantly changing membrane potential, and removed the oscillation in resting potential; reversible.
+- [[McCarthy 2011#^c28|c28]] *measurement*. Picrotoxin (100 μM), a GABA-A receptor blocker, raised the lLNv firing rate to 5.94 ± 1.09 Hz and the burst rate to 0.9 ± 0.057 Hz, reversibly.
+- [[McCarthy 2011#^c29|c29]] *observation*. Picrotoxin made the trough of the rhythmic membrane activity more depolarised and added action potentials to each burst, with no significant change in mean resting potential.
+- [[McCarthy 2011#^c30|c30]] *measurement*. The GABA-evoked current in lLNv reversed at -48 ± 0.6 mV (n = 5), against a calculated chloride equilibrium potential of -48.1 mV.
+- [[McCarthy 2011#^c39|c39]] *observation*. Picrotoxin did not remove the synchrony of lLNv pairs (n = 5), and two tonically firing pairs began to burst and became more synchronous.
+- [[McCarthy 2011#^c40|c40]] *interpretation*. Endogenous cholinergic input is concluded to be needed for lLNv synchrony, GABAergic input not to be needed but to modulate firing.
 
 ### [[Minnick 2026]]
 
@@ -66,3 +183,66 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c32|c32]] *interpretation*. The authors conclude that glutamatergic inhibition through GluClα and GABAergic inhibition through Rdl together mediate ON responses, and that GluClα is likely the receptor on all neurons postsynaptic to L1.
 - [[Molina-Obando 2019#^c41|c41]] *interpretation*. The authors take the fall in T4 calcium in the GluClα null to be GABAergic inhibition onto T4 dendrites, masked in the intact fly.
 - [[Molina-Obando 2019#^c44|c44]] *interpretation*. GluClα rescues mainly the peak part of the ON response and Rdl mainly the plateau, which the authors relate to GluClα desensitising fast while GABA receptors stay open as long as transmitter is present.
+
+### [[Ozdil 2026]]
+
+Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.
+
+- [[Ozdil 2026#^c09|c09]] *model*. The sign rule: GABA and glutamate neurons are inhibitory, acetylcholine and dopamine neurons excitatory.
+
+### [[Pool 2014]]
+
+Adult female D. melanogaster, 3 to 5 days old for recording, live fly with the brain exposed at the suboesophageal zone; loose-patch (cell-attached) extracellular recording of DSOG1 neurons identified by GFP, temperature of the recording not stated. Behaviour by silencing (Kir2.1, TNT, shibire-ts) and activating (dTRPA1) the neurons.
+
+- [[Pool 2014#^c01|c01]] *anatomy*. Four neurons called DSOG1, in the suboesophageal zone, are GABAergic: RNAi against glutamate decarboxylase 1 or the vesicular GABA transporter in them dramatically increased consumption, and immunostaining against GABA confirmed their identity.
+
+### [[Pospisil 2024]]
+
+A modelling and statistics study; no animal was recorded. Built on the FlyWire connectome v783 (a seven-day-old adult female), with synapse counts and EM-predicted transmitters. Linear and rate-based simulations, a conductance-based toy model, and an eigendecomposition of the signed, thresholded synapse-count matrix.
+
+- [[Pospisil 2024#^c03|c03]] *model*. Neurons with GABA, serotonin, glutamate or octopamine as transmitter are given negative weights on their downstream neurons.
+- [[Pospisil 2024#^c28|c28]] *model*. Eigenvector 45 is the mutually inhibiting set of GABAergic R4d ring neurons of the ellipsoid body (99% of its synapses there), with complete mutual inhibition; with uniform drive and one neuron given more, only that neuron stays active in the simulation.
+
+### [[Rozenfeld 2019]]
+
+Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imaging (GCaMP6f) of the antennal lobe, and in vivo whole-cell current clamp of GH298-GAL4 local neurons in 2 to 4 day old flies; drugs applied locally to the exposed brain; some behaviour at 25 °C. Not a spiking record except the patch recordings.
+
+- [[Rozenfeld 2019#^c06|c06]] *anatomy*. An average of 50.83 cells (STD 23.9, n = 6 flies) of the GABA-positive neurons in the lateral cluster of the antennal lobe were labelled by the mAChR-A driver; 20.2 antennal-lobe cells (STD 8.16, n = 5) that stained for choline acetyltransferase, and only 3.4 (STD 1.14, n = 5) that stained for the vesicular glutamate transporter, were also labelled.
+- [[Rozenfeld 2019#^c11|c11]] *interpretation*. The authors conclude that the iLNs act on ePNs through the ORNs rather than directly: iLNs most likely inhibit ORNs.
+
+### [[Shiu 2022]]
+
+Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
+
+- [[Shiu 2022#^c06|c06]] *anatomy*. The neurons of the feeding initiation circuit are predicted by a machine-learning classifier on the EM images to be cholinergic, except Usnea and Phantom, which are predicted to be GABAergic.
+
+### [[Shiu 2024]]
+
+A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
+
+- [[Shiu 2024#^c27|c27]] *model*. GABAergic and glutamatergic neurons are assumed inhibitory and each neuron is assumed exclusively inhibitory or exclusively excitatory.
+- [[Shiu 2024#^c28|c28]] *model*. A neuron is called inhibitory if more than half of its presynaptic sites have GABA or glutamate as the top prediction (cleft score cutoff 50).
+- [[Shiu 2024#^c30|c30]] *anatomy*. Across the FlyWire volume about 55 percent of neurons are predicted cholinergic, 24 percent glutamatergic, 14 percent GABAergic and 7 percent dopaminergic, octopaminergic or serotonergic.
+- [[Shiu 2024#^c31|c31]] *anatomy*. Among 613 neurons that respond in the taste experiments, 52 percent are predicted cholinergic, 25.9 percent GABAergic, 17 percent glutamatergic, 2.9 percent serotonergic, 2.0 percent dopaminergic and 0.2 percent octopaminergic.
+
+### [[Tainton-Heap 2020]]
+
+Female D. melanogaster, 3 to 5 days old, reared at 25 °C; pan-neuronal nuclear GCaMP6f (nlsGCaMP6f), two-photon imaging of 18 slices of the central brain at 3.3 Hz in tethered flies on an air-supported ball, brain bathed in extracellular fluid at room temperature; spontaneous sleep after 24 h of sleep deprivation (n=7 flies), and optogenetic activation of R23E10 (dorsal fan-shaped body) neurons; a neuron is "active" by a calcium-signal criterion, not by spikes.
+
+- [[Tainton-Heap 2020#^c19|c19]] *interpretation*. Drug-induced deep sleep in flies shows decreased neural activity, which the authors take to suggest a GABA-driven mechanism holding the brain quiet.
+
+### [[Tastekin 2025]]
+
+Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
+
+- [[Tastekin 2025#^c01|c01]] *anatomy*. Every downstream cell type of the taste-peg gustatory neurons that was examined was predicted to release acetylcholine, glutamate or GABA, except one that was predicted to release serotonin.
+
+### [[Yap 2017]]
+
+Adult female D. melanogaster under 7 days old (Canton-S for the overnight recordings); tethered on an air-supported ball; local field potentials with glass electrodes (two-channel overnight, 16-channel probe, or exposed-brain single electrode); 22 to 24 °C for overnight recordings, 22 to 23 °C bath for thermogenetic runs; no single-neuron recording.
+
+- [[Yap 2017#^c22|c22]] *measurement*. Perfusing the exposed brain with Gaboxadol (0.05, 0.1 or 0.2 mg/ml) made flies quiescent, and at 0.2 mg/ml the LFP power over 0 to 100 Hz fell significantly.
+- [[Yap 2017#^c23|c23]] *measurement*. On Gaboxadol the LFP was not increased on average; it decreased significantly at all frequencies, including 7 to 10 Hz.
+- [[Yap 2017#^c24|c24]] *observation*. About 8 Hz LFP activity was seen in two of 17 Gaboxadol experiments.
+- [[Yap 2017#^c25|c25]] *measurement*. In flies already asleep on Gaboxadol, optogenetic activation of the dorsal fan-shaped body neurons no longer changed LFP power in any band, whereas before the drug it raised 2 to 6 Hz power in the same flies.
+- [[Yap 2017#^c26|c26]] *interpretation*. Inducing sleep by strengthening GABA-A circuits in the fly brain overrides the LFP oscillations associated with dFB-induced sleep.
