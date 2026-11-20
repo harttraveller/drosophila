@@ -697,9 +697,11 @@ def take(entry: Entry, root: Path, budget: Budget) -> Result:
                 if central_only
                 else f"EXT_ID:{pubmed.group(1)} AND SRC:MED"
                 if pubmed
-                else 'DOI:"none"'
+                else ""
             )
-        found = api(f"{EPMC}/search?query={query}&format=json&resultType=core")
+        # An article known only by its arXiv number is not looked for: a search for no
+        # identifier answers with some unrelated record.
+        found = api(f"{EPMC}/search?query={query}&format=json&resultType=core") if query else {}
         hits = cast(list[Json], cast(Json, found.get("resultList") or {}).get("result") or [])
         hit = hits[0] if hits else {}
         result.article.append(f"- Link: {home}")
