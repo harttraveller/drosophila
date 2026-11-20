@@ -127,6 +127,13 @@ Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) a
 - [[Braun 2024#^c18|c18]] *anatomy*. Within clusters of descending neurons found by the Louvain method, connections are predominantly excitatory, and between clusters they are dominated by inhibition.
 - [[Braun 2024#^c19|c19]] *anatomy*. Four "web" descending neurons of cluster 2 (take-off and landing) inhibit large numbers of descending neurons of cluster 3 (walking): 96, 86, 45 and 41.
 
+### [[Cachero 2026]]
+
+Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
+
+- [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
+- [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -134,6 +141,46 @@ Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell pa
 - [[Dallmann 2026#^c08|c08]] *interpretation*. RRN is predicted from the neurotransmitter classification of the connectome to be cholinergic, which the authors take to mean it excites its targets.
 - [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
 - [[Dallmann 2026#^c14|c14]] *observation*. The descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or as excitatory.
+
+### [[Davie 2018]]
+
+Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
+
+- [[Davie 2018#^c06|c06]] *observation*. Optic lobe cell types that receive input from the R7 and R8 photoreceptors are identified by expression of the histamine receptor gene *ort*.
+- [[Davie 2018#^c11|c11]] *interpretation*. The large unannotated clusters may be "generic" neurons that are specialized by transmitter type and not by a further function.
+
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c01|c01]] *observation*. Of 250 libraries, 203 passed the quality bar and are used: at least two replicates for each of 100 drivers, covering 67 cell types (53 visual system, 7 mushroom body, 5 central complex, 2 muscle), 6 broader populations (ChAT, Gad1, VGlut, Kdm2, Crz, NPF) and 2 dissected tissues.
+- [[Davis 2020#^c02|c02]] *definition*. Expression of a gene is described as a mixture of two log-normal distributions, an "off" and an "on" state, fitted for each gene over all the profiled cell types; the article calls this a simplifying assumption.
+- [[Davis 2020#^c03|c03]] *definition*. A gene is called on where the probability of expression is at least 0.8 and off where it is at most 0.2; between the two the call is ambiguous.
+- [[Davis 2020#^c04|c04]] *definition*. Only protein-coding genes with at least 10 TPM in at least one sample were modelled: 12,377 of 13,931 coding genes.
+- [[Davis 2020#^c05|c05]] *measurement*. Calls from replicate libraries of the same driver agree: the median concordance is 95%.
+- [[Davis 2020#^c06|c06]] *measurement*. Against FlyBase's curated protein expression (197 gene and cell pairs, 193 positive and 4 negative, 22 cells, 69 genes), the calls agreed in 93% of pairs: 183 matched and 14 did not, all 14 from six genes, and none of the negative points disagreed.
+- [[Davis 2020#^c07|c07]] *interpretation*. Most of the benchmark's disagreements lie where the transcript level is near the boundary between the off and on components, which the authors say calls for care.
+- [[Davis 2020#^c08|c08]] *measurement*. For the transcription factor fkh, called on in 14 cell types over a 35-fold range of abundance (60 to 2,103 TPM), the protein was found in all but one of 28 cell types visualised that the calls expected; the one miss, Tm4, had 60 TPM, while Dm9 at 61 TPM had detectable protein.
+- [[Davis 2020#^c09|c09]] *measurement*. For the transcription factor Ets65A, two of 11 cells tested disagreed with the call: protein was not detected in Tm20 (70 TPM) and epithelial glia (161 TPM) and was weakly detected in Dm3 (77 TPM).
+- [[Davis 2020#^c10|c10]] *observation*. Transcript carried over from other cells shows up in cells that do not make it: the primary rhodopsin ninaE reached 2,702 TPM in a mushroom body cell type, yet the model called it on only in R1-6 photoreceptors.
+- [[Davis 2020#^c11|c11]] *observation*. Imperfections of the driver lines give false positives. Tm20 and Dm1 group together in the expression tree because of shared pigment cell contamination in their drivers, from genes (lz, Pdh, bw) found only in these two lines.
+- [[Davis 2020#^c12|c12]] *observation*. Male and female expression profiles were not very different, so flies were not sorted by sex for the libraries.
+- [[Davis 2020#^c25|c25]] *observation*. Histamine-gated chloride channel genes are selective among R8's targets. L1, Tm20 and Dm9 express ort. HisCl1 transcripts were found in the R7 and R8 driver lines. No evidence of ort or HisCl1 was found in Mi4, Mi1 and Mi15.
+- [[Davis 2020#^c29|c29]] *observation*. Neurotransmitter receptors are in general broadly expressed, so that each cell type can detect several transmitters; nearly all cells expressed receptors for acetylcholine, GABA and glutamate, and with the exception of histamine most cells express receptors or subunits for nearly all transmitters.
+- [[Davis 2020#^c31|c31]] *observation*. The glutamate-gated chloride channel GluClα, thought to be the main mediator of inhibitory glutamatergic transmission in flies, is expressed in most but not all of the cell types profiled.
+- [[Davis 2020#^c33|c33]] *observation*. The transcripts predict that GluClα is absent from some cell types, including photoreceptors, and strongly expressed in epithelial glia.
+- [[Davis 2020#^c36|c36]] *interpretation*. Dm9 is predicted to lack GluClα, so that glutamatergic input to Dm9 from Dm8 may be excitatory; Dm9 and Lai are both glutamatergic and express the histamine receptor ort.
+- [[Davis 2020#^c37|c37]] *interpretation*. The same glutamate released by Lai is predicted to have very different effects on different targets, because of the receptors they carry; glutamate may be inhibitory or excitatory depending on them.
+- [[Davis 2020#^c38|c38]] *observation*. The inputs to T5 (Tm1, Tm2, Tm4, Tm9) are all cholinergic, whereas the inputs to T4 are a mixture of GABAergic (C3, Mi4), cholinergic (Mi1, Tm3) and glutamatergic (Mi9) cell types, which the authors take to suggest different input signs.
+- [[Davis 2020#^c39|c39]] *observation*. The GABA-A subunits Rdl and Lcch3 were expressed in nearly all neurons of the dataset, whereas Grd and the predicted subunit CG8916 were expressed in a minority of cell types.
+- [[Davis 2020#^c40|c40]] *observation*. Photoreceptor neurons expressed none of the four GABA-A transcripts (Rdl, Lcch3, Grd, CG8916); lamina monopolar cells L1 and L2 were the only other neurons without significant Rdl, and both express Grd, Lcch3 and CG8916.
+- [[Davis 2020#^c41|c41]] *observation*. In some other neurons, for example Dm8 and Mi4, Rdl and Grd were detected together.
+- [[Davis 2020#^c42|c42]] *interpretation*. The authors suggest that some or all GABA-A receptors in L1 and L2 may be cation channels and not chloride channels, so that GABA could depolarise them; this rests on in vitro subunit findings of other studies and is not tested.
+- [[Davis 2020#^c43|c43]] *anatomy*. The main GABAergic inputs to L1 and L2 are the neurons C2 and C3, by synapse counts and the article's transmitter calls.
+- [[Davis 2020#^c44|c44]] *anatomy*. At single synapses of the reconstructed C2 cell in the medulla, postsynaptic cells with different GABA-A subunit profiles (Rdl and Grd) are found at the same synapse.
+- [[Davis 2020#^c45|c45]] *definition*. To map receptor expression onto synapses, a receptor gene was called on in a target cell type at p(on) of at least 0.8 and off at anything below that; target cell types not profiled were scored as unknown.
+- [[Davis 2020#^c46|c46]] *definition*. Cell types are named by the anatomy of the cells a driver labels, confirmed by layer pattern and single-cell labelling; a driver may label a group of related types, and some of the 67 types are strictly groups.
+- [[Davis 2020#^c47|c47]] *observation*. Matched against single cell clusters of the optic lobe and the whole brain, few of the article's cell type profiles have a one-to-one cluster (T1, Tm1, Dm8, Dm9, Pm3); several match one cluster together (R1-6, R7, R8 subtypes in cluster 53; L1 to L5 in cluster 20; Lawf1 and Lawf2; T4 and T5), and others have none (Dm4, Dm11, Mi4, Tm2, Tm20, LPLC1).
 
 ### [[Eckstein 2024]]
 
@@ -175,6 +222,23 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 - [[Eckstein 2024#^c41|c41]] *interpretation*. Simulating connectomes at whole-nervous-system scale may be possible with these predictions, but adding postsynaptic receptor expression can make brain models more accurate.
 - [[Eckstein 2024#^c42|c42]] *interpretation*. Before connection signs are accurate, the authors list as outstanding the transmitter mispredictions, other transmitters (histamine, tyramine, glycine, nitric oxide, about 53 neuropeptides), monoaminergic and peptidergic co-transmission, postsynaptic receptor expression and gap junctions.
 - [[Eckstein 2024#^c43|c43]] *interpretation*. Beyond the fast transmitters, the synaptic budget spent on axo-axonic connections and the skew of excitation to inhibition on axons suggest different circuit logic around axons and dendrites.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c01|c01]] *observation*. GluClα, the glutamate-gated chloride channel subunit, is found in the dendrites of T4 neurons in the medulla, as discrete puncta, when a tagged copy is expressed in T4/T5.
+- [[Fendl 2020#^c02|c02]] *observation*. T5 neurons have no GluClα in their dendrites in the lobula.
+- [[Fendl 2020#^c03|c03]] *observation*. Both T4 and T5 neurons carry GluClα in their axon terminals in the lobula plate.
+- [[Fendl 2020#^c10|c10]] *interpretation*. T4 is concluded to receive an inhibitory glutamatergic input from Mi9, through GluClα.
+- [[Fendl 2020#^c11|c11]] *interpretation*. GluClα in T4 and T5 axon terminals is suggested to be a place where lobula plate intrinsic neurons (LPi) inhibit T4 and T5 presynaptically.
+- [[Fendl 2020#^c12|c12]] *observation*. The GABA-A receptor subunit Rdl is found in the dendrites of both T4 and T5, and not in their axon terminals, when a tagged copy is expressed in T4/T5.
+- [[Fendl 2020#^c13|c13]] *observation*. On single T4 and T5 dendrites Rdl is at the proximal base, mostly in strong clusters, and less in the central area and toward the tips.
+- [[Fendl 2020#^c16|c16]] *interpretation*. T4 and T5 are concluded to receive GABAergic inhibition through Rdl on their dendrites.
+- [[Fendl 2020#^c17|c17]] *observation*. The nicotinic subunit Dα7, expressed from a UAS line in T4/T5, is found in the dendrites of both T4 and T5 and not in their axon terminals.
+- [[Fendl 2020#^c20|c20]] *interpretation*. T5 dendrites have about 60 cholinergic input synapses (from Tm9, at the distal tips) with no matching Dα7 puncta; they are suggested to act through other receptors, such as muscarinic ones.
+- [[Fendl 2020#^c26|c26]] *interpretation*. RNA sequencing is judged not to settle which receptors a cell uses at which input: transcript and protein levels are not tied, and transcripts carry no place in the cell.
+- [[Fendl 2020#^c27|c27]] *interpretation*. A receptor's place on a cell is said to be able to change which input is excited or inhibited, so that transcripts alone can mislead about the sign of a connection.
 
 ### [[FPGAFly 2026]]
 

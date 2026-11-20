@@ -75,6 +75,26 @@ Female D. melanogaster, 3-4 days after eclosion, pan-neuronal GCaMP6f, head-fixe
 
 - [[Brezovec 2024#^c21|c21]] *anatomy*. The forward-velocity network included an octopaminergic neuron, OA-VPM3.
 
+### [[Cachero 2026]]
+
+Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
+
+- [[Cachero 2026#^c02|c02]] *definition*. A neuron is called aminergic only if it co-expresses the vesicular monoamine transporter Vmat and the markers of one monoamine: Tdc2 present and Tbh absent for tyramine, Tdc2 and Tbh for octopamine, Ddc and ple for dopamine, Trh and Ddc for serotonin, Hdc for histamine.
+- [[Cachero 2026#^c05|c05]] *observation*. Aminergic transmission in the nerve cord belongs to a small number of primary neurons.
+
+### [[Davie 2018]]
+
+Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
+
+- [[Davie 2018#^c03|c03]] *observation*. Monoaminergic neurons all express *Vmat* and are divided into serotonergic (*SerT*), octopaminergic/tyraminergic (*Tdc2*) and dopaminergic (*ple*) neurons.
+- [[Davie 2018#^c04|c04]] *observation*. Cells that express *Tdc2* split into two subclusters: octopaminergic neurons, which are *Tbh* positive, and tyraminergic neurons, which are *Tbh* negative.
+
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c30|c30]] *observation*. Receptors for serotonin, dopamine, octopamine and neuropeptides were widespread; octopamine receptors were expressed in broad but gene- and cell-type specific patterns, and Oamb protein was found in specific lamina neurons and glia, including Lawf2.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.

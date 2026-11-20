@@ -833,3 +833,42 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 - At every weight from 0.2 mV up the network is in its saturated state while the sugar is on; at 0.175 and 0.15 mV some flies are and some are not.
 - The inputs are not the same on the two connectomes: 34 sugar cells of the labellum here against the 21 the published model drives on FlyWire. And [[MN9]]'s rate here is read in a saturated network, which FlyWire's is not.
 
+## 25. Where MaleCNS's extra contacts are, and a correction class by class
+
+2026-11-20, for [[Q014 cause of runaway|Q014]], hypothesis H2.
+
+**The comparison** (`uv run python scripts/contact-counts/compare.py ~/.drosophila <FlyWire's table of neuron annotations>`). The tables of connections the two graphs are built from: MaleCNS v1.0, the neurons of the brain, against FlyWire materialisation 783 as the published model's files give it. A cell type is matched by name (a male neuron's `flywireType`, its `type` where that is empty). Kept: pairs of types with the same number of cells in both animals and at least 20 contacts in the female; 99,810 pairs. The figure is male contacts over female, summed over the pairs, with the median pair after it.
+
+| Connections | Pairs of types | Male over female, summed | Median pair |
+|---|---|---|---|
+| All | 99,810 | 1.54 | 1.39 |
+| Central brain onto central brain | 67,213 | 1.53 | 1.38 |
+| of those, where each type also contacts the other | 12,344 | 1.69 | 1.52 |
+| of those, a type onto itself | 502 | 2.39 | 1.74 |
+| Onto descending neurons | 13,719 | 1.62 | 1.49 |
+| Onto the motor neurons of the brain | 1,123 | 1.37 | 1.11 |
+| Visual projection neurons onto central brain | 3,761 | 1.25 | 1.14 |
+| Optic lobe onto optic lobe | 245 | 1.23 | 1.07 |
+| From the local neurons of the antennal lobe | 1,593 | 1.93 | 1.84 |
+| Onto the local neurons of the antennal lobe | 1,310 | 2.07 | 2.02 |
+| From Kenyon cells | 18 | 2.49 | 2.17 |
+| From dopamine neurons | 116 | 2.53 | 2.25 |
+| From mushroom body output neurons | 1,123 | 1.20 | 1.09 |
+| From projection neurons of the antennal lobe | 3,511 | 1.44 | 1.18 |
+| Onto projection neurons of the antennal lobe | 1,757 | 1.68 | 1.59 |
+
+- With only connections of at least 5 contacts counted in both, the figures move by a few hundredths (1.55 overall; a type onto itself 2.53).
+- The two animals differ in sex as well as in how they were imaged and how their synapses were found; this comparison cannot tell those apart. Most optic lobe types do not pass the test of equal cell numbers, so the optic lobe's rows rest on few pairs.
+- The 1.9 of [[plan]], section [[plan#8. Risks|8]], is input contacts per neuron over the whole graph, a different measure.
+
+**The correction as an experiment** (`contacts-brought-to-the-other-connectomes-class-by-class.json`, `contacts-class-by-class-and-the-sugar-pathway.json`; the published signs; 12 seeds; sugar on the labellum for 300 ms). A scale for all the outputs of a class is coarse beside a comparison by pair of types.
+
+| | `spikes` 200 to 700 ms after the sugar ended | Central brain, Hz | Kenyon cells, Hz | Local neurons of the antennal lobe, Hz | [[MN9]] while the sugar is on |
+|---|---|---|---|---|---|
+| The published model | 1,212,944 ± 3,713 | 32.9 | 122 | 180 | 85.8 ± 6.2 |
+| Weight divided by 1.54 (0.179 mV) | 598,109 ± 1,838 | 17.2 | 53.1 | 145 | 46.5 ± 4.9 |
+| The same, and the outputs of the antennal lobe's local neurons, the Kenyon cells and the dopamine neurons scaled by the rest of their excess (0.80, 0.62, 0.61) | 417,428 ± 1,916 | 11.7 | 21.0 | 138 | 45.8 ± 6.2 |
+| The published weight, and only those three classes' outputs brought to FlyWire's counts (0.52, 0.40, 0.40) | 635,753 ± 6,073 | 15.5 | 16.7 | 163 | 88.8 ± 11.3 |
+
+- Bringing three classes' outputs to FlyWire's counts halves what remains and leaves the sugar pathway as strong as in the published model. No arm brings the network to rest: the antennal lobe's local neurons still fire at 138 to 163 Hz and its projection neurons at 88 to 103.
+

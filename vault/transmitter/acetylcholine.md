@@ -99,12 +99,45 @@ Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) a
 - [[Braun 2024#^c10|c10]] *interpretation*. The three command-like neurons are predicted cholinergic from electron microscopy, and the authors take them therefore probably to excite their downstream descending neurons.
 - [[Braun 2024#^c11|c11]] *model*. The sign of a connection in the authors' network analysis is excitatory for the transmitter acetylcholine and inhibitory for GABA.
 
+### [[Cachero 2026]]
+
+Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
+
+- [[Cachero 2026#^c01|c01]] *definition*. A neuron's fast transmitter is called by whichever of three genes is expressed highest in it: the vesicular acetylcholine transporter VAChT (cholinergic), Gad1 (GABAergic) or VGlut (glutamatergic).
+- [[Cachero 2026#^c03|c03]] *observation*. Within a trajectory of the atlas (a hemilineage), cells expressed mainly one fast transmitter.
+- [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
+- [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
 
 - [[Dallmann 2026#^c08|c08]] *interpretation*. RRN is predicted from the neurotransmitter classification of the connectome to be cholinergic, which the authors take to mean it excites its targets.
 - [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
+
+### [[Davie 2018]]
+
+Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
+
+- [[Davie 2018#^c01|c01]] *measurement*. Of the 56,902 cells kept, 24,802 (43.6%) are called cholinergic by *VAChT*, 13,296 (23.4%) glutamatergic by *VGlut* and 6,177 (10.8%) GABAergic by *Gad1*.
+- [[Davie 2018#^c02|c02]] *definition*. A cluster is given a transmitter by comparing the markers found for it with published marker genes of known cell types; the figure legend names *VAChT* for cholinergic, *VGlut* for glutamatergic and *Gad1* for GABAergic cells.
+- [[Davie 2018#^c10|c10]] *observation*. Large unannotated clusters at the centre of the plot express cholinergic, GABAergic and glutamatergic markers and have no marked gene signature.
+- [[Davie 2018#^c12|c12]] *model*. When cells are clustered by regulatory networks (SCENIC), they group along one axis by transmitter type, with *acj6* and *ap* predicted for cholinergic, *fkh* and *svp* for glutamatergic, and *croc* and *Lim3* for GABAergic neurons.
+
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c14|c14]] *definition*. Transmitters are assigned from four marker genes: Hdc for histamine, Gad1 for GABA, VAChT for acetylcholine and VGlut for glutamate.
+- [[Davis 2020#^c16|c16]] *observation*. The cholinergic marker ChAT matched VAChT almost perfectly across cell types. The one exception, ChAT without VAChT in the R7 driver line, is put down to dorsal rim R8 cells labelled by that driver.
+- [[Davis 2020#^c19|c19]] *observation*. Both Mi15 drivers express dopaminergic and cholinergic markers.
+- [[Davis 2020#^c20|c20]] *observation*. Neuron type T1 expressed none of the markers VGlut, VAChT, Vmat and Gad1. It does not express bruchpilot, and electron microscopy has found few T1 presynaptic sites.
+- [[Davis 2020#^c21|c21]] *interpretation*. Where the article's transmitter assignments differ from earlier ones made with reporter transgenes, the authors attribute the difference to unfaithful transgene expression and judge their own assignments more reliable.
+- [[Davis 2020#^c22|c22]] *observation*. Lim3 is expressed in the GABAergic Dm10 and not in the other Dm cell types profiled; the legend says Lim3 was not expressed in cholinergic Dm12, and also that all other Dms in the group are glutamatergic.
+- [[Davis 2020#^c23|c23]] *observation*. Both R8 drivers express cholinergic and histaminergic markers; the cholinergic marker VAChT was found as tagged protein in R8 medulla terminals and not in R7.
+- [[Davis 2020#^c24|c24]] *observation*. All seven R8 targets that are in the dataset and identified by electron microscopy (Dm9, Mi1, Mi4, Mi15, R7, L1, Tm20) express one or more nicotinic subunits.
+- [[Davis 2020#^c27|c27]] *interpretation*. From the transcripts and the targets' receptors, the authors conclude that R8 cells have a dual histaminergic and cholinergic phenotype; the spatial pattern fits either co-release or separately regulated release from different vesicles at the same sites.
+- [[Davis 2020#^c38|c38]] *observation*. The inputs to T5 (Tm1, Tm2, Tm4, Tm9) are all cholinergic, whereas the inputs to T4 are a mixture of GABAergic (C3, Mi4), cholinergic (Mi1, Tm3) and glutamatergic (Mi9) cell types, which the authors take to suggest different input signs.
 
 ### [[Eckstein 2024]]
 
@@ -122,6 +155,18 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 - [[Eckstein 2024#^c28|c28]] *observation*. In the HemiBrain, 30% of hDelta neurons of the fan-shaped body were predicted cholinergic and 45% dopaminergic, and 40% of vDelta neurons glutamatergic and 35% dopaminergic, while in FlyWire they come out 83% and 85% cholinergic.
 - [[Eckstein 2024#^c29|c29]] *observation*. GABAergic neurons have more input neurons and more downstream targets than cholinergic ones, are smaller by cable length, more local and less polarized.
 - [[Eckstein 2024#^c30|c30]] *observation*. GABAergic connections show a greater synaptic count than cholinergic ones, and sit slightly closer to the target neuron's primary branch point.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c17|c17]] *observation*. The nicotinic subunit Dα7, expressed from a UAS line in T4/T5, is found in the dendrites of both T4 and T5 and not in their axon terminals.
+- [[Fendl 2020#^c18|c18]] *observation*. On single T4 and T5 dendrites Dα7 is along the central area and the distal tips, and absent from the proximal base.
+- [[Fendl 2020#^c19|c19]] *measurement*. A T4 dendrite carries on average 92.67 Dα7 puncta (SD 18.67, n = 6) and a T5 dendrite 110.6 (SD 21.53, n = 5), against 86.45 (SD 14.37) and 160.50 (SD 26.93) cholinergic input synapses per T4 and T5 cell in electron microscopy (n = 20 each); the T4 pair does not differ (p = 0.46) and the T5 pair does (p = 2.1e-4, t-test).
+- [[Fendl 2020#^c20|c20]] *interpretation*. T5 dendrites have about 60 cholinergic input synapses (from Tm9, at the distal tips) with no matching Dα7 puncta; they are suggested to act through other receptors, such as muscarinic ones.
+- [[Fendl 2020#^c21|c21]] *observation*. Dα7 overexpressed in Mi1, a cell said by RNA sequencing not to express Dα7, goes to medulla layers 1 and 5, where Mi1 receives cholinergic input.
+- [[Fendl 2020#^c22|c22]] *interpretation*. The tagged Dα7 line marks nicotinic acetylcholine receptors in general and cannot show which subunits a synapse has.
+- [[Fendl 2020#^c23|c23]] *observation*. Overexpressed Dα7 is stronger in medulla layer 10 and lobula layer 1 than the endogenous protein, as judged by an antibody and by a Trojan-Gal4 line.
 
 ### [[Groschner 2022]]
 

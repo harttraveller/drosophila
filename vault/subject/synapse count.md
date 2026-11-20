@@ -157,6 +157,12 @@ Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell pa
 - [[Dallmann 2026#^c11|c11]] *model*. Connections of fewer than five synapses were left out of the connectome analyses, in FlyWire and in MANC.
 - [[Dallmann 2026#^c12|c12]] *model*. The net excitation of a descending neuron from RRN was computed by normalising all synapse weights to input fractions, so that the inputs to each cell sum to 1, then multiplying the matrix by itself and adding it to the original matrix, giving a 2-hop effective connectivity.
 
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c43|c43]] *anatomy*. The main GABAergic inputs to L1 and L2 are the neurons C2 and C3, by synapse counts and the article's transmitter calls.
+
 ### [[Eckstein 2024]]
 
 Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
@@ -168,6 +174,17 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 - [[Eckstein 2024#^c35|c35]] *measurement*. Of the synaptic budget, axo-dendritic connections take 55% in FlyWire and 48% in HemiBrain, axo-axonic 22% and 20%, and dendro-dendritic 19% and 21%; putative inhibitory connections are two-thirds of the axo-axonic sub-budget.
 - [[Eckstein 2024#^c39|c39]] *measurement*. Of automatically detected presynapses in FAFB-FlyWire, 32% were erroneous on human review of 4,306 sampled; the chosen cleft-score threshold removes about 13% of valid and about 60% of erroneous detections.
 - [[Eckstein 2024#^c40|c40]] *measurement*. After filtering, the raw number of presynapses per neuron differs between datasets: median 202 in FAFB-FlyWire and median 386 in HemiBrain.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c05|c05]] *measurement*. A T4 dendrite carries on average 20.5 GluClα puncta (SD 4.98, n = 8 dendrites), against 23.0 glutamatergic input synapses from Mi9 per T4 cell in electron microscopy (SD 9.34, n = 20); the two do not differ (t-test, p = 0.37).
+    - supported by [[Fendl 2020#^c06]]
+- [[Fendl 2020#^c06|c06]] *interpretation*. The GluClα puncta are taken to be single postsynaptic receptor clusters, each at one Mi9 to T4 synapse.
+    - supports [[Fendl 2020#^c05]]
+- [[Fendl 2020#^c14|c14]] *measurement*. A T4 dendrite carries on average 40.4 Rdl puncta (SD 12.17, n = 18) and a T5 dendrite 42.2 (SD 8.88, n = 10), against 40.5 (SD 7.67) and 37.0 (SD 8.05) GABAergic input synapses per T4 and T5 cell in electron microscopy (n = 20 each); neither pair differs (t-test, p = 0.99 and p = 0.13).
+- [[Fendl 2020#^c19|c19]] *measurement*. A T4 dendrite carries on average 92.67 Dα7 puncta (SD 18.67, n = 6) and a T5 dendrite 110.6 (SD 21.53, n = 5), against 86.45 (SD 14.37) and 160.50 (SD 26.93) cholinergic input synapses per T4 and T5 cell in electron microscopy (n = 20 each); the T4 pair does not differ (p = 0.46) and the T5 pair does (p = 2.1e-4, t-test).
 
 ### [[FPGAFly 2026]]
 

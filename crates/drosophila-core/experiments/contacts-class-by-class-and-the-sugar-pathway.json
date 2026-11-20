@@ -1,0 +1,266 @@
+{
+  "source": "Shiu et al. 2024; this project's comparison of the two connectomes' contact counts",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "weight divided by 1.54",
+      "about": "Every contact alike: MaleCNS's brain has 1.54 times FlyWire's contacts over the pairs of cell types with the same number of cells in both (scripts/contact-counts/compare.py).",
+      "model": {
+        "weight": 0.17857
+      }
+    },
+    {
+      "name": "weight divided by 1.54, three classes by their own ratios",
+      "about": "As above, and the outputs of three classes brought down by the rest of their own excess: local neurons of the antennal lobe (1.93 times FlyWire's), Kenyon cells (2.49) and dopamine neurons (2.53).",
+      "model": {
+        "weight": 0.17857
+      },
+      "edges": [
+        {
+          "from": {
+            "class": [
+              "ALLN"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.8
+        },
+        {
+          "from": {
+            "class": [
+              "Kenyon_Cell"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.62
+        },
+        {
+          "from": {
+            "class": [
+              "DAN"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.61
+        }
+      ]
+    },
+    {
+      "name": "published weight, three classes brought to FlyWire's counts",
+      "about": "The published weight, and only the outputs of the three classes scaled to FlyWire's counts (by 1/1.93, 1/2.49 and 1/2.53).",
+      "edges": [
+        {
+          "from": {
+            "class": [
+              "ALLN"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.52
+        },
+        {
+          "from": {
+            "class": [
+              "Kenyon_Cell"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.4
+        },
+        {
+          "from": {
+            "class": [
+              "DAN"
+            ]
+          },
+          "to": {
+            "superclass": [
+              "ol_intrinsic",
+              "cb_intrinsic",
+              "vnc_intrinsic",
+              "visual_projection",
+              "vnc_sensory",
+              "ol_sensory",
+              "cb_sensory",
+              "ascending_neuron",
+              "descending_neuron",
+              "vnc_motor",
+              "visual_centrifugal",
+              "sensory_ascending",
+              "cb_motor",
+              "vnc_efferent",
+              "cb_endocrine"
+            ]
+          },
+          "scale": 0.4
+        }
+      ]
+    }
+  ],
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    }
+  },
+  "seeds": 12,
+  "name": "contacts class by class and the sugar pathway",
+  "about": "The arms of `contacts-brought-to-the-other-connectomes-class-by-class.json`, with the measures taken while sugar is on the labellum (100 to 300 ms): whether the published model's headline pathway still works in each.",
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.1,
+        0.3
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "weight divided by 1.54",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "weight divided by 1.54, three classes by their own ratios",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "published weight, three classes brought to FlyWire's counts",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    }
+  ]
+}

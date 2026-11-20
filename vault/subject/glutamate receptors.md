@@ -42,6 +42,17 @@ The receptors through which glutamate acts on a neuron or a muscle: the chloride
 - Sources say glutamate can excite or inhibit in the fly ([[Eckstein 2024#^c23]], [[Lin 2024#^c08]], [[Shiu 2024#^c32]]). Tm5c is proposed as an excitatory glutamate target ([[Karuppudurai 2014#^c13]]), and the MBON26 to DNa03 circuit as one ([[Eckstein 2024#^c26]]). All of these rest on expression or suspicion, not on a recorded excitatory glutamate response in a fly neuron.
 - A fixed negative sign gives no cell-type dependence. About 80% of central-brain neurons express both GluClα RNA and an excitatory ionotropic receptor RNA ([[Eckstein 2024#^c22]]), so most neurons could in principle respond either way.
 
+*Added 2026-11-20, later, from three more sources read for which cells carry which receptors ([[Davis 2020]], [[Fendl 2020]], [[Davie 2018]]); written by the agent from their claims.*
+
+- **Transcripts by cell type exist for the optic lobe.** One study profiled 67 cell types, 53 of them of the visual system, and calls each gene on or off in each type by a model with a stated threshold: on at a probability of 0.8 or more ([[Davis 2020#^c01]], [[Davis 2020#^c02]], [[Davis 2020#^c03]]). Transcript carried over from neighbouring cells can give a false call ([[Davis 2020#^c10]], [[Davis 2020#^c13]]).
+- **Most cell types carry receptors for most transmitters**, glutamate among them ([[Davis 2020#^c29]]). GluClα is called on in most but not all profiled types ([[Davis 2020#^c31]]); it is predicted absent from the photoreceptors ([[Davis 2020#^c33]]) and from Dm9 ([[Davis 2020#^c36]]), and the protein is not seen in T1 ([[Fendl 2020#^c07]]).
+- **Predicted excitation by glutamate, from receptors, in three places; none recorded.** Dm8 onto Dm9, because Dm9 is predicted to lack the chloride channel ([[Davis 2020#^c36]]). The lamina's Lai cells onto their several targets, where one cell's glutamate is predicted to act differently by target ([[Davis 2020#^c37]]); a kainate-type subunit is found only in the photoreceptors ([[Davis 2020#^c34]]) and another is enriched in Lai itself ([[Davis 2020#^c35]]). With Dm8 onto Tm5c ([[Karuppudurai 2014#^c13]]), both targets of Dm8 for which a prediction exists are predicted to be excited.
+- **Where on the cell the receptor sits matters.** The tagged GluClα protein is at the distal tips of T4's dendrites, one cluster to each synapse from Mi9 by the count ([[Fendl 2020#^c04]], [[Fendl 2020#^c05]]), and in the axon terminals of T4 and T5, and it is absent from T5's dendrites ([[Fendl 2020#^c01]], [[Fendl 2020#^c02]], [[Fendl 2020#^c03]]). So one cell type has the channel at one of its inputs and at its output and not at another. The authors conclude that transcripts alone can mislead about a connection's sign ([[Fendl 2020#^c27]]).
+- **A whole-brain atlas of single cells gives the transmitter of a cluster and not its receptors in its text**: 23.4% of 56,902 cells are called glutamatergic by *VGlut* ([[Davie 2018#^c01]]).
+- **Not settled by these:** the calls for each gene in each cell type are in the sources' data and figures and not in their text ([[Davis 2020]], under Leads: the article's website, its deposit at GEO and Figure 7). Two more sources read for this say nothing of receptors ([[Ozel 2021]], whose expression tables are in its supplementary files, and [[Cachero 2026]]).
+
+**Against the model's assumption, added:** three predicted cases of excitation, all from receptor transcripts ([[Davis 2020#^c36]], [[Davis 2020#^c37]], [[Karuppudurai 2014#^c13]]). **For it, added:** GluClα is on in most profiled cell types ([[Davis 2020#^c31]]) and sits at the synapse where the one recorded inhibition by glutamate in the living fly takes place ([[Fendl 2020#^c05]], [[Groschner 2022#^c01]]).
+
 ## In the project
 
 - The model has no receptors: the sending neuron's transmitter gives the sign ([[sign of transmission]]).
@@ -69,6 +80,19 @@ Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell pa
 
 - [[Dallmann 2026#^c14|c14]] *observation*. The descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or as excitatory.
 
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c29|c29]] *observation*. Neurotransmitter receptors are in general broadly expressed, so that each cell type can detect several transmitters; nearly all cells expressed receptors for acetylcholine, GABA and glutamate, and with the exception of histamine most cells express receptors or subunits for nearly all transmitters.
+- [[Davis 2020#^c31|c31]] *observation*. The glutamate-gated chloride channel GluClα, thought to be the main mediator of inhibitory glutamatergic transmission in flies, is expressed in most but not all of the cell types profiled.
+- [[Davis 2020#^c32|c32]] *observation*. GluClα tagged with GFP is seen in the optic lobe in many lamina neurons and in proximal satellite, epithelial and marginal glia.
+- [[Davis 2020#^c33|c33]] *observation*. The transcripts predict that GluClα is absent from some cell types, including photoreceptors, and strongly expressed in epithelial glia.
+- [[Davis 2020#^c34|c34]] *observation*. The kainate receptor subunit EKAR (Ekar) was detected only in photoreceptor neurons (R1-6, R7 and R8).
+- [[Davis 2020#^c35|c35]] *observation*. The kainate-type subunit CG3822 was strongly enriched in the lamina interneurons Lai, the only known source of vesicular glutamate release in the lamina.
+- [[Davis 2020#^c36|c36]] *interpretation*. Dm9 is predicted to lack GluClα, so that glutamatergic input to Dm9 from Dm8 may be excitatory; Dm9 and Lai are both glutamatergic and express the histamine receptor ort.
+- [[Davis 2020#^c37|c37]] *interpretation*. The same glutamate released by Lai is predicted to have very different effects on different targets, because of the receptors they carry; glutamate may be inhibitory or excitatory depending on them.
+
 ### [[Eckstein 2024]]
 
 Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
@@ -78,6 +102,24 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 - [[Eckstein 2024#^c26|c26]] *interpretation*. In a circuit from the mushroom body output neuron MBON26 to the descending neuron DNa03 through the predicted glutamatergic LAL051, the authors suspect that glutamate excites DNa03 and inhibits MBON26, so that glutamate both excites and inhibits in one circuit.
 - [[Eckstein 2024#^c41|c41]] *interpretation*. Simulating connectomes at whole-nervous-system scale may be possible with these predictions, but adding postsynaptic receptor expression can make brain models more accurate.
 - [[Eckstein 2024#^c42|c42]] *interpretation*. Before connection signs are accurate, the authors list as outstanding the transmitter mispredictions, other transmitters (histamine, tyramine, glycine, nitric oxide, about 53 neuropeptides), monoaminergic and peptidergic co-transmission, postsynaptic receptor expression and gap junctions.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c01|c01]] *observation*. GluClα, the glutamate-gated chloride channel subunit, is found in the dendrites of T4 neurons in the medulla, as discrete puncta, when a tagged copy is expressed in T4/T5.
+- [[Fendl 2020#^c02|c02]] *observation*. T5 neurons have no GluClα in their dendrites in the lobula.
+- [[Fendl 2020#^c03|c03]] *observation*. Both T4 and T5 neurons carry GluClα in their axon terminals in the lobula plate.
+- [[Fendl 2020#^c04|c04]] *observation*. In single T4 dendrites GluClα sits mostly at the distal tips, in all four T4 subtypes.
+- [[Fendl 2020#^c05|c05]] *measurement*. A T4 dendrite carries on average 20.5 GluClα puncta (SD 4.98, n = 8 dendrites), against 23.0 glutamatergic input synapses from Mi9 per T4 cell in electron microscopy (SD 9.34, n = 20); the two do not differ (t-test, p = 0.37).
+    - supported by [[Fendl 2020#^c06]]
+- [[Fendl 2020#^c06|c06]] *interpretation*. The GluClα puncta are taken to be single postsynaptic receptor clusters, each at one Mi9 to T4 synapse.
+    - supports [[Fendl 2020#^c05]]
+- [[Fendl 2020#^c07|c07]] *observation*. GluClα protein is not detected in T1, a cell type said by an RNA-sequencing study to lack GluClα transcripts.
+- [[Fendl 2020#^c08|c08]] *observation*. Endogenous GluClα, tagged in the gene (FlpTag), has the same distribution as the overexpressed copy: in T4 dendrites, not in T5 dendrites, and in the axon terminals of both.
+- [[Fendl 2020#^c09|c09]] *observation*. Pan-neuronally, GluClα is seen in all neuropils of the optic lobe.
+- [[Fendl 2020#^c10|c10]] *interpretation*. T4 is concluded to receive an inhibitory glutamatergic input from Mi9, through GluClα.
+- [[Fendl 2020#^c11|c11]] *interpretation*. GluClα in T4 and T5 axon terminals is suggested to be a place where lobula plate intrinsic neurons (LPi) inhibit T4 and T5 presynaptically.
 
 ### [[Groschner 2022]]
 

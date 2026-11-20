@@ -129,11 +129,39 @@ Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), w
 - [[Berg 2026#^c40|c40]] *interpretation*. A connectome is a structural wiring diagram: functional analysis is needed to confirm what it predicts about information flow and behaviour, and it is a snapshot of the lifetime of one animal.
 - [[Berg 2026#^c41|c41]] *interpretation*. The authors name brain-scale simulation studies as the recent success to build on, and expect in silico manipulation of connectivity and activity to help understand dimorphic elements.
 
+### [[Cachero 2026]]
+
+Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
+
+- [[Cachero 2026#^c08|c08]] *measurement*. A set of hemilineages of the atlas was matched to the connectome and the sizes of the hemilineages agree between the two.
+- [[Cachero 2026#^c09|c09]] *measurement*. Hemilineage identity was given to over 95% of secondary neurons and 44% of primary neurons of the atlas, each hemilineage linked to groups of on average 153 neurons and 60 types of the connectome.
+- [[Cachero 2026#^c10|c10]] *definition*. The markers of a hemilineage shown in Extended Data Fig. 3b are the top three genes with log2 fold change above 0.5, in more than 70% of the hemilineage's cells and fewer than 20% of the other cells of the dataset.
+
+### [[Davie 2018]]
+
+Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
+
+- [[Davie 2018#^c13|c13]] *definition*. Cell clusters are connected to known cell types in two ways: by comparing each cluster's markers with published marker genes, and by regressing the clusters on published bulk transcriptomes of fly brain subpopulations.
+- [[Davie 2018#^c14|c14]] *definition*. A cluster's marker genes were found by differential expression with Seurat's *bimod* model at default parameters; genes with an average count below 0.001 were removed before clustering.
+- [[Davie 2018#^c15|c15]] *measurement*. Genes seen in bulk brain RNA-seq are seen in the single-cell data (r² = 0.918 between the two); the genes not detected in single cells are low in bulk.
+- [[Davie 2018#^c16|c16]] *measurement*. The median number of genes detected per cell is 1,308 at 0 days and 810 at 50 days.
+- [[Davie 2018#^c17|c17]] *measurement*. The numbers of UMIs and of genes expressed per cell fall exponentially with age in both strains, in all neuronal and glial cell types.
+- [[Davie 2018#^c18|c18]] *observation*. All clusters but one (cluster 23) are reproducible between male and female brains, between the two strains, across ages and between technical replicates.
+- [[Davie 2018#^c19|c19]] *observation*. Annotation gave 37 directly named cell types out of 87 clusters; most neuronal types with known markers map to a cluster.
+- [[Davie 2018#^c20|c20]] *measurement*. A cluster can hold several cell types: cluster 61 has 232 cells, while about 18 neurons are labelled by R23E10-Gal4; subclustering it gave seven subclusters, one matching 66% of the labelled single cells.
+- [[Davie 2018#^c21|c21]] *observation*. Kenyon cells of one mushroom body lobe could not be divided into subtypes, because they separate by age and sex, not by cell type.
+
 ### [[Eckstein 2024]]
 
 Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
 
 - [[Eckstein 2024#^c41|c41]] *interpretation*. Simulating connectomes at whole-nervous-system scale may be possible with these predictions, but adding postsynaptic receptor expression can make brain models more accurate.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c26|c26]] *interpretation*. RNA sequencing is judged not to settle which receptors a cell uses at which input: transcript and protein levels are not tied, and transcripts carry no place in the cell.
 
 ### [[FPGAFly 2026]]
 
@@ -336,6 +364,29 @@ Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C
 - [[Ozdil 2026#^c24|c24]] *model*. A neuron is silenced in the model by setting all its postsynaptic connections to zero.
 - [[Ozdil 2026#^c27|c27]] *model*. Some neurons or clusters of the model (the inhibitory DN52 and c62, and the neck premotor cluster c64) are inactive in the intact network during JO-F stimulation, and others were not effective when silenced, which the authors put down to redundancy or to inactivity.
 - [[Ozdil 2026#^c31|c31]] *model*. The authors designed the free parameters so that they start in plausible ranges, to keep any group of neurons from dominating the network by abnormally high activity at the start.
+
+### [[Ozel 2021]]
+
+Female Canton-S, dissected within 3 days of eclosion (adult) or at set pupal stages (P15 to P70), 25 °C; optic lobes only; single-cell RNA sequencing (10x Chromium), 109,743 adult cells; clusters matched to cell types by correlation with bulk transcriptomes of sorted types and by marker stainings.
+
+- [[Ozel 2021#^c01|c01]] *measurement*. The adult optic lobe clusters were matched to named cell types by the Pearson correlation between a cluster's average gene expression and published bulk transcriptomes of purified types; 53 of the 54 types with a bulk transcriptome found a cluster, and LPi3-4 did not.
+- [[Ozel 2021#^c02|c02]] *measurement*. A cluster was taken as the match of a bulk-sequenced type when the best correlation exceeded the second best by at least 0.05; LC16 matched with a gap of only 0.03, which is put down to the likeness of the LC types' transcriptomes.
+- [[Ozel 2021#^c03|c03]] *measurement*. Eight further types (LC12, LC14, LC17, Pm1, T2a, TmY4, TmY8, TmY14) were assigned to clusters from the binarized expression of combinations of protein markers seen by antibody or reporter line, not by correlation with a transcriptome.
+- [[Ozel 2021#^c04|c04]] *measurement*. 61 of the 172 adult neuronal clusters were identified with a named cell type; the others carry no type name.
+- [[Ozel 2021#^c05|c05]] *observation*. Rare types were resolved: Dm4 and Dm1, about 40 cells each in an optic lobe, each had its own cluster.
+- [[Ozel 2021#^c06|c06]] *interpretation*. A gene's transcript count is not read as protein: the transcript level matching a given amount of protein can differ up to 50 fold from one gene to another, so a binarized ON or OFF call is used to say whether a gene is expressed in a cluster.
+- [[Ozel 2021#^c07|c07]] *definition*. Mixture modelling calls a gene ON or OFF in each cluster by the probability that its level belongs to the ON state, found by comparing many cell types; for a gene with a single state across types, ON or OFF is decided against the distribution of levels in confidently two-state genes.
+- [[Ozel 2021#^c08|c08]] *definition*. For binarization each cluster was split into two pseudo-replicates, each the averaged non-normalized expression of half the libraries; the ambient-RNA cluster 192 and, at P15, neuroblasts, ganglion mother cells and immature neurons were left out.
+- [[Ozel 2021#^c09|c09]] *observation*. Binarization can be wrong: a gene with three or more levels of expression can have an intermediate level called ON or OFF wrongly, and a gene not expressed in the optic lobe can be called ON in a cluster where a few cells carry a stray UMI of it; unimodal genes, which are the ones that can be falsely ON, are 6.4% of the genes of the adult dataset.
+- [[Ozel 2021#^c10|c10]] *definition*. For a two-state gene, the share of cells with at least one UMI of the gene in the clusters where it is ON (freq_cell_ON) is the measure of how far an ON call can be trusted: the higher, the more sure.
+- [[Ozel 2021#^c11|c11]] *observation*. Ambient RNA released by glia broken in dissociation shows up in the data: one cluster (192) is mostly low-quality transcriptomes from such RNA, and 4 of the 172 neuronal clusters (38, 85, 102, 120) probably hold much low-quality material.
+- [[Ozel 2021#^c12|c12]] *observation*. The transcriptomes of the LC types are very similar, so that their clusters are separated with small correlation gaps.
+- [[Ozel 2021#^c13|c13]] *observation*. T4 and T5 neurons (eight subtypes) matched one cluster in the adult, and Dm3 and Tm9 were split in two only at P50 and earlier; classifiers trained on the P50 subgroups of Dm3 and Tm9 did not carry back onto adult clusters (out-of-bag error above 20%).
+- [[Ozel 2021#^c14|c14]] *interpretation*. Cell-type identification from adult transcriptomes alone can miss types that differ in morphology and connectivity but converge to one transcriptome in the adult.
+- [[Ozel 2021#^c15|c15]] *observation*. Dorsal and ventral subtypes of Tm9, Tm4 and one unnamed cluster (62) differ in only a few genes (Wnt4, Wnt10, mamo, frizzled and a few others out of thousands) and do not form separate clusters in the adult.
+- [[Ozel 2021#^c16|c16]] *observation*. Two transient neuron populations, absent from the adult, express the vesicular transporter portabella (prt) with Follistatin and dimmed.
+- [[Ozel 2021#^c17|c17]] *observation*. Genes for synapse formation and for membrane potential are upregulated in neurons around P50 to P70, and adult markers are dominated by energy metabolism terms.
+- [[Ozel 2021#^c18|c18]] *definition*. Summary tables of average expression, binarized expression and differentially expressed genes are given for all clusters at all stages, besides the annotated objects with raw data.
 
 ### [[Pospisil 2024]]
 

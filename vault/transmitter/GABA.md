@@ -95,11 +95,47 @@ Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) a
 
 - [[Braun 2024#^c11|c11]] *model*. The sign of a connection in the authors' network analysis is excitatory for the transmitter acetylcholine and inhibitory for GABA.
 
+### [[Cachero 2026]]
+
+Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
+
+- [[Cachero 2026#^c01|c01]] *definition*. A neuron's fast transmitter is called by whichever of three genes is expressed highest in it: the vesicular acetylcholine transporter VAChT (cholinergic), Gad1 (GABAergic) or VGlut (glutamatergic).
+- [[Cachero 2026#^c03|c03]] *observation*. Within a trajectory of the atlas (a hemilineage), cells expressed mainly one fast transmitter.
+- [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
+- [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
 
 - [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
+
+### [[Davie 2018]]
+
+Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
+
+- [[Davie 2018#^c01|c01]] *measurement*. Of the 56,902 cells kept, 24,802 (43.6%) are called cholinergic by *VAChT*, 13,296 (23.4%) glutamatergic by *VGlut* and 6,177 (10.8%) GABAergic by *Gad1*.
+- [[Davie 2018#^c02|c02]] *definition*. A cluster is given a transmitter by comparing the markers found for it with published marker genes of known cell types; the figure legend names *VAChT* for cholinergic, *VGlut* for glutamatergic and *Gad1* for GABAergic cells.
+- [[Davie 2018#^c08|c08]] *observation*. Pm1, Pm2 and Pm3 neurons of the optic lobe are called GABAergic, and are told apart by *Lim3* (all three), *Vsx1* (Pm3 only) and *svp* (Pm1 and Pm2).
+- [[Davie 2018#^c10|c10]] *observation*. Large unannotated clusters at the centre of the plot express cholinergic, GABAergic and glutamatergic markers and have no marked gene signature.
+- [[Davie 2018#^c12|c12]] *model*. When cells are clustered by regulatory networks (SCENIC), they group along one axis by transmitter type, with *acj6* and *ap* predicted for cholinergic, *fkh* and *svp* for glutamatergic, and *croc* and *Lim3* for GABAergic neurons.
+
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c13|c13]] *interpretation*. The Gad1 call in Mi9 (mean 276 TPM) is far lower than in Mi4 (2165 TPM) and in the predicted GABAergic cells (mean 1870 TPM); the authors judge the Mi9 Gad1 signal to come from contaminating Mi4 and other GABAergic cells, and say that FISH and antibody experiments did not detect Gad1 in Mi9.
+- [[Davis 2020#^c14|c14]] *definition*. Transmitters are assigned from four marker genes: Hdc for histamine, Gad1 for GABA, VAChT for acetylcholine and VGlut for glutamate.
+- [[Davis 2020#^c20|c20]] *observation*. Neuron type T1 expressed none of the markers VGlut, VAChT, Vmat and Gad1. It does not express bruchpilot, and electron microscopy has found few T1 presynaptic sites.
+- [[Davis 2020#^c21|c21]] *interpretation*. Where the article's transmitter assignments differ from earlier ones made with reporter transgenes, the authors attribute the difference to unfaithful transgene expression and judge their own assignments more reliable.
+- [[Davis 2020#^c22|c22]] *observation*. Lim3 is expressed in the GABAergic Dm10 and not in the other Dm cell types profiled; the legend says Lim3 was not expressed in cholinergic Dm12, and also that all other Dms in the group are glutamatergic.
+- [[Davis 2020#^c38|c38]] *observation*. The inputs to T5 (Tm1, Tm2, Tm4, Tm9) are all cholinergic, whereas the inputs to T4 are a mixture of GABAergic (C3, Mi4), cholinergic (Mi1, Tm3) and glutamatergic (Mi9) cell types, which the authors take to suggest different input signs.
+- [[Davis 2020#^c39|c39]] *observation*. The GABA-A subunits Rdl and Lcch3 were expressed in nearly all neurons of the dataset, whereas Grd and the predicted subunit CG8916 were expressed in a minority of cell types.
+- [[Davis 2020#^c40|c40]] *observation*. Photoreceptor neurons expressed none of the four GABA-A transcripts (Rdl, Lcch3, Grd, CG8916); lamina monopolar cells L1 and L2 were the only other neurons without significant Rdl, and both express Grd, Lcch3 and CG8916.
+- [[Davis 2020#^c41|c41]] *observation*. In some other neurons, for example Dm8 and Mi4, Rdl and Grd were detected together.
+- [[Davis 2020#^c42|c42]] *interpretation*. The authors suggest that some or all GABA-A receptors in L1 and L2 may be cation channels and not chloride channels, so that GABA could depolarise them; this rests on in vitro subunit findings of other studies and is not tested.
+- [[Davis 2020#^c43|c43]] *anatomy*. The main GABAergic inputs to L1 and L2 are the neurons C2 and C3, by synapse counts and the article's transmitter calls.
+- [[Davis 2020#^c44|c44]] *anatomy*. At single synapses of the reconstructed C2 cell in the medulla, postsynaptic cells with different GABA-A subunit profiles (Rdl and Grd) are found at the same synapse.
 
 ### [[Eckstein 2024]]
 
@@ -114,6 +150,20 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 - [[Eckstein 2024#^c29|c29]] *observation*. GABAergic neurons have more input neurons and more downstream targets than cholinergic ones, are smaller by cable length, more local and less polarized.
 - [[Eckstein 2024#^c30|c30]] *observation*. GABAergic connections show a greater synaptic count than cholinergic ones, and sit slightly closer to the target neuron's primary branch point.
 - [[Eckstein 2024#^c31|c31]] *interpretation*. GABAergic neurons contain more mitochondria per volume than cholinergic or glutamatergic ones, and the authors take this as a possible sign of higher energy use and activity; they suggest that GABAergic neurons are more active and inhibit a wider array of targets, gating the output of cholinergic axons.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c12|c12]] *observation*. The GABA-A receptor subunit Rdl is found in the dendrites of both T4 and T5, and not in their axon terminals, when a tagged copy is expressed in T4/T5.
+- [[Fendl 2020#^c13|c13]] *observation*. On single T4 and T5 dendrites Rdl is at the proximal base, mostly in strong clusters, and less in the central area and toward the tips.
+- [[Fendl 2020#^c14|c14]] *measurement*. A T4 dendrite carries on average 40.4 Rdl puncta (SD 12.17, n = 18) and a T5 dendrite 42.2 (SD 8.88, n = 10), against 40.5 (SD 7.67) and 37.0 (SD 8.05) GABAergic input synapses per T4 and T5 cell in electron microscopy (n = 20 each); neither pair differs (t-test, p = 0.99 and p = 0.13).
+- [[Fendl 2020#^c15|c15]] *observation*. Overexpressed Rdl is not detectable in the dendrites of the lamina neuron L1, a cell said by RNA sequencing not to express Rdl; the protein stays in the cell body.
+- [[Fendl 2020#^c16|c16]] *interpretation*. T4 and T5 are concluded to receive GABAergic inhibition through Rdl on their dendrites.
+- [[Fendl 2020#^c24|c24]] *observation*. The GABA-B receptor subunit Gaba-b-r1, tagged in the gene (FlpTag), is not seen in T4/T5 dendrites or axons, although it is seen across the optic lobe.
+    - contradicted by [[Fendl 2020#^c25]]
+- [[Fendl 2020#^c25|c25]] *observation*. Gaba-b-r1 transcripts were reported in T4/T5 by RNA sequencing, and the protein could not be confirmed there.
+    - contradicts [[Fendl 2020#^c24]]
 
 ### [[Groschner 2022]]
 
