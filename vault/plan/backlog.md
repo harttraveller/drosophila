@@ -122,6 +122,16 @@ From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; th
 - **The head does not move.** The eyes are fixed to the body; the `head` channel is carried out as a posture and does not turn the gaze.
 - **A run through the app's command path against the same run headless**: a test the plan asks for, which waits for the app (phase 6).
 
+## A mirror in the world
+
+Asked for by the user on 2026-11-20: a mirror in the simulation, to see how the fly reacts to its own reflection.
+
+- **What it needs in the world:** a thing whose surface sends the eye's ray on, reflected, to whatever it then meets (the eye already sees by casting a ray for each ommatidium into the world: `crates/drosophila-core/src/sim/eye.rs`, `Scene::cast`). One bounce is enough for a flat mirror. A scenario file should be able to place it, as it places any thing.
+- **What it needs of the fly:** the fly's own body has to be something a ray can hit, with its shape, its shade and its motion, so that the reflection moves as the fly moves. Whether the eye's rays meet the fly's own body now has not been looked at.
+- **What the brain will get of it:** only what the eye gives the brain today: image motion, looming, the size of a small target, and the light on the R7 and R8 photoreceptors, which goes nowhere under the present model ([[findings#30. Light on the inner photoreceptors goes nowhere|finding 30]]; [[Q023 photoreceptor columns|Q023]]). So until the eye is worked on, a reflection can reach the brain as a moving target or a looming thing and as nothing finer. The mirror is more use after the eye than before it.
+- **What a real fly does at a mirror is not known to the project.** No source for it is in the index. Before an experiment is written with an expectation, search for one and read it; an expectation without a source is a guess ([[bench]]).
+- **Nothing is to be added that makes the fly respond to a mirror.** The mirror is a thing in the world; what the fly does with it is a result, whatever it is.
+
 ## Pheromone taste on the legs needs more than one element
 
 The channel `taste_leg` has one `pheromone` element per leg. The cells are of several kinds with different effects (Tastekin et al. 2026, text read): the ppk23 cells ([[LgLG1a]], [[LgLG1b]], and [[LgLG5]] to [[LgLG8]] in the male's front legs), the Ir52a and Ir52b cells that promote courtship ([[LgLG2]]), and the Gr32a cells that inhibit it ([[LgAG1]], which the harness already drives as bitter). Split the element when another fly's body is given a taste (see "The world: what the first version leaves out"), and add the entries then.
