@@ -104,11 +104,13 @@ def check(repository: Path, notes: list[Note]) -> Report:
         if not note.claims:
             continue
         seen: set[str] = set()
+        # One transcription, or several with commas between them (the article and the
+        # supplementary text its methods are in): a quote may be in any of them.
         text_name = note.meta.get("text", "")
-        text_path = note.path.parent / text_name
+        text_paths = [note.path.parent / name.strip() for name in text_name.split(",")]
         text = (
-            plain(text_path.read_text(encoding="utf-8"))
-            if text_name and text_path.is_file()
+            plain("\n".join(path.read_text(encoding="utf-8") for path in text_paths))
+            if text_name and all(path.is_file() for path in text_paths)
             else None
         )
         if not text_name:

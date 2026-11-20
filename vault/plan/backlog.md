@@ -128,7 +128,7 @@ The channel `taste_leg` has one `pheromone` element per leg. The cells are of se
 
 ## Resolving the open questions: a literature campaign first
 
-Decided with the user on 2026-11-14. The tickets in `vault/question/` are parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
+Decided with the user on 2026-11-14, and step 5 begun on 2026-11-20 at the user's word, on the sources that have a text so far (`vault/question/README.md` has the order). The tickets in `vault/question/` were parked: unexpected behaviour is welcome, since it is what improves the model, and the questions are better answered together than one at a time. When the time comes, in this order:
 
 1. **The agent finds the sources**: papers, articles, blog posts, datasets, for every open ticket and for the experiment library of plan phase 11. Among them, asked for by the user on 2026-11-15: the measured delays from sense to muscle, path by path, which are what should stand where the tick stands ([[Q030 the tick|Q030]]). It produces a list with what each is wanted for. It does not download them.
 2. **The user downloads them** into `meta/research/`.

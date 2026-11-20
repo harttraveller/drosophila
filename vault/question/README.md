@@ -2,7 +2,7 @@
 
 One file per open research question, so that everything known about a question is in one place. A question is something the project does not know yet about the fly or about the model and that affects what it should do. Engineering work whose answer is known goes in [[backlog]] instead.
 
-**Parked, 2026-11-14.** With the user: the open questions wait for a literature campaign and for a simulation on which a hypothesis is quick to test ([[backlog]], "Resolving the open questions"). Keep opening tickets and adding what is learned; do not start working one off without asking.
+**Parked on 2026-11-14, taken up on 2026-11-20.** The open questions waited for a literature campaign and for a simulation on which a hypothesis is quick to test ([[backlog]], "Resolving the open questions"). Both now exist in part, and the user said on 2026-11-20 that the tickets may be worked: in the order the model's footing ([[Q014 cause of runaway|Q014]], [[Q016 resting state|Q016]], [[Q031 where glutamate excites|Q031]]), then the eye, then the legs, then flight, which waits for its sources. A ticket is worked as [[vault interaction]] says, and what it changes in the model goes in as a named variant that is off by default, with a decision note; the user chooses what becomes the default.
 
 **2026-11-17.** This folder was `meta/agent/questions/` and is now `vault/question/`. The folder of sources, `meta/research/review/`, is now `vault/source/`, and each source's `README.md` is now a note named as the source is cited ([[Seki 2010]]). Every note's file is now named as a title, with spaces ([[Q021 body constants]]). Dated lines in the tickets keep the path they were written with.
 

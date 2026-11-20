@@ -422,3 +422,21 @@ def test_a_transmitter_is_linked_by_its_name_in_any_case(tmp_path: Path) -> None
         ("Glutamate", "[[glutamate|Glutamate]]"),
         ("gaba", "[[GABA|gaba]]"),
     ]
+
+
+def test_a_quote_may_be_in_any_of_the_texts_a_note_names(tmp_path: Path) -> None:
+    claim = CLAIM.replace(
+        "    - about::", '    - quote:: "the time constant was 20 ms"\n    - about::', 1
+    )
+    repository = vault(
+        tmp_path, {"a-2013": (claim, TEXT)}, {"vault/subject/stance-duration.md": SUBJECT}
+    )
+    note = repository / "vault" / "source" / "a-2013" / "a-2013.md"
+    assert any("20 ms" in found for found in problems(repository))
+    supplement = repository / "vault" / "source" / "a-2013" / "data" / "methods.md"
+    supplement.parent.mkdir(parents=True)
+    supplement.write_text("In the model the time constant was 20 ms.\n")
+    note.write_text(
+        note.read_text().replace("text: paper/text.md", "text: paper/text.md, data/methods.md")
+    )
+    assert not any("20 ms" in found for found in problems(repository))
