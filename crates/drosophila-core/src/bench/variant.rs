@@ -56,6 +56,44 @@ pub struct EdgeRule {
     pub scale: f64,
 }
 
+/// Scales every connection by a number looked up in a table, by a value of the
+/// sending neuron and a value of the receiving one: a correction that differs
+/// from one pair of cell types to the next, too long to write as rules.
+///
+/// The table is a text file of three columns with a tab between them, under the
+/// header `from`, `to`, `scale` (a cell type's name can hold a comma). It is part
+/// of the arm, so the arm names its digest and a file with another is refused.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EdgeTable {
+    /// The file. A leading `~/` is the home folder.
+    pub file: String,
+    /// The first 16 hexadecimal digits of the file's SHA-256.
+    pub digest: String,
+    /// The column of the neuron table whose values the file's `from` holds.
+    #[serde(default = "type_column")]
+    pub from: String,
+    /// The same for the file's `to`.
+    #[serde(default = "type_column")]
+    pub to: String,
+    /// The scale of a connection the table does not list.
+    #[serde(default = "one")]
+    pub otherwise: f64,
+    /// Every count is multiplied by this as well, before it is rounded, so that
+    /// a count of one or two keeps its fraction. Divide the model's `weight` by
+    /// the same number in the same variant.
+    #[serde(default = "one")]
+    pub finer: f64,
+}
+
+fn type_column() -> String {
+    "type".to_owned()
+}
+
+fn one() -> f64 {
+    1.0
+}
+
 /// Holds an input on a group of neurons: random events at a rate, per second,
 /// or a current, in the millivolts each neuron would settle at.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -155,6 +193,9 @@ pub struct Variant {
     pub signs: Vec<SignRule>,
     /// Applied in order, after the signs.
     pub edges: Vec<EdgeRule>,
+    /// Applied after the rules above, to every connection.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_table: Option<EdgeTable>,
     /// A control condition by name (`rewired`, `sides_crossed`, ...), applied
     /// to the graph after the changes above, with `control_seed`.
     pub condition: Option<String>,
@@ -181,6 +222,24 @@ pub struct Variant {
     /// JSON merge patch laid over the scenario file. `{"tether": "fixed"}`,
     /// `{"world": {"arena": {"radius": 80.0}}}`. A list is replaced whole.
     pub scenario: Option<serde_json::Value>,
+}
+
+/// An edge table laid against a file's neurons: for each neuron the number of
+/// its value in the table, or `u32::MAX` if the table has no such value.
+struct Scales {
+    from: Vec<u32>,
+    to: Vec<u32>,
+    pairs: std::collections::HashMap<(u32, u32), f64>,
+    otherwise: f64,
+}
+
+impl Scales {
+    fn scale(&self, source: usize, target: usize) -> f64 {
+        self.pairs
+            .get(&(self.from[source], self.to[target]))
+            .copied()
+            .unwrap_or(self.otherwise)
+    }
 }
 
 fn wrong(message: String) -> SimError {
@@ -272,6 +331,9 @@ impl Variant {
         );
         self.signs.extend(other.signs.iter().cloned());
         self.edges.extend(other.edges.iter().cloned());
+        if other.edge_table.is_some() {
+            self.edge_table.clone_from(&other.edge_table);
+        }
         if other.condition.is_some() {
             self.condition.clone_from(&other.condition);
             self.control_seed = other.control_seed;
@@ -298,6 +360,7 @@ impl Variant {
         self.model.is_empty()
             && self.signs.is_empty()
             && self.edges.is_empty()
+            && self.edge_table.is_none()
             && self.condition.is_none()
             && self.silence.is_empty()
             && self.mute.is_empty()
@@ -346,6 +409,12 @@ impl Variant {
                 rule.from.to_json(),
                 rule.to.to_json(),
                 rule.scale
+            ));
+        }
+        if let Some(table) = &self.edge_table {
+            out.push(format!(
+                "connections scaled by the table {} ({}), by {} and {}; {} where it lists none; counts times {}",
+                table.file, table.digest, table.from, table.to, table.otherwise, table.finer
             ));
         }
         if let Some(condition) = &self.condition {
@@ -586,7 +655,7 @@ impl Variant {
     /// fly applies it. Returns the file's own graph, shared, if nothing changes.
     pub fn graph(&self, file: &GraphFile) -> Result<Arc<Graph>, SimError> {
         let base = file.graph();
-        if self.signs.is_empty() && self.edges.is_empty() {
+        if self.signs.is_empty() && self.edges.is_empty() && self.edge_table.is_none() {
             return Ok(Arc::clone(base));
         }
         let neurons = base.neuron_count();
@@ -616,6 +685,11 @@ impl Variant {
             rules.push((from, to, rule.scale));
         }
 
+        let table = match &self.edge_table {
+            Some(table) => Some(self.scales(file, table)?),
+            None => None,
+        };
+
         let mut row_ptr = Vec::with_capacity(neurons + 1);
         let mut targets = Vec::with_capacity(base.edge_count());
         let mut counts = Vec::with_capacity(base.edge_count());
@@ -632,6 +706,10 @@ impl Variant {
                         count = (f64::from(count) * scale).round() as i32;
                     }
                 }
+                if let Some(table) = &table {
+                    count =
+                        (f64::from(count) * table.scale(source, target as usize)).round() as i32;
+                }
                 let count = count.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16;
                 if count != 0 {
                     targets.push(target);
@@ -643,6 +721,98 @@ impl Variant {
         let graph = Graph::from_parts(row_ptr, targets, counts)
             .map_err(|error| wrong(format!("variant {}: {error}", self.name)))?;
         Ok(Arc::new(graph))
+    }
+
+    /// Reads an edge table and lays it against the file's neurons.
+    fn scales(&self, file: &GraphFile, table: &EdgeTable) -> Result<Scales, SimError> {
+        let refuse = |what: String| wrong(format!("variant {}: {what}", self.name));
+        if !(table.otherwise.is_finite() && table.finer.is_finite() && table.finer > 0.0) {
+            return Err(refuse(format!(
+                "the table's `otherwise` ({}) and `finer` ({}) must be numbers, `finer` above zero",
+                table.otherwise, table.finer
+            )));
+        }
+        let path = match (table.file.strip_prefix("~/"), std::env::var_os("HOME")) {
+            (Some(rest), Some(home)) => std::path::Path::new(&home).join(rest),
+            _ => std::path::PathBuf::from(&table.file),
+        };
+        let bytes = std::fs::read(&path)
+            .map_err(|error| refuse(format!("cannot read {}: {error}", path.display())))?;
+        let digest = hex(&sha256(&bytes));
+        if !digest.starts_with(&table.digest) || table.digest.len() < 16 {
+            return Err(refuse(format!(
+                "{} has the digest {}, and the variant names {}",
+                path.display(),
+                &digest[..16],
+                table.digest
+            )));
+        }
+        let text = String::from_utf8(bytes)
+            .map_err(|_| refuse(format!("{} is not text", path.display())))?;
+        let mut lines = text.lines();
+        if lines.next().map(str::trim_end) != Some("from\tto\tscale") {
+            return Err(refuse(format!(
+                "{} must begin with the line `from`, `to`, `scale`, with tabs between",
+                path.display()
+            )));
+        }
+        let mut names_from: std::collections::HashMap<&str, u32> = std::collections::HashMap::new();
+        let mut names_to: std::collections::HashMap<&str, u32> = std::collections::HashMap::new();
+        let mut pairs = std::collections::HashMap::new();
+        for (number, line) in lines.enumerate() {
+            if line.trim().is_empty() {
+                continue;
+            }
+            let mut cells = line.split('\t');
+            let (from, to, scale) = (cells.next(), cells.next(), cells.next());
+            let scale = scale
+                .and_then(|cell| cell.trim().parse::<f64>().ok())
+                .filter(|scale| scale.is_finite());
+            let (Some(from), Some(to), Some(scale), None) = (from, to, scale, cells.next()) else {
+                return Err(refuse(format!(
+                    "{}, line {}: not three columns with a number in the third",
+                    path.display(),
+                    number + 2
+                )));
+            };
+            let next = names_from.len() as u32;
+            let from = *names_from.entry(from).or_insert(next);
+            let next = names_to.len() as u32;
+            let to = *names_to.entry(to).or_insert(next);
+            pairs.insert((from, to), scale * table.finer);
+        }
+        let ids = |column: &str, names: &std::collections::HashMap<&str, u32>| {
+            let values = file
+                .neurons()
+                .strings(column)
+                .map_err(|error| refuse(error.to_string()))?;
+            Ok::<_, SimError>(
+                values
+                    .iter()
+                    .map(|value| {
+                        value
+                            .and_then(|value| names.get(value).copied())
+                            .unwrap_or(u32::MAX)
+                    })
+                    .collect::<Vec<u32>>(),
+            )
+        };
+        let from = ids(&table.from, &names_from)?;
+        let to = ids(&table.to, &names_to)?;
+        if !from.iter().any(|&id| id != u32::MAX) || !to.iter().any(|&id| id != u32::MAX) {
+            return Err(refuse(format!(
+                "{} names no value of {} or of {} that a neuron has",
+                path.display(),
+                table.from,
+                table.to
+            )));
+        }
+        Ok(Scales {
+            from,
+            to,
+            pairs,
+            otherwise: table.otherwise * table.finer,
+        })
     }
 
     /// Sets on a fly what the variant sets per fly: silenced neurons, held

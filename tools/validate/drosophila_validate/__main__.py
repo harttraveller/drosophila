@@ -4,13 +4,15 @@ import argparse
 import time
 from collections.abc import Callable
 
-from . import actions, atlas, columns, flywire, legs, literature, malecns, pathways, rover
+from . import actions, atlas, columns, counts, flywire, legs, literature, malecns, pathways, rover
 
 EXPERIMENTS: dict[str, tuple[str, Callable[[], None]]] = {
     "actions": ("MaleCNS: the walking drive, and every action under every stimulus", actions.run),
     "atlas": ("MaleCNS: every sensory unit pulsed, every output unit read", atlas.run),
     "columns": ("MaleCNS: write the table of eye columns the core carries", columns.run),
+    "counts": ("MaleCNS: write the table of contact counts against FlyWire's", counts.run),
     "flywire": ("Shiu's published results on FlyWire v630, reproduced", flywire.run),
+    "flywire-smell": ("the published model on FlyWire v783 with its nose firing", flywire.smell),
     "legs": ("MaleCNS: sugar on the legs against sugar at the proboscis", legs.run),
     "literature": ("write the literature harness for MaleCNS", literature.run),
     "reference": ("an independent MaleCNS figure, reproduced", malecns.reference),

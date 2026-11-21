@@ -240,6 +240,79 @@ fn a_variant_makes_its_graph_from_the_file_without_touching_it() {
 }
 
 #[test]
+fn a_variant_scales_connections_by_a_table_it_names_with_its_digest() {
+    use drosophila_core::data::container::{hex, sha256};
+
+    let lab = lab();
+    let base = lab.file.graph();
+    // Rows: 0 and 1 are DNa02 left and right, 2 and 3 LB3c, 6 MN9.
+    assert_eq!(
+        (base.count(0, 6), base.count(1, 6), base.count(2, 0)),
+        (300, -6, 400)
+    );
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("ratios.tsv");
+    let text = "from\tto\tscale\nDNa02\tMN9\t0.5\nno such, type\tMN9\t7\n";
+    std::fs::write(&path, text).unwrap();
+    let digest = hex(&sha256(text.as_bytes()))[..16].to_owned();
+    let with = |rest: &str, digest: &str| {
+        variant(&format!(
+            r#"{{"name": "t", "edge_table": {{"file": {:?}, "digest": "{digest}"{rest}}}}}"#,
+            path.to_str().unwrap()
+        ))
+    };
+
+    // A pair the table lists is scaled; every other connection is left alone.
+    let scaled = with("", &digest).graph(&lab.file).unwrap();
+    assert_eq!(
+        (scaled.count(0, 6), scaled.count(1, 6), scaled.count(2, 0)),
+        (150, -3, 400)
+    );
+    // What the table does not list takes `otherwise`, and `finer` keeps fractions.
+    let finer = with(r#", "otherwise": 0.25, "finer": 10"#, &digest)
+        .graph(&lab.file)
+        .unwrap();
+    assert_eq!(
+        (finer.count(0, 6), finer.count(1, 6), finer.count(2, 0)),
+        (1500, -30, 1000)
+    );
+    // It comes after the rules: the sign rule is made first.
+    let after = variant(&format!(
+        r#"{{"signs": [{{"where": {{"type": ["DNa02"]}}, "sign": -1}}],
+            "edge_table": {{"file": {:?}, "digest": "{digest}"}}}}"#,
+        path.to_str().unwrap()
+    ))
+    .graph(&lab.file)
+    .unwrap();
+    assert_eq!((after.count(0, 6), after.count(1, 6)), (-150, -3));
+
+    // The table is part of the arm: another file under the same name is refused.
+    assert!(with("", "0000000000000000").graph(&lab.file).is_err());
+    assert!(with("", &digest[..8]).graph(&lab.file).is_err());
+    std::fs::write(&path, "from\tto\tscale\nDNa02\tMN9\t0.4\n").unwrap();
+    assert!(with("", &digest).graph(&lab.file).is_err());
+    // So is a table that names nothing the file has, or a column it has not.
+    let nothing = "from\tto\tscale\nA\tB\t2\n";
+    std::fs::write(&path, nothing).unwrap();
+    let digest = hex(&sha256(nothing.as_bytes()))[..16].to_owned();
+    assert!(with("", &digest).graph(&lab.file).is_err());
+    assert!(
+        with(r#", "from": "no column""#, &digest)
+            .graph(&lab.file)
+            .is_err()
+    );
+
+    // An arm with a table is not the plain arm, and one without is written as before.
+    assert!(!with("", &digest).is_plain());
+    assert_ne!(with("", &digest).tag(), "");
+    assert!(
+        !serde_json::to_string(&Variant::default())
+            .unwrap()
+            .contains("edge_table")
+    );
+}
+
+#[test]
 fn an_experiment_runs_every_arm_and_judges_what_was_expected() {
     let lab = lab();
     let experiment = Experiment::from_json(SUGAR).unwrap();

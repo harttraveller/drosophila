@@ -166,3 +166,62 @@ def looming() -> None:
         f"12 trials of 1 s. Giant Fiber ({len(cells['DNp01'])} neurons): {spread(fiber)} Hz each. "
         f"Neurons active per trial: {spread(active)}."
     )
+
+
+def smell() -> None:
+    """The olfactory receptor neurons of FlyWire v783 driven at their resting rate and above.
+
+    The published work drives taste and mechanosensory neurons. This asks what
+    the same model does on the same connectome when the nose fires: at 2.2 and
+    3.44 Hz, the spontaneous rates measured in the fly (Tobin et al. 2017; Kazama
+    and Wilson 2009), and at 20 and 100 Hz. Cell classes are from the FlyWire
+    annotation table of Schlegel et al.
+    """
+    annotations = (
+        repository()
+        / ".local/reference/flywire_annotations/supplemental_files"
+        / "Supplemental_file1_neuron_annotations.tsv"
+    )
+    file = graph_file("flywire-v783")
+    row_of = {body_id: row for row, body_id in enumerate(file.body_ids())}
+    classes = {
+        "olfactory": "Receptor neurons",
+        "ALPN": "Projection neurons",
+        "ALLN": "Local neurons",
+        "Kenyon_Cell": "Kenyon cells",
+    }
+    cells: dict[str, list[int]] = {name: [] for name in classes}
+    with annotations.open(newline="") as handle:
+        for line in csv.DictReader(handle, delimiter="\t"):
+            if line["cell_class"] in cells and int(line["root_id"]) in row_of:
+                cells[line["cell_class"]].append(row_of[int(line["root_id"])])
+    print(
+        f"FlyWire v783, file id {file.id[:16]}: {len(cells['olfactory'])} olfactory receptor "
+        "neurons driven for 1 s, 4 trials. Rates are spikes per second per neuron.\n"
+    )
+    rows: list[list[object]] = []
+    for rate in (2.2, 3.44, 20.0, 100.0):
+        spikes = shiu.run_trials(
+            file.graph(), cells["olfactory"], params={"r_poi": rate, "n_run": 4}, seed=300
+        )
+        counts = np.stack([
+            np.bincount(neurons, minlength=file.neuron_count).astype(np.float64)
+            for _, neurons in spikes
+        ])
+        rows.append([
+            f"{rate:g}",
+            spread(counts.sum(axis=1)),
+            int((counts.sum(axis=0) > 0).sum()),
+            *(f"{counts[:, cells[name]].mean():.1f}" for name in classes),
+        ])
+    print(
+        table(
+            [
+                "Drive, Hz",
+                "Whole network, spikes per second",
+                "Neurons active in any trial",
+                *classes.values(),
+            ],
+            rows,
+        )
+    )
