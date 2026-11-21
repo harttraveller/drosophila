@@ -872,3 +872,85 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 
 - Bringing three classes' outputs to FlyWire's counts halves what remains and leaves the sugar pathway as strong as in the published model. No arm brings the network to rest: the antennal lobe's local neurons still fire at 138 to 163 Hz and its projection neurons at 88 to 103.
 
+## 26. The runaway: counts pair by pair, signs carried from FlyWire, and FlyWire with its nose firing
+
+2026-11-21, for [[Q014 cause of runaway|Q014]]. The published model throughout. Experiments written before they were run; the brain alone, graph `48585d6a`, harness `f80da04e`, 12 seeds unless said. The bench was given a rule for this, a scale for each connection looked up in a table by the two neurons' cell types ([[bench]]), and `uv run validate counts` writes the tables.
+
+**The tables.** For each pair of MaleCNS cell types matched by name to FlyWire types with at least 20 contacts in the female, the number that brings the male's count to the female's.
+
+| Table | Pairs of matched types | Pairs of MaleCNS types | Share of the contacts of the male's brain | Male over female, summed |
+|---|---|---|---|---|
+| Types with the same number of cells in both animals | 99,810 | 104,739 | 13% | 1.54 |
+| Any matched types, compared by the contacts onto one receiving cell | 210,155 | 236,504 | 76% | 1.74 |
+
+- The first leaves out most of the brain, and the types the runaway lives in: Kenyon cells and most of the antennal lobe differ in cell number between the two animals.
+- 1.74 is the preprint's factor to within a hundredth (1/0.581 = 1.72; [[Berg 2025#^c01]]).
+
+**Counts pair by pair** (`contacts-brought-to-the-other-connectomes-pair-by-pair.json`, `contacts-pair-by-pair-and-the-sugar-pathway.json`). Sugar on the labellum for 300 ms. Counts are kept to a tenth of a contact, with the weight a tenth of the published one.
+
+| | `spikes` 200 to 700 ms after the sugar ended | Central brain, Hz | [[MN9]] while the sugar is on |
+|---|---|---|---|
+| The published model | 1,212,944 ± 3,713 | 32.9 | 85.8 ± 6.2 |
+| Every count times 0.651 | 600,107 ± 1,940 | 17.2 | 45.0 ± 5.5 |
+| Counts by pair, equal cell numbers; the rest times 0.651 | 624,006 ± 1,621 | 17.8 | 70.0 ± 10.3 |
+| The same; the rest left alone | 1,095,167 ± 5,474 | 30.8 | 105 ± 2.6 |
+| Every count times 0.575 | 475,622 ± 1,823 | 13.7 | 39.4 ± 4.9 |
+| Counts per receiving cell; the rest times 0.575 | 406,962 ± 128,613 | 11.8 | 69.2 ± 10.1 |
+
+- With three quarters of the brain's contacts brought to FlyWire's, type by type, the network still fires without end. The correction by pair helps the sugar pathway (69 Hz against 39) and hardly helps stability.
+
+**Signs carried from FlyWire** (`signs-carried-from-the-other-connectome.json`, `signs-carried-and-the-sugar-pathway.json`). For each matched name, the sign the published model's own FlyWire files give its neurons against the sign the published rule gives it on MaleCNS, each weighed by output contacts. 7,319 names are matched; 174 differ, holding 1.7% of the matched types' output contacts: 119 excite here and inhibit there (122 MaleCNS types), 55 the other way (62 types). By the male's predicted transmitter, the largest group of the first kind has no usable prediction here ("unclear": 1.05 million contacts onto types FlyWire has as glutamate or GABA); then types predicted cholinergic here and GABA or glutamate there; and R7, histamine here and glutamate there.
+
+| | `spikes` after the sugar ended | Central brain, Hz | Kenyon cells, Hz | [[MN9]] while the sugar is on | `spikes` while it is on |
+|---|---|---|---|---|---|
+| The published model | 1,212,944 ± 3,713 | 32.9 | 122 | 85.8 ± 6.2 | 1,226,522 |
+| The 122 types FlyWire has as inhibitory made inhibitory | 44,813 ± 7,252 | 0.08 | 0 | 43.5 ± 10.8 | 63,663 |
+| Those, and the 62 it has as excitatory made excitatory | 1,494,847 ± 6,265 | 35.9 | 127 | 80.0 ± 26.2 | 1,007,069 |
+| Counts per receiving cell | 406,962 ± 128,613 | 11.8 | 25.5 | 69.2 ± 10.1 | 316,248 |
+| FlyWire's signs both ways and counts per receiving cell | 0 | 0 | 0 | 56.9 ± 5.7 | 14,730 ± 904 |
+
+- With FlyWire's signs and FlyWire's counts on the matched types, MaleCNS answers sugar and falls silent when it ends, as FlyWire does (there: [[MN9]] at 67 Hz and about 9,700 spikes a second at 100 Hz of sugar, section [[fidelity#3. The published results on FlyWire|3]]).
+- The inhibitory signs alone, at the published weight and counts, take the network after sugar from 1.2 million spikes a second to 45 thousand.
+
+**Which of the 122 the quiet state needs** (the screen `which-inhibitory-signs-the-quiet-state-needs.json`, 2 seeds): from the arm with the 122 made inhibitory (37,956 spikes a second after sugar), one type at a time is given its MaleCNS sign back.
+
+| Type given back its excitation | Neurons | `spikes` after the sugar ended | Predicted here | Sign in the published model's FlyWire files | FlyWire's later annotation |
+|---|---|---|---|---|---|
+| [[GLNO]] | 4 | 1,050,903 | unclear | inhibitory | GABA |
+| ALBN1 | 2 | 1,021,238 | unclear | inhibitory | GABA |
+| AN07B004 | 2 | 1,020,569 | acetylcholine | inhibitory | GABA |
+| GNG572 | 3 | 1,010,701 | unclear | inhibitory | dopamine |
+| WEDPN16_d | 6 | 537,384 ± 677,117 | acetylcholine | inhibitory | GABA |
+| MN11D | 3 | 534,250 ± 682,169 | acetylcholine | inhibitory | acetylcholine |
+| GNG578 | 2 | 530,032 ± 694,161 | unclear | inhibitory | GABA |
+| MN7 | 4 | 439,793 ± 568,114 | unclear | inhibitory | acetylcholine |
+
+- The sign compared is the one in the files the published model was run from. FlyWire's later table of annotations gives a predicted transmitter of its own, and for three of the eight it would not make the type inhibitory under the published rule: the two motor neurons and GNG572.
+- Each of the first four alone brings the whole runaway back; the next four in one fly of two. For the other 114 types the figure does not move by more than 15 thousand.
+- [[lLN1_bc]] is not among the 174: both datasets' labels make it excitatory under the published rule.
+- The reverse screen (`which-single-sign-calms-the-runaway.json`, 2 seeds): on the published model, no one of the 122 made inhibitory alone calms it. The largest change is 50 thousand spikes a second of 1.2 million (lLN2T_d), then [[GLNO]] (36 thousand) and GNG572 (27 thousand). The quiet state needs all of the first four at once.
+
+**After every sense in turn** (`quiet-after-every-sense-in-turn.json`, 6 seeds): sugar, bitter, eight glomeruli of smell, a looming object, image motion and the walking drive, 200 ms each, then nothing; measured from 200 to 700 ms after the last.
+
+| | `spikes` | Central brain, Hz | Local neurons of the antennal lobe, Hz | Projection neurons, Hz | Kenyon cells, Hz |
+|---|---|---|---|---|---|
+| The published model | 1,212,901 ± 4,665 | 32.9 | 180 | 128 | 123 |
+| FlyWire's inhibitory signs | 1,019,164 ± 2,501 | 28.0 | 153 | 103 | 117 |
+| FlyWire's inhibitory signs and counts per receiving cell | 341,977 ± 1,101 | 9.95 | 111 | 67.9 | 20.9 |
+| FlyWire's signs both ways and counts per receiving cell | 474,640 ± 28,787 | 13.2 | 134 | 90.0 | 32.0 |
+| `settled` | 4,496 ± 22 | 0 | 0 | 0 | 0 |
+
+- What ends the runaway after sugar does not end it after these. What is left is in the antennal lobe and the mushroom body.
+
+**The published model on FlyWire with its nose firing** (`uv run validate flywire-smell`): FlyWire v783 (file `8a5358d3`), the published signs and weight, the 2,279 olfactory receptor neurons driven for one second, 4 trials.
+
+| Drive, Hz | Whole network, spikes per second | Neurons active | Receptor neurons, Hz | Projection neurons, Hz | Local neurons of the antennal lobe, Hz | Kenyon cells, Hz |
+|---|---|---|---|---|---|---|
+| 2.2 | 473,567 ± 1,468 | 10,539 | 7.5 | 83.1 | 129.0 | 31.2 |
+| 3.44 | 479,017 ± 675 | 10,554 | 8.7 | 83.5 | 129.5 | 31.4 |
+| 20 | 542,911 ± 262 | 10,741 | 24.5 | 87.8 | 133.6 | 34.3 |
+| 100 | 801,668 ± 812 | 11,309 | 101.4 | 101.9 | 145.5 | 42.7 |
+
+- At the receptor neurons' resting rate the published model, on the connectome it was made for, drives the projection neurons to 83 Hz (in the fly: 1 to 5, [[Kazama 2009#^c01]]) and hardly changes when the drive is raised ninefold. About 10,500 of 138,639 neurons take part; the rest of the brain stays out of it, which is the difference from MaleCNS.
+- The drive was held for the whole second; whether the activity outlasts it on FlyWire was not run.
+

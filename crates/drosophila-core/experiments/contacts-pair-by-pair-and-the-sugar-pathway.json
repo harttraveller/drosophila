@@ -1,0 +1,161 @@
+{
+  "source": "Shiu et al. 2024; this project's comparison of the two connectomes' contact counts (uv run validate counts)",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "every count alike",
+      "about": "The weight times 0.6509, the overall ratio of FlyWire's contacts to MaleCNS's over the matched pairs: every connection scaled alike.",
+      "model": {
+        "weight": 0.179
+      }
+    },
+    {
+      "name": "counts by pair of types, the rest by the overall ratio",
+      "about": "Each connection between two matched cell types takes FlyWire's count for that pair of types; every other connection (unmatched types, weak pairs, the nerve cord) is scaled by the overall 0.6509. Counts are kept to a tenth, so the weight is a tenth of the published one.",
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "418b8a2bfe106f38",
+        "finer": 10,
+        "otherwise": 0.6509
+      }
+    },
+    {
+      "name": "counts by pair of types, the rest left alone",
+      "about": "The same, with every connection the table does not list left at MaleCNS's count.",
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "418b8a2bfe106f38",
+        "finer": 10,
+        "otherwise": 1.0
+      }
+    },
+    {
+      "name": "every count alike, by 0.575",
+      "about": "The weight times 0.5750, the overall ratio over every matched pair of types whatever their cell numbers.",
+      "model": {
+        "weight": 0.15813
+      }
+    },
+    {
+      "name": "counts per receiving cell, the rest by the overall ratio",
+      "about": "Each connection between two matched cell types is scaled so that one cell of the receiving type gets from the sending type what its counterpart in FlyWire gets: 236,504 pairs of types holding 76% of the contacts of the male's brain, Kenyon cells and the antennal lobe among them. Every other connection is scaled by the overall 0.5750.",
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      }
+    }
+  ],
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    },
+    "optic lobe": {
+      "superclass": [
+        "ol_intrinsic"
+      ]
+    },
+    "nerve cord": {
+      "superclass": [
+        "vnc_intrinsic"
+      ]
+    }
+  },
+  "seeds": 12,
+  "name": "contacts pair by pair and the sugar pathway",
+  "about": "The arms of `contacts-brought-to-the-other-connectomes-pair-by-pair.json`, with the measures taken while sugar is on the labellum (100 to 300 ms): whether the published model's headline pathway still works in each.",
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.1,
+        0.3
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "every count alike",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "counts by pair of types, the rest by the overall ratio",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "counts by pair of types, the rest left alone",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "every count alike, by 0.575",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "counts per receiving cell, the rest by the overall ratio",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    }
+  ]
+}
