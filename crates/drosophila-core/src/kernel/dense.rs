@@ -28,7 +28,7 @@
 //! fires is erased.
 
 use super::fly::{Fly, gather};
-use super::graded::about;
+use super::graded::{Graded, about};
 use super::real::Real;
 
 impl<R: Real> Fly<R> {
@@ -83,6 +83,9 @@ impl<R: Real> Fly<R> {
             }
         }
         stats.updates += cells.len() as u64;
+        if let Some(graded) = graded.as_deref_mut() {
+            graded.step_senders(k);
+        }
 
         // 3. Arrivals. Contacts are summed per target as integers, then turned into
         // millivolts once, so the order of the spikes cannot change the result.
@@ -112,6 +115,16 @@ impl<R: Real> Fly<R> {
         if let Some(graded) = graded.as_deref_mut() {
             let arriving = std::mem::take(&mut graded.ring[slot]);
             for &(source, change) in &arriving {
+                if source as usize >= cells.len() {
+                    // A sender that is not a neuron: its targets are its own.
+                    let index = source as usize - cells.len();
+                    let Graded { pull, senders, .. } = &mut *graded;
+                    stats.delivered += senders[index].edges.len() as u64;
+                    for &(target, contacts) in &senders[index].edges {
+                        pull[target as usize] += i64::from(contacts) * i64::from(change);
+                    }
+                    continue;
+                }
                 let (targets, counts) = net.graph.out_edges(source);
                 stats.delivered += targets.len() as u64;
                 for (&target, &contacts) in targets.iter().zip(counts) {

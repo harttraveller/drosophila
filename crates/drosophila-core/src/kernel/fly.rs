@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use super::KernelError;
-use super::graded::{Graded, Release};
+use super::graded::{Graded, Release, Sender};
 use super::graph::Graph;
 use super::hash::StateHasher;
 use super::input::Input;
@@ -393,9 +393,14 @@ impl<R: Real> Fly<R> {
             .map_or(0.0, |current| current.to_f64())
     }
 
-    /// Removes every held current.
+    /// Removes every held current, the senders' too.
     pub fn clear_currents(&mut self) {
         self.current.clear();
+        if let Some(graded) = self.graded.as_deref_mut() {
+            for sender in &mut graded.senders {
+                sender.current = R::ZERO;
+            }
+        }
     }
 
     /// Lazy kernel: a neuron with a held current is stepped at every step, because
@@ -623,6 +628,119 @@ impl<R: Real> Fly<R> {
         Ok(())
     }
 
+    // ---- senders that are not neurons -----------------------------------------
+
+    /// Adds a sender: a graded cell that is not a neuron of the graph
+    /// ([`super::graded`]). It releases by its voltage onto `targets`, given as
+    /// neurons with signed contacts, and its voltage follows the current held on
+    /// it ([`Fly::set_sender_current`]) and nothing else. Returns its number;
+    /// senders are numbered from 0 in the order they are added.
+    ///
+    /// It is for what stands in for cells a dataset lacks. A sender just added
+    /// is at rest and has sent nothing: it sends its release at rest at the next
+    /// step, as a neuron just marked graded does.
+    pub fn add_sender(&mut self, targets: &[(u32, i32)]) -> Result<u32, KernelError> {
+        let mut edges = Vec::with_capacity(targets.len());
+        for &(target, contacts) in targets {
+            self.check(target)?;
+            if contacts != 0 {
+                edges.push((target, contacts));
+            }
+        }
+        edges.sort_unstable();
+        if let Some(pair) = edges.windows(2).find(|pair| pair[0].0 == pair[1].0) {
+            return Err(KernelError::Release(format!(
+                "a sender names neuron {} twice among its targets",
+                pair[0].0
+            )));
+        }
+        let neurons = self.neuron_count();
+        let (model, release) = (self.net.model, self.release);
+        let state = self
+            .graded
+            .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
+        state.senders.push(Sender {
+            current: R::ZERO,
+            u: R::ZERO,
+            edges,
+        });
+        state.sent.push(0);
+        Ok(state.senders.len() as u32 - 1)
+    }
+
+    /// The number of senders that are not neurons.
+    pub fn senders(&self) -> usize {
+        self.graded.as_deref().map_or(0, |graded| graded.senders.len())
+    }
+
+    fn sender(&self, sender: u32) -> Result<&Sender<R>, KernelError> {
+        self.graded
+            .as_deref()
+            .and_then(|graded| graded.senders.get(sender as usize))
+            .ok_or_else(|| KernelError::Release(format!("there is no sender {sender}")))
+    }
+
+    /// Holds a current on a sender, in the millivolts it would settle at.
+    pub fn set_sender_current(&mut self, sender: u32, millivolts: f64) -> Result<(), KernelError> {
+        self.sender(sender)?;
+        if !millivolts.is_finite() {
+            return Err(KernelError::Release(format!(
+                "a current of {millivolts} mV on sender {sender}"
+            )));
+        }
+        let state = self.graded.as_deref_mut().expect("a fly with a sender");
+        state.senders[sender as usize].current = R::from_f64(millivolts);
+        Ok(())
+    }
+
+    /// The current held on a sender, in millivolts.
+    pub fn sender_current(&self, sender: u32) -> Result<f64, KernelError> {
+        Ok(self.sender(sender)?.current.to_f64())
+    }
+
+    /// A sender's voltage above rest, in millivolts.
+    pub fn sender_voltage(&self, sender: u32) -> Result<f64, KernelError> {
+        Ok(self.sender(sender)?.u.to_f64())
+    }
+
+    /// A sender's targets with their signed contacts, ascending by target.
+    pub fn sender_targets(&self, sender: u32) -> Result<&[(u32, i32)], KernelError> {
+        Ok(&self.sender(sender)?.edges)
+    }
+
+    /// The release a sender last sent, in steps of [`Release::step`].
+    pub fn sender_sent(&self, sender: u32) -> Result<i32, KernelError> {
+        self.sender(sender)?;
+        let graded = self.graded.as_deref().expect("a fly with a sender");
+        Ok(graded.sent[graded.is.len() + sender as usize])
+    }
+
+    /// Removes every sender. Each takes back at once what it was releasing, and
+    /// what it had in transit is dropped, as for a neuron no longer graded.
+    pub fn clear_senders(&mut self) {
+        let neurons = self.neuron_count();
+        let Some(senders) = self
+            .graded
+            .as_deref_mut()
+            .map(|graded| std::mem::take(&mut graded.senders))
+        else {
+            return;
+        };
+        for (number, sender) in (neurons as u32..).zip(&senders) {
+            let arrived = i64::from(self.graded.as_deref().map_or(0, |g| g.arrived(number)));
+            for &(target, contacts) in &sender.edges {
+                self.touch(target as usize);
+                let state = self.graded.as_deref_mut().expect("a fly with a sender");
+                state.pull[target as usize] -= i64::from(contacts) * arrived;
+            }
+        }
+        let state = self.graded.as_deref_mut().expect("a fly with a sender");
+        for list in &mut state.ring {
+            list.retain(|&(sender, _)| (sender as usize) < neurons);
+        }
+        state.sent.truncate(neurons);
+    }
+
     /// Whether a neuron is graded.
     pub fn is_graded(&self, neuron: u32) -> bool {
         self.graded
@@ -783,6 +901,11 @@ impl<R: Real> Fly<R> {
                     + graded.sent.capacity() * 4
                     + graded.pull.capacity() * 8
                     + ring
+                    + graded
+                        .senders
+                        .iter()
+                        .map(|sender| size_of::<Sender<R>>() + sender.edges.capacity() * 8)
+                        .sum::<usize>()
             })
             + self
                 .readout
@@ -869,7 +992,11 @@ impl<R: Real> Fly<R> {
         // Graded neurons come last and only if there are any, so that a fly
         // without them has the checkpoint it had before they existed.
         if let Some(graded) = self.graded.as_deref().filter(|graded| !graded.is_neutral()) {
-            out.bytes(GRADED);
+            out.bytes(if graded.senders.is_empty() {
+                GRADED
+            } else {
+                GRADED_WITH_SENDERS
+            });
             for name in Release::NAMES {
                 out.f64(graded.release.get(name).expect("a name of its own"));
             }
@@ -893,6 +1020,24 @@ impl<R: Real> Fly<R> {
                 .collect();
             out.u32s(&pulled);
             out.u32s(&pulls);
+            if !graded.senders.is_empty() {
+                // What each has sent, then each one's current, voltage and targets.
+                let sent: Vec<u32> = graded.sent[graded.is.len()..]
+                    .iter()
+                    .map(|&sent| sent as u32)
+                    .collect();
+                out.u32s(&sent);
+                for sender in &graded.senders {
+                    out.f64(sender.current.to_f64());
+                    out.f64(sender.u.to_f64());
+                    let flat: Vec<u32> = sender
+                        .edges
+                        .iter()
+                        .flat_map(|&(target, contacts)| [target, contacts as u32])
+                        .collect();
+                    out.u32s(&flat);
+                }
+            }
             for list in &graded.ring {
                 let flat: Vec<u32> = list
                     .iter()
@@ -1029,9 +1174,11 @@ impl<R: Real> Fly<R> {
         let graded = if read.is_empty() {
             None
         } else {
-            if read.take(GRADED.len())? != GRADED {
+            let heading = read.take(GRADED.len())?;
+            if heading != GRADED && heading != GRADED_WITH_SENDERS {
                 return fail("what follows its weight changes is not a list of graded neurons");
             }
+            let with_senders = heading == GRADED_WITH_SENDERS;
             let mut release = Release::proposed();
             for name in Release::NAMES {
                 release.set(name, read.f64()?).expect("a name of its own");
@@ -1060,9 +1207,37 @@ impl<R: Real> Fly<R> {
                 let pull = u64::from(pull[0]) | (u64::from(pull[1]) << 32);
                 graded.pull[neuron as usize] = pull as i64;
             }
+            if with_senders {
+                for sent in read.u32s()? {
+                    if !(0..=release.ceiling()).contains(&(sent as i32)) {
+                        return fail("it holds a release beyond the ceiling");
+                    }
+                    graded.sent.push(sent as i32);
+                }
+                for _ in neurons..graded.sent.len() {
+                    let (current, u) = (read.f64()?, read.f64()?);
+                    let flat = read.u32s()?;
+                    if !current.is_finite()
+                        || !u.is_finite()
+                        || flat.len() % 2 != 0
+                        || !flat.iter().step_by(2).all(|&n| (n as usize) < neurons)
+                    {
+                        return fail("a sender of its does not fit the network");
+                    }
+                    graded.senders.push(Sender {
+                        current: R::from_f64(current),
+                        u: R::from_f64(u),
+                        edges: flat
+                            .chunks_exact(2)
+                            .map(|pair| (pair[0], pair[1] as i32))
+                            .collect(),
+                    });
+                }
+            }
+            let known = graded.sent.len();
             for list in &mut graded.ring {
                 let flat = read.u32s()?;
-                if flat.len() % 2 != 0 || !flat.iter().step_by(2).all(|&n| (n as usize) < neurons) {
+                if flat.len() % 2 != 0 || !flat.iter().step_by(2).all(|&n| (n as usize) < known) {
                     return fail("its changes of release in transit do not fit the network");
                 }
                 *list = flat
@@ -1110,6 +1285,10 @@ impl<R: Real> Fly<R> {
 const MAGIC: &[u8] = b"DROSFLY\x01";
 /// What a checkpoint's list of graded neurons starts with.
 const GRADED: &[u8] = b"GRADED\x00\x01";
+/// The same for a fly that also has senders that are not neurons: their state
+/// follows the pulls. A fly without senders writes the first form, so that its
+/// checkpoint is what it was before there were senders.
+const GRADED_WITH_SENDERS: &[u8] = b"GRADED\x00\x02";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

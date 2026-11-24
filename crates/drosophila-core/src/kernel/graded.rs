@@ -39,11 +39,20 @@
 //! pulls `delay` steps later, as a spike would. A network in which no voltage
 //! moves sends nothing.
 //!
-//! A fly with no graded neuron has none of this: its step, its checkpoint and its
-//! results are bit for bit what they are without this module.
+//! **A sender** is a graded cell that is not a neuron of the graph
+//! ([`super::Fly::add_sender`]). It holds a current, has the voltage of a neuron
+//! that receives nothing else, and releases by the same rule onto targets it is
+//! given with their signed contacts; its changes of release travel with the
+//! others. It is how a fly is given cells the dataset lacks without the graph
+//! or any table of its neurons changing (`vault/design/outer photoreceptors.md`).
+//! A fly with senders gives, on its neurons, what a fly would whose graph had
+//! each sender as a graded neuron with those contacts.
+//!
+//! A fly with no graded neuron and no sender has none of this: its step, its
+//! checkpoint and its results are bit for bit what they are without this module.
 
 use super::KernelError;
-use super::model::Model;
+use super::model::{Coefficients, Model};
 use super::real::Real;
 
 /// The constants of graded release, the same for every graded neuron. None of
@@ -195,6 +204,21 @@ pub(super) struct Graded<R> {
     pub(super) ring: Vec<Vec<(u32, i32)>>,
     /// Working storage: the changes sent at the current step.
     pub(super) changed: Vec<(u32, i32)>,
+    /// The senders that are not neurons. Sender `i` is known to `sent` and to
+    /// the changes in transit as number `is.len() + i`.
+    pub(super) senders: Vec<Sender<R>>,
+}
+
+/// A graded cell that is not a neuron of the graph: see the module's
+/// documentation.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct Sender<R> {
+    /// The current held on it, in the millivolts it would settle at.
+    pub(super) current: R,
+    /// Its voltage above rest.
+    pub(super) u: R,
+    /// Its targets with their signed contacts, ascending by target.
+    pub(super) edges: Vec<(u32, i32)>,
 }
 
 impl<R: Real> Graded<R> {
@@ -207,6 +231,37 @@ impl<R: Real> Graded<R> {
             pull: vec![0; neurons],
             ring: vec![Vec::new(); model.delay_steps() as usize],
             changed: Vec::new(),
+            senders: Vec::new(),
+        }
+    }
+
+    /// One step of every sender: the step of a neuron that receives nothing
+    /// but its current, then its release. Run after the neurons' own, in both
+    /// kernels.
+    pub(super) fn step_senders(&mut self, k: &Coefficients<R>) {
+        let first = self.is.len();
+        for index in 0..self.senders.len() {
+            let sender = &mut self.senders[index];
+            let (u, _) = k.step.apply(sender.u, R::ZERO);
+            sender.u = u + sender.current * k.charge;
+            let release = self.release.of(sender.u.to_f64());
+            self.send((first + index) as u32, release);
+        }
+    }
+
+    /// The targets of a sender that is not a neuron, taken out of it while its
+    /// change of release is delivered; [`Graded::give_back`] returns them.
+    /// Nothing for a neuron.
+    pub(super) fn take_edges(&mut self, sender: u32) -> Vec<(u32, i32)> {
+        match (sender as usize).checked_sub(self.is.len()) {
+            Some(index) => std::mem::take(&mut self.senders[index].edges),
+            None => Vec::new(),
+        }
+    }
+
+    pub(super) fn give_back(&mut self, sender: u32, edges: Vec<(u32, i32)>) {
+        if let Some(index) = (sender as usize).checked_sub(self.is.len()) {
+            self.senders[index].edges = edges;
         }
     }
 
@@ -266,16 +321,20 @@ impl<R: Real> Graded<R> {
     }
 
     /// Whether nothing here would change what the fly does: no neuron graded,
-    /// no pull, nothing in transit.
+    /// no sender, no pull, nothing in transit.
     pub(super) fn is_neutral(&self) -> bool {
         !self.is.contains(&true)
+            && self.senders.is_empty()
             && self.pull.iter().all(|&pull| pull == 0)
             && self.ring.iter().all(Vec::is_empty)
     }
 
     /// Back to the start: nothing sent, nothing pulled, nothing in transit. Which
-    /// neurons are graded is kept.
+    /// neurons are graded is kept, and so are the senders with their currents.
     pub(super) fn rest(&mut self) {
+        for sender in &mut self.senders {
+            sender.u = R::ZERO;
+        }
         self.sent.fill(0);
         self.pull.fill(0);
         self.ring.iter_mut().for_each(Vec::clear);

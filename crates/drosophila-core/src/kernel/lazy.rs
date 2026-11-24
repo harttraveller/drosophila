@@ -176,6 +176,10 @@ impl<R: Real> Fly<R> {
             }
         }
         awake.truncate(staying);
+        // The senders that are not neurons are few and are stepped every step.
+        if let Some(graded) = graded.as_deref_mut() {
+            graded.step_senders(k);
+        }
         // Ascending, as the dense kernel finds them, so the spike log and the
         // spikes in transit do not depend on the order neurons woke in.
         fired.sort_unstable();
@@ -229,11 +233,23 @@ impl<R: Real> Fly<R> {
         if let Some(graded) = graded.as_deref_mut() {
             let arriving = std::mem::take(&mut graded.ring[slot]);
             for &(source, change) in &arriving {
-                let (targets, counts) = net.graph.out_edges(source);
-                stats.delivered += targets.len() as u64;
+                // A sender that is not a neuron has no edges in the graph: its
+                // targets are its own, taken out of it for the while.
+                let outside = source as usize >= cells.len();
+                let own = graded.take_edges(source);
+                let (targets, counts): (&[u32], &[i16]) = if outside {
+                    (&[], &[])
+                } else {
+                    net.graph.out_edges(source)
+                };
+                stats.delivered += (targets.len() + own.len()) as u64;
                 let stored = targets.iter().zip(counts).map(|(&t, &c)| (t, i32::from(c)));
-                let changed = overlay.row(source).unwrap_or(&[]).iter().copied();
-                for (target, contacts) in stored.chain(changed) {
+                let changed = if outside {
+                    &own[..]
+                } else {
+                    overlay.row(source).unwrap_or(&[])
+                };
+                for (target, contacts) in stored.chain(changed.iter().copied()) {
                     let index = target as usize;
                     let cell = &mut cells[index];
                     let asleep = cell.flags & (AWAKE | FIRED) == 0;
@@ -247,6 +263,7 @@ impl<R: Real> Fly<R> {
                         woken += 1;
                     }
                 }
+                graded.give_back(source, own);
             }
             graded.dispatch(slot, arriving);
         }
