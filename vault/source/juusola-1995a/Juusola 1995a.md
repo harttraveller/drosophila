@@ -1,0 +1,567 @@
+---
+kind: source
+key: juusola-1995a
+title: "Transfer of graded potentials at the photoreceptor-interneuron synapse"
+authors: Juusola M, Uusitalo RO, Weckström M
+year: 1995
+journal: The Journal of General Physiology 105:117-148
+doi: 10.1085/jgp.105.1.117
+stage: partial
+text: paper/PMC2216927.md
+conditions: Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+read: 2026-11-24, for the eye's first synapse: what a graded cell releases at rest and how its working point is set. Abstract, introduction, methods, results, discussion and appendix read; figures not looked at (their legends and the text only); from the publisher's XML.
+---
+Intracellular recordings from blowfly photoreceptors and large monopolar cells (LMC, the lamina's L1 to L3) under the same light steps and the same pseudorandom contrast modulation, at eight mean light levels covering 6 log units. The synapse from R1-6 to the LMC is treated as a black box: its transfer function, delay, gain and noise are worked out from the two cells' responses, which could not be recorded together. The authors then give a descriptive model in which tonic release of histamine changes its kinetics with the mean photoreceptor voltage.
+
+## Conditions
+
+- Animal: adult blowfly *Calliphora vicina*, both sexes, reared in the laboratory on sugar and yeast, stock refreshed with wild flies. **Not Drosophila.** Age: not stated.
+- Preparation: fly fixed with beeswax on a rotatable platform, indifferent Ag/AgCl electrode in the head; glass microelectrodes (80 to 250 MΩ in the tissue, filled with 3 M KCl or 2.5 mM KCl with 1.5 M K-acetate) entered through a small hole in the lateral cornea. Photoreceptor somata were identified by the corneal-negative ERG and by penetrations from one photoreceptor to another; the lamina by the corneal-positive ERG and alternating axon and LMC impalements. LMC types were told apart by resting potential, input resistance and, for L3, the off spike.
+- Temperature: room temperature, printed "21 - I~" (garbled in the text; presumably 21 ± 1 °C). Started after 30 minutes of dark adaptation.
+- Stimulus: an LED peaking at 555 nm, about 1.5° across, so that the lateral inhibitory system was stimulated negligibly; step durations 2 to 300 ms and a Gaussian pseudorandom contrast stimulus with a flat spectrum to about 200 Hz; neutral density filters gave more than 6 log units. Contrast is defined in [[Juusola 1995a#^c40]].
+- Numbers: over 250 photoreceptors, 200 LMCs and 20 axon terminals recorded; transfer functions and noise from 30 LMCs, 40 photoreceptors and three axon terminals. Photoreceptors kept had a maximum dark-adapted response of about 60 mV and input resistance over 30 MΩ; LMCs a dark-adapted response over 40 mV and input resistance over 15 MΩ.
+- Voltages in the figures are relative to each cell's dark resting potential ([[Juusola 1995a#^c41]]); **no absolute resting potential in mV is given for any cell.**
+- The synapse was treated as a black box; the authors state there may be other inputs to the LMC and that the lamina's circuitry is complex and not accounted for.
+- The "photons/s" scale is the stimulus light level as the authors write it; the text does not say how it relates to photons absorbed per photoreceptor.
+
+## Claims
+
+- In blowflies, the dark-adapted photoreceptor responds to light steps of exponentially increasing intensity with graded depolarisations that saturate between 55 and 70 mV and then decay slowly to a plateau set by the light. ^c01
+    - kind:: measurement
+    - where:: Results, "Step Responses", Dark-adapted cells; Figures 2A, 3A
+    - quote:: "graded depolarizations that saturated between"
+    - quote:: "55 and 70 mV before gradually attenuating towards the plateau potentials set by the"
+    - about:: [[photoreceptor response]], [[resting membrane potential]]
+    - note:: Calliphora, 300 ms steps, R1-6 somata, after 30 minutes in the dark. Relative to the dark resting potential, which is not given in mV.
+- In blowflies, stable photoreceptor impalements had a maximum dark-adapted response of about 60 mV and an input resistance above 30 MΩ. ^c02
+    - kind:: measurement
+    - where:: Results, opening paragraph
+    - quote:: "stable photoreceptor impalements yielding a maximum dark-adapted response of"
+    - quote:: "~ 60 mV and input resistance of larger than 30 MII always resulted in a nearly equal"
+    - about:: [[photoreceptor response]], [[resting membrane potential]]
+    - note:: A criterion for choosing cells as well as a result: only such cells were kept for the transfer functions. "MII" is the transcription's rendering of MΩ.
+- In blowflies, stable LMC recordings had a large dark-adapted response (above 40 mV) and an input resistance above 15 MΩ. ^c03
+    - kind:: measurement
+    - where:: Results, opening paragraph
+    - quote:: "recordings, with large (>40 mV) dark-adapted response and > 15 MII input"
+    - about:: [[visual interneuron responses]]
+    - note:: Also a criterion for choosing cells. Calliphora.
+- In blowflies, the LMC is identified as L3 by a low dark resting potential and an off spike; LMC types differ in resting potential and input resistance. No resting potential is given in mV. ^c04
+    - kind:: observation
+    - where:: Materials and Methods, Recording Procedures; Results, Step Responses
+    - quote:: "The identification of LMC types was based on differences in the resting potentials and input"
+    - quote:: "(here L3; identified by its low"
+    - quote:: "dark resting potential and by the characteristic off spike"
+    - about:: [[visual interneuron responses]], [[resting membrane potential]]
+    - note:: Calliphora. Which resting potential is lower than which, and by how much, is not stated in the text.
+- In blowflies, a dark-adapted LMC (L3) responds to light with transient on and off polarisations that are inverted relative to the photoreceptor's: it hyperpolarises when the photoreceptor depolarises. ^c05
+    - kind:: observation
+    - where:: Results, Step Responses, Dark-adapted cells; Figure 2
+    - quote:: "polarizations that were inverted from those of photoreceptor responses"
+    - about:: [[visual interneuron responses]], [[sign of transmission]], [[graded transmission]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, dark-adapted LMC on-transients saturated with 2-ms light steps of 200 photons/s, hyperpolarising the LMC 40 to 58 mV below its dark resting potential. ^c06
+    - kind:: measurement
+    - where:: Results, Step Responses, Dark-adapted cells; Figure 3A
+    - quote:: "transients of the LMCs were saturated even with small 2-ms light steps of 200"
+    - quote:: "photons/s, which hyperpolarized LMC responses 40-58 mV below the dark resting"
+    - about:: [[visual interneuron responses]], [[graded transmission]], [[resting membrane potential]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Calliphora. A 40 to 58 mV excursion below rest gives the range an LMC can be driven over; see [[Juusola 1995a#^c34]] for how much of it tonic release alone could account for.
+- In blowflies, dark-adapted LMC responses saturate at much lower light intensities than photoreceptor responses do. ^c07
+    - kind:: observation
+    - where:: Figure 3 legend
+    - quote:: "Note how the LMC responses saturate"
+    - about:: [[visual interneuron responses]], [[photoreceptor response]], [[graded transmission]]
+    - note:: The legend gives no intensities; the figure was not looked at.
+- In blowflies, LMC responses have substantially more rapid time courses than photoreceptor responses. ^c08
+    - kind:: observation
+    - where:: Results, Step Responses, Dark-adapted cells
+    - quote:: "In general, LMC responses had substantially more rapid time"
+    - about:: [[visual interneuron responses]], [[photoreceptor response]]
+- In blowflies, the large dark-adapted photoreceptor responses show a damped oscillation, a dip, about 50 ms after the light steps starts; the dip is smaller the shorter the interval between stimuli and absent at intervals under 200 ms. ^c09
+    - kind:: observation
+    - where:: Results, Step Responses, Dark-adapted cells; Figure 2A
+    - quote:: "demonstrated a damped oscillation, or a dip, ~ 50 ms from the initiation of the light"
+    - quote:: "vanishing totally"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The data for the interval dependence are "data not shown".
+- In blowflies, at a background of 500,000 photons/s the photoreceptor's contrast responses sit on a mean depolarisation of about 20 mV above its dark resting potential. ^c10
+    - kind:: measurement
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "depolarization of ~20 mV above the dark resting potential."
+    - about:: [[photoreceptor response]], [[resting membrane potential]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Calliphora. Compare [[Juusola 1995a#^c11]] for the largest value over the backgrounds.
+- In blowflies, the mean photoreceptor potential rises with the background light and usually saturates 20 to 25 mV above the dark resting potential. ^c11
+    - kind:: measurement
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 6B
+    - quote:: "The mean photoreceptor potential increased with background intensity and"
+    - quote:: "usually saturated 20-25 mV above the dark resting potential"
+    - about:: [[photoreceptor response]], [[resting membrane potential]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, the mean LMC potential hyperpolarises (in LMCs with large responses) at low backgrounds but, at high backgrounds, returns towards or beyond the dark resting potential. ^c12
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 6B
+    - quote:: "hyperpolarized the LMCs (with large responses) at low backgrounds but depolarized"
+    - quote:: "the mean potential towards or beyond the dark resting potential at high back-"
+    - about:: [[visual interneuron responses]], [[resting membrane potential]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Calliphora. The mean potential of a cell in steady light is therefore not far from its resting potential in the dark, whatever the light level; the text gives no mV for it.
+- In blowflies, an LMC exposed to a change of background (a contrast step) within 300 ms returns its membrane potential towards the dark-adapted value, unlike a photoreceptor. ^c13
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figure 2F
+    - quote:: "Contrary to photoreceptors, LMCs adapted to the"
+    - quote:: "change in background, i.e., contrast stimulus, within 300 ms, as their membrane"
+    - quote:: "potential approached the dark-adapted values (Fig. 2 F)"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[resting membrane potential]]
+- In blowflies, brief contrast steps elicit approximately linear photoreceptor responses at every background. ^c14
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "background intensity, brief contrast steps elicited"
+    - quote:: "approximately linear photoreceptor responses."
+    - about:: [[photoreceptor response]]
+- In blowflies, with longer contrast steps the photoreceptor's hyperpolarising responses grow more than its depolarising ones. ^c15
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figure 3B
+    - quote:: "was increased, the hyperpolarizing responses increased more than the corresponding"
+    - quote:: "depolarizing ones."
+    - about:: [[photoreceptor response]]
+- In blowflies, the largest LMC on-transient (to a contrast step in the light-adapted state) varies from cell to cell between 7 and 22 mV. ^c16
+    - kind:: measurement
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "transients varied from cell to cell between 7 and 22 mV."
+    - about:: [[visual interneuron responses]]
+- In blowflies, the size of an LMC's on-transient increased only negligibly as the contrast step was lengthened from 2 to 300 ms. ^c17
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figures 2, 3B
+    - quote:: "transients in individual cells increased only negligibly, as the step duration was"
+    - quote:: "increased from 2 to 300 ms"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- In blowflies, with 300-ms contrast steps the LMC's peak response comes 5 ms before the photoreceptor's at contrast +1 and 15 ms before at contrast -1, so that the presynaptic peak cannot itself set the postsynaptic peak. ^c18
+    - kind:: measurement
+    - where:: Results, Step Responses, Light-adapted cells; Figure 3C
+    - quote:: "F), LMC responses lead photoreceptor responses by 5 ms with a contrast of + 1 and"
+    - quote:: "by 15 ms with a contrast of -1 (Fig. 3 C)."
+    - about:: [[visual interneuron responses]], [[photoreceptor response]], [[graded transmission]]
+    - note:: One example cell pair (Figure 2, C to F). The lead is superficial: the interpretation in the text is that the LMC follows the fastest changes of the photoreceptor voltage ([[Juusola 1995a#^c19]]).
+- In blowflies, the size of the LMC's on-transient appears related to the fastest changes in the photoreceptor response rather than to its amplitude. ^c19
+    - kind:: interpretation
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "This suggested that the size of the"
+    - quote:: "postsynaptic on transients could be related to the fastest changes in the"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, for 1 to 2 ms contrast steps the photoreceptor's peak leads the LMC's peak by 0.5 to 3.5 ms under the same illumination; LMCs with larger peaks are generally slower. ^c20
+    - kind:: measurement
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "to impalement quality, the peaks of photoreceptor responses led the peaks of LMC"
+    - quote:: "responses by 0.5-3.5 ms under the same illumination."
+    - about:: [[synaptic delay]], [[graded transmission]]
+- In blowflies, the gain of the photoreceptor-to-LMC synapse worked out from 1 to 2 ms contrast steps varies between cells from 1.5 to 4.5 at a background of 500,000 photons/s, mainly through the size of the LMC's response. ^c21
+    - kind:: measurement
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "the calculated synaptic gain (for example, a variation of 1.5 to 4.5 at a background of"
+    - quote:: "500,000 photons/s). This was mainly due to variation in the size of the LMC"
+    - about:: [[graded transmission]], [[synaptic strength per contact]]
+    - note:: Gain here is the ratio of peak LMC to peak photoreceptor response, unit not printed (mV per mV by the definition in [[Juusola 1995a#^c37]]).
+- In blowflies, LMC responses to 300-ms contrast steps become more transient as the background rises. ^c22
+    - kind:: observation
+    - where:: Figure 4 legend; Results, Step Responses
+    - quote:: "came more transient as the background was"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, the decay of LMC step responses towards a plateau is faster and larger for hyperpolarising (light-on) responses than for depolarising (off) ones. ^c23
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figure 4
+    - quote:: "This decay was faster"
+    - quote:: "and more prominent with hyperpolarizing on responses than with depolarizing off"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, the peak size of LMC on-transients stays fairly constant as the background rises. ^c24
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figure 4
+    - quote:: "The peak amplitudes of the on transients remained fairly constant,"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, the LMC's off-transients, generally larger than its on-transients, increase with the background intensity. ^c25
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells; Figure 4
+    - quote:: "transients) increased with the increase in the background intensity."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, with a pseudorandom stimulus the photoreceptor signals are much smaller than the LMC signals, because the photoreceptors need about 15 to 30 ms to reach their maximum after a change in light. ^c26
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 5
+    - quote:: "contrast steps, the pseudorandomly modulated photoreceptor signals were much"
+    - quote:: "smaller than the LMC ones."
+    - quote:: "reach their maximum amplitudes ~ 15-30 ms after the light intensity is changed"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[graded transmission]]
+    - note:: Mean contrast 0.32, 30-times averaged. The 15 to 30 ms is for light increments and decrements respectively by the text's reference to Figure 3C.
+- In blowflies, LMC peak responses to the pseudorandom stimulus are about as large as those to long contrast steps; small transient changes in the presynaptic signal are enough to give a maximum postsynaptic response. ^c27
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli
+    - quote:: "Interestingly the LMC peakresponses were approximately as large as the"
+    - quote:: "In essence this again demonstrates that small"
+    - quote:: "transient changes in the presynaptic signal are sufficient to provoke maximum"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, both the photoreceptor and the LMC voltage distributions change from Gaussian at low backgrounds to skewed at higher backgrounds. ^c28
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 6A, C
+    - quote:: "similarly, changing from Gaussian distributions at low adapting backgrounds to"
+    - quote:: "skewed ones at higher backgrounds (Fig. 6 A)"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, the LMC signal, though inverted, mainly follows the photoreceptor signal with an amplification ratio. ^c29
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 6C
+    - quote:: "inverted, mainly followed the photoreceptors with an amplification ratio (Fig. 6 C)."
+    - about:: [[graded transmission]], [[sign of transmission]], [[visual interneuron responses]]
+- In blowflies, the LMC's depolarising responses (to light decrements) are often amplified more than its hyperpolarising ones; the authors suggest voltage-dependent mechanisms in the LMC or other synaptic inputs. ^c30
+    - kind:: observation
+    - where:: Results, Responses to Pseudorandom Stimuli; Figure 6D
+    - quote:: "depolarizing responses in LMCs (i.e. responses to light decrements) were often more"
+    - quote:: "light decrements suggest voltage-dependent mechanisms in LMCs, i.e., larger off-"
+    - quote:: "1990), or additional synaptic inputs."
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: The second half is the authors' suggestion (interpretation); the first is the observation. The relation of postsynaptic to presynaptic voltage is not a single straight line with one gain.
+- In blowflies, with increasing background the photoreceptor's gain (voltage per unit contrast) widens in bandwidth and its 3-dB cut-off frequency moves to higher values. ^c31
+    - kind:: observation
+    - where:: Results, Transfer Functions; Figures 7A, 8A
+    - quote:: "increased its band width, shifting the 3-dB cut-off frequency towards higher values"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Mean contrast 0.32; the cut-off frequency for the photoreceptor is read only from Figure 8A, not given in the text.
+- In blowflies, with increasing background the LMC's gain shows increased attenuation of low frequencies. ^c32
+    - kind:: observation
+    - where:: Results, Transfer Functions; Figure 7B
+    - quote:: "there was an increased attenuation of low frequencies accompanied by a very"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In blowflies, the LMC's 3-dB cut-off frequency reaches 80 Hz at a background of about 500,000 photons/s (for the one example in Figure 7), and 109.3 ± 28.9 Hz (mean ± SD, n = 12) across cells at the highest background. ^c33
+    - kind:: measurement
+    - where:: Results, Transfer Functions; Figures 7B, 8A
+    - quote:: "strong increase in the 3-dB cut-off frequency, reaching a value of 80 Hz at a"
+    - quote:: "(109.3 -+ 28.9 Hz, mean -+ SD, n = 12)"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[membrane time constant]]
+    - note:: Calliphora. The text prints "-+" for the plus-or-minus sign.
+- In blowflies, cutting off the tonic transmitter release can depolarise the LMC by less than 10 mV; the off transient, which is larger and comes with a conductance increase, therefore cannot be explained by the closing of transmitter-gated channels alone. ^c34
+    - kind:: interpretation
+    - where:: Discussion, Postsynaptic Mechanisms
+    - quote:: "because cutting off of the tonic transmitter release"
+    - quote:: "can only depolarize the cell by < 10 mV, and the off transient is also associated with"
+    - quote:: "Therefore, off depolarizations must be enhanced by some other mechanism."
+    - about:: [[graded transmission]], [[resting membrane potential]], [[histamine]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: The only number the text gives for what tonic release holds the LMC at. It is an argument, not a measurement: no figure or experiment is cited for it. The source's own references for the conductance increase are to other studies (see Leads). In Calliphora.
+- In blowflies, at the two lowest backgrounds the shapes of the photoreceptor and LMC gains are alike, but the LMC's overall gain is much higher. ^c35
+    - kind:: observation
+    - where:: Results, Transfer Functions
+    - quote:: "At the two lowest backgrounds the shape of the photoreceptor and LMC gains were"
+    - quote:: "alike, but the overall LMC gain was much higher."
+    - about:: [[graded transmission]], [[visual interneuron responses]], [[photoreceptor response]]
+- In blowflies, at the lowest background tested the slow LMC response follows the presynaptic signal at a phase of about 180°, so the signal is simply inverted with no further delay; at higher backgrounds the postsynaptic phase is reduced. ^c36
+    - kind:: observation
+    - where:: Results, Transfer Functions; Figure 7
+    - quote:: "the presynaptic signal by ~ 180~ Thus, during transmission, the signal was simply"
+    - quote:: "inverted with no further delay."
+    - about:: [[graded transmission]], [[sign of transmission]], [[synaptic delay]]
+    - note:: The degree sign is garbled in the transcription ("180~"); the unit is degrees by the phase axis of Figure 7.
+- In blowflies, synaptic amplification is defined as the LMC's maximum amplitude divided by the photoreceptor's maximum amplitude in their first-order Wiener kernels (linear impulse responses). ^c37
+    - kind:: definition
+    - where:: Results, Transfer Functions; Figure 8 legend
+    - quote:: "amplification at different adapting backgrounds by simply dividing the postsynaptic"
+    - quote:: "maximum amplitudes by the corresponding presynaptic ones."
+    - about:: [[graded transmission]], [[synaptic strength per contact]]
+    - note:: Valid where the two peaks come in causal order, as they do for these kernels.
+- In blowflies, raising the background by 3.5 log units reduces the synaptic amplification about 2.5-fold, from about 10 to about 4. ^c38
+    - kind:: measurement
+    - where:: Results, Transfer Functions; Figure 8B
+    - quote:: "shown in Fig. 8 C. The increase of the background by 3.5 log intensity units caused"
+    - quote:: "~2.5-fold reduction in the synaptic amplification (from ~ 10 to ~4)."
+    - about:: [[graded transmission]], [[sensory adaptation]], [[synaptic strength per contact]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: The text cites Figure 8 C here but the legend puts amplification in panel B; the figures were not looked at.
+- In blowflies, the difference between the photoreceptor's and the LMC's time to peak in the linear impulse responses is smallest (2 to 3.5 ms) at the three highest backgrounds and largest at the lowest background. ^c39
+    - kind:: measurement
+    - where:: Results, Transfer Functions; Figure 8C
+    - quote:: "time-to-peak values was the smallest (2-3.5 ms) at the three highest adapting"
+    - quote:: "backgrounds and largest (1 t ms) at the lowest background."
+    - about:: [[synaptic delay]], [[sensory adaptation]]
+    - note:: The largest value is printed "1 t ms", probably 11 ms; not looked at on the figure.
+- In blowflies, contrast is defined as the change in illumination divided by the mean background; for the pseudorandom stimulus the change is replaced by the standard deviation of the intensity modulation. ^c40
+    - kind:: definition
+    - where:: Materials and Methods, Light Stimuli
+    - quote:: "where M was the change in illumination and"
+    - quote:: "the pseudorandom stimulus was defined analogously, except that ~/represented the SD of the"
+    - about:: [[photoreceptor response]]
+    - note:: The symbols are garbled in the transcription (the formula is printed "c (1)" over a garbled fraction). Photoreceptor and LMC gains are in mV per unit contrast.
+- In the figures, zero on the voltage scale is each cell's dark resting potential. ^c41
+    - kind:: definition
+    - where:: Figure 2 legend
+    - quote:: "Zero on the voltage scale represents the dark resting potential of the"
+    - about:: [[resting membrane potential]]
+    - note:: So every "mV above" or "below" the dark resting potential in this source is relative to that cell's own value; none is absolute.
+- In blowflies, the synaptic transfer function is the LMC's frequency response divided by the photoreceptor's, recorded at the same background with the same contrast modulation. ^c42
+    - kind:: definition
+    - where:: Appendix, Frequency domain analysis of the signal
+    - quote:: "was estimated by dividing HLMC(f) with HRl~(f) recorded"
+    - quote:: "at the same background with the same contrast modulation."
+    - about:: [[graded transmission]]
+    - note:: The two cells could not be recorded together; each cell's response was averaged and the ratio taken across cells at one background.
+- In blowflies, the synapse behaves quite linearly with pseudorandom stimuli: pre- and postsynaptic signals are approximately linear (coherence above 0.9) from 0.5 to 150 Hz and from 5 to 150 Hz respectively at backgrounds above 5,000 photons/s. ^c43
+    - kind:: observation
+    - where:: Results, Transfer Functions; Figure 7C, G
+    - quote:: "postsynaptic signals were approximately linear (~/2> 0.9) over the frequency range"
+    - quote:: "from 0.5 to 150 Hz and from 5 to 150 Hz, respectively, at backgrounds >5,000"
+    - quote:: "study, the synapse, behaves quite linearly."
+    - about:: [[graded transmission]]
+    - note:: Within the frequency and light limits stated; the drop of LMC coherence at low frequencies is put down mainly to poor signal-to-noise ratio, not nonlinearity.
+- In blowflies, the synapse appears to function very nonlinearly with step-like stimuli, though fairly linearly with a noise stimulus resembling natural conditions. ^c44
+    - kind:: observation
+    - where:: Results, Step Responses, Light-adapted cells
+    - quote:: "In addition, the synapse appears to function very nonlinearly with steplike"
+    - quote:: "stimuli, but fairly linearly with noise stimulus more closely mimicking natural"
+    - about:: [[graded transmission]]
+    - qualifies:: [[Juusola 1995a#^c43]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, the synaptic gain at the lowest background (about 160 photons/s) is about 13-fold for low frequencies and rolls off to fourfold at 60 Hz. ^c45
+    - kind:: measurement
+    - where:: Results, Synaptic Transfer Function; Figure 9A
+    - quote:: "adapting background (~ 160 photons/s) there was ~ 13-fold amplification of low"
+    - quote:: "frequency signals after which the gain rolled off down to fourfold value at 60 Hz."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Higher frequencies were left out because the LMC coherence there was low.
+- In blowflies, at the highest background (about 500,000 photons/s) the synaptic gain at 1 Hz is approximately unity and increases steadily up to about 150 Hz. ^c46
+    - kind:: measurement
+    - where:: Results, Synaptic Transfer Function; Figure 9A
+    - quote:: "at the highest background (~ 500,000 photons/s), the"
+    - quote:: "1-Hz signal had an approximately unity gain. Above this the synaptic amplification"
+    - quote:: "increased steadily until ~ 150 Hz"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Together with [[Juusola 1995a#^c45]]: the same synapse passes low frequencies with gain about 13 in dim light and about 1 in bright light.
+- In blowflies, as the background rises the synaptic amplification is reduced continuously from 1 to 150 Hz (coherence 0.60 to 0.98), more at low frequencies. ^c47
+    - kind:: observation
+    - where:: Results, Synaptic Transfer Function
+    - quote:: "synaptic amplification was continuously reduced over the band of frequencies from 1"
+    - quote:: "to 150 Hz (with coherence values between 0.60 and 0.98), although the greater effect"
+    - quote:: "was at low frequencies"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, increased light adaptation gradually changes the synaptic signal transfer from low-pass to band-pass filtering, with decreased synaptic delay and increased contrast gain, while the overall synaptic gain and the intrinsic noise are reduced. ^c48
+    - kind:: observation
+    - where:: Abstract
+    - quote:: "Increased light adaptation gradually changed the synaptic signal transfer from low-pass to band-pass filtering."
+    - quote:: "by decreased synaptic delay and increased contrast gain, but the overall synaptic"
+    - about:: [[graded transmission]], [[sensory adaptation]], [[synaptic delay]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, the group delay of the synapse falls exponentially from 9 ms to 3.3 ms as the background is raised from about 160 to about 500,000 photons/s. ^c49
+    - kind:: measurement
+    - where:: Results, Synaptic Transfer Function; Figure 9C
+    - quote:: "transfer delay reduced exponentially from 9 ms to 3.3 ms when the light background"
+    - quote:: "was increased from ~ 160 to ~ 500,000 photons/s"
+    - quote:: "transfer delay of signals (i.e., the group delay, -d~/df)"
+    - about:: [[synaptic delay]], [[sensory adaptation]]
+    - note:: Delay taken from the slope of a regression line fitted to the phase function (correlation coefficient 0.993 to 0.998).
+- In blowflies, the apparently inverse time lag seen in step recordings from the dark-adapted eye (the LMC peaking before the photoreceptor) is a manifestation of nonlinearities that white-noise stimulation bypasses, which reveals the true synaptic lag. ^c50
+    - kind:: interpretation
+    - where:: Results, Synaptic Transfer Function
+    - quote:: "in time domain recordings with dark-adapted eye is clearly a manifestation of"
+    - quote:: "nonlinearities, which are bypassed with the white-noise stimulation, thus revealing"
+    - about:: [[synaptic delay]], [[graded transmission]]
+- In blowflies, the LMC's noise is larger in amplitude than the photoreceptor's, and the variance of the noise in both first rises and then falls with background intensity, returning near the values of dark-adapted cells. ^c51
+    - kind:: observation
+    - where:: Results, Noise Analysis, Time domain; Figure 10
+    - quote:: "It is easily seen that the LMC noise is larger in amplitude than the photoreceptor"
+    - quote:: "then decreases with background intensity (Fig. 10 C), and finally returns near to the"
+    - quote:: "values of dark adapted cells"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The turning point varied from cell to cell. Photoreceptor noise power peaks at a background of 1.7 × 10^4 photons/s (our reading of the printed "1.7"104"), see [[Juusola 1995a#^c52]].
+- In blowflies, photoreceptor noise power rises to a maximum at an intermediate background and then falls and shifts to higher frequencies at more intense backgrounds. ^c52
+    - kind:: observation
+    - where:: Results, Noise Analysis, Frequency domain; Figure 11A
+    - quote:: "Photoreceptor noise power rose to a maximum at an adapting"
+    - quote:: "decreased and shifted towards higher frequen-"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The background at the maximum is printed in garbled form in the text ("1.7"104 photons/s").
+- In blowflies, the LMC noise power is largest at the lowest background (160 photons/s) and falls towards higher frequencies as the background increases. ^c53
+    - kind:: observation
+    - where:: Results, Noise Analysis, Frequency domain; Figure 11B
+    - quote:: "The LMC noise power was largest at the lowest adapting background of 160 photons/s"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In blowflies, the power spectra and variance of the LMC noise indicate that there is tonic transmitter release affecting the LMCs even in darkness. ^c54
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "The power spectra and variance of the LMC noise indicates that, even in darkness,"
+    - quote:: "there is tonic transmitter release affecting LMCs"
+    - about:: [[graded transmission]], [[histamine]], [[resting membrane potential]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: An inference from the noise, not a direct measurement of release. No amount of transmitter or rate of release in the dark is given. Calliphora.
+- In blowflies, the intrinsic noise of the synapse (LMC noise less the transmitted photoreceptor noise, estimated by subtraction) makes up about 30% of the total power in the LMC noise spectrum and is much greater than a single photoreceptor's noise. ^c55
+    - kind:: measurement
+    - where:: Results, Noise Analysis, Frequency domain; Figure 12A
+    - quote:: "It made up ~ 30%"
+    - quote:: "of the total power in the LMC noise spectrum."
+    - quote:: "The intrinsic noise power was much greater than"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - note:: The authors give a 30% band for the 95% confidence limits of this estimate; at the highest backgrounds it is most reliable.
+- In blowflies, the fitted time constant of the elementary events of the synapse's intrinsic noise decreases from about 8 ms to about 0.1 ms as the background goes from 160 to 16,000 photons/s. ^c56
+    - kind:: measurement
+    - where:: Results, Noise Analysis, Frequency domain; Figure 12B
+    - quote:: "from the adapting background of 160 eph/s to 16,000 eph/s the time constant"
+    - quote:: "decreased from ~ 8 ms to ~ 0.1 ms."
+    - about:: [[synaptic time constant]], [[graded transmission]], [[sensory adaptation]]
+    - note:: The text writes "eph/s" (effective photons/s) here and "photons/s" elsewhere for what appears to be the same scale. The fit is good only for the four lowest backgrounds; no quantitative estimate is made above them. The elementary event is assumed to be diffusion-limited, by a gamma-distribution fit; it is a model-derived number.
+- In blowflies, the light-adaptational shift of the intrinsic noise to higher frequencies suggests that the functional transmitter packets get smaller, not necessarily equal to physical vesicles; the amount of transmitter released tonically seems fairly constant but its effective quantal size is reduced. ^c57
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "suggests that the size of the functional transmitter packages--not necessarily equiva-"
+    - quote:: "Osorio, 1989). Thus, our results indicate that the amount of transmitter released"
+    - quote:: "tonically seems fairly constant, but its effective quantal size is reduced."
+    - about:: [[graded transmission]], [[histamine]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: "Fairly constant" rests on the LMC's input resistance not changing in the work of another study (see Leads) as well as on the noise.
+- In blowflies, both pre- and postsynaptic signal-to-noise ratio approximately follow SNR = k times the square root of the light intensity I, with k a proportionality constant. ^c58
+    - kind:: observation
+    - where:: Results, Pre- and Postsynaptic Signal-to-Noise Ratios; Eq. 2; Figure 13A
+    - quote:: "approximately follow the relation:"
+    - quote:: "SNR - kv~ (2)"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The equation is garbled in the transcription ("kv~"); the square root follows the authors' reference to Laughlin et al. (1987). Not looked at on the page.
+- In blowflies, LMCs have a higher signal-to-noise ratio than photoreceptors in general. ^c59
+    - kind:: observation
+    - where:: Results, Pre- and Postsynaptic Signal-to-Noise Ratios; Figure 13
+    - quote:: "In general, LMCs had a higher SNR than the"
+    - about:: [[visual interneuron responses]], [[photoreceptor response]]
+- In blowflies, at 200 to 500 Hz the coherence of the signals is near zero although the signal-to-noise ratio is high, which indicates that the system is nonlinear at those frequencies. ^c60
+    - kind:: observation
+    - where:: Results, Pre- and Postsynaptic Signal-to-Noise Ratios
+    - quote:: "high frequencies (200-500 Hz), the coherence of the signals was near zero although"
+    - quote:: "the SNR was high, indicating that the system must be nonlinear at those frequencies."
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+- In blowflies, recordings from photoreceptor axon terminals show a fast depolarising transient on the rising phase of the photoresponse, and the axon's transfer function has a corner frequency as high as the LMC's. ^c61
+    - kind:: observation
+    - where:: Results, Recordings from Photoreceptor Axon Terminals; Figure 14
+    - quote:: "Responses from photoreceptor axons were identified by fast depolarizing transient"
+    - quote:: "function differs from the photoreceptor and has a corner frequency as high as an"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Three axon terminals, at a background of 1,000,000 photons/s and mean contrast 0.32.
+- In blowflies, the peak-to-peak responses of the photoreceptor axon terminal during contrast modulation are only about ±8 mV, much smaller than the LMC's and a little larger than a typical photoreceptor soma's. ^c62
+    - kind:: measurement
+    - where:: Results, Recordings from Photoreceptor Axon Terminals; Figure 14
+    - quote:: "Indeed, the peak-to-peak responses during contrast modulation were only +8"
+    - quote:: "little larger than in a typical photoreceptor soma."
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Printed "+8 mV" (a plus-or-minus sign probably lost). Three terminals, 1,000,000 photons/s.
+- In blowflies, the authors presume that the spike-like fast depolarising transients of the photoreceptor axon originate from voltage-dependent calcium or sodium channels. ^c63
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "fast depolarizing transients originate from the activation of voltage-dependent"
+    - quote:: "calcium or sodium channels."
+    - about:: [[photoreceptor response]], [[graded transmission]]
+- In blowflies, the fast depolarising transient is also functional when the photoreceptor is light adapted, and its channels must be tuned to respond to even small changes from the mean photoreceptor potential. ^c64
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "the activation and deactivation of channels responsible for the fast depolarizing transient must be tuned"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In a descriptive model for the blowfly synapse, the kinetics of the tonic release of histamine from the photoreceptor axon terminals change with the mean photoreceptor depolarisation. ^c65
+    - kind:: model
+    - where:: Abstract; Discussion, Presynaptic Mechanisms; Figure 15
+    - quote:: "in which the kinetics of the tonic transmitter (histamine) release from the photoreceptor axon terminals change with mean photoreceptor depolarization"
+    - about:: [[graded transmission]], [[histamine]], [[sensory adaptation]], [[visual system model]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Descriptive and qualitative: no equation or parameter for release against voltage is given. The text says the mean photoreceptor potential "probably mediates" the change.
+- In the same model, presynaptic amplification is the sum of the enhanced contrast response (a fast depolarising transient superimposed on the photoreceptor response) and the tonic rate of transmitter release. ^c66
+    - kind:: model
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "Presynaptic amplification is defined here as the sum of enhanced contrast"
+    - quote:: "and the tonic rate of transmitter release."
+    - about:: [[graded transmission]], [[histamine]], [[visual system model]]
+- In the same model, changes in transmitter release are slower at low backgrounds, where the mean photoreceptor potential is low and the photoresponses are slow, and the modulation of release at high presynaptic potentials is fast. ^c67
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "It appears that changes in transmitter release take place more"
+    - quote:: "slowly at low backgrounds, where the mean photoreceptor potential is low and the"
+    - quote:: "is fast (cf. Fig. 12, the continuous line)."
+    - about:: [[graded transmission]], [[sensory adaptation]], [[synaptic time constant]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: This is the mechanism offered for how the release rate depends on the presynaptic voltage; it is inferred from the noise time constants ([[Juusola 1995a#^c56]]).
+- In blowflies, the authors conclude that most information processing takes place on the presynaptic side, before the chloride channels are activated. ^c68
+    - kind:: interpretation
+    - where:: Discussion, Amplification of the Signal Changes in Light Adaptation
+    - quote:: "tion that most information processing takes place before the chloride channels are"
+    - quote:: "activated, i.e., on the presynaptic side."
+    - about:: [[graded transmission]], [[histamine]]
+- In blowflies, light adaptation increases the overall contrast gain of both the pre- and postsynaptic signals but decreases both the synaptic gain and the transfer delay. ^c69
+    - kind:: observation
+    - where:: Discussion, Amplification of the Signal Changes in Light Adaptation
+    - quote:: "Light adaptation increases the overall contrast gain of both the pre- and postsynaptic"
+    - quote:: "but decreases both the synaptic gain and the transfer"
+    - about:: [[sensory adaptation]], [[graded transmission]], [[synaptic delay]]
+    - note:: Adaptational changes in the synaptic gain primarily affect the transmission of low frequencies.
+- In blowflies, the reduction of synaptic gain with background seems a direct result of the reduction of low frequencies; the authors name low-passed field potentials in the extracellular space inside the synaptic cartridge as the only mechanism they know that could subtract them. ^c70
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "The reduction of synaptic gain seems to be a direct result of the reduction of low"
+    - quote:: "present the only mechanism capable of doing this is the generation of low-passed"
+    - quote:: "field potentials in the extracellular space inside the synaptic cartridge"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: The only place the source puts a lamina-side effect on the signal that is not the photoreceptor's own voltage. It gives no measurement of the field potential, nor of what feedback from the lamina does to the photoreceptor.
+- In blowflies, voltage-dependent potassium channels in the photoreceptor may compress large depolarisations and broaden the range for presynaptic contrast responses; the compression should affect the on responses preferentially. ^c71
+    - kind:: interpretation
+    - where:: Discussion, Presynaptic Mechanisms
+    - quote:: "Another contribution may come from voltage-dependent potassium channels"
+    - quote:: "which effectively compress large depolarization responses, broadening the opera-"
+    - about:: [[photoreceptor response]], [[graded transmission]], [[sensory adaptation]]
+- In blowflies, the adaptational change of the synaptic gain is associated with increased skewness of the pre- and postsynaptic response histograms. ^c72
+    - kind:: observation
+    - where:: Discussion, Presynaptic Mechanisms; Figure 6A, C
+    - quote:: "synaptic gain is associated with the increased skewness of the pre- and postsynaptic"
+    - quote:: "response histograms (Fig. 6, A and C)."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+- In blowflies, because histamine binding needs several sites on one channel to be filled and the sites are always partially filled under tonic release, a small change in release opens or closes a large number of chloride channels, which amplifies the presynaptic signal. ^c73
+    - kind:: interpretation
+    - where:: Discussion, Postsynaptic Mechanisms
+    - quote:: "Thus, a small modulation in transmitter release opens"
+    - quote:: "or closes a large number of chloride channels, i.e., amplifies the presynaptic signal."
+    - about:: [[graded transmission]], [[histamine]], [[sign of transmission]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: The premise (four sites on one channel, a steep dose-response curve) is Hardie 1989, not measured here (see Leads). The inference is the authors'.
+- In blowflies, the photoreceptor-to-LMC synapse is described as the transfer of graded potentials in which, when responses are skewed by a Gaussian light stimulus, positive contrasts are compressed and amplification of negative contrasts is increased. ^c74
+    - kind:: interpretation
+    - where:: Concluding Remarks
+    - quote:: "By compressing the responses evoked by positive contrasts (which extend to much higher values than the maximum negative contrasts"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: The authors' suggestion is that this matches the skewed distribution of contrasts in natural scenes, citing Laughlin 1981b; the match is not tested here.
+
+## Leads
+
+- Reported by the authors from other studies, to be read there:
+    - Laughlin SB, Howard J, Blakeslee B (1987), Proc R Soc Lond B 231:437-467: found, using step input, no change of the synaptic gain with light adaptation, in contrast to the change found here; also the original for LMC noise as amplified photoreceptor noise plus intrinsic noise, and for SNR following the square root of intensity.
+    - Laughlin SB, Osorio D (1989), J Exp Biol 144:113-146: light increments increase and light decrements decrease the release of transmitter from the photoreceptor terminals; histamine's action on postsynaptic chloride channels is mostly responsible for LMC on and off responses; the total transmitter released does not seem to increase with light adaptation, as tested through the LMC's input resistance; the off transient is associated with a conductance increase.
+    - Weckström M, Juusola M, Laughlin SB (1992), Proc R Soc Lond B 250:83-89: the fast depolarising transient in the photoreceptor axon terminals, whose kinetics predict the LMC on transients in the dark-adapted state; also Weckström et al. (1989), J Exp Biol 144:147-154 (more than one conductance activated in LMC responses).
+    - Hardie RC (1989), Nature 339:704-707, and Hardie (1987), J Comp Physiol A 161:201-213: histamine as the photoreceptor transmitter and the histamine-gated chloride channel, with at least four histamine sites on one channel and a steep dose-response curve; read for the reversal potential and the dose-response, which this source does not give.
+    - Hardie RC, Weckström M (1990), J Comp Physiol A 167:723-736: three classes of potassium channel in LMCs; the off spike.
+    - Uusitalo RO, Weckström M (1994), J Neurophysiol 71:1381-1389: depolarisation of the LMC's chloride reversal potential from intracellular chloride accumulation in light adaptation; the source gives no number for it. Read for the reversal potential of the response.
+    - Nicol D, Meinertzhagen IA (1982), J Comp Neurol 207:29-44: about 1,200 structural synapses carry the signal from six photoreceptors to one LMC.
+    - Juusola M, Kouvalainen E, Järvilehto M, Weckström M (1994), J Gen Physiol 104:593-621, and Juusola (1993), J Comp Physiol A 172:511-521: photoreceptor contrast gain, signal-to-noise ratio and linearity in light-adapted blowfly photoreceptors; photoreceptor adaptation and response compression. Also Howard J, Blakeslee B, Laughlin SB (1987), Proc R Soc Lond B 231:415-435, on the photoreceptor's intracellular pupil and its signal-to-noise ratio.
+    - Laughlin SB, Hardie RC (1978), J Comp Physiol A 128:319-340, and Shaw SR (1984), J Exp Biol 112:225-251: the subtraction of a low-passed extracellular field potential in the cartridge, which would reduce the LMC's low frequencies.
+    - Weckström M, Hardie RC, Laughlin SB (1991), J Physiol 440:635-657, and Laughlin SB, Weckström M (1989), J Physiol 418:200P: voltage-activated potassium channels in blowfly photoreceptors and their role in light adaptation.
+    - van Hateren JH (1992a, b, c; 1993): the theory of maximising sensory information and its prediction of the change from low-pass to band-pass transfer; van Hateren (1986), J Comp Physiol A 158:795-811, on the coupling of photoreceptors of a neuro-ommatidium.
+- The introduction states, with references (Kirschfeld 1967; Strausfeld 1971; Dubs, Laughlin and Srinivasan 1981; van Hateren 1986, 1993; Laughlin et al. 1987), that the axons of six photoreceptors (R1-6) from six different ommatidia, looking at the same angle in space, converge on the lamina; read there for the optical map.
+- Not in this source, for the matter in hand: the absolute resting potential of a photoreceptor or an LMC in the dark or in light (in mV); the reversal potential of the LMC's response; any amount or rate of transmitter released in the dark; any relation of release to presynaptic voltage with a threshold; recordings from Drosophila, from L1, L2 or the amacrine cell; the effect of lamina feedback on the photoreceptor's own voltage.
+
+## Unattended fetch
+
+Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1085/jgp.105.1.117
+- By Europe PMC's record: Transfer of graded potentials at the photoreceptor-interneuron synapse. *The Journal of general physiology*, 1995. Open access: yes, licence cc by-nc-sa.
+- Directory: paper/
+    - `PMC2216927.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC2216927.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 0, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+    - `PMC2216927.pdf`: PubMed Central's PDF of the article, from its public data set.

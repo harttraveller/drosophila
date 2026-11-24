@@ -174,6 +174,16 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
 
 - [[Fendl 2020#^c30|c30]] *interpretation*. Closing the chloride channels when Mi9's inhibition is released raises T4's input resistance and so is said to amplify a following excitatory input from Mi1 and Tm3, a mechanism a modelling study (Borst 2018) found able to account for preferred direction enhancement in T4.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c15|c15]] *interpretation*. L2's decay rate rises with surround stimulation, so its spatial and temporal response cannot be written as a spatial filter times a temporal filter.
+- [[Freifeld 2013#^c16|c16]] *model*. The authors' model of L2 sums two inputs of opposite sign: a primary input with a fast rising exponential and an antagonistic input with a slowly decaying exponential.
+- [[Freifeld 2013#^c17|c17]] *model*. In the model each input has a circularly symmetric Gaussian profile over space, so responses to circles and annuli follow from a difference of Gaussians.
+- [[Freifeld 2013#^c18|c18]] *model*. The model, fitted to six circle and four annulus responses, explained 98% of the variance.
+- [[Freifeld 2013#^c19|c19]] *model*. In the fitted model the primary input behind responses to annuli was stronger and had a shorter time constant than the antagonistic input that suppressed responses to centre stimulation.
+
 ### [[Gruntman 2018]]
 
 Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
@@ -220,6 +230,13 @@ Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right op
 - [[Hoeller 2026#^c37|c37]] *model*. Layer assignments hold when the threshold is changed or weak connections are dropped.
 - [[Hoeller 2026#^c38|c38]] *model*. On the FlyWire female brain the ON/OFF prediction was right for 45 of 53 cell types, where the male gave 45 of 54.
 - [[Hoeller 2026#^c39|c39]] *observation*. The optic lobe dataset has about 53% average connection completion, with about 97% of presynaptic outputs and about 55% of postsynaptic inputs assigned to named neurons.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c65|c65]] *model*. In a descriptive model for the blowfly synapse, the kinetics of the tonic release of histamine from the photoreceptor axon terminals change with the mean photoreceptor depolarisation.
+- [[Juusola 1995a#^c66|c66]] *model*. In the same model, presynaptic amplification is the sum of the enhanced contrast response (a fast depolarising transient superimposed on the photoreceptor response) and the tonic rate of transmitter release.
 
 ### [[Juusola 2017]]
 

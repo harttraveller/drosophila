@@ -19,6 +19,8 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 
 **More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `vault/report/literature-sources/`, and for section 2 in `whole-brain.md`.
 
+**Added 2026-11-24:** thirteen sources on the fly's first visual synapse and the lamina's wiring, for [[Q032 where a graded cell rests|Q032]] and [[Q023 photoreceptor columns|Q023]] (Laughlin 1987, Uusitalo 1995a and 1995b, Juusola 1995a, 1995b and 1996, Stuart 2007, Hardie 1989, Zheng 2009, Nikolaev 2009, van Hateren 1990, Freifeld 2013, Rivera-Alba 2011). They are not in the counts that follow.
+
 **600 sources under 590 headings** (ten datasets and repositories are inside the article they belong to): 254 marked A, 318 B, 28 C. 508 articles, 39 preprints, 26 reviews, 16 datasets, 6 code, 3 databases, 1 page, 1 book. 434 are marked open access.
 
 ## Contents
@@ -1787,6 +1789,76 @@ Vieira RM et al. Distribution and voltage dependence of ion channels shape singl
 - B · article
 - For: [[limitations#^B1|B1]], [[limitations#^B2|B2]], [[limitations#^B3|B3]], model
 
+#### [ ] Laughlin 1987
+
+Laughlin SB, Howard J, Blakeslee B. Synaptic limitations to contrast coding in the retina of the blowfly Calliphora. *Proceedings of the Royal Society of London. Series B, Biological sciences* 231(1265):437-67, 1987.
+
+- **Why:** The relation between a photoreceptor's voltage and the lamina cell's response at the first synapse, in the blowfly: by its abstract, the shape of that curve, its gain, and that the curve is kept centred on the mean response to the background. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1098/rspb.1987.0054](https://doi.org/10.1098/rspb.1987.0054) · unknown (no PMC id in PubMed)
+- **Folder:** `laughlin-1987`
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model
+
+#### [ ] Uusitalo 1995a
+
+Uusitalo RO, Juusola M, Kouvalainen E, Weckström M. Tonic transmitter release in a graded potential synapse. *Journal of Neurophysiology* 74(1):470-3, 1995.
+
+- **Why:** Whether a fly's photoreceptor releases in the dark, and how far below its resting potential release stops: by its abstract, both are measured. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1152/jn.1995.74.1.470](https://doi.org/10.1152/jn.1995.74.1.470) · unknown (no PMC id in PubMed)
+- **Folder:** `uusitalo-1995a`
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], model
+
+#### [x] Juusola 1995a
+
+Juusola M, Uusitalo RO, Weckström M. Transfer of graded potentials at the photoreceptor-interneuron synapse. *The Journal of General Physiology* 105(1):117-48, 1995.
+
+- **Why:** Recordings on both sides of the first synapse in the blowfly at backgrounds over six decades of light: how its gain and its filtering change with the light level, and a model of release at rest. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1085/jgp.105.1.117](https://doi.org/10.1085/jgp.105.1.117) · open (PMC2216927)
+- **Folder:** `juusola-1995a` · [[Juusola 1995a]]
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model
+
+#### [ ] Juusola 1995b
+
+Juusola M, Weckström M, Uusitalo RO, Korenberg MJ, French AS. Nonlinear models of the first synapse in the light-adapted fly retina. *Journal of Neurophysiology* 74(6):2538-47, 1995.
+
+- **Why:** The same synapse as a nonlinear system at eight light levels: by its abstract, what kind of cascade describes it and how its gain falls with light adaptation. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1152/jn.1995.74.6.2538](https://doi.org/10.1152/jn.1995.74.6.2538) · unknown (no PMC id in PubMed)
+- **Folder:** `juusola-1995b`
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], model
+
+#### [ ] Juusola 1996
+
+Juusola M, French AS, Uusitalo RO, Weckström M. Information processing by graded-potential transmission through tonically active synapses. *Trends in Neurosciences* 19(7):292-7, 1996.
+
+- **Why:** A review of synapses between neurons that do not spike, and of adaptation at them. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1016/S0166-2236(96)10028-X](https://doi.org/10.1016/S0166-2236(96)10028-X) · unknown (no PMC id in PubMed)
+- **Folder:** `juusola-1996`
+- B · review
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]]
+
+#### [ ] Stuart 2007
+
+Stuart AE, Borycz J, Meinertzhagen IA. The dynamics of signaling at the histaminergic photoreceptor synapse of arthropods. *Progress in Neurobiology* 82(4):202-27, 2007.
+
+- **Why:** A review of the photoreceptor's histamine synapse: release, the chloride channel it opens, and how histamine is cleared and recycled. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1016/j.pneurobio.2007.03.006](https://doi.org/10.1016/j.pneurobio.2007.03.006) · unknown (no PMC id in PubMed)
+- **Folder:** `stuart-2007`
+- B · review
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]]
+
+#### [ ] Hardie 1989
+
+Hardie RC. A histamine-activated chloride channel involved in neurotransmission at a photoreceptor synapse. *Nature* 339(6227):704-6, 1989.
+
+- **Why:** The histamine receptor of the blowfly's lamina cells as a chloride channel: the measurement behind the sign the presets give histamine. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1038/339704a0](https://doi.org/10.1038/339704a0) · unknown (no PMC id in PubMed)
+- **Folder:** `hardie-1989`
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B5|B5]]
+
 ### Synaptic physiology, electrical synapses, and delays
 
 *Listed elsewhere on this page: [[Karashchuk 2025]] (under Start here).*
@@ -2444,6 +2516,17 @@ Hummert C et al. (the index gives only the first author). A model of depth-depen
 - B · preprint
 - For: [[Q023 photoreceptor columns|Q023]], [[limitations#^A6|A6]], [[limitations#^A7|A7]], model
 
+#### [ ] Rivera-Alba 2011
+
+Rivera-Alba M, Vitaladevuni SN, Mishchenko Y, Lu Z, Takemura SY, Scheffer L, Meinertzhagen IA, Chklovskii DB, de Polavieja GG. Wiring economy and volume exclusion determine neuronal placement in the Drosophila brain. *Current Biology* 21(23):2000-5, 2011.
+
+- **Why:** A reconstruction of one whole lamina cartridge of Drosophila with its synapses: the contacts from the six outer photoreceptors onto each lamina cell, for the stand-in the dataset's missing photoreceptors need (from memory that its supplementary tables give the counts; not from the abstract). Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1016/j.cub.2011.10.022](https://doi.org/10.1016/j.cub.2011.10.022) · open (PMC3244492)
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1016/j.cub.2011.10.022): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `rivera-alba-2011` · [[Rivera-Alba 2011]]
+- A · article
+- For: [[Q023 photoreceptor columns|Q023]] (step 4), [[limitations#^A6|A6]]
+
 ### 4.4. Lamina and medulla
 
 #### [ ] Gengs 2002
@@ -2565,6 +2648,57 @@ Matulis CA et al. Heterogeneous Temporal Contrast Adaptation in Drosophila Direc
 - **Folder:** `matulis-2020` · [[Matulis 2020]]
 - B · article
 - For: [[limitations#^B6|B6]], [[limitations#^B10|B10]], [[limitations#^E1|E1]], [[limitations#^E5|E5]]
+
+#### [x] Zheng 2009
+
+Zheng L, Nikolaev A, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M. Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: I dynamics. *PLoS ONE* 4(1):e4307, 2009.
+
+- **Why:** Voltage recordings from photoreceptors and lamina cells of Drosophila itself to repeated naturalistic contrast: how the lamina cells' output adapts within seconds. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1371/journal.pone.0004307](https://doi.org/10.1371/journal.pone.0004307) · open (PMC2628724)
+- **Folder:** `zheng-2009` · [[Zheng 2009]]
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B10|B10]], [[limitations#^B2|B2]]
+
+#### [ ] Nikolaev 2009
+
+Nikolaev A, Zheng L, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M. Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: II mechanisms. *PLoS ONE* 4(1):e4306, 2009.
+
+- **Why:** The companion: what the adaptation needs, from mutants of the histamine receptor and of the feedback from L2 to the photoreceptors. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1371/journal.pone.0004306](https://doi.org/10.1371/journal.pone.0004306) · open (PMC2628722)
+- **Folder:** `nikolaev-2009`
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B10|B10]]
+
+#### [ ] Uusitalo 1995b
+
+Uusitalo RO, Juusola M, Weckström M. Graded responses and spiking properties of identified first-order visual interneurons of the fly compound eye. *Journal of Neurophysiology* 73(5):1782-92, 1995.
+
+- **Why:** Which of L1, L2 and L3 can spike, and from what voltage, in a larger fly: by its abstract, L1 and L3 can when hyperpolarised and L2 cannot. Bears on which cells a run marks graded. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1152/jn.1995.73.5.1782](https://doi.org/10.1152/jn.1995.73.5.1782) · unknown (no PMC id in PubMed)
+- **Folder:** `uusitalo-1995b`
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]]
+
+#### [ ] van Hateren 1990
+
+van Hateren JH, Laughlin SB. Membrane parameters, signal transmission, and the design of a graded potential neuron. *Journal of Comparative Physiology A* 166(4):437-48, 1990.
+
+- **Why:** The membrane of a lamina cell of the blowfly as a cable, fitted to recordings: its resistances and how a graded signal travels along it. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1007/BF00192015](https://doi.org/10.1007/BF00192015) · unknown (no PMC id in PubMed)
+- **Folder:** `van-hateren-1990`
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B1|B1]], [[limitations#^B3|B3]]
+
+#### [ ] Freifeld 2013
+
+Freifeld L, Clark DA, Schnitzer MJ, Horowitz MA, Clandinin TR. GABAergic lateral interactions tune the early stages of visual processing in Drosophila. *Neuron* 78(6):1075-89, 2013.
+
+- **Why:** L2's receptive field and its responses to dark and light in Drosophila, by imaging, and what GABA from other cells does to them. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1016/j.neuron.2013.04.024](https://doi.org/10.1016/j.neuron.2013.04.024) · open (PMC3694283)
+- **Still wanted (2026-11-24, after an unattended fetch):** the supplementary files (1 listed in the article's XML); the article's PDF, for its figures (https://doi.org/10.1016/j.neuron.2013.04.024): the text is in.
+- **Folder:** `freifeld-2013` · [[Freifeld 2013]]
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^E3|E3]], experiment library
 
 ### 4.5. Motion detection and the lobula plate
 

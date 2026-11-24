@@ -128,6 +128,12 @@ Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a p
 
 - [[Eckstein 2024#^c09|c09]] *observation*. 114 photoreceptor neurons R1-8, which may express histamine and possibly acetylcholine, are predicted octopamine in FlyWire.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c32|c32]] *interpretation*. The GABAergic circuits are inferred to take a part in the OFF response of L2 beyond the histamine-gated chloride channel that carries the photoreceptor's output, by mediating responses to decrements and inhibiting those to increments.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -152,6 +158,18 @@ Adult female D. melanogaster brain, FAFB electron-microscopy volume (FlyWire v78
 Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right optic lobe, with the FlyWire female brain (v783b, left optic lobe) for one repeat. Eight visual-input cell types seeded a network model of information flow; its predictions were compared with published recordings (Table S2, not opened).
 
 - [[Hoeller 2026#^c27|c27]] *model*. The sign rule used in the signed version is GABA and glutamate minus one, acetylcholine plus one, any other or unknown transmitter plus one.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c34|c34]] *interpretation*. In blowflies, cutting off the tonic transmitter release can depolarise the LMC by less than 10 mV; the off transient, which is larger and comes with a conductance increase, therefore cannot be explained by the closing of transmitter-gated channels alone.
+- [[Juusola 1995a#^c54|c54]] *interpretation*. In blowflies, the power spectra and variance of the LMC noise indicate that there is tonic transmitter release affecting the LMCs even in darkness.
+- [[Juusola 1995a#^c57|c57]] *interpretation*. In blowflies, the light-adaptational shift of the intrinsic noise to higher frequencies suggests that the functional transmitter packets get smaller, not necessarily equal to physical vesicles; the amount of transmitter released tonically seems fairly constant but its effective quantal size is reduced.
+- [[Juusola 1995a#^c65|c65]] *model*. In a descriptive model for the blowfly synapse, the kinetics of the tonic release of histamine from the photoreceptor axon terminals change with the mean photoreceptor depolarisation.
+- [[Juusola 1995a#^c66|c66]] *model*. In the same model, presynaptic amplification is the sum of the enhanced contrast response (a fast depolarising transient superimposed on the photoreceptor response) and the tonic rate of transmitter release.
+- [[Juusola 1995a#^c68|c68]] *interpretation*. In blowflies, the authors conclude that most information processing takes place on the presynaptic side, before the chloride channels are activated.
+- [[Juusola 1995a#^c73|c73]] *interpretation*. In blowflies, because histamine binding needs several sites on one channel to be filled and the sites are always partially filled under tonic release, a small change in release opens or closes a large number of chloride channels, which amplifies the presynaptic signal.
 
 ### [[Juusola 2017]]
 
@@ -223,3 +241,11 @@ Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed
 Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
 
 - [[Zheng 2006#^c24|c24]] *model*. The model's sign rule: light depolarises the photoreceptor, the LMCs hyperpolarise because the first (histaminergic) synapses invert the sign, their release falls, and so the excitatory feedback to the photoreceptor terminal falls.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c03|c03]] *observation*. LMCs answer the photoreceptors' depolarisation with graded, phasic hyperpolarisations, which the article puts down to histamine-gated chloride channels.
+- [[Zheng 2009#^c41|c41]] *interpretation*. The increase in LMC output is thought to come from a gradual increase in the conductance of the histamine-gated chloride channels of the LMC.
+- [[Zheng 2009#^c42|c42]] *interpretation*. Two ways to raise that conductance are named: more open histamine receptors, or a higher probability of histamine release; both are thought to be adjusted by the balance of light-driven and feedback-driven conductances as the photoreceptor voltage moves.

@@ -110,6 +110,13 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 
 - [[Hurkey 2023#^c37|c37]] *measurement*. A single motoneuron spike gives the muscle fibre a fast depolarization that decays with a fast time constant of about 1.7 ms and a slow one of about 14 ms.
 
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c56|c56]] *measurement*. In blowflies, the fitted time constant of the elementary events of the synapse's intrinsic noise decreases from about 8 ms to about 0.1 ms as the background goes from 160 to 16,000 photons/s.
+- [[Juusola 1995a#^c67|c67]] *interpretation*. In the same model, changes in transmitter release are slower at low backgrounds, where the mean photoreceptor potential is low and the photoresponses are slow, and the modulation of release at high presynaptic potentials is fast.
+
 ### [[Kakaria 2017]]
 
 A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.

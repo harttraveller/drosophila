@@ -331,6 +331,14 @@ A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of t
 
 - [[FPGAFly 2026#^c10|c10]] *model*. The connections are stored as 25.6M neuron-pair connections, each with a signed 18-bit weight.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c29|c29]] *observation*. GABA receptor antagonists enhanced L2's hyperpolarising responses to light increments and suppressed its depolarising responses to light decrements, for both a moving bright bar and a static dark bar.
+- [[Freifeld 2013#^c31|c31]] *observation*. Without GABAergic circuit input, L2's depolarising responses to decrements are nearly eliminated.
+- [[Freifeld 2013#^c32|c32]] *interpretation*. The GABAergic circuits are inferred to take a part in the OFF response of L2 beyond the histamine-gated chloride channel that carries the photoreceptor's output, by mediating responses to decrements and inhibiting those to increments.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -422,6 +430,15 @@ A review, no new measurements. It reports mainly work on adult Drosophila dopami
 
 - [[Ichinose 2017#^c05|c05]] *interpretation*. Dopamine's sign at a receiving cell is said to depend on the cell: the receptor DopR2 can be excitatory or inhibitory depending on cell type, probably by engaging different G proteins.
 - [[Ichinose 2017#^c06|c06]] *observation*. The affinities of the four fly dopamine receptors have been measured in vitro in different cell lines and never compared directly, so the threshold at which each detects dopamine is not known.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c05|c05]] *observation*. In blowflies, a dark-adapted LMC (L3) responds to light with transient on and off polarisations that are inverted relative to the photoreceptor's: it hyperpolarises when the photoreceptor depolarises.
+- [[Juusola 1995a#^c29|c29]] *observation*. In blowflies, the LMC signal, though inverted, mainly follows the photoreceptor signal with an amplification ratio.
+- [[Juusola 1995a#^c36|c36]] *observation*. In blowflies, at the lowest background tested the slow LMC response follows the presynaptic signal at a phase of about 180°, so the signal is simply inverted with no further delay; at higher backgrounds the postsynaptic phase is reduced.
+- [[Juusola 1995a#^c73|c73]] *interpretation*. In blowflies, because histamine binding needs several sites on one channel to be filled and the sites are always partially filled under tonic release, a small change in release opens or closes a large number of chloride channels, which amplifies the presynaptic signal.
 
 ### [[Kakaria 2017]]
 
@@ -833,3 +850,9 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 - [[Zheng 2006#^c23|c23]] *model*. The model assumes that the feedback uses a transmitter that opens depolarising conductances on the photoreceptor terminals, possibly glutamate and/or acetylcholine.
 - [[Zheng 2006#^c24|c24]] *model*. The model's sign rule: light depolarises the photoreceptor, the LMCs hyperpolarise because the first (histaminergic) synapses invert the sign, their release falls, and so the excitatory feedback to the photoreceptor terminal falls.
 - [[Zheng 2006#^c26|c26]] *interpretation*. The assumption that amacrine cells hyperpolarise to light increments (sign-inverting) is held likely to be correct, but it was not measured.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c03|c03]] *observation*. LMCs answer the photoreceptors' depolarisation with graded, phasic hyperpolarisations, which the article puts down to histamine-gated chloride channels.

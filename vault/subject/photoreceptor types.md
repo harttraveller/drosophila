@@ -343,3 +343,10 @@ Female Drosophila melanogaster. Anatomy from a serial-section EM volume of one f
 - [[Zhao 2025#^c12|c12]] *anatomy*. In a cross-section of an eye near the equator the six outer photoreceptors of each ommatidium are seen as an "n" or a "u", and a smaller seventh dot (R7 and R8) is often seen in the middle.
 - [[Zhao 2025#^c13|c13]] *anatomy*. The outer photoreceptors of an ommatidium lie in an "n" or "u" shape above or below the equator, so the equator is where the shape inverts, which the authors used to find it in the µCT scan.
 - [[Zhao 2025#^c14|c14]] *anatomy*. Some medulla columns have no R7 or R8 input and are presumed to have no ommatidium; they lie on the edge of the medulla.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c34|c34]] *interpretation*. LMCs have a higher signal-to-noise ratio than photoreceptors to the naturalistic stimulus, which the article puts down to the pooling of the inputs of six photoreceptors.
+- [[Zheng 2009#^c50|c50]] *interpretation*. The six photoreceptors R1-R6 and the LMCs sample the same small area of space and form a loop in which information goes forward and back.

@@ -64,6 +64,8 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 - **Rule 5, against:** in the optic lobe too the predictions of the monoamines are the less reliable ones ([[Nern 2025#^c46]]).
 - **Rule 6, against:** the outputs of the photoreceptors are underdetected in FlyWire ([[Matsliah 2024#^c04]]), so the one factor is wrong for the connections out of the photoreceptors in particular; and in the male's optic lobe about 97% of presynaptic sites are assigned to a neuron against about 55% of postsynaptic ones ([[Nern 2025#^c37]], [[Hoeller 2026#^c39]]), so a count is as much a measure of how far the tracing went as of the connection.
 
+*Added later on 2026-11-24:* eight more claims, from three sources read for the eye's first synapse ([[Juusola 1995a]], [[Zheng 2009]], [[Freifeld 2013]]), weighed by the agent with each opened. Five bear on rule 4 and are for it: a lamina cell's voltage is the photoreceptor's inverted, recorded on both sides in the blowfly ([[Juusola 1995a#^c05]], [[Juusola 1995a#^c36]]) and seen in *Drosophila* ([[Zheng 2009#^c03]]).
+
 ## Claims
 
 | Claim | | Why |
@@ -820,3 +822,11 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 | [[Zheng 2006#^c23]] | set aside | A model's assumption about feedback transmitter, not evidence about the fly. |
 | [[Zheng 2006#^c24]] | set aside | A model's sign rule, not evidence about the fly. |
 | [[Zheng 2006#^c26]] | set aside | An assumption stated as not measured, about amacrine cells. |
+| [[Freifeld 2013#^c29]] | set aside | About what GABA does to L2's responses, in the eye, which the decision leaves to the eye's work. |
+| [[Freifeld 2013#^c31]] | set aside | About what GABA does to L2's responses, in the eye, which the decision leaves to the eye's work. |
+| [[Freifeld 2013#^c32]] | used | Rule 4, for: the photoreceptor's output to L2 is carried by a histamine-gated chloride channel; the claim is about what GABA adds to it. |
+| [[Juusola 1995a#^c05]] | used | Rule 4, for: a lamina cell hyperpolarises when the photoreceptor depolarises, recorded on both sides, in the blowfly. |
+| [[Juusola 1995a#^c29]] | used | Rule 4, for: the lamina cell's signal is the photoreceptor's inverted, in the blowfly. |
+| [[Juusola 1995a#^c36]] | used | Rule 4, for: the lamina cell follows the photoreceptor at a phase of about 180 degrees, a plain inversion, in the blowfly. |
+| [[Juusola 1995a#^c73]] | set aside | About how histamine's channel amplifies under tonic release, an interpretation of gain and not of sign. |
+| [[Zheng 2009#^c03]] | used | Rule 4, for: lamina cells of Drosophila hyperpolarise to the photoreceptors' depolarisation; the chloride channel is the article's attribution. |

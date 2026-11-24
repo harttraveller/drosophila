@@ -1,0 +1,373 @@
+---
+kind: source
+key: zheng-2009
+title: "Network Adaptation Improves Temporal Representation of Naturalistic Stimuli in Drosophila Eye: I Dynamics"
+authors: Zheng L, Nikolaev A, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M
+year: 2009
+journal: PLoS ONE 4:e4307
+doi: 10.1371/journal.pone.0004307
+stage: partial
+text: paper/PMC2628724.md
+conditions: Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+read: 2026-11-24, for the eye's first synapse: what a graded cell releases at rest and how its working point is set; the whole text (Results, Discussion, Materials and Methods) and the legends of the supporting figures, not the reference list; from the publisher's XML.
+---
+Voltage responses of R1-R6 photoreceptors and of lamina monopolar cells (LMCs) of the fly eye, recorded in vivo with sharp electrodes, to a one-second naturalistic contrast pattern repeated many times at several mean light levels. The photoreceptor and LMC voltages are compared sample by sample as a measure of the photoreceptor-to-LMC synapse, and how both change over seconds of repetition (adaptation) is followed. No transmitter release is measured: the synapse is read from the two voltages. The article gives no reversal potential, no release in the dark and no gain in mV per mV.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*, wild-type Oregon-R and Canton-S. Females, 4 days after eclosion, reared at 18 °C in a 12:12 light:dark cycle on standard medium.
+- Head temperature set by a Peltier device to 25 ± 0.5 °C (Oregon-R) or 19.0 ± 0.5 °C (Canton-S); ambient air 19.0 ± 0.5 °C.
+- Preparation: in vivo, fly immobilised in a brass holder. Sharp quartz or borosilicate microelectrodes of 120 to 200 MΩ, current clamp. Filled with 3 M KCl for photoreceptors and with 3 M potassium acetate and 0.5 mM KCl for LMCs "to sustain their chloride battery".
+- Only recordings from blue-green-sensitive R1-R6 are made. LMCs are not sorted into subtypes; most are thought to be L1 and L2, and some may be processes of amacrine cells.
+- Light: green LEDs, peak 525 nm, through a fibre bundle subtending 5° at the fly; neutral density filters keep the contrast constant at every mean level. Range about 600 to about 6 × 10^6 photons/s; the figures use dim (1,850), middle (60,000) and bright (1.85 × 10^6 photons/s), the photon rates calibrated from the photoreceptor's voltage responses to single photons.
+- Cells were dark-adapted for at least 30 s before each level.
+- Quality criteria for recordings (they are selection rules, not measured means): see [[Zheng 2009#^c06]] to [[Zheng 2009#^c08]].
+- Numbers of cells differ by result and are given in each claim where the text gives them. Selected series: seven photoreceptor series paired with the best LMC series; 54 LMC recordings of Oregon-R at 25 °C in the supporting figure.
+- Not stated: the eye region or ommatidium recorded from, and which LMC type each recording is.
+
+## Claims
+
+- Photoreceptors R1-R6 depolarise to light and LMCs hyperpolarise to light. ^c01
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "R1–R6 photoreceptors depolarize and LMCs hyperpolarize to light"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Drosophila, in vivo. Given as the means of telling the two cells apart.
+- Photoreceptors give faster and larger depolarisations to brighter stimuli. ^c02
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"; Figure 2A
+    - quote:: "Photoreceptors produced faster and larger depolarizations in response to brighter stimuli."
+    - about:: [[photoreceptor response]]
+    - note:: Drosophila, R1-R6, naturalistic stimulus at dim, middle and bright levels; no number is given.
+- LMCs answer the photoreceptors' depolarisation with graded, phasic hyperpolarisations, which the article puts down to histamine-gated chloride channels. ^c03
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"
+    - quote:: "translated these responses to graded and phasic hyperpolarizations"
+    - about:: [[visual interneuron responses]], [[graded transmission]], [[histamine]], [[sign of transmission]]
+    - note:: Drosophila. The channel is the article's cited background, not tested here. No reversal potential is given.
+- At the bright level and 25 °C the time to peak of the voltage response is 47.2 ± 16.7 ms in photoreceptors (n = 10 cells, mean ± SD). ^c04
+    - kind:: measurement
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"
+    - quote:: "the time-to-peak of voltage responses in photoreceptors was 47.2±16.7 ms (n = 10 cells)"
+    - about:: [[photoreceptor response]]
+    - note:: Drosophila, 1.85 × 10^6 photons/s, naturalistic stimulus, head 25 °C.
+- At the bright level and 25 °C the time to peak of the voltage response is 14.6 ± 3.3 ms in LMCs (n = 12 cells, mean ± SD), earlier than in photoreceptors. ^c05
+    - kind:: measurement
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"
+    - quote:: "14.6±3.3 ms in LMCs (n = 12 cells, mean±SD"
+    - about:: [[visual interneuron responses]]
+    - note:: Drosophila, same conditions as above. The cells were not the same cells, and the stimulus is a rich pattern, so a peak in an LMC need not follow the peak of a photoreceptor in time: the article says the peaks have no causal time relation.
+- Photoreceptors selected for analysis had resting potentials in darkness more negative than −60 mV. ^c06
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "Such photoreceptors had resting potentials in darkness &lt;−60 mV"
+    - about:: [[resting membrane potential]], [[photoreceptor response]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: A criterion for keeping a recording, written as an inequality, so no mean dark potential is given. Drosophila R1-R6, in vivo. Cells above this level were not used.
+- LMCs selected for analysis had resting potentials more negative than −30 mV, and maximum responses larger than 15 mV. ^c07
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "For the selected LMCs, the resting potentials were &lt;−30 mV and maximum responses &gt;15 mV."
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: A criterion for keeping a recording, so no mean dark potential is given, and the criterion is much looser than the photoreceptor's. Drosophila LMCs, in vivo, sharp electrode; the article does not say which LMC type.
+- Photoreceptors selected for analysis responded with more than 35 mV to the bright stimulus, and their dark-adapted impulse responses were above 40 mV. ^c08
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "maximum responses to the tested bright stimulus &gt;35 mV"
+    - quote:: "Their dark-adapted impulse responses were &gt;40 mV."
+    - about:: [[photoreceptor response]]
+    - note:: Selection criteria, not means. Drosophila R1-R6.
+- In the best LMCs the total amplitude range of the voltage response grew only by about 25% (from about 30 mV to about 40 mV) when the stimulus was brightened over the tested range. ^c09
+    - kind:: measurement
+    - where:: Results, "Adaptation improves neural encoding of repetitive stimulus over time"; Figure 2A
+    - quote:: "With brightening stimulation the total amplitude range of LMCs increased only by ∼25% (best cells: from ∼30 mV to ∼40 mV, Fig. 2A)"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Drosophila, 4 log units of mean intensity, naturalistic stimulus. The article counts it as evidence that LMC output stays within a limited voltage range at every mean level.
+- The two complete series from single LMCs at seven light levels had maximum voltage ranges of about 40 and about 45 mV. ^c10
+    - kind:: measurement
+    - where:: Results, "Intracellular voltage responses and selection criteria" (Materials and Methods)
+    - quote:: "but their maximum voltage ranges were ∼40 and ∼45 mV, respectively"
+    - about:: [[visual interneuron responses]]
+    - note:: Drosophila Oregon-R, 25 °C; seven mean levels 0.5 log unit apart (Figure S1A).
+- Smaller LMC responses (maximum above 15 mV) had, once normalised, response dynamics practically identical to those of the largest (30 to 45 mV). ^c11
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "when normalized, were practically identical to those of cells with the largest response ranges (30–45 mV"
+    - about:: [[visual interneuron responses]]
+- Smaller LMC responses may come from recordings in the cell body, where a response has to spread back from the synaptic zone, and not from a different kind of cell. ^c12
+    - kind:: interpretation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "responses in LMC somata require back-propagation and therefore may be smaller than those at the synaptic zones"
+    - about:: [[visual interneuron responses]], [[resting membrane potential]]
+    - note:: Not tested. It bears on where a model should put the voltage that drives release: the voltage at the synapse may be larger than the one recorded.
+- The synaptic gain from photoreceptor to LMC, read from pairs of simultaneous voltages, is not a single curve: one photoreceptor voltage goes with a range of LMC voltages and one LMC voltage with a range of photoreceptor voltages. ^c13
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"; Figure 2B
+    - quote:: "rather than being a simple static nonlinearity, *i.e.* a curve, it covered large pear-shaped areas in these “input-output” maps"
+    - quote:: "A given photoreceptor input led to a range of different LMC output values, and a given LMC output could result from different photoreceptor values."
+    - about:: [[graded transmission]], [[photoreceptor response]], [[visual interneuron responses]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Drosophila, in vivo, with the voltages binned at 3.3 mV and a 50 mV scale. The photoreceptor voltage is a somatic recording, not the voltage at the terminal. No threshold voltage, no gain in numbers and no release at rest is given.
+- The synaptic gain from photoreceptor to LMC changes with the mean light level, steepest in dim light and lowest in bright light. ^c14
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"; Figure 2B
+    - quote:: "synaptic gain adapted with light intensity, being highest (steepest slope of LMC/R activity) in dim and lowest in bright stimulation"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Drosophila. The slope is shown as white lines on maps of the paired voltages; no value is printed in the text.
+- The synaptic gain also changes over the seconds after a light level is set: it was estimated as changing continuously over repeated stimulus presentations. ^c15
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with time"; Figure 2C
+    - quote:: "Together these intensity- and time-dependent adaptation components changed the synaptic gain continuously."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Drosophila, bright stimulus, first, second and 20th second.
+- In the first second of a repeated bright stimulus adaptation reduces the voltage output of photoreceptors and narrows the range of their responses; this goes on less strongly in the following repetitions. ^c16
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural coding of repetitive stimulus with time"; Figure 2C
+    - quote:: "Adaptation, acting within the first second, reduced the voltage output of photoreceptors, redistributing their responses over a narrower voltage range. This trend continued, although less prominently, with further stimulus repetitions."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Drosophila R1-R6, 25 °C. The article reads the later change in LMC gain, with little change in the photoreceptor signal, as showing that most photoreceptor adaptation is done within the first second.
+- Over repeated presentations the amplitude range of the LMCs' voltage responses increases significantly while the photoreceptors' falls. ^c17
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural coding of repetitive stimulus with time"; Figure 2C, D
+    - quote:: "in LMCs, adaptation caused a significant increase in the amplitude range of their voltage responses, spreading their probability distributions"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[graded transmission]]
+    - note:: Drosophila, repeated 1-s naturalistic stimulus. The article calls this LMC sensitisation and the photoreceptor change desensitisation.
+- The rise of the LMC output over repeated presentations has a time constant of 5.42 s at the dim level (1,850 photons/s), 3.74 s at the middle level (60,000 photons/s) and 1.38 s at the bright level (1.85 × 10^6 photons/s). ^c18
+    - kind:: measurement
+    - where:: Figure 2 legend, panel E
+    - quote:: "LMCs: dim, τ<sub>1</sub> = 5.42 s; middle, τ<sub>1</sub> = 3.74 s; bright, τ<sub>1</sub> = 1.38 s."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila Oregon-R, 25 °C, one best LMC series; the SD of the response over repetitions, fitted by an exponential. This is the speed of the change of the LMC's response size, not of a membrane.
+- Fitted separately, the time constants of the best traces are 1.51 ± 0.19 s (bright, n = 4), 4.41 ± 0.96 s (middle, n = 7) and 6.27 ± 2.94 s (dim, n = 4), mean ± SEM. ^c19
+    - kind:: measurement
+    - where:: Figure S1 legend
+    - quote:: "τ<sub>bright</sub> = 1.51±0.19 s (n = 4); τ<sub>middle</sub> = 4.41±0.96 s (n = 7); τ<sub>dim</sub> = 6.27±2.94 s (n = 4)"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila Oregon-R LMCs, 25 °C.
+- For all traces that allowed fitting, the time constants are 1.91 ± 0.21 s (bright, n = 7), 4.20 ± 0.49 s (middle, n = 19) and 4.26 ± 1.26 s (dim, n = 11); only the bright and middle means differ significantly (p < 0.007). ^c20
+    - kind:: measurement
+    - where:: Figure S1 legend
+    - quote:: "τ<sub>bright</sub> = 1.91±0.21 s (n = 7); τ<sub>middle</sub> = 4.20±0.49 s (n = 19); τ<sub>dim</sub> = 4.26±1.26 s (n = 11)"
+    - quote:: "Here, only the means of τ<sub>bright</sub> and τ<sub>middle</sub> differ significantly (p&lt;0.007; ANOVA, Bonferoni test)."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: The article attributes the lack of difference at the dim level to the poor quality of the recordings there, whose responses are small and noisy.
+- The time constant of LMC adaptation varied about four-fold with the mean light level, while the amplitude range changed only by about a quarter. ^c21
+    - kind:: observation
+    - where:: Results, "Adaptation improves neural encoding of repetitive stimulus over time"
+    - quote:: "while the time-constant of adaptation varied 4-fold (Fig. 2E)"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila. 5.42 s against 1.38 s is 3.9-fold (our arithmetic).
+- Adaptation of the LMC output goes on faster the brighter the light. ^c22
+    - kind:: observation
+    - where:: Results, "Adaptation shapes amplitude distributions dynamically"
+    - quote:: "These two processes, photoreceptor desensitization and LMC sensitization, occurred with different time-courses but always accelerated with brightening."
+    - about:: [[sensory adaptation]]
+    - note:: Drosophila.
+- Photoreceptor desensitisation over the first 20 s is fitted by a line (Oregon-R, 25 °C); the photoreceptor's drop in response size at 19 °C and 50 kHz playback (Canton-S) is fitted by two exponentials. ^c23
+    - kind:: observation
+    - where:: Figure 2 legend, panel E; Figure S2 legend, panel C
+    - quote:: "Desensitization of photoreceptors output (SDs, left) and sensitization of LMCs output (SDs, right) are fitted by lines or exponentials, respectively"
+    - quote:: "This drop in the overall sensitivity is well fitted with two-exponentials."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: No time constants are printed for photoreceptors in the text. The two fits are from different strains and temperatures.
+- At 19 °C, with a 200 ms pattern, the LMC's rise in response size is fitted with two exponentials, the larger being slightly slower than at 25 °C with a 1-s pattern. ^c24
+    - kind:: observation
+    - where:: Figure S2 legend, panel F
+    - quote:: "the dominant one having a slightly slower value to data with 1 s window"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila Canton-S. The article thinks the cooler temperature may be why. No value is printed.
+- The first response to a new light level starts with a delay of about 20 ms, which the article attributes to the dead time of phototransduction and to the slowness of the photoreceptor and the LMC. ^c25
+    - kind:: observation
+    - where:: Figure S2 legend, panels A and E
+    - quote:: "the relative long delays (20 ms) in the first responses is attributable to the phototransduction dead-time"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Drosophila Canton-S, 19 °C, middle luminance.
+- The response of an LMC to repeated stimulation begins to grow about 100 ms after the first light onset. ^c26
+    - kind:: observation
+    - where:: Figure S2 legend
+    - quote:: "∼100 ms after the first light onset, the responses already increase"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila Canton-S LMC, 19 °C.
+- The fast component of adaptation is nearly instantaneous and is followed by a slower sensitisation to a stimulus of a new mean level; the length of dark adaptation has little effect on the brightness-dependent trends. ^c27
+    - kind:: observation
+    - where:: Materials and Methods, "Light stimulation and data collection"
+    - quote:: "The fast component of their adaptation was nearly instantaneous, followed by the slower sensitization to the stimulus of new luminance."
+    - quote:: "the duration of dark-adaptation had relatively little effect for the brightness-dependent adaptive trends"
+    - about:: [[sensory adaptation]]
+    - note:: Drosophila; "their" refers to photoreceptors and LMCs.
+- With brighter light the LMC output becomes more transient, peaking before the photoreceptor voltage peaks. ^c28
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus with luminance"
+    - quote:: "At brighter luminance levels the output of LMCs became increasingly transient, peaking before the photoreceptor voltages peaked."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: Drosophila. Peaks of the two cells cannot be compared as amplitudes of a cause and an effect, so the article pairs the voltages by time bin instead.
+- The photoreceptor-to-LMC transfer acts as a low-pass filter at the dim level and shifts toward band-pass as the stimulus brightens, by passing higher frequencies. ^c29
+    - kind:: observation
+    - where:: Results, "Adaptation shapes frequency spectra dynamically"; Figure 3B
+    - quote:: "For dim stimulation the synapse showed low-pass behavior, but with brighter stimulation, this shifted toward band-pass by transmitting higher frequencies"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Drosophila; the ratio of the LMC spectrum to the photoreceptor spectrum. It is a property of the cell pair and of the pattern used, since the stimulus has about 1/f statistics.
+- In bright light photoreceptors use most of their voltage range to follow the stimulus up to 40 Hz, while LMCs still represent 85 Hz with reasonable voltages. ^c30
+    - kind:: observation
+    - where:: Results, "Adaptation shapes frequency spectra dynamically"; Figure 3A
+    - quote:: "Photoreceptors dedicated most of their voltage range to follow bright stimulation up to 40 Hz, while LMCs could still represent with reasonable voltage values the last landmark frequency at 85 Hz."
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Drosophila. The "landmark" frequencies are 10, 40 and 85 Hz, the peaks of the spectra.
+- Over repeated bright presentations the LMC output gains power at low and middle and high frequencies, while the photoreceptor spectrum changes little. ^c31
+    - kind:: observation
+    - where:: Results, "Adaptation shapes frequency spectra dynamically"; Figure 3C, D
+    - quote:: "The adaptation to naturalistic stimulation allowed LMC output to represent middle and high frequencies, but also increased low-frequency representation of stimulus patterns over time, while photoreceptor output showed little change"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Drosophila; mostly in the first five seconds.
+- At 25 °C photoreceptors and LMCs cannot follow stimulus frequencies above about 150 Hz. ^c32
+    - kind:: observation
+    - where:: Results, "Adaptation to repetitive stimulus shows scale-invariance to pattern speed"
+    - quote:: "At 25°C, *Drosophila* photoreceptors and LMCs cannot effectively follow stimulus frequencies higher than ∼150 Hz (Fig. 3C)."
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+- At 150 to 200 Hz the largest signal-to-noise ratio is about 0.02 in R1-R6 and about 0.5 in LMCs. ^c33
+    - kind:: measurement
+    - where:: Results, "Adaptation to repetitive stimulus shows scale-invariance to pattern speed"
+    - quote:: "their maximum signal-to-ratios are ∼0.02 (R1–R6s) and ∼0.5 (LMCs)"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Drosophila, 25 °C; the text gives the noise as more than 2 to 50 times the signal. The article gives this on the basis of an earlier study.
+- LMCs have a higher signal-to-noise ratio than photoreceptors to the naturalistic stimulus, which the article puts down to the pooling of the inputs of six photoreceptors. ^c34
+    - kind:: interpretation
+    - where:: Results, "Adaptation to repetitive stimulus shows scale-invariance to pattern speed"
+    - quote:: "due to pooling inputs from six photoreceptors (R1–R6), LMCs have generally a higher signal-to-noise ratio than photoreceptors to naturalistic stimulation"
+    - about:: [[visual interneuron responses]], [[photoreceptor types]]
+    - note:: Drosophila. The text gives it as established by an earlier study; this study does not test it.
+- The fastest transients at the start of a bright stimulus are on a time scale of 5 to 20 ms, and the minimum integration time of LMCs is 5 to 50 ms, depending on the mean light level and the temperature. ^c35
+    - kind:: observation
+    - where:: Results, "Adaptation to repetitive stimulus shows scale-invariance to pattern speed"
+    - quote:: "Clearly the fastest transients at the start of bright stimuli can occur in the time-scale of 5–20 ms."
+    - quote:: "*Drosophila* LMCs cannot adapt faster than their minimum integration time (5 to 50 ms), which depends on the mean luminance (Fig. 2A) and ambient temperature"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- When the mean light is flipped 1000-fold in less than 1 µs, the LMC output starts to grow within 100 ms of the change, whether the light is brightened or dimmed. ^c36
+    - kind:: observation
+    - where:: Results, "Adaptation changes neural encoding of repetitive stimulus in all light-dark transitions"; Figure 5
+    - quote:: "LMC output started to increase within 100 ms from the stimulus transition, regardless whether the new light input was transiently brightened or dimmed"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Drosophila; a 200 ms pattern repeated, the mean level switched between bright and dim every 10 s.
+- Photoreceptor output is desensitised by brightening and sensitised by dimming; LMC output is sensitised in both directions, with a transient desensitisation under 100 ms, fast at bright and slower at dim levels. ^c37
+    - kind:: observation
+    - where:: Figure 5 legend, panels D and E
+    - quote:: "Photoreceptor output (mostly due to phototransduction) is desensitized by brightening and sensitized by dimming."
+    - quote:: "Apart from the transient desensitization (&lt;100 ms), LMC output is sensitized both by brightening and dimming"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+- The signal-to-noise ratio of the LMC output is band-pass for bright stimuli and low-pass for dim ones, and it grows over repeated presentations at both levels. ^c38
+    - kind:: observation
+    - where:: Results, "Adaptation increases signal-to-noise ratio of LMC output in all light-dark transitions"; Figure 5F, G
+    - quote:: "the LMC's signal-to-noise ratio to bright stimulation was band-passing (Figs. 5F) and low-passing to dim stimulation (Figs. 5G)"
+    - quote:: "the signal-to-noise ratio of LMC output increased with repeated stimulus presentations at both luminance levels"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The article says its signal-to-noise ratios are underestimates and good for relative comparison only.
+- About 83% of LMCs of Oregon-R at 25 °C (90 of 108 recordings) and about 82% of Canton-S LMCs at 19 °C (90 of 110) showed the rising response to the repeated stimulus. ^c39
+    - kind:: measurement
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "83.3% of WT Oregon-R LMCs (90/108 experiments) at 25°C and 81.8% WT Canton-S red LMCs (90/110 recordings) at 19°C"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Of recordings meeting the quality criteria; the rest are not described.
+- The waveforms of the hyperpolarising LMC responses to the same naturalistic pattern are rather similar between cells in the lamina, so recordings from all LMC types were pooled. ^c40
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "the waveforms of hyperpolarizing responses to the same naturalistic stimulus pattern in *Drosophila* lamina have rather similar characteristics, these all were pooled"
+    - about:: [[visual interneuron responses]]
+    - note:: The cells were not identified; the article thinks most are L1 and L2, and that some may be amacrine cell processes. All LMC claims here are for this pool.
+- The increase in LMC output is thought to come from a gradual increase in the conductance of the histamine-gated chloride channels of the LMC. ^c41
+    - kind:: interpretation
+    - where:: Results, "Adaptation improves neural encoding of repetitive stimulus over time"
+    - quote:: "it is far more likely that the improved transmission properties of LMCs reflected a gradual increase in histamine-gated chloride conductance"
+    - about:: [[sensory adaptation]], [[histamine]], [[graded transmission]]
+    - note:: Not tested in this article. The reasons given: too fast for the making of new channel protein, and the LMC amplitude range changes little with light level.
+- Two ways to raise that conductance are named: more open histamine receptors, or a higher probability of histamine release; both are thought to be adjusted by the balance of light-driven and feedback-driven conductances as the photoreceptor voltage moves. ^c42
+    - kind:: interpretation
+    - where:: Results, "Adaptation improves neural encoding of repetitive stimulus over time"
+    - quote:: "(i) an increase in the open-probability of the histamine receptors, or (ii) an increase in the histamine release probability, *i.e.* ligand concentration"
+    - quote:: "dynamic equilibrium between light- and feedback-mediated conductances"
+    - about:: [[histamine]], [[graded transmission]], [[sensory adaptation]]
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+    - note:: Neither is measured here. Both would change the working point of the synapse over seconds, with the light level and the photoreceptor's voltage.
+- A voltage-dependent change in the LMC membrane impedance is thought an unlikely explanation of the adaptation. ^c43
+    - kind:: interpretation
+    - where:: Results, "Adaptation improves neural encoding of repetitive stimulus over time"
+    - quote:: "we consider voltage-dependent changes in the membrane impedance an unlikely explanation for adaptation"
+    - about:: [[sensory adaptation]], [[input resistance]]
+    - note:: The reason given is that the LMC output stays about the same size at different light levels.
+- A simple adaptation such as the intracellular pupil is not enough to return LMCs to their coding range as the variance of the stimulus rises with the mean. ^c44
+    - kind:: interpretation
+    - where:: Materials and Methods, "Light stimulation and data collection"
+    - quote:: "a simple adaptation mechanism, such as intracellular pupil is insufficient to bring LMCs back to their coding range"
+    - about:: [[sensory adaptation]], [[photoreceptor response]]
+- Phototransduction compresses the light intensity logarithmically while the photoreceptor-LMC interaction works toward constant contrast response. ^c45
+    - kind:: interpretation
+    - where:: Discussion, "Network adaptation improves neural encoding and may facilitate image constancy for changing conditions"
+    - quote:: "we found in *Drosophila* that phototransduction performs a logarithmic compression of the naturalistic light intensity series while photoreceptor-LMC interactions work toward contrast constancy by normalizing this signal (Fig. 2A)"
+    - about:: [[photoreceptor response]], [[graded transmission]], [[sensory adaptation]]
+    - note:: By the article's own wording "similar to blowfly".
+- The LMC output keeps about the same size over the speeds at which the pattern is played, while the photoreceptor output shrinks more, a constancy of the contrast response. ^c46
+    - kind:: observation
+    - where:: Results, "Adaptation to repetitive stimulus shows scale-invariance to pattern speed"; Figure 4B
+    - quote:: "the size of the photoreceptor output (horizontal scale) is reduced more than that of the LMC (vertical scale)"
+    - about:: [[visual interneuron responses]], [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Playback 0.5 to 30 kHz, n = 7 repetitions; the pattern has 1/f statistics, so its power stays about the same in the same bandwidth.
+- The delay at the photoreceptor-to-LMC synapse is under 1 ms, and has no effect on the joint voltage maps. ^c47
+    - kind:: observation
+    - where:: Materials and Methods, "Probability density and joint probability functions"
+    - quote:: "The synaptic delay (&lt;1 ms) had no effect on the shown jPDFs."
+    - about:: [[synaptic delay]], [[graded transmission]]
+    - note:: The text does not say how the delay was measured; a result about the analysis, and the maps are binned at 3.3 mV and 1 ms.
+- The Drosophila photoreceptor has a short axon and a somatic membrane of high resistance, so that a recording from the cell body shows echoes of activity at the synaptic terminal. ^c48
+    - kind:: observation
+    - where:: Discussion, "Drosophila is a good model to study retinal adaptation"
+    - quote:: "its photoreceptors have relatively short axons, yet the somatic membrane has high resistance"
+    - quote:: "it possible to identify echoes of on-going activity in their synaptic terminals *in vivo*"
+    - about:: [[photoreceptor response]], [[input resistance]], [[graded transmission]]
+    - note:: Given with an earlier study as the source. In larger flies the same recordings show little of it. It bears on whether a somatic voltage stands for the terminal's.
+- The Drosophila compound eye has about 750 ommatidia. ^c49
+    - kind:: anatomy
+    - where:: Discussion, "Network adaptation improves neural encoding and may facilitate image constancy for changing conditions"
+    - quote:: "with its ∼750 ommatidia"
+    - about:: [[ommatidial optics]]
+    - note:: Stated in passing, with references.
+- The six photoreceptors R1-R6 and the LMCs sample the same small area of space and form a loop in which information goes forward and back. ^c50
+    - kind:: interpretation
+    - where:: Introduction
+    - quote:: "the cells form a processing unit in which information travels both forward and backward"
+    - about:: [[photoreceptor types]], [[retinotopic map]], [[graded transmission]]
+    - note:: The article calls the system R-LMC-R. Feedback is not measured in this article: it is shown with genetic tools in the companion paper (Part II), which is a lead.
+
+## Leads
+
+What the article reports of other sources, to be read there and not cited from here.
+
+- Companion paper, Part II (its reference [36] in the article's list): the dissection with genetic tools of the feedforward (R-LMC) and feedback (L2-R) pathways, said to show that both are necessary for the adaptation. Feedback from the lamina to the photoreceptor is not measured here.
+- Reference 25 of the article (the earlier recordings of R1-R6 and LMC responses to naturalistic stimulation in Drosophila): photoreceptor and LMC dynamics, signal-to-noise ratios and calibration by single-photon responses.
+- Reference 37: histamine-gated chloride channels of the LMC and its chloride battery.
+- Reference 27 and van Hateren (reference 11): the blowfly synapse data on gain adapting with light intensity, and filters that integrate at dim and differentiate at bright light. Blowfly numbers are not Drosophila's.
+- Reference 91: Calliphora, L1 and L2 give virtually identical responses and L3 is more hyperpolarised with the largest off-transients.
+- Reference 35: that L1 and L2 share their synapses and the synaptic input to L3 is less prominent (electron microscopy).
+- Supplementary Figures S1 and S2 were in the text only as legends; the images (`data/pmc/pone.0004307.s001.tif`, `s002.tif`) were not looked at.
+
+## Unattended fetch
+
+Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1371/journal.pone.0004307
+- By Europe PMC's record: Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: I dynamics. *PloS one*, 2009. Open access: yes, licence cc by.
+- Directory: paper/
+    - `PMC2628724.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC2628724.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 0, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+    - `PMC2628724.pdf`: PubMed Central's PDF of the article, from its public data set.
+    - `journal.pone.0004307-type-printable.pdf`: the journal's PDF, from https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0004307&type=printable
+
+### Figures and supplementary files
+
+- Directory: data/pmc/, from PubMed Central's public data set (the pmc-oa-opendata bucket): 11 files, 2.4 MB: `pone.0004307.e001.jpg`, `pone.0004307.e002.jpg`, `pone.0004307.e003.jpg`, `pone.0004307.e004.jpg`, `pone.0004307.g001.jpg`, `pone.0004307.g002.jpg`, `pone.0004307.g003.jpg`, `pone.0004307.g004.jpg`, `pone.0004307.g005.jpg`, `pone.0004307.s001.tif`, `pone.0004307.s002.tif`.

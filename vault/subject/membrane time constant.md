@@ -135,6 +135,12 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 
 - [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
 
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c33|c33]] *measurement*. In blowflies, the LMC's 3-dB cut-off frequency reaches 80 Hz at a background of about 500,000 photons/s (for the one example in Figure 7), and 109.3 ± 28.9 Hz (mean ± SD, n = 12) across cells at the highest background.
+
 ### [[Juusola 2001]]
 
 Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.

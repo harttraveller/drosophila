@@ -312,6 +312,45 @@ Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C
 - [[Fenk 2022#^c31|c31]] *interpretation*. The authors suggest the small voltage change in darkness reflects the motor command to move the retina or an efference copy of it, not a visual response.
     - supports [[Fenk 2022#^c30]]
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c01|c01]] *definition*. Response strength is defined as the mean response amplitude to light increments and decrements, signed negative for a cell that hyperpolarised to light.
+- [[Freifeld 2013#^c02|c02]] *observation*. L2 axon terminals show a fall in calcium to light increments and a rise to light decrements.
+- [[Freifeld 2013#^c03|c03]] *observation*. A bright bar moving across a dark background first hyperpolarised L2 when it reached the centre of the cell's receptive field, and then depolarised it as the bar moved away.
+- [[Freifeld 2013#^c04|c04]] *observation*. A full-screen flash hyperpolarised L2 cells whose receptive-field centres lay under the stimulus and depolarised those at the edge of the screen, whose centres were not lit.
+- [[Freifeld 2013#^c05|c05]] *observation*. With part of the screen flashed, cells with receptive-field centres inside the flashed region hyperpolarised to brightening and depolarised to darkening, and cells with centres outside it responded with the opposite polarity.
+- [[Freifeld 2013#^c06|c06]] *observation*. To 200 ms partial-field flashes, centre and surround responses of L2 were both biphasic and differed in amplitude more than in kinetics.
+- [[Freifeld 2013#^c07|c07]] *measurement*. Surround effects become stronger than centre effects about 5° from the centre of L2's receptive field and extend to more than 15°.
+- [[Freifeld 2013#^c08|c08]] *measurement*. The centre of L2's receptive field has a radius of 3° to 5°, and its surround peaks about 10° from the centre and persists to 15° or more.
+- [[Freifeld 2013#^c09|c09]] *measurement*. For light increments, L2 responses to large circles were about 50% smaller than responses to small circles.
+    - qualified by [[Freifeld 2013#^c10]]
+- [[Freifeld 2013#^c10|c10]] *observation*. For light decrements, L2 responses to large and small circles did not differ significantly in amplitude.
+    - qualifies [[Freifeld 2013#^c09]]
+- [[Freifeld 2013#^c11|c11]] *observation*. The response of L2 to combined centre and surround stimulation differs from the sum of its responses to each, most for contrast decrements: the receptive field is not linear in space.
+- [[Freifeld 2013#^c12|c12]] *observation*. With small circles L2's response amplitude changed little during the stimulus; with large circles it fell significantly.
+- [[Freifeld 2013#^c13|c13]] *observation*. All hyperpolarising responses of L2 decayed, whereas depolarising responses decayed only with surround stimulation.
+- [[Freifeld 2013#^c14|c14]] *observation*. To dark annuli with inner radii of 4° or 6°, L2 cells were first hyperpolarised and the hyperpolarisation then grew during the response.
+- [[Freifeld 2013#^c15|c15]] *interpretation*. L2's decay rate rises with surround stimulation, so its spatial and temporal response cannot be written as a spatial filter times a temporal filter.
+- [[Freifeld 2013#^c16|c16]] *model*. The authors' model of L2 sums two inputs of opposite sign: a primary input with a fast rising exponential and an antagonistic input with a slowly decaying exponential.
+- [[Freifeld 2013#^c20|c20]] *measurement*. At spatial periods of 10° and 20°, L2 responses to gratings turned about the pitch axis were stronger than to gratings turned about the yaw axis, at a contrast frequency of 0.5 Hz.
+- [[Freifeld 2013#^c21|c21]] *measurement*. L2 responses to gratings were weak at a 5° period and strongest for periods around 40°.
+- [[Freifeld 2013#^c22|c22]] *observation*. Knocking down both GABA receptor types in L2 alone left the spatial receptive field unchanged.
+- [[Freifeld 2013#^c23|c23]] *observation*. Knocking down both GABA receptor types in R1-R6 photoreceptors and L2 together enlarged the effective centre of L2's receptive field and weakened its surround responses.
+- [[Freifeld 2013#^c24|c24]] *observation*. Knocking down GABA<sub>A</sub> receptors alone or GABA<sub>B</sub> receptors alone did not change L2's receptive-field shape, so both are redundantly needed for the surround.
+- [[Freifeld 2013#^c26|c26]] *observation*. Picrotoxin and CGP54626 applied together reduced the strength of L2's surround responses relative to its centre responses.
+- [[Freifeld 2013#^c27|c27]] *observation*. The GABA<sub>A</sub> receptor antagonist picrotoxin alone suppressed the surround as strongly as both antagonists together, and the GABA<sub>B</sub> receptor antagonist alone had no effect on the receptive-field shape.
+- [[Freifeld 2013#^c28|c28]] *observation*. Surround responses were not eliminated even by blocking all GABAergic receptors, which the authors take to point to ephaptic or other synaptic mechanisms as well.
+- [[Freifeld 2013#^c29|c29]] *observation*. GABA receptor antagonists enhanced L2's hyperpolarising responses to light increments and suppressed its depolarising responses to light decrements, for both a moving bright bar and a static dark bar.
+- [[Freifeld 2013#^c30|c30]] *observation*. With GABA receptor antagonists present, the hyperpolarising response to a static dark bar's removal was no longer sustained.
+- [[Freifeld 2013#^c31|c31]] *observation*. Without GABAergic circuit input, L2's depolarising responses to decrements are nearly eliminated.
+- [[Freifeld 2013#^c32|c32]] *interpretation*. The GABAergic circuits are inferred to take a part in the OFF response of L2 beyond the histamine-gated chloride channel that carries the photoreceptor's output, by mediating responses to decrements and inhibiting those to increments.
+- [[Freifeld 2013#^c33|c33]] *observation*. With GABA receptor antagonists, L2's response to the darkening phase of a sinusoidal contrast change no longer followed the stimulus and saturated, while the hyperpolarising response to brightening became larger.
+- [[Freifeld 2013#^c34|c34]] *interpretation*. L2 is intrinsically non-linear in favour of hyperpolarisation to ON over depolarisation to OFF, and GABAergic regulation is what makes its calcium response near linear.
+- [[Freifeld 2013#^c35|c35]] *interpretation*. GABAergic inputs may allow the pooling of space by L2 to change with the ambient light level, a suggestion the article does not test.
+- [[Freifeld 2013#^c36|c36]] *interpretation*. The centrifugal cell C3 is proposed as a possible source of the surround input to photoreceptors, being the only cell both presynaptic to photoreceptors and GABAergic; the GABAergic centrifugal cell C2, presynaptic to L2, could also give these inputs.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -399,6 +438,42 @@ Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right op
 - [[Hoeller 2026#^c33|c33]] *observation*. A recent large-scale optic lobe receptive-field dataset showed lower correspondence with the predicted sizes and a compressed range of measured sizes, which the authors attribute to differences in stimulus, method and receptive-field definition.
 - [[Hoeller 2026#^c34|c34]] *model*. In early layers of the optic lobe most anatomical receptive fields span fewer than ten columns.
 - [[Hoeller 2026#^c38|c38]] *model*. On the FlyWire female brain the ON/OFF prediction was right for 45 of 53 cell types, where the male gave 45 of 54.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c03|c03]] *measurement*. In blowflies, stable LMC recordings had a large dark-adapted response (above 40 mV) and an input resistance above 15 MΩ.
+- [[Juusola 1995a#^c04|c04]] *observation*. In blowflies, the LMC is identified as L3 by a low dark resting potential and an off spike; LMC types differ in resting potential and input resistance. No resting potential is given in mV.
+- [[Juusola 1995a#^c05|c05]] *observation*. In blowflies, a dark-adapted LMC (L3) responds to light with transient on and off polarisations that are inverted relative to the photoreceptor's: it hyperpolarises when the photoreceptor depolarises.
+- [[Juusola 1995a#^c06|c06]] *measurement*. In blowflies, dark-adapted LMC on-transients saturated with 2-ms light steps of 200 photons/s, hyperpolarising the LMC 40 to 58 mV below its dark resting potential.
+- [[Juusola 1995a#^c07|c07]] *observation*. In blowflies, dark-adapted LMC responses saturate at much lower light intensities than photoreceptor responses do.
+- [[Juusola 1995a#^c08|c08]] *observation*. In blowflies, LMC responses have substantially more rapid time courses than photoreceptor responses.
+- [[Juusola 1995a#^c12|c12]] *observation*. In blowflies, the mean LMC potential hyperpolarises (in LMCs with large responses) at low backgrounds but, at high backgrounds, returns towards or beyond the dark resting potential.
+- [[Juusola 1995a#^c13|c13]] *observation*. In blowflies, an LMC exposed to a change of background (a contrast step) within 300 ms returns its membrane potential towards the dark-adapted value, unlike a photoreceptor.
+- [[Juusola 1995a#^c16|c16]] *measurement*. In blowflies, the largest LMC on-transient (to a contrast step in the light-adapted state) varies from cell to cell between 7 and 22 mV.
+- [[Juusola 1995a#^c17|c17]] *observation*. In blowflies, the size of an LMC's on-transient increased only negligibly as the contrast step was lengthened from 2 to 300 ms.
+- [[Juusola 1995a#^c18|c18]] *measurement*. In blowflies, with 300-ms contrast steps the LMC's peak response comes 5 ms before the photoreceptor's at contrast +1 and 15 ms before at contrast -1, so that the presynaptic peak cannot itself set the postsynaptic peak.
+- [[Juusola 1995a#^c19|c19]] *interpretation*. In blowflies, the size of the LMC's on-transient appears related to the fastest changes in the photoreceptor response rather than to its amplitude.
+- [[Juusola 1995a#^c22|c22]] *observation*. In blowflies, LMC responses to 300-ms contrast steps become more transient as the background rises.
+- [[Juusola 1995a#^c23|c23]] *observation*. In blowflies, the decay of LMC step responses towards a plateau is faster and larger for hyperpolarising (light-on) responses than for depolarising (off) ones.
+- [[Juusola 1995a#^c24|c24]] *observation*. In blowflies, the peak size of LMC on-transients stays fairly constant as the background rises.
+- [[Juusola 1995a#^c25|c25]] *observation*. In blowflies, the LMC's off-transients, generally larger than its on-transients, increase with the background intensity.
+- [[Juusola 1995a#^c26|c26]] *observation*. In blowflies, with a pseudorandom stimulus the photoreceptor signals are much smaller than the LMC signals, because the photoreceptors need about 15 to 30 ms to reach their maximum after a change in light.
+- [[Juusola 1995a#^c27|c27]] *observation*. In blowflies, LMC peak responses to the pseudorandom stimulus are about as large as those to long contrast steps; small transient changes in the presynaptic signal are enough to give a maximum postsynaptic response.
+- [[Juusola 1995a#^c28|c28]] *observation*. In blowflies, both the photoreceptor and the LMC voltage distributions change from Gaussian at low backgrounds to skewed at higher backgrounds.
+- [[Juusola 1995a#^c29|c29]] *observation*. In blowflies, the LMC signal, though inverted, mainly follows the photoreceptor signal with an amplification ratio.
+- [[Juusola 1995a#^c30|c30]] *observation*. In blowflies, the LMC's depolarising responses (to light decrements) are often amplified more than its hyperpolarising ones; the authors suggest voltage-dependent mechanisms in the LMC or other synaptic inputs.
+- [[Juusola 1995a#^c32|c32]] *observation*. In blowflies, with increasing background the LMC's gain shows increased attenuation of low frequencies.
+- [[Juusola 1995a#^c33|c33]] *measurement*. In blowflies, the LMC's 3-dB cut-off frequency reaches 80 Hz at a background of about 500,000 photons/s (for the one example in Figure 7), and 109.3 ± 28.9 Hz (mean ± SD, n = 12) across cells at the highest background.
+- [[Juusola 1995a#^c34|c34]] *interpretation*. In blowflies, cutting off the tonic transmitter release can depolarise the LMC by less than 10 mV; the off transient, which is larger and comes with a conductance increase, therefore cannot be explained by the closing of transmitter-gated channels alone.
+- [[Juusola 1995a#^c35|c35]] *observation*. In blowflies, at the two lowest backgrounds the shapes of the photoreceptor and LMC gains are alike, but the LMC's overall gain is much higher.
+- [[Juusola 1995a#^c51|c51]] *observation*. In blowflies, the LMC's noise is larger in amplitude than the photoreceptor's, and the variance of the noise in both first rises and then falls with background intensity, returning near the values of dark-adapted cells.
+- [[Juusola 1995a#^c53|c53]] *observation*. In blowflies, the LMC noise power is largest at the lowest background (160 photons/s) and falls towards higher frequencies as the background increases.
+- [[Juusola 1995a#^c55|c55]] *measurement*. In blowflies, the intrinsic noise of the synapse (LMC noise less the transmitted photoreceptor noise, estimated by subtraction) makes up about 30% of the total power in the LMC noise spectrum and is much greater than a single photoreceptor's noise.
+- [[Juusola 1995a#^c58|c58]] *observation*. In blowflies, both pre- and postsynaptic signal-to-noise ratio approximately follow SNR = k times the square root of the light intensity I, with k a proportionality constant.
+- [[Juusola 1995a#^c59|c59]] *observation*. In blowflies, LMCs have a higher signal-to-noise ratio than photoreceptors in general.
+- [[Juusola 1995a#^c60|c60]] *observation*. In blowflies, at 200 to 500 Hz the coherence of the signals is near zero although the signal-to-noise ratio is high, which indicates that the system is nonlinear at those frequencies.
 
 ### [[Juusola 2017]]
 
@@ -736,3 +811,38 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 - [[Zheng 2006#^c32|c32]] *observation*. The mean membrane potential of LMCs changed less than 5 mV when stimulation was switched from darkness to naturalistic light of different luminance, so mean light intensity had only a small influence on the mean LMC output.
 - [[Zheng 2006#^c35|c35]] *observation*. The naturalistic light pattern used the response ranges of the cells fully: 30 to 60 mV in amplitude and 2 to 200 Hz in frequency.
 - [[Zheng 2006#^c37|c37]] *observation*. The ERG of a wild-type fly to a bright pulse shows prominent on- and off-transients on a slower background signal. The transients disappear in shibire TS1 flies warmed to 28 °C or above.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c01|c01]] *observation*. Photoreceptors R1-R6 depolarise to light and LMCs hyperpolarise to light.
+- [[Zheng 2009#^c03|c03]] *observation*. LMCs answer the photoreceptors' depolarisation with graded, phasic hyperpolarisations, which the article puts down to histamine-gated chloride channels.
+- [[Zheng 2009#^c05|c05]] *measurement*. At the bright level and 25 °C the time to peak of the voltage response is 14.6 ± 3.3 ms in LMCs (n = 12 cells, mean ± SD), earlier than in photoreceptors.
+- [[Zheng 2009#^c07|c07]] *observation*. LMCs selected for analysis had resting potentials more negative than −30 mV, and maximum responses larger than 15 mV.
+- [[Zheng 2009#^c09|c09]] *measurement*. In the best LMCs the total amplitude range of the voltage response grew only by about 25% (from about 30 mV to about 40 mV) when the stimulus was brightened over the tested range.
+- [[Zheng 2009#^c10|c10]] *measurement*. The two complete series from single LMCs at seven light levels had maximum voltage ranges of about 40 and about 45 mV.
+- [[Zheng 2009#^c11|c11]] *observation*. Smaller LMC responses (maximum above 15 mV) had, once normalised, response dynamics practically identical to those of the largest (30 to 45 mV).
+- [[Zheng 2009#^c12|c12]] *interpretation*. Smaller LMC responses may come from recordings in the cell body, where a response has to spread back from the synaptic zone, and not from a different kind of cell.
+- [[Zheng 2009#^c13|c13]] *observation*. The synaptic gain from photoreceptor to LMC, read from pairs of simultaneous voltages, is not a single curve: one photoreceptor voltage goes with a range of LMC voltages and one LMC voltage with a range of photoreceptor voltages.
+- [[Zheng 2009#^c17|c17]] *observation*. Over repeated presentations the amplitude range of the LMCs' voltage responses increases significantly while the photoreceptors' falls.
+- [[Zheng 2009#^c18|c18]] *measurement*. The rise of the LMC output over repeated presentations has a time constant of 5.42 s at the dim level (1,850 photons/s), 3.74 s at the middle level (60,000 photons/s) and 1.38 s at the bright level (1.85 × 10^6 photons/s).
+- [[Zheng 2009#^c19|c19]] *measurement*. Fitted separately, the time constants of the best traces are 1.51 ± 0.19 s (bright, n = 4), 4.41 ± 0.96 s (middle, n = 7) and 6.27 ± 2.94 s (dim, n = 4), mean ± SEM.
+- [[Zheng 2009#^c20|c20]] *measurement*. For all traces that allowed fitting, the time constants are 1.91 ± 0.21 s (bright, n = 7), 4.20 ± 0.49 s (middle, n = 19) and 4.26 ± 1.26 s (dim, n = 11); only the bright and middle means differ significantly (p < 0.007).
+- [[Zheng 2009#^c21|c21]] *observation*. The time constant of LMC adaptation varied about four-fold with the mean light level, while the amplitude range changed only by about a quarter.
+- [[Zheng 2009#^c24|c24]] *observation*. At 19 °C, with a 200 ms pattern, the LMC's rise in response size is fitted with two exponentials, the larger being slightly slower than at 25 °C with a 1-s pattern.
+- [[Zheng 2009#^c25|c25]] *observation*. The first response to a new light level starts with a delay of about 20 ms, which the article attributes to the dead time of phototransduction and to the slowness of the photoreceptor and the LMC.
+- [[Zheng 2009#^c26|c26]] *observation*. The response of an LMC to repeated stimulation begins to grow about 100 ms after the first light onset.
+- [[Zheng 2009#^c28|c28]] *observation*. With brighter light the LMC output becomes more transient, peaking before the photoreceptor voltage peaks.
+- [[Zheng 2009#^c30|c30]] *observation*. In bright light photoreceptors use most of their voltage range to follow the stimulus up to 40 Hz, while LMCs still represent 85 Hz with reasonable voltages.
+- [[Zheng 2009#^c31|c31]] *observation*. Over repeated bright presentations the LMC output gains power at low and middle and high frequencies, while the photoreceptor spectrum changes little.
+- [[Zheng 2009#^c32|c32]] *observation*. At 25 °C photoreceptors and LMCs cannot follow stimulus frequencies above about 150 Hz.
+- [[Zheng 2009#^c33|c33]] *measurement*. At 150 to 200 Hz the largest signal-to-noise ratio is about 0.02 in R1-R6 and about 0.5 in LMCs.
+- [[Zheng 2009#^c34|c34]] *interpretation*. LMCs have a higher signal-to-noise ratio than photoreceptors to the naturalistic stimulus, which the article puts down to the pooling of the inputs of six photoreceptors.
+- [[Zheng 2009#^c35|c35]] *observation*. The fastest transients at the start of a bright stimulus are on a time scale of 5 to 20 ms, and the minimum integration time of LMCs is 5 to 50 ms, depending on the mean light level and the temperature.
+- [[Zheng 2009#^c36|c36]] *observation*. When the mean light is flipped 1000-fold in less than 1 µs, the LMC output starts to grow within 100 ms of the change, whether the light is brightened or dimmed.
+- [[Zheng 2009#^c37|c37]] *observation*. Photoreceptor output is desensitised by brightening and sensitised by dimming; LMC output is sensitised in both directions, with a transient desensitisation under 100 ms, fast at bright and slower at dim levels.
+- [[Zheng 2009#^c38|c38]] *observation*. The signal-to-noise ratio of the LMC output is band-pass for bright stimuli and low-pass for dim ones, and it grows over repeated presentations at both levels.
+- [[Zheng 2009#^c39|c39]] *measurement*. About 83% of LMCs of Oregon-R at 25 °C (90 of 108 recordings) and about 82% of Canton-S LMCs at 19 °C (90 of 110) showed the rising response to the repeated stimulus.
+- [[Zheng 2009#^c40|c40]] *observation*. The waveforms of the hyperpolarising LMC responses to the same naturalistic pattern are rather similar between cells in the lamina, so recordings from all LMC types were pooled.
+- [[Zheng 2009#^c46|c46]] *observation*. The LMC output keeps about the same size over the speeds at which the pattern is played, while the photoreceptor output shrinks more, a constancy of the contrast response.

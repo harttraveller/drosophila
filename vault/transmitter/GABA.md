@@ -188,6 +188,26 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
     - contradicts [[Fendl 2020#^c24]]
 - [[Fendl 2020#^c31|c31]] *interpretation*. Rdl on the proximal base of T4 and T5 dendrites, on the null side, is said to be the synaptic basis of null direction suppression.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c22|c22]] *observation*. Knocking down both GABA receptor types in L2 alone left the spatial receptive field unchanged.
+- [[Freifeld 2013#^c23|c23]] *observation*. Knocking down both GABA receptor types in R1-R6 photoreceptors and L2 together enlarged the effective centre of L2's receptive field and weakened its surround responses.
+- [[Freifeld 2013#^c24|c24]] *observation*. Knocking down GABA<sub>A</sub> receptors alone or GABA<sub>B</sub> receptors alone did not change L2's receptive-field shape, so both are redundantly needed for the surround.
+- [[Freifeld 2013#^c25|c25]] *interpretation*. GABA input to the photoreceptors, the presynaptic partner of L2, shapes L2's surround.
+- [[Freifeld 2013#^c26|c26]] *observation*. Picrotoxin and CGP54626 applied together reduced the strength of L2's surround responses relative to its centre responses.
+- [[Freifeld 2013#^c27|c27]] *observation*. The GABA<sub>A</sub> receptor antagonist picrotoxin alone suppressed the surround as strongly as both antagonists together, and the GABA<sub>B</sub> receptor antagonist alone had no effect on the receptive-field shape.
+- [[Freifeld 2013#^c28|c28]] *observation*. Surround responses were not eliminated even by blocking all GABAergic receptors, which the authors take to point to ephaptic or other synaptic mechanisms as well.
+- [[Freifeld 2013#^c29|c29]] *observation*. GABA receptor antagonists enhanced L2's hyperpolarising responses to light increments and suppressed its depolarising responses to light decrements, for both a moving bright bar and a static dark bar.
+- [[Freifeld 2013#^c30|c30]] *observation*. With GABA receptor antagonists present, the hyperpolarising response to a static dark bar's removal was no longer sustained.
+- [[Freifeld 2013#^c31|c31]] *observation*. Without GABAergic circuit input, L2's depolarising responses to decrements are nearly eliminated.
+- [[Freifeld 2013#^c32|c32]] *interpretation*. The GABAergic circuits are inferred to take a part in the OFF response of L2 beyond the histamine-gated chloride channel that carries the photoreceptor's output, by mediating responses to decrements and inhibiting those to increments.
+- [[Freifeld 2013#^c33|c33]] *observation*. With GABA receptor antagonists, L2's response to the darkening phase of a sinusoidal contrast change no longer followed the stimulus and saturated, while the hyperpolarising response to brightening became larger.
+- [[Freifeld 2013#^c34|c34]] *interpretation*. L2 is intrinsically non-linear in favour of hyperpolarisation to ON over depolarisation to OFF, and GABAergic regulation is what makes its calcium response near linear.
+- [[Freifeld 2013#^c35|c35]] *interpretation*. GABAergic inputs may allow the pooling of space by L2 to change with the ambient light level, a suggestion the article does not test.
+- [[Freifeld 2013#^c36|c36]] *interpretation*. The centrifugal cell C3 is proposed as a possible source of the surround input to photoreceptors, being the only cell both presynaptic to photoreceptors and GABAergic; the GABAergic centrifugal cell C2, presynaptic to L2, could also give these inputs.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).

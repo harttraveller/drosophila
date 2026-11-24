@@ -135,6 +135,14 @@ Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C
     - supports [[Fenk 2022#^c13]]
 - [[Fenk 2022#^c32|c32]] *interpretation*. The authors speculate that spontaneous retinal saccades could refresh the visual image in the face of receptor adaptation.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c23|c23]] *observation*. Knocking down both GABA receptor types in R1-R6 photoreceptors and L2 together enlarged the effective centre of L2's receptive field and weakened its surround responses.
+- [[Freifeld 2013#^c25|c25]] *interpretation*. GABA input to the photoreceptors, the presynaptic partner of L2, shapes L2's surround.
+- [[Freifeld 2013#^c36|c36]] *interpretation*. The centrifugal cell C3 is proposed as a possible source of the surround input to photoreceptors, being the only cell both presynaptic to photoreceptors and GABAergic; the GABAergic centrifugal cell C2, presynaptic to L2, could also give these inputs.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -142,6 +150,35 @@ Drosophila melanogaster, sex, age and temperature of the anatomy not stated; lig
 - [[Gao 2008#^c01|c01]] *observation*. Expressing Ort, the histamine-gated chloride channel, in ort mutants with an ort-promoter driver restored the on and off transients of the electroretinogram, which report transmission in the lamina, at least qualitatively.
 - [[Gao 2008#^c37|c37]] *measurement*. Wild-type flies were about ten times more sensitive in phototaxis to UV than to green light, and light adaptation lowered sensitivity to both by about two orders of magnitude relative to dark adaptation.
 - [[Gao 2008#^c40|c40]] *observation*. The wild-type phototactic response to UV rose with intensity along a sigmoidal curve, but the response to green light was not monotonic and fell at high green intensities.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c01|c01]] *measurement*. In blowflies, the dark-adapted photoreceptor responds to light steps of exponentially increasing intensity with graded depolarisations that saturate between 55 and 70 mV and then decay slowly to a plateau set by the light.
+- [[Juusola 1995a#^c02|c02]] *measurement*. In blowflies, stable photoreceptor impalements had a maximum dark-adapted response of about 60 mV and an input resistance above 30 MΩ.
+- [[Juusola 1995a#^c07|c07]] *observation*. In blowflies, dark-adapted LMC responses saturate at much lower light intensities than photoreceptor responses do.
+- [[Juusola 1995a#^c08|c08]] *observation*. In blowflies, LMC responses have substantially more rapid time courses than photoreceptor responses.
+- [[Juusola 1995a#^c09|c09]] *observation*. In blowflies, the large dark-adapted photoreceptor responses show a damped oscillation, a dip, about 50 ms after the light steps starts; the dip is smaller the shorter the interval between stimuli and absent at intervals under 200 ms.
+- [[Juusola 1995a#^c10|c10]] *measurement*. In blowflies, at a background of 500,000 photons/s the photoreceptor's contrast responses sit on a mean depolarisation of about 20 mV above its dark resting potential.
+- [[Juusola 1995a#^c11|c11]] *measurement*. In blowflies, the mean photoreceptor potential rises with the background light and usually saturates 20 to 25 mV above the dark resting potential.
+- [[Juusola 1995a#^c14|c14]] *observation*. In blowflies, brief contrast steps elicit approximately linear photoreceptor responses at every background.
+- [[Juusola 1995a#^c15|c15]] *observation*. In blowflies, with longer contrast steps the photoreceptor's hyperpolarising responses grow more than its depolarising ones.
+- [[Juusola 1995a#^c18|c18]] *measurement*. In blowflies, with 300-ms contrast steps the LMC's peak response comes 5 ms before the photoreceptor's at contrast +1 and 15 ms before at contrast -1, so that the presynaptic peak cannot itself set the postsynaptic peak.
+- [[Juusola 1995a#^c26|c26]] *observation*. In blowflies, with a pseudorandom stimulus the photoreceptor signals are much smaller than the LMC signals, because the photoreceptors need about 15 to 30 ms to reach their maximum after a change in light.
+- [[Juusola 1995a#^c28|c28]] *observation*. In blowflies, both the photoreceptor and the LMC voltage distributions change from Gaussian at low backgrounds to skewed at higher backgrounds.
+- [[Juusola 1995a#^c31|c31]] *observation*. In blowflies, with increasing background the photoreceptor's gain (voltage per unit contrast) widens in bandwidth and its 3-dB cut-off frequency moves to higher values.
+- [[Juusola 1995a#^c35|c35]] *observation*. In blowflies, at the two lowest backgrounds the shapes of the photoreceptor and LMC gains are alike, but the LMC's overall gain is much higher.
+- [[Juusola 1995a#^c40|c40]] *definition*. In blowflies, contrast is defined as the change in illumination divided by the mean background; for the pseudorandom stimulus the change is replaced by the standard deviation of the intensity modulation.
+- [[Juusola 1995a#^c51|c51]] *observation*. In blowflies, the LMC's noise is larger in amplitude than the photoreceptor's, and the variance of the noise in both first rises and then falls with background intensity, returning near the values of dark-adapted cells.
+- [[Juusola 1995a#^c52|c52]] *observation*. In blowflies, photoreceptor noise power rises to a maximum at an intermediate background and then falls and shifts to higher frequencies at more intense backgrounds.
+- [[Juusola 1995a#^c58|c58]] *observation*. In blowflies, both pre- and postsynaptic signal-to-noise ratio approximately follow SNR = k times the square root of the light intensity I, with k a proportionality constant.
+- [[Juusola 1995a#^c59|c59]] *observation*. In blowflies, LMCs have a higher signal-to-noise ratio than photoreceptors in general.
+- [[Juusola 1995a#^c61|c61]] *observation*. In blowflies, recordings from photoreceptor axon terminals show a fast depolarising transient on the rising phase of the photoresponse, and the axon's transfer function has a corner frequency as high as the LMC's.
+- [[Juusola 1995a#^c62|c62]] *measurement*. In blowflies, the peak-to-peak responses of the photoreceptor axon terminal during contrast modulation are only about ±8 mV, much smaller than the LMC's and a little larger than a typical photoreceptor soma's.
+- [[Juusola 1995a#^c63|c63]] *interpretation*. In blowflies, the authors presume that the spike-like fast depolarising transients of the photoreceptor axon originate from voltage-dependent calcium or sodium channels.
+- [[Juusola 1995a#^c64|c64]] *interpretation*. In blowflies, the fast depolarising transient is also functional when the photoreceptor is light adapted, and its channels must be tuned to respond to even small changes from the mean photoreceptor potential.
+- [[Juusola 1995a#^c71|c71]] *interpretation*. In blowflies, voltage-dependent potassium channels in the photoreceptor may compress large depolarisations and broaden the range for presynaptic contrast responses; the compression should affect the on responses preferentially.
 
 ### [[Juusola 2001]]
 
@@ -424,3 +461,25 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 - [[Zheng 2006#^c35|c35]] *observation*. The naturalistic light pattern used the response ranges of the cells fully: 30 to 60 mV in amplitude and 2 to 200 Hz in frequency.
 - [[Zheng 2006#^c36|c36]] *observation*. A stimulus of 1° gave the same photoreceptor response as one of 5°, so that lateral interactions were minimal during stimulation at the centre of the receptive field.
 - [[Zheng 2006#^c37|c37]] *observation*. The ERG of a wild-type fly to a bright pulse shows prominent on- and off-transients on a slower background signal. The transients disappear in shibire TS1 flies warmed to 28 °C or above.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c01|c01]] *observation*. Photoreceptors R1-R6 depolarise to light and LMCs hyperpolarise to light.
+- [[Zheng 2009#^c02|c02]] *observation*. Photoreceptors give faster and larger depolarisations to brighter stimuli.
+- [[Zheng 2009#^c04|c04]] *measurement*. At the bright level and 25 °C the time to peak of the voltage response is 47.2 ± 16.7 ms in photoreceptors (n = 10 cells, mean ± SD).
+- [[Zheng 2009#^c06|c06]] *observation*. Photoreceptors selected for analysis had resting potentials in darkness more negative than −60 mV.
+- [[Zheng 2009#^c08|c08]] *observation*. Photoreceptors selected for analysis responded with more than 35 mV to the bright stimulus, and their dark-adapted impulse responses were above 40 mV.
+- [[Zheng 2009#^c13|c13]] *observation*. The synaptic gain from photoreceptor to LMC, read from pairs of simultaneous voltages, is not a single curve: one photoreceptor voltage goes with a range of LMC voltages and one LMC voltage with a range of photoreceptor voltages.
+- [[Zheng 2009#^c16|c16]] *observation*. In the first second of a repeated bright stimulus adaptation reduces the voltage output of photoreceptors and narrows the range of their responses; this goes on less strongly in the following repetitions.
+- [[Zheng 2009#^c23|c23]] *observation*. Photoreceptor desensitisation over the first 20 s is fitted by a line (Oregon-R, 25 °C); the photoreceptor's drop in response size at 19 °C and 50 kHz playback (Canton-S) is fitted by two exponentials.
+- [[Zheng 2009#^c25|c25]] *observation*. The first response to a new light level starts with a delay of about 20 ms, which the article attributes to the dead time of phototransduction and to the slowness of the photoreceptor and the LMC.
+- [[Zheng 2009#^c30|c30]] *observation*. In bright light photoreceptors use most of their voltage range to follow the stimulus up to 40 Hz, while LMCs still represent 85 Hz with reasonable voltages.
+- [[Zheng 2009#^c32|c32]] *observation*. At 25 °C photoreceptors and LMCs cannot follow stimulus frequencies above about 150 Hz.
+- [[Zheng 2009#^c33|c33]] *measurement*. At 150 to 200 Hz the largest signal-to-noise ratio is about 0.02 in R1-R6 and about 0.5 in LMCs.
+- [[Zheng 2009#^c37|c37]] *observation*. Photoreceptor output is desensitised by brightening and sensitised by dimming; LMC output is sensitised in both directions, with a transient desensitisation under 100 ms, fast at bright and slower at dim levels.
+- [[Zheng 2009#^c44|c44]] *interpretation*. A simple adaptation such as the intracellular pupil is not enough to return LMCs to their coding range as the variance of the stimulus rises with the mean.
+- [[Zheng 2009#^c45|c45]] *interpretation*. Phototransduction compresses the light intensity logarithmically while the photoreceptor-LMC interaction works toward constant contrast response.
+- [[Zheng 2009#^c46|c46]] *observation*. The LMC output keeps about the same size over the speeds at which the pattern is played, while the photoreceptor output shrinks more, a constancy of the contrast response.
+- [[Zheng 2009#^c48|c48]] *observation*. The Drosophila photoreceptor has a short axon and a somatic membrane of high resistance, so that a recording from the cell body shows echoes of activity at the synaptic terminal.

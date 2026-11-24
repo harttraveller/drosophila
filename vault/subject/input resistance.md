@@ -211,3 +211,10 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 
 - [[Zheng 2006#^c13|c13]] *observation*. In vivo, dark-adapted wild-type and ort P306 photoreceptors have similar resting potentials and similar membrane impedances, the impedance being read from the voltage to a -0.01 nA step.
 - [[Zheng 2006#^c14|c14]] *measurement*. The peak membrane impedance of photoreceptors is typically over 100 MΩ at 20 °C, and warming to 30 °C more than halves it.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c43|c43]] *interpretation*. A voltage-dependent change in the LMC membrane impedance is thought an unlikely explanation of the adaptation.
+- [[Zheng 2009#^c48|c48]] *observation*. The Drosophila photoreceptor has a short axon and a somatic membrane of high resistance, so that a recording from the cell body shows echoes of activity at the synaptic terminal.

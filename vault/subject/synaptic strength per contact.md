@@ -162,6 +162,14 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 - [[Hurkey 2023#^c27|c27]] *measurement*. The coupling coefficient between flight motoneurons is 0.023 ± 0.003 for the pairs MN1-MN2 and MN3-MN4 and 0.01 ± 0.0027 for the other pairs among MN1-4, twice as strong in the first group.
 - [[Hurkey 2023#^c49|c49]] *model*. The model's gap-junction conductance is 43.5 pS for every pair in the homogeneous case, 86.59 pS for MN1-MN2 and MN3-MN4 in the heterogeneous case, and 3 nS for strong coupling.
 
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c21|c21]] *measurement*. In blowflies, the gain of the photoreceptor-to-LMC synapse worked out from 1 to 2 ms contrast steps varies between cells from 1.5 to 4.5 at a background of 500,000 photons/s, mainly through the size of the LMC's response.
+- [[Juusola 1995a#^c37|c37]] *definition*. In blowflies, synaptic amplification is defined as the LMC's maximum amplitude divided by the photoreceptor's maximum amplitude in their first-order Wiener kernels (linear impulse responses).
+- [[Juusola 1995a#^c38|c38]] *measurement*. In blowflies, raising the background by 3.5 log units reduces the synaptic amplification about 2.5-fold, from about 10 to about 4.
+
 ### [[Kakaria 2017]]
 
 A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.

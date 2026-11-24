@@ -142,6 +142,14 @@ Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C
 - [[Fenk 2022#^c24|c24]] *model*. Taking a binocular overlap of 5 to 15 degrees per eye and an inter-ocular distance of 0.4 mm, the innermost ommatidia could sample distances between 0.8 and 2.3 mm in front of the head.
 - [[Fenk 2022#^c25|c25]] *anatomy*. The compound eye of Drosophila has no equivalent of an area centralis or fovea.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c08|c08]] *measurement*. The centre of L2's receptive field has a radius of 3° to 5°, and its surround peaks about 10° from the centre and persists to 15° or more.
+- [[Freifeld 2013#^c20|c20]] *measurement*. At spatial periods of 10° and 20°, L2 responses to gratings turned about the pitch axis were stronger than to gratings turned about the yaw axis, at a contrast frequency of 0.5 Hz.
+- [[Freifeld 2013#^c21|c21]] *measurement*. L2 responses to gratings were weak at a 5° period and strongest for periods around 40°.
+
 ### [[Garner 2024]]
 
 Adult female D. melanogaster brain, FAFB electron-microscopy volume (FlyWire v783), both optic lobes (the left lamina is partly detached); calcium imaging of ER neurons in 7 to 9 day old females, blue 450 nm stimuli, 2-photon, head-fixed; no recording from a photoreceptor or an optic-lobe cell.
@@ -321,3 +329,9 @@ Female Drosophila melanogaster. Anatomy from a serial-section EM volume of one f
 Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
 
 - [[Zheng 2006#^c36|c36]] *observation*. A stimulus of 1° gave the same photoreceptor response as one of 5°, so that lateral interactions were minimal during stimulation at the centre of the receptive field.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c49|c49]] *anatomy*. The Drosophila compound eye has about 750 ommatidia.

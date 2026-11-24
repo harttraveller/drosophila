@@ -139,6 +139,15 @@ Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C
 
 - [[Fenk 2022#^c32|c32]] *interpretation*. The authors speculate that spontaneous retinal saccades could refresh the visual image in the face of receptor adaptation.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c12|c12]] *observation*. With small circles L2's response amplitude changed little during the stimulus; with large circles it fell significantly.
+- [[Freifeld 2013#^c13|c13]] *observation*. All hyperpolarising responses of L2 decayed, whereas depolarising responses decayed only with surround stimulation.
+- [[Freifeld 2013#^c30|c30]] *observation*. With GABA receptor antagonists present, the hyperpolarising response to a static dark bar's removal was no longer sustained.
+- [[Freifeld 2013#^c35|c35]] *interpretation*. GABAergic inputs may allow the pooling of space by L2 to change with the ambient light level, a suggestion the article does not test.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -148,6 +157,44 @@ Drosophila melanogaster, sex, age and temperature of the anatomy not stated; lig
 - [[Gao 2008#^c38|c38]] *definition*. Light sensitivity in the phototaxis test is the negative logarithm of the least light intensity that attracted 75% of the flies.
 - [[Gao 2008#^c39|c39]] *observation*. Fast phototaxis to UV and green light is driven mainly by R1 to R6, with R7 adding to UV but not green phototaxis in the light-adapted state.
 - [[Gao 2008#^c40|c40]] *observation*. The wild-type phototactic response to UV rose with intensity along a sigmoidal curve, but the response to green light was not monotonic and fell at high green intensities.
+
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c09|c09]] *observation*. In blowflies, the large dark-adapted photoreceptor responses show a damped oscillation, a dip, about 50 ms after the light steps starts; the dip is smaller the shorter the interval between stimuli and absent at intervals under 200 ms.
+- [[Juusola 1995a#^c10|c10]] *measurement*. In blowflies, at a background of 500,000 photons/s the photoreceptor's contrast responses sit on a mean depolarisation of about 20 mV above its dark resting potential.
+- [[Juusola 1995a#^c11|c11]] *measurement*. In blowflies, the mean photoreceptor potential rises with the background light and usually saturates 20 to 25 mV above the dark resting potential.
+- [[Juusola 1995a#^c12|c12]] *observation*. In blowflies, the mean LMC potential hyperpolarises (in LMCs with large responses) at low backgrounds but, at high backgrounds, returns towards or beyond the dark resting potential.
+- [[Juusola 1995a#^c13|c13]] *observation*. In blowflies, an LMC exposed to a change of background (a contrast step) within 300 ms returns its membrane potential towards the dark-adapted value, unlike a photoreceptor.
+- [[Juusola 1995a#^c22|c22]] *observation*. In blowflies, LMC responses to 300-ms contrast steps become more transient as the background rises.
+- [[Juusola 1995a#^c23|c23]] *observation*. In blowflies, the decay of LMC step responses towards a plateau is faster and larger for hyperpolarising (light-on) responses than for depolarising (off) ones.
+- [[Juusola 1995a#^c24|c24]] *observation*. In blowflies, the peak size of LMC on-transients stays fairly constant as the background rises.
+- [[Juusola 1995a#^c25|c25]] *observation*. In blowflies, the LMC's off-transients, generally larger than its on-transients, increase with the background intensity.
+- [[Juusola 1995a#^c28|c28]] *observation*. In blowflies, both the photoreceptor and the LMC voltage distributions change from Gaussian at low backgrounds to skewed at higher backgrounds.
+- [[Juusola 1995a#^c31|c31]] *observation*. In blowflies, with increasing background the photoreceptor's gain (voltage per unit contrast) widens in bandwidth and its 3-dB cut-off frequency moves to higher values.
+- [[Juusola 1995a#^c32|c32]] *observation*. In blowflies, with increasing background the LMC's gain shows increased attenuation of low frequencies.
+- [[Juusola 1995a#^c33|c33]] *measurement*. In blowflies, the LMC's 3-dB cut-off frequency reaches 80 Hz at a background of about 500,000 photons/s (for the one example in Figure 7), and 109.3 ± 28.9 Hz (mean ± SD, n = 12) across cells at the highest background.
+- [[Juusola 1995a#^c38|c38]] *measurement*. In blowflies, raising the background by 3.5 log units reduces the synaptic amplification about 2.5-fold, from about 10 to about 4.
+- [[Juusola 1995a#^c39|c39]] *measurement*. In blowflies, the difference between the photoreceptor's and the LMC's time to peak in the linear impulse responses is smallest (2 to 3.5 ms) at the three highest backgrounds and largest at the lowest background.
+- [[Juusola 1995a#^c45|c45]] *measurement*. In blowflies, the synaptic gain at the lowest background (about 160 photons/s) is about 13-fold for low frequencies and rolls off to fourfold at 60 Hz.
+- [[Juusola 1995a#^c46|c46]] *measurement*. In blowflies, at the highest background (about 500,000 photons/s) the synaptic gain at 1 Hz is approximately unity and increases steadily up to about 150 Hz.
+- [[Juusola 1995a#^c47|c47]] *observation*. In blowflies, as the background rises the synaptic amplification is reduced continuously from 1 to 150 Hz (coherence 0.60 to 0.98), more at low frequencies.
+- [[Juusola 1995a#^c48|c48]] *observation*. In blowflies, increased light adaptation gradually changes the synaptic signal transfer from low-pass to band-pass filtering, with decreased synaptic delay and increased contrast gain, while the overall synaptic gain and the intrinsic noise are reduced.
+- [[Juusola 1995a#^c49|c49]] *measurement*. In blowflies, the group delay of the synapse falls exponentially from 9 ms to 3.3 ms as the background is raised from about 160 to about 500,000 photons/s.
+- [[Juusola 1995a#^c51|c51]] *observation*. In blowflies, the LMC's noise is larger in amplitude than the photoreceptor's, and the variance of the noise in both first rises and then falls with background intensity, returning near the values of dark-adapted cells.
+- [[Juusola 1995a#^c52|c52]] *observation*. In blowflies, photoreceptor noise power rises to a maximum at an intermediate background and then falls and shifts to higher frequencies at more intense backgrounds.
+- [[Juusola 1995a#^c53|c53]] *observation*. In blowflies, the LMC noise power is largest at the lowest background (160 photons/s) and falls towards higher frequencies as the background increases.
+- [[Juusola 1995a#^c56|c56]] *measurement*. In blowflies, the fitted time constant of the elementary events of the synapse's intrinsic noise decreases from about 8 ms to about 0.1 ms as the background goes from 160 to 16,000 photons/s.
+- [[Juusola 1995a#^c57|c57]] *interpretation*. In blowflies, the light-adaptational shift of the intrinsic noise to higher frequencies suggests that the functional transmitter packets get smaller, not necessarily equal to physical vesicles; the amount of transmitter released tonically seems fairly constant but its effective quantal size is reduced.
+- [[Juusola 1995a#^c58|c58]] *observation*. In blowflies, both pre- and postsynaptic signal-to-noise ratio approximately follow SNR = k times the square root of the light intensity I, with k a proportionality constant.
+- [[Juusola 1995a#^c65|c65]] *model*. In a descriptive model for the blowfly synapse, the kinetics of the tonic release of histamine from the photoreceptor axon terminals change with the mean photoreceptor depolarisation.
+- [[Juusola 1995a#^c67|c67]] *interpretation*. In the same model, changes in transmitter release are slower at low backgrounds, where the mean photoreceptor potential is low and the photoresponses are slow, and the modulation of release at high presynaptic potentials is fast.
+- [[Juusola 1995a#^c69|c69]] *observation*. In blowflies, light adaptation increases the overall contrast gain of both the pre- and postsynaptic signals but decreases both the synaptic gain and the transfer delay.
+- [[Juusola 1995a#^c70|c70]] *interpretation*. In blowflies, the reduction of synaptic gain with background seems a direct result of the reduction of low frequencies; the authors name low-passed field potentials in the extracellular space inside the synaptic cartridge as the only mechanism they know that could subtract them.
+- [[Juusola 1995a#^c71|c71]] *interpretation*. In blowflies, voltage-dependent potassium channels in the photoreceptor may compress large depolarisations and broaden the range for presynaptic contrast responses; the compression should affect the on responses preferentially.
+- [[Juusola 1995a#^c72|c72]] *observation*. In blowflies, the adaptational change of the synaptic gain is associated with increased skewness of the pre- and postsynaptic response histograms.
+- [[Juusola 1995a#^c74|c74]] *interpretation*. In blowflies, the photoreceptor-to-LMC synapse is described as the transfer of graded potentials in which, when responses are skewed by a Gaussian light stimulus, positive contrasts are compressed and amplification of negative contrasts is increased.
 
 ### [[Juusola 2001]]
 
@@ -337,3 +384,35 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 - [[Zheng 2006#^c30|c30]] *measurement*. A WT LMC conveys six times more information than a photoreceptor at dim naturalistic stimulation and only two times at bright stimulation, as the channel capacity nears its limit.
 - [[Zheng 2006#^c31|c31]] *observation*. Information transfer rates of photoreceptors and LMCs rise with brightening of the stimulus.
 - [[Zheng 2006#^c32|c32]] *observation*. The mean membrane potential of LMCs changed less than 5 mV when stimulation was switched from darkness to naturalistic light of different luminance, so mean light intensity had only a small influence on the mean LMC output.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c09|c09]] *measurement*. In the best LMCs the total amplitude range of the voltage response grew only by about 25% (from about 30 mV to about 40 mV) when the stimulus was brightened over the tested range.
+- [[Zheng 2009#^c14|c14]] *observation*. The synaptic gain from photoreceptor to LMC changes with the mean light level, steepest in dim light and lowest in bright light.
+- [[Zheng 2009#^c15|c15]] *observation*. The synaptic gain also changes over the seconds after a light level is set: it was estimated as changing continuously over repeated stimulus presentations.
+- [[Zheng 2009#^c16|c16]] *observation*. In the first second of a repeated bright stimulus adaptation reduces the voltage output of photoreceptors and narrows the range of their responses; this goes on less strongly in the following repetitions.
+- [[Zheng 2009#^c17|c17]] *observation*. Over repeated presentations the amplitude range of the LMCs' voltage responses increases significantly while the photoreceptors' falls.
+- [[Zheng 2009#^c18|c18]] *measurement*. The rise of the LMC output over repeated presentations has a time constant of 5.42 s at the dim level (1,850 photons/s), 3.74 s at the middle level (60,000 photons/s) and 1.38 s at the bright level (1.85 × 10^6 photons/s).
+- [[Zheng 2009#^c19|c19]] *measurement*. Fitted separately, the time constants of the best traces are 1.51 ± 0.19 s (bright, n = 4), 4.41 ± 0.96 s (middle, n = 7) and 6.27 ± 2.94 s (dim, n = 4), mean ± SEM.
+- [[Zheng 2009#^c20|c20]] *measurement*. For all traces that allowed fitting, the time constants are 1.91 ± 0.21 s (bright, n = 7), 4.20 ± 0.49 s (middle, n = 19) and 4.26 ± 1.26 s (dim, n = 11); only the bright and middle means differ significantly (p < 0.007).
+- [[Zheng 2009#^c21|c21]] *observation*. The time constant of LMC adaptation varied about four-fold with the mean light level, while the amplitude range changed only by about a quarter.
+- [[Zheng 2009#^c22|c22]] *observation*. Adaptation of the LMC output goes on faster the brighter the light.
+- [[Zheng 2009#^c23|c23]] *observation*. Photoreceptor desensitisation over the first 20 s is fitted by a line (Oregon-R, 25 °C); the photoreceptor's drop in response size at 19 °C and 50 kHz playback (Canton-S) is fitted by two exponentials.
+- [[Zheng 2009#^c24|c24]] *observation*. At 19 °C, with a 200 ms pattern, the LMC's rise in response size is fitted with two exponentials, the larger being slightly slower than at 25 °C with a 1-s pattern.
+- [[Zheng 2009#^c26|c26]] *observation*. The response of an LMC to repeated stimulation begins to grow about 100 ms after the first light onset.
+- [[Zheng 2009#^c27|c27]] *observation*. The fast component of adaptation is nearly instantaneous and is followed by a slower sensitisation to a stimulus of a new mean level; the length of dark adaptation has little effect on the brightness-dependent trends.
+- [[Zheng 2009#^c29|c29]] *observation*. The photoreceptor-to-LMC transfer acts as a low-pass filter at the dim level and shifts toward band-pass as the stimulus brightens, by passing higher frequencies.
+- [[Zheng 2009#^c31|c31]] *observation*. Over repeated bright presentations the LMC output gains power at low and middle and high frequencies, while the photoreceptor spectrum changes little.
+- [[Zheng 2009#^c35|c35]] *observation*. The fastest transients at the start of a bright stimulus are on a time scale of 5 to 20 ms, and the minimum integration time of LMCs is 5 to 50 ms, depending on the mean light level and the temperature.
+- [[Zheng 2009#^c36|c36]] *observation*. When the mean light is flipped 1000-fold in less than 1 µs, the LMC output starts to grow within 100 ms of the change, whether the light is brightened or dimmed.
+- [[Zheng 2009#^c37|c37]] *observation*. Photoreceptor output is desensitised by brightening and sensitised by dimming; LMC output is sensitised in both directions, with a transient desensitisation under 100 ms, fast at bright and slower at dim levels.
+- [[Zheng 2009#^c38|c38]] *observation*. The signal-to-noise ratio of the LMC output is band-pass for bright stimuli and low-pass for dim ones, and it grows over repeated presentations at both levels.
+- [[Zheng 2009#^c39|c39]] *measurement*. About 83% of LMCs of Oregon-R at 25 °C (90 of 108 recordings) and about 82% of Canton-S LMCs at 19 °C (90 of 110) showed the rising response to the repeated stimulus.
+- [[Zheng 2009#^c41|c41]] *interpretation*. The increase in LMC output is thought to come from a gradual increase in the conductance of the histamine-gated chloride channels of the LMC.
+- [[Zheng 2009#^c42|c42]] *interpretation*. Two ways to raise that conductance are named: more open histamine receptors, or a higher probability of histamine release; both are thought to be adjusted by the balance of light-driven and feedback-driven conductances as the photoreceptor voltage moves.
+- [[Zheng 2009#^c43|c43]] *interpretation*. A voltage-dependent change in the LMC membrane impedance is thought an unlikely explanation of the adaptation.
+- [[Zheng 2009#^c44|c44]] *interpretation*. A simple adaptation such as the intracellular pupil is not enough to return LMCs to their coding range as the variance of the stimulus rises with the mean.
+- [[Zheng 2009#^c45|c45]] *interpretation*. Phototransduction compresses the light intensity logarithmically while the photoreceptor-LMC interaction works toward constant contrast response.
+- [[Zheng 2009#^c46|c46]] *observation*. The LMC output keeps about the same size over the speeds at which the pattern is played, while the photoreceptor output shrinks more, a constancy of the contrast response.

@@ -141,6 +141,12 @@ Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C
 - [[Fenk 2022#^c23|c23]] *anatomy*. Drosophila flies have a binocular overlap zone of about 15 degrees in the frontal visual field.
 - [[Fenk 2022#^c25|c25]] *anatomy*. The compound eye of Drosophila has no equivalent of an area centralis or fovea.
 
+### [[Freifeld 2013]]
+
+Drosophila melanogaster (sex, age and temperature not stated in the text); in vivo two-photon imaging of the calcium indicator TN-XXL in the axon terminals of L2 cells (a calcium signal, not a voltage), light at 562 nm (40 nm band) shown on a screen in front of one eye; a dorsal and medial region of the eye; GABA receptors knocked down by RNAi or blocked with picrotoxin and CGP54626.
+
+- [[Freifeld 2013#^c07|c07]] *measurement*. Surround effects become stronger than centre effects about 5° from the centre of L2's receptive field and extend to more than 15°.
+
 ### [[Gao 2008]]
 
 Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
@@ -398,3 +404,9 @@ Female Drosophila melanogaster. Anatomy from a serial-section EM volume of one f
 - [[Zhao 2025#^c39|c39]] *measurement*. Measured in the span from edge to edge, a T4b dendrite covers three horizontal columns and a T4d dendrite five vertical columns, and after scaling by these the two types have overlapping PD lengths.
 - [[Zhao 2025#^c51|c51]] *measurement*. The T4b preferred directions, mapped to visual space from the anatomy, agree with the H2 preferred directions at all but one of the six places tested, and the H2 directions also follow the local +h axis of the ommatidial grid at all but one.
 - [[Zhao 2025#^c52|c52]] *interpretation*. The non-uniform sampling by the eye is the main reason for H2's direction tuning, and the downward component of the dorso-frontal preferred directions can arise only from it, in the authors' anatomical analysis.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c50|c50]] *interpretation*. The six photoreceptors R1-R6 and the LMCs sample the same small area of space and form a loop in which information goes forward and back.

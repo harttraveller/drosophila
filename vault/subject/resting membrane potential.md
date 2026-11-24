@@ -207,6 +207,22 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 - [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
 - [[Hurkey 2023#^c43|c43]] *model*. The reversal potentials of the model are 55 mV for sodium and -72 mV for potassium.
 
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c01|c01]] *measurement*. In blowflies, the dark-adapted photoreceptor responds to light steps of exponentially increasing intensity with graded depolarisations that saturate between 55 and 70 mV and then decay slowly to a plateau set by the light.
+- [[Juusola 1995a#^c02|c02]] *measurement*. In blowflies, stable photoreceptor impalements had a maximum dark-adapted response of about 60 mV and an input resistance above 30 MΩ.
+- [[Juusola 1995a#^c04|c04]] *observation*. In blowflies, the LMC is identified as L3 by a low dark resting potential and an off spike; LMC types differ in resting potential and input resistance. No resting potential is given in mV.
+- [[Juusola 1995a#^c06|c06]] *measurement*. In blowflies, dark-adapted LMC on-transients saturated with 2-ms light steps of 200 photons/s, hyperpolarising the LMC 40 to 58 mV below its dark resting potential.
+- [[Juusola 1995a#^c10|c10]] *measurement*. In blowflies, at a background of 500,000 photons/s the photoreceptor's contrast responses sit on a mean depolarisation of about 20 mV above its dark resting potential.
+- [[Juusola 1995a#^c11|c11]] *measurement*. In blowflies, the mean photoreceptor potential rises with the background light and usually saturates 20 to 25 mV above the dark resting potential.
+- [[Juusola 1995a#^c12|c12]] *observation*. In blowflies, the mean LMC potential hyperpolarises (in LMCs with large responses) at low backgrounds but, at high backgrounds, returns towards or beyond the dark resting potential.
+- [[Juusola 1995a#^c13|c13]] *observation*. In blowflies, an LMC exposed to a change of background (a contrast step) within 300 ms returns its membrane potential towards the dark-adapted value, unlike a photoreceptor.
+- [[Juusola 1995a#^c34|c34]] *interpretation*. In blowflies, cutting off the tonic transmitter release can depolarise the LMC by less than 10 mV; the off transient, which is larger and comes with a conductance increase, therefore cannot be explained by the closing of transmitter-gated channels alone.
+- [[Juusola 1995a#^c41|c41]] *definition*. In the figures, zero on the voltage scale is each cell's dark resting potential.
+- [[Juusola 1995a#^c54|c54]] *interpretation*. In blowflies, the power spectra and variance of the LMC noise indicate that there is tonic transmitter release affecting the LMCs even in darkness.
+
 ### [[Juusola 2001]]
 
 Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
@@ -322,3 +338,11 @@ Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P3
 - [[Zheng 2006#^c21|c21]] *interpretation*. The photoreceptor's more depolarised resting potential and faster voltage responses in wild type than in shibire TS1 at 28 °C are attributed at least partly to excitatory feedback from the lamina's interneurons, active in the dark as well as in light.
 - [[Zheng 2006#^c32|c32]] *observation*. The mean membrane potential of LMCs changed less than 5 mV when stimulation was switched from darkness to naturalistic light of different luminance, so mean light intensity had only a small influence on the mean LMC output.
 - [[Zheng 2006#^c33|c33]] *model*. In a schematic account with no feedback, phototransduction alone gives a 45 mV response from a resting potential of -85 mV (peaking near -40 mV); with feedback, the wild-type resting potential is -75 mV and the response peaks at -25 mV.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c06|c06]] *observation*. Photoreceptors selected for analysis had resting potentials in darkness more negative than −60 mV.
+- [[Zheng 2009#^c07|c07]] *observation*. LMCs selected for analysis had resting potentials more negative than −30 mV, and maximum responses larger than 15 mV.
+- [[Zheng 2009#^c12|c12]] *interpretation*. Smaller LMC responses may come from recordings in the cell body, where a response has to spread back from the synaptic zone, and not from a different kind of cell.

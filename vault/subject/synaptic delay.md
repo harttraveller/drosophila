@@ -104,6 +104,18 @@ Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex viv
 - [[Ho 2022#^c19|c19]] *definition*. The onset time of a unitary EPSP is the time from the peak of the presynaptic spike to the time the EPSP reaches 10% of its peak.
 - [[Ho 2022#^c20|c20]] *definition*. EPSP-spike coupling is the time from a presynaptic R5 spike to the following EPG EPSP; a unitary EPSP is counted when a clear depolarization, typically over 0.2 mV, rises monotonically and is phase-locked to an R5 spike.
 
+### [[Juusola 1995a]]
+
+Blowfly (Calliphora vicina), both sexes, adults, not Drosophila. Intracellular recordings from R1-6 photoreceptor somata, from large monopolar cells (LMC) of the lamina and (three times) from photoreceptor axon terminals, at room temperature, in the dark and at eight backgrounds of a point-like LED (555 nm) up to about 500,000 photons/s.
+
+- [[Juusola 1995a#^c20|c20]] *measurement*. In blowflies, for 1 to 2 ms contrast steps the photoreceptor's peak leads the LMC's peak by 0.5 to 3.5 ms under the same illumination; LMCs with larger peaks are generally slower.
+- [[Juusola 1995a#^c36|c36]] *observation*. In blowflies, at the lowest background tested the slow LMC response follows the presynaptic signal at a phase of about 180°, so the signal is simply inverted with no further delay; at higher backgrounds the postsynaptic phase is reduced.
+- [[Juusola 1995a#^c39|c39]] *measurement*. In blowflies, the difference between the photoreceptor's and the LMC's time to peak in the linear impulse responses is smallest (2 to 3.5 ms) at the three highest backgrounds and largest at the lowest background.
+- [[Juusola 1995a#^c48|c48]] *observation*. In blowflies, increased light adaptation gradually changes the synaptic signal transfer from low-pass to band-pass filtering, with decreased synaptic delay and increased contrast gain, while the overall synaptic gain and the intrinsic noise are reduced.
+- [[Juusola 1995a#^c49|c49]] *measurement*. In blowflies, the group delay of the synapse falls exponentially from 9 ms to 3.3 ms as the background is raised from about 160 to about 500,000 photons/s.
+- [[Juusola 1995a#^c50|c50]] *interpretation*. In blowflies, the apparently inverse time lag seen in step recordings from the dark-adapted eye (the LMC peaking before the photoreceptor) is a manifestation of nonlinearities that white-noise stimulation bypasses, which reveals the true synaptic lag.
+- [[Juusola 1995a#^c69|c69]] *observation*. In blowflies, light adaptation increases the overall contrast gain of both the pre- and postsynaptic signals but decreases both the synaptic gain and the transfer delay.
+
 ### [[Kazama 2009]]
 
 Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C on a 12 h light/12 h dark cycle. In vivo recordings from antennal lobe projection neurons (cell-attached for spikes, whole-cell for currents and voltages) and from olfactory receptor neurons (extracellular, from the sensillum); room temperature during recording not stated. A simple model of ORN-to-PN synaptic transmission driven by recorded ORN spike trains.
@@ -178,3 +190,9 @@ Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C;
 Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.
 
 - [[Yang 2016#^c25|c25]] *interpretation*. Across four synapses (L2 to Tm1 and Tm2, L1 to Mi1 and Tm3), the postsynaptic voltage begins a short time after the presynaptic signal but develops more slowly, as if integrating it.
+
+### [[Zheng 2009]]
+
+Drosophila melanogaster, wild-type Oregon-R (head 25 °C) and Canton-S (head 19 °C), females 4 days after eclosion, in vivo; sharp intracellular microelectrodes in current clamp from R1-R6 photoreceptor somata and from lamina monopolar cells (LMCs, not sorted into L1/L2/L3); green LED light (peak 525 nm) over 4 log units, a repeated naturalistic contrast pattern; the voltage of photoreceptor and LMC were recorded separately and paired by time.
+
+- [[Zheng 2009#^c47|c47]] *observation*. The delay at the photoreceptor-to-LMC synapse is under 1 ms, and has no effect on the joint voltage maps.
