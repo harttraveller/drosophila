@@ -921,3 +921,118 @@ fn one_fly_can_be_simulated_again_as_a_film_and_a_run_can_be_watched() {
         report.arm("weak").unwrap().runs[1]["motor"]
     );
 }
+
+/// Two taste neurons marked graded release at rest onto the relay, which is
+/// marked graded too and so is raised without firing.
+const GRADED: &str = r#"{
+  "name": "graded relay",
+  "about": "Neurons that do not spike, on the test graph.",
+  "variants": [
+    {"name": "graded", "graded": [{"type": ["LB3c"]}, {"type": ["DNa02"], "side": ["L"]}]},
+    {"name": "graded, raised", "extends": ["graded"],
+     "hold": [{"where": {"type": ["LB3c"]}, "current": 10.0}]},
+    {"name": "graded, silent at rest", "extends": ["graded"], "model": {"release_rest": 0.0}},
+    {"name": "graded, silent at rest, raised", "extends": ["graded, raised"],
+     "model": {"release_rest": 0.0, "release_rate": 2.0}}
+  ],
+  "protocol": {"brain": {"seconds": 1.0, "window": [0.6, 1.0]}},
+  "read": {"relay": {"type": ["DNa02"], "side": ["L"]}},
+  "read_voltage": {"taste": {"type": ["LB3c"]}, "relay": {"type": ["DNa02"], "side": ["L"]}},
+  "expect": [
+    {"measure": "v:relay", "variant": "graded", "is": "higher", "by": 1.0},
+    {"measure": "v:relay", "variant": "graded, raised", "is": "higher", "than": "graded", "by": 0.5},
+    {"measure": "v:relay", "variant": "graded, silent at rest", "is": "same", "by": 1e-9},
+    {"measure": "v:taste", "variant": "graded, raised", "is": "above", "value": 9.9},
+    {"measure": "relay", "variant": "graded, raised", "is": "below", "value": 0.001}
+  ],
+  "seeds": 2,
+  "tick_ms": 20.0
+}"#;
+
+#[test]
+fn a_variant_marks_neurons_graded_and_an_experiment_reads_their_voltage() {
+    let lab = lab();
+    let bench = lab.bench();
+    let experiment = Experiment::from_json(GRADED).unwrap();
+    let report = bench
+        .run(
+            &experiment,
+            Keep {
+                traces: true,
+                ..Keep::default()
+            },
+        )
+        .unwrap();
+    assert!(
+        report.outcomes.iter().all(|outcome| outcome.met),
+        "{}",
+        report.markdown()
+    );
+    // Nothing moves in the fly as it is: every voltage is at rest.
+    let intact = report.arm("intact").unwrap();
+    assert_eq!(
+        (
+            intact.measures["v:relay"].mean,
+            intact.measures["v:taste"].mean
+        ),
+        (0.0, 0.0)
+    );
+    // The raised taste neurons sit at their current. Neither they nor the relay
+    // fire, and the motor neuron after them does: every spike is its own.
+    let raised = report.arm("graded, raised").unwrap();
+    assert!((raised.measures["v:taste"].mean - 10.0).abs() < 1e-3);
+    assert_eq!(raised.measures["relay"].mean, 0.0);
+    assert!(raised.measures["spikes"].mean > 10.0);
+    // With no release at rest and a fifth of the rate, raising them moves the
+    // relay by a fifth of what a tenth of the release would: the constants reach
+    // the fly.
+    let quiet = report.arm("graded, silent at rest, raised").unwrap();
+    assert!(quiet.measures["v:relay"].mean > 0.0);
+    assert!(quiet.measures["v:relay"].mean < raised.measures["v:relay"].mean);
+    // The trace has the voltage tick by tick.
+    let trace = raised.trace.as_ref().unwrap();
+    assert_eq!(trace.series["v:relay"].len(), 50);
+    assert!(trace.series["v:relay"][49] > trace.series["v:relay"][0]);
+
+    // A variant says what it marks, and one that marks nothing is written as
+    // it always was, so that its tag does not change.
+    let graded = &experiment.variants[0];
+    assert!(
+        graded
+            .changes()
+            .iter()
+            .any(|line| line.contains("do not spike"))
+    );
+    assert!(!graded.is_plain());
+    let plain = variant(r#"{"name": "light", "model": {"weight": 0.001}}"#);
+    assert!(!serde_json::to_string(&plain).unwrap().contains("graded"));
+    assert!(
+        !Variant::preset("lineage")
+            .unwrap()
+            .changes()
+            .iter()
+            .any(|line| line.contains("do not spike"))
+    );
+    assert!(
+        Variant::presets()
+            .iter()
+            .all(|preset| preset.graded.is_empty())
+    );
+
+    // A constant neither the model nor release has is refused, and the message
+    // names both lists.
+    let wrong = variant(r#"{"name": "wrong", "model": {"release_speed": 1.0}}"#);
+    let message = wrong.model(Model::shiu()).unwrap_err().to_string();
+    assert!(message.contains("release_rate") && message.contains("tau_synapse"));
+    // Constants that cannot be run are refused when the fly is made.
+    let broken = Experiment::from_json(
+        r#"{"name": "broken", "variants": [{"name": "broken", "graded": [{"type": ["LB3c"]}],
+            "model": {"release_step": 0.0}}],
+            "protocol": {"brain": {"seconds": 0.1}}, "seeds": 1}"#,
+    )
+    .unwrap();
+    assert!(matches!(
+        bench.run(&broken, Keep::default()),
+        Err(SimError::Kernel(_))
+    ));
+}

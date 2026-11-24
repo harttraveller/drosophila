@@ -7,6 +7,7 @@
 //! reading as a trace.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 
@@ -118,7 +119,8 @@ impl Bench<'_> {
             }
             watched.push((name.clone(), fly.watch(&rows)?, rows.len()));
         }
-        let mut meter = Meter::new(&Layout::new(), &watched, experiment.tick_ms, true);
+        let volts = Arc::new(experiment.voltage_groups(self.file)?);
+        let mut meter = Meter::new(&Layout::new(), &watched, &volts, experiment.tick_ms, true);
         let mut film = Film {
             experiment: experiment.name.clone(),
             arm: arm.to_owned(),

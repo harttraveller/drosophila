@@ -1,0 +1,475 @@
+{
+  "name": "light through graded cells",
+  "about": "Whether light on the photoreceptors moves the cells after them the way it does in the fly, once those cells do not spike and release at rest. The brain alone, under the preset lineage. Light is a current of 20 mV held on every photoreceptor in the dataset for the whole run: an experimenter's input standing for a step of light, as one model of the optic lobe does it (Borst 2025, claim c14), and every result here is with it. A photoreceptor's steady response to bright light is 25 to 40 mV (Juusola and Hardie 2001, claim c05); 20 mV takes a graded photoreceptor to the ceiling of its release and not past it. Each condition is run dark and lit, and the lit arm is compared with its own dark arm, over the last 0.2 s of one second. Graded neurons are in no preset; the four constants of their release are measured by no source (vault/design/graded neurons.md). More than half of the lamina's columns have no outer photoreceptor in the dataset (fidelity, section 31), so every mean over a cell type here is over cells of which half or fewer are reached.",
+  "source": "Behnia et al. 2014; Yang et al. 2016; Pang et al. 2025",
+  "base": [
+    "lineage"
+  ],
+  "variants": [
+    {
+      "name": "light, as the preset is",
+      "about": "The current on spiking photoreceptors: they fire, and their spikes inhibit cells that were silent already (finding 30).",
+      "hold": [
+        {
+          "where": {
+            "type": [
+              "R1-R6",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear",
+              "R7R8_unclear"
+            ]
+          },
+          "current": 20.0
+        }
+      ]
+    },
+    {
+      "name": "dark, recorded cells graded",
+      "about": "Graded: the photoreceptors and the cell types with a recording that shows a graded voltage (L1 and L2 by voltage indicator, Mi1, Tm3, Tm1, Tm2 and T4 by electrode). Every cell between and after them spikes as now.",
+      "graded": [
+        {
+          "type": [
+            "R1-R6",
+            "R7y",
+            "R7p",
+            "R7d",
+            "R7_unclear",
+            "R8y",
+            "R8p",
+            "R8d",
+            "R8_unclear",
+            "R7R8_unclear"
+          ]
+        },
+        {
+          "type": [
+            "L1",
+            "L2",
+            "Mi1",
+            "Tm3",
+            "Tm1",
+            "Tm2",
+            "T4a",
+            "T4b",
+            "T4c",
+            "T4d"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light, recorded cells graded",
+      "extends": [
+        "dark, recorded cells graded"
+      ],
+      "hold": [
+        {
+          "where": {
+            "type": [
+              "R1-R6",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear",
+              "R7R8_unclear"
+            ]
+          },
+          "current": 20.0
+        }
+      ]
+    },
+    {
+      "name": "dark, optic lobe graded",
+      "about": "Graded: every intrinsic neuron of the optic lobes and every photoreceptor, as the published models of the early visual system have them. That marks cells for which there is only a calcium signal or nothing, and Lawf2, which a review reports as spiking.",
+      "graded": [
+        {
+          "superclass": [
+            "ol_intrinsic",
+            "ol_sensory"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light, optic lobe graded",
+      "extends": [
+        "dark, optic lobe graded"
+      ],
+      "hold": [
+        {
+          "where": {
+            "type": [
+              "R1-R6",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear",
+              "R7R8_unclear"
+            ]
+          },
+          "current": 20.0
+        }
+      ]
+    },
+    {
+      "name": "dark, no release at rest",
+      "about": "The mechanism: a fall can only be passed on by a cell that was releasing. With no release at rest, L1 has nothing to withdraw from Mi1 and Tm3.",
+      "extends": [
+        "dark, optic lobe graded"
+      ],
+      "model": {
+        "release_rest": 0.0
+      }
+    },
+    {
+      "name": "light, no release at rest",
+      "extends": [
+        "light, optic lobe graded"
+      ],
+      "model": {
+        "release_rest": 0.0
+      }
+    },
+    {
+      "name": "dark, L1 excitatory",
+      "about": "The sign one model of the visual pathways gave L1 against its predicted transmitter, glutamate (Hoeller 2026, claim c26).",
+      "extends": [
+        "dark, optic lobe graded"
+      ],
+      "signs": [
+        {
+          "where": {
+            "type": [
+              "L1"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "light, L1 excitatory",
+      "extends": [
+        "light, optic lobe graded"
+      ],
+      "signs": [
+        {
+          "where": {
+            "type": [
+              "L1"
+            ]
+          },
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "name": "dark, release halved",
+      "about": "The one fitted number, halved.",
+      "extends": [
+        "dark, optic lobe graded"
+      ],
+      "model": {
+        "release_rate": 5.0
+      }
+    },
+    {
+      "name": "light, release halved",
+      "extends": [
+        "light, optic lobe graded"
+      ],
+      "model": {
+        "release_rate": 5.0
+      }
+    },
+    {
+      "name": "dark, release doubled",
+      "about": "The one fitted number, doubled.",
+      "extends": [
+        "dark, optic lobe graded"
+      ],
+      "model": {
+        "release_rate": 20.0
+      }
+    },
+    {
+      "name": "light, release doubled",
+      "extends": [
+        "light, optic lobe graded"
+      ],
+      "model": {
+        "release_rate": 20.0
+      }
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "window": [
+        0.8,
+        1.0
+      ]
+    }
+  },
+  "read": {
+    "visual projection neurons": {
+      "superclass": [
+        "visual_projection"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    }
+  },
+  "read_voltage": {
+    "outer photoreceptors": {
+      "type": [
+        "R1-R6"
+      ]
+    },
+    "R7": {
+      "type": [
+        "R7y",
+        "R7p",
+        "R7d"
+      ]
+    },
+    "R8": {
+      "type": [
+        "R8y",
+        "R8p",
+        "R8d"
+      ]
+    },
+    "L1": {
+      "type": [
+        "L1"
+      ]
+    },
+    "L2": {
+      "type": [
+        "L2"
+      ]
+    },
+    "L3": {
+      "type": [
+        "L3"
+      ]
+    },
+    "L4": {
+      "type": [
+        "L4"
+      ]
+    },
+    "L5": {
+      "type": [
+        "L5"
+      ]
+    },
+    "Mi1": {
+      "type": [
+        "Mi1"
+      ]
+    },
+    "Tm3": {
+      "type": [
+        "Tm3"
+      ]
+    },
+    "Tm1": {
+      "type": [
+        "Tm1"
+      ]
+    },
+    "Tm2": {
+      "type": [
+        "Tm2"
+      ]
+    },
+    "Mi4": {
+      "type": [
+        "Mi4"
+      ]
+    },
+    "Mi9": {
+      "type": [
+        "Mi9"
+      ]
+    },
+    "Tm9": {
+      "type": [
+        "Tm9"
+      ]
+    },
+    "T4": {
+      "type": [
+        "T4a",
+        "T4b",
+        "T4c",
+        "T4d"
+      ]
+    },
+    "T5": {
+      "type": [
+        "T5a",
+        "T5b",
+        "T5c",
+        "T5d"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "v:L1",
+      "variant": "light, recorded cells graded",
+      "is": "lower",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "L1 hyperpolarises to light",
+      "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+    },
+    {
+      "measure": "v:L2",
+      "variant": "light, recorded cells graded",
+      "is": "lower",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "L2 hyperpolarises to light",
+      "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+    },
+    {
+      "measure": "v:Mi1",
+      "variant": "light, recorded cells graded",
+      "is": "higher",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "Mi1 depolarises to light",
+      "source": "Behnia et al. 2014 (claim c01); Yang et al. 2016 (claim c21)"
+    },
+    {
+      "measure": "v:Tm3",
+      "variant": "light, recorded cells graded",
+      "is": "higher",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "Tm3 depolarises to light",
+      "source": "Behnia et al. 2014 (claim c01); Yang et al. 2016 (claim c21)"
+    },
+    {
+      "measure": "v:Tm1",
+      "variant": "light, recorded cells graded",
+      "is": "lower",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "Tm1 hyperpolarises to light",
+      "source": "Behnia et al. 2014 (claim c05)"
+    },
+    {
+      "measure": "v:Tm2",
+      "variant": "light, recorded cells graded",
+      "is": "lower",
+      "than": "dark, recorded cells graded",
+      "by": 0.5,
+      "in_fly": "Tm2 hyperpolarises to light",
+      "source": "Behnia et al. 2014 (claim c05)"
+    },
+    {
+      "measure": "v:L1",
+      "variant": "light, optic lobe graded",
+      "is": "lower",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "L1 hyperpolarises to light",
+      "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+    },
+    {
+      "measure": "v:L2",
+      "variant": "light, optic lobe graded",
+      "is": "lower",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "L2 hyperpolarises to light",
+      "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+    },
+    {
+      "measure": "v:Mi1",
+      "variant": "light, optic lobe graded",
+      "is": "higher",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "Mi1 depolarises to light",
+      "source": "Behnia et al. 2014 (claim c01); Yang et al. 2016 (claim c21)"
+    },
+    {
+      "measure": "v:Tm3",
+      "variant": "light, optic lobe graded",
+      "is": "higher",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "Tm3 depolarises to light",
+      "source": "Behnia et al. 2014 (claim c01); Yang et al. 2016 (claim c21)"
+    },
+    {
+      "measure": "v:Tm1",
+      "variant": "light, optic lobe graded",
+      "is": "lower",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "Tm1 hyperpolarises to light",
+      "source": "Behnia et al. 2014 (claim c05)"
+    },
+    {
+      "measure": "v:Tm2",
+      "variant": "light, optic lobe graded",
+      "is": "lower",
+      "than": "dark, optic lobe graded",
+      "by": 0.5,
+      "in_fly": "Tm2 hyperpolarises to light",
+      "source": "Behnia et al. 2014 (claim c05)"
+    },
+    {
+      "measure": "v:Mi1",
+      "variant": "light, as the preset is",
+      "is": "higher",
+      "by": 0.5,
+      "in_fly": "Mi1 depolarises to light",
+      "source": "Behnia et al. 2014 (claim c01); Yang et al. 2016 (claim c21)"
+    },
+    {
+      "measure": "v:Mi1",
+      "variant": "light, no release at rest",
+      "is": "same",
+      "than": "dark, no release at rest",
+      "by": 0.5,
+      "in_fly": "not a statement about the fly: the mechanism's own prediction, that without release at rest Mi1 does not move",
+      "source": "vault/design/graded neurons.md"
+    },
+    {
+      "measure": "v:Mi1",
+      "variant": "light, L1 excitatory",
+      "is": "lower",
+      "than": "dark, L1 excitatory",
+      "by": 0.5,
+      "in_fly": "not a statement about the fly: the mechanism's own prediction, that with L1 excitatory Mi1 falls with light where the fly's rises",
+      "source": "vault/design/graded neurons.md"
+    }
+  ],
+  "seeds": 2,
+  "tick_ms": 20.0
+}

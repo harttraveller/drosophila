@@ -25,7 +25,7 @@ use serde::{Deserialize, Serialize};
 use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
-use crate::kernel::{Graph, Model, Real};
+use crate::kernel::{Graph, Model, Real, Release};
 use crate::sim::{Edit, Fly, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
@@ -187,7 +187,8 @@ pub struct Variant {
     /// Variants this one starts from, by name, applied in order before its own
     /// changes: presets, or variants earlier in the same experiment.
     pub extends: Vec<String>,
-    /// Constants of the model, by name ([`Model::NAMES`]).
+    /// Constants of the model, by name ([`Model::NAMES`]), and of graded
+    /// release ([`Release::NAMES`]).
     pub model: BTreeMap<String, f64>,
     /// Applied in order, so a later rule overrides an earlier one for the
     /// neurons both name.
@@ -211,6 +212,10 @@ pub struct Variant {
     /// Inputs held for the whole run.
     pub hold: Vec<Hold>,
     pub gain: Vec<Gain>,
+    /// Neurons that do not spike: they release by their voltage, all the time
+    /// (`vault/design/graded neurons.md`). In no preset.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub graded: Vec<Selector>,
     /// Sensor values held for the whole run, by name: `walk_drive`,
     /// `taste_labellum.sugar`. A stimulus as an arm of the experiment.
     pub sensors: BTreeMap<String, f64>,
@@ -362,6 +367,7 @@ impl Variant {
         self.mute.extend(other.mute.iter().cloned());
         self.hold.extend(other.hold.iter().cloned());
         self.gain.extend(other.gain.iter().cloned());
+        self.graded.extend(other.graded.iter().cloned());
         self.sensors.extend(
             other
                 .sensors
@@ -386,6 +392,7 @@ impl Variant {
             && self.mute.is_empty()
             && self.hold.is_empty()
             && self.gain.is_empty()
+            && self.graded.is_empty()
             && self.sensors.is_empty()
             && self.harness.is_empty()
             && self.things.is_empty()
@@ -465,6 +472,12 @@ impl Variant {
         }
         for gain in &self.gain {
             out.push(format!("gain {}: {}", gain.gain, gain.neurons.to_json()));
+        }
+        for selector in &self.graded {
+            out.push(format!(
+                "neurons {} do not spike and release by their voltage",
+                selector.to_json()
+            ));
         }
         for (name, value) in &self.sensors {
             out.push(format!("sense held: {name} = {value}"));
@@ -633,15 +646,30 @@ impl Variant {
     pub fn model(&self, base: Model) -> Result<Model, SimError> {
         let mut model = base;
         for (name, value) in &self.model {
+            if Release::NAMES.contains(&name.as_str()) {
+                continue;
+            }
             model.set(name, *value).ok_or_else(|| {
                 wrong(format!(
-                    "variant {}: the model has no constant {name}; it has {:?}",
+                    "variant {}: the model has no constant {name}; it has {:?} and {:?}",
                     self.name,
-                    Model::NAMES
+                    Model::NAMES,
+                    Release::NAMES
                 ))
             })?;
         }
         Ok(model)
+    }
+
+    /// The constants the variant's graded neurons release by: the proposed
+    /// ones with the variant's set.
+    pub fn release(&self) -> Release {
+        let mut release = Release::proposed();
+        for (name, value) in &self.model {
+            // A name that is not one of these is the model's own.
+            let _ = release.set(name, *value);
+        }
+        release
     }
 
     /// The control condition the variant runs under.
@@ -836,7 +864,8 @@ impl Variant {
     }
 
     /// Sets on a fly what the variant sets per fly: silenced neurons, held
-    /// inputs and gains. A reset removes held inputs, so call this after one.
+    /// inputs, gains and graded neurons. A reset removes held inputs, so call
+    /// this after one.
     pub fn apply<R: Real>(&self, fly: &mut Fly<R>, file: &GraphFile) -> Result<(), SimError> {
         for selector in &self.silence {
             for row in self.rows(file, selector)? {
@@ -856,6 +885,19 @@ impl Variant {
         }
         for hold in &self.hold {
             hold.apply(fly, &self.rows(file, &hold.neurons)?, true)?;
+        }
+        if !self.graded.is_empty() {
+            // The constants cannot be set under a graded neuron, and after a
+            // reset the fly has them already.
+            let release = self.release();
+            if fly.brain().release() != release {
+                fly.brain_mut().set_release(release)?;
+            }
+            for selector in &self.graded {
+                for row in self.rows(file, selector)? {
+                    fly.brain_mut().set_graded(row, true)?;
+                }
+            }
         }
         Ok(())
     }

@@ -16,15 +16,18 @@
 //!   the whole run.
 //!
 //! The measures of every run are: each group named under `read`, as spikes per
-//! second per neuron; `spikes`, the whole network's spikes per second; and
-//! `act:<name>` for every actuator value, as its mean (for an event, how many
-//! times a second it fired).
+//! second per neuron; `v:<name>` for each group named under `read_voltage`, as
+//! the mean voltage of its neurons in millivolts above rest, for neurons that do
+//! not spike; `spikes`, the whole network's spikes per second; and `act:<name>`
+//! for every actuator value, as its mean (for an event, how many times a second
+//! it fired).
 //!
 //! An arm called `intact` is always run: the experiment's `base` and nothing
 //! else. Expectations compare a variant with it unless they say otherwise.
 
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use serde::{Deserialize, Serialize};
@@ -139,6 +142,11 @@ pub struct Experiment {
     /// Groups of neurons to read, by a name of your choosing.
     #[serde(default)]
     pub read: BTreeMap<String, Selector>,
+    /// Groups of neurons whose voltage is read, by a name of your choosing: the
+    /// measure `v:<name>` is the group's mean voltage above rest, in millivolts,
+    /// taken at the end of each tick.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub read_voltage: BTreeMap<String, Selector>,
     #[serde(default)]
     pub expect: Vec<Expectation>,
     #[serde(default = "twelve")]
@@ -210,6 +218,29 @@ impl Experiment {
 
     pub fn to_json(&self) -> String {
         serde_json::to_string_pretty(self).expect("an experiment is plain data")
+    }
+
+    /// The groups whose voltage is read, as rows of a file's neuron table.
+    pub(super) fn voltage_groups(
+        &self,
+        file: &GraphFile,
+    ) -> Result<Vec<(String, Vec<u32>)>, SimError> {
+        self.read_voltage
+            .iter()
+            .map(|(name, selector)| {
+                let rows = file.neurons().select(selector).map_err(|error| {
+                    wrong(format!("{}: read_voltage {name}: {error}", self.name))
+                })?;
+                if rows.is_empty() {
+                    return Err(wrong(format!(
+                        "{}: read_voltage {name}: {} picks no neuron",
+                        self.name,
+                        selector.to_json()
+                    )));
+                }
+                Ok((name.clone(), rows))
+            })
+            .collect()
     }
 
     /// The arms, resolved: `intact` first, then each variant, each starting
@@ -517,6 +548,9 @@ pub(super) struct Meter {
     groups: Vec<(String, usize, usize)>,
     /// Per actuator value: its name, and whether it is an event.
     actions: Vec<(String, bool)>,
+    /// Per group whose voltage is read: its name and its neurons.
+    volts: Arc<Vec<(String, Vec<u32>)>>,
+    volt_sums: Vec<f64>,
     tick_ms: f64,
     ticks: u64,
     spikes: f64,
@@ -530,6 +564,7 @@ impl Meter {
     pub(super) fn new(
         layout: &Layout,
         groups: &[(String, usize, usize)],
+        volts: &Arc<Vec<(String, Vec<u32>)>>,
         tick_ms: f64,
         trace: bool,
     ) -> Self {
@@ -554,6 +589,8 @@ impl Meter {
             action_sums: vec![0.0; actions.len()],
             groups: groups.to_vec(),
             actions,
+            volt_sums: vec![0.0; volts.len()],
+            volts: Arc::clone(volts),
             tick_ms,
             ticks: 0,
             spikes: 0.0,
@@ -592,6 +629,23 @@ impl Meter {
                     .push((spikes / (*neurons as f64 * seconds)) as f32);
             }
         }
+        let rest = fly.brain().network().model().v_rest;
+        for (index, (name, rows)) in self.volts.iter().enumerate() {
+            let sum: f64 = rows
+                .iter()
+                .map(|&row| fly.brain().voltage(row) - rest)
+                .sum();
+            let mean = sum / rows.len() as f64;
+            if counted {
+                self.volt_sums[index] += mean;
+            }
+            if let Some(trace) = &mut self.trace {
+                trace
+                    .entry(format!("v:{name}"))
+                    .or_default()
+                    .push(mean as f32);
+            }
+        }
         for (index, (name, _)) in self.actions.iter().enumerate() {
             if counted {
                 self.action_sums[index] += acted[index];
@@ -614,6 +668,9 @@ impl Meter {
         measures.insert("spikes".to_owned(), self.spikes / seconds);
         for ((name, _, neurons), spikes) in self.groups.iter().zip(&self.group_spikes) {
             measures.insert(name.clone(), spikes / (*neurons as f64 * seconds));
+        }
+        for ((name, _), sum) in self.volts.iter().zip(&self.volt_sums) {
+            measures.insert(format!("v:{name}"), sum / ticks);
         }
         for ((name, event), sum) in self.actions.iter().zip(&self.action_sums) {
             let value = if *event { sum / seconds } else { sum / ticks };
@@ -723,6 +780,7 @@ impl Bench<'_> {
                 Ok((name.clone(), rows))
             })
             .collect::<Result<_, SimError>>()?;
+        let volts = Arc::new(experiment.voltage_groups(self.file)?);
 
         // A few arms at a time, so that only a few graphs are held at once: an
         // arm that changes signs or connections has a graph of its own. For
@@ -758,8 +816,13 @@ impl Bench<'_> {
                     fly.reset(Some(seed))?;
                     arms[arm].apply(&mut fly, self.file)?;
                     let first = seed == 0;
-                    let meter =
-                        Meter::new(&layout, watched, experiment.tick_ms, keep.traces && first);
+                    let meter = Meter::new(
+                        &layout,
+                        watched,
+                        &volts,
+                        experiment.tick_ms,
+                        keep.traces && first,
+                    );
                     match &experiment.protocol {
                         Protocol::Brain {
                             seconds,

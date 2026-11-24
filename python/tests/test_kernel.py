@@ -25,7 +25,12 @@ from drosophila.literal import KernelName, Precision
 from drosophila.oracle import Model, Oracle
 
 GOLDEN = Path(__file__).parents[2] / "crates" / "drosophila-core" / "tests" / "golden"
-FILES = sorted(path.stem for path in GOLDEN.glob("*.json"))
+EVERY_FILE = sorted(path.stem for path in GOLDEN.glob("*.json"))
+# The files with neurons that do not spike are replayed by the core's own tests
+# (`crates/drosophila-core/tests/golden.rs`). The Python package and its oracle do
+# not have such neurons yet (`vault/plan/backlog.md`, "Graded neurons: what is left").
+GRADED = [name for name in EVERY_FILE if "graded" in name]
+FILES = [name for name in EVERY_FILE if name not in GRADED]
 VARIANTS: list[tuple[KernelName, Precision]] = [
     ("dense", "f64"),
     ("dense", "f32"),
@@ -182,6 +187,11 @@ def random_case(seed: int) -> Case:
 def test_the_golden_files_are_all_here() -> None:
     assert len(FILES) == 12
     assert "real-piece-sugar" in FILES
+    # Each file left out says it has graded neurons, and no other file does.
+    assert len(GRADED) == 5
+    for name in EVERY_FILE:
+        document = json.loads((GOLDEN / f"{name}.json").read_text())
+        assert ("graded" in document) == (name in GRADED), name
 
 
 def test_the_oracle_uses_the_published_constants() -> None:
