@@ -1,0 +1,733 @@
+{
+  "source": "Shiu et al. 2024; Eckstein et al. 2024; Sustar et al. 2026",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "unpredicted neurons by their lineage",
+      "about": "A neuron with no usable transmitter prediction takes the sign of its hemilineage, where at least 90% of the lineage's predicted neurons (ten or more) share one fast transmitter: inhibitory for the 58 brain lineages and 28 nerve cord lineages that are GABA or glutamate. Those of cholinergic lineages excite already. Every other neuron is as the published rule has it.",
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "itoleeHl": [
+              "ALv1",
+              "AOTUv1_medial",
+              "AOTUv2",
+              "AOTUv3_ventral",
+              "AOTUv4_ventral",
+              "CLp2",
+              "DM1_antero_ventral",
+              "DM2_central",
+              "DM2_or_DM3_posterior",
+              "DM6_dorso_medial",
+              "DM6_posterior",
+              "EBa1",
+              "FLAa1",
+              "LALa1_anterior",
+              "LALv1_dorsal",
+              "LB0",
+              "LHd2",
+              "LHl1",
+              "LHl2_ventral",
+              "LHl4_dorsal",
+              "LHp1",
+              "MD3",
+              "MX3",
+              "PBp1",
+              "PSa1",
+              "PSp1",
+              "SIPa1_ventral",
+              "SIPp1",
+              "SLPa&l1_lateral",
+              "SLPad1_posterior",
+              "SLPal1",
+              "SLPal3_and_SLPal4_dorsal",
+              "SLPal5",
+              "SLPav2",
+              "SLPp&v1_posterior",
+              "SLPpl1",
+              "SLPpl3",
+              "SLPpm1",
+              "SLPpm2",
+              "SMPad1",
+              "SMPad2",
+              "SMPad3",
+              "SMPp&v1_posterior",
+              "SMPpd2",
+              "TRdm",
+              "VESa1",
+              "VESa2",
+              "VLPa2",
+              "VLPd&p1_dorsal",
+              "VLPp&l1_anterior",
+              "VLPp&l1_posterior",
+              "VLPp1",
+              "VPNl&d1_lateral",
+              "VPNl&d1_medial",
+              "VPNp&v1_ventral",
+              "WEDa1",
+              "WEDa2",
+              "WEDd2"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "trumanHl": [
+              "00A",
+              "01B",
+              "02A",
+              "02A_put2",
+              "03A_put1",
+              "03A_put2",
+              "03B",
+              "03B_put1",
+              "03B_put2",
+              "03B_put3",
+              "05B_put2",
+              "06A",
+              "06A_put1",
+              "06A_put2",
+              "06B",
+              "08A",
+              "09A",
+              "11B",
+              "12B",
+              "13A",
+              "13A_put1",
+              "13B",
+              "14A",
+              "15B",
+              "16B",
+              "17B",
+              "24B.25B",
+              "26X"
+            ]
+          },
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "by lineage, and unpredicted motor neurons as glutamate",
+      "about": "As above, and the motor neurons with no prediction are taken to release glutamate, as adult motor neurons are concluded to (Sustar 2026, claim c09), which the published rule makes inhibitory.",
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "itoleeHl": [
+              "ALv1",
+              "AOTUv1_medial",
+              "AOTUv2",
+              "AOTUv3_ventral",
+              "AOTUv4_ventral",
+              "CLp2",
+              "DM1_antero_ventral",
+              "DM2_central",
+              "DM2_or_DM3_posterior",
+              "DM6_dorso_medial",
+              "DM6_posterior",
+              "EBa1",
+              "FLAa1",
+              "LALa1_anterior",
+              "LALv1_dorsal",
+              "LB0",
+              "LHd2",
+              "LHl1",
+              "LHl2_ventral",
+              "LHl4_dorsal",
+              "LHp1",
+              "MD3",
+              "MX3",
+              "PBp1",
+              "PSa1",
+              "PSp1",
+              "SIPa1_ventral",
+              "SIPp1",
+              "SLPa&l1_lateral",
+              "SLPad1_posterior",
+              "SLPal1",
+              "SLPal3_and_SLPal4_dorsal",
+              "SLPal5",
+              "SLPav2",
+              "SLPp&v1_posterior",
+              "SLPpl1",
+              "SLPpl3",
+              "SLPpm1",
+              "SLPpm2",
+              "SMPad1",
+              "SMPad2",
+              "SMPad3",
+              "SMPp&v1_posterior",
+              "SMPpd2",
+              "TRdm",
+              "VESa1",
+              "VESa2",
+              "VLPa2",
+              "VLPd&p1_dorsal",
+              "VLPp&l1_anterior",
+              "VLPp&l1_posterior",
+              "VLPp1",
+              "VPNl&d1_lateral",
+              "VPNl&d1_medial",
+              "VPNp&v1_ventral",
+              "WEDa1",
+              "WEDa2",
+              "WEDd2"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "trumanHl": [
+              "00A",
+              "01B",
+              "02A",
+              "02A_put2",
+              "03A_put1",
+              "03A_put2",
+              "03B",
+              "03B_put1",
+              "03B_put2",
+              "03B_put3",
+              "05B_put2",
+              "06A",
+              "06A_put1",
+              "06A_put2",
+              "06B",
+              "08A",
+              "09A",
+              "11B",
+              "12B",
+              "13A",
+              "13A_put1",
+              "13B",
+              "14A",
+              "15B",
+              "16B",
+              "17B",
+              "24B.25B",
+              "26X"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "superclass": [
+              "vnc_motor",
+              "cb_motor"
+            ]
+          },
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "by lineage, the other unpredicted neurons without effect",
+      "about": "Unpredicted neurons of a lineage with a clear transmitter take its sign; the unpredicted neurons with no such lineage have no effect, as in `settled`.",
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ]
+          },
+          "sign": 0
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "itoleeHl": [
+              "ALv1",
+              "AOTUv1_medial",
+              "AOTUv2",
+              "AOTUv3_ventral",
+              "AOTUv4_ventral",
+              "CLp2",
+              "DM1_antero_ventral",
+              "DM2_central",
+              "DM2_or_DM3_posterior",
+              "DM6_dorso_medial",
+              "DM6_posterior",
+              "EBa1",
+              "FLAa1",
+              "LALa1_anterior",
+              "LALv1_dorsal",
+              "LB0",
+              "LHd2",
+              "LHl1",
+              "LHl2_ventral",
+              "LHl4_dorsal",
+              "LHp1",
+              "MD3",
+              "MX3",
+              "PBp1",
+              "PSa1",
+              "PSp1",
+              "SIPa1_ventral",
+              "SIPp1",
+              "SLPa&l1_lateral",
+              "SLPad1_posterior",
+              "SLPal1",
+              "SLPal3_and_SLPal4_dorsal",
+              "SLPal5",
+              "SLPav2",
+              "SLPp&v1_posterior",
+              "SLPpl1",
+              "SLPpl3",
+              "SLPpm1",
+              "SLPpm2",
+              "SMPad1",
+              "SMPad2",
+              "SMPad3",
+              "SMPp&v1_posterior",
+              "SMPpd2",
+              "TRdm",
+              "VESa1",
+              "VESa2",
+              "VLPa2",
+              "VLPd&p1_dorsal",
+              "VLPp&l1_anterior",
+              "VLPp&l1_posterior",
+              "VLPp1",
+              "VPNl&d1_lateral",
+              "VPNl&d1_medial",
+              "VPNp&v1_ventral",
+              "WEDa1",
+              "WEDa2",
+              "WEDd2"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "trumanHl": [
+              "00A",
+              "01B",
+              "02A",
+              "02A_put2",
+              "03A_put1",
+              "03A_put2",
+              "03B",
+              "03B_put1",
+              "03B_put2",
+              "03B_put3",
+              "05B_put2",
+              "06A",
+              "06A_put1",
+              "06A_put2",
+              "06B",
+              "08A",
+              "09A",
+              "11B",
+              "12B",
+              "13A",
+              "13A_put1",
+              "13B",
+              "14A",
+              "15B",
+              "16B",
+              "17B",
+              "24B.25B",
+              "26X"
+            ]
+          },
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "by lineage and motor neurons, with counts per receiving cell",
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      },
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "itoleeHl": [
+              "ALv1",
+              "AOTUv1_medial",
+              "AOTUv2",
+              "AOTUv3_ventral",
+              "AOTUv4_ventral",
+              "CLp2",
+              "DM1_antero_ventral",
+              "DM2_central",
+              "DM2_or_DM3_posterior",
+              "DM6_dorso_medial",
+              "DM6_posterior",
+              "EBa1",
+              "FLAa1",
+              "LALa1_anterior",
+              "LALv1_dorsal",
+              "LB0",
+              "LHd2",
+              "LHl1",
+              "LHl2_ventral",
+              "LHl4_dorsal",
+              "LHp1",
+              "MD3",
+              "MX3",
+              "PBp1",
+              "PSa1",
+              "PSp1",
+              "SIPa1_ventral",
+              "SIPp1",
+              "SLPa&l1_lateral",
+              "SLPad1_posterior",
+              "SLPal1",
+              "SLPal3_and_SLPal4_dorsal",
+              "SLPal5",
+              "SLPav2",
+              "SLPp&v1_posterior",
+              "SLPpl1",
+              "SLPpl3",
+              "SLPpm1",
+              "SLPpm2",
+              "SMPad1",
+              "SMPad2",
+              "SMPad3",
+              "SMPp&v1_posterior",
+              "SMPpd2",
+              "TRdm",
+              "VESa1",
+              "VESa2",
+              "VLPa2",
+              "VLPd&p1_dorsal",
+              "VLPp&l1_anterior",
+              "VLPp&l1_posterior",
+              "VLPp1",
+              "VPNl&d1_lateral",
+              "VPNl&d1_medial",
+              "VPNp&v1_ventral",
+              "WEDa1",
+              "WEDa2",
+              "WEDd2"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "trumanHl": [
+              "00A",
+              "01B",
+              "02A",
+              "02A_put2",
+              "03A_put1",
+              "03A_put2",
+              "03B",
+              "03B_put1",
+              "03B_put2",
+              "03B_put3",
+              "05B_put2",
+              "06A",
+              "06A_put1",
+              "06A_put2",
+              "06B",
+              "08A",
+              "09A",
+              "11B",
+              "12B",
+              "13A",
+              "13A_put1",
+              "13B",
+              "14A",
+              "15B",
+              "16B",
+              "17B",
+              "24B.25B",
+              "26X"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "superclass": [
+              "vnc_motor",
+              "cb_motor"
+            ]
+          },
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "name": "by lineage, the others without effect, with counts per receiving cell",
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      },
+      "signs": [
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ]
+          },
+          "sign": 0
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "itoleeHl": [
+              "ALv1",
+              "AOTUv1_medial",
+              "AOTUv2",
+              "AOTUv3_ventral",
+              "AOTUv4_ventral",
+              "CLp2",
+              "DM1_antero_ventral",
+              "DM2_central",
+              "DM2_or_DM3_posterior",
+              "DM6_dorso_medial",
+              "DM6_posterior",
+              "EBa1",
+              "FLAa1",
+              "LALa1_anterior",
+              "LALv1_dorsal",
+              "LB0",
+              "LHd2",
+              "LHl1",
+              "LHl2_ventral",
+              "LHl4_dorsal",
+              "LHp1",
+              "MD3",
+              "MX3",
+              "PBp1",
+              "PSa1",
+              "PSp1",
+              "SIPa1_ventral",
+              "SIPp1",
+              "SLPa&l1_lateral",
+              "SLPad1_posterior",
+              "SLPal1",
+              "SLPal3_and_SLPal4_dorsal",
+              "SLPal5",
+              "SLPav2",
+              "SLPp&v1_posterior",
+              "SLPpl1",
+              "SLPpl3",
+              "SLPpm1",
+              "SLPpm2",
+              "SMPad1",
+              "SMPad2",
+              "SMPad3",
+              "SMPp&v1_posterior",
+              "SMPpd2",
+              "TRdm",
+              "VESa1",
+              "VESa2",
+              "VLPa2",
+              "VLPd&p1_dorsal",
+              "VLPp&l1_anterior",
+              "VLPp&l1_posterior",
+              "VLPp1",
+              "VPNl&d1_lateral",
+              "VPNl&d1_medial",
+              "VPNp&v1_ventral",
+              "WEDa1",
+              "WEDa2",
+              "WEDd2"
+            ]
+          },
+          "sign": -1
+        },
+        {
+          "where": {
+            "transmitter": [
+              "unclear",
+              "absent"
+            ],
+            "trumanHl": [
+              "00A",
+              "01B",
+              "02A",
+              "02A_put2",
+              "03A_put1",
+              "03A_put2",
+              "03B",
+              "03B_put1",
+              "03B_put2",
+              "03B_put3",
+              "05B_put2",
+              "06A",
+              "06A_put1",
+              "06A_put2",
+              "06B",
+              "08A",
+              "09A",
+              "11B",
+              "12B",
+              "13A",
+              "13A_put1",
+              "13B",
+              "14A",
+              "15B",
+              "16B",
+              "17B",
+              "24B.25B",
+              "26X"
+            ]
+          },
+          "sign": -1
+        }
+      ]
+    }
+  ],
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    },
+    "nerve cord": {
+      "superclass": [
+        "vnc_intrinsic"
+      ]
+    }
+  },
+  "seeds": 12,
+  "name": "unpredicted neurons signed by their lineage",
+  "about": "Hypothesis H1 of the runaway with a rule from the fly in place of another dataset's label. The published rule makes every neuron without a usable transmitter prediction excitatory (3,177 on MaleCNS). Neurons of one hemilineage mostly share one fast transmitter (Eckstein 2024, claim c14). Of the unpredicted neurons whose lineage has a clear transmitter, most belong to GABA lineages: 199 of 365 in the brain's lineages and 132 of 204 in the nerve cord's, against about one neuron in eight overall. The arms give those neurons their lineage's sign. What to do with an unpredicted neuron that has no lineage is not settled by this, and two arms differ on it. Sugar is on the labellum for the first 300 ms and the measures are taken from 500 ms to 1 s. The same arms while the sugar is on are in `signed-by-lineage-and-the-sugar-pathway.json`.",
+  "protocol": {
+    "brain": {
+      "seconds": 1.0,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.3,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        }
+      ],
+      "window": [
+        0.5,
+        1.0
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "spikes",
+      "variant": "unpredicted neurons by their lineage",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What hypothesis H1 predicts: with the unpredicted neurons given the sign their lineage has, the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H1"
+    },
+    {
+      "measure": "spikes",
+      "variant": "by lineage, and unpredicted motor neurons as glutamate",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What hypothesis H1 predicts: with the unpredicted neurons given the sign their lineage has, the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H1"
+    },
+    {
+      "measure": "spikes",
+      "variant": "by lineage, the other unpredicted neurons without effect",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What hypothesis H1 predicts: with the unpredicted neurons given the sign their lineage has, the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H1"
+    },
+    {
+      "measure": "spikes",
+      "variant": "by lineage and motor neurons, with counts per receiving cell",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What hypothesis H1 predicts: with the unpredicted neurons given the sign their lineage has, the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H1"
+    },
+    {
+      "measure": "spikes",
+      "variant": "by lineage, the others without effect, with counts per receiving cell",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. What hypothesis H1 predicts: with the unpredicted neurons given the sign their lineage has, the network falls quiet when the input ends",
+      "source": "this project: vault/record/saturation.md, H1"
+    }
+  ]
+}

@@ -954,3 +954,58 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 - At the receptor neurons' resting rate the published model, on the connectome it was made for, drives the projection neurons to 83 Hz (in the fly: 1 to 5, [[Kazama 2009#^c01]]) and hardly changes when the drive is raised ninefold. About 10,500 of 138,639 neurons take part; the rest of the brain stays out of it, which is the difference from MaleCNS.
 - The drive was held for the whole second; whether the activity outlasts it on FlyWire was not run.
 
+## 27. The unpredicted neurons signed by their lineage, and what is then left
+
+2026-11-24, for [[Q014 cause of runaway|Q014]] and [[Q012 lln1 bc sign|Q012]]. The published model on MaleCNS, the brain alone, graph `48585d6a`, harness `f80da04e`; experiments written before they were run. No preset was changed.
+
+**What the datasets' own tables say of the eight cell types of section 26.** From the MaleCNS tables and the ground-truth table they use ([[Neurotransmitter ground truth]], read as data; the articles it cites were not read).
+
+| Type | Lineage | What its lineage's other neurons are | Ground truth |
+|---|---|---|---|
+| [[GLNO]] | LALv1_dorsal | 167 of 171 glutamate; the other 4 are [[GLNO]] | 84 neurons of the lineage glutamate, by a study the table cites as Wolff et al. 2024 |
+| WEDPN16_d | LALa1_posterior | all 173 acetylcholine by the dataset's consensus; both datasets' predictors call two neurons of it GABA | none |
+| AN07B004 | 07B | | acetylcholine, by a study the table cites as Lacin et al. 2019; both datasets' predictors call its two neurons GABA, at a confidence above 0.8 |
+| ALBN1, GNG572, GNG578, MN11D, MN7 | none assigned | | none |
+
+- For [[GLNO]] the lineage says glutamate, which the published rule makes inhibitory: the same sign as FlyWire's label and as `settled`, now with a reason.
+- For AN07B004 and WEDPN16_d the lineage says acetylcholine, against FlyWire's label.
+
+**Unpredicted neurons and lineage.** Of the 3,177 neurons with no usable prediction, 1,003 have a brain lineage and 846 a nerve cord lineage in the dataset's table. A lineage is taken to have a clear transmitter when at least 90% of its predicted neurons, ten or more, share one: 163 of 199 brain lineages and 53 of 73 cord lineages.
+
+| | Unpredicted neurons in a lineage with a clear transmitter | GABA | Glutamate | Acetylcholine | Other |
+|---|---|---|---|---|---|
+| Brain lineages | 365 | 199 | 46 | 116 | 4 |
+| Nerve cord lineages | 204 | 132 | 15 | 34 | 23 |
+
+- Of all predicted neurons about one in eight is GABA (22,069 of 163,523). Among the unpredicted neurons that a lineage can speak for, more than half are. Of the 1,396 unpredicted neurons whose cell type is matched to FlyWire, 794 are inhibitory in the published model's FlyWire files and 602 excitatory.
+
+**The lineage rule after sugar** (`unpredicted-neurons-signed-by-their-lineage.json`, `signed-by-lineage-and-the-sugar-pathway.json`, 12 seeds; sugar on the labellum for 300 ms).
+
+| | `spikes` 200 to 700 ms after | [[MN9]] while the sugar is on | `spikes` while it is on |
+|---|---|---|---|
+| The published model | 1,212,944 ± 3,713 | 85.8 ± 6.2 | 1,226,522 |
+| Unpredicted neurons of GABA and glutamate lineages inhibit | 1,159,121 ± 4,447 | 86.0 ± 3.8 | 1,172,128 |
+| The same, and unpredicted motor neurons inhibit | 1,159,168 ± 2,142 | 85.2 ± 7.7 | 1,169,518 |
+| By lineage; the unpredicted neurons with no such lineage have no effect | 254,400 ± 381,077 | 37.5 ± 10.9 | 168,790 ± 201,966 |
+| The same, with counts per receiving cell | 0 | 53.8 ± 12.4 | 14,211 ± 1,045 |
+
+- The lineage rule alone does not calm the network: three of the four types that each bring the runaway back have no lineage. With the unpredicted neurons that nothing speaks for given no effect, and FlyWire's counts, MaleCNS answers sugar and falls silent, with AN07B004 left excitatory as its ground truth has it.
+
+**Candidates beside `settled`** (`candidates-and-sugar-on-the-legs.json`, `candidates-and-sugar-with-bitter.json`, `candidates-quiet-after-every-sense.json`, 6 seeds). "By lineage": unpredicted neurons take their lineage's sign, the rest of them have no effect, counts per receiving cell. "Then FlyWire": an unpredicted neuron with no lineage takes the sign of the FlyWire type it is matched to.
+
+| | `settled` | By lineage | By lineage, then FlyWire | The same signs, published counts |
+|---|---|---|---|---|
+| Sugar at the labellum: [[MN9]], Hz | 22.8 ± 2.7 | 52.6 ± 4.0 | 56.9 ± 3.8 | 33.4 ± 10.4 |
+| Sugar and bitter: [[MN9]], Hz | 0 | 0 | 0.08 | 0.17 |
+| Sugar at the labellum: `spikes` | 18,382 | 14,303 | 15,082 | 740,163 ± 394,636 |
+| Sugar on the legs: [[MN9]], Hz | 0 | 0 | 0 | 20.2 ± 10.3 |
+| Sugar on the legs: DNg103, AN01B004, AN05B106, Hz | 148, 59.5, 81.8 | 134, 56.7, 67.6 | 135, 57.6, 68.6 | 167, 56.6, 85.3 |
+| Sugar on the legs: `spikes` | 64,272 | 49,770 | 50,330 | 795,565 ± 441,609 |
+| After every sense in turn: `spikes` | 4,496 ± 22 | 281,111 ± 2,376 | 364,924 ± 1,843 | 1,024,352 ± 6,983 |
+| After every sense: local neurons of the antennal lobe, Hz | 0 | 105 | 114 | 156 |
+| After every sense, with [[lLN1_bc]] made inhibitory as well: `spikes` | | 545 ± 1,335 | | |
+
+- At the labellum the lineage rule gives the proboscis motor neuron 53 Hz to sugar, nearer FlyWire's 67 than `settled`'s 23, and bitter still stops it.
+- Sugar on the legs reaches its relays under every candidate and the proboscis motor neuron under none that is stable. It gets there only in the arm that is saturated.
+- After the other senses the antennal lobe keeps firing under every candidate. With the 30 neurons of [[lLN1_bc]] made inhibitory as well, which is the one change of `settled` that has no source, the lineage rule leaves 545 spikes a second.
+

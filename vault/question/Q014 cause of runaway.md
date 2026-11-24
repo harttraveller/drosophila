@@ -39,13 +39,16 @@ It decides what the default model can be used for, how fast the kernel runs, and
     - *Signs (H1, H3):* 122 matched cell types excite here where FlyWire's files have them inhibitory. Made inhibitory, they take the network after sugar to 45 thousand spikes a second at the published weight and counts. Four types of eleven neurons each bring it back alone: [[GLNO]], ALBN1, AN07B004, GNG572; three of them have no prediction in MaleCNS.
     - *Counts (H2):* FlyWire's counts on three quarters of the brain's contacts leave 407 thousand spikes a second; with the signs as well, none, and the sugar pathway works.
     - *What neither reaches:* after smell and the other senses the antennal lobe and mushroom body still saturate, as they do on FlyWire.
+- 2026-11-24: the eight cell types were looked up in the datasets' own tables, and a rule from lineage tried in place of FlyWire's labels ([[fidelity]], section [[fidelity#27. The unpredicted neurons signed by their lineage, and what is then left|27]]; [[findings#41. The neurons with no transmitter prediction are mostly inhibitory by lineage; signed that way, the whole runaway comes down to one cell type of the antennal lobe|finding 41]]).
+    - *MaleCNS's part is accounted for* by the unpredicted neurons' sign (by lineage where a lineage speaks, no effect where none does) and the counts. No label of FlyWire's is needed, and AN07B004 keeps the sign its ground truth gives it.
+    - *What is left is one cell type.* After smell the antennal lobe still saturates, and [[lLN1_bc]] made inhibitory ends it. That is [[Q012 lln1 bc sign|Q012]], and it is the model's own part of the runaway.
 
 ## Next step
 
-- **The model's own part, in the antennal lobe.** Whether the activity outlasts its input on FlyWire; which connections carry it (the local neurons' signs, [[Q012 lln1 bc sign|Q012]]; the receptor synapse, which depresses in the fly, [[Kazama 2009#^c28]]). Depression there is a change to the neuron model and goes in as a named variant, off by default (H7).
-- **MaleCNS's part, as a variant.** Read at a source the transmitter of [[GLNO]], ALBN1, AN07B004, GNG572, WEDPN16_d, MN11D, GNG578 and MN7. Then a named variant, off by default, with a decision note: the unpredicted cell types take the sign of their FlyWire counterpart, in place of `settled`'s silencing of every unpredicted neuron; and whether the counts go with it.
-- Whether sugar on the legs reaches the proboscis under such a variant ([[Q026 leg sugar goes nowhere|Q026]]), which `settled` cuts.
-- H6 as an arm: a graph policy that compresses contact counts.
+- **[[Q012 lln1 bc sign|Q012]] is now the question that decides the rest**: what [[lLN1_bc]] is in the fly, and whether the antennal lobe's restraint is its sign or something the model lacks. On FlyWire: whether the saturation after smell goes when the matched type is made inhibitory. In the model: depression at the receptor neurons' synapse with the constants [[Kazama 2009#^c28]] gives, as a named variant, off by default.
+- **A variant to replace `settled`**, with a decision note, once Q012 says what to do about the antennal lobe: unpredicted neurons by lineage, the rest of them without effect, counts per receiving cell. The lists of lineages and the count tables need a kept generator and a place in the graph builder; they are in experiment files and in `~/.drosophila/tables/` now.
+- The unpredicted neurons that no lineage speaks for (about 2,600): what else can say what they are. Sensory and motor neurons are 1,237 of them.
+- Sugar on the legs under a stable network ([[Q026 leg sugar goes nowhere|Q026]]).
 
 ## When answered, update
 

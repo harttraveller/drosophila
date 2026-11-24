@@ -68,7 +68,8 @@ The rule makes a neuron inhibitory if it is predicted to release [[GABA]] or [[g
 
 - **Why it could matter more on MaleCNS:** MaleCNS has 588 thousand connections from unclassified neurons and 436 thousand from neurons that release a modulator. How that compares with FlyWire has not been counted.
 - **Status: measured, and it is the largest single factor.** Section 3, first two rows. **With names, 2026-11-21:** of the cell types matched to FlyWire, 122 excite under the published rule where FlyWire's files have the type as inhibitory, most of them for want of a prediction here. Made inhibitory, they take the network after sugar from 1.2 million spikes a second to 45 thousand; four of them, eleven neurons, each bring the runaway back alone ([[GLNO]], ALBN1, AN07B004, GNG572; [[fidelity]], section [[fidelity#26. The runaway: counts pair by pair, signs carried from FlyWire, and FlyWire with its nose firing|26]]; [[findings#40. On MaleCNS the spread of the runaway hangs on the sign of a handful of cell types, most of them without a transmitter prediction|finding 40]]).
-- **Not yet done:** the transmitter of each of those cell types read at a source: FlyWire's label is a prediction too.
+- **By lineage, 2026-11-24:** the unpredicted neurons that a lineage can speak for are mostly of GABA lineages (331 of 569, with 61 of glutamate lineages), so the rule's default errs towards excitation for most of them. Signed by lineage, with the rest of the unpredicted given no effect and the counts brought to FlyWire's, the network answers sugar and falls silent with no label taken from FlyWire ([[fidelity]], section [[fidelity#27. The unpredicted neurons signed by their lineage, and what is then left|27]]).
+- **Not yet done:** the unpredicted neurons with no lineage, about 2,600.
 
 ### H2. The weight was fitted to a different graph
 
@@ -81,6 +82,7 @@ The weight of 0.275 mV per contact is the model's one free parameter, and the au
 
 A transmitter prediction is made per neuron. When it is wrong for a neuron with many strong outputs, a whole inhibitory circuit turns excitatory. [[lLN1_bc]] is the measured example: 30 local neurons of the antennal lobe, predicted cholinergic, firing at 323 Hz in the loop that follows a smell. In the fly many local neurons of the antennal lobe release [[GABA]] and inhibit (Wilson and Laurent 2005).
 
+- **What it comes down to, 2026-11-24:** with H1 and H2 dealt with, [[lLN1_bc]] is the one thing left: the antennal lobe saturates after a smell unless it inhibits ([[fidelity]], section [[fidelity#27. The unpredicted neurons signed by their lineage, and what is then left|27]]).
 - **Against it for this cell type:** a population of cholinergic, excitatory local neurons does exist in the antennal lobe (Shang et al. 2007). [[lLN1_bc]] may be that population, in which case its predicted sign is right and making it inhibitory, as `settled` does, is a fix that works for the wrong reason. Not resolved: [[Q012 lln1 bc sign|Q012]].
 
 - **Status: measured for two cell types, by trial and not from the literature.** Making all twenty local-neuron types that are predicted cholinergic inhibitory does no better than the two.
