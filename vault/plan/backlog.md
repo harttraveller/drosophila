@@ -122,6 +122,15 @@ From plan phase 5, stage 3 (2026-11-14). None of these has an unknown answer; th
 - **The head does not move.** The eyes are fixed to the body; the `head` channel is carried out as a posture and does not turn the gaze.
 - **A run through the app's command path against the same run headless**: a test the plan asks for, which waits for the app (phase 6).
 
+## The preset `lineage`: what is left
+
+From [[D002 the lineage preset|D002]] (2026-11-24).
+
+- **The Python package does not know the preset.** `python/drosophila/preset.py` and `PresetName` list `shiu` and `settled`, written out a second time in Python. `lineage` is in the core only: the bench and the app have it, `Model` in Python has not. It goes with "What is left of the Python path": bind the core's presets and drop the Python copy.
+- **No graph file is built for it.** `drosophila data build` builds the published graph and `settled`'s; the bench and the app make `lineage`'s graph in memory from the published one. A built file would need the lineage rule in the graph builder and in `verify-graph`.
+- **The comparison of signs between the two connectomes has no kept tool.** The lists in `signs-carried-from-the-other-connectome.json` and `candidates-*.json` came from a scratch script. If the comparison is wanted again it belongs in `tools/validate` beside `counts`.
+- **The count tables by pair of cell types take pairs with 20 contacts in the female whatever the male has**, which lets in pairs that are small in the male only. The experiments of 2026-11-21 name those tables by digest, so the rule was left as it is; a table by pair with the criterion on both sides is not written.
+
 ## A mirror in the world
 
 Asked for by the user on 2026-11-20: a mirror in the simulation, to see how the fly reacts to its own reflection.

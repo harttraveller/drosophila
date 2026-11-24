@@ -1,0 +1,237 @@
+{
+  "name": "the lineage preset after every sense in turn",
+  "about": "The preset `lineage` (vault/decision, D002), with its weight varied, beside `settled`: six senses for 200 ms each, then nothing, measured over the last 500 ms. Whether the network comes back to rest.",
+  "source": "this project",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "the preset",
+      "about": "The preset as it is: a contact weighs 0.167 mV, the published weight times the overall ratio of the two connectomes' contact counts.",
+      "extends": [
+        "lineage"
+      ]
+    },
+    {
+      "name": "the preset, the published weight",
+      "about": "The preset's signs with the published 0.275 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.275
+      }
+    },
+    {
+      "name": "the preset, the weight of settled",
+      "about": "The preset's signs with 0.2 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.2
+      }
+    },
+    {
+      "name": "the preset, counts pair by pair",
+      "about": "The preset's signs with each matched pair of cell types brought to FlyWire's count per receiving cell, in place of the one factor (vault/record/fidelity.md, section 26). A test, not a candidate: the table makes MaleCNS's wiring FlyWire's, type by type.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      }
+    },
+    {
+      "name": "the preset, counts by kind of connection",
+      "about": "The preset's signs with one factor for each pair of superclasses (central brain onto central brain, sensory onto central brain, central brain onto motor neurons and so on), from the matched pairs of cell types with at least 20 contacts in both animals, in place of the one factor.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-by-superclass-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "ca35b2c8e4a86afe",
+        "from": "superclass",
+        "to": "superclass",
+        "finer": 10,
+        "otherwise": 0.6093
+      }
+    },
+    {
+      "name": "the preset settled",
+      "about": "The preset `settled`, for comparison.",
+      "extends": [
+        "settled"
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.9,
+      "steps": [
+        {
+          "from": 0.0,
+          "until": 0.2,
+          "sensors": {
+            "taste_labellum.sugar": 1.0
+          }
+        },
+        {
+          "from": 0.2,
+          "until": 0.4,
+          "sensors": {
+            "taste_labellum.bitter": 1.0
+          }
+        },
+        {
+          "from": 0.4,
+          "until": 0.6,
+          "sensors": {
+            "odor.left.DA1": 1.0,
+            "odor.left.DM1": 1.0,
+            "odor.left.DM2": 1.0,
+            "odor.left.DL5": 1.0,
+            "odor.left.VA2": 1.0,
+            "odor.left.VM2": 1.0,
+            "odor.left.DC1": 1.0,
+            "odor.left.VL2a": 1.0,
+            "odor.right.DA1": 1.0,
+            "odor.right.DM1": 1.0,
+            "odor.right.DM2": 1.0,
+            "odor.right.DL5": 1.0,
+            "odor.right.VA2": 1.0,
+            "odor.right.VM2": 1.0,
+            "odor.right.DC1": 1.0,
+            "odor.right.VL2a": 1.0
+          }
+        },
+        {
+          "from": 0.6,
+          "until": 0.8,
+          "sensors": {
+            "loom_size.left": 1.0,
+            "loom_size.right": 1.0,
+            "loom_expansion.left": 1.0,
+            "loom_expansion.right": 1.0
+          }
+        },
+        {
+          "from": 0.8,
+          "until": 1.0,
+          "sensors": {
+            "flow_yaw.left": 1.0
+          }
+        },
+        {
+          "from": 1.0,
+          "until": 1.2,
+          "sensors": {
+            "walk_drive": 0.5
+          }
+        }
+      ],
+      "window": [
+        1.4,
+        1.9
+      ]
+    }
+  },
+  "read": {
+    "receptor neurons": {
+      "class": [
+        "olfactory"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    },
+    "nerve cord": {
+      "superclass": [
+        "vnc_intrinsic"
+      ]
+    },
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "spikes",
+      "variant": "the preset",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the preset, the published weight",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the preset, the weight of settled",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the preset, counts pair by pair",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the preset, counts by kind of connection",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    },
+    {
+      "measure": "spikes",
+      "variant": "the preset settled",
+      "is": "below",
+      "value": 20000.0,
+      "in_fly": "no recording from a fly. A network that is not saturated is quiet when its input ends, in a model with no activity of its own",
+      "source": "this project: vault/record/saturation.md"
+    }
+  ],
+  "seeds": 6
+}

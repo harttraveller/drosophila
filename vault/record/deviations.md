@@ -12,6 +12,7 @@ With every entry here left unused, the kernel is the published model: it matches
 6. Parts that change nothing until used
 7. The reduced body: stand-ins and supplied behaviours
 8. The jointed body: stand-ins
+9. The lineage preset
 
 ---
 
@@ -25,6 +26,7 @@ With every entry here left unused, the kernel is the published model: it matches
 | Supplied behaviours of the reduced body: hover, a flight limit, a walking urge, a steered jump | Body | No | Further: each takes a decision for the fly. Section 7 |
 | Visual input at motion and loom cells | Literature harness | Yes, in that harness | Further at the eye, closer downstream. Section 4 |
 | The `settled` preset: five changes to signs and weight | Model preset | No. The default is the published model | Unknown. Section 5 |
+| The `lineage` preset: six rules for signs and weight, each with its evidence | Model preset | No. The default is the published model | Closer in its signs, by the evidence of each rule; not shown closer in what the network does. Section 9 |
 | Per-fly gain, weight overlay, silencing; modulatory edges kept in the graph file | Kernel and graph file | Neutral until used | None until used. Section 6 |
 | A step of 0.5 ms | Model constant | No | Further: readouts move by 2% to 18% on MaleCNS ([[fidelity]], section [[fidelity#9. Step size\|9]]) |
 | 32-bit state; the lazy kernel | Kernel | Yes | None measurable: same spike counts ([[fidelity]], sections [[fidelity#2. The kernel against Brian2\|2]] and [[fidelity#10. 32-bit against 64-bit state\|10]]) |
@@ -149,3 +151,20 @@ Sorted 2026-11-14, after the user's rule that nothing outside the nervous system
 **What it can do** (the same tests): each of the 72 muscle groups turns its hinge its way (and lifting raises the foot and depressing lowers it); and a rule written in a test, which drives each pair against its joint's angle and speed at a tick of 2 ms, holds the fly standing with all six feet down. That rule is not in the body and is not the fly's.
 
 **The tick matters with this body.** The brain and the body exchange values once a tick, and a tick has been 20 ms. A joint held by feedback through a 20 ms delay is not held: the test's reflex needs about 2 ms. What tick the fly's own reflexes need is part of [[Q028 leg motor neurons|Q028]].
+
+## 9. The lineage preset
+
+Added 2026-11-24 ([[D002 the lineage preset|D002]] has the evidence for each rule and what was weighed against it; [[fidelity]], section [[fidelity#30. The preset lineage|30]], what it measures). Not the default. Six departures from the published model, in the order the preset makes them. Any one can be left out by an arm of an experiment that gives a later rule ([[bench]]).
+
+| Departure from the published model | What it stands for | What would replace it |
+|---|---|---|
+| Histamine inhibits (published: excites) | The histamine-gated chloride channels of the receiving cells | A sign by the receiving cell's receptors: some cells photoreceptors reach carry no histamine receptor ([[glutamate receptor calls by cell type]] is the like table for glutamate) |
+| Dopamine, serotonin and octopamine neurons have no fast effect (published: excite) | Nothing: it leaves out what a point neuron of one sign cannot do | Slow modulation ([[limitations#^B6|limitation B6]]) |
+| A neuron with no transmitter prediction takes its hemilineage's sign, where 90% of the lineage's predicted neurons share one fast transmitter (published: excites) | The neuron's own transmitter, which the dataset does not give | A prediction or a measurement for the neuron |
+| An unpredicted neuron with no such lineage has no effect (published: excites) | Nothing is known of it. It silences about 2,600 neurons, 1,237 of them sensory or motor | Anything that says what they release |
+| A local neuron of the antennal lobe that is predicted cholinergic or unpredicted inhibits (published: excites) | That by staining nearly all local neurons are GABAergic | The excitatory local neurons identified by cell type, with electrical synapses for what they do to projection neurons ([[Q012 lln1 bc sign|Q012]]) |
+| A contact weighs 0.167 mV (published: 0.275) | That MaleCNS counts more synapses for a connection than the connectome the weight was fitted on: 0.275 times the ratio of the two counts | A correction resolved by where and what the synapse is; or a weight measured in the fly |
+
+- **Expected effect.** In its signs, closer to the fly by the evidence each rule cites. In what the network then does it is not shown to be closer: it comes back to rest where the published model saturates, and it is silent with no input, which a fly's brain is not.
+- **It is the same for every fly** and is written by a tool from the dataset (`uv run validate lineage`).
+

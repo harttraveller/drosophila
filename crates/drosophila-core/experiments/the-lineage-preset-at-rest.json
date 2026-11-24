@@ -1,0 +1,283 @@
+{
+  "name": "the lineage preset at rest",
+  "about": "The same arms with the olfactory receptor neurons at their measured resting rate of 3.44 Hz (Kazama 2009, claim c02) and nothing else, measured over the second second of two. In the fly the projection neurons then fire at 1 to 5 spikes a second.",
+  "source": "Kazama and Wilson 2009",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "the preset",
+      "about": "The preset as it is: a contact weighs 0.167 mV, the published weight times the overall ratio of the two connectomes' contact counts.",
+      "extends": [
+        "lineage"
+      ],
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "the preset, the published weight",
+      "about": "The preset's signs with the published 0.275 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.275
+      },
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "the preset, the weight of settled",
+      "about": "The preset's signs with 0.2 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.2
+      },
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "the preset, counts pair by pair",
+      "about": "The preset's signs with each matched pair of cell types brought to FlyWire's count per receiving cell, in place of the one factor (vault/record/fidelity.md, section 26). A test, not a candidate: the table makes MaleCNS's wiring FlyWire's, type by type.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      },
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "the preset, counts by kind of connection",
+      "about": "The preset's signs with one factor for each pair of superclasses (central brain onto central brain, sensory onto central brain, central brain onto motor neurons and so on), from the matched pairs of cell types with at least 20 contacts in both animals, in place of the one factor.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-by-superclass-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "ca35b2c8e4a86afe",
+        "from": "superclass",
+        "to": "superclass",
+        "finer": 10,
+        "otherwise": 0.6093
+      },
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    },
+    {
+      "name": "the preset settled",
+      "about": "The preset `settled`, for comparison.",
+      "extends": [
+        "settled"
+      ],
+      "hold": [
+        {
+          "where": {
+            "class": [
+              "olfactory"
+            ]
+          },
+          "rate": 3.44
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 2.0,
+      "window": [
+        1.0,
+        2.0
+      ]
+    }
+  },
+  "read": {
+    "receptor neurons": {
+      "class": [
+        "olfactory"
+      ]
+    },
+    "projection neurons": {
+      "class": [
+        "ALPN"
+      ]
+    },
+    "local neurons of the antennal lobe": {
+      "class": [
+        "ALLN"
+      ]
+    },
+    "Kenyon cells": {
+      "class": [
+        "Kenyon_Cell"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    },
+    "nerve cord": {
+      "superclass": [
+        "vnc_intrinsic"
+      ]
+    },
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "projection neurons",
+      "variant": "the preset",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, the published weight",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, the published weight",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, the weight of settled",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, the weight of settled",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, counts pair by pair",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, counts by kind of connection",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, counts pair by pair",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset, counts by kind of connection",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset settled",
+      "is": "above",
+      "value": 1.0,
+      "in_fly": "projection neurons fire spontaneously, typically 1 to 5 spikes a second, when there is no odour",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    },
+    {
+      "measure": "projection neurons",
+      "variant": "the preset settled",
+      "is": "below",
+      "value": 5.0,
+      "in_fly": "the same",
+      "source": "Kazama and Wilson 2009 (claim c01)"
+    }
+  ],
+  "seeds": 6
+}

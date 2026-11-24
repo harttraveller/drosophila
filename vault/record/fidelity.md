@@ -1072,3 +1072,55 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 - Taking away only the cholinergic local neurons' contacts onto projection neurons silences the projection neurons and leaves the local neurons exciting each other at 68 Hz.
 - In the two arms that are stable the projection neurons fire at 0.2 to 0.3 spikes a second, below the fly's 1 to 5.
 
+## 30. The preset lineage
+
+2026-11-24. The preset `lineage` ([[D002 the lineage preset|D002]]; [[deviations#9. The lineage preset|deviations, section 9]]): the published model with six rules for its signs and its weight. MaleCNS, the brain alone unless said, graph `48585d6a`, harness `f80da04e`. It is not the default.
+
+**What the preset changes.** By `uv run validate lineage`: 163 of 203 brain lineages and 53 of 76 nerve cord lineages have one fast transmitter for at least 90% of their predicted neurons (ten or more). Of the 3,177 neurons with no usable prediction a lineage speaks for 569: 331 GABA, 61 glutamate, 150 acetylcholine, 27 of monoamine lineages. The weight is 0.275 mV × 0.609 = 0.167 mV.
+
+**The ratio of the two connectomes' counts, by how it is taken** (`uv run validate counts`; female contacts over male, over matched pairs of cell types).
+
+| Which pairs | How compared | Ratio |
+|---|---|---|
+| Both types have the same number of cells in both animals; at least 20 contacts in the female | the pair's contacts | 0.651 |
+| Any matched types; at least 20 contacts in the female | the contacts onto one receiving cell | 0.575 |
+| Any matched types; at least 20 contacts in both | the contacts onto one receiving cell | 0.609 |
+
+- The second leaves in pairs that are small in the male and not those that are small in the female, which pulls it down; the third is the one the preset uses. By pair of superclasses the third runs from 0.15 (sensory neurons of the brain onto each other) to 0.83 (central brain onto the brain's motor neurons), with central brain onto central brain at 0.59 and sensory onto central brain at 0.37.
+- The table by pair of cell types has scales from 0.004 to 378; five connections of 152 million would exceed what an edge can store.
+
+**The preset, with its weight varied, beside `settled`** (`the-lineage-preset-after-every-sense.json`, `the-lineage-preset-at-rest.json`, `the-lineage-preset-and-sugar-with-bitter.json`; 6 seeds).
+
+| | After every sense in turn: `spikes` | Nose at rest: projection neurons, Hz | Sugar: [[MN9]], Hz | Sugar and bitter: [[MN9]], Hz | Sugar: `spikes` |
+|---|---|---|---|---|---|
+| The published model | 1,212,901 | 131 | 85.8 | | 1,226,522 |
+| `lineage` (0.167 mV) | 2,969 ± 4 | 0.30 ± 0.04 | 11.2 ± 2.6 | 0 | 11,020 |
+| Its signs at the published 0.275 mV | 41,529 ± 8,327 | 0.55 ± 0.05 | 18.9 ± 4.0 | 0 | 51,000 |
+| Its signs at `settled`'s 0.2 mV | 5,304 ± 801 | 0.38 ± 0.04 | 22.2 ± 1.0 | 0 | 18,660 |
+| Its signs, counts by pair of cell types | 3,362 ± 60 | 0.19 ± 0.02 | 44.3 ± 5.7 | 0 | 12,684 |
+| Its signs, counts by pair of superclasses | 2,022 ± 24 | 0.07 ± 0.01 | 6.1 ± 2.3 | 0 | 8,404 |
+| `settled` | 4,496 ± 22 | 0.63 ± 0.32 | 22.8 ± 2.7 | 0 | 18,382 |
+
+- The published model's figures are from sections [[fidelity#23. The footing: the weight carried over, the nose's own firing, and the sign of glutamate by group|23]] and 26, under their protocols.
+- With the preset's signs the network comes back to rest at every weight but the published one, where the nerve cord keeps 1.2 Hz a neuron.
+- In the fly the projection neurons rest at 1 to 5 spikes a second ([[Kazama 2009#^c01]]); every arm is below it.
+- The answer to sugar depends on how the counts are corrected more than on anything else here: 6 to 44 Hz across the arms. On FlyWire the published model gives 67 Hz (section [[fidelity#3. The published results on FlyWire|3]]); the sugar cells driven are not the same set.
+
+**The five standing experiments under the preset** (sugar at the proboscis, sugar on the legs, numb legs on sugar, the escape without the Giant Fiber, seeing by photoreceptors; the files as they are with their base changed, copies not kept).
+
+- **The same verdict on all 22 expectations as `settled`**: 16 met and 6 not met, the same six.
+
+| | `settled` | `lineage` |
+|---|---|---|
+| Sugar at the proboscis: [[MN9]], Hz | 22.1 ± 3.7 | 10.8 ± 2.0 |
+| The proboscis out, share of the time | 0.72 | 0.35 |
+| Walking drive: BDN2, Hz | 23.5 | 35.5 |
+| Walking with sugar at the proboscis: walking forwards | 0.011 | 0.141 |
+| Walking with sugar on the legs: walking forwards (without: 0.53 and 0.66) | 0.19 | 0.55 |
+| Sugar on the legs: [[MN9]], Hz | 0 | 0 |
+| The escape: answered | 1.00 | 1.00 |
+| The drum, measured features: turn gain | 6.08 ± 0.23 | 6.47 ± 0.12 |
+| The drum, photoreceptors only: turn gain | 0.004 | 0.000 |
+
+- Under `lineage` the fly halts less at food: it still slows with sugar at the proboscis and hardly slows with sugar on the legs.
+

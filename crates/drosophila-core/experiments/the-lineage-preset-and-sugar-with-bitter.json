@@ -1,0 +1,308 @@
+{
+  "name": "the lineage preset, sugar and bitter",
+  "about": "The same arms on the published model's two results at the labellum: sugar drives the proboscis motor neuron, and bitter stops it.",
+  "source": "Shiu et al. 2024",
+  "base": [
+    "shiu"
+  ],
+  "variants": [
+    {
+      "name": "the preset: sugar",
+      "about": "The preset as it is: a contact weighs 0.167 mV, the published weight times the overall ratio of the two connectomes' contact counts.",
+      "extends": [
+        "lineage"
+      ],
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset: sugar and bitter",
+      "about": "The preset as it is: a contact weighs 0.167 mV, the published weight times the overall ratio of the two connectomes' contact counts.",
+      "extends": [
+        "lineage"
+      ],
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "the preset, the published weight: sugar",
+      "about": "The preset's signs with the published 0.275 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.275
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset, the published weight: sugar and bitter",
+      "about": "The preset's signs with the published 0.275 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.275
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "the preset, the weight of settled: sugar",
+      "about": "The preset's signs with 0.2 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.2
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset, the weight of settled: sugar and bitter",
+      "about": "The preset's signs with 0.2 mV.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.2
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "the preset, counts pair by pair: sugar",
+      "about": "The preset's signs with each matched pair of cell types brought to FlyWire's count per receiving cell, in place of the one factor (vault/record/fidelity.md, section 26). A test, not a candidate: the table makes MaleCNS's wiring FlyWire's, type by type.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset, counts by kind of connection: sugar",
+      "about": "The preset's signs with one factor for each pair of superclasses (central brain onto central brain, sensory onto central brain, central brain onto motor neurons and so on), from the matched pairs of cell types with at least 20 contacts in both animals, in place of the one factor.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-by-superclass-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "ca35b2c8e4a86afe",
+        "from": "superclass",
+        "to": "superclass",
+        "finer": 10,
+        "otherwise": 0.6093
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset, counts pair by pair: sugar and bitter",
+      "about": "The preset's signs with each matched pair of cell types brought to FlyWire's count per receiving cell, in place of the one factor (vault/record/fidelity.md, section 26). A test, not a candidate: the table makes MaleCNS's wiring FlyWire's, type by type.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "65dcc0946ca46d08",
+        "finer": 10,
+        "otherwise": 0.575
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "the preset, counts by kind of connection: sugar and bitter",
+      "about": "The preset's signs with one factor for each pair of superclasses (central brain onto central brain, sensory onto central brain, central brain onto motor neurons and so on), from the matched pairs of cell types with at least 20 contacts in both animals, in place of the one factor.",
+      "extends": [
+        "lineage"
+      ],
+      "model": {
+        "weight": 0.0275
+      },
+      "edge_table": {
+        "file": "~/.drosophila/tables/contacts-by-superclass-flywire-783-over-malecns-v1.0.tsv",
+        "digest": "ca35b2c8e4a86afe",
+        "from": "superclass",
+        "to": "superclass",
+        "finer": 10,
+        "otherwise": 0.6093
+      },
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    },
+    {
+      "name": "the preset settled: sugar",
+      "about": "The preset `settled`, for comparison.",
+      "extends": [
+        "settled"
+      ],
+      "sensors": {
+        "taste_labellum.sugar": 1.0
+      }
+    },
+    {
+      "name": "the preset settled: sugar and bitter",
+      "about": "The preset `settled`, for comparison.",
+      "extends": [
+        "settled"
+      ],
+      "sensors": {
+        "taste_labellum.sugar": 1.0,
+        "taste_labellum.bitter": 1.0
+      }
+    }
+  ],
+  "protocol": {
+    "brain": {
+      "seconds": 1.5,
+      "window": [
+        0.5,
+        1.5
+      ]
+    }
+  },
+  "read": {
+    "MN9": {
+      "type": [
+        "MN9"
+      ]
+    },
+    "central brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "MN9",
+      "variant": "the preset: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset: sugar and bitter",
+      "is": "lower",
+      "than": "the preset: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, the published weight: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, the published weight: sugar and bitter",
+      "is": "lower",
+      "than": "the preset, the published weight: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, the weight of settled: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, the weight of settled: sugar and bitter",
+      "is": "lower",
+      "than": "the preset, the weight of settled: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, counts pair by pair: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, counts by kind of connection: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, counts pair by pair: sugar and bitter",
+      "is": "lower",
+      "than": "the preset, counts pair by pair: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset, counts by kind of connection: sugar and bitter",
+      "is": "lower",
+      "than": "the preset, counts by kind of connection: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset settled: sugar",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "activating sugar-sensing taste neurons predicts the neurons that respond to it and are required for feeding initiation",
+      "source": "Shiu et al. 2024, abstract"
+    },
+    {
+      "measure": "MN9",
+      "variant": "the preset settled: sugar and bitter",
+      "is": "lower",
+      "than": "the preset settled: sugar",
+      "in_fly": "bitter-neuron activity added to sugar-neuron activity inhibits MN9 in the published model, as bitter does to proboscis extension in the fly",
+      "source": "Shiu et al. 2024 (claim c66)"
+    }
+  ],
+  "seeds": 6
+}
