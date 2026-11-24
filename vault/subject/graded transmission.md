@@ -337,6 +337,34 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 
 - [[Molina-Obando 2019#^c04|c04]] *interpretation*. The glutamate input to Mi1 and Tm3 carries both ON and OFF information, which the authors take to fit a graded signal from L1.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c01|c01]] *observation*. In recordings from intact Oregon-R flies at 25 °C, a photoreceptor depolarises to light pulses.
+- [[Nikolaev 2009#^c04|c04]] *observation*. An LMC's voltage response to the dim pulse is larger than its response to the bright pulse, the reverse of the photoreceptor's output.
+- [[Nikolaev 2009#^c07|c07]] *observation*. The histamine-receptor mutant ort6 has photoreceptor voltage responses that are larger and faster than those of wild type.
+- [[Nikolaev 2009#^c08|c08]] *observation*. The ort6 mutant has LMC voltage responses that are always smaller than wild type for similar stimulation.
+- [[Nikolaev 2009#^c10|c10]] *observation*. At the ort6 synapse the most probable gain between photoreceptor and LMC voltage changes little with light intensity.
+- [[Nikolaev 2009#^c11|c11]] *observation*. At the ort6 synapse the gain does not change over the 20 seconds of repeated stimulation.
+- [[Nikolaev 2009#^c16|c16]] *observation*. The ort6 photoreceptor output follows higher stimulus frequencies than wild type, up to 60 to 70 Hz.
+- [[Nikolaev 2009#^c17|c17]] *observation*. The ort6 LMC output represents low frequencies particularly weakly.
+- [[Nikolaev 2009#^c18|c18]] *observation*. The ort6 synaptic gain (LMC spectrum over photoreceptor spectrum) is low compared with wild type, and is highest with bright stimulation.
+- [[Nikolaev 2009#^c19|c19]] *interpretation*. A slow desensitisation of the postsynaptic histamine receptor is proposed to explain the ort6 result: reduced histamine sensitivity leaves the receptor less able to remove desensitisation.
+- [[Nikolaev 2009#^c20|c20]] *interpretation*. Two mechanisms are put forward for the rise of the LMC's input conductance over repeated stimulation: more open histamine receptors on the LMC, or more histamine released from the photoreceptor.
+- [[Nikolaev 2009#^c21|c21]] *interpretation*. The results for ort6 and L2-shi are taken to mean that photoreceptor histamine release rises and falls with the voltage at the terminal, and that the adaptation of the LMC is coupled to the rate of release.
+- [[Nikolaev 2009#^c22|c22]] *observation*. In L2-shi flies at 19 °C (the permissive temperature) adaptation is the same as in wild type: the spread of photoreceptor voltage narrows, the spread of LMC voltage widens, and the most probable gain increases with time.
+- [[Nikolaev 2009#^c23|c23]] *observation*. At 30 °C (the restrictive temperature, L2 feedback reduced) the most probable gain stays practically unchanged over the stimulation, and the spread of photoreceptor and LMC voltages stays the same or narrows slightly.
+- [[Nikolaev 2009#^c24|c24]] *measurement*. With L2 feedback reduced (30 °C), the mean voltage of L2-shi photoreceptors, measured in the soma over 1 to 20 s, is 3.0 mV more hyperpolarised than wild type (mean ± SD 0.8 mV, 6 cells).
+- [[Nikolaev 2009#^c25|c25]] *measurement*. With L2 feedback reduced (30 °C), L2-shi LMCs are 11.0 mV more depolarised than wild-type LMCs over 1 to 20 s (mean ± SD 0.5 mV, 5 cells).
+- [[Nikolaev 2009#^c26|c26]] *interpretation*. The photoreceptor's drop in mean voltage when L2 feedback is reduced is read as showing that L2 feedback onto photoreceptors is excitatory; the LMC's rise is read as less histamine reaching it, since histamine hyperpolarises LMCs.
+- [[Nikolaev 2009#^c27|c27]] *interpretation*. With L2 feedback reduced, the mean voltage at the photoreceptor terminal is expected to fall, histamine release to slow, and the high-frequency content of the LMC output to fall, as in dark adaptation.
+- [[Nikolaev 2009#^c33|c33]] *definition*. Gain between photoreceptor and LMC is taken as the ratio of the LMC's mean frequency spectrum to the photoreceptor's, for each stimulus presentation or each light level; in the time domain it is read from the slope of the joint probability density of the two voltages.
+- [[Nikolaev 2009#^c41|c41]] *interpretation*. Reducing L2 feedback is read as acting on the outputs of both the L1 pathway and the L2 pathway.
+- [[Nikolaev 2009#^c42|c42]] *measurement*. The L2 feedback onto photoreceptors boosts the photoreceptor and LMC outputs of wild-type flies by about 15% and about 40% over the first 20 s of naturalistic stimulation.
+- [[Nikolaev 2009#^c45|c45]] *interpretation*. A dynamic balance between the light-driven histamine-gated chloride conductance and feedback-mediated synaptic conductances may set the coding strategy of the lamina to the ambient light.
+- [[Nikolaev 2009#^c46|c46]] *interpretation*. Weakening the feedforward synapse (ort6) mimics extreme light adaptation, and weakening the L2 feedback (L2-shi at 30 °C) mimics dark adaptation, in the speed of the LMC output.
+
 ### [[Ozdil 2026]]
 
 Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.

@@ -2659,13 +2659,13 @@ Zheng L, Nikolaev A, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M. Network 
 - A · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B10|B10]], [[limitations#^B2|B2]]
 
-#### [ ] Nikolaev 2009
+#### [x] Nikolaev 2009
 
 Nikolaev A, Zheng L, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M. Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: II mechanisms. *PLoS ONE* 4(1):e4306, 2009.
 
 - **Why:** The companion: what the adaptation needs, from mutants of the histamine receptor and of the feedback from L2 to the photoreceptors. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
 - **Link:** [doi:10.1371/journal.pone.0004306](https://doi.org/10.1371/journal.pone.0004306) · open (PMC2628722)
-- **Folder:** `nikolaev-2009`
+- **Folder:** `nikolaev-2009` · [[Nikolaev 2009]]
 - A · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B10|B10]]
 

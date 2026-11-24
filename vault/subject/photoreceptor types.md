@@ -272,6 +272,12 @@ Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic l
 - [[Nern 2025#^c48|c48]] *definition*. Photoreceptors R1 to R6, R7 and R8 were put with the optic-lobe intrinsic types because that fits where their synapses lie, though they could be counted as connecting two neuropils.
 - [[Nern 2025#^c52|c52]] *interpretation*. Cells downstream of T4 and T5 almost certainly receive directionally selective input; those downstream of L3 probably use absolute luminance information; those downstream of R7 are candidates for ultraviolet responses.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c06|c06]] *anatomy*. Only L1 to L3 and the amacrine cell receive direct input from R1 to R6 in a lamina cartridge.
+
 ### [[Sharkey 2020]]
 
 Drosophila melanogaster, sex not stated, 4 to 12 days after eclosion, flies reared at 22 °C; whole-eye electroretinogram (ERG) near the equator of the eye, wide-field light, flies with only chosen photoreceptor types able to respond (norpA rescue), dark adapted 30 min then 15 min; n = 6 flies per genotype (4 in one).

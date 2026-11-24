@@ -303,6 +303,38 @@ Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room tempe
 - [[Matulis 2020#^c56|c56]] *model*. With inputs rectified to ON only or OFF only, the ON HRC performed poorly against the OFF HRC without adaptation, and adding contrast adaptation helped the ON channel substantially more.
 - [[Matulis 2020#^c57|c57]] *interpretation*. The contrast-adaptation improvement of the motion detector does not depend on limits of signal range, since the HRC has none, but on less variable encoding of motion across scenes.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c04|c04]] *observation*. An LMC's voltage response to the dim pulse is larger than its response to the bright pulse, the reverse of the photoreceptor's output.
+- [[Nikolaev 2009#^c09|c09]] *observation*. In ort6 flies the amplitude range of LMC responses grows with light intensity, reaching at bright stimulation about the range of wild-type LMCs at dim stimulation.
+- [[Nikolaev 2009#^c10|c10]] *observation*. At the ort6 synapse the most probable gain between photoreceptor and LMC voltage changes little with light intensity.
+- [[Nikolaev 2009#^c11|c11]] *observation*. At the ort6 synapse the gain does not change over the 20 seconds of repeated stimulation.
+- [[Nikolaev 2009#^c12|c12]] *observation*. Wild-type LMCs differ in their adaptation under dim and bright light; ort6 LMCs show no such difference.
+- [[Nikolaev 2009#^c13|c13]] *observation*. The time course of the ort6 LMC response is the same at dim and bright light, as in extreme light adaptation.
+- [[Nikolaev 2009#^c14|c14]] *observation*. In ort6 flies the voltage range of photoreceptors compresses gradually during bright stimulation, while the range of LMCs is unchanged after the first second.
+- [[Nikolaev 2009#^c15|c15]] *observation*. In ort6 flies the sensitivity of photoreceptors and LMCs stays the same or falls gradually over repeated stimulation, where wild-type LMC sensitivity rises.
+- [[Nikolaev 2009#^c18|c18]] *observation*. The ort6 synaptic gain (LMC spectrum over photoreceptor spectrum) is low compared with wild type, and is highest with bright stimulation.
+- [[Nikolaev 2009#^c20|c20]] *interpretation*. Two mechanisms are put forward for the rise of the LMC's input conductance over repeated stimulation: more open histamine receptors on the LMC, or more histamine released from the photoreceptor.
+- [[Nikolaev 2009#^c21|c21]] *interpretation*. The results for ort6 and L2-shi are taken to mean that photoreceptor histamine release rises and falls with the voltage at the terminal, and that the adaptation of the LMC is coupled to the rate of release.
+- [[Nikolaev 2009#^c22|c22]] *observation*. In L2-shi flies at 19 °C (the permissive temperature) adaptation is the same as in wild type: the spread of photoreceptor voltage narrows, the spread of LMC voltage widens, and the most probable gain increases with time.
+- [[Nikolaev 2009#^c23|c23]] *observation*. At 30 °C (the restrictive temperature, L2 feedback reduced) the most probable gain stays practically unchanged over the stimulation, and the spread of photoreceptor and LMC voltages stays the same or narrows slightly.
+- [[Nikolaev 2009#^c27|c27]] *interpretation*. With L2 feedback reduced, the mean voltage at the photoreceptor terminal is expected to fall, histamine release to slow, and the high-frequency content of the LMC output to fall, as in dark adaptation.
+- [[Nikolaev 2009#^c28|c28]] *measurement*. In wild-type Canton-S flies, LMC output grew over the 20 s of repeated stimulation in 33 of 36 recordings (92%) at 19 °C and in 27 of 34 (79%) at 30 °C.
+- [[Nikolaev 2009#^c29|c29]] *measurement*. In L2-shi flies LMC output grew in 21 of 27 recordings (78%) at 19 °C but in only 6 of 29 (21%, a small increase) at 30 °C; the control lines (UAS-shi, L2-Gal4) behaved as wild type.
+- [[Nikolaev 2009#^c30|c30]] *measurement*. Of 218 recorded wild-type LMC outputs to repeated stimulation at 19 to 25 °C, 180 (about 83%) increased in sensitivity over the repetition.
+- [[Nikolaev 2009#^c31|c31]] *measurement*. In a typical UAS-shi fly at 19 °C the LMC output grew by 75% over 20 s of bright repeated stimulation; at 30 °C it grew by 30% in 3 s and then settled to 10%.
+- [[Nikolaev 2009#^c32|c32]] *measurement*. At 30 °C 23 of 29 L2-shi LMC recordings were adaptation-deficient, their output flat or falling like that of the photoreceptors; six showed a small increase.
+- [[Nikolaev 2009#^c34|c34]] *definition*. Sensitivity of a cell is measured as the standard deviation of its voltage over repeats of one stimulus, taken over the last 8,000 samples of each of the first 20 responses; a wider distribution is read as greater sensitivity.
+- [[Nikolaev 2009#^c35|c35]] *measurement*. Without L2 feedback (30 °C) the signal-to-noise ratio of L2-shi LMCs fell to about a third of that of wild type and the other controls, mostly at middle and high frequencies.
+- [[Nikolaev 2009#^c36|c36]] *observation*. With L2 feedback reduced, the photoreceptor's signal-to-noise ratio was slightly better than wild type, not worse.
+- [[Nikolaev 2009#^c39|c39]] *observation*. At 30 °C the responses of photoreceptors and LMCs are smaller and faster than at 19 °C.
+- [[Nikolaev 2009#^c42|c42]] *measurement*. The L2 feedback onto photoreceptors boosts the photoreceptor and LMC outputs of wild-type flies by about 15% and about 40% over the first 20 s of naturalistic stimulation.
+- [[Nikolaev 2009#^c43|c43]] *observation*. L2 feedback boosts mostly the high-frequency signals of the LMC output, 50 to 100 Hz, and its effect grows over time.
+- [[Nikolaev 2009#^c45|c45]] *interpretation*. A dynamic balance between the light-driven histamine-gated chloride conductance and feedback-mediated synaptic conductances may set the coding strategy of the lamina to the ambient light.
+- [[Nikolaev 2009#^c46|c46]] *interpretation*. Weakening the feedforward synapse (ort6) mimics extreme light adaptation, and weakening the L2 feedback (L2-shi at 30 °C) mimics dark adaptation, in the speed of the LMC output.
+
 ### [[Pang 2024]]
 
 Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.

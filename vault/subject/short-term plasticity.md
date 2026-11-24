@@ -106,6 +106,12 @@ Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room tempe
 - [[Matulis 2020#^c36|c36]] *interpretation*. Synaptic depletion of glutamatergic input is not the origin of Mi1 contrast adaptation; it arises downstream of L1 calcium signals.
     - supports [[Matulis 2020#^c35]]
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c19|c19]] *interpretation*. A slow desensitisation of the postsynaptic histamine receptor is proposed to explain the ort6 result: reduced histamine sensitivity leaves the receptor less able to remove desensitisation.
+
 ### [[Rozenfeld 2019]]
 
 Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imaging (GCaMP6f) of the antennal lobe, and in vivo whole-cell current clamp of GH298-GAL4 local neurons in 2 to 4 day old flies; drugs applied locally to the exposed brain; some behaviour at 25 °C. Not a spiking record except the patch recordings.

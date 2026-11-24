@@ -295,6 +295,23 @@ Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room tempe
 - [[Matulis 2020#^c02|c02]] *interpretation*. Photoreceptors do not adapt to contrast.
     - supports [[Matulis 2020#^c01]]
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c01|c01]] *observation*. In recordings from intact Oregon-R flies at 25 °C, a photoreceptor depolarises to light pulses.
+- [[Nikolaev 2009#^c03|c03]] *observation*. A photoreceptor and an LMC responded reliably to both a dim pulse and a saturating bright pulse 1,000 times more intense.
+- [[Nikolaev 2009#^c05|c05]] *observation*. LMC responses to a light pulse reach their peak well before the photoreceptor responses do.
+- [[Nikolaev 2009#^c07|c07]] *observation*. The histamine-receptor mutant ort6 has photoreceptor voltage responses that are larger and faster than those of wild type.
+- [[Nikolaev 2009#^c14|c14]] *observation*. In ort6 flies the voltage range of photoreceptors compresses gradually during bright stimulation, while the range of LMCs is unchanged after the first second.
+- [[Nikolaev 2009#^c16|c16]] *observation*. The ort6 photoreceptor output follows higher stimulus frequencies than wild type, up to 60 to 70 Hz.
+- [[Nikolaev 2009#^c22|c22]] *observation*. In L2-shi flies at 19 °C (the permissive temperature) adaptation is the same as in wild type: the spread of photoreceptor voltage narrows, the spread of LMC voltage widens, and the most probable gain increases with time.
+- [[Nikolaev 2009#^c24|c24]] *measurement*. With L2 feedback reduced (30 °C), the mean voltage of L2-shi photoreceptors, measured in the soma over 1 to 20 s, is 3.0 mV more hyperpolarised than wild type (mean ± SD 0.8 mV, 6 cells).
+- [[Nikolaev 2009#^c36|c36]] *observation*. With L2 feedback reduced, the photoreceptor's signal-to-noise ratio was slightly better than wild type, not worse.
+- [[Nikolaev 2009#^c37|c37]] *measurement*. Photoreceptor recordings were kept only if the resting potential in darkness was below -60 mV and the maximum response to bright naturalistic light above 35 mV; LMC recordings if the resting potential was below -30 mV and the maximum response above 15 mV at 19 to 25 °C (above 10 mV for ort6).
+- [[Nikolaev 2009#^c39|c39]] *observation*. At 30 °C the responses of photoreceptors and LMCs are smaller and faster than at 19 °C.
+- [[Nikolaev 2009#^c42|c42]] *measurement*. The L2 feedback onto photoreceptors boosts the photoreceptor and LMC outputs of wild-type flies by about 15% and about 40% over the first 20 s of naturalistic stimulation.
+
 ### [[Pang 2024]]
 
 Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.

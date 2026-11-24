@@ -25,6 +25,11 @@ Everything the eye does after the photoreceptor depends on each cell being insid
     - The relation between the photoreceptor's voltage and the lamina cell's is not a single curve ([[Zheng 2009#^c13]]); its gain is steepest in dim light and lowest in bright ([[Zheng 2009#^c14]]) and goes on changing over the seconds after a light level is set ([[Zheng 2009#^c15]]).
     - The lamina cell's output grows over repeated presentations with a time constant of 1.4 s in bright light, 3.7 s in middle and 5.4 s in dim ([[Zheng 2009#^c18]]), while its whole range grows only from about 30 to about 40 mV over the light levels tested ([[Zheng 2009#^c09]]).
     - No release, threshold or reversal potential is measured there either.
+- **Read in full, what that re-setting needs in *Drosophila*** ([[Nikolaev 2009]], the companion):
+    - With a histamine receptor of low sensitivity the gain hardly changes with the light level and not at all over 20 s ([[Nikolaev 2009#^c10]], [[Nikolaev 2009#^c11]]).
+    - With the feedback from L2 reduced the gain stays practically unchanged over the stimulation ([[Nikolaev 2009#^c23]]); the photoreceptor's mean voltage is then 3.0 mV lower and the lamina cell's 11.0 mV higher than wild type ([[Nikolaev 2009#^c24]], [[Nikolaev 2009#^c25]]).
+    - So the re-setting is the work of the loop, the receptor and the feedback together, not of the synapse alone. The model has the feedback connections and the receptor's sign; it has nothing that changes either with time.
+    - A lamina cell answers a dim pulse with a larger response than a pulse a thousand times brighter ([[Nikolaev 2009#^c04]]).
 - **So hypothesis H2 has measurements behind it, in the fly itself**: the first synapse re-sets its gain and its working point with the light level, within seconds. A fixed curve, as built, is the one thing both articles rule out. They do not give the rule to replace it with.
 - **For L2** ([[Freifeld 2013]], calcium, not voltage): its depolarising answer to a decrement is nearly gone without GABA from other cells ([[Freifeld 2013#^c31]]). A fall passed on by withdrawal of histamine alone, as the model has it, is not the whole of it.
 - **The lamina cells' mean voltage hardly moves between dark and light**: under 5 mV ([[Zheng 2006#^c32]]), and their responses are transient ([[Zheng 2006#^c05]]). In the model they fall by 20 mV and stay there for as long as the light is on.
@@ -42,12 +47,12 @@ Everything the eye does after the photoreceptor depends on each cell being insid
 ## Tried
 
 - 2026-11-24: the first run, with the constants as designed and `release_rate` halved and doubled ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]). Nothing was changed after seeing it.
-- 2026-11-24: PubMed searched for recordings of the first synapse; thirteen sources added to the index, three abstracts read. Four that are open access were fetched and three of them read into the vault the same day: [[Juusola 1995a]] (74 claims), [[Zheng 2009]] (50), [[Freifeld 2013]] (36). Nikolaev 2009 is fetched and not read.
+- 2026-11-24: PubMed searched for recordings of the first synapse; thirteen sources added to the index, three abstracts read. Four that are open access were fetched and read into the vault the same day: [[Juusola 1995a]] (74 claims), [[Zheng 2009]] (50), [[Nikolaev 2009]] (47), [[Freifeld 2013]] (36).
 
 ## Next step
 
 1. Build the stand-in for the outer photoreceptors the dataset lacks ([[graded neurons]], section 11), so that every column is lit and a single column can be read. Half of what the first run measures is cells light cannot reach.
-2. Read what is left of the thirteen sources added to [the index of sources](../../vault/source/index.md) on 2026-11-24: Nikolaev 2009, which is on this machine, for what the adaptation needs; and, once the user has fetched them, Laughlin 1987 and Uusitalo 1995a for the curve of release against voltage and where release stops, and the others listed there. Nothing is to be set from an abstract.
+2. Read what is left of the thirteen sources added to [the index of sources](../../vault/source/index.md) on 2026-11-24, once the user has fetched them: Laughlin 1987 and Uusitalo 1995a for the curve of release against voltage and where release stops, and the others listed there. Nothing is to be set from an abstract.
 3. Write H2 as an arm before any code for it: what a release that forgets a steady level would have to do to the first table of section 32.
 
 ## When answered, update

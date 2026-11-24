@@ -208,6 +208,18 @@ Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic l
 
 - [[Nern 2025#^c44|c44]] *model*. A network trained on the transmitters of 59 cell types predicted R8 as histamine; the same network predicted acetylcholine for Mi15, with limited predictions for other transmitters.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c08|c08]] *observation*. The ort6 mutant has LMC voltage responses that are always smaller than wild type for similar stimulation.
+- [[Nikolaev 2009#^c19|c19]] *interpretation*. A slow desensitisation of the postsynaptic histamine receptor is proposed to explain the ort6 result: reduced histamine sensitivity leaves the receptor less able to remove desensitisation.
+- [[Nikolaev 2009#^c20|c20]] *interpretation*. Two mechanisms are put forward for the rise of the LMC's input conductance over repeated stimulation: more open histamine receptors on the LMC, or more histamine released from the photoreceptor.
+- [[Nikolaev 2009#^c21|c21]] *interpretation*. The results for ort6 and L2-shi are taken to mean that photoreceptor histamine release rises and falls with the voltage at the terminal, and that the adaptation of the LMC is coupled to the rate of release.
+- [[Nikolaev 2009#^c26|c26]] *interpretation*. The photoreceptor's drop in mean voltage when L2 feedback is reduced is read as showing that L2 feedback onto photoreceptors is excitatory; the LMC's rise is read as less histamine reaching it, since histamine hyperpolarises LMCs.
+- [[Nikolaev 2009#^c27|c27]] *interpretation*. With L2 feedback reduced, the mean voltage at the photoreceptor terminal is expected to fall, histamine release to slow, and the high-frequency content of the LMC output to fall, as in dark adaptation.
+- [[Nikolaev 2009#^c44|c44]] *interpretation*. Amacrine cells share the LMC's histamine receptors and are expected to hyperpolarise to light increments and to take part in sensitivity control of the photoreceptor-to-LMC synapse.
+
 ### [[Oh 2013]]
 
 Adult D. melanogaster, mostly 4 to 6 day old females (males in a supplementary figure), 25 °C, 12 h light and 12 h dark or constant darkness; one fly to a glass tube with 4% sucrose and 2% agar; sleep from beam crossings in Drosophila Activity Monitors, with sleep defined as over 5 min of inactivity. Mutants, RNAi, Gal4 drivers and fed histamine. No electrophysiology.

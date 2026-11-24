@@ -289,6 +289,14 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 
 - [[Minnick 2026#^c02|c02]] *model*. The resting potential of every neuron is −52 mV.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c24|c24]] *measurement*. With L2 feedback reduced (30 °C), the mean voltage of L2-shi photoreceptors, measured in the soma over 1 to 20 s, is 3.0 mV more hyperpolarised than wild type (mean ± SD 0.8 mV, 6 cells).
+- [[Nikolaev 2009#^c25|c25]] *measurement*. With L2 feedback reduced (30 °C), L2-shi LMCs are 11.0 mV more depolarised than wild-type LMCs over 1 to 20 s (mean ± SD 0.5 mV, 5 cells).
+- [[Nikolaev 2009#^c37|c37]] *measurement*. Photoreceptor recordings were kept only if the resting potential in darkness was below -60 mV and the maximum response to bright naturalistic light above 35 mV; LMC recordings if the resting potential was below -30 mV and the maximum response above 15 mV at 19 to 25 °C (above 10 mV for ort6).
+
 ### [[Ozdil 2026]]
 
 Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.

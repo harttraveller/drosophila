@@ -1,0 +1,343 @@
+---
+kind: source
+key: nikolaev-2009
+title: "Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: II mechanisms"
+authors: Nikolaev A, Zheng L, Wardill TJ, O'Kane CJ, de Polavieja GG, Juusola M
+year: 2009
+journal: PLoS ONE
+doi: 10.1371/journal.pone.0004306
+stage: partial
+text: paper/PMC2628722.md
+conditions: Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+read: 2026-11-24, for the eye's first synapse: what a graded cell releases at rest and how its working point is set; the whole text (Introduction, Results, Discussion, Materials and Methods, the figure legends and the supporting-information legend), from the publisher's XML. No figure looked at; the supplementary figure was not read.
+---
+Photoreceptors and lamina cells of the fruit fly were recorded in the living animal while a naturalistic light series was repeated for 20 seconds. The feedforward synapse (photoreceptor to LMC) was weakened with the histamine-receptor mutant ort6, and the feedback from L2 to the photoreceptors was weakened by a temperature-sensitive block of vesicle recycling in L2 (L2-shi). What each change did to the size, speed and gain of the responses is the result. The paper is the second of a pair; the first is the dynamics.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*. Wild types Oregon-R and Canton-S; mutant *ort*6 (Oregon-R background); *L2-shi*TS1 (*UAS-shibire*TS1 driven by *L2-Gal4*, Canton-S background) with the two parent lines as controls. Females, 4 days after eclosion. Reared on standard medium at 18 °C in a 12:12 light:dark cycle.
+- Preparation: in vivo, the fly immobilised in a brass holder on a Peltier device; the ambient air at 19.0 ± 0.5 °C and the head at 19, 25 or 30 ± 0.5 °C; over 5 minutes of acclimatisation before recording. L2-shi and its controls were recorded at 19 °C and at 30 °C, mostly in different flies.
+- Recording: intracellular, from photoreceptor somata (by the text) and from LMCs; only stable recordings were kept. Which LMC (L1, L2, L3) was recorded was not identified; the authors argue most were L1 or L2 ([[Nikolaev 2009#^c40]]).
+- Stimulus: naturalistic intensity series (van Hateren's collection) driving a LED, delivered by a randomised fibre-optic bundle, subtending 5 degrees as seen by the fly; intensity range 4 log units, from about 600 to about 6×10^6 photons/s. Figures show dim (1,850), medium (60,000) and bright (1.85×10^6) photons/s. Cells were dark-adapted for 30 s, then given dim light before brighter; 30 s of dark between levels. Sampled at 10 kHz.
+- Numbers of cells: photoreceptors n = 6 or 7 in the figures with means; LMCs n = 4 to 14 by figure; whole genotypes counted by recordings (for example 180 of 218 WT LMC recordings).
+- The measure used throughout for a cell's responsiveness is the standard deviation of its voltage over a repeated stimulus ([[Nikolaev 2009#^c34]]). No absolute resting potentials are reported, only selection thresholds ([[Nikolaev 2009#^c37]]).
+- Limit of the method: the paper's own account of the circuit leaves out cells that receive indirect input (C2, C3, L4, L5, T1, Tan) and glia.
+
+## Claims
+
+- In recordings from intact Oregon-R flies at 25 °C, a photoreceptor depolarises to light pulses. ^c01
+    - kind:: observation
+    - where:: Figure 1 legend, panel B
+    - quote:: "A R1–R6 photoreceptor depolarizes"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- In recordings from intact Oregon-R flies at 25 °C, a large monopolar cell (LMC) hyperpolarises to light pulses. ^c02
+    - kind:: observation
+    - where:: Figure 1 legend, panel B; Introduction
+    - quote:: "a LMC hyperpolarizes"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: The legend gives the reason as opening of histamine-gated chloride channels (hclA), citing another study.
+- A photoreceptor and an LMC responded reliably to both a dim pulse and a saturating bright pulse 1,000 times more intense. ^c03
+    - kind:: observation
+    - where:: Figure 1 legend, panel B
+    - quote:: "Here the saturating bright pulse is 1,000 times more intense than the dim pulse, yet these cells can reliably respond to both of them."
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+- An LMC's voltage response to the dim pulse is larger than its response to the bright pulse, the reverse of the photoreceptor's output. ^c04
+    - kind:: observation
+    - where:: Figure 1 legend, panel B
+    - quote:: "The LMC's voltage response to the dim pulse is larger than its response to the bright pulse, in contrast to the photoreceptor output."
+    - about:: [[visual interneuron responses]], [[graded transmission]], [[sensory adaptation]]
+    - note:: A single pair of example recordings; no numbers.
+- LMC responses to a light pulse reach their peak well before the photoreceptor responses do. ^c05
+    - kind:: observation
+    - where:: Figure 1 legend, panel B
+    - quote:: "Note that the responses of LMCs reach their peak well before those of photoreceptors."
+    - about:: [[visual interneuron responses]], [[photoreceptor response]]
+    - note:: No latency is given.
+- Only L1 to L3 and the amacrine cell receive direct input from R1 to R6 in a lamina cartridge. ^c06
+    - kind:: anatomy
+    - where:: Figure 1 legend, panel A
+    - quote:: "Only L1–3 and AC receive direct inputs from R1–R6 (green arrows)."
+    - about:: [[photoreceptor types]], [[visual interneuron responses]]
+    - note:: Drawn from an electron micrograph of one cartridge of the Drosophila lamina. The legend's next sentences give further connections with a citation (Meinertzhagen and O'Neil 1991); see Leads.
+- The histamine-receptor mutant ort6 has photoreceptor voltage responses that are larger and faster than those of wild type. ^c07
+    - kind:: observation
+    - where:: Results, "Testing the feedforward pathway: ort6 mutant lacks adaptation"
+    - quote:: "The voltage responses of *ort**<sup>6</sup>* photoreceptors were larger and faster than those of wild type (WT) photoreceptors"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: The text says the wild-type comparison is not shown here and points to two other papers. Figure 2A: n = 7 photoreceptors, 25 °C.
+- The ort6 mutant has LMC voltage responses that are always smaller than wild type for similar stimulation. ^c08
+    - kind:: observation
+    - where:: Results, "Testing the feedforward pathway: ort6 mutant lacks adaptation"
+    - quote:: "the responses of *ort**<sup>6</sup>* LMCs were always smaller than in WT flies receiving similar stimulation"
+    - about:: [[visual interneuron responses]], [[graded transmission]], [[histamine]]
+    - note:: Comparison not shown in this paper. The criterion for keeping an ort6 LMC is a maximum response above 10 mV, against above 15 mV for the others ([[Nikolaev 2009#^c37]]).
+- In ort6 flies the amplitude range of LMC responses grows with light intensity, reaching at bright stimulation about the range of wild-type LMCs at dim stimulation. ^c09
+    - kind:: observation
+    - where:: Results, "Testing the feedforward pathway: ort6 mutant lacks adaptation"
+    - quote:: "the amplitude range of *ort**<sup>6</sup>* LMCs increased as a function of light intensity, reaching at bright stimulation a similar range to that of WT LMCs at dim stimulation"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- At the ort6 synapse the most probable gain between photoreceptor and LMC voltage changes little with light intensity. ^c10
+    - kind:: observation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"; Figure 2B
+    - quote:: "*Ort**<sup>6</sup>* synapses showed very limited gain adjustments with light intensity"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Gain here is read from the slope of the joint probability density of photoreceptor and LMC voltage, not given as a number ([[Nikolaev 2009#^c33]]).
+- At the ort6 synapse the gain does not change over the 20 seconds of repeated stimulation. ^c11
+    - kind:: observation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"; Figure 2C
+    - quote:: "There were also no obvious changes in gain over time (Fig. 2C)."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+- Wild-type LMCs differ in their adaptation under dim and bright light; ort6 LMCs show no such difference. ^c12
+    - kind:: observation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"; Figure 2D
+    - quote:: "While WT LMCs had different adaptational properties under dim and bright light, *ort**<sup>6</sup>* LMCs showed no difference."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- The time course of the ort6 LMC response is the same at dim and bright light, as in extreme light adaptation. ^c13
+    - kind:: observation
+    - where:: Figure 2 legend, panel D
+    - quote:: "Ort<sup>6</sup> receptors mimic extreme “light adaptation”, making the speed (time course) of the LMC output invariable at different intensities."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: The legend's own wording ("mimic") is a reading as well as an observation; no time constant is given.
+- In ort6 flies the voltage range of photoreceptors compresses gradually during bright stimulation, while the range of LMCs is unchanged after the first second. ^c14
+    - kind:: observation
+    - where:: Figure 2 legend, panel E
+    - quote:: "The PDFs of ort<sup>6</sup> photoreceptors show a gradual compression in voltage range, whilst the PDFs of ort<sup>6</sup> LMCs remain unchanged after the first second of stimulation."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- In ort6 flies the sensitivity of photoreceptors and LMCs stays the same or falls gradually over repeated stimulation, where wild-type LMC sensitivity rises. ^c15
+    - kind:: observation
+    - where:: Figure 2 legend, panel F; Results
+    - quote:: "Thus, sensitivity of these cells either remains the same or reduces gradually during repetitive stimulation, unlike in WT LMCs, in which the sensitivity increases over stimulation"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Sensitivity is the standard deviation of the voltage over a response ([[Nikolaev 2009#^c34]]).
+- The ort6 photoreceptor output follows higher stimulus frequencies than wild type, up to 60 to 70 Hz. ^c16
+    - kind:: observation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"; Figure 3A
+    - quote:: "caused the photoreceptor output to follow higher stimulus frequencies than in WT flies"
+    - quote:: "even up to 60–70 Hz"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: The text attributes this to the enhanced feedback of the mutant.
+- The ort6 LMC output represents low frequencies particularly weakly. ^c17
+    - kind:: observation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"; Figure 3A
+    - quote:: "*ort**<sup>6</sup>* LMC output showed a particularly weak representation of low frequencies"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- The ort6 synaptic gain (LMC spectrum over photoreceptor spectrum) is low compared with wild type, and is highest with bright stimulation. ^c18
+    - kind:: observation
+    - where:: Results; Figure 3 legend, panel B
+    - quote:: "The synaptic gain (Figs. 3B) was low compared to WT (dotted lines)."
+    - quote:: "Synaptic gain is the highest with bright stimulation."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: The paper's own explanation: reduced histamine sensitivity of the receptors in ort6 LMCs. No gain value is printed in the text.
+- A slow desensitisation of the postsynaptic histamine receptor is proposed to explain the ort6 result: reduced histamine sensitivity leaves the receptor less able to remove desensitisation. ^c19
+    - kind:: interpretation
+    - where:: Results, "Ort6 receptors cannot boost LMC output to repeated naturalistic stimulation"
+    - quote:: "The simplest explanation is that with their reduced histamine sensitivity, *ort**<sup>6</sup>* receptors also have a reduced ability to remove desensitization (deactivation)."
+    - about:: [[graded transmission]], [[histamine]], [[short-term plasticity]]
+- Two mechanisms are put forward for the rise of the LMC's input conductance over repeated stimulation: more open histamine receptors on the LMC, or more histamine released from the photoreceptor. ^c20
+    - kind:: interpretation
+    - where:: Results, opening paragraph
+    - quote:: "(i) an increase in the open-probability of postsynaptic histamine receptors, or (ii) an increase in presynaptic histamine release probability"
+    - about:: [[sensory adaptation]], [[graded transmission]], [[histamine]]
+    - note:: The paper does not decide between them; it says both may be set by a balance between light- and feedback-mediated conductances.
+- The results for ort6 and L2-shi are taken to mean that photoreceptor histamine release rises and falls with the voltage at the terminal, and that the adaptation of the LMC is coupled to the rate of release. ^c21
+    - kind:: interpretation
+    - where:: Discussion, "Network adaptation involves both feedforward and feedback pathways"
+    - quote:: "the findings imply that adaptation is also coupled to the rate of histamine release"
+    - about:: [[sensory adaptation]], [[graded transmission]], [[histamine]]
+- In L2-shi flies at 19 °C (the permissive temperature) adaptation is the same as in wild type: the spread of photoreceptor voltage narrows, the spread of LMC voltage widens, and the most probable gain increases with time. ^c22
+    - kind:: observation
+    - where:: Results, "Testing the L2-R feedback pathway"; Figure 4
+    - quote:: "Adaptation was the same as for WT flies; the spread of responses narrowed in photoreceptors (Fig. 4B; x-axis) and widened in LMCs (y-axis) with the most probable synaptic gain (white lines) increasing with time."
+    - about:: [[sensory adaptation]], [[graded transmission]], [[photoreceptor response]]
+    - note:: Figure 4: n = 6 photoreceptors and 6 LMCs, middle-intensity stimulus; the joint density in panel B is for bright stimulation.
+- At 30 °C (the restrictive temperature, L2 feedback reduced) the most probable gain stays practically unchanged over the stimulation, and the spread of photoreceptor and LMC voltages stays the same or narrows slightly. ^c23
+    - kind:: observation
+    - where:: Results, "Testing the L2-R feedback pathway"; Figure 6B
+    - quote:: "the spread of both the photoreceptor (x-axis) and LMC (y-axis) outputs stayed the same or narrowed slightly, while the most probable synaptic gain (white lines) remained practically unchanged"
+    - about:: [[sensory adaptation]], [[graded transmission]]
+- With L2 feedback reduced (30 °C), the mean voltage of L2-shi photoreceptors, measured in the soma over 1 to 20 s, is 3.0 mV more hyperpolarised than wild type (mean ± SD 0.8 mV, 6 cells). ^c24
+    - kind:: measurement
+    - where:: Results, "Testing the L2-R feedback pathway"
+    - quote:: "the mean potential of *L2-shi**<sup>TS1</sup>* photoreceptors hyperpolarized in comparison to the WT photoreceptors by −3.0±0.8 mV (mean±SD, n = 6 cells; over 1–20 s, data measured in the somata)"
+    - about:: [[resting membrane potential]], [[photoreceptor response]], [[graded transmission]]
+    - note:: Under naturalistic stimulation, not in the dark. A shift of the mean level under light, with the feedback removed.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- With L2 feedback reduced (30 °C), L2-shi LMCs are 11.0 mV more depolarised than wild-type LMCs over 1 to 20 s (mean ± SD 0.5 mV, 5 cells). ^c25
+    - kind:: measurement
+    - where:: Results, "Testing the L2-R feedback pathway"
+    - quote:: "*L2-shi**<sup>TS1</sup>* LMCs were more depolarized than WT LMCs (up by 11.0±0.5 mV; mean±SD, n = 5 cells; over 1–20 s)"
+    - about:: [[resting membrane potential]], [[visual interneuron responses]], [[graded transmission]]
+    - note:: Under naturalistic stimulation. The cells could be L1 or L2 ([[Nikolaev 2009#^c40]]).
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The photoreceptor's drop in mean voltage when L2 feedback is reduced is read as showing that L2 feedback onto photoreceptors is excitatory; the LMC's rise is read as less histamine reaching it, since histamine hyperpolarises LMCs. ^c26
+    - kind:: interpretation
+    - where:: Results, "Testing the L2-R feedback pathway"
+    - quote:: "further supporting the previous findings of L2-R feedback being excitatory"
+    - quote:: "indicating that they received less histamine (histamine hyperpolarizes LMCs)"
+    - about:: [[sign of transmission]], [[histamine]], [[graded transmission]]
+    - note:: The sign of the L2 to photoreceptor feedback is taken as already shown elsewhere (Zheng 2006, in Leads) and is not newly tested here.
+- With L2 feedback reduced, the mean voltage at the photoreceptor terminal is expected to fall, histamine release to slow, and the high-frequency content of the LMC output to fall, as in dark adaptation. ^c27
+    - kind:: interpretation
+    - where:: Results, "Testing the L2-R feedback pathway"
+    - quote:: "With the mean voltage in photoreceptor terminals falling, histamine release should slow down, reducing the high-frequency content of the LMC output"
+    - about:: [[graded transmission]], [[sensory adaptation]], [[histamine]]
+- In wild-type Canton-S flies, LMC output grew over the 20 s of repeated stimulation in 33 of 36 recordings (92%) at 19 °C and in 27 of 34 (79%) at 30 °C. ^c28
+    - kind:: measurement
+    - where:: Figure 5 legend, panel C
+    - quote:: "WT Canton-S LMC output is boosted in 33/36 recordings (92%) at 19°C and 27/34 recordings (79%) at 30°C."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- In L2-shi flies LMC output grew in 21 of 27 recordings (78%) at 19 °C but in only 6 of 29 (21%, a small increase) at 30 °C; the control lines (UAS-shi, L2-Gal4) behaved as wild type. ^c29
+    - kind:: measurement
+    - where:: Figure 5 legend, panels D to F
+    - quote:: "L2-shi<sup>TS1</sup> LMC output is boosted in 21/27 recordings (78%) at 19°C, but only 6/29 recordings (21%) show a small increase at 30°C (when L2-R-feedback is reduced)."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: The legend gives p = 0.00004 (ANOVA, one-way, Bonferroni) for the difference of population means.
+- Of 218 recorded wild-type LMC outputs to repeated stimulation at 19 to 25 °C, 180 (about 83%) increased in sensitivity over the repetition. ^c30
+    - kind:: measurement
+    - where:: Materials and Methods, "Adaptive trends in continuous recordings"
+    - quote:: "In total, ∼83% of all the recorded WT LMC outputs (180/218) to repetitive naturalistic stimulation showed adaptational increase in sensitivity at the preferred temperatures (19–25°C)"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: The authors suggest the other 17% may be a different LMC subgroup or the amacrine cell; not shown.
+- In a typical UAS-shi fly at 19 °C the LMC output grew by 75% over 20 s of bright repeated stimulation; at 30 °C it grew by 30% in 3 s and then settled to 10%. ^c31
+    - kind:: measurement
+    - where:: Figure 5 legend, panels A and B
+    - quote:: "showing 75% increase in the LMC output in 20 seconds"
+    - quote:: "LMC output increases 30% in 3 seconds before settling to 10%, due to faster bioreactions at the higher temperature"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: One cell (the legend calls it typical, from a control line); the cause given for the faster rise at 30 °C is a general speeding of biochemical reactions.
+- At 30 °C 23 of 29 L2-shi LMC recordings were adaptation-deficient, their output flat or falling like that of the photoreceptors; six showed a small increase. ^c32
+    - kind:: measurement
+    - where:: Results, "Testing the L2-R feedback pathway"
+    - quote:: "Here, 23 out of 29 LMC recordings (dim, middle and bright stimuli) were adaptation-deficient (right), having approximately constant or decaying trends similar to those of R1–R6 (left)."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Gain between photoreceptor and LMC is taken as the ratio of the LMC's mean frequency spectrum to the photoreceptor's, for each stimulus presentation or each light level; in the time domain it is read from the slope of the joint probability density of the two voltages. ^c33
+    - kind:: definition
+    - where:: Materials and Methods, "Frequency Analysis"; Figure 2 legend, panel B
+    - quote:: "The ratio between the corresponding mean photoreceptor and LMC frequency spectra gave the synaptic gain (Fig. 3) function for each stimulus presentation or for each light level."
+    - quote:: "The jPDFs quantify the input-output transformations, characterizing the synaptic gain for the given luminance of stimulation."
+    - about:: [[graded transmission]]
+    - note:: A relative measure of the whole chain, not a gain in mV per mV or per unit of release.
+- Sensitivity of a cell is measured as the standard deviation of its voltage over repeats of one stimulus, taken over the last 8,000 samples of each of the first 20 responses; a wider distribution is read as greater sensitivity. ^c34
+    - kind:: definition
+    - where:: Materials and Methods, "Adaptive trends in continuous recordings"
+    - quote:: "by taking the standard deviation (SD) of the first 20 voltage responses, using the last 8,000 samples (time points) of each response"
+    - quote:: "since we have shown that their wider distributions equal greater sensitivity"
+    - about:: [[sensory adaptation]]
+- Without L2 feedback (30 °C) the signal-to-noise ratio of L2-shi LMCs fell to about a third of that of wild type and the other controls, mostly at middle and high frequencies. ^c35
+    - kind:: measurement
+    - where:: Results, "L2-R feedback improves signal-to-noise ratio of LMC output"; Figure 8D
+    - quote:: "the signal-to-noise ratio of *L2-shi**<sup>TS1</sup>* LMCs dropped to ∼1/3 of the signal-to-noise ratio of WT LMCs and other genetic controls"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The authors state that the ratios are underestimates and used only to compare test and control, since signal and noise are not strictly stationary or additive.
+- With L2 feedback reduced, the photoreceptor's signal-to-noise ratio was slightly better than wild type, not worse. ^c36
+    - kind:: observation
+    - where:: Results, "L2-R feedback improves signal-to-noise ratio of LMC output"; Figure 8C
+    - quote:: "There was a slight improvement in the signal-to-noise ratio of *L2-shi**<sup>TS1</sup>* photoreceptors compared to WT"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Cuts against a simple account of L2 feedback as improving photoreceptor coding; the authors offer other feedbacks (amacrine cells) or a detrimental effect as possible reasons and say it needs further study.
+- Photoreceptor recordings were kept only if the resting potential in darkness was below -60 mV and the maximum response to bright naturalistic light above 35 mV; LMC recordings if the resting potential was below -30 mV and the maximum response above 15 mV at 19 to 25 °C (above 10 mV for ort6). ^c37
+    - kind:: measurement
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "Such photoreceptors had resting potentials in darkness &lt;−60 mV and maximum responses to bright naturalistic stimulation &gt;35 mV"
+    - quote:: "the resting potentials were &lt;−30 mV and maximum responses &gt;15 mV at 19–25°C"
+    - quote:: "or &gt;10 mV (*ort**<sup>6</sup>*)"
+    - about:: [[resting membrane potential]], [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: These are inclusion limits, not a measured distribution: the text prints no mean resting potential.  The LMC limit is less negative than the photoreceptor's.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Some accepted LMCs had smaller responses than those of an earlier study because their normalised dynamics matched those of the cells with the largest responses, 30 to 50 mV. ^c38
+    - kind:: observation
+    - where:: Materials and Methods, "Intracellular voltage responses and selection criteria"
+    - quote:: "cells with the largest responses (30–50 mV)"
+    - about:: [[visual interneuron responses]]
+    - note:: The text gives 30 to 50 mV as the response of the cells with the largest responses, in the authors' previous study; the number is not newly measured here.
+- At 30 °C the responses of photoreceptors and LMCs are smaller and faster than at 19 °C. ^c39
+    - kind:: observation
+    - where:: Results, "Testing the L2-R feedback pathway"; Materials and Methods
+    - quote:: "responses of both photoreceptors and LMCs appeared smaller than at 19°C"
+    - quote:: "warming naturally accelerated response dynamics"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: In L2-shi flies at 30 °C; the faster speed is also seen in the controls (Figure 5A-B).
+- Most LMC recordings are probably from L1 and L2, the largest lamina cells, so the L2-shi results include L1 as well as L2; in the blowfly Calliphora, an L3 response waveform to light is similar to those of L1 and L2. ^c40
+    - kind:: interpretation
+    - where:: Results, "Testing the L2-R feedback pathway"; Materials and Methods, "Adaptive trends in continuous recordings"
+    - quote:: "Because L1 and L2 are the largest cells in the lamina, and thus the most likely recording sites, these data must include both L1 and L2 cells."
+    - quote:: "It is also our experience through electrophoretically staining *Calliphora* LMCs that most recordings are from L1–L2 cells, but that L3 response waveform to light is relatively similar to those of L1–L2s"
+    - about:: [[visual interneuron responses]]
+    - note:: The L3 statement is about the blowfly, not Drosophila. The identity of recorded Drosophila cells was not verified.
+- Reducing L2 feedback is read as acting on the outputs of both the L1 pathway and the L2 pathway. ^c41
+    - kind:: interpretation
+    - where:: Results, "Testing the L2-R feedback pathway"; Discussion, "Relating physiology to anatomy and visual behavior"
+    - quote:: "Therefore, reducing the L2-R feedback must affect the outputs of both the L1- and L2-pathways."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- The L2 feedback onto photoreceptors boosts the photoreceptor and LMC outputs of wild-type flies by about 15% and about 40% over the first 20 s of naturalistic stimulation. ^c42
+    - kind:: measurement
+    - where:: Results, "Testing the L2-R feedback pathway"; Figures 6D and 7D-E
+    - quote:: "boosting the R1–R6 and LMC outputs by ∼15% and ∼40%, respectively"
+    - about:: [[sensory adaptation]], [[graded transmission]], [[photoreceptor response]]
+    - note:: The percentages are the paper's difference between wild-type and L2-shi output (SD of voltage) at 30 °C, as a share of the L2-shi output.
+- L2 feedback boosts mostly the high-frequency signals of the LMC output, 50 to 100 Hz, and its effect grows over time. ^c43
+    - kind:: observation
+    - where:: Figure 7 legend, panel C; Results
+    - quote:: "L2-R feedback “whitens” and extends the frequency range of LMCs over time by boosting mostly high-frequency signals (50–100 Hz)."
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Amacrine cells share the LMC's histamine receptors and are expected to hyperpolarise to light increments and to take part in sensitivity control of the photoreceptor-to-LMC synapse. ^c44
+    - kind:: interpretation
+    - where:: Discussion, "Role of other synaptic connections in early visual processing"
+    - quote:: "Amacrine cells, which share the histamine receptors of LMCs, should hyperpolarize to light increments"
+    - quote:: "Unfortunately, we still lack direct evidence for these ideas."
+    - about:: [[visual interneuron responses]], [[sign of transmission]], [[histamine]]
+    - note:: Not measured; the authors say the evidence is lacking.
+- A dynamic balance between the light-driven histamine-gated chloride conductance and feedback-mediated synaptic conductances may set the coding strategy of the lamina to the ambient light. ^c45
+    - kind:: interpretation
+    - where:: Discussion, "Network adaptation involves both feedforward and feedback pathways"
+    - quote:: "these findings suggest that the dynamically adjusted equilibrium between the light-mediated conductance, *i.e.* histamine-gated Cl<sup>−</sup>conductance, and feedback-mediated synaptic conductances"
+    - quote:: "in WT flies could facilitate matching the coding strategy of the retinal network to the ambient illumination"
+    - about:: [[sensory adaptation]], [[graded transmission]]
+- Weakening the feedforward synapse (ort6) mimics extreme light adaptation, and weakening the L2 feedback (L2-shi at 30 °C) mimics dark adaptation, in the speed of the LMC output. ^c46
+    - kind:: interpretation
+    - where:: Abstract; Discussion
+    - quote:: "A faulty feedforward pathway in histamine receptor mutant flies speeds up the LMC output, mimicking extreme light adaptation. A faulty feedback pathway from L2 LMCs to photoreceptors slows down the LMC output, mimicking dark adaptation."
+    - about:: [[sensory adaptation]], [[graded transmission]]
+- The adapting change of an LMC's output over repeated stimulation was measured over a signalling range of 2 to 100 Hz; frequencies above 100 Hz were set aside as mostly noise. ^c47
+    - kind:: definition
+    - where:: Results, "L2-R feedback participates in adaptive whitening of LMC output"
+    - quote:: "We were not interested in the response frequencies higher than 100 Hz, because these mostly contain noise."
+    - about:: [[visual interneuron responses]]
+
+## Leads
+
+- Meinertzhagen IA, O'Neil SD (1991) Synaptic organization of columnar elements in the lamina of the wild type in Drosophila melanogaster. J Comp Neurol 305:232-263. Given for the connections of the lamina cartridge: L4 from the amacrine cell and L4, L5 from the amacrine cell and Tan, T1 from the amacrine cell; L2 and the amacrine cell as the only direct feedbacks to R1 to R6 terminals; L1 and L2 sharing the same number of input synapses (also Meinertzhagen and Sorra 2001).
+- Zheng L, de Polavieja GG, Wolfram V, Asyali MH, Hardie RC, Juusola M (2006) Feedback network controls photoreceptor output at the layer of first visual synapses in Drosophila. J Gen Physiol 127:495-510. Cited for: L2 and the amacrine cell as the excitatory feedback to photoreceptors; the photoreceptor's membrane potential in the steady state kept nearly independent of light intensity by that feedback; the boost of the photoreceptor response at light onset; the reduced histamine sensitivity of ort6 depolarising LMCs and enhancing the feedback.
+- Uusitalo RO, Juusola M, Kouvalainen E, Weckstrom M (1995) Tonic transmitter release in a graded potential synapse. J Neurophysiol 74:470-473; and Juusola M, Uusitalo RO, Weckstrom M (1995) Transfer of graded potentials at the photoreceptor-interneuron synapse. J Gen Physiol 105:117-148. Cited for the tonic release of histamine, in the steady state, and for release that depends on the presynaptic voltage. Both are on the blowfly (Calliphora) by their titles in the reference list; the text of this paper does not say which animal.
+- Gengs C et al. (2002) The target of Drosophila photoreceptor synaptic transmission is a histamine-gated chloride channel encoded by ort (hclA). J Biol Chem 277:42113-42120; Hardie RC (1989) A histamine-activated chloride channel involved in neurotransmission at a photoreceptor synapse. Nature 339:704-706. Cited for the histamine-gated chloride channel of the LMC, and for ort6 lowering histamine sensitivity more than 10-fold and acting as a strict high-pass filter (the legend to Figure 2 gives the first, the legend to Figure 9 gives the second).
+- Pantazis A et al. (2008) Distinct roles for two histamine receptors (hclA and hclB) at the Drosophila photoreceptor synapse. J Neurosci 28:7250-7259. Cited for the glial receptor hclB, and for ort as the same receptor as hclA.
+- Zheng L, Nikolaev A, Wardill T, O'Kane CJ, de Polavieja GG, Juusola M (2008) Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: I dynamics. PLoS ONE (doi 10.1371/journal.pone.0004307). The first paper of the pair: wild-type responses and the adaptation of LMCs over seconds; the wild-type comparisons that are not shown in this paper.
+- Uusitalo RO, Juusola M, Weckstrom M (1995) Graded responses and spiking properties of identified first-order visual interneurons of the fly compound eye. J Neurophysiol 73:1782-1792; Hardie RC, Weckstrom M (1990) Three classes of potassium channels in identified non-spiking visual interneurones from the blowfly Calliphora vicina. J Comp Physiol A 167:723-736. Cited for LMCs and their graded responses (blowfly).
+- Juusola M, Hardie RC (2001) Light adaptation in Drosophila photoreceptors: I. Response dynamics and signaling efficiency at 25 C. J Gen Physiol 117:3-25; and II. Rising temperature increases the bandwidth of reliable signaling. J Gen Physiol 117:27-42. Cited for the photoreceptor's response dynamics, light adaptation, and the effect of temperature.
+- Rister J et al. (2007) Dissection of the peripheral motion channel in the visual system of Drosophila melanogaster. Neuron 56:155-170. Cited for behaviour with L1 or L2 inactivated; relevant to the L1 and L2 pathways, not read for the matter here.
+- Juusola M, French AS, Uusitalo RO, Weckstrom M (1996) Information processing by graded-potential transmission through tonically active synapses. Trends Neurosci 19:292-297. Cited for the matching of release probability to postsynaptic channels.
+- Anything on the matter in the supporting information (Figure S1, a TIF of spectra of LMCs at 19 and 30 °C): not given to this reading.
+
+## Unattended fetch
+
+Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1371/journal.pone.0004306
+- By Europe PMC's record: Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: II mechanisms. *PloS one*, 2009. Open access: yes, licence cc by.
+- Directory: paper/
+    - `PMC2628722.xml`: the full text as JATS XML, from PubMed Central by NCBI's E-utilities.
+    - `PMC2628722.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 0, of which displayed: 0
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+    - `PMC2628722.pdf`: PubMed Central's PDF of the article, from its public data set.
+    - `journal.pone.0004306-type-printable.pdf`: the journal's PDF, from https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0004306&type=printable
+
+### Figures and supplementary files
+
+- Directory: data/supplementary/, Europe PMC's archive for the article, unpacked: 23 files, 2.6 MB. 23 are images (the article's figures among them).

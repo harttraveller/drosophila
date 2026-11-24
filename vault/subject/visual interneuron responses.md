@@ -649,6 +649,37 @@ Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic l
 - [[Nern 2025#^c50|c50]] *observation*. The directionally selective motion pathway neurons L1, L2, L3, L5, Mi1, Mi4, Mi9, Tm1, Tm2, Tm3, Tm4, Tm9 and all eight T4 and T5 types are among the 160 cell types with the largest part of the connectivity.
 - [[Nern 2025#^c52|c52]] *interpretation*. Cells downstream of T4 and T5 almost certainly receive directionally selective input; those downstream of L3 probably use absolute luminance information; those downstream of R7 are candidates for ultraviolet responses.
 
+### [[Nikolaev 2009]]
+
+Drosophila melanogaster, females 4 days after eclosion, Oregon-R, Canton-S, ort6 and L2-shi(TS1) lines with controls; in vivo intracellular recordings from photoreceptors (R1 to R6) and large monopolar cells (LMCs, L1 to L3 not told apart) with the fly held in a brass holder, head at 19, 25 or 30 °C; naturalistic light series from a LED, 5 degrees across, at three mean levels.
+
+- [[Nikolaev 2009#^c02|c02]] *observation*. In recordings from intact Oregon-R flies at 25 °C, a large monopolar cell (LMC) hyperpolarises to light pulses.
+- [[Nikolaev 2009#^c03|c03]] *observation*. A photoreceptor and an LMC responded reliably to both a dim pulse and a saturating bright pulse 1,000 times more intense.
+- [[Nikolaev 2009#^c04|c04]] *observation*. An LMC's voltage response to the dim pulse is larger than its response to the bright pulse, the reverse of the photoreceptor's output.
+- [[Nikolaev 2009#^c05|c05]] *observation*. LMC responses to a light pulse reach their peak well before the photoreceptor responses do.
+- [[Nikolaev 2009#^c06|c06]] *anatomy*. Only L1 to L3 and the amacrine cell receive direct input from R1 to R6 in a lamina cartridge.
+- [[Nikolaev 2009#^c08|c08]] *observation*. The ort6 mutant has LMC voltage responses that are always smaller than wild type for similar stimulation.
+- [[Nikolaev 2009#^c09|c09]] *observation*. In ort6 flies the amplitude range of LMC responses grows with light intensity, reaching at bright stimulation about the range of wild-type LMCs at dim stimulation.
+- [[Nikolaev 2009#^c12|c12]] *observation*. Wild-type LMCs differ in their adaptation under dim and bright light; ort6 LMCs show no such difference.
+- [[Nikolaev 2009#^c13|c13]] *observation*. The time course of the ort6 LMC response is the same at dim and bright light, as in extreme light adaptation.
+- [[Nikolaev 2009#^c15|c15]] *observation*. In ort6 flies the sensitivity of photoreceptors and LMCs stays the same or falls gradually over repeated stimulation, where wild-type LMC sensitivity rises.
+- [[Nikolaev 2009#^c17|c17]] *observation*. The ort6 LMC output represents low frequencies particularly weakly.
+- [[Nikolaev 2009#^c25|c25]] *measurement*. With L2 feedback reduced (30 °C), L2-shi LMCs are 11.0 mV more depolarised than wild-type LMCs over 1 to 20 s (mean ± SD 0.5 mV, 5 cells).
+- [[Nikolaev 2009#^c28|c28]] *measurement*. In wild-type Canton-S flies, LMC output grew over the 20 s of repeated stimulation in 33 of 36 recordings (92%) at 19 °C and in 27 of 34 (79%) at 30 °C.
+- [[Nikolaev 2009#^c29|c29]] *measurement*. In L2-shi flies LMC output grew in 21 of 27 recordings (78%) at 19 °C but in only 6 of 29 (21%, a small increase) at 30 °C; the control lines (UAS-shi, L2-Gal4) behaved as wild type.
+- [[Nikolaev 2009#^c30|c30]] *measurement*. Of 218 recorded wild-type LMC outputs to repeated stimulation at 19 to 25 °C, 180 (about 83%) increased in sensitivity over the repetition.
+- [[Nikolaev 2009#^c31|c31]] *measurement*. In a typical UAS-shi fly at 19 °C the LMC output grew by 75% over 20 s of bright repeated stimulation; at 30 °C it grew by 30% in 3 s and then settled to 10%.
+- [[Nikolaev 2009#^c32|c32]] *measurement*. At 30 °C 23 of 29 L2-shi LMC recordings were adaptation-deficient, their output flat or falling like that of the photoreceptors; six showed a small increase.
+- [[Nikolaev 2009#^c35|c35]] *measurement*. Without L2 feedback (30 °C) the signal-to-noise ratio of L2-shi LMCs fell to about a third of that of wild type and the other controls, mostly at middle and high frequencies.
+- [[Nikolaev 2009#^c37|c37]] *measurement*. Photoreceptor recordings were kept only if the resting potential in darkness was below -60 mV and the maximum response to bright naturalistic light above 35 mV; LMC recordings if the resting potential was below -30 mV and the maximum response above 15 mV at 19 to 25 °C (above 10 mV for ort6).
+- [[Nikolaev 2009#^c38|c38]] *observation*. Some accepted LMCs had smaller responses than those of an earlier study because their normalised dynamics matched those of the cells with the largest responses, 30 to 50 mV.
+- [[Nikolaev 2009#^c39|c39]] *observation*. At 30 °C the responses of photoreceptors and LMCs are smaller and faster than at 19 °C.
+- [[Nikolaev 2009#^c40|c40]] *interpretation*. Most LMC recordings are probably from L1 and L2, the largest lamina cells, so the L2-shi results include L1 as well as L2; in the blowfly Calliphora, an L3 response waveform to light is similar to those of L1 and L2.
+- [[Nikolaev 2009#^c41|c41]] *interpretation*. Reducing L2 feedback is read as acting on the outputs of both the L1 pathway and the L2 pathway.
+- [[Nikolaev 2009#^c43|c43]] *observation*. L2 feedback boosts mostly the high-frequency signals of the LMC output, 50 to 100 Hz, and its effect grows over time.
+- [[Nikolaev 2009#^c44|c44]] *interpretation*. Amacrine cells share the LMC's histamine receptors and are expected to hyperpolarise to light increments and to take part in sensitivity control of the photoreceptor-to-LMC synapse.
+- [[Nikolaev 2009#^c47|c47]] *definition*. The adapting change of an LMC's output over repeated stimulation was measured over a signalling range of 2 to 100 Hz; frequencies above 100 Hz were set aside as mostly noise.
+
 ### [[Pang 2024]]
 
 Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
