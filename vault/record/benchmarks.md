@@ -223,3 +223,23 @@ A little more a step than the spike it came from (3.9), since the ground and the
 **The fly's jointed body** (`JointedBody`: 48 joints, 28 pads, 200 steps of 0.1 ms to a 20 ms tick, standing with its muscles a little driven): 11.0 microseconds a step, **2.2 ms for a 20 ms tick**, 8% of what the brain takes.
 
 **The same with the flybody model's eleven hinges to a leg** (2026-11-15; 66 joints, 28 pads, same command): 15.5 microseconds a step, **3.1 ms for a 20 ms tick**, about a tenth of what the brain takes. The test fly's rows are as they were (4.3 and 9.9 microseconds a step).
+
+## Graded neurons in the kernel (2026-11-24)
+
+`cargo run --release -p drosophila-core --example bench_kernel -- ~/.drosophila/graphs/malecns-v1.0.superclass-shiu-min1.graph`, run on the commit before the kernel had graded neurons and on the one that added them ([[graded neurons]]). Apple M2 Max, other work running on the machine. No neuron is graded in the benchmark.
+
+| Condition | Kernel | Spikes per simulated second | Wall seconds per simulated second, before | After | Result hash, both |
+|---|---|---|---|---|---|
+| silent | dense | 0 | 1.52 | 1.88 | `67aac2566bc30e7b` |
+| silent | lazy | 0 | 0.000 | 0.000 | `c999de8312e29f97` |
+| sugar | dense | 1,225,630 | 3.39 | 3.44 | `5dec5a05592de115` |
+| sugar | lazy | 1,226,319 | 2.78 | 2.71 | `69f198eaf6db8f4d` |
+| hubs | dense | 1,395,185 | 3.97 | 3.86 | `df947ca2e9eacb44` |
+| hubs | lazy | 1,399,703 | 3.68 | 3.52 | `ef8fca6ff48dd12a` |
+| visual | dense | 2,344,273 | 4.05 | 3.69 | `8f94d8b16dc2dc53` |
+| visual | lazy | 2,345,094 | 3.45 | 3.26 | `16dc3ac97b5dce3a` |
+
+- **Every result hash is the same before and after**, with the same spikes and the same edges delivered: a fly with no graded neuron runs as it did.
+- **The lazy kernel, which is what runs, is no slower.** The dense kernel with nothing happening took 1.52 s before and 1.88 s after; the two were run at different moments on a machine doing other work, the busy conditions go the other way, and it was not repeated, so whether that is the change or the machine is not known.
+- **The hashes are not the ones in the table of phase 2 above** (2026-11-13), on either commit. The spike counts and the edges delivered are the same as there. The state a hash is taken of has changed since that table was made; which change it was has not been looked up.
+- **With graded neurons**: the first experiment on the whole network, fourteen arms of two runs of one simulated second, ten of the arms with 95,501 graded neurons, took 140 s on twelve cores ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]). A timing of one fly with graded neurons, by condition, has not been made.

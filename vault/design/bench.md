@@ -22,7 +22,7 @@ A variant says how one arm differs from the graph file and the published model. 
 
 | Field | What it changes |
 |---|---|
-| `model` | Constants of the model by name: `weight`, `delay`, `tau_synapse` and the rest |
+| `model` | Constants of the model by name: `weight`, `delay`, `tau_synapse` and the rest; and the four of graded release, `release_rest`, `release_span`, `release_rate` and `release_step` |
 | `signs` | Gives groups of neurons a sign: 1 excites, -1 inhibits, 0 removes every connection they make. Later rules override earlier ones |
 | `edges` | Scales the connections from one group to another. 0 removes them, a negative number reverses them |
 | `edge_table` | Scales every connection by a number looked up in a table, by a column of the sending neuron and a column of the receiving one. For a correction that differs from one pair of cell types to the next |
@@ -31,6 +31,7 @@ A variant says how one arm differs from the graph file and the published model. 
 | `mute` | Neurons that still fire, but whose spikes reach no one |
 | `hold` | A rate (events per second) or a current (mV) held on neurons for the whole run |
 | `gain` | Scales how strongly neurons respond to what reaches them |
+| `graded` | Groups of neurons that do not spike: each releases by its voltage, all the time ([[graded neurons]]). In no preset |
 | `sensors` | A value held on a sense for the whole run, so that a stimulus can be an arm |
 | `harness` | Changes to the harness, in order: `remove` a channel's entries, `scale` the gain of a sense, `aim` a sense at other neurons, `add_sense`, `add_action` |
 | `things` | In a world: things put in, taken out or moved before the run starts |
@@ -40,7 +41,7 @@ A variant says how one arm differs from the graph file and the published model. 
 - **Neurons are named by a selector** on the graph file's neuron table: `{"type": ["DNg103"]}`, `{"transmitter": ["unclear", "absent"]}`, `{"class": ["gustatory"], "entryNerve": ["ProLN"], "side": ["L"]}`. A selector that picks nothing is refused.
 - **Signs and connection changes make a new graph in memory**, in half a second for MaleCNS. No graph file is built.
 - **A table of scales is named with its digest.** `{"edge_table": {"file": "~/.drosophila/tables/….tsv", "digest": "418b8a2bfe106f38", "otherwise": 0.65, "finer": 10}}`. The file has three columns with tabs between, `from`, `to` and `scale`; `from` and `to` are values of the neuron table's `type` unless the arm names other columns. A connection the table does not list takes `otherwise` (1 unless given). The table is part of the arm, so the arm gives the first 16 digits of the file's SHA-256 and a file with another is refused. `finer` multiplies every count before it is rounded, so that a count of one or two keeps its fraction: divide the model's `weight` by the same number in the same arm. `uv run validate counts` writes the tables that bring MaleCNS's contact counts to FlyWire's and prints what an arm needs.
-- **`latest` is a pointer, not a preset.** As a base or in `extends` it stands for the most recent preset the core carries, `lineage` now ([variant.rs:257](../../crates/drosophila-core/src/bench/variant.rs#L257) `pub const LATEST_IS: &'static str = "lineage";`). It is replaced by that preset's own name when an experiment is read, so a report never says `latest`: the pointer moves when a newer preset is added, and what was run does not.
+- **`latest` is a pointer, not a preset.** As a base or in `extends` it stands for the most recent preset the core carries, `lineage` now ([variant.rs:262](../../crates/drosophila-core/src/bench/variant.rs#L262) `pub const LATEST_IS: &'static str = "lineage";`). It is replaced by that preset's own name when an experiment is read, so a report never says `latest`: the pointer moves when a newer preset is added, and what was run does not.
 - **A preset is a variant.** `settled` is four sign rules and a weight, stated as changes to the published graph (`crates/drosophila-core/presets/`). Made in memory it is the same graph, edge for edge, as the graph file built with that preset (`flybench preset settled --against <file>`).
 - **Run the bench on the published graph**, the one with every connection in it (`malecns-v1.0.superclass-shiu-min1.graph`), and name the preset in the experiment's `base`. A variant can then undo any part of a preset by giving a later rule.
 - **Variants that share a base can be combined**: `"extends": ["H2", "H3"]` takes the base once.
@@ -74,7 +75,7 @@ A variant says how one arm differs from the graph file and the published model. 
 - **Two protocols.**
   - `brain`: the brain alone under the harness. `steps` switch sensor values and held inputs on and off at stated times; measures are taken over `window`.
   - `world`: a scenario, given in place or as `scenario_file`. The body, the world and the scenario's score terms.
-- **Measures**, the same for every arm: each group under `read` in spikes per second per neuron; `spikes`, the whole network; `act:<name>` for every actuator value (for an event, times per second); and in a world every score term of the scenario.
+- **Measures**, the same for every arm: each group under `read` in spikes per second per neuron; `v:<name>` for each group under `read_voltage`, its mean voltage in millivolts above rest at the end of each tick, for neurons that do not spike; `spikes`, the whole network; `act:<name>` for every actuator value (for an event, times per second); and in a world every score term of the scenario.
 - **An expectation** names a measure and an arm and says `higher`, `lower` or `same` than another arm (`intact` unless `than` says otherwise), or `above` or `below` a `value`. `by` is the smallest difference that counts. It is met only if the difference is also more than twice the standard error over seeds.
 - `in_fly` and `source` say what the fly does and where that is published. Fill them in: an expectation without a source is a guess.
 - `held_out: true` marks an experiment that must not be looked at while the model is being changed.

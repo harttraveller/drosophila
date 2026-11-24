@@ -1,9 +1,9 @@
-How a neuron that does not spike is to be simulated: one that holds a voltage about its resting level and releases transmitter all the time, more or less of it as the voltage moves. Designed 2026-11-24 for the eye ([[Q023 photoreceptor columns|Q023]], limitations [[limitations#^B2|B2]] and [[limitations#^E3|E3]]). **Not built.** It goes in as something a run switches on, off in every preset, and the published model is untouched.
+How a neuron that does not spike is simulated: one that holds a voltage about its resting level and releases transmitter all the time, more or less of it as the voltage moves. Designed and built on 2026-11-24 for the eye ([[Q023 photoreceptor columns|Q023]], limitations [[limitations#^B2|B2]] and [[limitations#^E3|E3]]); the code is [graded.rs:52](../../crates/drosophila-core/src/kernel/graded.rs#L52) `pub struct Release {`. It is something a run switches on, off in every preset, and the published model is untouched. **The first run showed that its one rule of release does not leave the cells in their working range** (section 10); that is open as [[Q032 where a graded cell rests|Q032]], and nothing was changed to hide it.
 
 ## Contents
 
 1. What the fly has and the model lacks
-2. What is to be built, in short
+2. What it is, in short
 3. The cell
 4. Its release, and what is not known about it
 5. What a receiving cell does with it
@@ -11,7 +11,7 @@ How a neuron that does not spike is to be simulated: one that holds a voltage ab
 7. The lazy kernel
 8. How it is checked
 9. In a variant and in the bench
-10. The first experiment, written before the code
+10. The first experiment, written before the code, and what it gave
 11. What it does not do, and what comes after
 
 ## 1. What the fly has and the model lacks
@@ -21,7 +21,7 @@ How a neuron that does not spike is to be simulated: one that holds a voltage ab
 - **In the model every neuron is the same spiking unit, silent unless driven.** Light on a photoreceptor makes it fire; its spikes inhibit the lamina cells, which were silent already; nothing follows ([[findings#30. Light on the inner photoreceptors goes nowhere|finding 30]]). Of 166,700 neurons, 95,501 are of the optic lobes ([[fidelity#31. What MaleCNS holds of the eye's first cells|fidelity, section 31]]).
 - **Every model of the fly's early visual system that was read uses cells that do not spike**, each with its own rule for release: the voltage above a fixed −50 mV ([[Borst 2025#^c09]]), a sigmoid about −55 mV with a slope of 2 mV ([[Vieira 2026#^c22]], [[Vieira 2026#^c23]]), a threshold fitted for each cell type ([[Groschner 2022#^c20]]). These are the models' choices ([[visual system model]]).
 
-## 2. What is to be built, in short
+## 2. What it is, in short
 
 - **A set of neurons is marked graded.** A graded neuron has the same two equations as any other and never fires: no threshold, no reset, no refractory period.
 - **It releases all the time, by its voltage.** Its release is a number of whole steps between zero and a ceiling, and it is above zero at rest.
@@ -48,8 +48,10 @@ A graded neuron keeps both equations and the same constants. What is left out is
 A graded neuron's release is its voltage above the point where release stops, cut off below at zero and above at a ceiling, in whole steps:
 
 ```text
-release = clamp( floor( (v - v_rest + release_rest) / release_step ), 0, release_span / release_step )
+release = clamp( nearest whole number to (v - v_rest + release_rest) / release_step, 0, release_span / release_step )
 ```
+
+The nearest step and not the one below, so that a neuron exactly at rest is in the middle of a step and not on the edge of one, where the last digit of a voltage would decide.
 
 | Constant | Unit | What it is | Proposed |
 |---|---|---|---|
@@ -58,7 +60,7 @@ release = clamp( floor( (v - v_rest + release_rest) / release_step ), 0, release
 | `release_rate` | Hz/mV | What one millivolt of release is worth to a receiving neuron, as the rate of a spiking neuron with the same contacts | 10 |
 | `release_step` | mV | The grain of the steps. A number for the arithmetic, not for the fly | 0.25 |
 
-- **None of the first three is measured.** They are this project's, are the same for every graded neuron, and are departures to be listed in [[deviations]] when built. Each has a stated reason and each is an arm of the first experiment:
+- **None of the first three is measured.** They are this project's, are the same for every graded neuron, and are departures, listed in [[deviations]], section [[deviations#10. Neurons that do not spike|10]]. Each has a stated reason and each is an arm of the first experiment:
     - **The span, 40 mV**: the working range of the graded cells that were recorded. A photoreceptor's steady response is 25 to 40 mV ([[Juusola 2001#^c05]]) and a lamina cell's hyperpolarisation up to 45 mV ([[Zheng 2006#^c06]]).
     - **The level at rest, 20 mV**: the middle of the span, so that a cell at rest can signal a rise and a fall equally. It is the assumption that takes no side. The sources say only that a fall is signalled ([[Yang 2016#^c21]]), and that release in the dark is supposed ([[Dau 2016#^c28]], [[Fendl 2020#^c29]], both interpretations).
     - **The rate, 10 Hz/mV**: chosen as the published weight was chosen, from one pathway, and then held for all. Under the preset `lineage` it makes a photoreceptor's steady depolarisation move an L1 cell, one with the median 123 contacts from outer photoreceptors and with nothing else acting on it, by the same number of millivolts the other way (our arithmetic: 0.16748 mV × 5 ms × 0.010 per ms and mV × 123 = 1.03). The one graded synapse measured on both sides in the sources read is that one, and the two responses are of like size: over 40 mV in the photoreceptor and up to 45 mV in the lamina cell, to a bright pulse ([[Zheng 2006#^c02]], [[Zheng 2006#^c06]]). It says nothing of how the gain depends on contrast or on time.
@@ -67,18 +69,18 @@ release = clamp( floor( (v - v_rest + release_rest) / release_step ), 0, release
 
 ## 5. What a receiving cell does with it
 
-Each neuron holds one whole number, its **drive**: the sum, over its graded senders, of signed contacts times the sender's release as it last arrived. The synaptic variable is drawn to it:
+Each neuron holds one whole number, its **pull**: the sum, over its graded senders, of signed contacts times the sender's release as it last arrived. The synaptic variable is drawn to the level the pull sets:
 
 ```text
 dg/dt = (level - g) / tau_synapse
-level = drive × release_step × release_rate × tau_synapse × weight
+level = pull × release_step × release_rate × tau_synapse × weight
 ```
 
 - **This is what a spike train of that rate would do, with the ripple left out.** A sender firing at rate `r` holds a target's `g` at a mean of `r × tau_synapse × weight × contacts`. `release_rate` turns a millivolt of release into that rate.
 - **The weight per contact and the sign of a connection are the model's**, so a preset's correction of the contact counts and its sign rules reach graded connections as they reach spiking ones.
-- **While the drive does not change, the equations have the same exact solution as before**, shifted: `v - level` and `g - level` decay as `v` and `g` do today. The kernel's exact step and its catch-up over many steps are used as they are, on the shifted pair.
-- **The drive is a sum of whole numbers**, so it does not depend on the order in which changes arrive and cannot drift.
-- A neuron that fires is reset as now, with `g` at zero; its drive stays, and `g` is drawn back to the level. A frozen neuron ignores spikes, as now, and keeps receiving changes of drive, since they are a state and not an event.
+- **While the pull does not change, the equations have the same exact solution as before**, shifted: `v - level` and `g - level` decay as `v` and `g` do today. The kernel's exact step and its catch-up over many steps are used as they are, on the shifted pair.
+- **The pull is a sum of whole numbers**, so it does not depend on the order in which changes arrive and cannot drift.
+- A neuron that fires is reset as now, with `g` at zero; its pull stays, and `g` is drawn back to the level. A frozen neuron ignores spikes, as now, and keeps receiving changes of pull, since they are a state and not an event.
 
 ## 6. Three ways for the kernel to carry it, and the one taken
 
@@ -96,11 +98,11 @@ The cost is set by 10.9 million connections leaving the neurons of the optic lob
 
 ## 7. The lazy kernel
 
-The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:37](../../crates/drosophila-core/src/kernel/lazy.rs#L37) `fn can_sleep(`). With a drive:
+The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:48](../../crates/drosophila-core/src/kernel/lazy.rs#L48) `fn can_sleep(`). With a pull:
 
 - **A spiking neuron may sleep** when its voltage, its synaptic variable and its level are all at or below the threshold. The voltage moves towards the synaptic variable and that towards the level, so none of them can carry it over. A level above the threshold keeps the neuron awake: it fires for as long as its graded inputs hold it there.
 - **A graded neuron may sleep** when its voltage, its synaptic variable and its level all give the release it last sent. Its voltage stays between those three, and release never falls as voltage rises, so its release cannot change without new input.
-- **What wakes either**: a spike arriving, an input event, or a change of drive. The neuron is first brought up to date under its old level, then the change is made.
+- **What wakes either**: a spike arriving, an input event, or a change of pull. The neuron is first brought up to date under its old level, then the change is made.
 - A neuron holding a current is always awake, as now.
 
 The dense kernel does the same by going through every neuron at every step: it is the definition, and the lazy one must agree with it.
@@ -109,31 +111,31 @@ One step, with what is added in **bold**:
 
 1. Update each neuron by the exact solution, **about its level**.
 2. A spiking neuron above threshold fires. **A graded neuron works out its release; if it differs from what it last sent, the difference is put in transit.**
-3. Spikes fired `delay` steps ago arrive. **Changes of release sent `delay` steps ago arrive and are added to their targets' drives.**
+3. Spikes fired `delay` steps ago arrive. **Changes of release sent `delay` steps ago arrive and are added to their targets' pulls.**
 4. External input events.
 5. Reset of the neurons that fired.
 
-A silenced graded neuron releases nothing: its targets' drives lose what it was sending.
+A silenced graded neuron releases nothing: its targets' pulls lose what it was sending.
 
 ## 8. How it is checked
 
-- **Against Brian2**, as the spiking kernel is ([[fidelity#2. The kernel against Brian2|fidelity, section 2]]): small networks run there and stored as golden files, replayed here. Brian2 integrates the two equations with the level as a variable; the release, its transit and the drives are a few lines of NumPy run inside each Brian2 step, because Brian2's synapses cannot carry the size of a change through a delay. That part is therefore written twice, in two languages, and not taken from Brian2 itself. The cases: a graded neuron releasing onto a spiking one that it holds above threshold; a chain of two graded neurons and a spiking one, where a rise in the first lets the third fire through a fall in the second; spikes arriving at a graded neuron that is carried past the threshold and does not fire; release cut off at zero and at the ceiling; a silenced graded neuron.
-- **Dense against lazy**: the same spikes and the same voltages on those cases and on a piece of the real graph with its optic lobe cells graded.
-- **Off means absent.** With no neuron graded the result hashes of `bench_kernel` are the ones recorded in [[benchmarks]], and a checkpoint is byte for byte what it is now. A fly with graded neurons writes them after everything else in its checkpoint.
-- **The grain.** The same run at `release_step` 0.25, 0.1 and 0.05 mV, to show what the proposed step costs in voltage.
+- **Against Brian2**, as the spiking kernel is ([[fidelity#2. The kernel against Brian2|fidelity, section 2]]): five small networks run there and stored as golden files, replayed here; the dense kernel in 64 bits gives the same spikes and the same voltages to a billionth of a millivolt at every step. Brian2 integrates the two equations with the level as a variable; the release, its transit and the pulls are a few lines of NumPy run inside each Brian2 step, because Brian2's synapses cannot carry the size of a change through a delay. That part is therefore written twice, in two languages, and not taken from Brian2 itself. The cases: a graded neuron releasing onto a spiking one that it holds above threshold; a chain of two graded neurons and a spiking one, where a rise in the first lets the third fire through a fall in the second; spikes arriving at a graded neuron that is carried past the threshold and does not fire; release cut off at zero and at the ceiling; a silenced graded neuron.
+- **Dense against lazy**: the same spikes, the same releases and the same voltages to a millionth of a millivolt, on those cases and on a random network of both kinds of neuron (`crates/drosophila-core/tests/graded.rs`). A piece of the real graph with its optic lobe cells graded is not among the golden files yet.
+- **Off means absent.** With no neuron graded the result hashes of `bench_kernel` are those of the commit before ([[benchmarks]]), and a checkpoint is byte for byte what it was. A fly with graded neurons writes them after everything else in its checkpoint.
+- **The grain.** The same small network at `release_step` 0.25, 0.05 and 0.01 mV: a target's voltage differs from the finest by less than one and a half steps' worth. On the whole network it has not been varied.
 
 ## 9. In a variant and in the bench
 
 - **`graded`** in a variant: a list of groups of neurons, chosen as everywhere in the bench by columns of the neuron table. Empty in every preset.
 - **The four constants** are set under `model`, by name, like the others.
-- **A measure of voltage.** The bench measures spikes. For cells that do not spike it needs the mean voltage of a group over the window, in millivolts above rest: `v:<group>`.
+- **A measure of voltage.** The bench measures spikes. For cells that do not spike an experiment names groups under `read_voltage`, and the measure `v:<name>` is the group's mean voltage over the window, in millivolts above rest ([[bench]], section 3).
 - **Which neurons a run marks** is the run's statement, and two are proposed as arms, since the sources do not settle it:
     - *recorded*: the types with a recording that shows a graded voltage, and the photoreceptors: R1 to R6, R7 and R8, L1, L2, Mi1, Tm3, Tm1, Tm2, T4. The inner photoreceptors are there by kind; no recording of them is among the sources read ([[photoreceptor types]]).
     - *optic lobe*: every intrinsic neuron of the optic lobes and every photoreceptor, as the models do ([[visual system model]]). That marks cells for which there is only a calcium signal or nothing, and one type that a review reports as spiking (Lawf2, [[Currier 2023#^c53]]).
 
-## 10. The first experiment, written before the code
+## 10. The first experiment, written before the code, and what it gave
 
-`crates/drosophila-core/experiments/light-through-graded-cells.json`, to be written with the hypotheses as arms before the kernel is changed ([[bench]], section 7). The brain alone; a current held on the photoreceptors that are in the dataset, standing for a step of light, as one of the models does ([[Borst 2025#^c14]]). It is an experimenter's input and every result from it is labelled so.
+`crates/drosophila-core/experiments/light-through-graded-cells.json`, written with the hypotheses as arms before the kernel was changed ([[bench]], section 7). The brain alone; a current held on the photoreceptors that are in the dataset, standing for a step of light, as one of the models does ([[Borst 2025#^c14]]). It is an experimenter's input and every result from it is labelled so.
 
 | Arm | What it tests |
 |---|---|
@@ -146,6 +148,13 @@ A silenced graded neuron releases nothing: its targets' drives lose what it was 
 
 Expectations, from recordings in the fly: L1 and L2 fall ([[Yang 2016#^c21]], [[Pang 2024#^c01]]); Mi1 and Tm3 rise ([[Behnia 2014#^c01]]); Tm1 and Tm2 fall ([[Behnia 2014#^c05]]). An expectation that is not met is a result about the model and is recorded as one.
 
+**What it gave** ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]; [[findings#45. With cells that do not spike, light reaches the medulla, and the lamina moves as the fly's does; one rule of release for every cell leaves most of them below where their release stops|finding 45]]):
+
+- Light reaches the cells after the photoreceptors for the first time. L1 and L2 fall and Tm3 rises, as in the fly. Mi1 does not rise and Tm1 does not fall.
+- The two predictions of the mechanism hold: nothing rises without release at rest, and Mi1 and Tm3 fall with light if L1 is made excitatory.
+- **The constants of section 4 contradict each other.** A sender releasing at the middle of its range, through a connection that moves its target by as much as it moves itself, holds the target 20 mV down at rest, which is the floor of the target's own release. The L1 cells that have photoreceptors are there in the dark, and so on average are L2, Mi1, Tm1 and Tm2. This could have been worked out from section 4 before the run and was not.
+- Marking only the recorded cell types is worse than marking none: their release at rest drives the spiking cells between them.
+
 ## 11. What it does not do, and what comes after
 
 - **It does not make the eye see.** More than half of the lamina's columns have no outer photoreceptor in the dataset ([[fidelity#31. What MaleCNS holds of the eye's first cells|fidelity, section 31]]), so light cannot enter the motion pathway where the fly's does. What stands in for the missing photoreceptors is a separate piece with its own statement in [[deviations]]: the light at the point a column looks at, put on the column's lamina cells as the outer photoreceptors would put it. It is not designed here.
@@ -155,4 +164,4 @@ Expectations, from recordings in the fly: L1 and L2 fall ([[Yang 2016#^c21]], [[
 - **Where each column looks** is untouched ([[retinotopic map]], [[ommatidial optics]]).
 - **Cells outside the eye that do not spike** (the mushroom body's APL, [[limitations#^B2|B2]]) can be marked by a run in the same way. No run does so yet.
 
-**Order of work.** The experiment file; the kernel, dense first, with its golden files; the lazy kernel; the bench's field and measure; the runs, recorded in [[fidelity]] and [[findings]]; then a decision note for a variant that marks cells graded, with every claim on [[graded transmission]] weighed. After that the stand-in for the outer photoreceptors and the photoreceptor's response to light.
+**Order of work.** Done on 2026-11-24: the experiment file; the kernel, dense first, with its golden files; the lazy kernel; the bench's field and measure; the first run, recorded in [[fidelity]] and [[findings]]. Next: the stand-in for the outer photoreceptors, so that single columns can be read; then [[Q032 where a graded cell rests|Q032]]. A decision note for a variant that marks cells graded, with every claim on [[graded transmission]] weighed, waits for that question: there is nothing yet that could be proposed as a preset.

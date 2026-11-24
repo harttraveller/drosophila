@@ -13,6 +13,7 @@ With every entry here left unused, the kernel is the published model: it matches
 7. The reduced body: stand-ins and supplied behaviours
 8. The jointed body: stand-ins
 9. The lineage preset
+10. Neurons that do not spike
 
 ---
 
@@ -27,6 +28,7 @@ With every entry here left unused, the kernel is the published model: it matches
 | Visual input at motion and loom cells | Literature harness | Yes, in that harness | Further at the eye, closer downstream. Section 4 |
 | The `settled` preset: five changes to signs and weight | Model preset | No. The default is the published model | Unknown. Section 5 |
 | The `lineage` preset: six rules for signs and weight, each with its evidence | Model preset | In the app, yes, since 2026-11-24: Simulate opens under `latest`, which points to it (the user's choice). Elsewhere a run names its preset; the graph file that is built is the published model's | Closer in its signs, by the evidence of each rule; not shown closer in what the network does. Section 9 |
+| Neurons that do not spike: a graded neuron and the four constants of its release | Kernel | No. A run marks the neurons; no preset does | Closer in kind, since the fly's early visual cells do not spike. Not closer in what the cells then do: the constants are measured by no source. Section 10 |
 | Per-fly gain, weight overlay, silencing; modulatory edges kept in the graph file | Kernel and graph file | Neutral until used | None until used. Section 6 |
 | A step of 0.5 ms | Model constant | No | Further: readouts move by 2% to 18% on MaleCNS ([[fidelity]], section [[fidelity#9. Step size\|9]]) |
 | 32-bit state; the lazy kernel | Kernel | Yes | None measurable: same spike counts ([[fidelity]], sections [[fidelity#2. The kernel against Brian2\|2]] and [[fidelity#10. 32-bit against 64-bit state\|10]]) |
@@ -167,4 +169,20 @@ Added 2026-11-24 ([[D002 the lineage preset|D002]] has the evidence for each rul
 
 - **Expected effect.** In its signs, closer to the fly by the evidence each rule cites. In what the network then does it is not shown to be closer: it comes back to rest where the published model saturates, and it is silent with no input, which a fly's brain is not.
 - **It is the same for every fly** and is written by a tool from the dataset (`uv run validate lineage`).
+
+## 10. Neurons that do not spike
+
+Added 2026-11-24 ([[graded neurons]] is the design; [[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]], the first run). A fly can mark neurons graded: [graded.rs:52](../../crates/drosophila-core/src/kernel/graded.rs#L52) `pub struct Release {`. Such a neuron keeps the published model's two equations and never fires; it releases by its voltage, all the time, and a receiving neuron's synaptic variable is drawn to the level its graded senders hold. No neuron is graded unless a run marks it, and no preset marks any. With none marked the model is the published one to the bit.
+
+| Departure from the published model | What it stands for | What would replace it |
+|---|---|---|
+| A marked neuron has no threshold, reset or refractory period | The cells of the fly's eye that signal by graded voltage ([[visual interneuron responses]], [[photoreceptor response]]) | Nothing: this part is the fly's. Which neurons to mark is the open part: recordings exist for nine cell types |
+| Release is the voltage above a fixed point, between zero and a ceiling: `release_rest` 20 mV, `release_span` 40 mV | The release of a tonic synapse against its presynaptic voltage, which no source read measures for any of these cells | A measured relation for each kind of cell, with whatever sets its working point in the dark ([[Q032 where a graded cell rests|Q032]]) |
+| A millivolt of release is worth 10 spikes a second of a spiking neuron with the same contacts: `release_rate` | The gain of a graded synapse. Chosen so that a photoreceptor moves an L1 by as much as it moves itself, from one pair of recordings | A gain measured at more than one synapse and at steady state |
+| Release moves in steps of 0.25 mV: `release_step` | Nothing: it is the grain of the arithmetic, and a finer step changes a target's voltage by less than a step is worth | Not needed |
+| A graded neuron has the model's one rest, one time constant and no conductances | The cell's own membrane, which for a photoreceptor is 20 ms in the dark and 1 to 3 ms in light ([[Juusola 2001#^c41]]) | Constants by kind of cell; a floor and a ceiling to the voltage ([[limitations#^B12|limitation B12]]) |
+
+- **Expected effect.** Closer in kind. In what the cells do, not shown closer and in one respect shown wrong: under these constants most cells of the lamina and medulla sit below the floor of their release in the dark ([[findings#45. With cells that do not spike, light reaches the medulla, and the lamina moves as the fly's does; one rule of release for every cell leaves most of them below where their release stops|finding 45]]).
+- **It takes no decision for the fly, is the same for every fly, and is off unless a run switches it on.**
+- **The light in the first run is not part of this**: it is a current held on the photoreceptors by the experimenter (section 2), and its results are labelled so.
 

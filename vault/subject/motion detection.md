@@ -78,7 +78,8 @@ Time to peak of the filter fitted to each cell's voltage response to full-field 
 
 ## In the project
 
-Not yet written.
+- The simulation does not compute motion. The harness works it out from the geometry of the scene and puts it on T4, T5 and other cells ([[limitations#^E1|limitation E1]]; [[deviations]], section [[deviations#4. Visual input at motion and loom cells|4]]).
+- With the cells of the optic lobes marked graded, a step of light over the whole eye moves T4 and T5 by under 0.5 mV ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]). No moving stimulus has been put on graded cells: that needs light on every column ([[Q023 photoreceptor columns|Q023]], step 4).
 
 ## Claims
 

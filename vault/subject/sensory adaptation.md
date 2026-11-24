@@ -61,7 +61,8 @@ How a receptor's or an early sensory cell's response to a held stimulus changes 
 
 ## In the project
 
-Not yet written.
+- The model has none: a held stimulus is a held rate, and a graded neuron's release follows its voltage for as long as it is held ([[limitations#^B10|limitation B10]]).
+- Whether a release that forgets a steady level is what keeps the fly's cells in their working range is hypothesis H2 of [[Q032 where a graded cell rests|Q032]].
 
 ## Claims
 

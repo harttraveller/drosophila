@@ -56,7 +56,8 @@ A published model of the fly's eye or early visual system: what it assumes, its 
 
 ## In the project
 
-Not yet written.
+- The project has no model of the visual system apart from the whole network. Its graded neuron ([[graded neurons]]) is nearest to the models here that use cells without spikes, and differs from each in having one rule of release for every cell where they fit a gain, a threshold or a resting level for each cell type.
+- What that costs is the first run's result: the cells are out of their working range in the dark ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]; [[Q032 where a graded cell rests|Q032]]).
 
 ## Claims
 

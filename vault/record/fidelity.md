@@ -1174,3 +1174,53 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 | R8y | Dm9 −51, R7y −7 |
 
 - **The wiring with these signs predicts which way each cell moves to light, if its senders release at rest.** A photoreceptor that depolarises inhibits L1, L2 and L3 more. L1 then releases less glutamate onto Mi1 and Tm3, its largest input and an inhibitory one, so they would rise; L2 releases less acetylcholine onto Tm1 and Tm2, so they would fall; L3 less onto Mi9 and Tm9, so they would fall. Those are the directions recorded in the fly for the six cells that were recorded ([[visual interneuron responses]]). In the model as it is none of this happens: a silent spiking cell has no release to withdraw. Whether the simulated network does it is for the experiment the design names; this is a reading of a table.
+
+## 32. Light through graded cells: the first run
+
+2026-11-24, for [[Q023 photoreceptor columns|Q023]] and [[Q032 where a graded cell rests|Q032]]. `crates/drosophila-core/experiments/light-through-graded-cells.json`, written before the kernel had graded neurons ([[graded neurons]], section 10). The brain alone under `lineage`, 1 s, measures over the last 0.2 s, by which every arm had been steady for 0.4 s or more; nothing in a run is random, so the two seeds are identical. **Light is an experimenter's input**: a current of 20 mV held on every photoreceptor in the dataset, and every "light" figure below is with it. Each arm is run dark and lit. Voltages are the mean over every cell of the type, in millivolts above the model's rest; a graded cell 20 mV below rest releases nothing.
+
+**The dataset limits what a mean can show**: under half of the L1 and L2 cells have any outer photoreceptor (section [[fidelity#31. What MaleCNS holds of the eye's first cells|31]]), so a mean over a type is over cells of which most cannot be reached by light.
+
+**Which way the recorded cell types move.**
+
+| Cell type | In the fly, to light | Recorded cells graded: dark, lit | Every optic lobe cell graded: dark, lit | Moves as the fly's? |
+|---|---|---|---|---|
+| [[L1]] | falls | −9.1, −19.8 | −12.9, −23.5 | yes, yes |
+| L2 | falls | −16.4, −26.4 | −32.3, −44.4 | yes, yes |
+| Mi1 | rises | −19.9, −19.8 | −22.9, −23.6 | no, no |
+| Tm3 | rises | −9.6, −8.3 | −13.0, −12.2 | yes, yes |
+| Tm1 | falls | −9.4, −9.8 | −21.5, −21.5 | no, no |
+| Tm2 | falls | −8.6, −9.0 | −23.9, −25.4 | no, yes |
+
+- A change counts if it is 0.5 mV or more. In the fly: [[Yang 2016#^c21]], [[Pang 2024#^c01]], [[Behnia 2014#^c01]], [[Behnia 2014#^c05]].
+- **Seven of the twelve expectations about the fly are met**: the four for the lamina, Tm3 twice, Tm2 once. Mi1 does not rise in either arm and Tm1 does not fall in either.
+- Types with no expectation, every optic lobe cell graded, dark then lit: L3 −16.2, −18.6; L4 −4.2, −5.0; L5 −14.5, −14.2; Mi4 −14.0, −15.9; Mi9 −7.5, −7.5; Tm9 −5.3, −5.4; T4 −12.2, −11.9; T5 −11.2, −11.5. The outer photoreceptors rest 0.45 mV above rest in the dark, raised by the lamina cells that reach them.
+- **Under the preset as it is**, the current makes the photoreceptors fire (548,190 spikes a second, all theirs) and nothing after them: Mi1 moves by −0.6 mV and no cell of the brain fires.
+
+**Where the cells sit in the dark.** With every optic lobe cell graded, L2, Mi1, Tm1 and Tm2 are on average more than 20 mV below rest before any light: below the point where their release stops. The L1 cells that have photoreceptors are held there too. A photoreceptor at rest releases at half its range, and its 123 contacts then hold an L1 20.6 mV down (our arithmetic: 123 × 80 steps × 0.25 mV × 0.010 per ms and mV × 5 ms × 0.16748 mV); lit, the same L1 cells go about as far down again (with only the recorded cells graded the mean over all L1 falls by 10.7 mV, which is 45.6% of them falling by 23.6; our arithmetic). So the L1 cells that light reaches have nothing left to withdraw from Mi1 and Tm3 when it comes.
+
+**The mechanism's own predictions.**
+
+| Arm | Mi1, dark then lit | Tm3, dark then lit | |
+|---|---|---|---|
+| No release at rest (`release_rest` 0) | 0, −1.1 | 0, 0.0 | Nothing rises. Mi1 falls a little: the inner photoreceptors reach it directly. The expectation written for this arm, that Mi1 would not move, is not met for that reason |
+| L1 excitatory | −15.0, −16.5 | +11.2, +9.0 | Both fall with light, where the fly's rise |
+| `release_rate` halved (5 Hz/mV) | −16.7, −16.5 | −7.9, −6.9 | As at 10: Tm3 rises by 1 mV, Mi1 does not |
+| `release_rate` doubled (20 Hz/mV) | −34.6, −35.6 | −22.7, −21.7 | The same, and L2 is 82 mV below rest when lit |
+
+**The brain in the dark.** A graded cell that releases at rest drives the spiking cells after it without any stimulus:
+
+| Arm, dark | Spikes a second, whole network | Central brain, Hz a neuron | Visual projection neurons, Hz a neuron |
+|---|---|---|---|
+| The preset as it is | 0 | 0 | 0 |
+| Recorded cells graded | 590,810 | 1.48 | 7.8 |
+| Every optic lobe cell graded | 102,520 | 1.51 | 3.2 |
+| The same, `release_rate` halved | 145,210 | 2.07 | 5.1 |
+| The same, `release_rate` doubled | 67,815 | 0.97 | 1.9 |
+
+- With only the recorded types graded, their release at rest falls on cells that still spike, and the optic lobes fire at 590,000 spikes a second in the dark.
+- Light changes the central brain's rate by less than 0.05 Hz a neuron in every arm.
+
+**Cost.** Fourteen arms of two runs each took 140 s on twelve cores, each run one simulated second of the whole network.
+
+**Expectations: 8 of 15 met.** The seven not met are the five in the first table, that light moves Mi1 under the preset as it is, and that Mi1 stays put with no release at rest.

@@ -45,7 +45,8 @@ The kinds of photoreceptor of the compound eye (R1 to R6, R7, R8 and their subty
 
 ## In the project
 
-Not yet written.
+- The simulated eye drives R7 and R8, each tied to its column by `eye_column` ([[graph file format]], section [[graph file format#10. What is added in memory when a file is opened|10]]). It does not tell pale from yellow or the dorsal rim apart: every one gets the light on its ommatidium.
+- The outer photoreceptors are in the dataset as 3,377 neurons of one type with no column, about a third of an eye's, and are not driven ([[fidelity]], section [[fidelity#31. What MaleCNS holds of the eye's first cells|31]]; [[limitations#^A6|limitation A6]]; [[Q023 photoreceptor columns|Q023]], step 4).
 
 ## Claims
 

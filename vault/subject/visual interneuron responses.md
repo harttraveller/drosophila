@@ -82,7 +82,9 @@ How the cells between the photoreceptors and the motion detectors answer light: 
 
 ## In the project
 
-Not yet written.
+- In every preset these cells spike and are silent unless driven, so none of what is on this page happens ([[limitations#^B2|limitation B2]]).
+- A run can mark them graded ([[graded neurons]]). In the first such run a step of light lowers L1 and L2 and raises Tm3, as recorded in the fly, and does not raise Mi1 or lower Tm1; most of these cells then sit below the point where their release stops ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]; [[findings#45. With cells that do not spike, light reaches the medulla, and the lamina moves as the fly's does; one rule of release for every cell leaves most of them below where their release stops|finding 45]]; [[Q032 where a graded cell rests|Q032]]).
+- No time course has been compared: the run measures a steady state.
 
 ## Claims
 

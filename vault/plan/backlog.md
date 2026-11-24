@@ -131,6 +131,19 @@ From [[D002 the lineage preset|D002]] (2026-11-24).
 - **The comparison of signs between the two connectomes has no kept tool.** The lists in `signs-carried-from-the-other-connectome.json` and `candidates-*.json` came from a scratch script. If the comparison is wanted again it belongs in `tools/validate` beside `counts`.
 - **The count tables by pair of cell types take pairs with 20 contacts in the female whatever the male has**, which lets in pairs that are small in the male only. The experiments of 2026-11-21 name those tables by digest, so the rule was left as it is; a table by pair with the criterion on both sides is not written.
 
+## Graded neurons: what is left
+
+Built 2026-11-24 as something a run switches on ([[graded neurons]]). Left out or still to do:
+
+- **The Python package has none of it**: no `set_graded`, no `Release`, no `graded` in a variant read from Python. The same gap as for the preset `lineage` (above).
+- **The app cannot mark a neuron graded or show a voltage.** Nothing in a preset uses it, so nothing is missing from what the app does now.
+- **A recording does not hold which neurons are graded.** A run with graded neurons made through `Live::act` is not reproduced from its recording alone; the bench's reports carry the variant.
+- **No timing of one fly with graded neurons** by condition ([[benchmarks]]), and no piece of the real graph among the golden files.
+- **If the cost needs it**: let a graded neuron send at most once in a set number of steps ([[graded neurons]], section 6).
+- **A neuron holding a current is always awake** in the lazy kernel, so 6,098 lit photoreceptors are stepped at every step. With a level this could be made to sleep.
+- **The stand-in for the outer photoreceptors** and **the photoreceptor's response to light** ([[Q023 photoreceptor columns|Q023]], steps 4 and 5).
+- **The receptors' own spontaneous firing as a declared stand-in** ([[Q016 resting state|Q016]]): decided on 2026-11-24 to be built switchable and on in no preset; not built.
+
 ## A mirror in the world
 
 Asked for by the user on 2026-11-20: a mirror in the simulation, to see how the fly reacts to its own reflection.
