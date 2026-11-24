@@ -1,0 +1,526 @@
+{
+ "name": "light on every column",
+ "about": "Whether the stand-in for the outer photoreceptors the dataset lacks does what it is declared to do: gives the lamina cells of a column without photoreceptors what the cells of a column with six have, in the dark and in light. The brain alone, under the preset lineage, with every cell of the optic lobes graded (graded neurons are in no preset; the constants of their release are measured by no source, and most cells are outside their working range with them: fidelity, section 32, and Q032). Light is a current of 20 mV held on the photoreceptors of the lit columns and on those columns' senders for the whole run: an experimenter's input, and every lit arm is with it. A group named 'six' is the cells of the columns that have exactly six outer photoreceptors in the dataset, 'none' those of the columns that have none. Each arm is compared over the last 0.2 s of one second. The file was written before the stand-in was built. What the medulla's cells do is measured and not predicted here.",
+ "source": "vault/design/outer photoreceptors.md; Yang et al. 2016; Pang et al. 2025",
+ "base": [
+  "lineage"
+ ],
+ "variants": [
+  {
+   "name": "dark, the dataset's photoreceptors",
+   "about": "Every cell of the optic lobes graded, nothing lit, and only the outer photoreceptors the dataset holds: the lamina cells of more than half of the columns have nothing releasing onto them.",
+   "graded": [
+    {
+     "superclass": [
+      "ol_intrinsic",
+      "ol_sensory"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "light, the dataset's photoreceptors",
+   "about": "Light on every column: a current of 20 mV on every photoreceptor that has a column. Columns without photoreceptors are not reached.",
+   "extends": [
+    "dark, the dataset's photoreceptors"
+   ],
+   "light": [
+    {
+     "current": 20.0
+    }
+   ]
+  },
+  {
+   "name": "dark, with the stand-in",
+   "about": "The same with the stand-in for the missing outer photoreceptors: one sender for each column with fewer than six, releasing at rest as a photoreceptor does.",
+   "extends": [
+    "dark, the dataset's photoreceptors"
+   ],
+   "stand_ins": [
+    "outer photoreceptors"
+   ]
+  },
+  {
+   "name": "light, with the stand-in",
+   "about": "Light on every column, on the dataset's photoreceptors and on the senders alike.",
+   "extends": [
+    "dark, with the stand-in"
+   ],
+   "light": [
+    {
+     "current": 20.0
+    }
+   ]
+  },
+  {
+   "name": "light on a column with none, with the stand-in",
+   "about": "Light on one column in the middle of the right eye, 18_19, which has no outer photoreceptor in the dataset: only its sender and its R7 and R8 are lit.",
+   "extends": [
+    "dark, with the stand-in"
+   ],
+   "light": [
+    {
+     "side": [
+      "R"
+     ],
+     "columns": [
+      "18_19"
+     ],
+     "current": 20.0
+    }
+   ]
+  },
+  {
+   "name": "light on a column with six, with the stand-in",
+   "about": "Light on one column of the right eye, 13_16, which has six outer photoreceptors of its own and so no sender.",
+   "extends": [
+    "dark, with the stand-in"
+   ],
+   "light": [
+    {
+     "side": [
+      "R"
+     ],
+     "columns": [
+      "13_16"
+     ],
+     "current": 20.0
+    }
+   ]
+  }
+ ],
+ "protocol": {
+  "brain": {
+   "seconds": 1.0,
+   "window": [
+    0.8,
+    1.0
+   ]
+  }
+ },
+ "read": {
+  "visual projection neurons": {
+   "superclass": [
+    "visual_projection"
+   ]
+  },
+  "central brain": {
+   "superclass": [
+    "cb_intrinsic"
+   ]
+  }
+ },
+ "read_voltage": {
+  "L1, six": {
+   "type": [
+    "L1"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "L1, none": {
+   "type": [
+    "L1"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "L2, six": {
+   "type": [
+    "L2"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "L2, none": {
+   "type": [
+    "L2"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "L3, six": {
+   "type": [
+    "L3"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "L3, none": {
+   "type": [
+    "L3"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Mi1, six": {
+   "type": [
+    "Mi1"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Mi1, none": {
+   "type": [
+    "Mi1"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Tm1, six": {
+   "type": [
+    "Tm1"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Tm1, none": {
+   "type": [
+    "Tm1"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Tm2, six": {
+   "type": [
+    "Tm2"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Tm2, none": {
+   "type": [
+    "Tm2"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Tm9, six": {
+   "type": [
+    "Tm9"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Tm9, none": {
+   "type": [
+    "Tm9"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Mi4, six": {
+   "type": [
+    "Mi4"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Mi4, none": {
+   "type": [
+    "Mi4"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Mi9, six": {
+   "type": [
+    "Mi9"
+   ],
+   "outer_photoreceptors": [
+    "6"
+   ]
+  },
+  "Mi9, none": {
+   "type": [
+    "Mi9"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "L1 of 18_19": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "L1 of 13_16": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  },
+  "L1, right, other columns with none": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "L2 of 18_19": {
+   "type": [
+    "L2"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "L2 of 13_16": {
+   "type": [
+    "L2"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  },
+  "L2, right, other columns with none": {
+   "type": [
+    "L2"
+   ],
+   "side": [
+    "R"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Mi1 of 18_19": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Mi1 of 13_16": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  },
+  "Mi1, right, other columns with none": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "Tm1 of 18_19": {
+   "type": [
+    "Tm1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Tm1 of 13_16": {
+   "type": [
+    "Tm1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  },
+  "Tm1, right, other columns with none": {
+   "type": [
+    "Tm1"
+   ],
+   "side": [
+    "R"
+   ],
+   "outer_photoreceptors": [
+    "0"
+   ]
+  },
+  "outer photoreceptors": {
+   "type": [
+    "R1-R6"
+   ]
+  }
+ },
+ "expect": [
+  {
+   "measure": "v:L1, none",
+   "variant": "light, the dataset's photoreceptors",
+   "is": "same",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: without the stand-in light does not reach a column that has no photoreceptor",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L1, six",
+   "variant": "light, the dataset's photoreceptors",
+   "is": "lower",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises to light",
+   "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+  },
+  {
+   "measure": "v:L1, none",
+   "variant": "dark, with the stand-in",
+   "is": "lower",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: the sender releases at rest, so the lamina cell of a column that had nothing on it is held down as the others are",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L1, six",
+   "variant": "dark, with the stand-in",
+   "is": "same",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: a column with six photoreceptors gets no sender and is as it was",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L1, none",
+   "variant": "light, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises to light",
+   "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01); here in columns lit by the stand-in"
+  },
+  {
+   "measure": "v:L1 of 18_19",
+   "variant": "light on a column with none, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: light on one column's sender moves that column's lamina cell",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L1 of 13_16",
+   "variant": "light on a column with six, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises to light; here one column lit, through its own six photoreceptors",
+   "source": "Yang et al. 2016 (claims c01, c21)"
+  },
+  {
+   "measure": "v:L2, none",
+   "variant": "light, the dataset's photoreceptors",
+   "is": "same",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: without the stand-in light does not reach a column that has no photoreceptor",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L2, six",
+   "variant": "light, the dataset's photoreceptors",
+   "is": "lower",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "L2 hyperpolarises to light",
+   "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01)"
+  },
+  {
+   "measure": "v:L2, none",
+   "variant": "dark, with the stand-in",
+   "is": "lower",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: the sender releases at rest, so the lamina cell of a column that had nothing on it is held down as the others are",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L2, six",
+   "variant": "dark, with the stand-in",
+   "is": "same",
+   "than": "dark, the dataset's photoreceptors",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: a column with six photoreceptors gets no sender and is as it was",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L2, none",
+   "variant": "light, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "L2 hyperpolarises to light",
+   "source": "Yang et al. 2016 (claims c01, c21); Pang et al. 2025 (claim c01); here in columns lit by the stand-in"
+  },
+  {
+   "measure": "v:L2 of 18_19",
+   "variant": "light on a column with none, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "not a statement about the fly: light on one column's sender moves that column's lamina cell",
+   "source": "vault/design/outer photoreceptors.md"
+  },
+  {
+   "measure": "v:L2 of 13_16",
+   "variant": "light on a column with six, with the stand-in",
+   "is": "lower",
+   "than": "dark, with the stand-in",
+   "by": 0.5,
+   "in_fly": "L2 hyperpolarises to light; here one column lit, through its own six photoreceptors",
+   "source": "Yang et al. 2016 (claims c01, c21)"
+  }
+ ],
+ "seeds": 2,
+ "tick_ms": 20.0
+}
