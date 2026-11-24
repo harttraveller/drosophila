@@ -232,10 +232,12 @@ function Toggle(props: { on: boolean; violet?: boolean; onChange: (on: boolean) 
 export function ModelChoice(props: {
   info: SessionInfo;
   presets: Preset[];
+  /** The preset `latest` points to: the most recent one. */
+  latest: string | null;
   busy: boolean;
   onOpen: (base: string[], set: Record<string, number>) => void;
 }) {
-  const { info, presets, busy, onOpen } = props;
+  const { info, presets, latest, busy, onOpen } = props;
   // What is typed and not yet applied, by constant.
   const [edits, setEdits] = useState<Record<string, string>>({});
   const chosen = presets.find((one) => info.base.length === 1 && info.base[0] === one.name);
@@ -274,9 +276,21 @@ export function ModelChoice(props: {
               {preset.name}
             </span>
           ))}
+          {latest && (
+            <span
+              className={chosen?.name === latest ? "on pointer" : "pointer"}
+              title={`The most recent preset, now ${latest}. A simulation opened under it is kept as ${latest}.`}
+              onClick={() => {
+                if (!busy && (chosen?.name !== latest || byHand > 0)) onOpen(["latest"], {});
+              }}
+            >
+              latest
+            </span>
+          )}
         </div>
       </div>
       <div className="dimmer small">
+        {chosen && chosen.name === latest && <span className="dim">latest is {latest}. </span>}
         {chosen ? chosen.about : `Presets: ${info.base.join(", ") || "none, the published model"}.`}
       </div>
       <details className="constants">

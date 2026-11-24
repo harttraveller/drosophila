@@ -454,6 +454,7 @@ impl Backend {
                 "about": preset.about,
                 "changes": preset.changes(),
             })).collect::<Vec<_>>(),
+            "latest": Variant::LATEST_IS,
             "experiments": self.config.experiments,
             "screens": self.config.screens,
             "history": self.config.history,
@@ -923,7 +924,12 @@ impl Backend {
         tick_ms: Option<f64>,
         model: &BTreeMap<String, f64>,
     ) -> Result<Value, String> {
-        let base = base.unwrap_or_else(|| vec!["settled".to_owned()]);
+        // `latest` is kept as the preset it points to now, by that preset's name.
+        let base: Vec<String> = base
+            .unwrap_or_else(|| vec!["settled".to_owned()])
+            .iter()
+            .map(|name| Variant::fixed(name).to_owned())
+            .collect();
         // The one there is ends first: two brains of this size at once are
         // more than is needed.
         drop(self.session.lock().expect("no holder panics").take());

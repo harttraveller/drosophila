@@ -248,8 +248,27 @@ fn wrong(message: String) -> SimError {
 }
 
 impl Variant {
-    /// A preset this crate carries, by name.
+    /// The name that stands for the most recent preset, whichever that is.
+    pub const LATEST: &'static str = "latest";
+
+    /// The preset `latest` points to now. It moves when a newer preset is
+    /// added, so nothing that is kept (a report, a recording) holds `latest`:
+    /// it holds the name this gives.
+    pub const LATEST_IS: &'static str = "lineage";
+
+    /// A preset's own name: what `latest` points to, and any other name as it is.
+    pub fn fixed(name: &str) -> &str {
+        if name == Self::LATEST {
+            Self::LATEST_IS
+        } else {
+            name
+        }
+    }
+
+    /// A preset this crate carries, by name. `latest` gives the most recent one,
+    /// under its own name.
     pub fn preset(name: &str) -> Option<Self> {
+        let name = Self::fixed(name);
         Self::presets()
             .into_iter()
             .find(|preset| preset.name == name)

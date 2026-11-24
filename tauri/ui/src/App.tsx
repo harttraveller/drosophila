@@ -268,6 +268,7 @@ export function App() {
       {!experiment && (
         <Simulate
           presets={status?.presets ?? []}
+          latest={status?.latest ?? null}
           kept={state}
           onKeep={change}
           onFail={fail}

@@ -151,6 +151,15 @@ textarea {
   color: var(--text);
   font-weight: 600;
 }
+/* An option that stands for another: `latest`, which points to a preset. */
+.switch span.pointer {
+  font-style: italic;
+}
+/* A row of options that is wider than its panel goes onto a second line. */
+.switchrow .switch {
+  flex-wrap: wrap;
+}
+
 .switch span.off {
   color: var(--text-3);
   cursor: default;

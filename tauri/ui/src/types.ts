@@ -166,6 +166,8 @@ export interface Status {
   senses: number;
   actions: number;
   presets: Preset[];
+  /** The preset `latest` points to now: the most recent of them. */
+  latest: string;
   history: string;
 }
 

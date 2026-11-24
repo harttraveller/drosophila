@@ -31,3 +31,12 @@ The user said to go ahead with the variant that replaces `settled`.
 - **Not done:** the Python package's presets do not include it; no graph file is built for it; the preset was not opened in the app's window and looked at. The backlog has these ("The preset `lineage`: what is left").
 - **For the user:** which preset is the default, and whether there is to be an alias `latest`. Under `lineage` the fly answers sugar about half as strongly as under `settled` and halts less at food.
 
+## And `latest`
+
+The user: "latest works. Latest could just be a special option that's essentially a pointer to whatever is the most recent preset."
+
+- **Built:** `latest` is a name the core resolves to the most recent preset it carries, `lineage` now (`Variant::LATEST_IS`). It is not in the list of presets. An experiment that names it as a base is read with the preset's own name in its place, and the app's backend does the same when a simulation is opened, so nothing that is kept says `latest` ([[bench]]; [[app design#8. What is built|app design, section 8]]).
+- **In the app:** an option after the presets on Simulate. Looked at in a headless browser with a real click.
+- **Not changed:** which preset is used when none is named. The published model is still the model's default, and Simulate still opens under `settled`. The user's answer was read as yes to the pointer; whether `latest` is also to be what opens by default was not said, and is asked.
+- The preset's description lost its last sentence about how the file is written, which is not for the app's reader.
+

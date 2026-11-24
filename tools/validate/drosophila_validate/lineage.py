@@ -47,8 +47,7 @@ ABOUT = (
     "or glutamate already; histamine inhibits; dopamine, serotonin and octopamine neurons "
     "have no fast effect; and a contact weighs the published 0.275 mV times 0.609, the ratio "
     "of FlyWire's contact counts to MaleCNS's. The evidence for each is in "
-    "vault/decision (D002) and vault/record/deviations.md. Written by `uv run validate "
-    "lineage`; not edited by hand."
+    "vault/decision (D002) and vault/record/deviations.md."
 )
 
 

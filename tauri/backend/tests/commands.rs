@@ -861,6 +861,14 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         .map(|preset| preset["name"].as_str().unwrap())
         .collect();
     assert_eq!(names, ["shiu", "settled", "lineage"]);
+    // `latest` is a pointer to the most recent of them, and a simulation opened
+    // under it says which preset that was.
+    assert_eq!(status["latest"], "lineage");
+    let latest = ask(
+        &backend,
+        json!({"cmd": "open_session", "seed": 0, "base": ["latest"]}),
+    );
+    assert_eq!(latest["base"], json!(["lineage"]));
 
     // The published model: nothing changed.
     let published = ask(

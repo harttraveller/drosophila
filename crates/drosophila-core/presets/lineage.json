@@ -1,6 +1,6 @@
 {
   "name": "lineage",
-  "about": "The published model with its signs and its weight carried over to MaleCNS on stated evidence. A neuron with no usable transmitter prediction takes the sign of its hemilineage where the lineage has one clear fast transmitter, and has no effect where none speaks for it; a local neuron of the antennal lobe inhibits unless predicted GABA or glutamate already; histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; and a contact weighs the published 0.275 mV times 0.609, the ratio of FlyWire's contact counts to MaleCNS's. The evidence for each is in vault/decision (D002) and vault/record/deviations.md. Written by `uv run validate lineage`; not edited by hand.",
+  "about": "The published model with its signs and its weight carried over to MaleCNS on stated evidence. A neuron with no usable transmitter prediction takes the sign of its hemilineage where the lineage has one clear fast transmitter, and has no effect where none speaks for it; a local neuron of the antennal lobe inhibits unless predicted GABA or glutamate already; histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; and a contact weighs the published 0.275 mV times 0.609, the ratio of FlyWire's contact counts to MaleCNS's. The evidence for each is in vault/decision (D002) and vault/record/deviations.md.",
   "model": {
     "weight": 0.16748
   },

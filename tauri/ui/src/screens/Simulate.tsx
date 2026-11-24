@@ -88,12 +88,14 @@ function formOf(thing: LiveThing): string {
 export function Simulate(props: {
   /** The presets of the model the core carries. */
   presets: Preset[];
+  /** The preset `latest` points to, if the backend says. */
+  latest: string | null;
   kept: KeptSimulation;
   onKeep: (part: Partial<KeptSimulation>) => void;
   onFail: (error: unknown) => void;
   onInfo: (info: SessionInfo | null) => void;
 }) {
-  const { kept, onKeep, onFail, onInfo, presets } = props;
+  const { kept, onKeep, onFail, onInfo, presets, latest } = props;
   const feed = useRef<LiveFeed>(empty());
   // Counts the simulations opened, and says whether one is being opened: an
   // answer about the one before must not be taken for the new one's.
@@ -633,6 +635,7 @@ export function Simulate(props: {
                 key={`model:${opened}`}
                 info={info}
                 presets={presets}
+                latest={latest}
                 busy={opening !== null}
                 onOpen={(base, set) =>
                   open(

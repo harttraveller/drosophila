@@ -162,8 +162,19 @@ fn twenty() -> f64 {
 
 impl Experiment {
     pub fn from_json(json: &str) -> Result<Self, SimError> {
-        let experiment: Self =
+        let mut experiment: Self =
             serde_json::from_str(json).map_err(|error| wrong(format!("experiment: {error}")))?;
+        // `latest` is a pointer that moves; what is run and reported is the
+        // preset it points to now, by its own name.
+        let fixed = |names: &mut Vec<String>| {
+            for name in names {
+                *name = Variant::fixed(name).to_owned();
+            }
+        };
+        fixed(&mut experiment.base);
+        for variant in &mut experiment.variants {
+            fixed(&mut variant.extends);
+        }
         if experiment
             .variants
             .iter()
