@@ -301,6 +301,12 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 
 - [[Vieira 2026#^c25|c25]] *model*. A moving dark bar is simulated by Gaussian current pulses injected into the presynaptic neurons in sequence, at a speed of 25°/s, and the delay between inputs is the inter-ommatidial angle times the cosine of the motion angle, divided by the speed.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c32|c32]] *measurement*. The receptive field of the lamina FP in the dark-adapted eye is about 45 degrees vertically and more than 45 degrees horizontally, while R1-6 photoreceptors have about 1.5 degrees.
+
 ### [[Wernet 2011]]
 
 Drosophila melanogaster (Oregon R for the electron microscopy; GAL4 and UAS lines for behaviour); mated females 1 to 3 days old for behaviour at 34 °C; fixed eyes, electron microscopy of rhabdomere cross-sections; behaviour of walking populations under polarized light.

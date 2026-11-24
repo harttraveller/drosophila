@@ -653,6 +653,12 @@ Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photo
 - [[Turner 2021#^c12|c12]] *measurement*. The outgoing connection strengths from every region follow a log-normal distribution, by cell count and by T-bar count, so that they span several orders of magnitude.
 - [[Turner 2021#^c18|c18]] *interpretation*. The authors conclude that synapse-level connectivity does not much constrain functional connectivity at the mesoscale, though synapse count matters for smaller, functionally defined circuits.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c04|c04]] *anatomy*. The ring of axon terminals of R1 to R6 forms about 1300 tetradic output synapses in a cartridge, with the LMCs L1, L2 and L3 as postsynaptic elements; R7 and R8, L4, L5, T1, C2 and the lamina amacrine cells are the smaller elements of the cartridge.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.

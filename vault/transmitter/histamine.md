@@ -255,6 +255,15 @@ Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed
 - [[Pang 2024#^c12|c12]] *observation*. In flies null for the histamine-gated chloride channel ort, L2 does not respond to light.
 - [[Pang 2024#^c13|c13]] *observation*. Restoring ort in L2 alone in an ort-null fly brings back the photoreceptor-driven first phase and a biphasic response to both light and dark flashes.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c37|c37]] *observation*. The photoreceptor axon to LMC synapses are sign inverting: a depolarization of the photoreceptor terminal hyperpolarizes the LMC.
+- [[Weckstrom 2010#^c41|c41]] *interpretation*. The hyperpolarization of the extracellular space in the dark depolarizes the presynaptic membrane to -30 mV, into the operating range of the L-type Ca²⁺ channels thought to sustain transmitter release, and so promotes tonic synaptic activity.
+- [[Weckstrom 2010#^c46|c46]] *interpretation*. The faster mechanisms that form the first few milliseconds of the transients are not identified; candidates are presynaptic and postsynaptic voltage-gated channels, feedback from the amacrine cells, and rapid desensitization of the postsynaptic histamine-gated chloride channels.
+- [[Weckstrom 2010#^c48|c48]] *interpretation*. The article takes the similarity to indicate that the synaptic chloride conductance of the LMCs, or fast mechanisms tightly coupled to it, makes a significant contribution to the FP.
+
 ### [[Zheng 2006]]
 
 Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.

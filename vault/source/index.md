@@ -1861,13 +1861,12 @@ Hardie RC. A histamine-activated chloride channel involved in neurotransmission 
 - B · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B5|B5]]
 
-#### [ ] Weckström 2010
+#### [x] Weckström 2010
 
 Weckström M, Laughlin S. Extracellular potentials modify the transfer of information at photoreceptor output synapses in the blowfly compound eye. *The Journal of Neuroscience* 30(28):9557-66, 2010.
 
 - **Why:** Stands in for Laughlin 1987, which is behind a paywall, and is by one of its authors: by its abstract, the first synapse's high gain, what keeps release going in the dark (the space outside the terminals sits 30 mV below the retina), and how the potential of that space re-sets the synapse's working range as the light changes. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
-- **Link:** [doi:10.1523/JNEUROSCI.6122-09.2010](https://doi.org/10.1523/JNEUROSCI.6122-09.2010) · free to read in a browser at PubMed Central (PMC6632427); the library's own interface says the publisher does not allow the full text to be downloaded by a program (2026-11-24), so it is for the user to save
-- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1523/JNEUROSCI.6122-09.2010): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Link:** [doi:10.1523/JNEUROSCI.6122-09.2010](https://doi.org/10.1523/JNEUROSCI.6122-09.2010) · free to read in a browser at PubMed Central (PMC6632427); the library's own interface says the publisher does not allow the full text to be downloaded by a program (2026-11-24). Saved by the user and read into the vault on 2026-11-24.
 - **Folder:** `weckstrom-2010` · [[Weckstrom 2010]]
 - A · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model

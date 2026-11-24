@@ -324,6 +324,14 @@ A review of the authors' own computational model of one Drosophila R1-R6 photore
 
 - [[Song 2017#^c23|c23]] *anatomy*. A typical R1 to R6 photoreceptor of Drosophila has 30,000 microvilli, and that of the blowfly Calliphora 90,000.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c02|c02]] *anatomy*. A cartridge of the blowfly lamina is a glial-bound cylinder holding the axon terminals and output synapses of the six achromatic photoreceptors R1 to R6, whose axons reach it by neural superposition, so that the six code one image pixel.
+- [[Weckstrom 2010#^c03|c03]] *anatomy*. The six photoreceptor axon terminals of a cartridge synapse onto the three large monopolar cells L1, L2 and L3.
+- [[Weckstrom 2010#^c04|c04]] *anatomy*. The ring of axon terminals of R1 to R6 forms about 1300 tetradic output synapses in a cartridge, with the LMCs L1, L2 and L3 as postsynaptic elements; R7 and R8, L4, L5, T1, C2 and the lamina amacrine cells are the smaller elements of the cartridge.
+
 ### [[Wernet 2011]]
 
 Drosophila melanogaster (Oregon R for the electron microscopy; GAL4 and UAS lines for behaviour); mated females 1 to 3 days old for behaviour at 34 °C; fixed eyes, electron microscopy of rhabdomere cross-sections; behaviour of walking populations under polarized light.

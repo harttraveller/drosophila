@@ -190,6 +190,17 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 
 - [[Vieira 2026#^c37|c37]] *model*. The model's passive membrane is a specific membrane resistance of 20 kΩ·cm², an axial resistivity of 250 Ω·cm and a specific capacitance of 1 µF/cm², taken as standard for invertebrate neurons and consistent with input resistance measured in T4 neurons.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c16|c16]] *measurement*. Permeabilizing a photoreceptor soma in the retina depolarizes it from an initial resting potential of about -55 mV to zero relative to the reference in the retinal extracellular space, and its input resistance falls from over 25 MΩ to 1 to 2 MΩ.
+- [[Weckstrom 2010#^c25|c25]] *measurement*. In the extracellular space of the retina the input resistance to an indifferent electrode in the hemolymph is 1.5 MΩ (SD 0.79, n = 5) regardless of the mean illumination.
+- [[Weckstrom 2010#^c26|c26]] *measurement*. The input resistance of the extracellular space within a lamina cartridge, to the indifferent electrode, is 6.0 ± 0.45 MΩ (n = 10) in the dark-adapted blowfly.
+- [[Weckstrom 2010#^c27|c27]] *measurement*. The input resistance of the extracellular space within a lamina cartridge, to the indifferent electrode, is 7.8 ± 0.78 MΩ (n = 6) in the light-adapted blowfly (10^6 photons/s), more than in the dark.
+- [[Weckstrom 2010#^c50|c50]] *interpretation*. The increase of the cartridge's electrical isolation with light, together with the fall of its apparent capacitance from 0.7 to 0.5 nF, is taken to mean that the barrier membrane loses conductance and effective area; the barrier is thought to be the glial cells, since photoreceptor and LMC axons lower their resistance in light.
+- [[Weckstrom 2010#^c51|c51]] *model*. With the measured extracellular resistance of 8 MΩ, about 2.5 nA is needed to generate a 20 mV FP in the light-adapted steady state.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.

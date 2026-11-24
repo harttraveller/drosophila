@@ -258,6 +258,13 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 - [[Vieira 2026#^c27|c27]] *model*. The inhibitory presynaptic neuron's signal is low-pass filtered by raising its membrane capacitance.
 - [[Vieira 2026#^c37|c37]] *model*. The model's passive membrane is a specific membrane resistance of 20 kΩ·cm², an axial resistivity of 250 Ω·cm and a specific capacitance of 1 µF/cm², taken as standard for invertebrate neurons and consistent with input resistance measured in T4 neurons.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c24|c24]] *measurement*. The FP has a characteristically slow rise: its step response to small-intensity pulses rises as a first-order exponential with a time constant of 30 ms (SD 20.1, n = 7); with higher intensity pulses the response is faster and its shape more complicated.
+- [[Weckstrom 2010#^c28|c28]] *measurement*. The charging curves of the cartridge's extracellular space follow first-order kinetics only roughly; the first-order time constants fitted to them are 4.2 ms in the dark-adapted and 4.0 ms in the light-adapted blowfly.
+
 ### [[Zheng 2006]]
 
 Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.

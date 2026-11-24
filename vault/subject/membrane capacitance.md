@@ -135,6 +135,13 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 
 - [[Vieira 2026#^c37|c37]] *model*. The model's passive membrane is a specific membrane resistance of 20 kΩ·cm², an axial resistivity of 250 Ω·cm and a specific capacitance of 1 µF/cm², taken as standard for invertebrate neurons and consistent with input resistance measured in T4 neurons.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c29|c29]] *measurement*. The apparent capacitance of the extracellular space within a cartridge, found by dividing the time constants by the mean input resistances, is 0.71 nF in the dark-adapted and 0.51 nF in the light-adapted blowfly.
+- [[Weckstrom 2010#^c50|c50]] *interpretation*. The increase of the cartridge's electrical isolation with light, together with the fall of its apparent capacitance from 0.7 to 0.5 nF, is taken to mean that the barrier membrane loses conductance and effective area; the barrier is thought to be the glial cells, since photoreceptor and LMC axons lower their resistance in light.
+
 ### [[Yang 2016]]
 
 Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.

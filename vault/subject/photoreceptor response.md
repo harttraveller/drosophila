@@ -465,6 +465,20 @@ A review of the authors' own computational model of one Drosophila R1-R6 photore
 - [[Song 2017#^c23|c23]] *anatomy*. A typical R1 to R6 photoreceptor of Drosophila has 30,000 microvilli, and that of the blowfly Calliphora 90,000.
 - [[Song 2017#^c24|c24]] *model*. The model treats only fast adaptation, from milliseconds to about a second; longer-term adaptation is left out.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c09|c09]] *measurement*. The FP of a cartridge depolarizes in a graded way with light intensity, to about 20 mV at the highest intensities available; the response contains less noise than recordings from photoreceptors.
+- [[Weckstrom 2010#^c10|c10]] *measurement*. The variance of the voltage response over 100 ms at 10^5 photons/s was about 0.1 mV² in recordings from photoreceptor axons and about 0.02 mV² in the FP (n = 4).
+- [[Weckstrom 2010#^c12|c12]] *measurement*. The dark resting potential of photoreceptor axon terminals in the lamina, relative to the retinal extracellular space and hence the hemolymph, is -60.3 mV (SD 3.9, n = 32).
+- [[Weckstrom 2010#^c15|c15]] *measurement*. Subtracting the mean extracellular dark potential of -27.6 mV gives dark transmembrane potentials of -33 mV in the photoreceptor axon terminals, -14 mV in L1 and L2 and -31 mV in L3.
+- [[Weckstrom 2010#^c16|c16]] *measurement*. Permeabilizing a photoreceptor soma in the retina depolarizes it from an initial resting potential of about -55 mV to zero relative to the reference in the retinal extracellular space, and its input resistance falls from over 25 MΩ to 1 to 2 MΩ.
+- [[Weckstrom 2010#^c31|c31]] *measurement*. The focal extracellular response of the retina to a light step has a biphasic onset, a small depolarization followed by a slow hyperpolarization that peaks 25 to 30 ms after the stimulus is turned off at -6.5 mV (SD 1.9).
+- [[Weckstrom 2010#^c33|c33]] *observation*. Subtracting the FP from the intracellular light responses changes them greatly: axon responses are smaller and more transient, and the LMCs show a larger sustained response after the initial on-transient.
+- [[Weckstrom 2010#^c34|c34]] *measurement*. A 300 ms light pulse delivered to the dark-adapted photoreceptor depolarizes the presynaptic terminal by more than 20 mV, before the FP is subtracted.
+- [[Weckstrom 2010#^c38|c38]] *observation*. The frequency response of the FP is a low-passed version of the frequency response of the photoreceptor soma.
+
 ### [[Wernet 2011]]
 
 Drosophila melanogaster (Oregon R for the electron microscopy; GAL4 and UAS lines for behaviour); mated females 1 to 3 days old for behaviour at 34 °C; fixed eyes, electron microscopy of rhabdomere cross-sections; behaviour of walking populations under polarized light.

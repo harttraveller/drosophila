@@ -59,6 +59,12 @@ How a receptor's or an early sensory cell's response to a held stimulus changes 
 - The first-order time constant of a photoreceptor's adaptation at the mean light, which the pages give as 2 to 3 s ([[Juusola 2017#^c07]], [[Dau 2016#^c24]]) and as 15 to 20 s for the mean ([[Dau 2016#^c23]]); these are different measures and the sources do not reconcile them.
 - All the adaptation constants of R1-R6 are from the dorsal or somatic recording and one wavelength (green or 525 nm); the other receptor types are not given.
 
+*Added later on 2026-11-24, from the six sources read for the eye's first synapse.* The detail is in [[Q032 where a graded cell rests|Q032]].
+
+- **The first synapse adapts as well as the photoreceptor.** Its gain falls and its filtering goes from low-pass to high-pass as the light brightens, in the blowfly ([[Juusola 1995a#^c45]], [[Juusola 1995a#^c46]]); the lamina cell's mean potential comes back to its dark level in bright light ([[Juusola 1995a#^c12]]). In *Drosophila* the lamina cell's output grows over repeated stimulation with a time constant of 1.4 to 5.4 s, by the light level ([[Zheng 2009#^c18]]), and that needs the receptor's sensitivity and the feedback from L2 ([[Nikolaev 2009#^c10]], [[Nikolaev 2009#^c23]]).
+- **One mechanism of it, in the blowfly, is not a synapse.** The potential of the space around the terminals rises with light by up to about 20 mV, with a time constant of 30 ms for dim steps, and is subtracted from the photoreceptor's signal at the terminal ([[Weckstrom 2010#^c23]], [[Weckstrom 2010#^c24]], [[Weckstrom 2010#^c35]]); it holds 10 to 15 mV for as long as a bright background lasts ([[Weckstrom 2010#^c19]]). The article ascribes to it at least 20 mV of the shift of the synapse's curve by bright backgrounds ([[Weckstrom 2010#^c43]], an interpretation; the shift itself is another article's number). The cartridge is also more isolated in light, 7.8 against 6.0 MΩ ([[Weckstrom 2010#^c26]], [[Weckstrom 2010#^c27]]).
+- **Three time scales, then, at one synapse**: milliseconds for the first of the transient, which no source read explains ([[Weckstrom 2010#^c46]]); tens of milliseconds for the space's potential; seconds for the gain in *Drosophila*.
+
 ## In the project
 
 - The model has none: a held stimulus is a held rate, and a graded neuron's release follows its voltage for as long as it is held ([[limitations#^B10|limitation B10]]).
@@ -414,6 +420,32 @@ A review of the authors' own computational model of one Drosophila R1-R6 photore
 - [[Song 2017#^c17|c17]] *model*. The voltage feedback compresses the signal little in dim light and strongly in bright light, and so brings responses to the same contrast series at different mean light levels closer together.
 - [[Song 2017#^c20|c20]] *model*. Variable bumps from the many microvilli sum to a response waveform that varies little, at different mean light levels, for the same naturalistic contrast series.
 - [[Song 2017#^c24|c24]] *model*. The model treats only fast adaptation, from milliseconds to about a second; longer-term adaptation is left out.
+
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c08|c08]] *measurement*. Light depolarizes the extracellular space of the cartridge, by up to 20 mV.
+- [[Weckstrom 2010#^c11|c11]] *observation*. At high light levels the FP has small rounded transients at the onset of the stimulus.
+- [[Weckstrom 2010#^c19|c19]] *measurement*. In a bright steady light (background of 10^6 photons/s) the steady-state depolarization of the FP is 10 to 15 mV, and negative contrast steps give larger responses than positive ones.
+- [[Weckstrom 2010#^c20|c20]] *observation*. At a low background (10^3 photons/s) the responses of the FP to increments and decrements vary approximately linearly with stimulus contrast.
+- [[Weckstrom 2010#^c21|c21]] *measurement*. Against a background of 10^6 photons/s, a 2 ms pulse of contrast -1.0 gives an FP response of -1.7 mV (SD 2.0) and a 2 ms pulse of contrast +1.0 gives +0.70 mV (SD 0.84).
+- [[Weckstrom 2010#^c22|c22]] *measurement*. Against a background of 10^6 photons/s, 300 ms contrast steps of -1.0 and +1.0 give FP responses of -13 mV (SD 1.0) and +4.7 mV (SD 0.84).
+- [[Weckstrom 2010#^c27|c27]] *measurement*. The input resistance of the extracellular space within a lamina cartridge, to the indifferent electrode, is 7.8 ± 0.78 MΩ (n = 6) in the light-adapted blowfly (10^6 photons/s), more than in the dark.
+- [[Weckstrom 2010#^c28|c28]] *measurement*. The charging curves of the cartridge's extracellular space follow first-order kinetics only roughly; the first-order time constants fitted to them are 4.2 ms in the dark-adapted and 4.0 ms in the light-adapted blowfly.
+- [[Weckstrom 2010#^c29|c29]] *measurement*. The apparent capacitance of the extracellular space within a cartridge, found by dividing the time constants by the mean input resistances, is 0.71 nF in the dark-adapted and 0.51 nF in the light-adapted blowfly.
+- [[Weckstrom 2010#^c33|c33]] *observation*. Subtracting the FP from the intracellular light responses changes them greatly: axon responses are smaller and more transient, and the LMCs show a larger sustained response after the initial on-transient.
+- [[Weckstrom 2010#^c35|c35]] *model*. Subtracting the FP cuts the presynaptic depolarization from the more than 20 mV of the axon record back to about 1.5 mV, which the article calls well within the synapse's previously measured operating range.
+- [[Weckstrom 2010#^c36|c36]] *observation*. The FP is slower than the photoreceptor's presynaptic signal and so produces transients when subtracted: the estimated presynaptic transient is not as sharp in the first few milliseconds as the response recorded from an LMC, in the dark-adapted and in the light-adapted cases, at the onsets and offsets of increments and decrements.
+- [[Weckstrom 2010#^c39|c39]] *model*. Subtracting the FP's frequency response from that of the photoreceptor soma gives a predicted presynaptic frequency response with the same high-pass character as the synaptic transfer function under light adaptation, and the high-frequency ends differ.
+- [[Weckstrom 2010#^c40|c40]] *interpretation*. Light-adapted, the extracellular potential contributes to whitening at frequencies below about 40 Hz.
+- [[Weckstrom 2010#^c42|c42]] *interpretation*. Polarization of the extracellular space is said to contribute to the tonic synaptic activity that promotes the high gain, to synaptic range shifting, to spatial and temporal high-pass filtering, and to the intensity-dependent adaptation of high-pass filtering.
+- [[Weckstrom 2010#^c43|c43]] *interpretation*. At least 20 mV of the shift of the synaptic characteristic curve by bright background light can be accounted for by the field potential, and the authors think this probably underestimates the contribution.
+- [[Weckstrom 2010#^c44|c44]] *observation*. The later decay of the postsynaptic LMC response closely follows the shape of the extracellular potential, though the extracellular potential is not fast enough to form the first few milliseconds of the transients.
+- [[Weckstrom 2010#^c45|c45]] *interpretation*. The authors take the close correspondence between the LMC's decay and the extracellular potential as strong evidence that changes in the extracellular potential shape the postsynaptic response by controlling transmitter release.
+- [[Weckstrom 2010#^c46|c46]] *interpretation*. The faster mechanisms that form the first few milliseconds of the transients are not identified; candidates are presynaptic and postsynaptic voltage-gated channels, feedback from the amacrine cells, and rapid desensitization of the postsynaptic histamine-gated chloride channels.
+- [[Weckstrom 2010#^c50|c50]] *interpretation*. The increase of the cartridge's electrical isolation with light, together with the fall of its apparent capacitance from 0.7 to 0.5 nF, is taken to mean that the barrier membrane loses conductance and effective area; the barrier is thought to be the glial cells, since photoreceptor and LMC axons lower their resistance in light.
+- [[Weckstrom 2010#^c53|c53]] *interpretation*. The FP can reset the synaptic operating range, produce response transients, and subtract redundant low frequencies, forming an electrical feedback loop that modifies presynaptic signals without feedback synapses.
 
 ### [[Yang 2016]]
 

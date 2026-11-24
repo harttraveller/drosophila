@@ -69,6 +69,13 @@ The voltage across a neuron's membrane when it is not being driven.
 
 **For it:** none of these claims. The nearest is Behnia's −50 to −60 mV for a medulla neuron ([[Behnia 2014#^c22]]), which was held and not measured.
 
+*Added later on 2026-11-24, from [[Weckstrom 2010]] and [[Mansour 2026]]: the first cells of the eye in two larger flies.*
+
+- **Blowfly, in the dark, against the body** (sharp electrodes; means of cells kept only if below a limit, so the limits shape them): photoreceptor terminals in the lamina −60.3 ± 3.9 mV (SD, 32 cells; [[Weckstrom 2010#^c12]]), L1 and L2 −41.6 ± 8.1 mV (18; [[Weckstrom 2010#^c13]]), cells taken to be L3 −59 ± 8.4 mV (7; [[Weckstrom 2010#^c14]]).
+- **The same cells across their own membranes.** The space around them in the lamina is 27.6 mV below the retina's ([[Weckstrom 2010#^c05]]), so the article puts the terminal at −33 mV, L1 and L2 at −14 mV and L3 at −31 mV ([[Weckstrom 2010#^c15]], by subtracting one mean from others). A voltage recorded against the body is therefore not the voltage a channel in that cell's membrane sees. The *Drosophila* recordings in the table above are against the body too; whether the same correction applies to them is not known to the project.
+- **Housefly:** only the limits for keeping a recording, below −60 mV for photoreceptors and below −30 mV for lamina cells ([[Mansour 2026#^c01]], [[Mansour 2026#^c02]]).
+- **L1 and L2 rest about 19 mV above the photoreceptor's terminal and about 17 mV above L3** (our arithmetic, from the three means). The model gives every cell one resting level.
+
 ## In the project
 
 - One value for every neuron, which is also the value a neuron is reset to after a spike: [model.rs:68](../../crates/drosophila-core/src/kernel/model.rs#L68) `v_rest: -52.0,`
@@ -339,6 +346,24 @@ Drosophila melanogaster R1-R6 outer photoreceptors. Whole-cell voltage clamp of 
 - [[Song 2012#^c22|c22]] *model*. The model's membrane voltage is initialised at the resting potential of -70 mV.
 - [[Song 2012#^c23|c23]] *model*. The conductance of the chloride leak sets the resting potential of the model cell, and the light-dependent conductance is not a separate part of the cell body, since the cascade stands for it.
 - [[Song 2012#^c27|c27]] *measurement*. Cells chosen for the recordings had a dark-adapted resting potential below -60 mV and responses above 50 mV to saturating light impulses.
+
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c01|c01]] *definition*. The presynaptic membrane potential at the photoreceptor synapse is defined as the intracellular potential of the photoreceptor axon, relative to a reference, minus the extracellular potential (the field potential, FP) next to the synapse, relative to the same reference; the same holds for the membrane potential of the postsynaptic LMC.
+- [[Weckstrom 2010#^c05|c05]] *measurement*. In the dark the extracellular space of a lamina cartridge is 27.6 mV (SD 3.5, n = 21) hyperpolarized relative to the extracellular space of the retina.
+- [[Weckstrom 2010#^c06|c06]] *measurement*. In permeabilized cells (31 recordings) the potential of the extracellular space of a cartridge in the dark was about -20 to -30 mV.
+- [[Weckstrom 2010#^c07|c07]] *measurement*. In the dark the potential of the extracellular space is about -30 mV relative to the body cavity.
+- [[Weckstrom 2010#^c12|c12]] *measurement*. The dark resting potential of photoreceptor axon terminals in the lamina, relative to the retinal extracellular space and hence the hemolymph, is -60.3 mV (SD 3.9, n = 32).
+- [[Weckstrom 2010#^c13|c13]] *measurement*. The dark resting potential of the LMCs L1 and L2, relative to the retinal extracellular space and hence the hemolymph, is -41.6 mV (SD 8.1, n = 18).
+- [[Weckstrom 2010#^c14|c14]] *measurement*. The dark resting potential of putative L3 cells, relative to the retinal extracellular space and hence the hemolymph, is -59 mV (SD 8.4, n = 7).
+- [[Weckstrom 2010#^c15|c15]] *measurement*. Subtracting the mean extracellular dark potential of -27.6 mV gives dark transmembrane potentials of -33 mV in the photoreceptor axon terminals, -14 mV in L1 and L2 and -31 mV in L3.
+- [[Weckstrom 2010#^c16|c16]] *measurement*. Permeabilizing a photoreceptor soma in the retina depolarizes it from an initial resting potential of about -55 mV to zero relative to the reference in the retinal extracellular space, and its input resistance falls from over 25 MΩ to 1 to 2 MΩ.
+- [[Weckstrom 2010#^c17|c17]] *observation*. In the one LMC shown in Figure 2, the original dark resting potential was -55 mV; permeabilization with DMSO moved it to a final -32 mV, taken to indicate the lamina extracellular space, while the hyperpolarizing light response gave way to a depolarizing one.
+- [[Weckstrom 2010#^c30|c30]] *observation*. The electrode at the base of the eye, used as the usual reference, did not pick up the extracellular change near the stimulated photoreceptors, and its potential is taken as equal to the ground in the body cavity for all practical purposes.
+- [[Weckstrom 2010#^c41|c41]] *interpretation*. The hyperpolarization of the extracellular space in the dark depolarizes the presynaptic membrane to -30 mV, into the operating range of the L-type Ca²⁺ channels thought to sustain transmitter release, and so promotes tonic synaptic activity.
+- [[Weckstrom 2010#^c49|c49]] *interpretation*. The processes that hyperpolarize the lamina extracellular space in the dark are not identified; currents that maintain ionic gradients across glial membranes and electrogenic ion pumps in LMCs could contribute.
 
 ### [[Zheng 2006]]
 

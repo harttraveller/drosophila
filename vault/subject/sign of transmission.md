@@ -820,6 +820,12 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 - [[Vieira 2026#^c18|c18]] *interpretation*. During motion in the antipreferred direction, shunting inhibition is stated to cancel coincident inputs to T4 and T5 neurons.
 - [[Vieira 2026#^c24|c24]] *model*. In the circuit model the reversal potential is 0 mV at the excitatory synapses and -60 mV at the inhibitory synapse.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c37|c37]] *observation*. The photoreceptor axon to LMC synapses are sign inverting: a depolarization of the photoreceptor terminal hyperpolarizes the LMC.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.

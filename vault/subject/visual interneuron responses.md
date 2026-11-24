@@ -778,6 +778,21 @@ Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel 
 - [[Vieira 2026#^c15|c15]] *model*. Although Para is confined to the axon, the supralinearity is also detectable in the model's axon terminal and, to a similar extent, in the soma.
 - [[Vieira 2026#^c40|c40]] *model*. With sodium channels moved from the axon to the whole cell at the same total conductance, the model T5 neuron stays silent for dendritic input that made it spike before, and a refit of the uniform conductance fails to restore the spike pattern.
 
+### [[Weckstrom 2010]]
+
+Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+
+- [[Weckstrom 2010#^c03|c03]] *anatomy*. The six photoreceptor axon terminals of a cartridge synapse onto the three large monopolar cells L1, L2 and L3.
+- [[Weckstrom 2010#^c13|c13]] *measurement*. The dark resting potential of the LMCs L1 and L2, relative to the retinal extracellular space and hence the hemolymph, is -41.6 mV (SD 8.1, n = 18).
+- [[Weckstrom 2010#^c14|c14]] *measurement*. The dark resting potential of putative L3 cells, relative to the retinal extracellular space and hence the hemolymph, is -59 mV (SD 8.4, n = 7).
+- [[Weckstrom 2010#^c17|c17]] *observation*. In the one LMC shown in Figure 2, the original dark resting potential was -55 mV; permeabilization with DMSO moved it to a final -32 mV, taken to indicate the lamina extracellular space, while the hyperpolarizing light response gave way to a depolarizing one.
+- [[Weckstrom 2010#^c18|c18]] *observation*. The FPs recorded from permeabilized photoreceptor axon terminals, L1, L2 and L3 were essentially identical.
+- [[Weckstrom 2010#^c33|c33]] *observation*. Subtracting the FP from the intracellular light responses changes them greatly: axon responses are smaller and more transient, and the LMCs show a larger sustained response after the initial on-transient.
+- [[Weckstrom 2010#^c36|c36]] *observation*. The FP is slower than the photoreceptor's presynaptic signal and so produces transients when subtracted: the estimated presynaptic transient is not as sharp in the first few milliseconds as the response recorded from an LMC, in the dark-adapted and in the light-adapted cases, at the onsets and offsets of increments and decrements.
+- [[Weckstrom 2010#^c44|c44]] *observation*. The later decay of the postsynaptic LMC response closely follows the shape of the extracellular potential, though the extracellular potential is not fast enough to form the first few milliseconds of the transients.
+- [[Weckstrom 2010#^c47|c47]] *observation*. The time course of the current needed to create the light response of the FP, taken as the first time derivative of the FP, is strikingly similar to that of the synaptic currents recorded from LMCs by single-electrode voltage clamp at the dark resting potential, with some differences.
+- [[Weckstrom 2010#^c48|c48]] *interpretation*. The article takes the similarity to indicate that the synaptic chloride conductance of the LMCs, or fast mechanisms tightly coupled to it, makes a significant contribution to the FP.
+
 ### [[Yang 2016]]
 
 Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.

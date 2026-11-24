@@ -1,4 +1,400 @@
-## Sources
+---
+kind: source
+key: weckstrom-2010
+title: "Extracellular Potentials Modify the Transfer of Information at Photoreceptor Output Synapses in the Blowfly Compound Eye"
+authors: Weckström M, Laughlin S
+year: 2010
+journal: The Journal of Neuroscience 30(28):9557-9566
+doi: 10.1523/JNEUROSCI.6122-09.2010
+stage: partial
+text: paper/9557.full.md
+conditions: Blowfly (Calliphora vicina), intact restrained animals; sex, age, temperature not stated. Intracellular and extracellular recording (single-electrode current clamp and voltage clamp) from photoreceptor somata and axon terminals and from large monopolar cells (LMCs) L1 to L3, with a 555 nm LED stimulus of 0.8 degrees; light in photons absorbed per R1-6 photoreceptor per second. Potentials are relative to the retinal extracellular space unless the claim says the body cavity.
+read: 2026-11-24, for the eye's first synapse: what a graded cell releases at rest and how its working point is set; the whole text (abstract to concluding remarks) and the figure legends; from a PDF, numbers looked at on the page (pages 1 and 3 to 9 as pictures); no figure values read off a plot.
+---
+Recordings in the blowfly lamina of the extracellular "field potential" (FP) of a lamina cartridge, in the dark and in light, made by turning an impaled cell into an extracellular probe with detergent (DMSO) and then with potassium acetate electrodes. The FP is set against the intracellular recordings of photoreceptor axon terminals and LMCs to give the transmembrane voltage of the presynaptic terminal, and the resistance of the cartridge's extracellular space is measured by current pulses. The article is about a blowfly, not Drosophila; every number below is Calliphora's.
+
+## Conditions
+
+- Animal: blowfly, *Calliphora vicina*, intact restrained, head capsule opened behind the eye; sex, age, strain, rearing and temperature not stated.
+- Recordings: 23 photoreceptor somata in the retina, 32 photoreceptor axons and 53 LMCs in the lamina; 57 recordings of FPs in lamina cartridges. 31 recordings from permeabilized cells (3 axons, 28 LMCs).
+- Electrodes: 2 M K-acetate and 4 mM KCl, pH 6.5, 70 to 170 MΩ for intracellular recordings; blunt electrodes under 60 MΩ for FPs. Single-electrode current clamp and voltage clamp; switching 2.5 to 5 kHz.
+- Reference: an Ag-AgCl indifferent electrode, less than 0.5 mm deep, in the base of the ipsilateral retina (usually) or in the hemolymph of the thorax. Only photoreceptors in the upper half of the eye were stimulated, so the electrode at the base is taken as equal to the ground in the body cavity ([[Weckstrom 2010#^c30]]).
+- Cells identified by functional criteria (R1-6, L1 to L3); other cartridge cells (L4, L5, T1, C2, amacrine cells, glia) were not encountered.
+- Admission criteria: dark resting potential more negative than -55 mV for photoreceptor somata and axons, -30 mV for L1 and L2 and -55 mV for L3; saturated light response over 50 mV in somata, 30 mV in axons and 20 mV in LMCs; input resistance over 25 MΩ in somata, 50 MΩ in axons, 10 MΩ in L1 and L2 and 20 MΩ in L3. LMCs that depolarized above the dark level during prolonged light were excluded as damaged cells picking up the FP. For an FP: dark level between -30 and -20 mV, about 5 MΩ to the indifferent electrode, a slow noiseless light response over 20 mV. **The means given below are therefore of cells and recordings that met these criteria**, and the admitted ranges are not free.
+- Stimulus: green 555 nm LED, 0.8 degrees across, which mainly stimulates R1-6; intensity in photons absorbed per R1-6 photoreceptor per second, calibrated by counting single-photon bumps at low light. The article says this is not meant to be an exact flux for each cell. Brief flashes (2 ms), 300 ms pulses, steps to new backgrounds, increments and decrements about a background (10^3 or 10^6 photons/s), pseudorandom light for frequency responses.
+- Permeabilization: 2.5 mM DMSO in the electrode, current -0.25 to -1.0 nA; about 5 to 25 min for an LMC, over 40 min for a photoreceptor.
+- Transmembrane voltage is taken as the intracellular voltage minus the FP, both relative to one reference, supposing the two in series ([[Weckstrom 2010#^c01]]).
+
+## Claims
+
+- The presynaptic membrane potential at the photoreceptor synapse is defined as the intracellular potential of the photoreceptor axon, relative to a reference, minus the extracellular potential (the field potential, FP) next to the synapse, relative to the same reference; the same holds for the membrane potential of the postsynaptic LMC. ^c01
+    - kind:: definition
+    - where:: Results, "Experimental approach"; Figure 1C
+    - quote:: "Thus, the presynaptic membrane potential at the photoreceptor synapses is defined as the intracellular potential recorded from within the photoreceptor axon relative to a reference potential, minus the"
+    - quote:: "The same argument applies to the membrane potential of the postsynaptic LMC, within the cartridge."
+    - about:: [[resting membrane potential]], [[graded transmission]]
+    - note:: Blowfly. The article says this follows from the extracellular resistance barriers that make each of retina, lamina cartridge and hemolymph a compartment of its own.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- A cartridge of the blowfly lamina is a glial-bound cylinder holding the axon terminals and output synapses of the six achromatic photoreceptors R1 to R6, whose axons reach it by neural superposition, so that the six code one image pixel. ^c02
+    - kind:: anatomy
+    - where:: Introduction
+    - quote:: "These six photoreceptors code a single image pixel because their axons project from the retina to the lamina according to the neural superposition principle"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+    - note:: Blowfly. The article attributes the principle to Kirschfeld 1967.
+- The six photoreceptor axon terminals of a cartridge synapse onto the three large monopolar cells L1, L2 and L3. ^c03
+    - kind:: anatomy
+    - where:: Introduction
+    - quote:: "cells (LMCs), L1, L2, and L3 (Fro¨hlich and Meinertzhagen, 1983) at"
+    - about:: [[photoreceptor types]], [[visual interneuron responses]]
+    - note:: Blowfly. The statement carries a citation to Frohlich and Meinertzhagen 1983; the number of tetrads it gives is under Leads.
+- The ring of axon terminals of R1 to R6 forms about 1300 tetradic output synapses in a cartridge, with the LMCs L1, L2 and L3 as postsynaptic elements; R7 and R8, L4, L5, T1, C2 and the lamina amacrine cells are the smaller elements of the cartridge. ^c04
+    - kind:: anatomy
+    - where:: Figure 1 legend, A
+    - quote:: "form ∼1300 tetradic output synapses, within which the three LMCs L1, L2, and L3 act as postsynaptic elements"
+    - quote:: "The smaller elements are the two chromatic photoreceptors R7 and R8, the interneurons L4, L5, T1, and C2, and the lamina amacrine cells Am("
+    - about:: [[photoreceptor types]], [[synapse count]]
+    - note:: Blowfly; the schematic is redrawn after Shaw 1981. The text of the Introduction says about 1200 tetrads (Leads).
+- In the dark the extracellular space of a lamina cartridge is 27.6 mV (SD 3.5, n = 21) hyperpolarized relative to the extracellular space of the retina. ^c05
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "was -27.6 ± 3.5 mV (n = 21)"
+    - about:: [[resting membrane potential]], [[graded transmission]]
+    - note:: Blowfly, conventional K-acetate electrodes in the cartridge, relative to the retinal extracellular space (and so, by [[Weckstrom 2010#^c30]], the body cavity). The value did not depend on the direction of approach of the electrode. Recordings were admitted only if the FP lay between -30 and -20 mV in the dark (Conditions).
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In permeabilized cells (31 recordings) the potential of the extracellular space of a cartridge in the dark was about -20 to -30 mV. ^c06
+    - kind:: measurement
+    - where:: Results, "Permeabilization of axon terminals and LMCs"
+    - quote:: "-20 to -30 mV. Light pulses induced a graded depolarization that increased in amplitude with intensity to"
+    - about:: [[resting membrane potential]]
+    - note:: Blowfly; the range is the criterion the article set from these recordings and then used to accept K-acetate recordings, so it is not independent of [[Weckstrom 2010#^c05]]. Relative to the retinal extracellular space.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In the dark the potential of the extracellular space is about -30 mV relative to the body cavity. ^c07
+    - kind:: measurement
+    - where:: Discussion
+    - quote:: "the potential of extracellular space is approximately -30 mV, relative to the body cavity"
+    - about:: [[resting membrane potential]], [[graded transmission]]
+    - note:: Blowfly. The article also gives the value in its abstract as "30 mV hyperpolarized compared with retina".
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Light depolarizes the extracellular space of the cartridge, by up to 20 mV. ^c08
+    - kind:: measurement
+    - where:: Discussion
+    - quote:: "illumination reduces this FP by up to 20 mV"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. "Reduces" is of the hyperpolarization of [[Weckstrom 2010#^c07]]: the extracellular space becomes less negative. The article cites earlier work (Mote 1970; Laughlin 1974; Shaw 1975, 1981, 1984) for this together with its own recordings.
+- The FP of a cartridge depolarizes in a graded way with light intensity, to about 20 mV at the highest intensities available; the response contains less noise than recordings from photoreceptors. ^c09
+    - kind:: measurement
+    - where:: Results, "Permeabilization of axon terminals and LMCs"; Figures 2, 3
+    - quote:: "Light pulses induced a graded depolarization that increased in amplitude with intensity to"
+    - quote:: "This depolarization contained less noise than intracellular recordings from photoreceptors."
+    - about:: [[graded transmission]], [[photoreceptor response]]
+    - note:: Blowfly, permeabilized cells. The page prints "to ∼20 mV at the highest available light levels".
+- The variance of the voltage response over 100 ms at 10^5 photons/s was about 0.1 mV² in recordings from photoreceptor axons and about 0.02 mV² in the FP (n = 4). ^c10
+    - kind:: measurement
+    - where:: Results, "Permeabilization of axon terminals and LMCs"
+    - quote:: "The variance of the voltage responses during a 100 ms stimulation at 10 5 photons/s was"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Blowfly. The page prints "∼0.1 mV 2 in photoreceptor axon recordings, while it was ∼0.02 mV 2 in FP responses (n = 4)".
+- At high light levels the FP has small rounded transients at the onset of the stimulus. ^c11
+    - kind:: observation
+    - where:: Results, "Permeabilization of axon terminals and LMCs"
+    - quote:: "At higher light levels, the FP recordings had small, rounded transients at stimulus onset."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+- The dark resting potential of photoreceptor axon terminals in the lamina, relative to the retinal extracellular space and hence the hemolymph, is -60.3 mV (SD 3.9, n = 32). ^c12
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "the dark resting potential of photoreceptor axon terminals was -60.3 ±"
+    - about:: [[resting membrane potential]], [[photoreceptor response]]
+    - note:: Blowfly, R1-6 axon terminals; reference is the retinal extracellular space. Recordings were admitted only if more negative than -55 mV (Conditions). The article says the value agrees with Uusitalo and Weckstrom 1995b.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The dark resting potential of the LMCs L1 and L2, relative to the retinal extracellular space and hence the hemolymph, is -41.6 mV (SD 8.1, n = 18). ^c13
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "for LMCs L1 and L2 it was -41.6 ± 8.1 mV (n ="
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - note:: Blowfly; reference is the retinal extracellular space. Recordings were admitted only if more negative than -30 mV (Conditions).
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The dark resting potential of putative L3 cells, relative to the retinal extracellular space and hence the hemolymph, is -59 mV (SD 8.4, n = 7). ^c14
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "and in the putative L3s it was -59 ± 8.4 mV (n = 7)"
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - note:: Blowfly; reference is the retinal extracellular space. Recordings were admitted only if more negative than -55 mV (Conditions).
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Subtracting the mean extracellular dark potential of -27.6 mV gives dark transmembrane potentials of -33 mV in the photoreceptor axon terminals, -14 mV in L1 and L2 and -31 mV in L3. ^c15
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "of -33 mV in the photoreceptor axons, -14 mV in the LMCs L1 and L2, and -31 mV in the LMC L3"
+    - about:: [[resting membrane potential]], [[graded transmission]], [[photoreceptor response]]
+    - note:: Blowfly. Obtained by subtracting a mean FP from means of separately recorded cells, not in one cell; the transmembrane potential is what the article defines in [[Weckstrom 2010#^c01]]. These are the voltages the cells hold in the dark relative to their own extracellular space.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Permeabilizing a photoreceptor soma in the retina depolarizes it from an initial resting potential of about -55 mV to zero relative to the reference in the retinal extracellular space, and its input resistance falls from over 25 MΩ to 1 to 2 MΩ. ^c16
+    - kind:: measurement
+    - where:: Results, "Proving the permeabilization technique on photoreceptors"
+    - quote:: "-55 mV to zero relative to the reference in the retinal extracellular space, and a reduction of input resistance from &gt;25 M𝛀 to 1-2 M𝛀"
+    - about:: [[resting membrane potential]], [[input resistance]], [[photoreceptor response]]
+    - note:: Blowfly photoreceptor somata. The initial -55 mV is "approximately" as the page prints it; the over-25 MΩ is the admission criterion.
+- In the one LMC shown in Figure 2, the original dark resting potential was -55 mV; permeabilization with DMSO moved it to a final -32 mV, taken to indicate the lamina extracellular space, while the hyperpolarizing light response gave way to a depolarizing one. ^c17
+    - kind:: observation
+    - where:: Figure 2 legend; Results, "Experimental approach"
+    - quote:: "The original dark resting potential of the cell was -55 mV."
+    - quote:: "space, was -32 mV."
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - note:: Blowfly, one cell, a 300 ms step of 10^6 photons/s. In that cell the on-response fell from 40 to 30 mV in the first 5 minutes with no significant change of the resting potential, and the authors say the drop between the 9th and 10th minutes was not clear and not common.
+- The FPs recorded from permeabilized photoreceptor axon terminals, L1, L2 and L3 were essentially identical. ^c18
+    - kind:: observation
+    - where:: Results, "Permeabilization of axon terminals and LMCs"
+    - quote:: "The FPs recorded from all four types of permeabilized cells (axon terminal, L1, L2, and L3) were essentially identical"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - note:: Blowfly. The authors read it as showing that the permeabilized cell does not add to the FP, since axon terminals depolarize to light and LMCs hyperpolarize.
+- In a bright steady light (background of 10^6 photons/s) the steady-state depolarization of the FP is 10 to 15 mV, and negative contrast steps give larger responses than positive ones. ^c19
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 4C
+    - quote:: "the steady-state depolarization was 10-15 mV, and negative contrast steps elicited larger responses than positive ones"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. This is the FP in light, relative to its dark level; the article gives no FP or presynaptic voltage under steady light in absolute terms.
+- At a low background (10^3 photons/s) the responses of the FP to increments and decrements vary approximately linearly with stimulus contrast. ^c20
+    - kind:: observation
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 4B
+    - quote:: "varied approximately linearly with stimulus contrast"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly.
+- Against a background of 10^6 photons/s, a 2 ms pulse of contrast -1.0 gives an FP response of -1.7 mV (SD 2.0) and a 2 ms pulse of contrast +1.0 gives +0.70 mV (SD 0.84). ^c21
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 4C, left
+    - quote:: "a response of -1.7 ± 2.0 mV was evoked by a 2 ms pulse of contrast of -1.0, compared with +0.70 ± 0.84 mV response to a pulse of contrast of +1.0"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly; the sign is that of the FP, relative to its level before the pulse.
+- Against a background of 10^6 photons/s, 300 ms contrast steps of -1.0 and +1.0 give FP responses of -13 mV (SD 1.0) and +4.7 mV (SD 0.84). ^c22
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 4C, right
+    - quote:: "The corresponding values for 300 ms steps were -13 ± 1.0 and +4.7 ± 0.84 mV (Fig. 4C, right)."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. The FP response is thus asymmetric about the adapting level in bright light.
+- In the dark-adapted blowfly the maximum FP response to a brief flash is 15 mV (SD 4.1, n = 10) and to a 300 ms pulse 23 mV (SD 3.8, n = 21). ^c23
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 4A
+    - quote:: "the maximum amplitude of the FP response to a brief flash (Fig. 4A, left) was 15 ± 4.1 mV (n = 10)"
+    - quote:: "Longer light pulses (300 ms) evoked depolarizations of 23 ± 3.8 mV (n = 21)"
+    - about:: [[graded transmission]]
+    - note:: Blowfly; intensities up to 10^6 photons/s.
+- The FP has a characteristically slow rise: its step response to small-intensity pulses rises as a first-order exponential with a time constant of 30 ms (SD 20.1, n = 7); with higher intensity pulses the response is faster and its shape more complicated. ^c24
+    - kind:: measurement
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"
+    - quote:: "= 30 ± 20.1 ms; n = 7)"
+    - quote:: "However, with higher intensity pulses the response was faster and its shape more complicated."
+    - about:: [[graded transmission]], [[membrane time constant]]
+    - note:: Blowfly. The page prints the Greek letter tau before the value; the transcription loses it in a different way, and the statement is from the page.
+- In the extracellular space of the retina the input resistance to an indifferent electrode in the hemolymph is 1.5 MΩ (SD 0.79, n = 5) regardless of the mean illumination. ^c25
+    - kind:: measurement
+    - where:: Results, "The synaptic zone is electrically isolated from the hemolymph"; Figure 5A
+    - quote:: "the extracellular Rin to an indifferent electrode in the hemolymph was 1.5 ± 0.79 M𝛀 (n = 5) regardless of the mean illumination level"
+    - about:: [[input resistance]]
+    - note:: Blowfly; measured by a -0.2 nA current pulse. The legend of Figure 5A prints 1.9 MΩ with a time constant of about 5.0 ms for the averaged trace of five experiments; the text and legend are the same data shown two ways, the article does not say how they differ.
+- The input resistance of the extracellular space within a lamina cartridge, to the indifferent electrode, is 6.0 ± 0.45 MΩ (n = 10) in the dark-adapted blowfly. ^c26
+    - kind:: measurement
+    - where:: Abstract; Results, "The synaptic zone is electrically isolated from the hemolymph"; Figure 5B
+    - quote:: "For the extracellular space within a cartridge, Rin was 6.0 ± 0.45 M𝛀 (n = 10) under dark-adapted"
+    - about:: [[input resistance]], [[graded transmission]]
+    - note:: Blowfly. The input resistance is the polarization at the end of a -0.2 nA, 300 ms current pulse (the legend: -0.25 nA, 50 ms) divided by the current; the article says the charging curves did not strictly follow first-order kinetics and the resistances assume a simple RC circuit. Neither the text nor the legend says whether the "±" is an SE or an SD; the figure's range bars are the SE, and elsewhere the article gives mean ± SD.
+- The input resistance of the extracellular space within a lamina cartridge, to the indifferent electrode, is 7.8 ± 0.78 MΩ (n = 6) in the light-adapted blowfly (10^6 photons/s), more than in the dark. ^c27
+    - kind:: measurement
+    - where:: Abstract; Results, "The synaptic zone is electrically isolated from the hemolymph"; Figure 5B
+    - quote:: "and 7.8 ± 0.78 M𝛀 (n = 6) under light-adapted conditions"
+    - about:: [[input resistance]], [[sensory adaptation]]
+    - note:: Blowfly. The article says the difference is significant by t test ("t = 7302, p &lt; 0.001"; the t value is printed so and looks wrong, not our correction).
+- The charging curves of the cartridge's extracellular space follow first-order kinetics only roughly; the first-order time constants fitted to them are 4.2 ms in the dark-adapted and 4.0 ms in the light-adapted blowfly. ^c28
+    - kind:: measurement
+    - where:: Results, "The synaptic zone is electrically isolated from the hemolymph"; Figure 5 legend
+    - quote:: "The time constants were 4.2 ms in the dark-adapted and 4.0 ms in the light-adapted conditions."
+    - quote:: "The charging curves did not strictly follow first-order"
+    - about:: [[membrane time constant]], [[sensory adaptation]]
+    - note:: The legend of Figure 5 prints the reverse: "time constants of 4.0 ms for DA conditions, and 4.2 ms for LA conditions" (quote: "DA conditions, and 4.2 ms for LA conditions."). The text's order fits its capacitances, which divide the time constants by the resistances (our arithmetic: 4.2/6.0 = 0.70 and 4.0/7.8 = 0.51), so the legend is probably transposed; the article does not say.
+- The apparent capacitance of the extracellular space within a cartridge, found by dividing the time constants by the mean input resistances, is 0.71 nF in the dark-adapted and 0.51 nF in the light-adapted blowfly. ^c29
+    - kind:: measurement
+    - where:: Results, "The synaptic zone is electrically isolated from the hemolymph"; Figure 5 legend
+    - quote:: "were 0.71 and 0.51 nF"
+    - about:: [[membrane capacitance]], [[sensory adaptation]]
+    - note:: Blowfly; from a rough RC model of a compartment that is not strictly first order ([[Weckstrom 2010#^c28]]).
+- The electrode at the base of the eye, used as the usual reference, did not pick up the extracellular change near the stimulated photoreceptors, and its potential is taken as equal to the ground in the body cavity for all practical purposes. ^c30
+    - kind:: observation
+    - where:: Results, "Experimental approach"
+    - quote:: "Consequently, the potential recorded at the base was, for all practical purposes, equal to the ground in the body cavity."
+    - about:: [[resting membrane potential]]
+    - note:: Blowfly; the argument is that only photoreceptors in the upper half of the eye were stimulated. This is why the retinal reference and the body-cavity reference are treated as one in the claims above.
+- The focal extracellular response of the retina to a light step has a biphasic onset, a small depolarization followed by a slow hyperpolarization that peaks 25 to 30 ms after the stimulus is turned off at -6.5 mV (SD 1.9). ^c31
+    - kind:: measurement
+    - where:: Results, "Proving the permeabilization technique on photoreceptors"; Figure 3A, B
+    - quote:: "The focal extracellular response to a light step had a biphasic onset"
+    - quote:: "at a value of -6.5 ± 1.9 mV (mean ± SD, n = 17/6, DMSO/K-acetate, respectively)"
+    - about:: [[photoreceptor response]]
+    - note:: Blowfly, retinal extracellular space (the focal ERG), n = 17 permeabilized and 6 K-acetate recordings.
+- The receptive field of the lamina FP in the dark-adapted eye is about 45 degrees vertically and more than 45 degrees horizontally, while R1-6 photoreceptors have about 1.5 degrees. ^c32
+    - kind:: measurement
+    - where:: Materials and Methods, "Light stimuli"
+    - quote:: "(≈45° vertical and &gt;45° horizontal when the eye is dark adapted), or with R1-6 photoreceptors (∼1.5°)"
+    - about:: [[ommatidial optics]], [[graded transmission]]
+    - note:: Blowfly. The stimulus was a point of 0.8 degrees, so it did not fill the FP's receptive field; the authors say this probably underestimates the FP's contribution ([[Weckstrom 2010#^c43]]).
+- Subtracting the FP from the intracellular light responses changes them greatly: axon responses are smaller and more transient, and the LMCs show a larger sustained response after the initial on-transient. ^c33
+    - kind:: observation
+    - where:: Results, "Measuring the FP with potassium acetate electrodes"; Figure 3F, I
+    - quote:: "axon responses are smaller and more transient (Fig. 3F), while LMCs exhibit a larger sustained response after the initial on-transient (Fig. 3I)"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Blowfly, one example photoreceptor soma, axon and LMC for a 300 ms pulse of 10^6 photons/s.
+- A 300 ms light pulse delivered to the dark-adapted photoreceptor depolarizes the presynaptic terminal by more than 20 mV, before the FP is subtracted. ^c34
+    - kind:: measurement
+    - where:: Results, "The ability of the FP to determine synaptic transmission"; Figure 7A
+    - quote:: "depolarized the presynaptic terminal by &gt;20 mV (Fig. 7A, left, black trace)"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Blowfly. This is the intracellular depolarization relative to the reference, not the transmembrane change. The saturation level of the synapse it is set against is the earlier study's (Leads).
+- Subtracting the FP cuts the presynaptic depolarization from the more than 20 mV of the axon record back to about 1.5 mV, which the article calls well within the synapse's previously measured operating range. ^c35
+    - kind:: model
+    - where:: Results, "The ability of the FP to determine synaptic transmission"; Figure 7A
+    - quote:: "released the synapse from saturation by cutting the presynaptic depolarization back to"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. The page prints "∼1.5 mV, a value well within the previously measured operating range of the synapse". An estimate by subtraction, not a measured transmembrane voltage; the operating range is from Laughlin et al. 1987 (Leads).
+- The FP is slower than the photoreceptor's presynaptic signal and so produces transients when subtracted: the estimated presynaptic transient is not as sharp in the first few milliseconds as the response recorded from an LMC, in the dark-adapted and in the light-adapted cases, at the onsets and offsets of increments and decrements. ^c36
+    - kind:: observation
+    - where:: Results, "The ability of the FP to determine synaptic transmission"; Figure 7
+    - quote:: "The FP produces transients because it is slower than presynaptic photoreceptor signals."
+    - quote:: "the presynaptic transients generated by subtracting FPs are not as sharp as those actually recorded postsynaptically in LMCs"
+    - about:: [[graded transmission]], [[sensory adaptation]], [[visual interneuron responses]]
+    - note:: Blowfly. Light-adapted: 300 ms contrast steps of +1 and -1 against 10^6 photons/s.
+- The photoreceptor axon to LMC synapses are sign inverting: a depolarization of the photoreceptor terminal hyperpolarizes the LMC. ^c37
+    - kind:: observation
+    - where:: Figure 7 legend; Results, "The ability of the FP to determine synaptic transmission"
+    - quote:: "synapses are sign inverting"
+    - quote:: "by releasing histamine, causes a rapid hyperpolarization of the postsynaptic LMC"
+    - about:: [[sign of transmission]], [[histamine]], [[graded transmission]]
+    - note:: Blowfly. The second quote is a statement the article gives with a review citation (Laughlin 1994; Juusola et al. 1996); the legend's statement is made in comparing traces.
+- The frequency response of the FP is a low-passed version of the frequency response of the photoreceptor soma. ^c38
+    - kind:: observation
+    - where:: Results, "The ability of the FP to determine synaptic transmission"; Figure 8A
+    - quote:: "The frequency response of the FP was a lowpassed version of the photoreceptor response (Fig. 8A)."
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Blowfly; pseudorandomly modulated light; gain in mV per unit contrast. No values are read off the plot here.
+- Subtracting the FP's frequency response from that of the photoreceptor soma gives a predicted presynaptic frequency response with the same high-pass character as the synaptic transfer function under light adaptation, and the high-frequency ends differ. ^c39
+    - kind:: model
+    - where:: Results, "The ability of the FP to determine synaptic transmission"; Figure 8B legend
+    - quote:: "our estimate of the presynaptic frequency response shows the same high-pass characteristics as the synaptic transfer function under light-adapted conditions"
+    - quote:: "The high-frequency end is quite different"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. The synaptic transfer function it is compared with is from Juusola et al. 1995a. The legend says the subtraction contributes substantially to the high-pass character below 50 Hz; the Discussion says whitening below about 40 Hz.
+- Light-adapted, the extracellular potential contributes to whitening at frequencies below about 40 Hz. ^c40
+    - kind:: interpretation
+    - where:: Discussion, "Physiological function of the FP"
+    - quote:: "the extracellular potential contributes to whitening at frequencies below"
+    - about:: [[sensory adaptation]], [[graded transmission]]
+    - note:: Blowfly. The page prints "below ∼40 Hz (Fig. 8B)".
+- The hyperpolarization of the extracellular space in the dark depolarizes the presynaptic membrane to -30 mV, into the operating range of the L-type Ca²⁺ channels thought to sustain transmitter release, and so promotes tonic synaptic activity. ^c41
+    - kind:: interpretation
+    - where:: Abstract; Discussion, "Physiological function of the FP"
+    - quote:: "this promotes tonic synaptic activity by depolarizing the synaptic terminals"
+    - quote:: "Hyperpolarization of the extracellular space depolarizes the presynaptic membrane to -30 mV (Fig. 3D,E) into the operating range of the L-type Ca 2+ channels that are thought to sustain transmitter release"
+    - about:: [[graded transmission]], [[resting membrane potential]], [[histamine]]
+    - note:: Blowfly. This is the article's account of why the photoreceptor releases transmitter in the dark; the release itself was not measured here. The -30 mV matches the transmembrane value of -33 mV for axons in [[Weckstrom 2010#^c15]].
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Polarization of the extracellular space is said to contribute to the tonic synaptic activity that promotes the high gain, to synaptic range shifting, to spatial and temporal high-pass filtering, and to the intensity-dependent adaptation of high-pass filtering. ^c42
+    - kind:: interpretation
+    - where:: Discussion, "Physiological function of the FP"
+    - quote:: "Our data suggest that polarization of the extracellular space contributes to four aspects of signal processing"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. The number "bright backgrounds shift the characteristic curve by over 25 mV" is Laughlin et al. 1987's and goes under Leads.
+- At least 20 mV of the shift of the synaptic characteristic curve by bright background light can be accounted for by the field potential, and the authors think this probably underestimates the contribution. ^c43
+    - kind:: interpretation
+    - where:: Discussion, "Physiological function of the FP"
+    - quote:: "and at least 20 mV of this can be accounted for by the field potential"
+    - quote:: "We have probably underestimated this contribution because our point stimulus does not fill the wider receptive field of the field potential"
+    - about:: [[sensory adaptation]], [[graded transmission]]
+    - note:: Blowfly. "This" is a shift of over 25 mV that the article takes from Laughlin et al. 1987 (Leads); the shift is not measured here.
+- The later decay of the postsynaptic LMC response closely follows the shape of the extracellular potential, though the extracellular potential is not fast enough to form the first few milliseconds of the transients. ^c44
+    - kind:: observation
+    - where:: Discussion, "Physiological function of the FP"; Figure 7
+    - quote:: "but the later decay of postsynaptic response closely follows the shape of extracellular potential"
+    - about:: [[graded transmission]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Blowfly.
+- The authors take the close correspondence between the LMC's decay and the extracellular potential as strong evidence that changes in the extracellular potential shape the postsynaptic response by controlling transmitter release. ^c45
+    - kind:: interpretation
+    - where:: Discussion, "Physiological function of the FP"
+    - quote:: "changes in the extracellular potential are shaping the postsynaptic response by controlling transmitter release"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly. Release was not measured; the response of the LMC was.
+- The faster mechanisms that form the first few milliseconds of the transients are not identified; candidates are presynaptic and postsynaptic voltage-gated channels, feedback from the amacrine cells, and rapid desensitization of the postsynaptic histamine-gated chloride channels. ^c46
+    - kind:: interpretation
+    - where:: Discussion, "Physiological function of the FP"
+    - quote:: "The faster mechanisms have not been identified"
+    - quote:: "good candidates include both presynaptic and postsynaptic voltage-gated channels"
+    - about:: [[sensory adaptation]], [[graded transmission]], [[histamine]]
+    - note:: Blowfly. The amacrine-cell candidate is cited to Zheng et al. 2006, a Drosophila study (Leads).
+- The time course of the current needed to create the light response of the FP, taken as the first time derivative of the FP, is strikingly similar to that of the synaptic currents recorded from LMCs by single-electrode voltage clamp at the dark resting potential, with some differences. ^c47
+    - kind:: observation
+    - where:: Results, "FP generation"; Figure 6
+    - quote:: "The currents predicted by this procedure (Fig. 6C,D) are strikingly similar in time course to synaptic currents in LMCs"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - note:: Blowfly. The derivative is plotted in arbitrary units; the assumption is that the voltage results from membrane charging. Stimuli: dark-adapted 10^2 and 10^6 photons/s, light-adapted contrasts ±1.0 against 10^6 photons/s.
+- The article takes the similarity to indicate that the synaptic chloride conductance of the LMCs, or fast mechanisms tightly coupled to it, makes a significant contribution to the FP. ^c48
+    - kind:: interpretation
+    - where:: Results, "FP generation"
+    - quote:: "suggesting that this synaptic chloride conductance, or fast mechanisms that are tightly coupled to it, make a significant contribution to the FP"
+    - about:: [[graded transmission]], [[histamine]], [[visual interneuron responses]]
+    - note:: Blowfly. The article gives the LMC response as dominated by the histamine-gated chloride conductance with citations (Leads).
+- The processes that hyperpolarize the lamina extracellular space in the dark are not identified; currents that maintain ionic gradients across glial membranes and electrogenic ion pumps in LMCs could contribute. ^c49
+    - kind:: interpretation
+    - where:: Results, "FP generation"; Discussion, "Origin of the FP"
+    - quote:: "We cannot readily identify the processes responsible for the dark (steady-state) hyperpolarization of the lamina extracellular space"
+    - quote:: "The origin of the standing hyperpolarization in darkness is not accounted for"
+    - about:: [[graded transmission]], [[resting membrane potential]]
+    - note:: Blowfly. This is the only statement of what makes the dark hyperpolarization; no current is measured for it.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The increase of the cartridge's electrical isolation with light, together with the fall of its apparent capacitance from 0.7 to 0.5 nF, is taken to mean that the barrier membrane loses conductance and effective area; the barrier is thought to be the glial cells, since photoreceptor and LMC axons lower their resistance in light. ^c50
+    - kind:: interpretation
+    - where:: Discussion, "Origin of the FP"
+    - quote:: "imply decreases in the conductance and effective area of barrier membrane"
+    - quote:: "Obvious candidates for this barrier are the glial cells that form tight junctions and isolate the lamina"
+    - about:: [[input resistance]], [[membrane capacitance]], [[sensory adaptation]]
+    - note:: Blowfly. The article says reliable intracellular recordings from glia are needed to confirm it.
+- With the measured extracellular resistance of 8 MΩ, about 2.5 nA is needed to generate a 20 mV FP in the light-adapted steady state. ^c51
+    - kind:: model
+    - where:: Discussion, "Origin of the FP"
+    - quote:: "With the measured extracellular resistance of 8 M𝛀 (Fig. 5), ∼2.5 nA is"
+    - about:: [[input resistance]], [[graded transmission]]
+    - note:: Blowfly. The article's arithmetic (20 mV over 8 MΩ). It sets this against about 1.2 nA that the six photoreceptor terminals could give and about 1.5 nA from L1 to L3, each taken from other studies (Leads), and concludes that the terminals and LMCs together could generate the current.
+- The current source of the FP is placed in the synaptic zone of the cartridge, inside the crown of photoreceptor axon terminals, and the extracellular potential there is taken to vary little and to represent the presynaptic membrane potential at the site of vesicle release. ^c52
+    - kind:: interpretation
+    - where:: Discussion, "Origin of the FP"
+    - quote:: "This correlation implies that the current source is located in the synaptic zone of the cartridge, inside the crown of photoreceptor axon terminals."
+    - quote:: "truly represents the presynaptic membrane potential at the site of vesicle release"
+    - about:: [[graded transmission]]
+    - note:: Blowfly. The authors add that there could be local electrochemical gradients next to release sites, for pH as in vertebrate photoreceptor synapses.
+- The FP can reset the synaptic operating range, produce response transients, and subtract redundant low frequencies, forming an electrical feedback loop that modifies presynaptic signals without feedback synapses. ^c53
+    - kind:: interpretation
+    - where:: Abstract; Concluding remarks
+    - quote:: "By backing off the presynaptic input, the FP can reset the synaptic operating range, produce response transients, and contribute to predictive coding by subtracting redundant low frequencies."
+    - quote:: "This configuration forms a feedback loop, which modifies presynaptic signals without feedback synapses."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Blowfly.
+
+## Leads
+
+What the article reports of other sources, to be read there and not cited from here. The numbers below are those earlier papers', not this article's.
+
+- Laughlin, Howard and Blakeslee 1987, *Proc R Soc Lond B* 231:437-467, "Synaptic limitations to contrast coding in the retina of the blowfly Calliphora" (could not be had): the level of presynaptic depolarization for synaptic saturation, given as "∼10 mV above the level for synaptic saturation" for a more than 20 mV depolarization (so saturation about 10 mV of presynaptic depolarization, from the article's wording; "as measured previously"); a "previously measured operating range of the synapse"; bright backgrounds shift the synaptic characteristic curve by more than 25 mV; the high synaptic gain of ×10 to ×12 (with Juusola et al. 1995a), got by operating the synapse in the steep mid-region of its characteristic curve; when the retina is fully light adapted the synaptic gain rises linearly with frequency; at lower light levels the synapse goes from high pass to low pass (with Srinivasan et al. 1982, van Hateren 1992b, Juusola et al. 1995a); that the synapses have a high gain and strong spatiotemporal antagonism.
+- Juusola, Uusitalo and Weckström 1995a, *J Gen Physiol* 105:117-148, "Transfer of graded potentials at the photoreceptor interneuron synapse": the synaptic transfer function from photoreceptor soma to LMC used in Figure 8B; the high gain ×10 to ×12.
+- Uusitalo, Juusola, Kouvalainen and Weckström 1995a, *J Neurophysiol* 74:470-473, "Tonic transmitter release in a graded potential synapse": cited with Uusitalo and Weckström 1994 for electrogenic ion pumps in LMCs; its title bears on release in the dark; no number given in this article.
+- Uusitalo, Juusola and Weckström 1995b, *J Neurophysiol* 73:1782-1792, "Graded responses and spiking properties of identified first-order visual interneurons of the fly compound eye": the dark resting potentials of photoreceptor axon terminals, L1, L2 and L3, which this article says agree with its own (written "Uusitalo and Weckström, 1995b" in the text).
+- Juusola, French, Uusitalo and Weckström 1996, *Trends Neurosci* 19:292-297, "Information processing by graded-potential transmission through tonically active synapses": reviewed for the L-type Ca²⁺ channels thought to sustain transmitter release; and for the sign inversion and release by histamine.
+- Frohlich and Meinertzhagen 1983, *J Neurosci* 3:2336-2349: about 1200 tetrads of the six photoreceptor terminals onto L1 to L3 (the Figure 1 legend says about 1300).
+- Shaw 1984, *J Exp Biol* 112:225-251, "Early visual processing in insects": tracer experiments that show a resistance barrier between the retina, the lamina and the hemolymph; epithelial glial cells that divide the lamina into cartridges and impede diffusion; epithelial glia as postsynaptic elements at a sizeable fraction of the R1-6 tetrads; at least two extracellular compartments in a cartridge.
+- Shaw 1975, *Nature* 255:480-482 (locust), Mote 1970, *J Exp Zool* 175:149-157, Laughlin 1974, *J Comp Physiol* 92:357-375 (dragonfly lamina): earlier field potentials of the lamina; this article says its dark value is within their range, and that light reduces the FP by up to 20 mV.
+- van Hateren 1986, *J Comp Physiol A* 158:795-811: the extracellular resistance inferred from models of photoreceptor coupling, which this article says is one third of its own 6 MΩ; with Weckström et al. 1991 (*J Physiol* 440:635-657) and 1992a (*Proc R Soc Lond B* 250:83-89): photoreceptor axon terminal resistances of about 100 MΩ.
+- Hardie and Weckström 1990, *J Comp Physiol A* 167:723-736: resistance measurements of L1 to L3, from which this article says the three could deliver about 1.5 nA.
+- Laughlin and Osorio 1989, *J Exp Biol* 144:113-146, and Weckström et al. 1989, *J Exp Biol* 144:147-154: transient changes of postsynaptic chloride conductance in LMCs; the origin of the faster mechanisms "has not been identified". Hardie 1989, *Nature* 339:704-706, and Zettler and Straka 1987, *J Exp Biol* 131:435-438: the histamine-gated chloride conductance of the photoreceptor synapse, which dominates LMC responses.
+- Skingsley, Laughlin and Hardie 1995, *J Comp Physiol A* 176:611-623: desensitization of the postsynaptic histamine-gated chloride channels.
+- Zheng, de Polavieja, Wolfram, Asyali, Hardie and Juusola 2006, *J Gen Physiol* 127:495-510, "Feedback network controls photoreceptor output at the layer of first visual synapses in *Drosophila*": feedback from amacrine cells, named as a candidate for the faster mechanisms. This is the only Drosophila study the article names on the matter.
+- Hardie 1987, *J Comp Physiol A* 161:201-213: the 555 nm light mainly stimulates R1-6.
+- Unpublished observations of Weckström, Piironen and Laughlin: the FP has a wider receptive field than the point stimulus.
+- Not in the article: the reversal potential of the postsynaptic (histamine-gated chloride) response, the voltage below which release stops, a number for the release in the dark, and any value for the photoreceptor or LMC resting potential under steady light.
+
+## Unattended fetch
 
 Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 
@@ -6,7 +402,6 @@ Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked a
 
 - Link: https://doi.org/10.1523/JNEUROSCI.6122-09.2010
 - By Europe PMC's record: Extracellular potentials modify the transfer of information at photoreceptor output synapses in the blowfly compound eye. *The Journal of neuroscience : the official journal of the Society for Neuroscience*, 2010. Open access: no.
-
-### Still wanted
-
-- the article itself (https://doi.org/10.1523/JNEUROSCI.6122-09.2010): it is not in Europe PMC's open set and its publisher does not serve a plain fetch
+- Directory: paper/
+    - `9557.full.pdf`: the journal's own pages (9557 to 9566), saved by the user on 2026-11-24; the program could not fetch it. (The program's line here said it might be a manuscript; it is not.)
+    - `9557.full.md`: the transcription, made from the PDF with `uv run transcribe pdf`. **What was compared with the pages** (`9557.full.settled.txt`): Compared with the pages in part, 2026-11-24. The PDF is the journal's own pages (9557 to 9566), saved by the user. The numbers, units and signs that the note's claims state were each looked at on pictures of pages 1 and 3 to 9 by the helper that read the article, and those of page 5 (the potentials in the dark) a second time by the agent. Nothing in the transcription was corrected: it has the minus signs and Greek letters that the PDF's own text has lost, and some of its words are run together where the page sets them tight. Pages 2 and 10 were not looked at, and the text was not compared with the pages line by line.
