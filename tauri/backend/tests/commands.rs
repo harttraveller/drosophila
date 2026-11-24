@@ -860,7 +860,7 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         .iter()
         .map(|preset| preset["name"].as_str().unwrap())
         .collect();
-    assert_eq!(names, ["shiu", "settled"]);
+    assert_eq!(names, ["shiu", "settled", "lineage"]);
 
     // The published model: nothing changed.
     let published = ask(

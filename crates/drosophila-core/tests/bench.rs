@@ -88,7 +88,13 @@ fn presets_are_variants_and_variants_fold_what_they_extend() {
     assert_eq!(settled.signs.len(), 4);
     assert!(Variant::preset("shiu").unwrap().is_plain());
     assert!(Variant::preset("nothing").is_none());
-    assert_eq!(Variant::presets().len(), 2);
+    assert_eq!(Variant::presets().len(), 3);
+    // `lineage` is written by a tool from the dataset: its weight is the published one
+    // carried over, and its signs name lineages.
+    let lineage = Variant::preset("lineage").unwrap();
+    assert!(lineage.model["weight"] < 0.275);
+    assert!(lineage.edge_table.is_none());
+    assert_eq!(lineage.signs.len(), 8);
 
     // A variant that leaves one addition of a preset out says so by overriding
     // it: later rules win.

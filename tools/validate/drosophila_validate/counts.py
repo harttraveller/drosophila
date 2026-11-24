@@ -45,6 +45,7 @@ ANNOTATIONS = (
 HOME = Path.home() / ".drosophila"
 OUTPUT = HOME / "tables" / "contacts-flywire-783-over-malecns-v1.0.tsv"
 PER_CELL = HOME / "tables" / "contacts-per-receiving-cell-flywire-783-over-malecns-v1.0.tsv"
+BY_KIND = HOME / "tables" / "contacts-by-superclass-flywire-783-over-malecns-v1.0.tsv"
 LEAST = 20
 BRAIN = {
     "cb_intrinsic",
@@ -102,6 +103,7 @@ def run() -> None:
     male_match: dict[int, int] = {}
     male_cells: dict[int, int] = {}
     own: dict[int, set[str]] = {}
+    kind_of: dict[int, str] = {}
     for body, superclass, kind, matched in zip(
         cells["bodyId"], cells["superclass"], cells["type"], cells["flywireType"], strict=True
     ):
@@ -112,6 +114,7 @@ def run() -> None:
         male_cells[code] = male_cells.get(code, 0) + 1
         if superclass in BRAIN:
             male_match[int(body)] = code
+            kind_of.setdefault(code, superclass)
             if kind:
                 own.setdefault(code, set()).add(kind)
     size = len(names)
@@ -193,3 +196,35 @@ def run() -> None:
             f'  for an arm: "edge_table": {{"file": "~/.drosophila/tables/{name.name}", '
             f'"digest": "{digest}", "otherwise": {overall:.4f}}}'
         )
+
+    # By kind of connection: one number for each pair of superclasses, from the
+    # matched pairs of types that have at least LEAST contacts in both animals,
+    # each compared by the contacts onto one receiving cell. No number here rests
+    # on how one cell type was split in one dataset and not in the other.
+    ours_by: dict[tuple[str, str], float] = {}
+    theirs_by: dict[tuple[str, str], float] = {}
+    for (pre, post), contacts in male_sums.items():
+        theirs = female_sums.get((pre, post), 0)
+        ours, others = male_cells.get(post, 0), female_cells.get(post, 0)
+        if theirs < LEAST or contacts < LEAST or others == 0:
+            continue
+        kind = (kind_of[pre], kind_of[post])
+        ours_by[kind] = ours_by.get(kind, 0.0) + contacts
+        theirs_by[kind] = theirs_by.get(kind, 0.0) + theirs * ours / others
+    lines = ["from\tto\tscale"]
+    for kind in sorted(ours_by):
+        if ours_by[kind] >= 10_000:
+            lines.append(f"{kind[0]}\t{kind[1]}\t{theirs_by[kind] / ours_by[kind]:.4f}")
+    text = "\n".join(lines) + "\n"
+    BY_KIND.write_text(text, encoding="utf-8")
+    overall = sum(theirs_by.values()) / sum(ours_by.values())
+    print("by kind of connection (superclass onto superclass), per receiving cell:")
+    for line in lines[1:]:
+        print("  " + line.replace("\t", "  "))
+    print(f"  female contacts over male, summed: {overall:.4f}")
+    print(f"  written: {BY_KIND}")
+    print(
+        f'  for an arm: "edge_table": {{"file": "~/.drosophila/tables/{BY_KIND.name}", '
+        f'"digest": "{hashlib.sha256(text.encode()).hexdigest()[:16]}", "from": "superclass", '
+        f'"to": "superclass", "otherwise": {overall:.4f}}}'
+    )

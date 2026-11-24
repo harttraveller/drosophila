@@ -30,9 +30,10 @@ use crate::sim::{Edit, Fly, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
 /// graph and model.
-const PRESETS: [&str; 2] = [
+const PRESETS: [&str; 3] = [
     include_str!("../../presets/shiu.json"),
     include_str!("../../presets/settled.json"),
+    include_str!("../../presets/lineage.json"),
 ];
 
 /// Gives a group of neurons one sign: every connection they make excites (1),
