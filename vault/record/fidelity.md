@@ -1124,3 +1124,53 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 
 - Under `lineage` the fly halts less at food: it still slows with sugar at the proboscis and hardly slows with sugar on the legs.
 
+
+## 31. What MaleCNS holds of the eye's first cells
+
+2026-11-24, for [[Q023 photoreceptor columns|Q023]] and the design of the graded neuron ([[graded neurons]]). Counted from the published model's graph file by [survey.py](../../scripts/eye-cells/survey.py); no simulation. The signs in the third table are the ones the presets `settled` and `lineage` give (histamine, GABA and glutamate inhibit).
+
+**How many neurons, and how many connections leave them.**
+
+| | |
+|---|---|
+| Neurons of the optic lobes (intrinsic 89,403, photoreceptors 6,098) | 95,501 of 166,700 |
+| Connections out of them | 10,941,710 of 25,582,938 |
+| Contacts on those connections | 44,636,121 of 124,177,617 |
+| Of those connections, onto one another | 8,890,719 |
+| Connections out of one such neuron, mean (the other neurons: 206) | 115 |
+
+**The outer photoreceptors are half missing.** The dataset has 3,377 neurons of type `R1-R6`, none with a column. An eye of about 890 columns with six each would have about 5,300 a side, about 10,600 in all (our arithmetic, from the 892 and 880 columns of [[Q023 photoreceptor columns|Q023]]).
+
+| Cell of the lamina | Cells | With any contact from `R1-R6` | Median contacts where any | Share of the type's input contacts |
+|---|---|---|---|---|
+| [[L1]] | 1,776 | 809 | 123 | 35% |
+| L2 | 1,779 | 814 | 126 | 23% |
+| L3 | 1,772 | 782 | 23 | 12% |
+| L4 | 1,770 | 653 | 2 | 2% |
+| Lai (the amacrine cell) | 86 | 75 | 46 | 68% |
+| T1 | 1,777 | 641 | 4 | 1% |
+
+- **More than half of the L1 and L2 cells have no outer photoreceptor at all** (967 of 1,776 and 965 of 1,779). Light on the `R1-R6` neurons that are there reaches under half of the columns, and those through an incomplete set of cells. The authors of the connectome of a male fly's right optic lobe (from memory the same animal as MaleCNS, its optic lobe published first) say why: the lamina is the least complete part, cut at its edges, with the photoreceptors' axons hard to segment ([[Nern 2025#^c34]]), and they estimate the number of R1 to R6 as six to a column because they cannot count them ([[Nern 2025#^c25]]).
+- **Only L1 and the inner photoreceptors carry the column the project added** (`eye_column`: 1,764 L1, 2,628 R7 and R8). The dataset's own two coordinates of a column (`assignedOlHex1`, `assignedOlHex2`) are in the neuron table as numbers and are not yet read by the core.
+
+**What each early cell type receives**, contacts per receiving cell summed over the senders of one type, with the sign the presets give; the largest few.
+
+| Receiving type | Input |
+|---|---|
+| L1 | R1-R6 −58, L5 +31, C2 −26, Mi1 +19, Tm3 +16 |
+| L2 | C3 −69, R1-R6 −61, Dm15 −22, Dm6 −22, C2 −20 |
+| L3 | Dm12 −62, R1-R6 −13, C2 −11 |
+| L5 | L1 −76, L2 +48, Tm2 +25, C2 −21 |
+| Mi1 | L1 −80, L5 +43, Pm2b −36, Mi13 −22, L3 +20 |
+| Tm3 | L1 −74, Mi1 +61, L5 +50, Tm3 +28 |
+| Tm1 | L2 +116, Pm2b −37, Pm2a −32, Mi13 −22 |
+| Tm2 | L2 +125, Dm13 −25, L4 +25, Mi13 −22 |
+| Mi4 | L5 +40, TmY16 −24, Dm4 −22, Mi9 −20, Mi1 +17 |
+| Mi9 | L3 +54, Mi4 −47, Tm2 +20, Dm12 −16 |
+| Tm9 | L3 +28, Mi4 −18, CT1 −10 |
+| T4a | Mi1 +68, Tm3 +30, Mi9 −22, T4a +19, CT1 −14, Mi4 −13 |
+| T5a | Tm2 +35, Tm9 +33, Tm1 +25, CT1 −24, Tm4 +20 |
+| R7y | Dm9 −56, R8y −27 |
+| R8y | Dm9 −51, R7y −7 |
+
+- **The wiring with these signs predicts which way each cell moves to light, if its senders release at rest.** A photoreceptor that depolarises inhibits L1, L2 and L3 more. L1 then releases less glutamate onto Mi1 and Tm3, its largest input and an inhibitory one, so they would rise; L2 releases less acetylcholine onto Tm1 and Tm2, so they would fall; L3 less onto Mi9 and Tm9, so they would fall. Those are the directions recorded in the fly for the six cells that were recorded ([[visual interneuron responses]]). In the model as it is none of this happens: a silent spiking cell has no release to withdraw. Whether the simulated network does it is for the experiment the design names; this is a reading of a table.

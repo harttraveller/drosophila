@@ -80,6 +80,8 @@ How the cells between the photoreceptors and the motion detectors answer light: 
 
 **For it.** The sign of the photoreceptor's effect on L1 and L2 (histamine, inhibitory) agrees: [[Currier 2023#^c42]] (a review reports), [[Clark 2011#^c17]] (consistent with, not shown) and [[Pang 2024#^c12]] (L2 of ort-null flies does not respond to light). The medulla cells recorded show graded voltage with passive spread within the cell ([[Yang 2016#^c29]]), which fits a unit holding one voltage per cell.
 
+## In the project
+
 Not yet written.
 
 ## Claims
