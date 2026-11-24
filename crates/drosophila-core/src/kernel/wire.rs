@@ -111,6 +111,11 @@ impl<'a> Reader<'a> {
             .collect())
     }
 
+    /// Whether every byte has been read.
+    pub(crate) fn is_empty(&self) -> bool {
+        self.bytes.is_empty()
+    }
+
     /// Fails unless every byte has been read.
     pub(crate) fn finish(&self) -> Result<(), KernelError> {
         if self.bytes.is_empty() {

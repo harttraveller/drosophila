@@ -12,6 +12,16 @@ STEP_MS = 0.1
 
 
 @dataclass(frozen=True, kw_only=True)
+class Release:
+    """The constants graded neurons release by, as the kernel's `Release` has them."""
+
+    rest: float = 20.0
+    span: float = 40.0
+    rate: float = 10.0
+    step: float = 0.25
+
+
+@dataclass(frozen=True, kw_only=True)
 class Case:
     """One network, its input and how long to run it."""
 
@@ -33,6 +43,11 @@ class Case:
     currents: Sequence[tuple[int, float]] = ()
     """Held currents as (neuron, millivolts): a constant term in the neuron's voltage
     equation, which the published model does not have."""
+    graded: Sequence[int] = ()
+    """Neurons that do not spike and release by their voltage, which the published
+    model does not have. A silenced one releases nothing."""
+    release: Release = Release()
+    """The constants the graded neurons release by."""
     trace: bool = False
     """Whether to store every neuron's voltage and synaptic variable at every step."""
     provenance: str = ""
@@ -144,6 +159,126 @@ def small_cases() -> list[Case]:
             min_spikes=800,
         ),
     ]
+
+
+def graded_cases() -> list[Case]:
+    """Networks with neurons that do not spike, each aimed at one rule.
+
+    With the proposed constants one contact from a graded neuron at rest (80 steps
+    of release) holds its target 0.275 mV up, so 25 contacts hold a spiking neuron
+    just under its threshold of 7 mV and 26 just over.
+    """
+    return [
+        Case(
+            name="graded-holds-its-targets",
+            description=(
+                "Graded neuron 0 releases at rest. Its release reaches its targets 18 steps "
+                "after the first step and holds them at a level: neuron 1, with 30 contacts, "
+                "8.25 mV up, over the threshold, so it fires for as long as it is held; "
+                "neuron 2, with 20 contacts, 5.5 mV up and silent. Neuron 3 is graded, holds "
+                "a current of 30 mV, is given two input events, and never fires."
+            ),
+            neurons=4,
+            edges=[(0, 1, 30), (0, 2, 20), (3, 2, -3)],
+            steps=3000,
+            events=train(3, [700, 701]),
+            currents=[(3, 30.0)],
+            graded=[0, 3],
+            trace=True,
+            min_spikes=5,
+        ),
+        Case(
+            name="graded-chain-passes-a-rise",
+            description=(
+                "Graded neuron 0 inhibits graded neuron 1, which inhibits graded neuron 2, "
+                "which excites spiking neuron 3 with 30 contacts. At rest neuron 1 is held "
+                "11 mV down and still releases, so neuron 2 is held down and neuron 3 stays "
+                "under its threshold. Input events to neuron 0 raise it; neuron 1 falls to "
+                "where its release stops; neuron 2 comes back up, and neuron 3 fires. A rise "
+                "has passed two inhibitory connections as a rise, which it can only do "
+                "because neuron 1 was releasing at rest."
+            ),
+            neurons=4,
+            edges=[(0, 1, -40), (1, 2, -40), (2, 3, 30)],
+            steps=6000,
+            events=train(0, [2000, 2400, 2800]),
+            graded=[0, 1, 2],
+            trace=True,
+            min_spikes=3,
+        ),
+        Case(
+            name="spikes-into-a-graded-neuron",
+            description=(
+                "Spiking neuron 0 fires onto graded neuron 1 with 100 contacts, often enough "
+                "to carry it more than 7 mV above rest, where a spiking neuron would fire. "
+                "It does not: its release rises, and spiking neuron 2, which it holds just "
+                "under threshold with 25 contacts, fires while the release is up."
+            ),
+            neurons=3,
+            edges=[(0, 1, 100), (1, 2, 25)],
+            steps=5000,
+            events=train(0, range(1500, 2100, 40)),
+            exempt=[0],
+            graded=[1],
+            trace=True,
+            min_spikes=18,
+        ),
+        Case(
+            name="graded-release-has-a-floor-and-a-ceiling",
+            description=(
+                "Three graded neurons onto spiking neuron 3. Neuron 0 holds a current of "
+                "-35 mV, below where release stops: it releases nothing, and its 400 "
+                "inhibitory contacts do nothing. Neuron 1 holds +35 mV, past the span: it "
+                "releases at the ceiling of 160 steps, and its 13 contacts hold neuron 3 "
+                "7.15 mV up, so it fires. Neuron 2 would hold neuron 3 far over threshold "
+                "with its 100 contacts, and is silenced: it releases nothing."
+            ),
+            neurons=4,
+            edges=[(0, 3, -400), (1, 3, 13), (2, 3, 100)],
+            steps=4000,
+            currents=[(0, -35.0), (1, 35.0)],
+            silenced=[2],
+            graded=[0, 1, 2],
+            trace=True,
+            min_spikes=3,
+        ),
+        random_graded_case(1),
+    ]
+
+
+def random_graded_case(seed: int) -> Case:
+    """Twenty neurons, thirteen of them graded, with random edges and input."""
+    rng = np.random.default_rng(1000 + seed)
+    neurons, edge_count, steps = 20, 70, 4000
+    graded = [neuron for neuron in range(neurons) if neuron % 3 != 0]
+    pairs: set[tuple[int, int]] = set()
+    while len(pairs) < edge_count:
+        source, target = (int(value) for value in rng.integers(0, neurons, 2))
+        pairs.add((source, target))
+    edges: list[tuple[int, int, int]] = []
+    for source, target in sorted(pairs):
+        # A graded neuron's contacts act all the time, so it gets fewer: between
+        # 3 and 30, against 100 to 600 for a spiking neuron's.
+        low, high = (3, 31) if source in graded else (100, 601)
+        contacts = int(rng.integers(low, high))
+        edges.append((source, target, -contacts if rng.random() < 0.4 else contacts))
+    kicks = rng.random((steps, 8)) < 0.008
+    events = [(int(step), int(neuron)) for step, neuron in np.argwhere(kicks)]
+    return Case(
+        name=f"random-graded-20-seed-{seed}",
+        description=(
+            "Twenty neurons, thirteen of them graded, seventy random edges (40% inhibitory; "
+            "3 to 30 contacts from a graded neuron, 100 to 600 from a spiking one), and input "
+            "events to the first eight neurons at 0.8% per step."
+        ),
+        neurons=neurons,
+        edges=edges,
+        steps=steps,
+        events=events,
+        graded=graded,
+        provenance=f"numpy.random.default_rng({1000 + seed})",
+        min_spikes=100,
+    )
 
 
 def current_case() -> Case:

@@ -7,6 +7,7 @@
 //! 3. [`lazy`]: the same step, skipping neurons that cannot fire. It is what runs.
 //! 4. [`fly`]: one fly's state and everything that can be set on it.
 //! 5. [`population`]: many flies over one shared graph, one thread each.
+//! 6. [`graded`]: neurons that do not spike, for a fly that marks some so.
 //!
 //! The rest are parts those use: the [`graph`], external [`input`], per-fly weight
 //! changes ([`overlay`]), spike [`readout`], random numbers ([`rng`]) and the
@@ -17,6 +18,7 @@ pub mod controls;
 pub mod dense;
 pub mod exact;
 pub mod fly;
+pub mod graded;
 pub mod graph;
 pub(crate) mod hash;
 mod input;
@@ -33,6 +35,7 @@ use std::fmt;
 
 pub use brain::Brain;
 pub use fly::{Fly, Kernel, Network, Stats};
+pub use graded::Release;
 pub use graph::{Graph, GraphError};
 pub use model::Model;
 pub use overlay::Overlay;
@@ -53,6 +56,8 @@ pub enum KernelError {
     Gain { neuron: u32, gain: f64 },
     /// A held current is not a finite number.
     Current { neuron: u32, millivolts: f64 },
+    /// The constants of graded release cannot be run, or cannot be changed now.
+    Release(String),
     /// A list of input events is out of order, repeated or in the past.
     Event(String),
     /// A weight cannot be held.
@@ -86,6 +91,7 @@ impl fmt::Display for KernelError {
                 f,
                 "a current of {millivolts} mV for neuron {neuron} is not a finite number"
             ),
+            Self::Release(message) => write!(f, "invalid release: {message}"),
             Self::Event(message) => write!(f, "invalid input events: {message}"),
             Self::Weight(message) => write!(f, "invalid weight: {message}"),
             Self::Groups(message) => write!(f, "invalid groups: {message}"),

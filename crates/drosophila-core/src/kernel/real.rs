@@ -5,7 +5,7 @@
 //! narrower type costs in fidelity.
 
 use std::fmt::Debug;
-use std::ops::{Add, AddAssign, Mul};
+use std::ops::{Add, AddAssign, Mul, Sub};
 
 mod sealed {
     pub trait Sealed {}
@@ -23,6 +23,7 @@ pub trait Real:
     + Sync
     + 'static
     + Add<Output = Self>
+    + Sub<Output = Self>
     + Mul<Output = Self>
     + AddAssign
 {

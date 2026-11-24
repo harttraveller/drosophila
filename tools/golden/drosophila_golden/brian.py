@@ -4,6 +4,15 @@ The network is built the way the published model builds its own (`model.py` of
 Shiu et al.): the same equations, threshold, reset, refractory flag, synapse
 statement and delay, integrated exactly. Input events are a spike generator joined
 to the neurons one to one, as the Brian2-tested reference projects do.
+
+A case with graded neurons (`vault/design/graded neurons.md`) has one thing that
+is not Brian2's own. Brian2 integrates the two equations, with the level a
+neuron's synaptic variable is drawn to as a variable of the neuron. What sets
+that level is worked out here in NumPy at every step, between Brian2's threshold
+and its synapses: each graded neuron's release from its voltage, the changes of
+release in transit, and their arrival. Brian2's synapses cannot carry the size of
+a change through a delay. That part is therefore this project's rule written a
+second time in another language, not Brian2's account of it.
 """
 
 from dataclasses import dataclass
@@ -15,6 +24,7 @@ import numpy.typing as npt
 from brian2 import (
     Hz,
     Network,
+    NetworkOperation,
     NeuronGroup,
     PoissonInput,
     SpikeGeneratorGroup,
@@ -48,6 +58,18 @@ i_held                                  : volt
 published equations exactly as published."""
 
 
+EQUATIONS_WITH_GRADED = """
+dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
+dg/dt = (rho - g) / tau                 : volt (unless refractory)
+rfc                                     : second
+i_held                                  : volt
+rho                                     : volt
+spiking                                 : boolean
+"""
+"""Used only by a case with graded neurons. `rho` is the level the synaptic variable
+is drawn to; a graded neuron has `spiking` false and never crosses the threshold."""
+
+
 @dataclass(frozen=True, kw_only=True)
 class Result:
     """What Brian2 made of a case. Voltages are in millivolts."""
@@ -78,11 +100,12 @@ def run(case: Case, model: Model) -> Result:
         "t_mbr": model.tau_membrane * ms,
         "tau": model.tau_synapse * ms,
     }
+    equations = EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS
     neurons = NeuronGroup(
         case.neurons,
-        EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS,
+        EQUATIONS_WITH_GRADED if case.graded else equations,
         method="exact",
-        threshold="v > v_th",
+        threshold="v > v_th and spiking" if case.graded else "v > v_th",
         reset="v = v_rst; g = 0 * mV",
         # The name of the per-neuron variable holding the period. Brian2 has no type
         # annotations, and its default of `False` makes a checker expect a bool here.
@@ -98,12 +121,16 @@ def run(case: Case, model: Model) -> Result:
     for neuron, millivolts in case.currents:
         neurons[neuron].i_held = millivolts * mV
     objects: list[object] = [neurons]
+    if case.graded:
+        neurons.spiking = [neuron not in set(case.graded) for neuron in range(case.neurons)]
+        objects.append(graded_release(case, model, neurons))
 
     if case.edges:
         synapses = Synapses(
             neurons, neurons, "w : volt", on_pre="g += w", delay=model.delay * ms, dt=dt
         )
         synapses.connect(i=[edge[0] for edge in case.edges], j=[edge[1] for edge in case.edges])
+        # A graded neuron sends no spikes, so its weights are never used.
         silenced = set(case.silenced)
         synapses.w = [
             0.0 if source in silenced else count * model.weight for source, _, count in case.edges
@@ -162,3 +189,42 @@ def run(case: Case, model: Model) -> Result:
         v_trace=None if states is None else in_mv(states.v).T,
         g_trace=None if states is None else in_mv(states.g).T,
     )
+
+
+def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOperation:
+    """What graded neurons do at each step, run after Brian2's threshold and before
+    its synapses: after the voltages are updated and before input events are added.
+
+    At step `t` each graded neuron's release is worked out from its voltage. The
+    change from what it last sent is put in transit. The changes sent at step
+    `t - delay` arrive: each adds its size times the contacts to its targets'
+    pulls, and the pulls set `rho` for the update of step `t + 1`.
+    """
+    release = case.release
+    graded = np.zeros(case.neurons, dtype=bool)
+    graded[list(case.graded)] = True
+    quiet = np.zeros(case.neurons, dtype=bool)
+    quiet[list(case.silenced)] = True
+    contacts = np.zeros((case.neurons, case.neurons), dtype=np.int64)
+    for source, target, count in case.edges:
+        contacts[source, target] += count
+    ceiling = float(np.floor(release.span / release.step + 0.5))
+    # One contact from a sender whose release is one step, in millivolts.
+    worth = release.step * (release.rate / 1000.0) * model.tau_synapse * model.weight
+    delay = round(model.delay / model.dt)
+    sent = np.zeros(case.neurons, dtype=np.int64)
+    pull = np.zeros(case.neurons, dtype=np.int64)
+    in_transit: list[Ints] = []
+
+    def step() -> None:
+        above_rest = np.asarray(neurons.v / mV, dtype=np.float64) - model.v_rest
+        steps = np.floor((above_rest + release.rest) / release.step + 0.5)
+        now = np.clip(steps, 0.0, ceiling).astype(np.int64)
+        now[~graded | quiet] = 0
+        in_transit.append(now - sent)
+        sent[:] = now
+        if len(in_transit) > delay:
+            pull[:] += in_transit.pop(0) @ contacts
+            neurons.rho = pull.astype(np.float64) * worth * mV
+
+    return NetworkOperation(step, dt=model.dt * ms, when="thresholds", order=1)

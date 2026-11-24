@@ -9,6 +9,7 @@
 use std::sync::Arc;
 
 use super::KernelError;
+use super::graded::{Graded, Release};
 use super::graph::Graph;
 use super::hash::StateHasher;
 use super::input::Input;
@@ -224,6 +225,12 @@ pub struct Fly<R: Real> {
     /// Per neuron, a held current in millivolts. Empty means none anywhere.
     pub(super) current: Vec<R>,
     pub(super) overlay: Overlay,
+    /// The constants graded neurons release by.
+    pub(super) release: Release,
+    /// The graded neurons and what they have sent. `None` until a neuron is
+    /// marked graded, and the fly then runs exactly as if graded neurons did not
+    /// exist.
+    pub(super) graded: Option<Box<Graded<R>>>,
 
     pub(super) readout: Readout,
     pub(super) stats: Stats,
@@ -256,6 +263,8 @@ impl<R: Real> Fly<R> {
             gain: Vec::new(),
             current: Vec::new(),
             overlay: Overlay::default(),
+            release: Release::proposed(),
+            graded: None,
             readout: Readout::default(),
             stats: Stats::default(),
             touched: vec![0; neurons + 1],
@@ -403,8 +412,9 @@ impl<R: Real> Fly<R> {
         }
     }
 
-    /// Lazy kernel: wakes every neuron that holds a current, after the cells were
-    /// put to rest.
+    /// Lazy kernel: wakes every neuron that holds a current and every graded
+    /// neuron, after the cells were put to rest. A graded neuron at rest has
+    /// still to send its release at rest.
     fn wake_driven(&mut self) {
         if self.kernel == Kernel::Lazy {
             for neuron in 0..self.current.len() {
@@ -412,6 +422,19 @@ impl<R: Real> Fly<R> {
                     self.keep_awake(neuron);
                 }
             }
+            let graded = self.graded_neurons();
+            for neuron in graded {
+                self.keep_awake(neuron as usize);
+            }
+        }
+    }
+
+    /// Lazy kernel: brings a neuron's stored state up to date and has it stepped,
+    /// before something about it is changed that the step will have to look at
+    /// again. Does nothing in the dense kernel, which steps every neuron.
+    fn touch(&mut self, neuron: usize) {
+        if self.kernel == Kernel::Lazy {
+            self.keep_awake(neuron);
         }
     }
 
@@ -436,6 +459,10 @@ impl<R: Real> Fly<R> {
     pub fn set_silenced(&mut self, neuron: u32, silenced: bool) -> Result<(), KernelError> {
         let index = self.check(neuron)?;
         self.silenced.set(index, self.neuron_count(), silenced);
+        if self.is_graded(neuron) {
+            // Its release goes to zero, or comes back, at the next step.
+            self.touch(index);
+        }
         Ok(())
     }
 
@@ -462,6 +489,10 @@ impl<R: Real> Fly<R> {
             }
             self.gain = vec![R::ONE; self.neuron_count()];
         }
+        if self.graded.is_some() {
+            // The gain scales the level its graded inputs hold it at.
+            self.touch(index);
+        }
         self.gain[index] = R::from_f64(gain);
         Ok(())
     }
@@ -482,8 +513,19 @@ impl<R: Real> Fly<R> {
         target: u32,
         contacts: i32,
     ) -> Result<(), KernelError> {
+        self.check(source)?;
+        self.check(target)?;
+        let before = self.overlay.weight(&self.net.graph, source, target);
         self.overlay
-            .set_weight(&self.net.graph, source, target, contacts)
+            .set_weight(&self.net.graph, source, target, contacts)?;
+        if self.is_graded(source) {
+            // What the sender's release holds on the target follows the contacts.
+            self.touch(target as usize);
+            let graded = self.graded.as_deref_mut().expect("a graded neuron");
+            let arrived = i64::from(graded.arrived(source));
+            graded.pull[target as usize] += i64::from(contacts - before) * arrived;
+        }
+        Ok(())
     }
 
     /// The signed contact count from one neuron to another as this fly sees it.
@@ -500,7 +542,118 @@ impl<R: Real> Fly<R> {
 
     /// Removes this fly's weight changes.
     pub fn clear_overlay(&mut self) {
+        let changes: Vec<(u32, u32, i32)> = self
+            .overlay
+            .entries()
+            .filter(|&(source, _, _)| self.is_graded(source))
+            .collect();
+        for (source, target, change) in changes {
+            self.touch(target as usize);
+            let graded = self.graded.as_deref_mut().expect("a graded neuron");
+            let arrived = i64::from(graded.arrived(source));
+            graded.pull[target as usize] -= i64::from(change) * arrived;
+        }
         self.overlay.clear();
+    }
+
+    // ---- graded neurons --------------------------------------------------------
+
+    /// The constants graded neurons release by.
+    pub fn release(&self) -> Release {
+        self.release
+    }
+
+    /// Sets the constants graded neurons release by. Refused once a neuron is
+    /// graded or anything is in transit: release is counted in steps, and a step
+    /// of another size would change the meaning of what has been sent.
+    pub fn set_release(&mut self, release: Release) -> Result<(), KernelError> {
+        release.validate()?;
+        if self
+            .graded
+            .as_deref()
+            .is_some_and(|graded| !graded.is_neutral())
+        {
+            return Err(KernelError::Release(
+                "it cannot be changed while a neuron is graded; set it first".to_owned(),
+            ));
+        }
+        self.release = release;
+        self.graded = None;
+        Ok(())
+    }
+
+    /// Marks a neuron graded, or makes it a spiking neuron again.
+    ///
+    /// A graded neuron never fires. It releases by its voltage
+    /// ([`Release::of`]), and each change of its release reaches its targets a
+    /// delay later ([`super::graded`]). A neuron just marked has sent nothing: it
+    /// sends its release at the next step. One unmarked takes back at once what
+    /// it was releasing, and what it had in transit is dropped.
+    pub fn set_graded(&mut self, neuron: u32, graded: bool) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if self.is_graded(neuron) == graded {
+            return Ok(());
+        }
+        self.touch(index);
+        if graded {
+            let neurons = self.neuron_count();
+            let (model, release) = (self.net.model, self.release);
+            let state = self
+                .graded
+                .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
+            state.is[index] = true;
+            return Ok(());
+        }
+        let net = Arc::clone(&self.net);
+        let arrived = i64::from(self.graded.as_deref().map_or(0, |g| g.arrived(neuron)));
+        let (targets, counts) = net.graph.out_edges(neuron);
+        let stored = targets.iter().zip(counts).map(|(&t, &c)| (t, i32::from(c)));
+        let changed: Vec<(u32, i32)> = self.overlay.row(neuron).unwrap_or(&[]).to_vec();
+        for (target, contacts) in stored.chain(changed) {
+            self.touch(target as usize);
+            let state = self.graded.as_deref_mut().expect("a graded neuron");
+            state.pull[target as usize] -= i64::from(contacts) * arrived;
+        }
+        let state = self.graded.as_deref_mut().expect("a graded neuron");
+        for list in &mut state.ring {
+            list.retain(|&(sender, _)| sender != neuron);
+        }
+        state.sent[index] = 0;
+        state.is[index] = false;
+        Ok(())
+    }
+
+    /// Whether a neuron is graded.
+    pub fn is_graded(&self, neuron: u32) -> bool {
+        self.graded
+            .as_deref()
+            .is_some_and(|graded| graded.is.get(neuron as usize).copied().unwrap_or(false))
+    }
+
+    /// The graded neurons, ascending.
+    pub fn graded_neurons(&self) -> Vec<u32> {
+        self.graded.as_deref().map_or_else(Vec::new, |graded| {
+            (0u32..)
+                .zip(&graded.is)
+                .filter_map(|(neuron, &is)| is.then_some(neuron))
+                .collect()
+        })
+    }
+
+    /// The release a graded neuron last sent, in steps of [`Release::step`].
+    /// Zero for a neuron that is not graded.
+    pub fn sent(&self, neuron: u32) -> i32 {
+        self.graded
+            .as_deref()
+            .map_or(0, |graded| graded.sent[neuron as usize])
+    }
+
+    /// The level a neuron's graded inputs hold its synaptic variable at, in
+    /// millivolts. Zero for a neuron with no graded input.
+    pub fn level(&self, neuron: u32) -> f64 {
+        self.graded.as_deref().map_or(0.0, |graded| {
+            graded.level(neuron as usize, &self.gain).to_f64()
+        })
     }
 
     // ---- running ---------------------------------------------------------------
@@ -530,8 +683,9 @@ impl<R: Real> Fly<R> {
     }
 
     /// Returns the fly to rest at step 0 and forgets scheduled input events. Rates,
-    /// held currents, the seed, silencing, gains, weight changes and the readout
-    /// are kept.
+    /// held currents, the seed, silencing, gains, weight changes, which neurons are
+    /// graded and the readout are kept. A graded neuron has then sent nothing, as
+    /// one just marked.
     pub fn reset(&mut self) {
         self.step = 0;
         self.cells.fill(Cell::REST);
@@ -539,6 +693,9 @@ impl<R: Real> Fly<R> {
         self.awake.clear();
         self.input.clear_events();
         self.stats = Stats::default();
+        if let Some(graded) = self.graded.as_deref_mut() {
+            graded.rest();
+        }
         self.wake_driven();
     }
 
@@ -552,6 +709,9 @@ impl<R: Real> Fly<R> {
         self.cells.fill(Cell::REST);
         self.ring.iter_mut().for_each(Vec::clear);
         self.awake.clear();
+        if let Some(graded) = self.graded.as_deref_mut() {
+            graded.rest();
+        }
         self.wake_driven();
     }
 
@@ -617,6 +777,13 @@ impl<R: Real> Fly<R> {
             + ring
             + self.exempt.0.capacity()
             + self.silenced.0.capacity()
+            + self.graded.as_deref().map_or(0, |graded| {
+                let ring: usize = graded.ring.iter().map(|list| list.capacity() * 8).sum();
+                graded.is.capacity()
+                    + graded.sent.capacity() * 4
+                    + graded.pull.capacity() * 8
+                    + ring
+            })
             + self
                 .readout
                 .neuron_counts()
@@ -631,7 +798,9 @@ impl<R: Real> Fly<R> {
     ///
     /// Two flies with equal checkpoints behave identically from here on. A setting
     /// at its neutral value takes no space, so a fly that never used gains or the
-    /// overlay has the same checkpoint as one that set them and set them back.
+    /// overlay has the same checkpoint as one that set them and set them back. The
+    /// same holds for graded neurons: the constants of release are part of a
+    /// checkpoint once a neuron is graded, and not before.
     pub fn checkpoint(&self) -> Vec<u8> {
         let mut out = Writer::default();
         out.bytes(MAGIC);
@@ -697,6 +866,41 @@ impl<R: Real> Fly<R> {
             .flat_map(|(source, target, change)| [source, target, change as u32])
             .collect();
         out.u32s(&overlay);
+        // Graded neurons come last and only if there are any, so that a fly
+        // without them has the checkpoint it had before they existed.
+        if let Some(graded) = self.graded.as_deref().filter(|graded| !graded.is_neutral()) {
+            out.bytes(GRADED);
+            for name in Release::NAMES {
+                out.f64(graded.release.get(name).expect("a name of its own"));
+            }
+            let marked = self.graded_neurons();
+            let sent: Vec<u32> = marked
+                .iter()
+                .map(|&neuron| graded.sent[neuron as usize] as u32)
+                .collect();
+            out.u32s(&marked);
+            out.u32s(&sent);
+            let pulled: Vec<u32> = (0u32..)
+                .zip(&graded.pull)
+                .filter_map(|(neuron, &pull)| (pull != 0).then_some(neuron))
+                .collect();
+            let pulls: Vec<u32> = pulled
+                .iter()
+                .flat_map(|&neuron| {
+                    let pull = graded.pull[neuron as usize] as u64;
+                    [pull as u32, (pull >> 32) as u32]
+                })
+                .collect();
+            out.u32s(&pulled);
+            out.u32s(&pulls);
+            for list in &graded.ring {
+                let flat: Vec<u32> = list
+                    .iter()
+                    .flat_map(|&(neuron, change)| [neuron, change as u32])
+                    .collect();
+                out.u32s(&flat);
+            }
+        }
         out.0
     }
 
@@ -822,6 +1026,52 @@ impl<R: Real> Fly<R> {
                 .chunks_exact(3)
                 .map(|entry| (entry[0], entry[1], entry[2] as i32)),
         )?;
+        let graded = if read.is_empty() {
+            None
+        } else {
+            if read.take(GRADED.len())? != GRADED {
+                return fail("what follows its weight changes is not a list of graded neurons");
+            }
+            let mut release = Release::proposed();
+            for name in Release::NAMES {
+                release.set(name, read.f64()?).expect("a name of its own");
+            }
+            release.validate()?;
+            let mut graded = Graded::new(neurons, &self.net.model, release);
+            let marked = read.u32s()?;
+            let sent = read.u32s()?;
+            let pulled = read.u32s()?;
+            let pulls = read.u32s()?;
+            if !in_range(&marked)
+                || !in_range(&pulled)
+                || sent.len() != marked.len()
+                || pulls.len() != pulled.len() * 2
+            {
+                return fail("its graded neurons do not fit the network");
+            }
+            for (&neuron, &sent) in marked.iter().zip(&sent) {
+                if !(0..=release.ceiling()).contains(&(sent as i32)) {
+                    return fail("it holds a release beyond the ceiling");
+                }
+                graded.is[neuron as usize] = true;
+                graded.sent[neuron as usize] = sent as i32;
+            }
+            for (&neuron, pull) in pulled.iter().zip(pulls.chunks_exact(2)) {
+                let pull = u64::from(pull[0]) | (u64::from(pull[1]) << 32);
+                graded.pull[neuron as usize] = pull as i64;
+            }
+            for list in &mut graded.ring {
+                let flat = read.u32s()?;
+                if flat.len() % 2 != 0 || !flat.iter().step_by(2).all(|&n| (n as usize) < neurons) {
+                    return fail("its changes of release in transit do not fit the network");
+                }
+                *list = flat
+                    .chunks_exact(2)
+                    .map(|pair| (pair[0], pair[1] as i32))
+                    .collect();
+            }
+            Some(Box::new(graded))
+        };
         read.finish()?;
 
         self.seed = seed;
@@ -835,6 +1085,10 @@ impl<R: Real> Fly<R> {
         self.gain = gain;
         self.current = current;
         self.overlay = overlay;
+        if let Some(graded) = &graded {
+            self.release = graded.release;
+        }
+        self.graded = graded;
         Ok(())
     }
 
@@ -854,6 +1108,8 @@ impl<R: Real> Fly<R> {
 }
 
 const MAGIC: &[u8] = b"DROSFLY\x01";
+/// What a checkpoint's list of graded neurons starts with.
+const GRADED: &[u8] = b"GRADED\x00\x01";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

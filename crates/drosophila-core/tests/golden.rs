@@ -12,6 +12,11 @@
 //! - **32-bit, both**: the same number of spikes for every neuron. A single spike
 //!   may land one step away, because a voltage within one rounding of the
 //!   threshold can cross a step earlier or later.
+//!
+//! Five of the files have neurons that do not spike (`src/kernel/graded.rs`). For
+//! those Brian2 integrates the equations, and the release of the graded neurons is
+//! worked out beside it by `tools/golden` in NumPy: the rule written a second
+//! time, not Brian2's own account of it.
 
 mod common;
 
@@ -19,9 +24,12 @@ use common::network::{Golden, golden_directory, logged};
 use drosophila_core::kernel::{Fly, Kernel};
 
 /// Every golden file. A new file must be added here to be tested.
-const FILES: [&str; 12] = [
+const FILES: [&str; 17] = [
     "delay-and-refractory",
     "four-neurons-with-self-connection",
+    "graded-chain-passes-a-rise",
+    "graded-holds-its-targets",
+    "graded-release-has-a-floor-and-a-ceiling",
     "held-current",
     "input-erased-by-reset",
     "input-every-step",
@@ -29,9 +37,11 @@ const FILES: [&str; 12] = [
     "random-20-seed-1",
     "random-20-seed-2",
     "random-20-seed-3",
+    "random-graded-20-seed-1",
     "real-piece-sugar",
     "rest",
     "silencing",
+    "spikes-into-a-graded-neuron",
 ];
 
 /// A billionth of a millivolt.
@@ -211,6 +221,55 @@ fn the_files_show_the_rules_the_kernel_follows() {
     // Excitation and inhibition arriving in the same step are summed first.
     let golden = Golden::load("mixed-sign-convergence");
     assert!(!spikes_of(&golden, 2).is_empty());
+
+    // A graded neuron's release at rest, sent at the first step, reaches its
+    // targets' pulls at step 18 and moves their synaptic variable at step 19. With
+    // 30 contacts it holds a spiking neuron 8.25 mV up, which then fires every 456
+    // steps; with 20, less the 3 inhibitory contacts of a neuron releasing at its
+    // ceiling, 3.85 mV up and silent. A graded neuron carried 114 mV above the
+    // model's rest by a current and two input events never fires.
+    let golden = Golden::load("graded-holds-its-targets");
+    let g_trace = golden.g_trace.as_ref().unwrap();
+    assert!(g_trace[18][2] == 0.0 && g_trace[19][2] > 0.0);
+    let fired = spikes_of(&golden, 1);
+    assert!(fired.len() == 6 && fired.windows(2).all(|pair| pair[1] - pair[0] == 456));
+    assert!((golden.v[2] - (-52.0 + 3.85)).abs() < 1e-5);
+    let highest = golden.v_trace.as_ref().unwrap().iter().map(|row| row[3]);
+    assert!(highest.fold(f64::MIN, f64::max) > 100.0);
+    assert!([0, 2, 3].iter().all(|&n| spikes_of(&golden, n).is_empty()));
+
+    // A rise passes two inhibitory graded neurons as a rise. Before the input,
+    // neuron 1 is held 11 mV down and still releases, and neuron 3 sits under its
+    // threshold; each input event to neuron 0 is followed by one spike of neuron 3.
+    let golden = Golden::load("graded-chain-passes-a-rise");
+    let before = &golden.v_trace.as_ref().unwrap()[1999];
+    assert!((before[1] + 52.0 + 11.0).abs() < 1e-3 && before[3] + 52.0 < 7.0);
+    assert_eq!(spikes_of(&golden, 3).len(), 3);
+    assert_eq!(golden.event_steps, [2000, 2400, 2800]);
+    assert!(spikes_of(&golden, 3).iter().all(|&step| step > 2000));
+
+    // Spikes carry a graded neuron 32 mV above rest and it does not fire; the
+    // spiking neuron it holds just under threshold does, while its release is up.
+    let golden = Golden::load("spikes-into-a-graded-neuron");
+    let highest = golden.v_trace.as_ref().unwrap().iter().map(|row| row[1]);
+    assert!(highest.fold(f64::MIN, f64::max) > -52.0 + 30.0);
+    assert!(spikes_of(&golden, 1).is_empty());
+    assert_eq!(spikes_of(&golden, 2).len(), 5);
+    assert!(spikes_of(&golden, 2).iter().all(|&step| step > 1500));
+
+    // Release has a floor and a ceiling, and a silenced graded neuron releases
+    // nothing: of 400 inhibitory contacts from a neuron below the floor, 13 from
+    // one at the ceiling and 100 from a silenced one, only the 13 act.
+    let golden = Golden::load("graded-release-has-a-floor-and-a-ceiling");
+    let fired = spikes_of(&golden, 3);
+    assert!(fired.len() == 4 && fired.windows(2).all(|pair| pair[1] - pair[0] == 852));
+    assert_eq!(golden.graded, [0, 1, 2]);
+
+    // The random network has spiking and graded neurons, and only the first fire.
+    let golden = Golden::load("random-graded-20-seed-1");
+    assert_eq!(golden.graded.len(), 13);
+    assert!(golden.spike_neurons.iter().all(|neuron| neuron % 3 == 0));
+    assert!(golden.spike_neurons.len() > 150);
 
     // The piece of the real graph is busy enough to be a test, beyond its inputs.
     let golden = Golden::load("real-piece-sugar");

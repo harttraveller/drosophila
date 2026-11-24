@@ -15,12 +15,20 @@
 //!    synaptic variable at zero, is frozen for the refractory period, and has its
 //!    spike put in transit.
 //!
+//! A fly with graded neurons ([`super::graded`]) does three things more. In part
+//! 1 a neuron is updated about the level its graded inputs hold it at. In part 2 a
+//! graded neuron does not fire: its release is worked out from its voltage, and if
+//! that differs from what it last sent, the difference is put in transit. In part
+//! 3 the changes sent `delay` steps ago are added to their targets' pulls, frozen
+//! or not, since a pull is a state and not an event.
+//!
 //! Two consequences worth knowing. A spike fired at step `t` changes its targets'
 //! synaptic variable at step `t + delay` and their voltage one step later. And
 //! because the reset comes last, anything that reaches a neuron in the step it
 //! fires is erased.
 
 use super::fly::{Fly, gather};
+use super::graded::about;
 use super::real::Real;
 
 impl<R: Real> Fly<R> {
@@ -36,6 +44,7 @@ impl<R: Real> Fly<R> {
             gain,
             current,
             overlay,
+            graded,
             readout,
             stats,
             touched,
@@ -52,12 +61,25 @@ impl<R: Real> Fly<R> {
             if now < cell.frozen_until {
                 continue;
             }
-            (cell.u, cell.g) = k.step.apply(cell.u, cell.g);
+            let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
+            (cell.u, cell.g) = about(level, cell.u, cell.g, |u, g| k.step.apply(u, g));
             if !current.is_empty() {
                 cell.u += current[neuron] * k.charge;
             }
-            if cell.u > k.threshold {
-                fired.push(neuron as u32);
+            match graded.as_deref_mut() {
+                Some(graded) if graded.is[neuron] => {
+                    let release = if silenced.get(neuron) {
+                        0
+                    } else {
+                        graded.release.of(cell.u.to_f64())
+                    };
+                    graded.send(neuron as u32, release);
+                }
+                _ => {
+                    if cell.u > k.threshold {
+                        fired.push(neuron as u32);
+                    }
+                }
             }
         }
         stats.updates += cells.len() as u64;
@@ -83,6 +105,23 @@ impl<R: Real> Fly<R> {
                 millivolts = millivolts * gain[target as usize];
             }
             cell.g += millivolts;
+        }
+
+        // Changes of release sent `delay` steps ago reach their targets' pulls, and
+        // this step's changes take their place in transit.
+        if let Some(graded) = graded.as_deref_mut() {
+            let arriving = std::mem::take(&mut graded.ring[slot]);
+            for &(source, change) in &arriving {
+                let (targets, counts) = net.graph.out_edges(source);
+                stats.delivered += targets.len() as u64;
+                for (&target, &contacts) in targets.iter().zip(counts) {
+                    graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                }
+                for &(target, contacts) in overlay.row(source).unwrap_or(&[]) {
+                    graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                }
+            }
+            graded.dispatch(slot, arriving);
         }
 
         // 4. External input.
