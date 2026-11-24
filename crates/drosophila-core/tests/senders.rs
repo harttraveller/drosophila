@@ -60,7 +60,11 @@ fn with_senders(kernel: Kernel) -> Fly<f64> {
 fn with_neurons(kernel: Kernel) -> Fly<f64> {
     let mut all = edges();
     for (extra, (targets, _)) in (NEURONS..).zip(SENDERS) {
-        all.extend(targets.iter().map(|&(target, contacts)| (extra, target, contacts as i16)));
+        all.extend(
+            targets
+                .iter()
+                .map(|&(target, contacts)| (extra, target, contacts as i16)),
+        );
     }
     let mut fly = Fly::new(network(&graph(NEURONS as usize + 3, &all)), kernel, 3);
     drive(&mut fly);
@@ -91,9 +95,18 @@ fn a_sender_does_what_a_graded_neuron_with_its_contacts_would() {
                 let (a, b) = (senders.voltage(neuron), neurons.voltage(neuron));
                 if kernel == Kernel::Dense {
                     // The same arithmetic in the same order: the same bits.
-                    assert_eq!(a.to_bits(), b.to_bits(), "step {}, neuron {neuron}", senders.step());
+                    assert_eq!(
+                        a.to_bits(),
+                        b.to_bits(),
+                        "step {}, neuron {neuron}",
+                        senders.step()
+                    );
                 } else {
-                    assert!((a - b).abs() < 1e-9, "step {}, neuron {neuron}: {a}, {b}", senders.step());
+                    assert!(
+                        (a - b).abs() < 1e-9,
+                        "step {}, neuron {neuron}: {a}, {b}",
+                        senders.step()
+                    );
                 }
                 assert_eq!(senders.sent(neuron), neurons.sent(neuron));
                 assert_eq!(senders.level(neuron), neurons.level(neuron));
@@ -112,7 +125,10 @@ fn a_sender_does_what_a_graded_neuron_with_its_contacts_would() {
             }
         }
         let counts = senders.readout().neuron_counts().unwrap();
-        assert_eq!(counts, &neurons.readout().neuron_counts().unwrap()[..NEURONS as usize]);
+        assert_eq!(
+            counts,
+            &neurons.readout().neuron_counts().unwrap()[..NEURONS as usize]
+        );
         // The test is of something: neurons fired, and the senders' release moved.
         assert!(counts.iter().sum::<u32>() > 100, "{kernel:?}");
         assert!(moved > 100, "{kernel:?}: {moved}");
@@ -181,7 +197,11 @@ fn a_checkpoint_holds_the_senders() {
         drive(&mut other);
         assert_eq!(other.senders(), 0);
         other.restore(&checkpoint).unwrap();
-        assert_eq!((other.senders(), other.state_hash()), (3, hash), "{kernel:?}");
+        assert_eq!(
+            (other.senders(), other.state_hash()),
+            (3, hash),
+            "{kernel:?}"
+        );
         assert_eq!(other.sender_current(1).unwrap(), 9.0);
         other.advance(2_000).unwrap();
         assert_eq!(other.state_hash(), later, "{kernel:?}");
@@ -212,7 +232,10 @@ fn senders_and_their_currents_are_kept_over_a_reset() {
         fly.advance(700).unwrap();
         fly.reset();
         assert_eq!(fly.senders(), 3);
-        assert_eq!((fly.sender_sent(1).unwrap(), fly.sender_voltage(1).unwrap()), (0, 0.0));
+        assert_eq!(
+            (fly.sender_sent(1).unwrap(), fly.sender_voltage(1).unwrap()),
+            (0, 0.0)
+        );
         assert_eq!(fly.sender_current(1).unwrap(), 9.0);
         assert_eq!(fly.level(5), 0.0);
         fly.clear_currents();
@@ -234,9 +257,16 @@ fn what_cannot_be_a_sender_is_refused() {
     assert!(fly.set_sender_current(0, f64::NAN).is_err());
     // The constants of release cannot change under a sender.
     assert!(matches!(
-        fly.set_release(Release { rate: 5.0, ..Release::proposed() }),
+        fly.set_release(Release {
+            rate: 5.0,
+            ..Release::proposed()
+        }),
         Err(KernelError::Release(_))
     ));
     fly.clear_senders();
-    fly.set_release(Release { rate: 5.0, ..Release::proposed() }).unwrap();
+    fly.set_release(Release {
+        rate: 5.0,
+        ..Release::proposed()
+    })
+    .unwrap();
 }
