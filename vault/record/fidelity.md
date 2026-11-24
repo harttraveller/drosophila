@@ -1037,3 +1037,38 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 
 - Every measure is the same in the three arms to the last digit. The cells whose glutamate would now excite do not fire: the photoreceptors' histamine inhibits their targets, and a silent cell sends nothing, whatever its sign.
 
+## 29. The antennal lobe: its local neurons' signs, on FlyWire and on MaleCNS
+
+2026-11-24, for [[Q012 lln1 bc sign|Q012]] and [[Q014 cause of runaway|Q014]]. No preset was changed.
+
+**What the two datasets predict of the local neurons.** FlyWire v783, the signs of the published model's files: of 429 local neurons of the antennal lobe 166 excite, with 494,901 of the local neurons' 758,902 output contacts; the 30 of the type [[lLN1_bc]] alone have 112,184. MaleCNS, the dataset's consensus: of 420, 137 acetylcholine, 115 GABA, 99 glutamate, 67 with no usable prediction, 2 octopamine. By staining in the fly, one to four local neurons in a hundred of those counted are cholinergic ([[Chou 2010#^c08]], [[Chou 2010#^c09]], [[Seki 2010#^c03]]).
+
+**FlyWire with its nose firing** (`uv run validate flywire-smell`; the published model, the olfactory receptor neurons driven for one second, 4 trials).
+
+| Signs | Drive, Hz | Whole network, spikes per second | Projection neurons, Hz | Local neurons, Hz | Kenyon cells, Hz |
+|---|---|---|---|---|---|
+| As published | 2.2 | 473,567 | 83.1 | 129.0 | 31.2 |
+| As published | 20 | 542,911 | 87.8 | 133.6 | 34.3 |
+| As published | 100 | 801,668 | 101.9 | 145.5 | 42.7 |
+| [[lLN1_bc]] inhibitory | 2.2 | 187,674 | 42.7 | 91.1 | 4.5 |
+| [[lLN1_bc]] inhibitory | 20 | 267,768 | 50.6 | 98.8 | 7.3 |
+| [[lLN1_bc]] inhibitory | 100 | 624,768 | 75.4 | 118.7 | 25.3 |
+| Every local neuron inhibitory | 2.2 | 7,540 | 0.1 | 0.6 | 0.0 |
+| Every local neuron inhibitory | 20 | 60,483 | 2.2 | 7.3 | 0.0 |
+| Every local neuron inhibitory | 100 | 290,528 | 17.6 | 30.8 | 0.9 |
+
+- With the published signs the lobe is saturated at the receptor neurons' resting rate. With every local neuron inhibitory the projection neurons' rate follows the drive. One type made inhibitory is not enough on FlyWire.
+
+**MaleCNS at rest** (`the-antennal-lobe-at-rest.json`, 6 seeds). Every arm is the lineage rule of section [[fidelity#27. The unpredicted neurons signed by their lineage, and what is then left|27]] with counts per receiving cell, and gives the olfactory receptor neurons their resting 3.44 Hz and nothing else. In the fly the projection neurons then fire at 1 to 5 spikes a second ([[Kazama 2009#^c01]]).
+
+| | Projection neurons, Hz | Local neurons, Hz | Kenyon cells, Hz | `spikes` | After every sense in turn: `spikes` |
+|---|---|---|---|---|---|
+| The lineage rule; cholinergic local neurons excite all they contact | 56.7 | 107 | 13.8 | 298,075 | 281,111 |
+| Their chemical contacts onto projection neurons removed ([[Yaksi 2010#^c37]]) | 0.002 | 67.6 | 0 | 40,105 | 32,116 |
+| Every local neuron predicted cholinergic made inhibitory ([[Chou 2010#^c04]]) | 0.17 | 1.6 | 0 | 12,274 | 3,361 |
+| Only [[lLN1_bc]] made inhibitory, as `settled` has it | 0.34 | 4.0 | 0 | 15,620 | 545 |
+
+- The last column is `the-antennal-lobe-after-every-sense.json`: the same arms with no resting input, six senses for 200 ms each and then nothing.
+- Taking away only the cholinergic local neurons' contacts onto projection neurons silences the projection neurons and leaves the local neurons exciting each other at 68 Hz.
+- In the two arms that are stable the projection neurons fire at 0.2 to 0.3 spikes a second, below the fly's 1 to 5.
+

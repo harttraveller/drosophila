@@ -1,4 +1,499 @@
-## Sources
+---
+kind: source
+key: yaksi-2010
+title: "Electrical Coupling between Olfactory Glomeruli"
+authors: Yaksi E, Wilson RI
+year: 2010
+journal: Neuron 67:1034-1047
+doi: 10.1016/j.neuron.2010.08.041
+stage: partial
+text: paper/electrical-coupling-between-olfactory-glomeruli.md, data/document-s1.md
+conditions: Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+read: 2026-11-20, for the local neurons of the antennal lobe; the whole article (Summary, Results, Discussion, Experimental Procedures, legends of Figures 1 to 9) and the Supplemental Information (Figures S1 to S5), from a PDF, numbers looked at on the page (pages 2 and 9 looked at; the units and the numbers of the other quotes follow the corrections in the note under Files).
+---
+Whole-cell recordings in the living fly from local neurons (LNs) and projection neurons (PNs) of the antennal lobe, with krasavietz-Gal4 driving ChR2 or GFP in LNs. Excitatory LNs (eLNs) are told from inhibitory LNs (iLNs) by their spontaneous inhibitory potentials, soma position and spike shape; their synapses onto PNs, onto iLNs and from both are examined with Cd2+, nicotinic antagonists and the gap-junction mutant shakB2, and the mutant's effect on PN odour responses and on the action of GABA antagonists is measured.
+
+## Conditions
+
+- Animal: Drosophila melanogaster, adult females, 1-3 days after eclosion "except where otherwise noted"; raised at 25 °C on cornmeal agar, 12/12 h light/dark. Strain background: not stated beyond the genotypes. Recording temperature: not stated.
+- Drivers: krasavietz-Gal4 (GABA-positive and GABA-negative LNs), GH146-Gal4 (a large fraction of PNs), NP5221-Gal4 (one PN each in VC1, VC2 and DM1), Mz19-Gal4 (seven DA1 PNs). Mutant: shakB2 (removes the neural shakB proteins); rescue with UAS-shakB.neural.
+- In vivo whole-cell current-clamp at the soma, potassium aspartate internal, 2 kHz low-pass, 10 kHz sampling. Dual recordings: the antennae removed just before, to minimise spontaneous activity; current steps of 500 ms, about ± 40 mV in the injected cell, 40-50 trials; the coupling coefficient is defined in [[Yaksi 2010#^c25]]. PNs recognised in dual recordings by small spikes (under 12 mV), iLNs by large spikes (over 25 mV) and no IPSPs, eLNs by GFP, soma position and IPSPs.
+- Odours in paraffin oil (4-methylphenol in water), 500 ms every 45 s, 6 trials per odour per cell. Cd2+ at 100 μM; GABA antagonists 5 μM picrotoxin and 20 μM CGP54626.
+- Numbers (animals not given, cells and pairs given): 74 PN-LN pairs, 37 control and 19 shakB2 eLN-PN pairs, 39 control and 25 shakB2 eLN-iLN pairs, 6 pairs tested with Cd2+; PN odour responses in 5 to 9 control and 6 to 8 mutant cells per glomerulus.
+- Limits the authors state: both electrodes are at the soma, which can be electrotonically distant from the synapse, so coupling coefficients understate the connection; eLN identity rests on IPSPs, soma and GFP; the Gal4 lines may not label all the PNs of a glomerulus.
+
+## Claims
+
+- krasavietz-Gal4 drives expression in at least three eLNs in each antennal lobe. ^c01
+    - kind:: anatomy
+    - where:: Experimental Procedures, Fly Stocks
+    - quote:: "The krasavietz-Gal4 line drives Gal4 expression in at least three eLNs per antennal lobe"
+    - about:: [[sign of transmission]]
+    - note:: The authors' lower bound: they recorded in turn from three GFP-positive eLNs in one lobe.
+- Blue light on ChR2-expressing krasavietz LNs depolarised them and evoked a train of spikes. ^c81
+    - kind:: observation
+    - where:: Results, Optogenetic Stimulation of LNs; Figure 1A-1B
+    - quote:: "blue light depolarized these neurons and elicited a train of spikes"
+    - about:: [[spontaneous firing rate]]
+- Optogenetic stimulation of krasavietz LNs evoked both excitation and inhibition in PNs. ^c02
+    - kind:: observation
+    - where:: Results, Optogenetic Stimulation of LNs; Figure 1C-1D
+    - quote:: "Optogenetic stimulation of krasavietz LNs evoked both excitation and inhibition in PNs"
+    - about:: [[sign of transmission]], [[GABA]], [[acetylcholine]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- With chemical transmission blocked by Cd2+ (100 μM), the excitation that krasavietz LN stimulation produced in PNs was larger and only the inhibition was abolished. ^c03
+    - kind:: observation
+    - where:: Results, Optogenetic Stimulation of LNs; Figure 1D (n = 5 cells)
+    - quote:: "in the presence of Cd 2+ , the excitatory component was actually increased, and only the inhibitory component was abolished"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+    - note:: The excitation is the part that does not need chemical release. Figure 1D scale bar: 1 mV.
+- The part of the PN response to krasavietz LN stimulation that Cd2+ removes is hyperpolarising and slow; the part it leaves is depolarising and fast. ^c04
+    - kind:: observation
+    - where:: Results, Optogenetic Stimulation of LNs; Figure 1E
+    - quote:: "the Cd 2+ -sensitive component is hyperpolarizing and slow, whereas the Cd 2+ -insensitive component is depolarizing and fast"
+    - about:: [[sign of transmission]], [[electrical synapses]]
+- GABA-negative krasavietz LN somata lie just ventrolateral to the antennal lobe neuropil. ^c05
+    - kind:: anatomy
+    - where:: Results, Identifying eLNs; Figure 2A
+    - quote:: "GABA-negative krasavietz LN somata were located just ventrolateral to the antennal lobe neuropil"
+    - about:: [[GABA]]
+- Most GABA-positive krasavietz LN somata lie dorsolateral to the antennal lobe, with fewer ventral. ^c06
+    - kind:: anatomy
+    - where:: Results, Identifying eLNs; Figure 2A
+    - quote:: "most of the GABA-positive somata were dorsolateral to the antennal lobe, with fewer located ventrally"
+    - about:: [[GABA]]
+- Of 74 dual recordings from a PN and a krasavietz LN, 37 showed an excitatory LN-to-PN connection, 17 an inhibitory one, and the rest none. ^c07
+    - kind:: measurement
+    - where:: Results, Identifying eLNs
+    - quote:: "In total, we performed 74 dual recordings from PNs and krasavietz LNs, of which 37 showed an excitatory LN-PN connection, 17 showed an inhibitory LN-PN connection, and the remainder showed no connection."
+    - about:: [[sign of transmission]], [[synapse count]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+    - note:: Our arithmetic: 20 of 74 pairs showed no connection. Looked at on the page.
+- Depolarisation of a PN by a krasavietz LN was seen only when the LN was in the ventral region. ^c08
+    - kind:: observation
+    - where:: Results, Identifying eLNs; Figure 2B
+    - quote:: "we only observed depolarization in the PN when we were recording from an LN located in the ventral region"
+    - about:: [[sign of transmission]]
+- Hyperpolarisation of a PN by a krasavietz LN was generally seen when the LN was dorsal. ^c09
+    - kind:: observation
+    - where:: Results, Identifying eLNs; Figure 2C
+    - quote:: "When we observed hyperpolarization in the PN, it was generally when we were recording from an LN located dorsally"
+    - about:: [[sign of transmission]], [[GABA]]
+- The LNs that depolarise PNs (eLNs) are always barraged by spontaneous inhibitory postsynaptic potentials. ^c10
+    - kind:: observation
+    - where:: Results, Identifying eLNs; Figure 2D
+    - quote:: "these cells were always barraged by spontaneous inhibitory postsynaptic potentials"
+    - about:: [[ongoing brain activity]], [[GABA]]
+- eLNs show small spike-like events of about 10 mV in addition to full spikes of about 40 mV. ^c11
+    - kind:: measurement
+    - where:: Results, Identifying eLNs; Figure 2D
+    - quote:: "small events resembling attenuated action potentials (~10mV amplitude; Figure 2D) in addition to full-sized spikes (~40mV amplitude)"
+    - about:: [[spontaneous firing rate]]
+    - note:: Amplitudes as the text gives them, looked at on the page; the LNs are recorded at the soma.
+- Every krasavietz LN that depolarised the recorded PN had these properties (IPSPs and attenuated spikes), and every LN with them depolarised the PN; LNs that hyperpolarised PNs never had them. ^c12
+    - kind:: observation
+    - where:: Results, Identifying eLNs; Figure 2E
+    - quote:: "every LN that made an excitatory connection with the simultaneously recorded PN also had these distinctive electrophysiological properties. The converse was also true: every LN with these properties also made an excitatory connection with the PN"
+    - about:: [[sign of transmission]]
+- Each eLN is connected to most or all PNs. ^c13
+    - kind:: interpretation
+    - where:: Results, Identifying eLNs
+    - quote:: "implying that each eLN is connected to most or all PNs"
+    - about:: [[synapse count]]
+- All the odours in a chemically diverse test panel evoked similar eLN responses, whatever their structure or the total ORN activity they produced. ^c14
+    - kind:: observation
+    - where:: Results, Odor Responses of eLNs; Figure 3C-3D
+    - quote:: "all the odors in our test panel elicited similar eLN responses, regardless of their chemical structure or the total amount of ORN activity they elicited"
+    - about:: [[graded transmission]]
+    - note:: The authors checked with antennal field potentials that the panel spans a wide range of total ORN activity; eight eLNs, no numbers in the text.
+- Every eLN recorded was broadly tuned to odours and sensitive to weak ORN input. ^c15
+    - kind:: observation
+    - where:: Results, Odor Responses of eLNs; Figure 3
+    - quote:: "Every eLN we recorded from was broadly tuned to odors and was sensitive to even weak ORN input"
+    - about:: [[graded transmission]]
+- The odours evoked similar spike rates as well as similar depolarisation in eLNs, so eLNs spike in response to odour. ^c16
+    - kind:: observation
+    - where:: Figure 3 legend, (D)
+    - quote:: "All these stimuli elicited similar spike rates as well as similar levels of depolarization"
+    - about:: [[spontaneous firing rate]]
+    - note:: The text gives no rate; the figure shows depolarisation low-pass filtered, averaged over eight cells.
+- Raising the level of ORN activity does not substantially raise the strength of eLN odour responses. ^c17
+    - kind:: observation
+    - where:: Discussion, Properties and Functions of Odor-Evoked Lateral Excitation
+    - quote:: "we found that increasing the level of ORN activity does not substantially increase the strength of eLN odor responses"
+    - about:: [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+- The saturation of eLN odour responses should help keep lateral excitation from growing too strong for strong odours. ^c18
+    - kind:: interpretation
+    - where:: Discussion, Properties and Functions of Odor-Evoked Lateral Excitation
+    - quote:: "the tendency for eLN odor responses to saturate should help preserve PN odor selectivity"
+    - about:: [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+- In PNs whose own ORNs were removed, all the test odours evoked similar lateral excitation. ^c19
+    - kind:: observation
+    - where:: Results, Odor Responses of eLNs; Figure 3E-3F (12 cells, VC1, VC2 and DM1 pooled)
+    - quote:: "all the odors in the panel elicited similar lateral excitation in these PNs"
+    - about:: [[sign of transmission]]
+- Depolarising an eLN depolarised a recorded PN, and hyperpolarising the eLN hyperpolarised the PN. ^c20
+    - kind:: observation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs; Figure 4A-4B
+    - quote:: "depolarizing the eLN elicited a depolarization in the PN, whereas hyperpolarizing the eLN elicited a hyperpolarization in the PN"
+    - about:: [[electrical synapses]]
+- Cd2+ did not weaken the PN response to an eLN. ^c21
+    - kind:: observation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs; Figure 4B-4C (n = 6 pairs)
+    - quote:: "Blocking chemical synaptic transmission with Cd 2+ did not weaken the PN responses"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- Two nicotinic antagonists had no effect on the eLN-to-PN response and a third had weak effects in some experiments. ^c22
+    - kind:: observation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs; Figure S1
+    - quote:: "two nicotinic acetylcholine receptor antagonists had no effect, although a third antagonist had weak effects in some experiments"
+    - about:: [[acetylcholine]], [[electrical synapses]]
+    - note:: Figure S1 legend (corrected by the erratum): mecamylamine 50 μM, α-bungarotoxin 5 μM, D-tubocurarine 50 μM; for α-bungarotoxin there was a trend toward a decrease, but in some experiments input resistance also fell.
+- α-bungarotoxin slightly inhibited eLN-to-PN coupling. ^c23
+    - kind:: observation
+    - where:: Discussion, Target-Cell-Specific Properties of eLN Synapses; Figure S1
+    - quote:: "α-bungarotoxin slightly inhibited coupling (Figure S1)"
+    - about:: [[acetylcholine]], [[electrical synapses]]
+    - note:: The authors cannot say whether the eLN-to-PN synapse has a small cholinergic part; they say it is "largely (if not purely) electrical".
+- Depolarising signals cross the eLN-to-PN connection more effectively than hyperpolarising ones. ^c24
+    - kind:: observation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs; Figure 4B-4C
+    - quote:: "depolarizing signals were transmitted more effectively across this electrical connection than were hyperpolarizing signals"
+    - about:: [[electrical synapses]]
+    - note:: The authors offer better propagation of depolarisation to the junction or rectification at the junction.
+- The coupling coefficient is the change in the postsynaptic cell's membrane potential divided by the change in the presynaptic cell's, with the presynaptic cell driven by about ± 40 mV for 500 ms. ^c25
+    - kind:: definition
+    - where:: Figure 4 legend (C); Experimental Procedures, Dual Whole-Cell Recordings
+    - quote:: "The coupling coefficient is the change in the membrane potential of the postsynaptic cell, divided by the change in the presynaptic cell."
+    - about:: [[electrical synapses]]
+    - note:: The coefficient values are only in Figure 4C and are not in the text.
+- The eLN-to-PN coupling coefficients are small, but almost certainly understate the strength at the synapse, because both electrodes are at the soma. ^c26
+    - kind:: interpretation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs
+    - quote:: "although these coefficients are small, they almost certainly underestimate the strength of the connection at the synapse"
+    - about:: [[electrical synapses]]
+- eLNs are electrically coupled to PNs, and this is the main way eLNs depolarise PNs. ^c27
+    - kind:: interpretation
+    - where:: Results, eLNs Make Electrical Synapses onto PNs
+    - quote:: "What is clear is that eLNs are electrically coupled to PNs, and this represents the main mechanism by which eLNs depolarize PNs."
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- In the shakB2 mutant the connections from eLNs to PNs were completely abolished. ^c28
+    - kind:: measurement
+    - where:: Results, Genetic Elimination of Synapses; Figure 4B-4C
+    - quote:: "Dual recordings showed that connections from eLNs onto PNs were completely abolished in mutant flies"
+    - quote:: "n = 37 control pairs and 19 shakB 2 pairs"
+    - about:: [[electrical synapses]]
+- The gap-junction subunit shakB is probably expressed in antennal lobe PNs, by RT-PCR on 10 to 15 pooled PN somata. ^c29
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Synapses; Figure S2
+    - quote:: "We detected a clear band at the predicted size (Figure S2), meaning that this gap-junction subunit is probably expressed in antennal lobe PNs."
+    - about:: [[electrical synapses]]
+    - note:: The primers do not tell shakB.neural from shakB.lethal (Figure S2 legend).
+- In every eLN-PN pair, stimulating the PN depolarised the eLN. ^c30
+    - kind:: observation
+    - where:: Results, eLNs Receive Cholinergic Excitation from PNs; Figure 4D-4E
+    - quote:: "In every pair we recorded, stimulating the PN depolarized the eLN"
+    - about:: [[acetylcholine]], [[synapse count]]
+- PN-to-eLN synapses transmit both depolarising and hyperpolarising signals. ^c31
+    - kind:: observation
+    - where:: Results, eLNs Receive Cholinergic Excitation from PNs; Figure 4E-4F
+    - quote:: "PN-to-eLN synapses transmitted both depolarizing and hyperpolarizing signals"
+    - about:: [[electrical synapses]]
+- Cd2+ did not change PN-to-eLN transmission of hyperpolarising steps but significantly reduced transmission of depolarising steps. ^c32
+    - kind:: observation
+    - where:: Results, eLNs Receive Cholinergic Excitation from PNs; Figure 4E-4F (n = 6 pairs, p < 0.05)
+    - quote:: "Cd 2+ had no effect on transmission of hyperpolarizing steps but did significantly reduce transmission of depolarizing steps"
+    - about:: [[acetylcholine]], [[electrical synapses]]
+    - note:: Nicotinic antagonists acted likewise (Figure S1: mecamylamine n = 4, α-bungarotoxin n = 6, D-tubocurarine n = 3, each p < 0.05).
+- The shakB2 mutation abolishes PN-to-eLN transmission of hyperpolarising steps but not of depolarising steps. ^c33
+    - kind:: observation
+    - where:: Results, eLNs Receive Cholinergic Excitation from PNs; Figure 4E-4F (n = 39 control, 19 mutant)
+    - quote:: "the shakB 2 mutation abolishes the transmission of hyperpolarizing steps but not depolarizing steps"
+    - about:: [[electrical synapses]]
+- PNs excite eLNs through acetylcholine, in addition to coupling to them electrically. ^c34
+    - kind:: interpretation
+    - where:: Results, eLNs Receive Cholinergic Excitation from PNs
+    - quote:: "Together, these results show that PNs release acetylcholine onto eLNs, in addition to coupling electrically to eLNs."
+    - about:: [[acetylcholine]], [[electrical synapses]], [[cotransmission]]
+- In many eLN-iLN pairs, depolarising the eLN depolarised the iLN. ^c35
+    - kind:: observation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5A-5B
+    - quote:: "In many of these pairs, depolarizing the eLN produced a depolarizing response in the iLN"
+    - about:: [[sign of transmission]], [[acetylcholine]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- The eLN-to-iLN depolarisation was substantially reduced by Cd2+ and by a nicotinic antagonist. ^c36
+    - kind:: observation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5B-5C (n = 6 pairs, p < 0.005); Figure S1G-H
+    - quote:: "This was substantially reduced by Cd 2+ (Figures 5B and 5C) and by a nicotinic antagonist (Figure S1)."
+    - about:: [[acetylcholine]], [[sign of transmission]]
+    - note:: The nicotinic antagonist result is mecamylamine, n = 2 (Supplemental, Figure S1).
+- eLN-to-iLN synapses are largely cholinergic, whereas eLN-to-PN synapses are mainly or purely electrical. ^c37
+    - kind:: interpretation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs
+    - quote:: "eLN-to-iLN synapses are largely cholinergic, whereas eLN-to-PN synapses"
+    - quote:: "are mainly or purely electrical"
+    - about:: [[acetylcholine]], [[electrical synapses]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+    - note:: The authors allow that some eLN-to-iLN connections may be polysynaptic, but think not all.
+- Hyperpolarising an eLN generally hyperpolarised the iLN, which the authors take to show an electrical component of the eLN-to-iLN synapse. ^c38
+    - kind:: observation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5B-5C
+    - quote:: "hyperpolarizing the eLN generally hyperpolarized the iLN"
+    - about:: [[electrical synapses]]
+- In shakB2 flies the connections from eLNs onto iLNs were completely gone. ^c39
+    - kind:: measurement
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5B-5C (n = 39 control and 25 mutant pairs, p < 0.0001)
+    - quote:: "connections from eLNs onto iLNs were completely gone in mutant flies"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+- The electrical component of the eLN-to-iLN synapse is required for the chemical component to develop properly. ^c40
+    - kind:: interpretation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs
+    - quote:: "This result implies that the electrical component of this synapse is required for the proper development of the chemical component."
+    - about:: [[electrical synapses]]
+    - note:: Not tested in adults; the mutation acts throughout development (a rescue by heat shock after eclosion restored lateral excitation, [[Yaksi 2010#^c57]]).
+- In some pairs, iLNs show weak electrical transmission of both depolarising and hyperpolarising pulses to the eLN. ^c41
+    - kind:: observation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5D-5E
+    - quote:: "weak transmission of both depolarizing and hyperpolarizing pulses from the iLN to the eLN"
+    - about:: [[electrical synapses]]
+- In other pairs, depolarising the iLN strongly hyperpolarised the eLN, which the authors take as GABA release onto eLNs. ^c42
+    - kind:: observation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs; Figure 5E
+    - quote:: "depolarizing the iLN strongly hyperpolarized the eLN"
+    - about:: [[GABA]], [[sign of transmission]]
+    - note:: A strong inhibitory iLN-to-eLN connection was still seen in a shakB2 pair (Figure 5E legend).
+- Neither Cd2+ nor the shakB2 mutation had a significant effect on iLN-to-eLN synapses in the group data. ^c43
+    - kind:: observation
+    - where:: Figure 5 legend, (F)
+    - quote:: "There is no significant effect of either Cd 2+ (n = 6 pairs, paired t tests) or the shakB 2 mutation (n = 39 control and 25 shakB 2 pairs, Mann-Whitney U tests)"
+    - about:: [[GABA]], [[electrical synapses]]
+    - note:: The authors say the failure to see significance may reflect how varied these connections are.
+- iLNs are recognised in dual recordings by large-amplitude action potentials and the absence of IPSPs. ^c44
+    - kind:: definition
+    - where:: Experimental Procedures, Dual Whole-Cell Recordings
+    - quote:: "they are identifiable based on their large-amplitude action potentials"
+    - about:: [[GABA]]
+    - note:: The text gives over 25 mV for these spikes (looked at on the page of the PDF), against under 12 mV for PNs; the iLNs were not GFP-labelled and not tested for GABA.
+- Cells identified as iLNs never formed excitatory chemical connections onto other cells, and sometimes formed inhibitory chemical connections that GABA receptor antagonists blocked. ^c45
+    - kind:: observation
+    - where:: Experimental Procedures, Dual Whole-Cell Recordings
+    - quote:: "Cells identified as iLNs in this way never formed excitatory chemical synaptic connections onto other cells but sometimes formed inhibitory chemical synaptic connections onto other cells that were blocked by GABA receptor antagonists (data not shown)"
+    - about:: [[GABA]], [[sign of transmission]]
+    - note:: Data not shown.
+- iLN-PN connections are normal in the shakB2 mutant. ^c46
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure S4C
+    - quote:: "we checked that iLN-PN connections are normal (Figure S4)"
+    - about:: [[GABA]], [[electrical synapses]]
+    - note:: Figure S4 defines iLNs here as LNs that do not produce an excitatory PN response; 35 control and 19 mutant pairs, no significant difference in either direction.
+- eLNs do not release acetylcholine onto PNs. ^c47
+    - kind:: interpretation
+    - where:: Results, eLNs Make Mixed Synapses onto iLNs
+    - quote:: "Our results suggest that eLNs do not release acetylcholine onto PNs."
+    - about:: [[acetylcholine]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- eLN-to-iLN synapses were almost completely blocked by either Cd2+ or mecamylamine. ^c48
+    - kind:: observation
+    - where:: Discussion, Target-Cell-Specific Properties of eLN Synapses
+    - quote:: "eLN-to-iLN synapses were almost completely blocked by either Cd 2+ or mecamylamine"
+    - about:: [[acetylcholine]]
+    - note:: Mecamylamine on eLN-to-iLN: n = 2 (Figure S1).
+- eLN output synapses depend on the target: onto PNs largely or purely electrical, onto iLNs largely chemical with a smaller electrical component. ^c49
+    - kind:: interpretation
+    - where:: Discussion, Target-Cell-Specific Properties of eLN Synapses
+    - quote:: "synapses onto PNs are largely or purely electrical, whereas synapses onto iLNs are largely chemical with a smaller electrical component"
+    - about:: [[electrical synapses]], [[cotransmission]], [[sign of transmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+- Sister PNs in glomerulus DA1 are always reciprocally connected in control flies, with both depolarising and hyperpolarising steps transmitted. ^c50
+    - kind:: observation
+    - where:: Results, PN-PN Interactions Require Electrical Synapses; Figure 6
+    - quote:: "we found that DA1 PNs were always reciprocally connected, and both depolarizing and hyperpolarizing steps were transmitted across these connections"
+    - about:: [[electrical synapses]]
+- In the shakB2 mutant the connections between sister DA1 PNs were completely abolished. ^c51
+    - kind:: observation
+    - where:: Results, PN-PN Interactions Require Electrical Synapses; Figure 6B-6C (4 control and 4 mutant pairs)
+    - quote:: "In the shakB 2 mutant, we found that these connections were completely abolished"
+    - about:: [[electrical synapses]]
+- Odour-evoked lateral excitation was seen in wild-type PNs of VC1, VC2 and DM1 with their own ORNs removed, and in none of the shakB2 PNs. ^c52
+    - kind:: measurement
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure 7
+    - quote:: "all test odors elicited reliable lateral excitation in wild-type PNs, but no odors elicited any lateral excitation in shakB 2 mutant PNs"
+    - about:: [[electrical synapses]], [[sign of transmission]]
+    - note:: VC1 and VC2 pooled: 7 control and 7 mutant cells; DM1: 5 and 5.
+- A small amount of odour-evoked lateral inhibition remained in shakB2 PNs. ^c53
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure 7B
+    - quote:: "in the mutant, weak odor-evoked lateral inhibition was observed"
+    - about:: [[GABA]], [[tonic inhibition]]
+- Wild-type DM1 PNs consistently showed smaller lateral excitation than VC1 and VC2 PNs. ^c54
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure 7D
+    - quote:: "wild-type DM1 PNs consistently showed smaller lateral excitation"
+    - about:: [[electrical synapses]], [[synaptic strength per contact]]
+- The difference in lateral excitation between glomeruli probably reflects stronger electrical coupling to the eLN network in some glomeruli and weaker in others. ^c55
+    - kind:: interpretation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation
+    - quote:: "we would interpret this heterogeneity as reflecting stronger electrical coupling with the eLN network in some glomeruli and weaker coupling in other glomeruli"
+    - about:: [[electrical synapses]], [[synaptic strength per contact]]
+- Expressing a shakB.neural transgene rescues odour-evoked lateral excitation in shakB2 flies. ^c57
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure S3
+    - quote:: "expressing a shakB.neural transgene under Gal4/UAS control rescues odor-evoked lateral excitation (Figure S3)"
+    - about:: [[electrical synapses]]
+    - note:: Figure S3: heat-shock induction after eclosion, 40 heat-shocked flies' PNs against 30 not heat-shocked; no rescue without the Gal4 driver.
+- Apart from three types of synapses with an electrical component, the antennal lobe is essentially normal in the shakB2 mutant: eLN-to-PN, eLN-to-iLN and PN-PN reciprocal synapses are abolished. ^c58
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation
+    - quote:: "the antennal lobe is essentially normal in the shakB 2 mutant, except for three types of synapses that have an electrical component and are abolished: eLN-to-PN synapses, eLN-to-iLN synapses, and PN-PN reciprocal synapses"
+    - about:: [[electrical synapses]]
+- ORN odour responses are normal in the shakB2 mutant. ^c59
+    - kind:: observation
+    - where:: Results, Genetic Elimination of Odor-Evoked Lateral Excitation; Figure S4B
+    - quote:: "we verified that ORN odor responses are also normal (Figure S4)"
+    - about:: [[electrical synapses]]
+    - note:: Recorded from ab2A ORNs only (n = 5 control, 6 mutant), at 10^-2 dilutions.
+- VC1 PN spiking responses to all test odours were weaker in shakB2 flies than in controls, significantly so for many. ^c60
+    - kind:: measurement
+    - where:: Results, Eliminating Lateral Excitation Can Reduce PN Odor Responses; Figure 8A-8C
+    - quote:: "In VC1 PNs, we found that responses to all the test odors were weaker in shakB 2 flies than in controls, and for many odors, this difference was statistically significant"
+    - about:: [[electrical synapses]], [[network stability]]
+    - note:: Peak PN rates for fenchone 10^-2 in the figure are well above 200 spikes/s (not in the text).
+- With the antennae removed, so that fenchone drives only VC1's own ORNs, VC1 PN responses did not differ between control and shakB2. ^c61
+    - kind:: measurement
+    - where:: Results, Eliminating Lateral Excitation Can Reduce PN Odor Responses; Figure 8D-8E (n = 6 control, 5 mutant)
+    - quote:: "when we recorded from VC1 PNs in flies with antennae removed, there was no difference between control and shakB 2 responses"
+    - about:: [[electrical synapses]]
+- The response of DA1 PNs to cis-vaccenyl acetate was significantly smaller in shakB2 flies. ^c62
+    - kind:: measurement
+    - where:: Results, Eliminating PN-PN Interactions; Figure 8F-8G (n = 5 control, 7 mutant, p < 0.05)
+    - quote:: "In shakB 2 mutant flies, we found that this response was significantly smaller than in control flies"
+    - about:: [[electrical synapses]]
+- Some VC2 PN spiking responses to odours were significantly diminished in shakB2. ^c63
+    - kind:: measurement
+    - where:: Results, Perturbing Electrical Networks Can Increase PN Odor Responses; Figure 9A-9C
+    - quote:: "significantly diminished in the shakB 2 mutant"
+    - about:: [[electrical synapses]]
+- Other VC2 PN odour responses were significantly larger in shakB2 flies. ^c64
+    - kind:: measurement
+    - where:: Results, Perturbing Electrical Networks Can Increase PN Odor Responses; Figure 9B-9C (n = 6 control and 6 mutant cells)
+    - quote:: "other responses were significantly larger in the mutant"
+    - about:: [[electrical synapses]], [[tonic inhibition]], [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+- Most responses of control VC2 PNs are disinhibited by GABA receptor antagonists (5 μM picrotoxin and 20 μM CGP54626). ^c66
+    - kind:: observation
+    - where:: Figure 9 legend, (D) (n = 4 cells)
+    - quote:: "Most responses in control VC2 PNs are disinhibited after adding GABA receptor antagonists"
+    - about:: [[GABA]], [[tonic inhibition]], [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+    - note:: Concentrations seen on the page (μM, not mM).
+- The increase in VC2 PN odour responses by GABA antagonists was significantly smaller in shakB2 than in control flies. ^c65
+    - kind:: measurement
+    - where:: Results, Perturbing Electrical Networks Can Increase PN Odor Responses; Figure 9D-9E (4 cells each; 5 odours, p < 0.005)
+    - quote:: "the disinhibitory effect of adding the antagonists was significantly smaller in the mutant than in controls"
+    - about:: [[GABA]], [[electrical synapses]], [[tonic inhibition]]
+    - supports:: [[Yaksi 2010#^c67]]
+- eLNs are involved in recruiting GABAergic inhibition, presumably through their excitatory synapses onto iLNs. ^c67
+    - kind:: interpretation
+    - where:: Results, Perturbing Electrical Networks Can Increase PN Odor Responses
+    - quote:: "This is consistent with the conclusion that eLNs are involved in recruiting GABAergic inhibition, presumably via their excitatory synapses onto iLNs."
+    - about:: [[GABA]], [[sign of transmission]], [[network stability]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]], [[Q014 cause of runaway|Q014]]
+- The shakB2 mutation had no significant effect on DM1 PN odour responses. ^c68
+    - kind:: observation
+    - where:: Results, Perturbing Electrical Networks; Figure S5 (n = 2 control, 5 mutant)
+    - quote:: "the shakB 2 mutation had no significant effect on DM1 PN odor responses (Figure S5)"
+    - about:: [[electrical synapses]]
+    - note:: The authors attribute it to weak lateral excitation in DM1 and the small numbers are as in the Figure S5 legend.
+- Differences between control and shakB2 PNs were often seen in the earliest epoch of the PN response. ^c69
+    - kind:: observation
+    - where:: Discussion, Functional Implications of Electrical Synapses; Figure 8B
+    - quote:: "we often saw differences between control and shakB 2 mutant PNs during the earliest epoch of PN responses"
+    - about:: [[electrical synapses]], [[synaptic delay]]
+- Inhibition seems to be recruited more slowly than lateral excitation. ^c70
+    - kind:: interpretation
+    - where:: Discussion, Functional Implications of Electrical Synapses
+    - quote:: "inhibition seems to be recruited more slowly (Figure 1E)"
+    - about:: [[GABA]], [[synaptic time constant]]
+- The shakB2 mutation significantly raised PN input resistance in PNs that normally receive relatively strong lateral excitation (VC1 and VC2) and not in DA1 and DM1. ^c71
+    - kind:: measurement
+    - where:: Discussion, Functional Implications of Electrical Synapses
+    - quote:: "the shakB 2 mutation significantly increased PN input resistance in PNs that normally receive relatively strong lateral excitation"
+    - about:: [[input resistance]], [[electrical synapses]]
+    - note:: p < 0.05 for VC1 and VC2, Mann-Whitney U tests; the values are not given.
+- The shakB2 mutation did not increase the spiking responses of VC1 PNs to their direct ORN input, although PN input resistance rose. ^c72
+    - kind:: observation
+    - where:: Discussion, Functional Implications of Electrical Synapses
+    - quote:: "the shakB 2 mutation did not increase the spiking responses of these PNs to their direct ORN inputs, despite the fact that PN input resistance was increased"
+    - about:: [[input resistance]], [[electrical synapses]]
+- Each eLN extends its neurites into most or all glomeruli. ^c73
+    - kind:: anatomy
+    - where:: Discussion, Properties and Functions of Odor-Evoked Lateral Excitation
+    - quote:: "Each eLN extends its neurites into most or all glomeruli (data not shown)"
+    - about:: [[synapse count]]
+    - note:: Data not shown.
+- The probability of finding a connection from a randomly chosen PN onto an eLN was 100%. ^c74
+    - kind:: measurement
+    - where:: Discussion, Properties and Functions of Odor-Evoked Lateral Excitation
+    - quote:: "we found that the probability of finding a connection from a randomly chosen PN onto an eLN was 100%"
+    - about:: [[synapse count]], [[acetylcholine]]
+- eLN synapses onto iLNs are stronger than their synapses onto PNs. ^c75
+    - kind:: observation
+    - where:: Discussion, Interactions among LNs
+    - quote:: "Indeed, eLN synapses onto iLNs are stronger than their synapses onto PNs."
+    - about:: [[synaptic strength per contact]], [[sign of transmission]]
+    - note:: No numbers in the text; compare the coupling coefficients of Figures 4C and 5C.
+- A major function of eLNs is to recruit GABAergic inhibition. ^c76
+    - kind:: interpretation
+    - where:: Discussion, Interactions among LNs
+    - quote:: "This implies that a major function of eLNs is to recruit GABAergic inhibition."
+    - about:: [[GABA]], [[network stability]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]], [[Q014 cause of runaway|Q014]]
+- The excitation eLNs pass to PNs is probably most important when odours are weak. ^c77
+    - kind:: interpretation
+    - where:: Discussion, Interactions among LNs
+    - quote:: "The excitatory drive relayed by eLNs onto PNs is probably most important when odor stimuli are weak."
+    - about:: [[network stability]]
+- The combined excitatory drive from eLNs and PNs onto iLNs may be what makes GABAergic inhibition grow with rising ORN activity. ^c78
+    - kind:: interpretation
+    - where:: Discussion, Interactions among LNs
+    - quote:: "It may be the combined excitatory drive from eLNs and PNs onto iLNs that causes GABAergic inhibition to grow with rising ORN activity"
+    - about:: [[GABA]], [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+- Increasing inhibition helps keep PN activity from saturating. ^c79
+    - kind:: interpretation
+    - where:: Discussion, Interactions among LNs
+    - quote:: "Increasing inhibition helps prevent PN activity from saturating and may promote odor discrimination"
+    - about:: [[GABA]], [[network stability]]
+    - bears-on:: [[Q014 cause of runaway|Q014]]
+    - note:: Stated as background with citations to other studies, not shown in this article.
+- Cd2+ may slightly increase eLN excitability, probably by blocking the spontaneous IPSPs that eLNs receive. ^c80
+    - kind:: interpretation
+    - where:: Figure 4 legend, (B)
+    - quote:: "probably because Cd 2+ blocks spontaneous IPSPs and so increases eLN excitability"
+    - about:: [[tonic inhibition]], [[GABA]]
+- Figure S1's summary: eLN-to-PN synapses are largely electrical, PN-to-eLN and eLN-to-iLN synapses are largely nicotinic cholinergic with an added electrical component. ^c56
+    - kind:: interpretation
+    - where:: Supplemental Information, Figure S1 legend
+    - quote:: "These results indicate that eLN-to-PN synapses are largely electrical, whereas PN-to-eLN synapses and eLN-to-iLN synapses are largely nicotinic cholinergic synapses, with an additional electrical component."
+    - about:: [[acetylcholine]], [[electrical synapses]], [[cotransmission]]
+    - bears-on:: [[Q012 lln1 bc sign|Q012]]
+
+## Leads
+
+- Shang Y, Claridge-Chang A, Sjulson L, Pypaert M, Miesenböck G (2007) Excitatory local circuits and their implications for olfactory processing in the fly antennal lobe. Cell 128:601-612: reported that GABA-negative krasavietz LNs are choline acetyltransferase-positive and proposed that they excite PNs with acetylcholine; this article finds otherwise for eLN-to-PN.
+- Chou YH, Spletter ML, Yaksi E, Leong JC, Wilson RI, Luo L (2010) Diversity and wiring variability of olfactory local interneurons in the Drosophila antennal lobe. Nat Neurosci 13:439-449: the article says 58% to 61% of krasavietz LNs are GABA-negative and that not all are Cha-positive. Read there for the classes, counts and transmitters of LNs.
+- Olsen SR, Wilson RI (2008) Lateral presynaptic inhibition mediates gain control in an olfactory circuit. Nature 452:956-960: the article says most lateral inhibition is presynaptic (onto ORN terminals), with a small postsynaptic part.
+- Olsen SR, Bhandawat V, Wilson RI (2010) Divisive normalization in olfactory population codes. Neuron 66:287-299, and Olsen SR, Bhandawat V, Wilson RI (2007) Excitatory interactions between olfactory processing channels in the Drosophila antennal lobe. Neuron 54:89-103: inhibition that grows with ORN activity; lateral excitation that differs by glomerulus.
+- Kazama H, Wilson RI (2008) Homeostatic matching and nonlinear amplification at identified central synapses. Neuron 58:401-413: ORNs are cholinergic; lateral excitation arrives about 1.5 ms after ORN input; compensatory changes at ORN-to-PN synapses. Kazama H, Wilson RI (2009) Origins of correlated activity in an olfactory circuit. Nat Neurosci 12:1136-1144: sister PNs coupled by mixed chemical-electrical synapses; LNs add little correlated noise.
+- Root CM, Masuyama K, Green DS, Enell LE, Nässel DR, Lee CH, Wang JW (2008) A presynaptic gain control mechanism fine-tunes olfactory behavior. Neuron 59:311-321; Asahina K, Louis M, Piccinotti S, Vosshall LB (2009) J Biol 8:9: cited for inhibition limiting PN saturation.
+- Wilson RI, Turner GC, Laurent G (2004) Science 303:366-370: spike sizes of PNs and iLNs.
+- In the figures and not the text: the coupling coefficients (Figures 4C, 5C, 5F), the PN firing rates and time courses (Figures 8, 9, S5), and the lateral excitation amplitudes (Figure 7). Not read from the figures.
+
+## Files
 
 Fetched: 2026-11-17
 

@@ -87,3 +87,16 @@ Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imagi
 A model, not an experiment, and not of the fly: a spiking network of leaky integrate-and-fire neurons for the 32 vision-related areas of macaque cortex, built from tract-tracing connectivity, simulated in NEST (0.1 ms step) and analysed with a mean-field theory of stationary population rates.
 
 - [[Schuecker 2017#^c37|c37]] *interpretation*. The model has no short-term synaptic plasticity, synaptic scaling or spike-frequency adaptation, and the authors suggest these may prevent a real network entering the high-activity state.
+
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c14|c14]] *measurement*. Spike adaptation, as the ratio of spikes in the first 500 ms to spikes in the first 1 s, is 60.5 ± 5.0% in Krasavietz class 1, 62.3 ± 9.0% in class 2, 96.1 ± 7.2% in NP1227 class 1 and 88.3 ± 8.4% in NP2426 class 1; values near 50% are less adapting and near 100% highly adapting.
+- [[Seki 2010#^c15|c15]] *observation*. In Krasavietz class 1 and class 2 LNs the firing frequency rose linearly with the injected current and adapted moderately during the pulse.
+- [[Seki 2010#^c16|c16]] *observation*. All 18 neurons recorded from GAL4-NP1227 fired in bursts.
+- [[Seki 2010#^c17|c17]] *measurement*. NP1227 class 1 bursts held 7.4 ± 3.1 spikes at a mean frequency of 43.7 ± 22.3 Hz (n = 16), and a slow depolarizing potential lasting a few hundred milliseconds underlay several spikes of a burst.
+- [[Seki 2010#^c18|c18]] *observation*. In NP1227 class 1 LNs the burst pattern became tonic as the injected current rose, and the firing frequency rose abruptly even at low current.
+- [[Seki 2010#^c19|c19]] *observation*. NP2426 class 1 LNs fired tonically with fast adaptation and stopped spiking after a few action potentials; they could be made to fire through the whole pulse at about 10 mV above threshold.
+- [[Seki 2010#^c20|c20]] *observation*. The strong adaptation of NP2426 class 1 LNs is most marked at 10 to 20 Hz, the range of the odour-evoked oscillation reported in the fly (about 10 Hz); no oscillatory response was seen in these LNs.
+- [[Seki 2010#^c21|c21]] *observation*. Ten NP2426 neurons could not be put in a class: seven (group 1) were nearly inactive, with one spike or irregular spikes and a high threshold, and three (group 2) had dense arbors in almost all glomeruli, one firing tonically and two not spiking.

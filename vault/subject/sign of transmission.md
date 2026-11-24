@@ -52,6 +52,8 @@ Whether a connection raises or lowers the receiving neuron's voltage, and what d
 - The model's calls held where checked: JO-CE but not JO-F drives aBN1 ([[Shiu 2024#^c76]]); activating c23 neurons, inhibitory in the model, suppressed grooming ([[Ozdil 2026#^c29]]).
 - Changing the inhibitory to excitatory weight ratio by 50% changed little ([[Shiu 2024#^c51]]), and net excitation to descending neurons was the same with glutamatergic interneurons taken either way ([[Dallmann 2026#^c14]]).
 
+*Added 2026-11-24, from three sources read for the antennal lobe ([[Chou 2010]], [[Seki 2010]], [[Yaksi 2010]]):* a predicted transmitter can be wrong for a whole class. By staining nearly all local neurons of the antennal lobe are GABAergic and one to four in a hundred cholinergic ([[Chou 2010#^c04]], [[Chou 2010#^c08]], [[Seki 2010#^c03]]), where the connectomes predict about a third cholinergic. And a cholinergic neuron's effect on a target need not be through its chemical synapse: the excitatory local neurons depolarise projection neurons through electrical synapses and send their cholinergic output onto inhibitory cells ([[Yaksi 2010#^c27]], [[Yaksi 2010#^c37]]). [[findings#43. The antennal lobe saturates because a third of its local neurons are predicted to excite; in the fly nearly all inhibit, and the few that excite do it through electrical synapses|finding 43]].
+
 ## In the project
 
 - A connection takes its sign from the predicted transmitter of the sending neuron. The published rule: [policy.rs:203](../../crates/drosophila-core/src/data/policy.rs#L203) `glutamate: Effect::Inhibitory,` and [policy.rs:208](../../crates/drosophila-core/src/data/policy.rs#L208) `unknown: Effect::Excitatory,`
@@ -133,6 +135,18 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 
 - [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
 - [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
+
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c04|c04]] *anatomy*. The large majority of local neurons are GABAergic; a few are cholinergic, and a larger minority are neither GABAergic nor cholinergic by anti-GABA and anti-ChAT staining.
+- [[Chou 2010#^c05|c05]] *anatomy*. Some local neurons are dopaminergic and a large number, mostly ventral, are glutamatergic, by staining for tyrosine hydroxylase and for the vesicular glutamate transporter.
+- [[Chou 2010#^c08|c08]] *measurement*. Line5 (about 56 local neurons) has per antennal lobe 42 ± 10 GABA-positive cells, 2 ± 3 GABA-negative and Cha-positive cells, and 14 ± 9 negative for both (10 lobes).
+- [[Chou 2010#^c09|c09]] *measurement*. Line10 (about 103 mostly bilateral local neurons) has per antennal lobe 54 ± 13 GABA-positive cells, 1 ± 1 GABA-negative and Cha-positive, and 33 ± 6 negative for both (6 lobes).
+- [[Chou 2010#^c11|c11]] *observation*. The cells that are GABA-negative and Cha-positive among the cells labelled by GH298 (Line4) were excluded from its count of local neurons because they are projection neurons by single-cell clone analysis.
+- [[Chou 2010#^c12|c12]] *observation*. Most krasavietz-Gal4 (Line9) local neurons are GABA-positive, in disagreement with an earlier report of 39 percent, and the same counts were got in two laboratories.
+- [[Chou 2010#^c13|c13]] *anatomy*. Ipsilaterally projecting local neurons fall into five broad shapes by how much of the lobe they fill: the whole lobe, all but a few glomeruli, a continuous region, discontinuous or patchy regions, and one to three glomeruli; bilaterally projecting ones have heterogeneous ipsilateral and contralateral patterns.
 
 ### [[Dallmann 2026]]
 
@@ -523,6 +537,26 @@ A model, not an experiment, and not of the fly: a spiking network of leaky integ
 - [[Schuecker 2017#^c11|c11]] *model*. Inhibitory synaptic strength is given relative to the excitatory one, as a factor g of -16 in the original model and -11 after the connectivity was modified.
 - [[Schuecker 2017#^c14|c14]] *model*. Inter-area connections are assumed to come only from excitatory populations, and the changes allowed to the connectivity forbid inhibitory cortico-cortical connections because long-range connections are known to be excitatory.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c01|c01]] *observation*. About 95% of the neurons of each of GAL4-NP1227 and GAL4-NP2426 showed GABA immunoreactivity.
+- [[Seki 2010#^c02|c02]] *measurement*. Of the cells marked by GAL4-Krasavietz with GFP immunostaining, 76.6 ± 6.0% (n = 8) were GABA-positive and 6.9 ± 10.1% (n = 5) were ChAT-positive.
+    - qualified by [[Seki 2010#^c04]]
+- [[Seki 2010#^c03|c03]] *measurement*. Of the Krasavietz cells marked with GCaMP, 94.5 ± 11.4% (n = 9) were GABA-positive and 0.8 ± 1.6% (n = 9) were ChAT-positive.
+- [[Seki 2010#^c04|c04]] *interpretation*. A higher share of the Krasavietz cells showed ChAT immunoreactivity when GFP immunostaining was used than with GCaMP, which the authors put down to the amplification of GFP staining detecting weakly labelled neurons.
+    - qualifies [[Seki 2010#^c02]]
+- [[Seki 2010#^c05|c05]] *interpretation*. The Krasavietz class 1 and class 2 LNs that were recorded are, by the authors' reading, most probably GABAergic.
+- [[Seki 2010#^c07|c07]] *interpretation*. The four classes of LNs are, by the authors' conclusion, very likely all GABAergic, and form complex inhibitory networks.
+- [[Seki 2010#^c21|c21]] *observation*. Ten NP2426 neurons could not be put in a class: seven (group 1) were nearly inactive, with one spike or irregular spikes and a high threshold, and three (group 2) had dense arbors in almost all glomeruli, one firing tonically and two not spiking.
+- [[Seki 2010#^c22|c22]] *anatomy*. Krasavietz class 1 LNs innervate essentially all glomeruli of the antennal lobe (99.2 ± 1.1% of identified glomeruli, n = 5).
+- [[Seki 2010#^c23|c23]] *anatomy*. Krasavietz class 2 LNs innervate only about 70% of glomeruli (70.0 ± 1.8%, n = 6), lacking some ventral and dorsal ones, and 4 of 6 sent small branches into glomerulus DM1 of the contralateral lobe.
+- [[Seki 2010#^c24|c24]] *observation*. The stereotyped set of glomeruli innervated by Krasavietz class 2 LNs does not correlate with the receptors of the olfactory neurons that reach those glomeruli.
+- [[Seki 2010#^c25|c25]] *anatomy*. NP1227 class 1 LNs innervate 93.5 ± 3.5% of glomeruli (n = 8) and NP2426 class 1 LNs 97.3 ± 3.0% (n = 6).
+- [[Seki 2010#^c26|c26]] *anatomy*. All four classes branch radially, with hierarchical branching; the neural distance from the entry of the primary neurite to each glomerulus is 0.81 ± 0.04 of the farthest (n = 8 reconstructed neurons).
+- [[Seki 2010#^c28|c28]] *anatomy*. Dendritic density within glomeruli differs by class: Krasavietz class 1 and class 2 LNs have denser branches than NP1227 class 1 and NP2426 class 1 LNs, and Krasavietz class 2 fills the whole volume of glomerulus DM2 where the other three fill parts of it.
+
 ### [[Shiu 2022]]
 
 Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
@@ -590,3 +624,31 @@ Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut 
 Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
 
 - [[Turner 2021#^c01|c01]] *observation*. The hemibrain connectome holds no information on neuromodulators, the sign of each synapse or electrical synapses.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c01|c01]] *anatomy*. krasavietz-Gal4 drives expression in at least three eLNs in each antennal lobe.
+- [[Yaksi 2010#^c02|c02]] *observation*. Optogenetic stimulation of krasavietz LNs evoked both excitation and inhibition in PNs.
+- [[Yaksi 2010#^c03|c03]] *observation*. With chemical transmission blocked by Cd2+ (100 μM), the excitation that krasavietz LN stimulation produced in PNs was larger and only the inhibition was abolished.
+- [[Yaksi 2010#^c04|c04]] *observation*. The part of the PN response to krasavietz LN stimulation that Cd2+ removes is hyperpolarising and slow; the part it leaves is depolarising and fast.
+- [[Yaksi 2010#^c07|c07]] *measurement*. Of 74 dual recordings from a PN and a krasavietz LN, 37 showed an excitatory LN-to-PN connection, 17 an inhibitory one, and the rest none.
+- [[Yaksi 2010#^c08|c08]] *observation*. Depolarisation of a PN by a krasavietz LN was seen only when the LN was in the ventral region.
+- [[Yaksi 2010#^c09|c09]] *observation*. Hyperpolarisation of a PN by a krasavietz LN was generally seen when the LN was dorsal.
+- [[Yaksi 2010#^c12|c12]] *observation*. Every krasavietz LN that depolarised the recorded PN had these properties (IPSPs and attenuated spikes), and every LN with them depolarised the PN; LNs that hyperpolarised PNs never had them.
+- [[Yaksi 2010#^c19|c19]] *observation*. In PNs whose own ORNs were removed, all the test odours evoked similar lateral excitation.
+- [[Yaksi 2010#^c21|c21]] *observation*. Cd2+ did not weaken the PN response to an eLN.
+- [[Yaksi 2010#^c27|c27]] *interpretation*. eLNs are electrically coupled to PNs, and this is the main way eLNs depolarise PNs.
+- [[Yaksi 2010#^c35|c35]] *observation*. In many eLN-iLN pairs, depolarising the eLN depolarised the iLN.
+- [[Yaksi 2010#^c36|c36]] *observation*. The eLN-to-iLN depolarisation was substantially reduced by Cd2+ and by a nicotinic antagonist.
+- [[Yaksi 2010#^c37|c37]] *interpretation*. eLN-to-iLN synapses are largely cholinergic, whereas eLN-to-PN synapses are mainly or purely electrical.
+- [[Yaksi 2010#^c39|c39]] *measurement*. In shakB2 flies the connections from eLNs onto iLNs were completely gone.
+- [[Yaksi 2010#^c42|c42]] *observation*. In other pairs, depolarising the iLN strongly hyperpolarised the eLN, which the authors take as GABA release onto eLNs.
+- [[Yaksi 2010#^c45|c45]] *observation*. Cells identified as iLNs never formed excitatory chemical connections onto other cells, and sometimes formed inhibitory chemical connections that GABA receptor antagonists blocked.
+- [[Yaksi 2010#^c47|c47]] *interpretation*. eLNs do not release acetylcholine onto PNs.
+- [[Yaksi 2010#^c49|c49]] *interpretation*. eLN output synapses depend on the target: onto PNs largely or purely electrical, onto iLNs largely chemical with a smaller electrical component.
+- [[Yaksi 2010#^c52|c52]] *measurement*. Odour-evoked lateral excitation was seen in wild-type PNs of VC1, VC2 and DM1 with their own ORNs removed, and in none of the shakB2 PNs.
+- [[Yaksi 2010#^c67|c67]] *interpretation*. eLNs are involved in recruiting GABAergic inhibition, presumably through their excitatory synapses onto iLNs.
+    - supported by [[Yaksi 2010#^c65]]
+- [[Yaksi 2010#^c75|c75]] *observation*. eLN synapses onto iLNs are stronger than their synapses onto PNs.

@@ -109,6 +109,17 @@ Female Drosophila melanogaster, 3 to 6 days after eclosion, kept at 25 °C and 7
 
 - [[Chen 2023#^c17|c17]] *interpretation*. The authors suggest that the resting-state ascending neurons may be tonically active and inhibited by the sensing of joint movement.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c18|c18]] *interpretation*. The authors read the correlation between the innervation of a glomerulus by local neurons and its receptor neuron drive as consistent with the density of inhibitory innervation being adapted to the average afferent input to each glomerulus, if the odours are representative of natural ones.
+    - supports [[Chou 2010#^c17]]
+- [[Chou 2010#^c24|c24]] *observation*. Line7 local neurons are typically of high spontaneous firing rate, weak odour-evoked excitation and strong odour-evoked inhibition.
+- [[Chou 2010#^c28|c28]] *measurement*. Pan-glomerular local neurons (28 percent of the cells recorded; 26 against 67 others) have significantly higher spontaneous firing rates than other local neurons (p < 0.01) and significantly weaker mean and maximum odour responses (p < 0.05, t-tests).
+- [[Chou 2010#^c33|c33]] *interpretation*. The authors read the high spontaneous firing of pan-glomerular local neurons as a sign that they broadcast tonic inhibition across the lobe, and the inhibition of these cells by odours, because they are mainly GABAergic, as a disinhibition of the whole lobe in an odour.
+- [[Chou 2010#^c34|c34]] *interpretation*. The authors suggest that local neurons that avoid pheromone glomeruli and fire an early burst may inhibit the first 100 ms of projection neuron responses, when projection neuron firing peaks, and that selected pheromone glomeruli are left out of that inhibition.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -279,6 +290,12 @@ Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imagi
 - [[Rozenfeld 2019#^c04|c04]] *interpretation*. Blocking the muscarinic receptor therefore releases ePNs from a standing inhibition: the authors read the rise in ePN baseline and odour response as loss of inhibition by local neurons that the receptor keeps excited, and conclude the effect is a general ePN inhibition by mAChR-A.
 - [[Rozenfeld 2019#^c09|c09]] *observation*. Knock-down of mAChR-A in GABAergic local neurons increased ePN odour responses, as atropine did; knock-down in ORNs or in ePNs had no significant effect on their own odour responses.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c29|c29]] *interpretation*. The authors suggest that Krasavietz class 1 and class 2 LNs, which code the input tonically in proportion to its strength and duration, might serve gain control of the receptor neurons' input, with the receptor neuron axon terminals as the proposed target of GABAergic inhibition.
+
 ### [[Shiu 2022]]
 
 Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
@@ -308,6 +325,17 @@ Third-instar larvae and adult Drosophila (2 to 4 days after eclosion; whole fema
 Female D. melanogaster, 3 to 5 days old, reared at 25 °C; pan-neuronal nuclear GCaMP6f (nlsGCaMP6f), two-photon imaging of 18 slices of the central brain at 3.3 Hz in tethered flies on an air-supported ball, brain bathed in extracellular fluid at room temperature; spontaneous sleep after 24 h of sleep deprivation (n=7 flies), and optogenetic activation of R23E10 (dorsal fan-shaped body) neurons; a neuron is "active" by a calcium-signal criterion, not by spikes.
 
 - [[Tainton-Heap 2020#^c19|c19]] *interpretation*. Drug-induced deep sleep in flies shows decreased neural activity, which the authors take to suggest a GABA-driven mechanism holding the brain quiet.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c53|c53]] *observation*. A small amount of odour-evoked lateral inhibition remained in shakB2 PNs.
+- [[Yaksi 2010#^c64|c64]] *measurement*. Other VC2 PN odour responses were significantly larger in shakB2 flies.
+- [[Yaksi 2010#^c66|c66]] *observation*. Most responses of control VC2 PNs are disinhibited by GABA receptor antagonists (5 μM picrotoxin and 20 μM CGP54626).
+- [[Yaksi 2010#^c65|c65]] *measurement*. The increase in VC2 PN odour responses by GABA antagonists was significantly smaller in shakB2 than in control flies.
+    - supports [[Yaksi 2010#^c67]]
+- [[Yaksi 2010#^c80|c80]] *interpretation*. Cd2+ may slightly increase eLN excitability, probably by blocking the spontaneous IPSPs that eLNs receive.
 
 ### [[Yap 2017]]
 

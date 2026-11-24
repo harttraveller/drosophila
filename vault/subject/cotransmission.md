@@ -134,6 +134,12 @@ Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C
 
 - [[Ozdil 2026#^c10|c10]] *model*. The transmitter of a neuron is the one most often predicted for it, and is used for all its connections.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c06|c06]] *observation*. Whether another transmitter or a neuropeptide is present with GABA in the Krasavietz LNs was not examined.
+
 ### [[Shiu 2024]]
 
 A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
@@ -141,3 +147,11 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 - [[Shiu 2024#^c27|c27]] *model*. GABAergic and glutamatergic neurons are assumed inhibitory and each neuron is assumed exclusively inhibitory or exclusively excitatory.
 - [[Shiu 2024#^c44|c44]] *model*. The model does not account for neuropeptides or neuromodulation.
 - [[Shiu 2024#^c61|c61]] *observation*. The model does not predict the strong activation and silencing phenotype of the Usnea cell type; knockdown of a neuropeptide-processing gene copied its silencing phenotype, so Usnea may be neuropeptidergic.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c34|c34]] *interpretation*. PNs excite eLNs through acetylcholine, in addition to coupling to them electrically.
+- [[Yaksi 2010#^c49|c49]] *interpretation*. eLN output synapses depend on the target: onto PNs largely or purely electrical, onto iLNs largely chemical with a smaller electrical component.
+- [[Yaksi 2010#^c56|c56]] *interpretation*. Figure S1's summary: eLN-to-PN synapses are largely electrical, PN-to-eLN and eLN-to-iLN synapses are largely nicotinic cholinergic with an added electrical component.

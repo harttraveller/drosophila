@@ -37,6 +37,8 @@ Connections through which current passes directly from one neuron to another, wh
 
 - Coupling was not found between lLNv pairs ([[McCarthy 2011#^c17]]) or between projection neurons of different glomeruli ([[Kazama 2009#^c34]]), so it is not general. No source here measures how much a brain-wide model loses by leaving it out; several name the omission without measuring it ([[Li 2026#^c10]], [[Beiran 2025#^c28]]).
 
+*Added 2026-11-24, from [[Yaksi 2010]]:* the excitatory local neurons of the antennal lobe are electrically coupled to projection neurons, and this is the main way they depolarise them: blocking chemical transmission leaves the response and a gap-junction mutant abolishes it ([[Yaksi 2010#^c21]], [[Yaksi 2010#^c27]], [[Yaksi 2010#^c28]]). Without the coupling, projection neurons' odour responses change, mostly downward ([[Yaksi 2010#^c60]], [[Yaksi 2010#^c63]]), and inhibition is recruited less ([[Yaksi 2010#^c65]], [[Yaksi 2010#^c67]]). **Against the model's assumption:** a connection the model would sign from its chemical contacts is in the fly an electrical one. [[findings#43. The antennal lobe saturates because a third of its local neurons are predicted to excite; in the fly nearly all inhibit, and the few that excite do it through electrical synapses|finding 43]].
+
 ## In the project
 
 - The model has none: the graph holds chemical contacts only.
@@ -169,3 +171,52 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
 
 - [[Turner 2021#^c01|c01]] *observation*. The hemibrain connectome holds no information on neuromodulators, the sign of each synapse or electrical synapses.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c03|c03]] *observation*. With chemical transmission blocked by Cd2+ (100 μM), the excitation that krasavietz LN stimulation produced in PNs was larger and only the inhibition was abolished.
+- [[Yaksi 2010#^c04|c04]] *observation*. The part of the PN response to krasavietz LN stimulation that Cd2+ removes is hyperpolarising and slow; the part it leaves is depolarising and fast.
+- [[Yaksi 2010#^c20|c20]] *observation*. Depolarising an eLN depolarised a recorded PN, and hyperpolarising the eLN hyperpolarised the PN.
+- [[Yaksi 2010#^c21|c21]] *observation*. Cd2+ did not weaken the PN response to an eLN.
+- [[Yaksi 2010#^c22|c22]] *observation*. Two nicotinic antagonists had no effect on the eLN-to-PN response and a third had weak effects in some experiments.
+- [[Yaksi 2010#^c23|c23]] *observation*. α-bungarotoxin slightly inhibited eLN-to-PN coupling.
+- [[Yaksi 2010#^c24|c24]] *observation*. Depolarising signals cross the eLN-to-PN connection more effectively than hyperpolarising ones.
+- [[Yaksi 2010#^c25|c25]] *definition*. The coupling coefficient is the change in the postsynaptic cell's membrane potential divided by the change in the presynaptic cell's, with the presynaptic cell driven by about ± 40 mV for 500 ms.
+- [[Yaksi 2010#^c26|c26]] *interpretation*. The eLN-to-PN coupling coefficients are small, but almost certainly understate the strength at the synapse, because both electrodes are at the soma.
+- [[Yaksi 2010#^c27|c27]] *interpretation*. eLNs are electrically coupled to PNs, and this is the main way eLNs depolarise PNs.
+- [[Yaksi 2010#^c28|c28]] *measurement*. In the shakB2 mutant the connections from eLNs to PNs were completely abolished.
+- [[Yaksi 2010#^c29|c29]] *observation*. The gap-junction subunit shakB is probably expressed in antennal lobe PNs, by RT-PCR on 10 to 15 pooled PN somata.
+- [[Yaksi 2010#^c31|c31]] *observation*. PN-to-eLN synapses transmit both depolarising and hyperpolarising signals.
+- [[Yaksi 2010#^c32|c32]] *observation*. Cd2+ did not change PN-to-eLN transmission of hyperpolarising steps but significantly reduced transmission of depolarising steps.
+- [[Yaksi 2010#^c33|c33]] *observation*. The shakB2 mutation abolishes PN-to-eLN transmission of hyperpolarising steps but not of depolarising steps.
+- [[Yaksi 2010#^c34|c34]] *interpretation*. PNs excite eLNs through acetylcholine, in addition to coupling to them electrically.
+- [[Yaksi 2010#^c37|c37]] *interpretation*. eLN-to-iLN synapses are largely cholinergic, whereas eLN-to-PN synapses are mainly or purely electrical.
+- [[Yaksi 2010#^c38|c38]] *observation*. Hyperpolarising an eLN generally hyperpolarised the iLN, which the authors take to show an electrical component of the eLN-to-iLN synapse.
+- [[Yaksi 2010#^c39|c39]] *measurement*. In shakB2 flies the connections from eLNs onto iLNs were completely gone.
+- [[Yaksi 2010#^c40|c40]] *interpretation*. The electrical component of the eLN-to-iLN synapse is required for the chemical component to develop properly.
+- [[Yaksi 2010#^c41|c41]] *observation*. In some pairs, iLNs show weak electrical transmission of both depolarising and hyperpolarising pulses to the eLN.
+- [[Yaksi 2010#^c43|c43]] *observation*. Neither Cd2+ nor the shakB2 mutation had a significant effect on iLN-to-eLN synapses in the group data.
+- [[Yaksi 2010#^c46|c46]] *observation*. iLN-PN connections are normal in the shakB2 mutant.
+- [[Yaksi 2010#^c49|c49]] *interpretation*. eLN output synapses depend on the target: onto PNs largely or purely electrical, onto iLNs largely chemical with a smaller electrical component.
+- [[Yaksi 2010#^c50|c50]] *observation*. Sister PNs in glomerulus DA1 are always reciprocally connected in control flies, with both depolarising and hyperpolarising steps transmitted.
+- [[Yaksi 2010#^c51|c51]] *observation*. In the shakB2 mutant the connections between sister DA1 PNs were completely abolished.
+- [[Yaksi 2010#^c52|c52]] *measurement*. Odour-evoked lateral excitation was seen in wild-type PNs of VC1, VC2 and DM1 with their own ORNs removed, and in none of the shakB2 PNs.
+- [[Yaksi 2010#^c54|c54]] *observation*. Wild-type DM1 PNs consistently showed smaller lateral excitation than VC1 and VC2 PNs.
+- [[Yaksi 2010#^c55|c55]] *interpretation*. The difference in lateral excitation between glomeruli probably reflects stronger electrical coupling to the eLN network in some glomeruli and weaker in others.
+- [[Yaksi 2010#^c57|c57]] *observation*. Expressing a shakB.neural transgene rescues odour-evoked lateral excitation in shakB2 flies.
+- [[Yaksi 2010#^c58|c58]] *observation*. Apart from three types of synapses with an electrical component, the antennal lobe is essentially normal in the shakB2 mutant: eLN-to-PN, eLN-to-iLN and PN-PN reciprocal synapses are abolished.
+- [[Yaksi 2010#^c59|c59]] *observation*. ORN odour responses are normal in the shakB2 mutant.
+- [[Yaksi 2010#^c60|c60]] *measurement*. VC1 PN spiking responses to all test odours were weaker in shakB2 flies than in controls, significantly so for many.
+- [[Yaksi 2010#^c61|c61]] *measurement*. With the antennae removed, so that fenchone drives only VC1's own ORNs, VC1 PN responses did not differ between control and shakB2.
+- [[Yaksi 2010#^c62|c62]] *measurement*. The response of DA1 PNs to cis-vaccenyl acetate was significantly smaller in shakB2 flies.
+- [[Yaksi 2010#^c63|c63]] *measurement*. Some VC2 PN spiking responses to odours were significantly diminished in shakB2.
+- [[Yaksi 2010#^c64|c64]] *measurement*. Other VC2 PN odour responses were significantly larger in shakB2 flies.
+- [[Yaksi 2010#^c65|c65]] *measurement*. The increase in VC2 PN odour responses by GABA antagonists was significantly smaller in shakB2 than in control flies.
+    - supports [[Yaksi 2010#^c67]]
+- [[Yaksi 2010#^c68|c68]] *observation*. The shakB2 mutation had no significant effect on DM1 PN odour responses.
+- [[Yaksi 2010#^c69|c69]] *observation*. Differences between control and shakB2 PNs were often seen in the earliest epoch of the PN response.
+- [[Yaksi 2010#^c71|c71]] *measurement*. The shakB2 mutation significantly raised PN input resistance in PNs that normally receive relatively strong lateral excitation (VC1 and VC2) and not in DA1 and DM1.
+- [[Yaksi 2010#^c72|c72]] *observation*. The shakB2 mutation did not increase the spiking responses of VC1 PNs to their direct ORN input, although PN input resistance rose.
+- [[Yaksi 2010#^c56|c56]] *interpretation*. Figure S1's summary: eLN-to-PN synapses are largely electrical, PN-to-eLN and eLN-to-iLN synapses are largely nicotinic cholinergic with an added electrical component.

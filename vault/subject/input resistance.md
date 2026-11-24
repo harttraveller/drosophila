@@ -132,6 +132,13 @@ A modelling and statistics study; no animal was recorded. Built on the FlyWire c
 
 - [[Pospisil 2024#^c16|c16]] *model*. A toy conductance model with fixed membrane time constant 10 ms and membrane resistance 1 was used to say what the linear estimate converges to.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c08|c08]] *definition*. Threshold, input resistance and the other spike measures were defined as follows: threshold is the mean potential of the trace in which a spike is first induced, and input resistance is the slope of the linear part of the current-voltage plot around -50 mV.
+- [[Seki 2010#^c13|c13]] *measurement*. Input resistance of the four classes is 0.74 to 1.24 GΩ (means), without a difference between classes.
+
 ### [[Shiu 2024]]
 
 A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
@@ -147,3 +154,10 @@ Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut 
 - [[Tobin 2017#^c33|c33]] *model*. Model membrane: uniform, passive, with specific membrane resistance 20.8 kΩ cm², specific capacitance 0.8 µF/cm² and axial resistivity 266.1 Ω cm, all taken from whole-cell recordings of DM1 PNs in another study.
 - [[Tobin 2017#^c41|c41]] *model*. The conclusions of the models held when the constants of two other recorded PNs from the earlier study were used, apart from a small left to right difference in unitary EPSP with one of them.
 - [[Tobin 2017#^c42|c42]] *interpretation*. The current-voltage relationships of PNs are said to be fairly linear in the earlier study, so a passive model is taken as a first approximation; whether PN dendrites have voltage-gated conductances is not known.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c71|c71]] *measurement*. The shakB2 mutation significantly raised PN input resistance in PNs that normally receive relatively strong lateral excitation (VC1 and VC2) and not in DA1 and DM1.
+- [[Yaksi 2010#^c72|c72]] *observation*. The shakB2 mutation did not increase the spiking responses of VC1 PNs to their direct ORN input, although PN input resistance rose.

@@ -171,3 +171,9 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
 
 - [[Tobin 2017#^c34|c34]] *model*. Model synaptic conductance: a sum of two exponentials with a rise time constant of 0.2 ms and a decay time constant of 1.1 ms, adapted from an earlier study.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c70|c70]] *interpretation*. Inhibition seems to be recruited more slowly than lateral excitation.

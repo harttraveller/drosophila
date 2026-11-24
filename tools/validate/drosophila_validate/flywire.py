@@ -176,6 +176,11 @@ def smell() -> None:
     3.44 Hz, the spontaneous rates measured in the fly (Tobin et al. 2017; Kazama
     and Wilson 2009), and at 20 and 100 Hz. Cell classes are from the FlyWire
     annotation table of Schlegel et al.
+
+    It is run three times: with the published signs; with the local neurons of the
+    type lLN1_bc, excitatory in the published files, made inhibitory; and with
+    every local neuron of the antennal lobe that excites made inhibitory. The last
+    two are not claims about the fly: they say which signs the saturation hangs on.
     """
     annotations = (
         repository()
@@ -191,32 +196,71 @@ def smell() -> None:
         "Kenyon_Cell": "Kenyon cells",
     }
     cells: dict[str, list[int]] = {name: [] for name in classes}
+    lln1: list[int] = []
     with annotations.open(newline="") as handle:
         for line in csv.DictReader(handle, delimiter="\t"):
             if line["cell_class"] in cells and int(line["root_id"]) in row_of:
                 cells[line["cell_class"]].append(row_of[int(line["root_id"])])
+            if line["cell_type"] == "lLN1_bc" and int(line["root_id"]) in row_of:
+                lln1.append(row_of[int(line["root_id"])])
+
+    # The graph's edges, to make the same graph with some neurons' sign changed.
+    stored = file.graph().arrays()
+    offsets: Ints = np.frombuffer(stored[0], dtype="<u4").astype(np.int64)
+    targets: Ints = np.frombuffer(stored[1], dtype="<u4").astype(np.int64)
+    counts: Ints = np.frombuffer(stored[2], dtype="<i2").astype(np.int64)
+    sources: Ints = np.repeat(np.arange(file.neuron_count, dtype=np.int64), np.diff(offsets))
+
+    def inhibitory(rows: list[int]) -> rs.Graph:
+        changed = counts.copy()
+        for row in rows:
+            changed[offsets[row] : offsets[row + 1]] = -np.abs(
+                changed[offsets[row] : offsets[row + 1]]
+            )
+        return rs.Graph.from_edges(
+            file.neuron_count, sources.tolist(), targets.tolist(), changed.tolist()
+        )
+
+    local = cells["ALLN"]
+    exciting = [row for row in local if counts[offsets[row] : offsets[row + 1]].sum() > 0]
+    contacts = np.abs(counts)
+    carried = sum(int(contacts[offsets[row] : offsets[row + 1]].sum()) for row in exciting)
+    every = sum(int(contacts[offsets[row] : offsets[row + 1]].sum()) for row in local)
     print(
         f"FlyWire v783, file id {file.id[:16]}: {len(cells['olfactory'])} olfactory receptor "
         "neurons driven for 1 s, 4 trials. Rates are spikes per second per neuron.\n"
     )
+    print(
+        f"Of {len(local)} local neurons of the antennal lobe, {len(exciting)} excite in the "
+        f"published files, with {carried} of the local neurons' {every} output contacts; "
+        f"{len(lln1)} of them are lLN1_bc.\n"
+    )
+    graphs = {
+        "the published signs": file.graph(),
+        "lLN1_bc inhibitory": inhibitory(lln1),
+        "every local neuron inhibitory": inhibitory(exciting),
+    }
     rows: list[list[object]] = []
-    for rate in (2.2, 3.44, 20.0, 100.0):
-        spikes = shiu.run_trials(
-            file.graph(), cells["olfactory"], params={"r_poi": rate, "n_run": 4}, seed=300
-        )
-        counts = np.stack([
-            np.bincount(neurons, minlength=file.neuron_count).astype(np.float64)
-            for _, neurons in spikes
-        ])
-        rows.append([
-            f"{rate:g}",
-            spread(counts.sum(axis=1)),
-            int((counts.sum(axis=0) > 0).sum()),
-            *(f"{counts[:, cells[name]].mean():.1f}" for name in classes),
-        ])
+    for name, graph in graphs.items():
+        for rate in (2.2, 3.44, 20.0, 100.0):
+            spikes = shiu.run_trials(
+                graph, cells["olfactory"], params={"r_poi": rate, "n_run": 4}, seed=300
+            )
+            fired = np.stack([
+                np.bincount(neurons, minlength=file.neuron_count).astype(np.float64)
+                for _, neurons in spikes
+            ])
+            rows.append([
+                name,
+                f"{rate:g}",
+                spread(fired.sum(axis=1)),
+                int((fired.sum(axis=0) > 0).sum()),
+                *(f"{fired[:, cells[kind]].mean():.1f}" for kind in classes),
+            ])
     print(
         table(
             [
+                "Signs",
                 "Drive, Hz",
                 "Whole network, spikes per second",
                 "Neurons active in any trial",

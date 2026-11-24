@@ -371,3 +371,11 @@ Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photo
 
 - [[Turner 2021#^c06|c06]] *measurement*. Connectivity metrics that include the number of synapses (T-bar count, weighted synapse count) predict the correlation of resting activity between regions no better than the cell count alone.
 - [[Turner 2021#^c18|c18]] *interpretation*. The authors conclude that synapse-level connectivity does not much constrain functional connectivity at the mesoscale, though synapse count matters for smaller, functionally defined circuits.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c54|c54]] *observation*. Wild-type DM1 PNs consistently showed smaller lateral excitation than VC1 and VC2 PNs.
+- [[Yaksi 2010#^c55|c55]] *interpretation*. The difference in lateral excitation between glomeruli probably reflects stronger electrical coupling to the eLN network in some glomeruli and weaker in others.
+- [[Yaksi 2010#^c75|c75]] *observation*. eLN synapses onto iLNs are stronger than their synapses onto PNs.

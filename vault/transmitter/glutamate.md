@@ -111,6 +111,13 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 - [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
 - [[Cachero 2026#^c06|c06]] *observation*. Two hemilineages of the suboesophageal region, 27X and 03A of the labium, are glutamatergic, which their homologues in the nerve cord are not.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c05|c05]] *anatomy*. Some local neurons are dopaminergic and a large number, mostly ventral, are glutamatergic, by staining for tyrosine hydroxylase and for the vesicular glutamate transporter.
+- [[Chou 2010#^c07|c07]] *observation*. No overlap with vGLUT staining was seen for Lines 3, 4 and 6, and some Line1 neurons in the ventral cluster are vGLUT-positive but are not local neurons; no serotonin-positive local neurons were found. All three are "data not shown".
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.

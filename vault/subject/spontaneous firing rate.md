@@ -115,6 +115,22 @@ Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) a
 
 - [[Braun 2024#^c02|c02]] *observation*. When the fly is resting, nearly all the imaged neurons sit at their lowest calcium level, except a few.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c22|c22]] *observation*. All 93 recorded local neurons, from Lines 5 to 9, fired spontaneous action potentials, and their spiking was always modulated by odours.
+- [[Chou 2010#^c23|c23]] *observation*. Odour responses of local neurons are diverse and vary more across cells than across odours within one cell; some cells of one Gal4 line respond alike (Line7 and Line8 are fairly stereotyped), others differ greatly (Line5 and Line9).
+- [[Chou 2010#^c24|c24]] *observation*. Line7 local neurons are typically of high spontaneous firing rate, weak odour-evoked excitation and strong odour-evoked inhibition.
+- [[Chou 2010#^c25|c25]] *observation*. Two Line9 local neurons responded in opposite ways: one that innervated 52 of 54 glomeruli was mainly inhibited by all odours, and one that innervated a smaller subset was excited by all odours.
+- [[Chou 2010#^c26|c26]] *measurement*. Spontaneous firing rate, mean odour response, maximum odour response and the share of spikes in the first 100 ms of the response each depend significantly on the Gal4 line of the recorded local neuron (one-way ANOVA, p < 0.0001).
+- [[Chou 2010#^c27|c27]] *measurement*. The number of glomeruli a local neuron innervates is weakly anticorrelated with the average strength of its odour responses (Pearson r = -0.2, p < 0.05): cells that innervate many glomeruli have lower odour-evoked rates.
+- [[Chou 2010#^c28|c28]] *measurement*. Pan-glomerular local neurons (28 percent of the cells recorded; 26 against 67 others) have significantly higher spontaneous firing rates than other local neurons (p < 0.01) and significantly weaker mean and maximum odour responses (p < 0.05, t-tests).
+- [[Chou 2010#^c29|c29]] *observation*. In an odour, spontaneous spiking in many pan-glomerular local neurons shut down completely, sometimes after a brief burst at odour onset, while others modestly increased their firing.
+- [[Chou 2010#^c30|c30]] *observation*. Local neurons that avoid the pheromone glomerulus VA1d and often DL3 and enter all others (about 15 percent of the cells of Lines 1 to 7 in the collection; 9 of 93 cells recorded) have a transient burst of excitation at odour onset and fire a higher share of their spikes in the first 100 ms of the response than other local neurons (p < 0.01, t-test).
+- [[Chou 2010#^c31|c31]] *observation*. Some Line6 local neurons showed a transient burst at the onset of almost every odour, followed by inhibition; others showed sustained excitation, off-excitation and more odour-specific tuning.
+- [[Chou 2010#^c32|c32]] *measurement*. Mean and maximum odour-evoked rates, and spontaneous rates, are less variable within Line6 (16 cells) than across all recorded local neurons (92 cells).
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -282,3 +298,11 @@ Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut 
 
 - [[Tobin 2017#^c38|c38]] *measurement*. The mean spontaneous rate of DM6 ORNs is 2.2 spikes a second for each ORN, from a rate of 58 Hz of large spontaneous EPSCs in DM6 PNs with the contralateral antenna removed, divided by 26.5 ORNs.
 - [[Tobin 2017#^c39|c39]] *model*. The model's ORNs were independent Poisson spike generators at 2.2 spikes a second each (12 spikes in 200 ms in a whole antenna's ORNs), with a spike rejected if it came less than 4 ms after the last one of that ORN.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c81|c81]] *observation*. Blue light on ChR2-expressing krasavietz LNs depolarised them and evoked a train of spikes.
+- [[Yaksi 2010#^c11|c11]] *measurement*. eLNs show small spike-like events of about 10 mV in addition to full spikes of about 40 mV.
+- [[Yaksi 2010#^c16|c16]] *observation*. The odours evoked similar spike rates as well as similar depolarisation in eLNs, so eLNs spike in response to odour.

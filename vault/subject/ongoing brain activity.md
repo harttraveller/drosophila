@@ -271,6 +271,12 @@ Female Drosophila melanogaster, 3 to 6 days after eclosion, kept at 25 °C and 7
 - [[Chen 2023#^c18|c18]] *interpretation*. The authors suggest that ascending signals of walking may be a source of the walking-related activity seen across the brain.
 - [[Chen 2023#^c19|c19]] *observation*. Calcium signals have a decay time constant of about 1 s, which does not match the time of leg movements, which can cycle every 25 ms in very fast walking.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c22|c22]] *observation*. All 93 recorded local neurons, from Lines 5 to 9, fired spontaneous action potentials, and their spiking was always modulated by odours.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -638,6 +644,12 @@ A model, not an experiment, and not of the fly: a spiking network of leaky integ
 - [[Schuecker 2017#^c18|c18]] *observation*. With the original external drive, excitatory populations 5E and 6E in most areas are almost or wholly silent, unlike empirical data, while layers 2/3 and 4 reach realistic activity.
 - [[Schuecker 2017#^c40|c40]] *interpretation*. Layer 5 excitatory cells have a critical role in the model's dynamics; the authors suggest this comes jointly from network structure and from single-neuron pacemaker properties reported in other studies.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c20|c20]] *observation*. The strong adaptation of NP2426 class 1 LNs is most marked at 10 to 20 Hz, the range of the odour-evoked oscillation reported in the fly (about 10 Hz); no oscillatory response was seen in these LNs.
+
 ### [[Shiu 2022]]
 
 Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
@@ -698,6 +710,12 @@ Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photo
 - [[Turner 2021#^c16|c16]] *measurement*. Regions with higher functional connectivity than the direct connections predict tend to be joined by strong indirect pathways (Spearman rho=0.55 between the indirect path factor and the function-structure difference; 0.41 with the finer segmentation, data not shown).
 - [[Turner 2021#^c17|c17]] *measurement*. A regression on shortest path distance and direct connectivity explains the functional correlation better than direct connectivity alone: r2=0.60 against 0.53 with cell count, 0.59 against 0.52 with T-bars.
 - [[Turner 2021#^c19|c19]] *interpretation*. The authors suggest that the structure of regions that were weakly correlated given their connections (superior, ventromedial and ventrolateral neuropils) may support activity patterns that the resting fly does not show, and that other behavioural states or stimulation could show different functional connectivity.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c10|c10]] *observation*. The LNs that depolarise PNs (eLNs) are always barraged by spontaneous inhibitory postsynaptic potentials.
 
 ### [[Yap 2017]]
 

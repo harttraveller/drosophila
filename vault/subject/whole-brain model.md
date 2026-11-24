@@ -137,6 +137,12 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 - [[Cachero 2026#^c09|c09]] *measurement*. Hemilineage identity was given to over 95% of secondary neurons and 44% of primary neurons of the atlas, each hemilineage linked to groups of on average 153 neurons and 60 types of the connectome.
 - [[Cachero 2026#^c10|c10]] *definition*. The markers of a hemilineage shown in Extended Data Fig. 3b are the top three genes with log2 fold change above 0.5, in more than 70% of the hemilineage's cells and fewer than 20% of the other cells of the dataset.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c01|c01]] *definition*. Local neurons are defined as neurons whose cell bodies are near the antennal lobe and whose processes are restricted to the antennal lobes.
+
 ### [[Davie 2018]]
 
 Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.

@@ -104,6 +104,18 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 - [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
 - [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c04|c04]] *anatomy*. The large majority of local neurons are GABAergic; a few are cholinergic, and a larger minority are neither GABAergic nor cholinergic by anti-GABA and anti-ChAT staining.
+- [[Chou 2010#^c08|c08]] *measurement*. Line5 (about 56 local neurons) has per antennal lobe 42 ± 10 GABA-positive cells, 2 ± 3 GABA-negative and Cha-positive cells, and 14 ± 9 negative for both (10 lobes).
+- [[Chou 2010#^c09|c09]] *measurement*. Line10 (about 103 mostly bilateral local neurons) has per antennal lobe 54 ± 13 GABA-positive cells, 1 ± 1 GABA-negative and Cha-positive, and 33 ± 6 negative for both (6 lobes).
+- [[Chou 2010#^c10|c10]] *measurement*. Line6 (about 7 local neurons per lobe) has 7 ± 1 GABA-positive cells, 0 Cha-positive and 0.4 ± 0.5 negative for both; Line3 and Line4 each have about 1 ± 1 Cha-positive cell among about 30 labelled.
+- [[Chou 2010#^c12|c12]] *observation*. Most krasavietz-Gal4 (Line9) local neurons are GABA-positive, in disagreement with an earlier report of 39 percent, and the same counts were got in two laboratories.
+- [[Chou 2010#^c33|c33]] *interpretation*. The authors read the high spontaneous firing of pan-glomerular local neurons as a sign that they broadcast tonic inhibition across the lobe, and the inhibition of these cells by odours, because they are mainly GABAergic, as a disinhibition of the whole lobe in an odour.
+- [[Chou 2010#^c34|c34]] *interpretation*. The authors suggest that local neurons that avoid pheromone glomeruli and fire an early burst may inhibit the first 100 ms of projection neuron responses, when projection neuron firing peaks, and that selected pheromone glomeruli are left out of that inhibition.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -292,6 +304,20 @@ Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imagi
 - [[Rozenfeld 2019#^c06|c06]] *anatomy*. An average of 50.83 cells (STD 23.9, n = 6 flies) of the GABA-positive neurons in the lateral cluster of the antennal lobe were labelled by the mAChR-A driver; 20.2 antennal-lobe cells (STD 8.16, n = 5) that stained for choline acetyltransferase, and only 3.4 (STD 1.14, n = 5) that stained for the vesicular glutamate transporter, were also labelled.
 - [[Rozenfeld 2019#^c11|c11]] *interpretation*. The authors conclude that the iLNs act on ePNs through the ORNs rather than directly: iLNs most likely inhibit ORNs.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c01|c01]] *observation*. About 95% of the neurons of each of GAL4-NP1227 and GAL4-NP2426 showed GABA immunoreactivity.
+- [[Seki 2010#^c02|c02]] *measurement*. Of the cells marked by GAL4-Krasavietz with GFP immunostaining, 76.6 ± 6.0% (n = 8) were GABA-positive and 6.9 ± 10.1% (n = 5) were ChAT-positive.
+    - qualified by [[Seki 2010#^c04]]
+- [[Seki 2010#^c03|c03]] *measurement*. Of the Krasavietz cells marked with GCaMP, 94.5 ± 11.4% (n = 9) were GABA-positive and 0.8 ± 1.6% (n = 9) were ChAT-positive.
+- [[Seki 2010#^c05|c05]] *interpretation*. The Krasavietz class 1 and class 2 LNs that were recorded are, by the authors' reading, most probably GABAergic.
+- [[Seki 2010#^c06|c06]] *observation*. Whether another transmitter or a neuropeptide is present with GABA in the Krasavietz LNs was not examined.
+- [[Seki 2010#^c07|c07]] *interpretation*. The four classes of LNs are, by the authors' conclusion, very likely all GABAergic, and form complex inhibitory networks.
+- [[Seki 2010#^c29|c29]] *interpretation*. The authors suggest that Krasavietz class 1 and class 2 LNs, which code the input tonically in proportion to its strength and duration, might serve gain control of the receptor neurons' input, with the receptor neuron axon terminals as the proposed target of GABAergic inhibition.
+- [[Seki 2010#^c31|c31]] *interpretation*. The authors suggest that NP1227 class 1 bursting LNs may enhance input timing and coordinate projection neuron activity, as external tufted cells with periglomerular cells do in the vertebrate olfactory bulb.
+
 ### [[Shiu 2022]]
 
 Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
@@ -318,6 +344,32 @@ Female D. melanogaster, 3 to 5 days old, reared at 25 °C; pan-neuronal nuclear 
 Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino acids or carbohydrate) for the behaviour, at 25 °C and 30 °C; the connectome is FlyWire FAFB (a female brain), version 783. Feeding measured with flyPAD capacitance traces and with video of the cibarium; no recording of a neuron's voltage or firing.
 
 - [[Tastekin 2025#^c01|c01]] *anatomy*. Every downstream cell type of the taste-peg gustatory neurons that was examined was predicted to release acetylcholine, glutamate or GABA, except one that was predicted to release serotonin.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c02|c02]] *observation*. Optogenetic stimulation of krasavietz LNs evoked both excitation and inhibition in PNs.
+- [[Yaksi 2010#^c05|c05]] *anatomy*. GABA-negative krasavietz LN somata lie just ventrolateral to the antennal lobe neuropil.
+- [[Yaksi 2010#^c06|c06]] *anatomy*. Most GABA-positive krasavietz LN somata lie dorsolateral to the antennal lobe, with fewer ventral.
+- [[Yaksi 2010#^c09|c09]] *observation*. Hyperpolarisation of a PN by a krasavietz LN was generally seen when the LN was dorsal.
+- [[Yaksi 2010#^c10|c10]] *observation*. The LNs that depolarise PNs (eLNs) are always barraged by spontaneous inhibitory postsynaptic potentials.
+- [[Yaksi 2010#^c42|c42]] *observation*. In other pairs, depolarising the iLN strongly hyperpolarised the eLN, which the authors take as GABA release onto eLNs.
+- [[Yaksi 2010#^c43|c43]] *observation*. Neither Cd2+ nor the shakB2 mutation had a significant effect on iLN-to-eLN synapses in the group data.
+- [[Yaksi 2010#^c44|c44]] *definition*. iLNs are recognised in dual recordings by large-amplitude action potentials and the absence of IPSPs.
+- [[Yaksi 2010#^c45|c45]] *observation*. Cells identified as iLNs never formed excitatory chemical connections onto other cells, and sometimes formed inhibitory chemical connections that GABA receptor antagonists blocked.
+- [[Yaksi 2010#^c46|c46]] *observation*. iLN-PN connections are normal in the shakB2 mutant.
+- [[Yaksi 2010#^c53|c53]] *observation*. A small amount of odour-evoked lateral inhibition remained in shakB2 PNs.
+- [[Yaksi 2010#^c66|c66]] *observation*. Most responses of control VC2 PNs are disinhibited by GABA receptor antagonists (5 μM picrotoxin and 20 μM CGP54626).
+- [[Yaksi 2010#^c65|c65]] *measurement*. The increase in VC2 PN odour responses by GABA antagonists was significantly smaller in shakB2 than in control flies.
+    - supports [[Yaksi 2010#^c67]]
+- [[Yaksi 2010#^c67|c67]] *interpretation*. eLNs are involved in recruiting GABAergic inhibition, presumably through their excitatory synapses onto iLNs.
+    - supported by [[Yaksi 2010#^c65]]
+- [[Yaksi 2010#^c70|c70]] *interpretation*. Inhibition seems to be recruited more slowly than lateral excitation.
+- [[Yaksi 2010#^c76|c76]] *interpretation*. A major function of eLNs is to recruit GABAergic inhibition.
+- [[Yaksi 2010#^c78|c78]] *interpretation*. The combined excitatory drive from eLNs and PNs onto iLNs may be what makes GABAergic inhibition grow with rising ORN activity.
+- [[Yaksi 2010#^c79|c79]] *interpretation*. Increasing inhibition helps keep PN activity from saturating.
+- [[Yaksi 2010#^c80|c80]] *interpretation*. Cd2+ may slightly increase eLN excitability, probably by blocking the spontaneous IPSPs that eLNs receive.
 
 ### [[Yap 2017]]
 

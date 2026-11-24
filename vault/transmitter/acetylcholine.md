@@ -108,6 +108,16 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 - [[Cachero 2026#^c04|c04]] *observation*. Across all neurons of the nerve cord, acetylcholine is the commonest fast transmitter, then GABA, then glutamate; this agrees with the transmitters predicted for the connectome.
 - [[Cachero 2026#^c07|c07]] *interpretation*. Transmitter identity is not tied to Notch status across the nerve cord: Notch-ON hemilineages can be inhibitory and Notch-OFF ones excitatory, it depends on the lineage, and in lineage 06 both hemilineages are GABAergic.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c04|c04]] *anatomy*. The large majority of local neurons are GABAergic; a few are cholinergic, and a larger minority are neither GABAergic nor cholinergic by anti-GABA and anti-ChAT staining.
+- [[Chou 2010#^c08|c08]] *measurement*. Line5 (about 56 local neurons) has per antennal lobe 42 ± 10 GABA-positive cells, 2 ± 3 GABA-negative and Cha-positive cells, and 14 ± 9 negative for both (10 lobes).
+- [[Chou 2010#^c09|c09]] *measurement*. Line10 (about 103 mostly bilateral local neurons) has per antennal lobe 54 ± 13 GABA-positive cells, 1 ± 1 GABA-negative and Cha-positive, and 33 ± 6 negative for both (6 lobes).
+- [[Chou 2010#^c10|c10]] *measurement*. Line6 (about 7 local neurons per lobe) has 7 ± 1 GABA-positive cells, 0 Cha-positive and 0.4 ± 0.5 negative for both; Line3 and Line4 each have about 1 ± 1 Cha-positive cell among about 30 labelled.
+- [[Chou 2010#^c11|c11]] *observation*. The cells that are GABA-negative and Cha-positive among the cells labelled by GH298 (Line4) were excluded from its count of local neurons because they are projection neurons by single-cell clone analysis.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -281,6 +291,16 @@ Adult Drosophila, both sexes, raised at 25 °C; in vivo two-photon calcium imagi
 - [[Rozenfeld 2019#^c22|c22]] *measurement*. In whole-cell current clamp recordings of iLNs, muscarine raised the baseline firing and the firing in response to injected current; the maximum firing rate was not changed.
 - [[Rozenfeld 2019#^c24|c24]] *interpretation*. The authors conclude that muscarinic activation raises iLN excitability, which may counter the depression of the synapse from ORNs, and that the receptor acts in the iLN itself and not through the circuit.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c02|c02]] *measurement*. Of the cells marked by GAL4-Krasavietz with GFP immunostaining, 76.6 ± 6.0% (n = 8) were GABA-positive and 6.9 ± 10.1% (n = 5) were ChAT-positive.
+    - qualified by [[Seki 2010#^c04]]
+- [[Seki 2010#^c03|c03]] *measurement*. Of the Krasavietz cells marked with GCaMP, 94.5 ± 11.4% (n = 9) were GABA-positive and 0.8 ± 1.6% (n = 9) were ChAT-positive.
+- [[Seki 2010#^c04|c04]] *interpretation*. A higher share of the Krasavietz cells showed ChAT immunoreactivity when GFP immunostaining was used than with GCaMP, which the authors put down to the amplification of GFP staining detecting weakly labelled neurons.
+    - qualifies [[Seki 2010#^c02]]
+
 ### [[Shiu 2022]]
 
 Adult mated female Drosophila melanogaster; connectome from the FAFB electron-microscopy volume (right hemisphere, manual tracing in CATMAID, checked against Flywire); behaviour by optogenetic activation or silencing with split-Gal4 lines at 22 °C; calcium imaging (GCaMP6s, Syt::GCaMP7b) of single cell types in head-fixed flies at 14 to 21 days; no electrophysiology.
@@ -300,3 +320,21 @@ Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino aci
 
 - [[Tastekin 2025#^c01|c01]] *anatomy*. Every downstream cell type of the taste-peg gustatory neurons that was examined was predicted to release acetylcholine, glutamate or GABA, except one that was predicted to release serotonin.
 - [[Tastekin 2025#^c02|c02]] *interpretation*. Dorsal taste-peg gustatory neurons are putatively cholinergic.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c02|c02]] *observation*. Optogenetic stimulation of krasavietz LNs evoked both excitation and inhibition in PNs.
+- [[Yaksi 2010#^c22|c22]] *observation*. Two nicotinic antagonists had no effect on the eLN-to-PN response and a third had weak effects in some experiments.
+- [[Yaksi 2010#^c23|c23]] *observation*. α-bungarotoxin slightly inhibited eLN-to-PN coupling.
+- [[Yaksi 2010#^c30|c30]] *observation*. In every eLN-PN pair, stimulating the PN depolarised the eLN.
+- [[Yaksi 2010#^c32|c32]] *observation*. Cd2+ did not change PN-to-eLN transmission of hyperpolarising steps but significantly reduced transmission of depolarising steps.
+- [[Yaksi 2010#^c34|c34]] *interpretation*. PNs excite eLNs through acetylcholine, in addition to coupling to them electrically.
+- [[Yaksi 2010#^c35|c35]] *observation*. In many eLN-iLN pairs, depolarising the eLN depolarised the iLN.
+- [[Yaksi 2010#^c36|c36]] *observation*. The eLN-to-iLN depolarisation was substantially reduced by Cd2+ and by a nicotinic antagonist.
+- [[Yaksi 2010#^c37|c37]] *interpretation*. eLN-to-iLN synapses are largely cholinergic, whereas eLN-to-PN synapses are mainly or purely electrical.
+- [[Yaksi 2010#^c47|c47]] *interpretation*. eLNs do not release acetylcholine onto PNs.
+- [[Yaksi 2010#^c48|c48]] *observation*. eLN-to-iLN synapses were almost completely blocked by either Cd2+ or mecamylamine.
+- [[Yaksi 2010#^c74|c74]] *measurement*. The probability of finding a connection from a randomly chosen PN onto an eLN was 100%.
+- [[Yaksi 2010#^c56|c56]] *interpretation*. Figure S1's summary: eLN-to-PN synapses are largely electrical, PN-to-eLN and eLN-to-iLN synapses are largely nicotinic cholinergic with an added electrical component.

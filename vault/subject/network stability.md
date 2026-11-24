@@ -119,6 +119,16 @@ Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) a
 
 - [[Braun 2024#^c17|c17]] *anatomy*. Among the descending neurons downstream of the command-like neurons there is strong recurrent connectivity, including some inhibition.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c17|c17]] *measurement*. The probability that a glomerulus is innervated by a local neuron is positively correlated with the mean odour-evoked firing rate of the receptor neurons that end in it (r = 0.63, p < 0.005, 23 glomeruli; rates from another study averaged over 110 odours).
+    - supported by [[Chou 2010#^c18]]
+- [[Chou 2010#^c18|c18]] *interpretation*. The authors read the correlation between the innervation of a glomerulus by local neurons and its receptor neuron drive as consistent with the density of inhibitory innervation being adapted to the average afferent input to each glomerulus, if the odours are representative of natural ones.
+    - supports [[Chou 2010#^c17]]
+- [[Chou 2010#^c33|c33]] *interpretation*. The authors read the high spontaneous firing of pan-glomerular local neurons as a sign that they broadcast tonic inhibition across the lobe, and the inhibition of these cells by odours, because they are mainly GABAergic, as a disinhibition of the whole lobe in an odour.
+
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
@@ -296,6 +306,13 @@ A model, not an experiment, and not of the fly: a spiking network of leaky integ
 - [[Schuecker 2017#^c39|c39]] *interpretation*. With a conductance-based neuron model the gain falls when excitatory and inhibitory input rise together, which generally makes a system more stable, though the bistability caused by excitatory input is expected to remain.
 - [[Schuecker 2017#^c40|c40]] *interpretation*. Layer 5 excitatory cells have a critical role in the model's dynamics; the authors suggest this comes jointly from network structure and from single-neuron pacemaker properties reported in other studies.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c29|c29]] *interpretation*. The authors suggest that Krasavietz class 1 and class 2 LNs, which code the input tonically in proportion to its strength and duration, might serve gain control of the receptor neurons' input, with the receptor neuron axon terminals as the proposed target of GABAergic inhibition.
+- [[Seki 2010#^c30|c30]] *interpretation*. The authors suggest that local circuits of tightly connected glomeruli could contribute to lateral inhibition and input integration by subthreshold activity.
+
 ### [[Shiu 2024]]
 
 A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
@@ -324,3 +341,19 @@ Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino aci
 Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
 
 - [[Turner 2021#^c15|c15]] *observation*. Mushroom body regions and regions of the lateral horn and antennal lobe have higher functional than structural connectivity than the rest of the brain; the superior, ventromedial and ventrolateral neuropils have lower.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c17|c17]] *observation*. Raising the level of ORN activity does not substantially raise the strength of eLN odour responses.
+- [[Yaksi 2010#^c18|c18]] *interpretation*. The saturation of eLN odour responses should help keep lateral excitation from growing too strong for strong odours.
+- [[Yaksi 2010#^c60|c60]] *measurement*. VC1 PN spiking responses to all test odours were weaker in shakB2 flies than in controls, significantly so for many.
+- [[Yaksi 2010#^c64|c64]] *measurement*. Other VC2 PN odour responses were significantly larger in shakB2 flies.
+- [[Yaksi 2010#^c66|c66]] *observation*. Most responses of control VC2 PNs are disinhibited by GABA receptor antagonists (5 μM picrotoxin and 20 μM CGP54626).
+- [[Yaksi 2010#^c67|c67]] *interpretation*. eLNs are involved in recruiting GABAergic inhibition, presumably through their excitatory synapses onto iLNs.
+    - supported by [[Yaksi 2010#^c65]]
+- [[Yaksi 2010#^c76|c76]] *interpretation*. A major function of eLNs is to recruit GABAergic inhibition.
+- [[Yaksi 2010#^c77|c77]] *interpretation*. The excitation eLNs pass to PNs is probably most important when odours are weak.
+- [[Yaksi 2010#^c78|c78]] *interpretation*. The combined excitatory drive from eLNs and PNs onto iLNs may be what makes GABAergic inhibition grow with rising ORN activity.
+- [[Yaksi 2010#^c79|c79]] *interpretation*. Increasing inhibition helps keep PN activity from saturating.

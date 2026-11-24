@@ -141,3 +141,9 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 
 - [[Shiu 2024#^c14|c14]] *model*. The delay from a spike to the change in the receiving neuron's potential is set to 1.8 ms.
 - [[Shiu 2024#^c53|c53]] *interpretation*. Robustness to the membrane time constant, the delay and the refractory period was not tested, on the argument that they only change overall firing rates.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c69|c69]] *observation*. Differences between control and shakB2 PNs were often seen in the earliest epoch of the PN response.

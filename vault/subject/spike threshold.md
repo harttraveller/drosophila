@@ -171,6 +171,16 @@ A model, not an experiment, and not of the fly: a spiking network of leaky integ
 - [[Schuecker 2017#^c08|c08]] *model*. The firing threshold is fixed at -50 mV.
 - [[Schuecker 2017#^c09|c09]] *model*. A spike resets the potential to the reset value, where it is held for the refractory period.
 
+### [[Seki 2010]]
+
+Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
+
+- [[Seki 2010#^c08|c08]] *definition*. Threshold, input resistance and the other spike measures were defined as follows: threshold is the mean potential of the trace in which a spike is first induced, and input resistance is the slope of the linear part of the current-voltage plot around -50 mV.
+- [[Seki 2010#^c09|c09]] *measurement*. Krasavietz class 1 LNs (n = 5) have a firing threshold of -39.0 ± 4.1 mV (mean ± SD) and fire tonically during a current pulse.
+- [[Seki 2010#^c10|c10]] *measurement*. Krasavietz class 2 LNs (n = 6) have a firing threshold of -28.4 ± 8.4 mV (mean ± SD) and fire tonically during a current pulse.
+- [[Seki 2010#^c11|c11]] *measurement*. NP1227 class 1 LNs (n = 8) have a firing threshold of -39.1 ± 3.8 mV (mean ± SD); a burst is first evoked at that level.
+- [[Seki 2010#^c12|c12]] *measurement*. NP2426 class 1 LNs (4 used for the table, 6 in the class) have a high firing threshold, -22.2 ± 7.9 mV (mean ± SD), against which the others are -28 to -39 mV.
+
 ### [[Shiu 2024]]
 
 A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.

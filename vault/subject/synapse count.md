@@ -148,6 +148,19 @@ Female D. melanogaster, 3-4 days after eclosion, pan-neuronal GCaMP6f, head-fixe
 - [[Brezovec 2024#^c23|c23]] *definition*. Connectivity between two regions of the connectome was defined as the number of pre-synapses of a neuron in one times its post-synapses in the other, summed over neurons and divided by the two regions' volumes.
 - [[Brezovec 2024#^c24|c24]] *measurement*. Pairs of clusters 5 μm apart had an average normalised connection strength of 0.71 and pairs 100 μm apart 0.01.
 
+### [[Chou 2010]]
+
+Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (reared at 25 °C), 2 to 3 day old females for whole-cell patch-clamp recordings from local neuron somata (room temperature), in vivo, with odours; transmitters by antibody staining of cells marked by 10 Gal4 lines.
+
+- [[Chou 2010#^c02|c02]] *anatomy*. Line5 labels about 56 cells per antennal lobe, all local neurons, and it includes all cells labelled by Lines 6 to 9.
+- [[Chou 2010#^c03|c03]] *anatomy*. At least about 100 ipsilaterally projecting and about 100 bilaterally projecting local neurons per antennal lobe are labelled by the lines used; the ipsilateral ones have cell bodies in the lateral cluster and the bilateral ones in the cluster ventral to the lobe.
+- [[Chou 2010#^c14|c14]] *anatomy*. Synaptotagmin-HA puncta, a marker of presynaptic terminals, lie throughout the processes of most local neurons, so a local neuron releases transmitter across its whole arbor without selecting glomeruli; some few-glomerular and bilateral local neurons are an exception and have a more selective distribution.
+- [[Chou 2010#^c15|c15]] *measurement*. Among 1,532 scored local neurons, 1,489 project to the ipsilateral lobe only and 43 are bilateral; 847 distinct ipsilateral innervation patterns were found in the 1,489.
+- [[Chou 2010#^c16|c16]] *observation*. Local neurons are distributed by how many glomeruli they enter; this number accounts for most of the variation in innervation patterns (principal component 1, 40 percent of variance), and local neurons are bimodal on component 2, a subcluster being mainly dumbbell cells that innervate the central lobe and skip the dorsal and ventral glomeruli.
+- [[Chou 2010#^c19|c19]] *measurement*. Ipsilateral and contralateral innervation patterns of bilateral local neurons are significantly correlated (r = 0.46 ± 0.05 SEM, p < 0.01, 38 cells); the exceptions are cells with nearly pan-glomerular ipsilateral innervation.
+- [[Chou 2010#^c20|c20]] *measurement*. Each Line6 local neuron innervates on average 51.1 of the 54 glomeruli (131 cells, SEM 0.22); some glomeruli are nearly always innervated and a subset, most often VA1d, is often missed.
+- [[Chou 2010#^c21|c21]] *measurement*. The 161 patchy local neurons examined, from Lines 1, 3 and 5, innervate 161 different sets of glomeruli; each patchy cell takes about 13.1 ± 1.6 percent of the lobe volume (mean ± SD, 8 cells).
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -503,3 +516,13 @@ Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photo
 - [[Turner 2021#^c10|c10]] *observation*. Connectome reconstruction completeness was unrelated to functional connectivity, and incompleteness did not lower cell count connectivity.
 - [[Turner 2021#^c12|c12]] *measurement*. The outgoing connection strengths from every region follow a log-normal distribution, by cell count and by T-bar count, so that they span several orders of magnitude.
 - [[Turner 2021#^c18|c18]] *interpretation*. The authors conclude that synapse-level connectivity does not much constrain functional connectivity at the mesoscale, though synapse count matters for smaller, functionally defined circuits.
+
+### [[Yaksi 2010]]
+
+Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
+
+- [[Yaksi 2010#^c07|c07]] *measurement*. Of 74 dual recordings from a PN and a krasavietz LN, 37 showed an excitatory LN-to-PN connection, 17 an inhibitory one, and the rest none.
+- [[Yaksi 2010#^c13|c13]] *interpretation*. Each eLN is connected to most or all PNs.
+- [[Yaksi 2010#^c30|c30]] *observation*. In every eLN-PN pair, stimulating the PN depolarised the eLN.
+- [[Yaksi 2010#^c73|c73]] *anatomy*. Each eLN extends its neurites into most or all glomeruli.
+- [[Yaksi 2010#^c74|c74]] *measurement*. The probability of finding a connection from a randomly chosen PN onto an eLN was 100%.
