@@ -152,6 +152,12 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 - [[Liu 2022#^c28|c28]] *model*. The PN to LHN synaptic conductance is a sum of two exponentials, rise time constant 0.2 ms and decay time constant 1.1 ms, taken from a model of the ORN-PN synapse and not fitted.
 - [[Liu 2022#^c51|c51]] *observation*. Each uEPSP has an asymmetric waveform with a fast rise and a slow decay.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c44|c44]] *model*. In the model, slower quantal release from the photoreceptors makes the LMC response more low-pass and photoreceptor-like.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.

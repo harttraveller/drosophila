@@ -264,6 +264,15 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c60|c60]] *model*. Neurons with large tangential branches, among them the Dm and Pm cells, were not modelled, as they span many columns and are insufficiently segmented in the electron-microscopy sets.
 - [[Lappalainen 2024#^c79|c79]] *model*. The decoder of the model attends mainly to the ON-motion-selective T4 cell types.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c45|c45]] *model*. A model with static (non-moving) photoreceptors still shows the jump to high frequency if the synaptic feedback is kept; in it the LMC transmits on average 3481 bits per second, against 3142 with microsaccadic sampling, for 100 Hz high-contrast bursts.
+- [[Mansour 2026#^c46|c46]] *model*. The model is built from the experimental findings, generates the photoreceptor responses from quantal photon absorptions, joins them through feedforward and feedback synapses, and is said to replicate the recordings without adjustable parameters.
+- [[Mansour 2026#^c47|c47]] *model*. In the model, the L1 and L2 subtypes of LMC receive the same histaminergic input from R1-R6 and their ON and OFF polarities arise downstream in the medulla.
+- [[Mansour 2026#^c48|c48]] *model*. In the model, the photoreceptors' responses are larger and faster, with stronger off-responses, in the anteriofrontal eye region, where the retina is thicker and the microvilli more numerous.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

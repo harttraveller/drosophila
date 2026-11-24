@@ -280,6 +280,30 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c43|c43]] *model*. The light a model photoreceptor receives is the plain mean of the greyscale pixels in the 13 by 13 pixel square around it.
 - [[Lappalainen 2024#^c47|c47]] *interpretation*. Photoreceptors R1 to R8 and the lamina cells L1 and L2 can respond to both light increments and light decrements.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c01|c01]] *measurement*. In the dark the resting potential of the R1-R6 photoreceptors of the housefly was more negative than −60 mV in the recordings that were kept, and their response to a 100 ms saturating light pulse was at least 45 mV.
+- [[Mansour 2026#^c09|c09]] *anatomy*. Each R1-R6 photoreceptor of the housefly has about 54,000 microvilli, nearly twice the roughly 30,000 of Drosophila; across the housefly eye the number ranges from about 41,000 to 74,000 with eye position.
+- [[Mansour 2026#^c10|c10]] *observation*. Photoreceptor and LMC responses were nearly noise-free and followed repeated bursts of contrast.
+- [[Mansour 2026#^c11|c11]] *observation*. To bursty light the photoreceptor gives a smooth, continuous voltage that follows the intensity.
+- [[Mansour 2026#^c13|c13]] *measurement*. In one example the reliable bandwidth (signal-to-noise ratio above 1) of the LMC response reached about 920 Hz, against about 230 Hz for the photoreceptor and about 600 Hz for the light stimulus.
+- [[Mansour 2026#^c14|c14]] *measurement*. With the fastest high-contrast bursty stimuli, the photoreceptor's reliable bandwidth rose to about 440 Hz, and the LMC's to about 1000 Hz.
+- [[Mansour 2026#^c15|c15]] *measurement*. With low-contrast Gaussian white noise the photoreceptor's reliable bandwidth was about 210 Hz and the LMC's only slightly wider, about 255 Hz.
+- [[Mansour 2026#^c18|c18]] *observation*. The photoreceptors and LMCs gave their strongest responses to high-contrast bursts; responses to low-contrast Gaussian white noise were significantly smaller and fell further as the noise bandwidth rose, and the 500 Hz noise was particularly ineffective.
+- [[Mansour 2026#^c19|c19]] *measurement*. The photoreceptor's information rate peaked at about 1200 to 2500 bits per second for 200 Hz saccadic stimulation, against about 600 to 1000 bits per second for Gaussian white noise.
+- [[Mansour 2026#^c21|c21]] *measurement*. Musca photoreceptors reached a maximum information rate of about 2510 bits per second under high-contrast saccadic bursts, against about 850 bits per second in Drosophila; Musca's best frequency was 200 Hz and Drosophila's 100 Hz.
+- [[Mansour 2026#^c22|c22]] *measurement*. Musca R1-R6 photoreceptors integrate voltage signals three to four times faster than those of Drosophila: their reliable bandwidth for the same 20 Hz bursty stimulus was about 308 Hz against about 72 Hz.
+- [[Mansour 2026#^c23|c23]] *measurement*. Housefly photoreceptors give a signal-to-noise ratio of about 1000 to 8000 for fast contrast changes in bright daylight; each absorbs about 10^5 to 10^6 photons per second through about 54,000 microvilli.
+- [[Mansour 2026#^c24|c24]] *definition*. Contrast is defined as the intensity change, taken as the standard deviation of the stimulus, divided by the mean background intensity (Weber's law); the high-contrast bursts had c = 1.29 ± 0.13, the mid-contrast bursts 0.61 ± 0.10 and the low-contrast Gaussian noise 0.33 ± 0.05.
+- [[Mansour 2026#^c25|c25]] *measurement*. In 10 housefly LMCs the response peaked 6.5 to 9 ms after light onset (mean 7.6 ± 0.8 ms), and in 20 photoreceptors the voltage peaked 9 to 16 ms after light onset (mean 11.6 ± 1.9 ms), 5 to 9.5 ms later than the LMC.
+- [[Mansour 2026#^c36|c36]] *interpretation*. Four sources of noise in the photoreceptor recordings are named: quantum bump noise, microsaccade noise, noise from the synaptic feedback from LMCs and amacrine cells, and instrumental noise.
+- [[Mansour 2026#^c39|c39]] *interpretation*. Prolonged exposure to bright backgrounds with Gaussian-noise stimulation raises the refractoriness of the photoreceptor's microvilli, reduces the efficiency with which it counts photons and suppresses the neural responses.
+- [[Mansour 2026#^c40|c40]] *interpretation*. In bright light (above 10^7 photons per second) the refractoriness of the microvilli stops most absorbed photons from giving a quantal response, and the photoreceptor thus does not saturate.
+- [[Mansour 2026#^c41|c41]] *interpretation*. A microvillus makes a quantum bump only after it has fully recovered from its previous phototransduction event.
+- [[Mansour 2026#^c48|c48]] *model*. In the model, the photoreceptors' responses are larger and faster, with stronger off-responses, in the anteriofrontal eye region, where the retina is thicker and the microvilli more numerous.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

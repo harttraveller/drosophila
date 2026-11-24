@@ -236,6 +236,15 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 
 - [[Lappalainen 2024#^c57|c57]] *model*. The lamina, which the electron-microscopy sets do not hold, and the ommatidia were not taken from a connectome but from the authors' earlier hand-made model.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c05|c05]] *anatomy*. In the housefly, a lamina monopolar cell combines inputs from six photoreceptors, or seven in the male's frontal-dorsal "love spot" region.
+- [[Mansour 2026#^c06|c06]] *anatomy*. Six photoreceptors from neighbouring ommatidia, each looking at nearly the same place, converge on shared downstream neurons (LMCs and an amacrine cell); their receptive fields overlap but do not coincide.
+- [[Mansour 2026#^c09|c09]] *anatomy*. Each R1-R6 photoreceptor of the housefly has about 54,000 microvilli, nearly twice the roughly 30,000 of Drosophila; across the housefly eye the number ranges from about 41,000 to 74,000 with eye position.
+- [[Mansour 2026#^c47|c47]] *model*. In the model, the L1 and L2 subtypes of LMC receive the same histaminergic input from R1-R6 and their ON and OFF polarities arise downstream in the medulla.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

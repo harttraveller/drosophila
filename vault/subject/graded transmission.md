@@ -312,6 +312,34 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 
 - [[Liu 2022#^c38|c38]] *model*. Input only to the axon arbor of the model LHN, even all PN inputs at high rates, cannot depolarize the spike initiation zone to threshold but strongly depolarizes the axon.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c12|c12]] *observation*. To the same light the LMC gives sharp, ultrafast transients aligned to the rising and falling phases of the photoreceptor voltage, a string of biphasic events, inverted in sign with respect to the photoreceptor.
+- [[Mansour 2026#^c13|c13]] *measurement*. In one example the reliable bandwidth (signal-to-noise ratio above 1) of the LMC response reached about 920 Hz, against about 230 Hz for the photoreceptor and about 600 Hz for the light stimulus.
+- [[Mansour 2026#^c14|c14]] *measurement*. With the fastest high-contrast bursty stimuli, the photoreceptor's reliable bandwidth rose to about 440 Hz, and the LMC's to about 1000 Hz.
+- [[Mansour 2026#^c15|c15]] *measurement*. With low-contrast Gaussian white noise the photoreceptor's reliable bandwidth was about 210 Hz and the LMC's only slightly wider, about 255 Hz.
+- [[Mansour 2026#^c16|c16]] *observation*. The extension of the LMC's bandwidth depended on the light's intensity, contrast and cut-off frequency; it was largest, about 920 to 1000 Hz, for 50 to 200 Hz high-contrast bursts at daylight intensities.
+- [[Mansour 2026#^c17|c17]] *observation*. For the LMC shown, every high-contrast bursty stimulus except the slowest (20 Hz) produced the jump to high frequency, and low-contrast Gaussian white noise never did.
+- [[Mansour 2026#^c20|c20]] *measurement*. The LMC's information rate was 2 to 3 times the photoreceptor's, about 2500 to 4100 bits per second.
+- [[Mansour 2026#^c26|c26]] *observation*. In both species the photoreceptor and the LMC begin to change at the same time after the stimulus, about 3.5 ms in Musca and about 6.5 ms in Drosophila, so no synaptic delay is seen.
+- [[Mansour 2026#^c27|c27]] *measurement*. The LMC response peaks earlier than the photoreceptor's, by about 4 ms in Musca and about 13 ms in Drosophila.
+- [[Mansour 2026#^c28|c28]] *interpretation*. In the housefly, high-contrast light drives the photoreceptors over a range wider than the range over which the histaminergic synapse works: their large voltage responses can leave "the operational range of the histaminergic output synapse".
+- [[Mansour 2026#^c29|c29]] *model*. When photoreceptors hyperpolarise below the working range of the synapse, feedback depolarises them phasically; when their voltage rises above it, the feedback is reduced or switched off.
+- [[Mansour 2026#^c30|c30]] *model*. The feedback from the lamina to the photoreceptor is excitatory (depolarising) and, in the model, keeps the photoreceptors in a state of tonic readiness and balances the synaptic load.
+- [[Mansour 2026#^c31|c31]] *model*. In the model, removing the excitatory feedback from lamina interneurons to the photoreceptor terminals degrades the fidelity of both photoreceptor and LMC signals, but the jump to high frequency persists with altered adaptive properties.
+- [[Mansour 2026#^c32|c32]] *interpretation*. Under daylight the feedback acts as an additional high-pass mechanism, widening the synapse's bandwidth.
+- [[Mansour 2026#^c33|c33]] *model*. The photoreceptors release histamine in the model with a probability that follows their voltage and is tonic, that is, present all the time; the histamine opens chloride channels of the LMC and so hyperpolarises it.
+- [[Mansour 2026#^c34|c34]] *interpretation*. The LMC's transients arise from the parallel, tonic, quantal release of histamine from six photoreceptors into one LMC.
+- [[Mansour 2026#^c35|c35]] *interpretation*. Photoreceptor-LMC synapses operate tonically, that is, they are continuously active, in the authors' reading.
+- [[Mansour 2026#^c36|c36]] *interpretation*. Four sources of noise in the photoreceptor recordings are named: quantum bump noise, microsaccade noise, noise from the synaptic feedback from LMCs and amacrine cells, and instrumental noise.
+- [[Mansour 2026#^c37|c37]] *observation*. The information rates are Shannon estimates from the signal-to-noise ratio; they may be about 12% too high where the voltage is not Gaussian, and they were too low by 5 to 23% for LMCs at 1 kHz sampling, which were corrected.
+- [[Mansour 2026#^c42|c42]] *model*. The model's six photoreceptors drive the LMC through a synapse whose output is limited; pooling six photoreceptors makes the synapse clip the extremes of the near-noise-free bursts, and the clipping adds components above 500 Hz and extends the LMC bandwidth to nearly 1000 Hz.
+- [[Mansour 2026#^c43|c43]] *model*. In the model a single photoreceptor driving an LMC cannot transmit more information than the photoreceptor itself, and with tonic quantal release alone in one connection the background noise lowers the LMC's signal-to-noise ratio and prevents the jump to high frequency.
+- [[Mansour 2026#^c44|c44]] *model*. In the model, slower quantal release from the photoreceptors makes the LMC response more low-pass and photoreceptor-like.
+- [[Mansour 2026#^c45|c45]] *model*. A model with static (non-moving) photoreceptors still shows the jump to high frequency if the synaptic feedback is kept; in it the LMC transmits on average 3481 bits per second, against 3142 with microsaccadic sampling, for 100 Hz high-contrast bursts.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

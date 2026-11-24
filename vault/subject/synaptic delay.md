@@ -140,6 +140,14 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 
 - [[Liu 2022#^c13|c13]] *measurement*. The VL2a to local5 uEPSP had a slower time to peak (11.9 ± 1.7 ms) than the VA6 to local5 uEPSP (7.1 ± 0.2 ms) and than VL2a onto a different LHN, V2 (7.9 ± 0.3 ms).
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c25|c25]] *measurement*. In 10 housefly LMCs the response peaked 6.5 to 9 ms after light onset (mean 7.6 ± 0.8 ms), and in 20 photoreceptors the voltage peaked 9 to 16 ms after light onset (mean 11.6 ± 1.9 ms), 5 to 9.5 ms later than the LMC.
+- [[Mansour 2026#^c26|c26]] *observation*. In both species the photoreceptor and the LMC begin to change at the same time after the stimulus, about 3.5 ms in Musca and about 6.5 ms in Drosophila, so no synaptic delay is seen.
+- [[Mansour 2026#^c27|c27]] *measurement*. The LMC response peaks earlier than the photoreceptor's, by about 4 ms in Musca and about 13 ms in Drosophila.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.

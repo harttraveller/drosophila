@@ -249,6 +249,14 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c42|c42]] *model*. In the model the photoreceptors sit on a hexagonal lattice 31 columns across, 721 columns in all, spaced 13 pixels apart in the image they are shown.
 - [[Lappalainen 2024#^c43|c43]] *model*. The light a model photoreceptor receives is the plain mean of the greyscale pixels in the 13 by 13 pixel square around it.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c06|c06]] *anatomy*. Six photoreceptors from neighbouring ommatidia, each looking at nearly the same place, converge on shared downstream neurons (LMCs and an amacrine cell); their receptive fields overlap but do not coincide.
+- [[Mansour 2026#^c07|c07]] *measurement*. The average angle between neighbouring ommatidia in the housefly eye is about 2.9°, against 4.5° in Drosophila.
+- [[Mansour 2026#^c08|c08]] *measurement*. The diffraction limit of the average housefly ommatidial lens, the Airy-disc angle, is 1.1°.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

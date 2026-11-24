@@ -1,0 +1,392 @@
+---
+kind: source
+key: mansour-2026
+title: "Synaptic high-frequency jumping synchronises vision to high-speed behaviour"
+authors: Mansour N, Takalo J, Juusola M, et al.
+year: 2026
+journal: Nature Communications
+doi: 10.1038/s41467-026-72509-2
+stage: partial
+text: paper/PMC13144400.md
+conditions: Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+read: 2026-11-24, for the eye's first synapse: what a graded cell releases at rest and how its working point is set; the whole main text (abstract, results, discussion, methods and figure legends) was read, from the publisher's XML. The supplementary notes (where the model's parameters are) were not given.
+---
+Intracellular recordings in the housefly from R1-R6 photoreceptors and from the large monopolar cells (LMCs) of the lamina, driven by bursty ("saccadic") and Gaussian-noise light patterns, and a biophysical model of the six photoreceptors converging on one LMC through a histaminergic synapse with feedback from the LMC. Most numbers are for Musca; where the text puts a Drosophila number beside it, the claim says so.
+
+The article gives no number for the dark release of histamine, no threshold voltage, no gain in mV per mV and no reversal potential in its main text; those are in the supplementary notes or in the earlier papers listed under Leads.
+
+## Conditions
+
+- Animal: adult wild-type housefly, *Musca domestica*; larvae and pupae from a commercial supplier (Blades Biological, Cowden, Kent, UK), cultured at about 22 °C, 60% humidity, 12:12 h light:dark, fed liver and sugar water. Female ("We also used female flies"). Age: not stated.
+- In some experiments adult wild-type *Drosophila* (Canton-S, reared at 25 °C) "served as controls"; the Drosophila numbers in Figure 7 are "from" the authors' earlier article (reference 9, Juusola 2017).
+- Preparation: anaesthetised on ice, wings and legs removed, fixed in a conical holder with beeswax (thorax, proboscis, right eye); a hole covering 6 to 10 ommatidia cut in the dorsal cornea of the left eye and sealed with Vaseline. Head-fixed, so no head or body movement.
+- Electrodes: sharp, 100 to 250 MΩ, 3 M KCl for photoreceptors, 3 M potassium acetate with 0.5 mM KCl for LMCs; reference electrode in fly Ringer. Photoreceptors and LMCs recorded in separate sessions. Temperature 25 ± 1 °C.
+- Cell identity: LMCs were penetrated blind and not stained; "most were likely L1 or L2"; data from all were pooled.
+- Stimulus: white LED through a fibre bundle on a Cardan arm, a 3° homogeneous field centred on the cell's receptive field. Bursty ("saccadic") patterns and Gaussian white noise (GWN) with 3 dB cut-offs of 20, 50, 100, 200 and 500 Hz, 2 s long, at least 30 repeats; the first five responses were left out of the analysis so that cells were in a like adaptation state; cells were dark-adapted 20 to 30 s before each stimulus. Contrast is defined in [[Mansour 2026#^c24]]. Absolute light intensities are not given in the main text (they are in the supplementary notes).
+- Numbers of cells: population data are photoreceptors n = 17 and LMCs n = 5 (Figure 4 legend); the examples in the figures are single stable cells. Timing numbers have their own n in the claims.
+- Limits the article states: LMC recordings are harder to hold than photoreceptor recordings; the information estimates for LMCs are less reliable because responses are not Gaussian ([[Mansour 2026#^c37]]); the cell is damaged by the electrode.
+
+## Claims
+
+- In the dark the resting potential of the R1-R6 photoreceptors of the housefly was more negative than −60 mV in the recordings that were kept, and their response to a 100 ms saturating light pulse was at least 45 mV. ^c01
+    - kind:: measurement
+    - where:: Methods, "In vivo intracellular recordings"
+    - quote:: "In darkness, R1-R6 resting potentials were &lt;−60 mV, with responses ≥45 mV to 100 ms saturating light pulses."
+    - about:: [[resting membrane potential]], [[photoreceptor response]]
+    - note:: Musca, not Drosophila. These are the criteria by which "stable, high-quality recordings" were accepted, so they are bounds and not a mean. The light of the saturating pulse is not given.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In the dark the resting potential of the lamina monopolar cells L1 to L3 of the housefly was more negative than −30 mV in the recordings that were kept, and their largest response was at least 20 mV. ^c02
+    - kind:: measurement
+    - where:: Methods, "In vivo intracellular recordings"
+    - quote:: "L1-L3 cells showed dark resting potentials &lt;−30 mV and maximum responses ≥20 mV"
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - note:: Musca. A bound set by the acceptance criteria, not a mean. The LMCs rest much less negative than the photoreceptors that drive them (by these bounds, at most −30 mV against below −60 mV). The "&lt;" is how the file writes "less than"; it is read here as "more negative than".
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The LMCs recorded had similar response properties, including dark resting potential, hyperpolarisation to light increments and response amplitudes, and were pooled. ^c03
+    - kind:: observation
+    - where:: Methods, "In vivo intracellular recordings"
+    - quote:: "Data from all recorded LMCs were pooled, given their similar response properties, including dark resting potential, hyperpolarisation to light increments, and response amplitudes."
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: Musca. The LMC hyperpolarises when light increases: the photoreceptor to LMC connection inverts the sign.
+- The LMCs were not stained, so which of L1, L2 or L3 each was could not be confirmed; most were thought to be L1 or L2 because of their larger size. ^c04
+    - kind:: anatomy
+    - where:: Methods, "In vivo intracellular recordings"
+    - quote:: "individual cell identities could not be confirmed; however, most were likely L1 or L2 due to their larger size"
+    - about:: [[visual interneuron responses]]
+    - note:: Musca.
+- In the housefly, a lamina monopolar cell combines inputs from six photoreceptors, or seven in the male's frontal-dorsal "love spot" region. ^c05
+    - kind:: anatomy
+    - where:: Discussion
+    - quote:: "Each LMC integrates slightly variable inputs from six photoreceptors, or seven in the male’s frontal-dorsal “love spot” region"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+    - note:: Musca. The reference given for the male region is to earlier work. The article's own recordings are from females.
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Six photoreceptors from neighbouring ommatidia, each looking at nearly the same place, converge on shared downstream neurons (LMCs and an amacrine cell); their receptive fields overlap but do not coincide. ^c06
+    - kind:: anatomy
+    - where:: Methods, "Morphodynamic neural superposition system"
+    - quote:: "six R1-R6 photoreceptors from different ommatidia converge onto shared downstream neurons (LMCs and an amacrine cell)"
+    - quote:: "their receptive fields do not perfectly overlap"
+    - about:: [[photoreceptor types]], [[retinotopic map]], [[ommatidial optics]]
+    - note:: Musca; stated as the established arrangement of neural superposition, with a reference to earlier work.
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- The average angle between neighbouring ommatidia in the housefly eye is about 2.9°, against 4.5° in Drosophila. ^c07
+    - kind:: measurement
+    - where:: Figure 7a legend; Results, "Photomechanical interactions accentuate predictive hyperacute responses"
+    - quote:: "The average interommatidial angle is also smaller in Musca (2.9° vs. 4.5°), enhancing spatial acuity."
+    - about:: [[ommatidial optics]]
+    - note:: The 2.9° for Musca is from the article's own X-ray imaging (Supplementary Table 10); the 4.5° for Drosophila is given without its source in the main text.
+- The diffraction limit of the average housefly ommatidial lens, the Airy-disc angle, is 1.1°. ^c08
+    - kind:: measurement
+    - where:: Results, "Photomechanical interactions accentuate predictive hyperacute responses"
+    - quote:: "the diffraction limit of the average *Musca* ommatidial lens ($\theta =1.1^\circ$; Supplementary Notes II.8)"
+    - about:: [[ommatidial optics]]
+    - note:: Musca.
+- Each R1-R6 photoreceptor of the housefly has about 54,000 microvilli, nearly twice the roughly 30,000 of Drosophila; across the housefly eye the number ranges from about 41,000 to 74,000 with eye position. ^c09
+    - kind:: anatomy
+    - where:: Figure 7a legend; Results, "Biophysical model of morphodynamic encoding"
+    - quote:: "Musca photoreceptors contain ~54,000 microvilli - nearly twice as many as Drosophila (~30,000)"
+    - quote:: "ranging from ~41,000 to ~74,000 depending on eye location"
+    - about:: [[photoreceptor types]], [[photoreceptor response]]
+    - note:: Each microvillus is a photon-sampling unit. The 30,000 for Drosophila is from earlier work.
+- Photoreceptor and LMC responses were nearly noise-free and followed repeated bursts of contrast. ^c10
+    - kind:: observation
+    - where:: Results, "Synaptic high-frequency jumping accelerates vision"
+    - quote:: "Both photoreceptor and LMC responses were nearly noise-free (Supplementary Figs. 2b, 5b), faithfully tracking repeated bursts of contrast."
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Musca.
+- To bursty light the photoreceptor gives a smooth, continuous voltage that follows the intensity. ^c11
+    - kind:: observation
+    - where:: Results, "Synaptic high-frequency jumping accelerates vision"
+    - quote:: "Photoreceptors responded to stimulus intensity with relatively smooth, continuous signals."
+    - about:: [[photoreceptor response]]
+    - note:: Musca.
+- To the same light the LMC gives sharp, ultrafast transients aligned to the rising and falling phases of the photoreceptor voltage, a string of biphasic events, inverted in sign with respect to the photoreceptor. ^c12
+    - kind:: observation
+    - where:: Results, "Synaptic high-frequency jumping accelerates vision"; Figure 3d legend
+    - quote:: "LMC responses consisted of sharp, ultrafast transient signals, precisely aligned to the rising and falling phases of the photoreceptor response"
+    - quote:: "ultrafast, inverted biphasic on/off responses"
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - note:: Musca. The transfer from photoreceptor to LMC is thus high-pass and sign-inverting, as the project's question asks.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In one example the reliable bandwidth (signal-to-noise ratio above 1) of the LMC response reached about 920 Hz, against about 230 Hz for the photoreceptor and about 600 Hz for the light stimulus. ^c13
+    - kind:: measurement
+    - where:: Figure 3e legend
+    - quote:: "LMC responses displaying an effective signalling bandwidth of approximately 920 Hz (signal-to-noise ratio &gt;1), compared to the photoreceptor responses and the light stimulus at approximately 230 and 600 Hz, respectively."
+    - about:: [[graded transmission]], [[photoreceptor response]]
+    - note:: Musca, one photoreceptor and one LMC (different cells, recorded in separate sessions), 100 Hz high-contrast bursts. The LMC's bandwidth was counted above the stimulus's.
+- With the fastest high-contrast bursty stimuli, the photoreceptor's reliable bandwidth rose to about 440 Hz, and the LMC's to about 1000 Hz. ^c14
+    - kind:: measurement
+    - where:: Results, "High-frequency jumping maximises neural information"
+    - quote:: "faster saccadic stimuli maximally broadened their effective signalling bandwidth (signal-to-noise ratio &gt; 1) to ~440 Hz"
+    - quote:: "LMC bandwidth (~1000 Hz) more than doubled that of the corresponding photoreceptors (~440 Hz)"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Musca, the example cells of Figure 4. The photoreceptor's bandwidth is limited, by the authors' account, by its number of microvilli.
+- With low-contrast Gaussian white noise the photoreceptor's reliable bandwidth was about 210 Hz and the LMC's only slightly wider, about 255 Hz. ^c15
+    - kind:: measurement
+    - where:: Results, "High-frequency jumping maximises neural information"; Figure 4d legend
+    - quote:: "GWN stimuli (Fig. 4d) produced only modest increases (photoreceptors: ~210 Hz; LMCs: ~255 Hz)"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+    - note:: Musca. At low contrast the LMC is close to a copy of the photoreceptor in bandwidth: the jump to high frequency depends on the stimulus.
+- The extension of the LMC's bandwidth depended on the light's intensity, contrast and cut-off frequency; it was largest, about 920 to 1000 Hz, for 50 to 200 Hz high-contrast bursts at daylight intensities. ^c16
+    - kind:: observation
+    - where:: Results, "High-frequency jumping maximises neural information"
+    - quote:: "The degree of LMC bandwidth extension depended on stimulus intensity, contrast, and cut-off frequency, with high-frequency jumping reaching maximal bandwidths during 50–200 Hz high-contrast bursts (~920–1000 Hz) at daylight intensities"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Musca. The relation between photoreceptor voltage and LMC response is not a fixed one: it moves with the light level and contrast. The numbers across intensities are in Supplementary Figs. 11-13, not given.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- For the LMC shown, every high-contrast bursty stimulus except the slowest (20 Hz) produced the jump to high frequency, and low-contrast Gaussian white noise never did. ^c17
+    - kind:: observation
+    - where:: Results, "High-frequency jumping maximises neural information"
+    - quote:: "all high-contrast bursty stimuli except the slowest (20 Hz) evoked high-frequency jumping, whereas low-contrast GWN never did"
+    - about:: [[graded transmission]]
+    - note:: Musca, one LMC.
+- The photoreceptors and LMCs gave their strongest responses to high-contrast bursts; responses to low-contrast Gaussian white noise were significantly smaller and fell further as the noise bandwidth rose, and the 500 Hz noise was particularly ineffective. ^c18
+    - kind:: observation
+    - where:: Results, "Saccadic bursts amplify neural signalling"
+    - quote:: "responses to low-contrast GWN stimuli were significantly smaller and decreased further as stimulus frequency increased"
+    - quote:: "The 500 Hz GWN stimulus was particularly ineffective"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Musca.
+- The photoreceptor's information rate peaked at about 1200 to 2500 bits per second for 200 Hz saccadic stimulation, against about 600 to 1000 bits per second for Gaussian white noise. ^c19
+    - kind:: measurement
+    - where:: Results, "High-frequency jumping maximises neural information"
+    - quote:: "photoreceptor information transfer rates (Fig. 4e, left) peaked at ~1200–2500 bits·s<sup>-1</sup> during 200 Hz saccadic stimulation - compared to ~600–1000 bits·s<sup>-1</sup> under GWN"
+    - about:: [[photoreceptor response]]
+    - note:: Musca, population of photoreceptors (n = 17). Shannon estimate from the signal-to-noise ratio; see [[Mansour 2026#^c37]] for how far it can be trusted.
+- The LMC's information rate was 2 to 3 times the photoreceptor's, about 2500 to 4100 bits per second. ^c20
+    - kind:: measurement
+    - where:: Results, "High-frequency jumping maximises neural information"
+    - quote:: "Corresponding LMC rates (Fig. 4e, right) were 2-3 times higher, reaching ~2500–4100 bits·s<sup>-1</sup>."
+    - about:: [[graded transmission]], [[visual interneuron responses]]
+    - note:: Musca, population of LMCs (n = 5). The highest single estimate was from one male fly.
+- Musca photoreceptors reached a maximum information rate of about 2510 bits per second under high-contrast saccadic bursts, against about 850 bits per second in Drosophila; Musca's best frequency was 200 Hz and Drosophila's 100 Hz. ^c21
+    - kind:: measurement
+    - where:: Results, "Morphodynamics matching visual lifestyles"; Figure 7f legend
+    - quote:: "*Musca* photoreceptors reach maximal information rates of ~2510 bits·s<sup>-1</sup> (Fig. 4e), compared to ~850 bits·s<sup>-1</sup> in *Drosophila*<sup>[9]</sup> (Fig. 7f)"
+    - quote:: "peaking at 200 Hz for high-contrast bursts - twice the optimal frequency observed in Drosophila (100 Hz)"
+    - about:: [[photoreceptor response]]
+    - note:: The Drosophila number is from the authors' earlier article (reference 9), not recorded here. A housefly number is not Drosophila's: the housefly photoreceptor is about three times richer in information.
+- Musca R1-R6 photoreceptors integrate voltage signals three to four times faster than those of Drosophila: their reliable bandwidth for the same 20 Hz bursty stimulus was about 308 Hz against about 72 Hz. ^c22
+    - kind:: measurement
+    - where:: Results, "Morphodynamics matching visual lifestyles"
+    - quote:: "*Musca* R1-R6 photoreceptors integrate voltage signals three to four times faster than those in *Drosophila*, as reflected in their effective signalling bandwidths: ~308 Hz versus ~72 Hz for the same 20 Hz bursty stimulus"
+    - about:: [[photoreceptor response]]
+    - note:: Example cells; the Drosophila data are from reference 9.
+- Housefly photoreceptors give a signal-to-noise ratio of about 1000 to 8000 for fast contrast changes in bright daylight; each absorbs about 10^5 to 10^6 photons per second through about 54,000 microvilli. ^c23
+    - kind:: measurement
+    - where:: Discussion
+    - quote:: "signal-to-noise ratios of ~1000–8000 (Fig. 7e) in response to fast saccadic contrast changes under bright daylight conditions"
+    - quote:: "Approximately 54,000 microvilli per cell engage in stochastic sampling, effectively absorbing ~10⁵−10⁶ photons per second."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Musca. The absorbed-photon rate is given as an effect of the light of the recordings, not as a measurement of it.
+- Contrast is defined as the intensity change, taken as the standard deviation of the stimulus, divided by the mean background intensity (Weber's law); the high-contrast bursts had c = 1.29 ± 0.13, the mid-contrast bursts 0.61 ± 0.10 and the low-contrast Gaussian noise 0.33 ± 0.05. ^c24
+    - kind:: definition
+    - where:: Methods, "Visual point-source stimuli"
+    - quote:: "where $\Delta I$ is the intensity change (standard deviation of the stimulus), and $I$ is the mean background intensity"
+    - quote:: "High-contrast “saccadic” bursts: $c(BG0)$ = 1.29 ± 0.13"
+    - quote:: "Low-contrast GWN: $c(BG1)$ = 0.33 ± 0.05"
+    - about:: [[photoreceptor response]]
+    - note:: The contrast was changed by changing the background on a linear scale (0, 0.5 and 1 units) with the same peak-to-peak modulation, so a high-contrast stimulus is one with a dark background. Absolute light intensity is not given in the main text.
+- In 10 housefly LMCs the response peaked 6.5 to 9 ms after light onset (mean 7.6 ± 0.8 ms), and in 20 photoreceptors the voltage peaked 9 to 16 ms after light onset (mean 11.6 ± 1.9 ms), 5 to 9.5 ms later than the LMC. ^c25
+    - kind:: measurement
+    - where:: Discussion
+    - quote:: "*Musca* LMCs generate maximum responses within 6.5–9 ms of light onset (mean: 7.6 ± 0.8 ms, *n* = 10)"
+    - quote:: "at 9–16 ms (mean: 11.6 ± 1.9 ms, *n* = 20, Supplementary Fig. 1a)"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]], [[synaptic delay]]
+    - note:: Musca, 25 °C, the stimulus is the 10 ms flash of Figure 7c. The text gives p = 0.012 for the difference.
+- In both species the photoreceptor and the LMC begin to change at the same time after the stimulus, about 3.5 ms in Musca and about 6.5 ms in Drosophila, so no synaptic delay is seen. ^c26
+    - kind:: observation
+    - where:: Results, "Morphodynamics matching visual lifestyles"; Figure 7c legend
+    - quote:: "photoreceptor and LMC responses begin rising simultaneously (*Musca*~3.5 ms; *Drosophila*~6.5 ms after stimulus onset)"
+    - quote:: "with no detectable synaptic delay"
+    - about:: [[synaptic delay]], [[graded transmission]]
+    - note:: The Drosophila number is from reference 9, with the authors' own Drosophila data shown for comparison. The authors take this as the removal of classical synaptic delay; it is the time resolution of two separate recordings that is meant.
+- The LMC response peaks earlier than the photoreceptor's, by about 4 ms in Musca and about 13 ms in Drosophila. ^c27
+    - kind:: measurement
+    - where:: Results, "Morphodynamics matching visual lifestyles"
+    - quote:: "LMC responses peak significantly earlier than their corresponding photoreceptor inputs - by ~4 ms in *Musca* and ~13 ms in *Drosophila*"
+    - about:: [[graded transmission]], [[synaptic delay]]
+    - note:: Musca and Drosophila; the Drosophila number is from reference 9. A measure of the biphasic shape of the LMC (a fast transient), not of a lead in the signal.
+- In the housefly, high-contrast light drives the photoreceptors over a range wider than the range over which the histaminergic synapse works: their large voltage responses can leave "the operational range of the histaminergic output synapse". ^c28
+    - kind:: interpretation
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "This feedback limits the time that large photoreceptor voltage responses - evoked by high-contrast saccadic bursts - spend outside the operational range of the histaminergic output synapse."
+    - about:: [[graded transmission]]
+    - note:: Musca, from the authors' model and their reading of earlier work; the range is not given in mV in the main text. It is the answer to "the voltage below which release stops, the range over which it grows" only in kind: such a range exists.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- When photoreceptors hyperpolarise below the working range of the synapse, feedback depolarises them phasically; when their voltage rises above it, the feedback is reduced or switched off. ^c29
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "When photoreceptors transiently hyperpolarise below this range, feedback phasically depolarises them; when voltages rise above it, the feedback is reduced or switched off"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Musca model; the references are to earlier work on the lamina's feedback to photoreceptors. No value for the feedback's size or for its reversal potential is given in the main text.
+- The feedback from the lamina to the photoreceptor is excitatory (depolarising) and, in the model, keeps the photoreceptors in a state of tonic readiness and balances the synaptic load. ^c30
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "LMC signals provide excitatory feedback to photoreceptors, maintaining their tonic readiness."
+    - quote:: "By continuously balancing excitatory and inhibitory loads"
+    - about:: [[graded transmission]], [[sign of transmission]]
+    - note:: Musca. The feedback is also said to come from amacrine cells in the list of noise sources ([[Mansour 2026#^c36]]).
+- In the model, removing the excitatory feedback from lamina interneurons to the photoreceptor terminals degrades the fidelity of both photoreceptor and LMC signals, but the jump to high frequency persists with altered adaptive properties. ^c31
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "removing excitatory feedback from lamina interneurons to photoreceptor terminals degrades both photoreceptor and LMC signal fidelity"
+    - quote:: "However, synaptic high-frequency jumping still persists, albeit with altered adaptive properties"
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Musca model; "consistent with experimental findings" the authors say, citing earlier work, not new recordings.
+- Under daylight the feedback acts as an additional high-pass mechanism, widening the synapse's bandwidth. ^c32
+    - kind:: interpretation
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "Under daylight conditions, this feedback therefore acts as an additional high-pass mechanism, broadening synaptic bandwidth and improving both photoreceptor and LMC signal fidelity."
+    - about:: [[graded transmission]], [[sensory adaptation]]
+    - note:: Musca. A result of the authors' model, with the dependence on the light level (daylight) stated but not measured here.
+- The photoreceptors release histamine in the model with a probability that follows their voltage and is tonic, that is, present all the time; the histamine opens chloride channels of the LMC and so hyperpolarises it. ^c33
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "differences in R1-R6 voltages modulate their tonic histamine release probabilities"
+    - quote:: "Histamine binding to LMC receptors triggers Cl- influx (left) and produces hyperpolarising postsynaptic responses"
+    - about:: [[graded transmission]], [[histamine]], [[sign of transmission]]
+    - note:: Musca model, with reference to earlier work on the chloride channel. The size of the release at rest and the reversal potential of the chloride response are not given in the main text. "Tonic" is the word the authors use for release that continues at rest.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- The LMC's transients arise from the parallel, tonic, quantal release of histamine from six photoreceptors into one LMC. ^c34
+    - kind:: interpretation
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "quantal histamine release from six photoreceptors (R1-R6) into a shared LMC"
+    - about:: [[graded transmission]], [[histamine]]
+    - note:: Musca, from the model's simulations; not measured as release.
+- Photoreceptor-LMC synapses operate tonically, that is, they are continuously active, in the authors' reading. ^c35
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "Photoreceptor-LMC synapses operate tonically, maintaining continuous interactions between bottom-up sensory input and top-down modulation to support attentional readiness"
+    - about:: [[graded transmission]]
+    - note:: Musca and the general claim of the authors, with references to earlier work; the main text gives no measurement of release in the dark.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- Four sources of noise in the photoreceptor recordings are named: quantum bump noise, microsaccade noise, noise from the synaptic feedback from LMCs and amacrine cells, and instrumental noise. ^c36
+    - kind:: interpretation
+    - where:: Methods, "Ruling out efference copy interference in intracellular recordings"
+    - quote:: "Synaptic feedback noise<sup>[18]</sup> from LMCs and amacrine cells, adding high-frequency Poisson-like variability shaped by the LMC waveform"
+    - about:: [[graded transmission]], [[photoreceptor response]]
+    - note:: Musca. That amacrine cells as well as LMCs feed back on the photoreceptor is stated with a reference to earlier work.
+- The information rates are Shannon estimates from the signal-to-noise ratio; they may be about 12% too high where the voltage is not Gaussian, and they were too low by 5 to 23% for LMCs at 1 kHz sampling, which were corrected. ^c37
+    - kind:: observation
+    - where:: Methods, "Data analysis"
+    - quote:: "Applying Shannon’s method to non-Gaussian responses, which violates its assumptions, may inflate estimates by ~12%"
+    - quote:: "For LMCs (*n* = 2), the loss ranged from 5–23%"
+    - about:: [[graded transmission]]
+    - note:: Not about the fly: about how far the information numbers can be trusted. It changes how [[Mansour 2026#^c19]] and [[Mansour 2026#^c20]] are read.
+- The responses cannot be measured in a true steady state, because they continually reflect ongoing adaptation and network dynamics. ^c38
+    - kind:: interpretation
+    - where:: Methods, "Data analysis"
+    - quote:: "responses cannot be measured in a true steady state, as they continually reflect ongoing adaptation, network dynamics"
+    - about:: [[sensory adaptation]]
+    - note:: Musca. The first five responses of each series were left out (10 s) to bring the cells to a like adaptation state.
+- Prolonged exposure to bright backgrounds with Gaussian-noise stimulation raises the refractoriness of the photoreceptor's microvilli, reduces the efficiency with which it counts photons and suppresses the neural responses. ^c39
+    - kind:: interpretation
+    - where:: Results, "Saccadic bursts amplify neural signalling"
+    - quote:: "prolonged exposure to bright backgrounds with GWN stimulation), which artificially elevate refractoriness, reduce quantal integration efficiency, and suppress neural responses"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Musca. The authors' reading, with reference to earlier work on Drosophila photoreceptors.
+- In bright light (above 10^7 photons per second) the refractoriness of the microvilli stops most absorbed photons from giving a quantal response, and the photoreceptor thus does not saturate. ^c40
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "In bright illumination (&gt;10<sup>7</sup> photons/s), microvillar refractoriness prevents most absorbed photons from eliciting a quantal response"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Musca; the mechanism of the photoreceptor's gain control, attributed to refractory quantal sampling, from earlier work on Drosophila.
+- A microvillus makes a quantum bump only after it has fully recovered from its previous phototransduction event. ^c41
+    - kind:: interpretation
+    - where:: Results, "Saccadic bursts amplify neural signalling"
+    - quote:: "generates a quantum bump only after fully recovering from its previous phototransduction event"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Stated with references to earlier work (Drosophila and other flies).
+- The model's six photoreceptors drive the LMC through a synapse whose output is limited; pooling six photoreceptors makes the synapse clip the extremes of the near-noise-free bursts, and the clipping adds components above 500 Hz and extends the LMC bandwidth to nearly 1000 Hz. ^c42
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "driving the synapse to progressively “clip” the extremes of these near"
+    - quote:: "(&gt;500 Hz) components that extend the LMC response bandwidth to nearly 1000 Hz"
+    - about:: [[graded transmission]]
+    - note:: Musca model. This clipping is the saturation of the synapse's transfer at both ends: a nonlinear, sigmoid-like transfer. The text does not give its threshold or gain.
+    - bears-on:: [[Q032 where a graded cell rests|Q032]]
+- In the model a single photoreceptor driving an LMC cannot transmit more information than the photoreceptor itself, and with tonic quantal release alone in one connection the background noise lowers the LMC's signal-to-noise ratio and prevents the jump to high frequency. ^c43
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "A single photoreceptor-LMC synapse, even under ideal noise-free conditions, transmits no more information than the photoreceptor itself."
+    - quote:: "introduces background noise, reducing the LMC’s signal-to-noise ratio"
+    - about:: [[graded transmission]], [[synapse count]]
+    - note:: Musca model.
+- In the model, slower quantal release from the photoreceptors makes the LMC response more low-pass and photoreceptor-like. ^c44
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "Slower release weakens modulation of histamine release probability, rendering LMC responses more low-pass and photoreceptor-like"
+    - about:: [[graded transmission]], [[synaptic time constant]]
+    - note:: Musca model. The release rate used is in the supplementary notes, not given.
+- A model with static (non-moving) photoreceptors still shows the jump to high frequency if the synaptic feedback is kept; in it the LMC transmits on average 3481 bits per second, against 3142 with microsaccadic sampling, for 100 Hz high-contrast bursts. ^c45
+    - kind:: model
+    - where:: Results, "Multiscale Interactions Induce High-Frequency Jumping"
+    - quote:: "simulated LMCs transmit an average of 3481 bits·s<sup>-1</sup> with static photoreceptors, compared to 3142 bits·s<sup>-1</sup> with microsaccadic sampling"
+    - about:: [[graded transmission]], [[visual system model]]
+    - note:: Musca model.
+- The model is built from the experimental findings, generates the photoreceptor responses from quantal photon absorptions, joins them through feedforward and feedback synapses, and is said to replicate the recordings without adjustable parameters. ^c46
+    - kind:: model
+    - where:: Results, "Biophysical model of morphodynamic encoding"
+    - quote:: "The model generated macroscopic R1-R6 photoreceptor responses from quantal photon absorptions and integrated these dynamic inputs through feedforward and feedback synapses"
+    - quote:: "without requiring adjustable parameters"
+    - about:: [[visual system model]]
+    - note:: Musca. The model's values (time constants, resting levels, release functions) are in Supplementary Note IV and Tables 13-16, not given. Its code is said to be at the JuusolaLab repository; not read.
+- In the model, the L1 and L2 subtypes of LMC receive the same histaminergic input from R1-R6 and their ON and OFF polarities arise downstream in the medulla. ^c47
+    - kind:: model
+    - where:: Figure 5c legend
+    - quote:: "L1/L2 LMC subtypes receive identical histaminergic input from R1-R6"
+    - quote:: "their On/Off polarities emerge downstream in the medulla"
+    - about:: [[visual interneuron responses]], [[photoreceptor types]], [[visual system model]]
+    - note:: Musca; the legend cites earlier work for both statements. So L1 and L2 as recorded here both hyperpolarise to light increments.
+- In the model, the photoreceptors' responses are larger and faster, with stronger off-responses, in the anteriofrontal eye region, where the retina is thicker and the microvilli more numerous. ^c48
+    - kind:: model
+    - where:: Figure 2c legend
+    - quote:: "Responses are larger and faster, with stronger off-responses, in the anteriofrontal eye region"
+    - about:: [[photoreceptor response]], [[visual system model]]
+    - note:: Musca model prediction; the number of microvilli is the cause the legend gives.
+
+## Leads
+
+- Juusola M, Uusitalo RO, Weckstrom M (1995) Transfer of graded potentials at the photoreceptor interneuron synapse. J Gen Physiol 105:117-148: the transfer between photoreceptor and LMC (reference 16 of this article).
+- Uusitalo RO, Juusola M, Kouvalainen E, Weckstrom M (1995) Tonic transmitter release in a graded potential synapse. J Neurophysiol 74:470-473: release in the dark (reference 53).
+- Uusitalo RO, Juusola M, Weckstrom M (1995) Graded responses and spiking properties of identified first-order visual interneurons of the fly compound eye. J Neurophysiol 73:1782-1792 (reference 74).
+- Laughlin SB, Howard J, Blakeslee B (1987) Synaptic limitations to contrast coding in the retina of the blowfly Calliphora. Proc R Soc Lond B 231:437-467 (reference 52): the synapse's contrast gain.
+- Zheng L et al. (2006) Feedback network controls photoreceptor output at the layer of first visual synapses in Drosophila. J Gen Physiol 127:495-510 (reference 18); Zheng L et al. (2009) Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: I dynamics. PLoS One 4:e4307 (reference 17); Nikolaev A et al. (2009) the same, II mechanisms. PLoS One 4:e4306 (reference 63): the feedback and its adaptation, in Drosophila.
+- Dau A et al. (2016) Evidence for dynamic network regulation of Drosophila photoreceptor function from mutants lacking the neurotransmitter histamine. Front Neural Circuits 10:19 (reference 19); Li XF et al. (2019) Ca2+-activated K+ channels reduce network excitability. J Neurosci 39:7132-7154 (reference 20).
+- Hardie RC (1989) A histamine-activated chloride channel involved in neurotransmission at a photoreceptor synapse. Nature 339:704-706 (reference 56); Skingsley DR, Laughlin SB, Hardie RC (1995) Properties of histamine-activated chloride channels in the large monopolar cells of the dipteran compound eye. J Comp Physiol A 176:611-623 (reference 58): the chloride channel and its reversal potential.
+- Stuart AE, Borycz J, Meinertzhagen IA (2007) The dynamics of signaling at the histaminergic photoreceptor synapse of arthropods. Prog Neurobiol 82:202-227 (reference 59).
+- Juusola M, Hardie RC (2001) Light adaptation in Drosophila photoreceptors I and II. J Gen Physiol 117:3-25 and 27-41 (references 40, 41): the photoreceptor's adaptation, in Drosophila.
+- Juusola M et al. (2017) Microsaccadic sampling of moving image information provides Drosophila hyperacute vision. eLife 6:e26117 (reference 9): the Drosophila numbers of Figure 7.
+- Song Z, Juusola M (2014) Refractory sampling links efficiency and costs of sensory encoding to stimulus statistics. J Neurosci 34:7216-7237 (reference 48); Song Z et al. (2012) Stochastic, adaptive sampling of information by microvilli in fly photoreceptors. Curr Biol 22:1371-1380 (reference 49).
+- Joesch M et al. (2010) ON and OFF pathways in motion vision. Nature 468:300-304 (reference 60): where the ON and OFF polarity arises.
+- Supplementary Notes I to IV of this article (Supplementary Figs. 1-13 on the cells' responses over a million-fold range of light, 27-38 on the model; Tables 1-9, 13-16): the intensity dependence, the model's parameters. Files are in `data/pmc/` (`41467_2026_72509_MOESM1_ESM.pdf` and others); not given to the reader of this note.
+
+## Unattended fetch
+
+Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+
+### Paper
+
+- Link: https://doi.org/10.1038/s41467-026-72509-2
+- By Europe PMC's record: Synaptic high-frequency jumping synchronises vision to high-speed behaviour. *Nature communications*, 2026. Open access: yes, licence cc by.
+- Directory: paper/
+    - `PMC13144400.xml`: the full text as JATS XML, from Europe PMC.
+    - `PMC13144400.md`: **the transcription to read**, made from that XML with `uv run transcribe jats`. What the tool reported:
+        - formulas: 19, of which displayed: 3
+        - formulas lost in the conversion: 0
+        - figures and tables whose caption is not in the Markdown: 0
+        - MathML with no LaTeX: 0
+        - maths that does not parse as LaTeX: 0
+    - `PMC13144400.pdf`: PubMed Central's PDF of the article, from its public data set.
+    - `s41467-026-72509-2.pdf`: the journal's PDF, from https://www.nature.com/articles/s41467-026-72509-2.pdf
+
+### Figures and supplementary files
+
+- Directory: data/pmc/, from PubMed Central's public data set (the pmc-oa-opendata bucket): 18 files, 96.7 MB: `41467_2026_72509_Fig10_HTML.jpg`, `41467_2026_72509_Fig1_HTML.jpg`, `41467_2026_72509_Fig2_HTML.jpg`, `41467_2026_72509_Fig3_HTML.jpg`, `41467_2026_72509_Fig4_HTML.jpg`, `41467_2026_72509_Fig5_HTML.jpg`, `41467_2026_72509_Fig6_HTML.jpg`, `41467_2026_72509_Fig7_HTML.jpg`, `41467_2026_72509_Fig8_HTML.jpg`, `41467_2026_72509_Fig9_HTML.jpg`, `41467_2026_72509_MOESM1_ESM.pdf`, `41467_2026_72509_MOESM2_ESM.pdf`, `41467_2026_72509_MOESM3_ESM.mp4`, `41467_2026_72509_MOESM4_ESM.mp4`, `41467_2026_72509_MOESM5_ESM.mp4`, `41467_2026_72509_MOESM6_ESM.mp4`, `41467_2026_72509_MOESM7_ESM.pdf`, `41467_2026_72509_MOESM8_ESM.pdf`.
+
+### Data and code
+
+- The article's own statement, as the file has it: "Data availabilityThe data supporting the findings of this study are available from the corresponding authors upon request. Code availabilityAll the software code, including the complete Musca morphodynamic neural superposition model, can be downloaded from: https://github.com/JuusolaLab/High-frequency-jumping and https://github.com/JuusolaLab. Data Availability StatementThe data supporting the findings of this study are available from the corresponding authors upon request.All the software code, including the complete Musca morphodynamic neural superposition model, can be downloaded from: https://github.com/JuusolaLab/High-frequency-jumping and https://github.com/JuusolaLab."
+- https://github.com/JuusolaLab/High-frequency-jumping: cloned into `repo/High-frequency-jumping/` at 2699a82138d43d626e20b4e5330e865f2f3366f6 (2026-04-23), 184 MB, licence file `LICENSE`. Not run.
+- https://github.com/JuusolaLab: named in the statement; not fetched.

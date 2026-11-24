@@ -306,6 +306,13 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c68|c68]] *model*. In the model the T5 response to its preferred direction is driven by excitation from Tm1 and Tm9; Tm1 contributes from a centred two-column radius and Tm9 from cells one column towards the leading side.
 - [[Lappalainen 2024#^c77|c77]] *model*. In the model, the offset of excitatory or inhibitory inputs in space does not by itself predict which cell types are direction selective: 19 cell types have asymmetric multicolumnar inputs and 12 are predicted to be motion selective.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c05|c05]] *anatomy*. In the housefly, a lamina monopolar cell combines inputs from six photoreceptors, or seven in the male's frontal-dorsal "love spot" region.
+- [[Mansour 2026#^c06|c06]] *anatomy*. Six photoreceptors from neighbouring ommatidia, each looking at nearly the same place, converge on shared downstream neurons (LMCs and an amacrine cell); their receptive fields overlap but do not coincide.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

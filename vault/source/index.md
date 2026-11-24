@@ -19,7 +19,7 @@ Made on 2026-11-16. This is the list of what to fetch: articles, preprints, data
 
 **More detail.** The full notes of each search (the complete author lists, what each abstract said, what was looked for and not found, and what the searches suggest about the open questions) are in `vault/report/literature-sources/`, and for section 2 in `whole-brain.md`.
 
-**Added 2026-11-24:** thirteen sources on the fly's first visual synapse and the lamina's wiring, for [[Q032 where a graded cell rests|Q032]] and [[Q023 photoreceptor columns|Q023]] (Laughlin 1987, Uusitalo 1995a and 1995b, Juusola 1995a, 1995b and 1996, Stuart 2007, Hardie 1989, Zheng 2009, Nikolaev 2009, van Hateren 1990, Freifeld 2013, Rivera-Alba 2011). They are not in the counts that follow.
+**Added 2026-11-24:** nineteen sources on the fly's first visual synapse and the lamina's wiring, for [[Q032 where a graded cell rests|Q032]] and [[Q023 photoreceptor columns|Q023]] (Laughlin 1987, Uusitalo 1995a and 1995b, Juusola 1995a, 1995b and 1996, Stuart 2007, Hardie 1989, Zheng 2009, Nikolaev 2009, van Hateren 1990, Freifeld 2013, Rivera-Alba 2011; and, when the user found Laughlin 1987 and Uusitalo 1995a paywalled, six open ones in their place: Weckström 2010, Uusitalo 2000, Rusanen 2016, Mansour 2026, Kashef 2026a and 2026b). They are not in the counts that follow.
 
 **600 sources under 590 headings** (ten datasets and repositories are inside the article they belong to): 254 marked A, 318 B, 28 C. 508 articles, 39 preprints, 26 reviews, 16 datasets, 6 code, 3 databases, 1 page, 1 book. 434 are marked open access.
 
@@ -734,8 +734,8 @@ Liu WW, Wilson RI. [[glutamate|Glutamate]] is an inhibitory neurotransmitter in 
 
 Pantazis A et al. Distinct roles for two [[histamine]] receptors (hclA and hclB) at the Drosophila photoreceptor synapse. *Journal of Neuroscience* 28(29):7250-7259, 2008.
 
-- **Link:** [doi:10.1523/jneurosci.1654-08.2008](https://doi.org/10.1523/JNEUROSCI.1654-08.2008) · open (PMC6670387)
-- **Still wanted (2026-11-18, after an unattended fetch):** the article itself (https://doi.org/10.1523/JNEUROSCI.1654-08.2008): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Link:** [doi:10.1523/jneurosci.1654-08.2008](https://doi.org/10.1523/JNEUROSCI.1654-08.2008) · free to read in a browser at PubMed Central (PMC6670387); the library's own interface says the publisher does not allow the full text to be downloaded by a program (2026-11-24), so it is for the user to save
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1523/JNEUROSCI.1654-08.2008): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
 - **Folder:** `pantazis-2008` · [[Pantazis 2008]]
 - A · article
 - For: [[limitations#^A3|A3]], [[limitations#^B5|B5]], [[Q023 photoreceptor columns|Q023]], [[limitations#^A8|A8]], [[limitations#^E1|E1]] to [[limitations#^E4|E4]]
@@ -1789,22 +1789,24 @@ Vieira RM et al. Distribution and voltage dependence of ion channels shape singl
 - B · article
 - For: [[limitations#^B1|B1]], [[limitations#^B2|B2]], [[limitations#^B3|B3]], model
 
-#### [ ] Laughlin 1987
+#### [-] Laughlin 1987
 
 Laughlin SB, Howard J, Blakeslee B. Synaptic limitations to contrast coding in the retina of the blowfly Calliphora. *Proceedings of the Royal Society of London. Series B, Biological sciences* 231(1265):437-67, 1987.
 
 - **Why:** The relation between a photoreceptor's voltage and the lamina cell's response at the first synapse, in the blowfly: by its abstract, the shape of that curve, its gain, and that the curve is kept centred on the mean response to the background. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
 - **Link:** [doi:10.1098/rspb.1987.0054](https://doi.org/10.1098/rspb.1987.0054) · unknown (no PMC id in PubMed)
+- **Not obtainable** (the user, 2026-11-24): behind the publisher's paywall; a public index of works (OpenAlex) lists no open copy. Only its abstract was read ([[references]]). [[Juusola 1995a]] was read and Weckström 2010 (below) listed in its place for the same synapse.
 - **Folder:** `laughlin-1987`
 - A · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model
 
-#### [ ] Uusitalo 1995a
+#### [-] Uusitalo 1995a
 
 Uusitalo RO, Juusola M, Kouvalainen E, Weckström M. Tonic transmitter release in a graded potential synapse. *Journal of Neurophysiology* 74(1):470-3, 1995.
 
 - **Why:** Whether a fly's photoreceptor releases in the dark, and how far below its resting potential release stops: by its abstract, both are measured. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
 - **Link:** [doi:10.1152/jn.1995.74.1.470](https://doi.org/10.1152/jn.1995.74.1.470) · unknown (no PMC id in PubMed)
+- **Not obtainable** (the user, 2026-11-24): behind the publisher's paywall; a public index of works (OpenAlex) lists no open copy. Only its abstract was read ([[references]]). Uusitalo 2000 (below), by the same authors on the same synapse, is listed in its place.
 - **Folder:** `uusitalo-1995a`
 - A · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], model
@@ -1858,6 +1860,81 @@ Hardie RC. A histamine-activated chloride channel involved in neurotransmission 
 - **Folder:** `hardie-1989`
 - B · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B5|B5]]
+
+#### [ ] Weckström 2010
+
+Weckström M, Laughlin S. Extracellular potentials modify the transfer of information at photoreceptor output synapses in the blowfly compound eye. *The Journal of Neuroscience* 30(28):9557-66, 2010.
+
+- **Why:** Stands in for Laughlin 1987, which is behind a paywall, and is by one of its authors: by its abstract, the first synapse's high gain, what keeps release going in the dark (the space outside the terminals sits 30 mV below the retina), and how the potential of that space re-sets the synapse's working range as the light changes. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1523/JNEUROSCI.6122-09.2010](https://doi.org/10.1523/JNEUROSCI.6122-09.2010) · free to read in a browser at PubMed Central (PMC6632427); the library's own interface says the publisher does not allow the full text to be downloaded by a program (2026-11-24), so it is for the user to save
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1523/JNEUROSCI.6122-09.2010): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `weckstrom-2010` · [[Weckstrom 2010]]
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B10|B10]], model
+
+#### [ ] Uusitalo 2000
+
+Uusitalo RO, Weckström M. Potentiation in the first visual synapse of the fly compound eye. *Journal of Neurophysiology* 83(4):2103-12, 2000.
+
+- **Why:** Stands in for Uusitalo 1995a, by the same authors on the same synapse of the blowfly: by its abstract, release in the dark, adaptation to long backgrounds, and a shift of the chloride equilibrium potential of the lamina cell after bright light. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1152/jn.2000.83.4.2103](https://doi.org/10.1152/jn.2000.83.4.2103) · unknown (no PMC id in PubMed; a public index of works lists a free copy at the publisher)
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1152/jn.2000.83.4.2103): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `uusitalo-2000` · [[Uusitalo 2000]]
+- A · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]], [[limitations#^B12|B12]]
+
+#### [ ] Rusanen 2016
+
+Rusanen J, Weckström M. Frequency-selective transmission of graded signals in large monopolar neurons of blowfly Calliphora vicina compound eye. *Journal of Neurophysiology* 115(4):2052-64, 2016.
+
+- **Why:** The lamina cells' own membrane in the blowfly, recorded in the dark at the synaptic zone and in the axon: potassium conductances by cell type (L1/2 against L3) and what they do to a graded signal on its way to the medulla. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
+- **Link:** [doi:10.1152/jn.00747.2015](https://doi.org/10.1152/jn.00747.2015) · free to read in a browser at PubMed Central (PMC4869513); the library's own interface says the publisher does not allow the full text to be downloaded by a program (2026-11-24), so it is for the user to save
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.1152/jn.00747.2015): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `rusanen-2016` · [[Rusanen 2016]]
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B1|B1]], [[limitations#^B2|B2]]
+
+#### [x] Mansour 2026
+
+Mansour N, Takalo J, Kemppainen J, et al., Juusola M. Synaptic high-frequency jumping synchronises vision to high-speed behaviour. *Nature Communications* 17(1):3863, 2026.
+
+- **Why:** Recordings from photoreceptors and lamina cells of the housefly with a model of the synapse between them: by its abstract, how the transfer shifts to higher frequencies during fast motion. Title, authors and journal as a public index of works (OpenAlex) gives them for the DOI (2026-11-24); the author list there has 22 names.
+- **Link:** [doi:10.1038/s41467-026-72509-2](https://doi.org/10.1038/s41467-026-72509-2) · open (the journal)
+- **Folder:** `mansour-2026` · [[Mansour 2026]]
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], model
+
+#### [ ] Kashef 2026a
+
+Kashef GM, de Ruyter van Steveninck RR. Efficient transmission in the blowfly early visual synapses through the regularization of vesicle release. *bioRxiv*, 2026.
+
+- **Why:** How many vesicles the first synapse of the blowfly would have to release to carry the signal the lamina cell shows, and what that says about release in a tonic synapse. Title and authors as a public index of works (OpenAlex) gives them for the DOI (2026-11-24). Not peer reviewed.
+- **Link:** [doi:10.64898/2026.06.11.731739](https://doi.org/10.64898/2026.06.11.731739) · open (bioRxiv)
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.64898/2026.06.11.731739): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `kashef-2026a` · [[Kashef 2026a]]
+- B · preprint
+- For: [[Q032 where a graded cell rests|Q032]], model
+
+#### [ ] Kashef 2026b
+
+Kashef GM, de Ruyter van Steveninck RR. A phenomenological model of synaptic activity in the blowfly lamina. *bioRxiv*, 2026.
+
+- **Why:** A model of release at the first synapse of the blowfly and of the potential outside the terminals, from the same authors. Title and authors as a public index of works (OpenAlex) gives them for the DOI (2026-11-24). Not peer reviewed.
+- **Link:** [doi:10.64898/2026.11.01.763551](https://doi.org/10.64898/2026.11.01.763551) · open (bioRxiv)
+- **Still wanted (2026-11-24, after an unattended fetch):** the article itself (https://doi.org/10.64898/2026.11.01.763551): it is not in Europe PMC's open set and its publisher does not serve a plain fetch.
+- **Folder:** `kashef-2026b` · [[Kashef 2026b]]
+- B · preprint
+- For: [[Q032 where a graded cell rests|Q032]], model
+
+#### [ ] Laughlin 1989
+
+Laughlin SB, Osorio D. Mechanisms for neural signal enhancement in the blowfly compound eye. *Journal of Experimental Biology* 144(1):113-146, 1989.
+
+- **Why:** Named by [[Juusola 1995a]] as the source for what light increments and decrements do to release from the photoreceptor terminals, and for whether the total released changes with light adaptation. Title, authors and journal as a public index of works (OpenAlex) gives them for the DOI (2026-11-24); not read.
+- **Link:** [doi:10.1242/jeb.144.1.113](https://doi.org/10.1242/jeb.144.1.113) · unknown: that index lists no open copy; from memory the journal lets its older volumes be read freely, which was not checked
+- **Folder:** `laughlin-1989`
+- B · article
+- For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B2|B2]]
 
 ### Synaptic physiology, electrical synapses, and delays
 
@@ -2684,7 +2761,7 @@ Uusitalo RO, Juusola M, Weckström M. Graded responses and spiking properties of
 van Hateren JH, Laughlin SB. Membrane parameters, signal transmission, and the design of a graded potential neuron. *Journal of Comparative Physiology A* 166(4):437-48, 1990.
 
 - **Why:** The membrane of a lamina cell of the blowfly as a cable, fitted to recordings: its resistances and how a graded signal travels along it. Citation and DOI as PubMed gives them (2026-11-24); not looked up at Crossref.
-- **Link:** [doi:10.1007/BF00192015](https://doi.org/10.1007/BF00192015) · unknown (no PMC id in PubMed)
+- **Link:** [doi:10.1007/BF00192015](https://doi.org/10.1007/BF00192015) · open: a public index of works (OpenAlex) lists a copy in the University of Groningen's research database, https://research.rug.nl/en/publications/435ec320-ed16-4cab-bf63-a8be99f2e633 (2026-11-24; not opened)
 - **Folder:** `van-hateren-1990`
 - B · article
 - For: [[Q032 where a graded cell rests|Q032]], [[limitations#^B1|B1]], [[limitations#^B3|B3]]

@@ -242,6 +242,20 @@ Adult Drosophila melanogaster, wild type (Canton-S and Berlin, red-eyed) and the
 - [[Juusola 2017#^c22|c22]] *measurement*. A bright flash shifts a photoreceptor's receptive field by 0.5 to 4.0°, away from pointing at the light; the first movement is the largest and about 30% contraction remains after 10 s of 1 s flashes.
 - [[Juusola 2017#^c28|c28]] *measurement*. Moderately light-adapted wild-type R1-R6 had a mean acceptance angle of 7.70 ± 0.52° (SEM, 6 cells), 18.44 ± 3.5% narrower than the same cells dark-adapted.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c16|c16]] *observation*. The extension of the LMC's bandwidth depended on the light's intensity, contrast and cut-off frequency; it was largest, about 920 to 1000 Hz, for 50 to 200 Hz high-contrast bursts at daylight intensities.
+- [[Mansour 2026#^c23|c23]] *measurement*. Housefly photoreceptors give a signal-to-noise ratio of about 1000 to 8000 for fast contrast changes in bright daylight; each absorbs about 10^5 to 10^6 photons per second through about 54,000 microvilli.
+- [[Mansour 2026#^c29|c29]] *model*. When photoreceptors hyperpolarise below the working range of the synapse, feedback depolarises them phasically; when their voltage rises above it, the feedback is reduced or switched off.
+- [[Mansour 2026#^c31|c31]] *model*. In the model, removing the excitatory feedback from lamina interneurons to the photoreceptor terminals degrades the fidelity of both photoreceptor and LMC signals, but the jump to high frequency persists with altered adaptive properties.
+- [[Mansour 2026#^c32|c32]] *interpretation*. Under daylight the feedback acts as an additional high-pass mechanism, widening the synapse's bandwidth.
+- [[Mansour 2026#^c38|c38]] *interpretation*. The responses cannot be measured in a true steady state, because they continually reflect ongoing adaptation and network dynamics.
+- [[Mansour 2026#^c39|c39]] *interpretation*. Prolonged exposure to bright backgrounds with Gaussian-noise stimulation raises the refractoriness of the photoreceptor's microvilli, reduces the efficiency with which it counts photons and suppresses the neural responses.
+- [[Mansour 2026#^c40|c40]] *interpretation*. In bright light (above 10^7 photons per second) the refractoriness of the microvilli stops most absorbed photons from giving a quantal response, and the photoreceptor thus does not saturate.
+- [[Mansour 2026#^c41|c41]] *interpretation*. A microvillus makes a quantum bump only after it has fully recovered from its previous phototransduction event.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

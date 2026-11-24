@@ -443,6 +443,12 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 - [[Liu 2022#^c45|c45]] *observation*. PN to Kenyon cell uEPSPs, from published recordings, were highly consistent with the PN-LHN relation between synapse density and amplitude, though modestly lower than predicted.
 - [[Liu 2022#^c46|c46]] *interpretation*. The relationship between synapse density and uEPSP amplitude is broadly similar across cell classes (PN-LHN, ORN-PN, PN-KC), but short-term plasticity matters to it.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c43|c43]] *model*. In the model a single photoreceptor driving an LMC cannot transmit more information than the photoreceptor itself, and with tonic quantal release alone in one connection the background noise lowers the LMC's signal-to-noise ratio and prevents the jump to high frequency.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

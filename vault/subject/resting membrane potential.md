@@ -276,6 +276,13 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 - [[Liu 2022#^c20|c20]] *model*. The synaptic reversal potential of the PN to LHN synapse is estimated to be about 45 mV above rest, so the uEPSPs (0.4 to 6.6 mV) are small beside the driving force.
 - [[Liu 2022#^c30|c30]] *model*. The model's resting membrane potential is set to −55 mV.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c01|c01]] *measurement*. In the dark the resting potential of the R1-R6 photoreceptors of the housefly was more negative than −60 mV in the recordings that were kept, and their response to a 100 ms saturating light pulse was at least 45 mV.
+- [[Mansour 2026#^c02|c02]] *measurement*. In the dark the resting potential of the lamina monopolar cells L1 to L3 of the housefly was more negative than −30 mV in the recordings that were kept, and their largest response was at least 20 mV.
+
 ### [[McCarthy 2011]]
 
 Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.

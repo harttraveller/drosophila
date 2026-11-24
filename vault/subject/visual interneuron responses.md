@@ -551,6 +551,20 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c73|c73]] *model*. In the model the T5c response to an OFF impulse is the inverse of the T4c response to an ON impulse, resembling its space-time receptive field.
 - [[Lappalainen 2024#^c75|c75]] *model*. Direction selectivity in the two tuned clusters of the model goes with opposite preferred contrasts of Mi4 and Mi9, which give T4 its flanking inhibition; the right T4 direction goes with the right contrasts of Mi4 and Mi9.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c02|c02]] *measurement*. In the dark the resting potential of the lamina monopolar cells L1 to L3 of the housefly was more negative than −30 mV in the recordings that were kept, and their largest response was at least 20 mV.
+- [[Mansour 2026#^c03|c03]] *observation*. The LMCs recorded had similar response properties, including dark resting potential, hyperpolarisation to light increments and response amplitudes, and were pooled.
+- [[Mansour 2026#^c04|c04]] *anatomy*. The LMCs were not stained, so which of L1, L2 or L3 each was could not be confirmed; most were thought to be L1 or L2 because of their larger size.
+- [[Mansour 2026#^c10|c10]] *observation*. Photoreceptor and LMC responses were nearly noise-free and followed repeated bursts of contrast.
+- [[Mansour 2026#^c12|c12]] *observation*. To the same light the LMC gives sharp, ultrafast transients aligned to the rising and falling phases of the photoreceptor voltage, a string of biphasic events, inverted in sign with respect to the photoreceptor.
+- [[Mansour 2026#^c18|c18]] *observation*. The photoreceptors and LMCs gave their strongest responses to high-contrast bursts; responses to low-contrast Gaussian white noise were significantly smaller and fell further as the noise bandwidth rose, and the 500 Hz noise was particularly ineffective.
+- [[Mansour 2026#^c20|c20]] *measurement*. The LMC's information rate was 2 to 3 times the photoreceptor's, about 2500 to 4100 bits per second.
+- [[Mansour 2026#^c25|c25]] *measurement*. In 10 housefly LMCs the response peaked 6.5 to 9 ms after light onset (mean 7.6 ± 0.8 ms), and in 20 photoreceptors the voltage peaked 9 to 16 ms after light onset (mean 11.6 ± 1.9 ms), 5 to 9.5 ms later than the LMC.
+- [[Mansour 2026#^c47|c47]] *model*. In the model, the L1 and L2 subtypes of LMC receive the same histaminergic input from R1-R6 and their ON and OFF polarities arise downstream in the medulla.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

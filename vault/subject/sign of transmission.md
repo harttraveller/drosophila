@@ -537,6 +537,14 @@ Behaviour of adult female Canton-S and DGRP flies, 2 to 5 days old, starved 4 to
 
 - [[Maesani 2015#^c17|c17]] *model*. The bias of each neuron was allowed to range from -10 to 10, and each connection weight from -20 to 20.
 
+### [[Mansour 2026]]
+
+Housefly (Musca domestica, not Drosophila), female, adult, age not stated; in vivo, head-fixed, sharp-electrode intracellular recording from R1-R6 photoreceptors and from L1-L3 lamina monopolar cells (mostly L1 or L2, not stained), at 25 ± 1 °C, with a 3° point light source on the cell's receptive field; a few comparison numbers for Drosophila Canton-S are from the authors' earlier work. A model of the photoreceptor to LMC circuit, with no free parameters, is checked against the recordings.
+
+- [[Mansour 2026#^c03|c03]] *observation*. The LMCs recorded had similar response properties, including dark resting potential, hyperpolarisation to light increments and response amplitudes, and were pooled.
+- [[Mansour 2026#^c30|c30]] *model*. The feedback from the lamina to the photoreceptor is excitatory (depolarising) and, in the model, keeps the photoreceptors in a state of tonic readiness and balances the synaptic load.
+- [[Mansour 2026#^c33|c33]] *model*. The photoreceptors release histamine in the model with a probability that follows their voltage and is tonic, that is, present all the time; the histamine opens chloride channels of the LMC and so hyperpolarises it.
+
 ### [[Matsliah 2024]]
 
 One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.

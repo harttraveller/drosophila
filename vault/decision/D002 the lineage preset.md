@@ -64,7 +64,7 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 - **Rule 5, against:** in the optic lobe too the predictions of the monoamines are the less reliable ones ([[Nern 2025#^c46]]).
 - **Rule 6, against:** the outputs of the photoreceptors are underdetected in FlyWire ([[Matsliah 2024#^c04]]), so the one factor is wrong for the connections out of the photoreceptors in particular; and in the male's optic lobe about 97% of presynaptic sites are assigned to a neuron against about 55% of postsynaptic ones ([[Nern 2025#^c37]], [[Hoeller 2026#^c39]]), so a count is as much a measure of how far the tracing went as of the connection.
 
-*Added later on 2026-11-24:* eleven more claims, from four sources read for the eye's first synapse ([[Juusola 1995a]], [[Zheng 2009]], [[Nikolaev 2009]], [[Freifeld 2013]]), weighed by the agent with each opened. Seven bear on rule 4 and are for it: a lamina cell's voltage is the photoreceptor's inverted, recorded on both sides in the blowfly ([[Juusola 1995a#^c05]], [[Juusola 1995a#^c36]]) and seen in *Drosophila* ([[Zheng 2009#^c03]]).
+*Added later on 2026-11-24:* fifteen more claims, from five sources (the fifth, [[Mansour 2026]], on the housefly, adds one for rule 4 and three set aside). Of the first eleven, from four sources read for the eye's first synapse ([[Juusola 1995a]], [[Zheng 2009]], [[Nikolaev 2009]], [[Freifeld 2013]]), weighed by the agent with each opened. Seven bear on rule 4 and are for it: a lamina cell's voltage is the photoreceptor's inverted, recorded on both sides in the blowfly ([[Juusola 1995a#^c05]], [[Juusola 1995a#^c36]]) and seen in *Drosophila* ([[Zheng 2009#^c03]]).
 
 ## Claims
 
@@ -833,3 +833,7 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 | [[Nikolaev 2009#^c02]] | used | Rule 4, for: a lamina cell of Drosophila hyperpolarises to light pulses. |
 | [[Nikolaev 2009#^c26]] | used | Rule 4, for: with less histamine reaching them the lamina cells sit 11 mV higher, read as histamine hyperpolarising them; and the L2 feedback onto photoreceptors is read as excitatory, as the sign rule has acetylcholine. |
 | [[Nikolaev 2009#^c44]] | set aside | An expectation about amacrine cells from the receptors they share, not a recording. |
+| [[Mansour 2026#^c03]] | used | Rule 4, for: lamina cells of the housefly hyperpolarise to light increments. |
+| [[Mansour 2026#^c30]] | set aside | A model's account of the feedback from the lamina to the photoreceptor, in the housefly. |
+| [[Mansour 2026#^c33]] | set aside | A model's rule for histamine release and its chloride channel, not a measurement; it gives histamine the sign rule 4 does. |
+| [[Mansour 2026#^c43]] | set aside | A model's result about information through one connection, not about a sign or a count. |

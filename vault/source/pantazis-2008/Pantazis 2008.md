@@ -1,6 +1,6 @@
 ## Sources
 
-Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
+Fetched: 2026-11-24, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 
 ### Paper
 
