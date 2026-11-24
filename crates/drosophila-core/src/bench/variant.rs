@@ -26,7 +26,8 @@ use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
 use crate::kernel::{Graph, Model, Real, Release};
-use crate::sim::{Edit, Fly, Scenario, SimError};
+use crate::sim::lamina::OUTER_PHOTORECEPTORS;
+use crate::sim::{Edit, Fly, Lamina, Light, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
 /// graph and model.
@@ -216,6 +217,15 @@ pub struct Variant {
     /// (`vault/design/graded neurons.md`). In no preset.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub graded: Vec<Selector>,
+    /// Stand-ins the fly is given, by name: parts of the fly the dataset lacks,
+    /// each declared in `vault/record/deviations.md`. `outer photoreceptors` is
+    /// the one there is (`vault/design/outer photoreceptors.md`). In no preset.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub stand_ins: Vec<String>,
+    /// Light held on columns of the eye for the whole run, as a current on
+    /// their photoreceptors: an experimenter's input, as a held current is.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub light: Vec<Light>,
     /// Sensor values held for the whole run, by name: `walk_drive`,
     /// `taste_labellum.sugar`. A stimulus as an arm of the experiment.
     pub sensors: BTreeMap<String, f64>,
@@ -368,6 +378,12 @@ impl Variant {
         self.hold.extend(other.hold.iter().cloned());
         self.gain.extend(other.gain.iter().cloned());
         self.graded.extend(other.graded.iter().cloned());
+        for name in &other.stand_ins {
+            if !self.stand_ins.contains(name) {
+                self.stand_ins.push(name.clone());
+            }
+        }
+        self.light.extend(other.light.iter().cloned());
         self.sensors.extend(
             other
                 .sensors
@@ -393,6 +409,8 @@ impl Variant {
             && self.hold.is_empty()
             && self.gain.is_empty()
             && self.graded.is_empty()
+            && self.stand_ins.is_empty()
+            && self.light.is_empty()
             && self.sensors.is_empty()
             && self.harness.is_empty()
             && self.things.is_empty()
@@ -477,6 +495,22 @@ impl Variant {
             out.push(format!(
                 "neurons {} do not spike and release by their voltage",
                 selector.to_json()
+            ));
+        }
+        for name in &self.stand_ins {
+            out.push(format!("stand-in: {name}"));
+        }
+        for light in &self.light {
+            let list = |names: &Option<Vec<String>>, all: &str| {
+                names
+                    .as_ref()
+                    .map_or_else(|| all.to_owned(), |names| names.join(", "))
+            };
+            out.push(format!(
+                "light, a current of {} mV on the photoreceptors of columns {} on side {}",
+                light.current,
+                list(&light.columns, "all"),
+                list(&light.side, "L and R")
             ));
         }
         for (name, value) in &self.sensors {
@@ -897,6 +931,34 @@ impl Variant {
                 for row in self.rows(file, selector)? {
                     fly.brain_mut().set_graded(row, true)?;
                 }
+            }
+        }
+        if let Some(unknown) = self
+            .stand_ins
+            .iter()
+            .find(|name| *name != OUTER_PHOTORECEPTORS)
+        {
+            return Err(wrong(format!(
+                "variant {}: no stand-in called {unknown}; there is {OUTER_PHOTORECEPTORS}",
+                self.name
+            )));
+        }
+        if !self.stand_ins.is_empty() || !self.light.is_empty() {
+            let graph = Arc::clone(fly.brain().network().graph());
+            let lamina = Lamina::of(file, &graph)?;
+            let senders = if self.stand_ins.is_empty() {
+                None
+            } else {
+                // The stand-in releases by the run's constants, as the graded
+                // neurons do, and those cannot be set once it is there.
+                let release = self.release();
+                if fly.brain().release() != release {
+                    fly.brain_mut().set_release(release)?;
+                }
+                Some(lamina.install(fly.brain_mut())?)
+            };
+            for light in &self.light {
+                lamina.light(fly, light, senders.as_deref())?;
             }
         }
         Ok(())

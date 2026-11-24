@@ -670,7 +670,9 @@ impl<R: Real> Fly<R> {
 
     /// The number of senders that are not neurons.
     pub fn senders(&self) -> usize {
-        self.graded.as_deref().map_or(0, |graded| graded.senders.len())
+        self.graded
+            .as_deref()
+            .map_or(0, |graded| graded.senders.len())
     }
 
     fn sender(&self, sender: u32) -> Result<&Sender<R>, KernelError> {

@@ -1,0 +1,483 @@
+//! The columns of the lamina as a dataset holds them, and what stands in for
+//! the outer photoreceptors it lacks.
+//!
+//! A column of the fly's lamina has six outer photoreceptors, R1 to R6, that
+//! look at one point, and the cells they release onto. MaleCNS holds a third of
+//! those photoreceptors: most of its columns have fewer than six and many have
+//! none (`vault/design/outer photoreceptors.md`). [`Lamina`] reads from a graph
+//! file which photoreceptors and which lamina cells each column has, through
+//! the neuron table's `optic_column`.
+//!
+//! **The stand-in** ([`Lamina::install`]) gives a fly one sender for each
+//! column with fewer than six outer photoreceptors
+//! ([`crate::kernel::Fly::add_sender`]). The sender stands for the missing ones
+//! together: it is a graded cell that follows the light put on its column and
+//! releases onto the column's L1, L2, L3 and T1 through the contacts six
+//! photoreceptors make in the columns that have exactly six, times the share
+//! that is missing. It is a stand-in in the project's sense: it decides
+//! nothing, it is the same for every fly, it is listed in
+//! `vault/record/deviations.md`, and a fly has it only if a run asks for it.
+//!
+//! **Light** ([`Lamina::light`]) is a current held on a column's
+//! photoreceptors and on its sender. How much light is how much current is not
+//! decided here: the current is given.
+
+use std::collections::BTreeMap;
+
+use arrow_array::Array;
+use serde::{Deserialize, Serialize};
+
+use super::{Fly, SimError};
+use crate::data::{GraphFile, Table};
+use crate::harness::InputKind;
+use crate::kernel::{self, Graph, Real};
+
+/// The cell types of a column the outer photoreceptors release onto and the
+/// dataset places in columns. The amacrine cells and L4 are reached too and
+/// are placed in none, so the stand-in gives them nothing.
+pub const RECEIVERS: [&str; 4] = ["L1", "L2", "L3", "T1"];
+
+/// The outer photoreceptors of a whole column of the fly.
+pub const WHOLE: u32 = 6;
+
+/// The name of the stand-in, as a variant lists it.
+pub const OUTER_PHOTORECEPTORS: &str = "outer photoreceptors";
+
+/// One column of the lamina on one side.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Cartridge {
+    pub left: bool,
+    /// The column's name within its side: `12_07`.
+    pub column: String,
+    /// Every photoreceptor the dataset has for it, outer and inner, as rows of
+    /// the neuron table.
+    pub photoreceptors: Vec<u32>,
+    /// How many of them are outer photoreceptors.
+    pub outer: u32,
+    /// Its cells of each of [`RECEIVERS`].
+    pub cells: [Vec<u32>; 4],
+}
+
+/// Light on some columns, as a variant writes it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Light {
+    /// The sides lit, `L` or `R`. Both if absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side: Option<Vec<String>>,
+    /// The columns lit, by name. All if absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub columns: Option<Vec<String>>,
+    /// The current held on each photoreceptor of a lit column, and on its
+    /// sender, in the millivolts it would settle at.
+    pub current: f64,
+}
+
+/// The columns of the lamina of one graph file under one graph.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Lamina {
+    /// Right side first, then left; within a side by name.
+    pub cartridges: Vec<Cartridge>,
+    /// The signed contacts six outer photoreceptors make onto their column's
+    /// cells of each of [`RECEIVERS`]: the median over the columns that have
+    /// exactly six. Zero where no such column has a cell of the type.
+    pub whole: [i32; 4],
+}
+
+fn wrong(message: String) -> SimError {
+    SimError::World(message)
+}
+
+/// Half away from zero.
+fn nearest(numerator: i64, denominator: i64) -> i64 {
+    let half = denominator / 2;
+    if numerator >= 0 {
+        (numerator + half) / denominator
+    } else {
+        -((-numerator + half) / denominator)
+    }
+}
+
+impl Lamina {
+    /// Reads the columns from a file's neuron table, and the contacts of the
+    /// whole ones from `graph`, which is the file's graph as the run's model
+    /// signs it. Fails for a file whose neurons have no `optic_column`.
+    pub fn of(file: &GraphFile, graph: &Graph) -> Result<Self, SimError> {
+        Self::from_table(file.neurons(), graph)
+    }
+
+    /// The same from a neuron table: its `type`, `side`, `superclass` and
+    /// `optic_column`.
+    pub fn from_table(table: &Table, graph: &Graph) -> Result<Self, SimError> {
+        let text = |name: &str| {
+            table
+                .strings(name)
+                .map_err(|error| wrong(format!("the columns of the lamina: {error}")))
+        };
+        let (kinds, sides) = (text("type")?, text("side")?);
+        let (columns, classes) = (text("optic_column")?, text("superclass")?);
+        let mut found: BTreeMap<(bool, String), Cartridge> = BTreeMap::new();
+        for row in 0..table.len() {
+            if columns.is_null(row) || sides.is_null(row) {
+                continue;
+            }
+            let key = (sides.value(row) == "L", columns.value(row).to_owned());
+            let cartridge = found.entry(key.clone()).or_insert_with(|| Cartridge {
+                left: key.0,
+                column: key.1.clone(),
+                photoreceptors: Vec::new(),
+                outer: 0,
+                cells: Default::default(),
+            });
+            let kind = if kinds.is_null(row) {
+                ""
+            } else {
+                kinds.value(row)
+            };
+            if !classes.is_null(row) && classes.value(row) == "ol_sensory" {
+                cartridge.photoreceptors.push(row as u32);
+                cartridge.outer += u32::from(kind == "R1-R6");
+            } else if let Some(which) = RECEIVERS.iter().position(|&name| name == kind) {
+                cartridge.cells[which].push(row as u32);
+            }
+        }
+
+        // What the six of a whole column put on each kind of cell of it.
+        let mut sums: [Vec<i64>; 4] = Default::default();
+        for cartridge in found.values().filter(|cartridge| cartridge.outer == WHOLE) {
+            for (which, cells) in cartridge.cells.iter().enumerate() {
+                if cells.is_empty() {
+                    continue;
+                }
+                let mut sum = 0i64;
+                for &row in &cartridge.photoreceptors {
+                    if kinds.is_null(row as usize) || kinds.value(row as usize) != "R1-R6" {
+                        continue;
+                    }
+                    let (targets, counts) = graph.out_edges(row);
+                    for (target, &contacts) in targets.iter().zip(counts) {
+                        if cells.contains(target) {
+                            sum += i64::from(contacts);
+                        }
+                    }
+                }
+                sums[which].push(sum);
+            }
+        }
+        let whole = sums.map(|mut sums| {
+            sums.sort_unstable();
+            match sums.len() {
+                0 => 0,
+                count if count % 2 == 1 => sums[count / 2] as i32,
+                count => nearest(sums[count / 2 - 1] + sums[count / 2], 2) as i32,
+            }
+        });
+
+        // Right side first, as the eye's tables have it.
+        let mut cartridges: Vec<Cartridge> = found.into_values().collect();
+        cartridges.sort_by(|a, b| (a.left, &a.column).cmp(&(b.left, &b.column)));
+        Ok(Self { cartridges, whole })
+    }
+
+    /// The contacts of the sender that stands in for a column's missing outer
+    /// photoreceptors, as targets with signed contacts. Empty for a column with
+    /// six or more.
+    pub fn stand_in(&self, cartridge: &Cartridge) -> Vec<(u32, i32)> {
+        let missing = i64::from(WHOLE.saturating_sub(cartridge.outer));
+        let mut edges = Vec::new();
+        if missing == 0 {
+            return edges;
+        }
+        for (cells, &whole) in cartridge.cells.iter().zip(&self.whole) {
+            if cells.is_empty() {
+                continue;
+            }
+            let all = nearest(i64::from(whole) * missing, i64::from(WHOLE));
+            // Among a column's cells of one kind (nearly always one) equally,
+            // what is left over to the first.
+            let each = all / cells.len() as i64;
+            for (index, &cell) in cells.iter().enumerate() {
+                let contacts = if index == 0 {
+                    all - each * (cells.len() as i64 - 1)
+                } else {
+                    each
+                };
+                if contacts != 0 {
+                    edges.push((cell, contacts as i32));
+                }
+            }
+        }
+        edges
+    }
+
+    /// Gives a fly's brain the senders that stand in for the missing outer
+    /// photoreceptors, unless it has them already, and takes any current off
+    /// them. Returns each column's sender, in the order of
+    /// [`Lamina::cartridges`]; `None` for a column that needs none.
+    pub fn install<R: Real>(
+        &self,
+        brain: &mut kernel::Fly<R>,
+    ) -> Result<Vec<Option<u32>>, SimError> {
+        let wanted: Vec<Vec<(u32, i32)>> = self
+            .cartridges
+            .iter()
+            .map(|cartridge| self.stand_in(cartridge))
+            .collect();
+        let count = wanted.iter().filter(|edges| !edges.is_empty()).count();
+        if brain.senders() == 0 {
+            for edges in wanted.iter().filter(|edges| !edges.is_empty()) {
+                brain.add_sender(edges)?;
+            }
+        } else if brain.senders() != count {
+            return Err(wrong(format!(
+                "the fly has {} senders and the stand-in for the outer photoreceptors is {count}",
+                brain.senders()
+            )));
+        }
+        let mut next = 0u32;
+        let mut senders = Vec::with_capacity(wanted.len());
+        for edges in &wanted {
+            senders.push((!edges.is_empty()).then(|| {
+                next += 1;
+                next - 1
+            }));
+        }
+        for sender in 0..next {
+            brain.set_sender_current(sender, 0.0)?;
+        }
+        Ok(senders)
+    }
+
+    /// Puts light on the columns it names: its current on every photoreceptor
+    /// of each, and on the column's sender where `senders` (from
+    /// [`Lamina::install`]) has one. A side or a column it names that the
+    /// dataset does not have is refused.
+    pub fn light<R: Real>(
+        &self,
+        fly: &mut Fly<R>,
+        light: &Light,
+        senders: Option<&[Option<u32>]>,
+    ) -> Result<(), SimError> {
+        if !light.current.is_finite() {
+            return Err(wrong(format!("light of {} mV", light.current)));
+        }
+        if let Some(side) = light
+            .side
+            .iter()
+            .flatten()
+            .find(|side| !["L", "R"].contains(&side.as_str()))
+        {
+            return Err(wrong(format!("light on side {side}: a side is L or R")));
+        }
+        let lit = |cartridge: &Cartridge| {
+            let side = if cartridge.left { "L" } else { "R" };
+            light
+                .side
+                .as_ref()
+                .is_none_or(|sides| sides.iter().any(|name| name == side))
+                && light
+                    .columns
+                    .as_ref()
+                    .is_none_or(|columns| columns.contains(&cartridge.column))
+        };
+        if let Some(missing) = light.columns.iter().flatten().find(|name| {
+            !self
+                .cartridges
+                .iter()
+                .any(|cartridge| lit(cartridge) && &&cartridge.column == name)
+        }) {
+            return Err(wrong(format!(
+                "light on column {missing}: there is no such column"
+            )));
+        }
+        let mut rows = Vec::new();
+        for (index, cartridge) in self.cartridges.iter().enumerate() {
+            if !lit(cartridge) {
+                continue;
+            }
+            rows.extend_from_slice(&cartridge.photoreceptors);
+            if let Some(sender) = senders.and_then(|senders| senders[index]) {
+                fly.brain_mut().set_sender_current(sender, light.current)?;
+            }
+        }
+        if !rows.is_empty() {
+            fly.drive(InputKind::Current, &rows, light.current)?;
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_share_of_contacts_is_rounded_to_the_nearest() {
+        assert_eq!(nearest(212 * 2, 6), 71);
+        assert_eq!(nearest(-212 * 2, 6), -71);
+        assert_eq!(nearest(-221 * 6, 6), -221);
+        assert_eq!(nearest(3, 2), 2);
+        assert_eq!(nearest(-3, 2), -2);
+        assert_eq!(nearest(0, 6), 0);
+    }
+
+    /// A lamina of three columns on the right: `01_01` with six outer
+    /// photoreceptors (rows 0 to 5) and an R7 (row 6), `01_02` with two (rows 7
+    /// and 8), `01_03` with none. Each column has an L1, an L2 and a T1, and the
+    /// first two an L3. Every photoreceptor makes 30, 31, 6 and 1 inhibitory
+    /// contacts onto its column's four cells, but for one of the six, which makes
+    /// 40 onto L1.
+    fn small() -> (Table, Graph) {
+        use std::sync::Arc;
+
+        use arrow_array::{RecordBatch, StringArray};
+        use arrow_schema::{DataType, Field, Schema};
+
+        type Row = (&'static str, &'static str, Option<&'static str>);
+        let mut rows: Vec<Row> = Vec::new();
+        rows.extend([("R1-R6", "ol_sensory", Some("01_01")); 6]);
+        rows.push(("R7y", "ol_sensory", Some("01_01")));
+        rows.extend([("R1-R6", "ol_sensory", Some("01_02")); 2]);
+        for (column, kinds) in [
+            ("01_01", &["L1", "L2", "L3", "T1"][..]),
+            ("01_02", &["L1", "L2", "L3", "T1"]),
+            ("01_03", &["L1", "L2", "T1"]),
+        ] {
+            rows.extend(
+                kinds
+                    .iter()
+                    .map(|&kind| (kind, "ol_intrinsic", Some(column))),
+            );
+        }
+        // A neuron with no column, and a cell of another kind in a column.
+        rows.push(("DNa02", "descending", None));
+        rows.push(("Mi1", "ol_intrinsic", Some("01_01")));
+        let column = |pick: fn(&Row) -> Option<String>| {
+            Arc::new(StringArray::from(rows.iter().map(pick).collect::<Vec<_>>())) as _
+        };
+        let fields = ["type", "superclass", "optic_column", "side"]
+            .map(|name| Field::new(name, DataType::Utf8, true));
+        let batch = RecordBatch::try_new(
+            Arc::new(Schema::new(fields.to_vec())),
+            vec![
+                column(|row| Some(row.0.to_owned())),
+                column(|row| Some(row.1.to_owned())),
+                column(|row| row.2.map(str::to_owned)),
+                column(|_| Some("R".to_owned())),
+            ],
+        )
+        .unwrap();
+
+        let mut edges: Vec<(u32, u32, i16)> = Vec::new();
+        for (photoreceptors, first_cell) in [(0u32..6, 9u32), (7..9, 13)] {
+            for photoreceptor in photoreceptors {
+                for (cell, contacts) in (first_cell..).zip([30i16, 31, 6, 1]) {
+                    let more = if photoreceptor == 0 && cell == 9 {
+                        10
+                    } else {
+                        0
+                    };
+                    edges.push((photoreceptor, cell, -(contacts + more)));
+                }
+            }
+        }
+        // The R7 reaches the L1 too, and is not counted among the six.
+        edges.push((6, 9, -5));
+        edges.sort_unstable();
+        let mut row_ptr = vec![0u32; rows.len() + 1];
+        for &(source, _, _) in &edges {
+            row_ptr[source as usize + 1] += 1;
+        }
+        for neuron in 0..rows.len() {
+            row_ptr[neuron + 1] += row_ptr[neuron];
+        }
+        let targets = edges.iter().map(|edge| edge.1).collect();
+        let counts = edges.iter().map(|edge| edge.2).collect();
+        let graph = Graph::from_parts(row_ptr, targets, counts).unwrap();
+        (Table::new(batch), graph)
+    }
+
+    #[test]
+    fn the_columns_are_read_from_the_table_and_the_whole_ones_set_the_contacts() {
+        let (table, graph) = small();
+        let lamina = Lamina::from_table(&table, &graph).unwrap();
+        let names: Vec<(&str, u32, usize)> = lamina
+            .cartridges
+            .iter()
+            .map(|c| (c.column.as_str(), c.outer, c.photoreceptors.len()))
+            .collect();
+        assert_eq!(names, [("01_01", 6, 7), ("01_02", 2, 2), ("01_03", 0, 0)]);
+        assert_eq!(
+            lamina.cartridges[0].cells,
+            [vec![9], vec![10], vec![11], vec![12]]
+        );
+        assert!(lamina.cartridges[2].cells[2].is_empty());
+        // One whole column: what its six make, the R7's five left out.
+        assert_eq!(lamina.whole, [-190, -186, -36, -6]);
+        assert!(lamina.stand_in(&lamina.cartridges[0]).is_empty());
+        // Two of six: two thirds of the whole. None: all of it, and no L3 there.
+        assert_eq!(
+            lamina.stand_in(&lamina.cartridges[1]),
+            [(13, -127), (14, -124), (15, -24), (16, -4)]
+        );
+        assert_eq!(
+            lamina.stand_in(&lamina.cartridges[2]),
+            [(17, -190), (18, -186), (19, -6)]
+        );
+
+        // On a fly: a sender for each of the two columns that lack some.
+        let network = kernel::Network::new(std::sync::Arc::new(graph), kernel::Model::shiu());
+        let mut fly = kernel::Fly::<f64>::new(network.unwrap(), kernel::Kernel::Dense, 0);
+        let senders = lamina.install(&mut fly).unwrap();
+        assert_eq!(senders, [None, Some(0), Some(1)]);
+        assert_eq!(fly.senders(), 2);
+        assert_eq!(
+            fly.sender_targets(1).unwrap(),
+            &[(17, -190), (18, -186), (19, -6)]
+        );
+        // Asked again, it adds none, and takes off any current.
+        fly.set_sender_current(1, 20.0).unwrap();
+        assert_eq!(lamina.install(&mut fly).unwrap(), senders);
+        assert_eq!((fly.senders(), fly.sender_current(1).unwrap()), (2, 0.0));
+        // A table with no column for its neurons has no lamina to read.
+        let (table, graph) = small();
+        let bare = Table::new(table.batch().project(&[0, 1, 3]).unwrap());
+        assert!(Lamina::from_table(&bare, &graph).is_err());
+    }
+
+    #[test]
+    fn a_column_is_stood_in_for_by_the_share_it_lacks() {
+        let cartridge = |outer: u32, cells: [Vec<u32>; 4]| Cartridge {
+            left: false,
+            column: "01_01".to_owned(),
+            photoreceptors: Vec::new(),
+            outer,
+            cells,
+        };
+        let lamina = Lamina {
+            cartridges: Vec::new(),
+            whole: [-212, -221, -38, -6],
+        };
+        let one = |row: u32| vec![row];
+        // None of six: the whole of it. No L3 in the column: nothing for it.
+        let none = cartridge(0, [one(1), one(2), Vec::new(), one(4)]);
+        assert_eq!(lamina.stand_in(&none), [(1, -212), (2, -221), (4, -6)]);
+        // Four of six: a third. Two L2 cells share theirs, the odd one to the first.
+        let four = cartridge(4, [one(1), vec![2, 3], one(5), one(4)]);
+        assert_eq!(
+            lamina.stand_in(&four),
+            [(1, -71), (2, -37), (3, -37), (5, -13), (4, -2)]
+        );
+        // Six, or the eleven some columns have: nothing.
+        assert!(
+            lamina
+                .stand_in(&cartridge(6, [one(1), one(2), one(3), one(4)]))
+                .is_empty()
+        );
+        assert!(
+            lamina
+                .stand_in(&cartridge(11, [one(1), one(2), one(3), one(4)]))
+                .is_empty()
+        );
+    }
+}
