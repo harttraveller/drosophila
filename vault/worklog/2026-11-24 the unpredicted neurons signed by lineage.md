@@ -40,3 +40,7 @@ The user: "latest works. Latest could just be a special option that's essentiall
 - **Not changed:** which preset is used when none is named. The published model is still the model's default, and Simulate still opens under `settled`. The user's answer was read as yes to the pointer; whether `latest` is also to be what opens by default was not said, and is asked.
 - The preset's description lost its last sentence about how the file is written, which is not for the app's reader.
 
+## And the default
+
+The user: "Yes I think latest should be what opens by default." The app's backend now opens a simulation under `latest` when no preset is named, where it opened under `settled`; the app's tests compare such a simulation with the core's fly of the same preset. Changed with it: [[D002 the lineage preset|D002]], [[deviations#9. The lineage preset|deviations, section 9]] and the app's design note, which had said it was not the default. Not changed: experiments name their own preset; the graph file that is built is the published model's; the Python package does not know the preset.
+

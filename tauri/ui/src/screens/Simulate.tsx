@@ -44,7 +44,7 @@ export interface KeptSimulation {
   body?: BodyKind | null;
   /** The length of a tick, ms; absent or null, the experiments' 20 ms. */
   tick?: number | null;
-  /** The presets of the model; absent or null, `settled`. */
+  /** The presets of the model; absent or null, `latest`, the most recent preset. */
   base?: string[] | null;
   /** Constants of the model set by hand over the presets. */
   model?: Record<string, number> | null;

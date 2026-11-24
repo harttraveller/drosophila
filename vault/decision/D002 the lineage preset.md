@@ -7,7 +7,7 @@ subjects:
   - "[[synapse count]]"
 ---
 
-A third preset of the model, `lineage`, beside the published model (`shiu`) and `settled`. It is the published model with its signs and its one weight carried over to MaleCNS, each change on stated evidence. It is not the default: the default is the published model, and which preset is the default is the user's to choose.
+A third preset of the model, `lineage`, beside the published model (`shiu`) and `settled`. It is the published model with its signs and its one weight carried over to MaleCNS, each change on stated evidence. It was added as one preset among three, not as the default. On 2026-11-24 the user chose that the app opens under `latest`, a pointer to the most recent preset, which is this one; an experiment still names the preset it runs under, and the graph file `drosophila data build` writes is the published model's.
 
 - The preset: [variant.rs:36](../../crates/drosophila-core/src/bench/variant.rs#L36) `include_str!("../../presets/lineage.json"),`
 - It is written by a tool from the dataset and not by hand: `uv run validate lineage` (`tools/validate/drosophila_validate/lineage.py`), which works out which hemilineages have one clear fast transmitter.

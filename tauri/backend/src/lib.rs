@@ -133,7 +133,7 @@ pub enum Command {
     Scenarios,
     /// Stages a scenario as the live simulation, paused, in place of the one
     /// there is; with no `path`, one fly in an empty arena. `base` is the
-    /// presets it runs under; `settled` if not given. `run_for` is how long
+    /// presets it runs under; `latest`, the most recent preset, if not given. `run_for` is how long
     /// it runs before it stops by itself: `"scenario"` (the scenario's
     /// length; without a scenario, not at all), `"indefinite"` or
     /// `{"seconds": 30}`. `record` keeps every tick to look back at.
@@ -926,7 +926,7 @@ impl Backend {
     ) -> Result<Value, String> {
         // `latest` is kept as the preset it points to now, by that preset's name.
         let base: Vec<String> = base
-            .unwrap_or_else(|| vec!["settled".to_owned()])
+            .unwrap_or_else(|| vec![Variant::LATEST.to_owned()])
             .iter()
             .map(|name| Variant::fixed(name).to_owned())
             .collect();

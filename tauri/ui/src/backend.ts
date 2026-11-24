@@ -95,7 +95,7 @@ export const backend = {
   scenarios: () => send({ cmd: "scenarios" }) as Promise<ScenarioEntry[]>,
   /** `body` is the body every fly is given; null leaves the one the scenario names.
    * `tickMs` is the length of a tick; null is the experiments' 20 ms. `base` is the
-   * presets of the model; null is `settled`. `model` is constants set by hand over them. */
+   * presets of the model; null is `latest`, the most recent preset. `model` is constants set by hand over them. */
   openSession: (
     path: string | null,
     seed: number,

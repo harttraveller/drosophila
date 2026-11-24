@@ -26,7 +26,7 @@ With every entry here left unused, the kernel is the published model: it matches
 | Supplied behaviours of the reduced body: hover, a flight limit, a walking urge, a steered jump | Body | No | Further: each takes a decision for the fly. Section 7 |
 | Visual input at motion and loom cells | Literature harness | Yes, in that harness | Further at the eye, closer downstream. Section 4 |
 | The `settled` preset: five changes to signs and weight | Model preset | No. The default is the published model | Unknown. Section 5 |
-| The `lineage` preset: six rules for signs and weight, each with its evidence | Model preset | No. The default is the published model | Closer in its signs, by the evidence of each rule; not shown closer in what the network does. Section 9 |
+| The `lineage` preset: six rules for signs and weight, each with its evidence | Model preset | In the app, yes, since 2026-11-24: Simulate opens under `latest`, which points to it (the user's choice). Elsewhere a run names its preset; the graph file that is built is the published model's | Closer in its signs, by the evidence of each rule; not shown closer in what the network does. Section 9 |
 | Per-fly gain, weight overlay, silencing; modulatory edges kept in the graph file | Kernel and graph file | Neutral until used | None until used. Section 6 |
 | A step of 0.5 ms | Model constant | No | Further: readouts move by 2% to 18% on MaleCNS ([[fidelity]], section [[fidelity#9. Step size\|9]]) |
 | 32-bit state; the lazy kernel | Kernel | Yes | None measurable: same spike counts ([[fidelity]], sections [[fidelity#2. The kernel against Brian2\|2]] and [[fidelity#10. 32-bit against 64-bit state\|10]]) |
@@ -154,7 +154,7 @@ Sorted 2026-11-14, after the user's rule that nothing outside the nervous system
 
 ## 9. The lineage preset
 
-Added 2026-11-24 ([[D002 the lineage preset|D002]] has the evidence for each rule and what was weighed against it; [[fidelity]], section [[fidelity#30. The preset lineage|30]], what it measures). Not the default. Six departures from the published model, in the order the preset makes them. Any one can be left out by an arm of an experiment that gives a later rule ([[bench]]).
+Added 2026-11-24 ([[D002 the lineage preset|D002]] has the evidence for each rule and what was weighed against it; [[fidelity]], section [[fidelity#30. The preset lineage|30]], what it measures). It is what the app's Simulate screen opens under when no preset is chosen, as `latest` (the user, 2026-11-24); an experiment names its own preset, and the built graph file is the published model's. Six departures from the published model, in the order the preset makes them. Any one can be left out by an arm of an experiment that gives a later rule ([[bench]]).
 
 | Departure from the published model | What it stands for | What would replace it |
 |---|---|---|

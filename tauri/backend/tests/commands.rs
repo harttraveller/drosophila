@@ -313,7 +313,7 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     assert_eq!(opened["scenario"]["name"], "escape");
     assert_eq!(
         (opened["base"].clone(), opened["flies"].clone()),
-        (json!(["settled"]), json!(1))
+        (json!([Variant::LATEST_IS]), json!(1))
     );
     assert_eq!(opened["limit"], 6.0);
     assert_eq!(
@@ -368,14 +368,14 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
         file: &file,
         harness: &harness,
     };
-    let settled = Variant {
-        extends: vec!["settled".to_owned()],
+    let opened_under = Variant {
+        extends: vec![Variant::LATEST.to_owned()],
         ..Variant::default()
     }
     .resolved(&[])
     .unwrap();
     let scenario = Scenario::from_json(&std::fs::read_to_string(&path).unwrap()).unwrap();
-    let fly = bench.fly(&settled, TICK_MS, 0).unwrap();
+    let fly = bench.fly(&opened_under, TICK_MS, 0).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
     for _ in 0..10 {
         alone.step().unwrap();
@@ -716,15 +716,15 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
         file: &file,
         harness: &harness,
     };
-    let settled = Variant {
-        extends: vec!["settled".to_owned()],
+    let opened_under = Variant {
+        extends: vec![Variant::LATEST.to_owned()],
         ..Variant::default()
     }
     .resolved(&[])
     .unwrap();
     let mut scenario = Scenario::from_json(OPEN).unwrap();
     scenario.body = BodyKind::Jointed;
-    let fly = bench.fly(&settled, TICK_MS, 0).unwrap();
+    let fly = bench.fly(&opened_under, TICK_MS, 0).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
     for _ in 0..25 {
         alone.step().unwrap();
@@ -787,14 +787,14 @@ fn a_simulation_at_a_shorter_tick_is_the_cores_run_at_that_tick() {
         file: &file,
         harness: &harness,
     };
-    let settled = Variant {
-        extends: vec!["settled".to_owned()],
+    let opened_under = Variant {
+        extends: vec![Variant::LATEST.to_owned()],
         ..Variant::default()
     }
     .resolved(&[])
     .unwrap();
     let scenario = Scenario::from_json(OPEN).unwrap();
-    let fly = bench.fly(&settled, 1.0, 3).unwrap();
+    let fly = bench.fly(&opened_under, 1.0, 3).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 3, 1000).unwrap();
     // A quarter of a second: 250 ticks, where the usual tick makes 12.
     for _ in 0..250 {
@@ -903,12 +903,14 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         "a simulation that could not be opened leaves none open"
     );
 
-    // Settled, with one constant set by hand over it.
+    // With no preset named it is `latest`, the most recent one; here with one
+    // constant set by hand over it.
     let opened = ask(
         &backend,
         json!({"cmd": "open_session", "seed": 2, "model": {"weight": 0.31}}),
     );
-    assert_eq!(opened["base"], json!(["settled"]));
+    assert_eq!(opened["base"], json!([Variant::LATEST_IS]));
+    let preset_weight = Variant::preset(Variant::LATEST).unwrap().model["weight"];
     assert_eq!(opened["set"], json!({"weight": 0.31}));
     let weight = constant(&opened, "weight");
     assert_eq!(
@@ -917,7 +919,7 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
             weight["preset"].clone(),
             weight["published"].clone()
         ),
-        (json!(0.31), json!(0.2), json!(0.275))
+        (json!(0.31), json!(preset_weight), json!(0.275))
     );
     assert_eq!(constant(&opened, "tau_synapse")["value"], 5.0);
     let changes = opened["changes"].to_string();
@@ -931,7 +933,7 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         harness: &harness,
     };
     let variant = Variant {
-        extends: vec!["settled".to_owned()],
+        extends: vec![Variant::LATEST.to_owned()],
         model: [("weight".to_owned(), 0.31)].into_iter().collect(),
         ..Variant::default()
     }
