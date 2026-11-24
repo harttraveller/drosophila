@@ -494,3 +494,19 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Why it matters:** this is the first run in which light on the model's photoreceptors changes anything after them, and it shows that the sign rule and release at rest are enough for the lamina and not for the medulla. It also shows that marking only some cells graded is worse than marking none: their release at rest drives the spiking cells between them to 590,000 spikes a second in the dark.
 - **Not done:** nothing was changed to make Mi1 rise. The constants are the ones written down before the run.
 - **Open question:** [[Q032 where a graded cell rests|Q032]].
+
+## 46. With every column given its photoreceptors, every L1 and L2 sits below where its release stops, and the only ones that were in range were the ones light could not reach
+
+2026-11-24 ([[outer photoreceptors]]; [[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]). The cells of the optic lobes are graded, which no preset has; light is a current held on the photoreceptors, an experimenter's input; and the missing outer photoreceptors are stood in for, which is declared in [[deviations]], section 11.
+
+- **Seen:** the stand-in gives a column without photoreceptors what a whole column has. Its L1 sits at −36.8 mV in the dark against −39.2 in a whole column, and at −73.2 against −75.2 in light.
+- **Seen:** that puts every L1 and every L2 of the eye more than 35 mV below rest in the dark. Their release stops 20 mV below rest, so in the dark they release nothing, and light, which lowers them further, changes nothing they send.
+- **Seen:** before the stand-in, the L1 cells of the columns without photoreceptors were 3 mV below rest, inside their range. They were the only L1 cells that could have passed a signal on, and no light reached them. What moved Tm3 in the first run ([[findings#45. With cells that do not spike, light reaches the medulla, and the lamina moves as the fly's does; one rule of release for every cell leaves most of them below where their release stops|finding 45]]) was therefore not the pathway working in whole columns.
+- **Seen:** the sign from L1 to Mi1 does work, as a steady effect. Giving the empty columns their photoreceptors lowers their L1 by 33 mV and raises their Mi1 by 6.5 mV, in the dark.
+- **Seen:** light on one column moves the L1 and L2 of that column by 22 to 38 mV and those of other columns by 0.2 mV or less.
+- **Seen:** Mi1 of a lit column falls by about 2 mV, in a column lit through the stand-in and in one lit through its own six photoreceptors. In the fly it rises.
+- **Might mean:** the whole of the gap between the lamina moving and the medulla not moving is the working point. Six photoreceptors' release at rest is worth 35 mV on an L1 under the constants as designed, and the range below rest is 20 mV. This is the design's contradiction of finding 45, now in every column and not in half of them.
+- **Might mean:** Mi1's fall in a lit column is the inner photoreceptors, which reach it directly and inhibit it under this sign rule, as in the first run's arm without release at rest. Not separated out.
+- **Why it matters:** the eye can now be lit column by column and read column by column, so what is tried for the working point ([[Q032 where a graded cell rests|Q032]]) can be judged on single whole columns and not on means over cells of which half were unreachable.
+- **Not done:** nothing was changed to bring the cells into range.
+- **Open question:** [[Q032 where a graded cell rests|Q032]].

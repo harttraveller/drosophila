@@ -1224,3 +1224,51 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 **Cost.** Fourteen arms of two runs each took 140 s on twelve cores, each run one simulated second of the whole network.
 
 **Expectations: 8 of 15 met.** The seven not met are the five in the first table, that light moves Mi1 under the preset as it is, and that Mi1 stays put with no release at rest.
+
+## 33. The columns of the lamina, and the stand-in for their missing photoreceptors
+
+2026-11-24, for [[Q023 photoreceptor columns|Q023]], steps 2 and 4 ([[outer photoreceptors]] is the design).
+
+**What the dataset holds, column by column.** Counted on the published MaleCNS graph file by [cartridges.py](../../scripts/eye-cells/cartridges.py); no simulation.
+
+- **A column for 23,720 neurons of fifteen cell types**, in the dataset's own annotation table: L1, L2, L5, T1, C3, Mi1, Mi4, Mi9, Tm1, Tm2, Tm9 and Tm20 on both sides (1,732 to 1,773 neurons each), and L3 (892), C2 (874) and Tm4 (833) on the right only. One L1 is placed differently by the authors' spreadsheet; the annotation table is followed.
+- **An outer photoreceptor's column, read from its contacts**: the column that most of its contacts onto L1, L2, L3 and T1 go to. 3,343 of the 3,377 can be placed, none on the other side from its own. For at least nine in ten every such contact goes to the one column; for 19 less than 80% does, and for none less than half. Of 103,258 contacts from these photoreceptors onto L1, 357 go to an L1 of another column.
+
+| Outer photoreceptors in a column | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 to 11 |
+|---|---|---|---|---|---|---|---|---|
+| Right (892 columns) | 367 | 64 | 64 | 64 | 63 | 79 | 164 | 27 |
+| Left (879 columns) | 579 | 67 | 41 | 44 | 25 | 35 | 76 | 12 |
+
+- **What one photoreceptor puts on its column's cells** (where it has any): 30 contacts onto L1 (quartiles 23 to 39), 31 onto L2 (24 to 42), 6 onto L3 (3 to 10), 2 onto T1.
+- **What six put on them together**, in the 240 columns with exactly six: 212 onto L1 (quartiles 175 to 247), 221 onto L2 (184 to 259), 38 onto L3 (21 to 60; 164 columns, the right side's), 6 onto T1 (3 to 10). These medians are the stand-in's contacts.
+- **Where else a photoreceptor's contacts go**: the amacrine cells (5,111 in all, 1.5 a photoreceptor), L4 (1,942), other outer photoreceptors (1,106), C3 (652). None of these is placed in a column by the dataset but C3.
+- **What comes back onto a photoreceptor**: 9 contacts on average, from L4 (14,834 in all), L2 (6,487), the amacrine cells (2,422), Lawf1 (1,825) and L1 (1,636).
+
+**The stand-in's first run.** `crates/drosophila-core/experiments/light-on-every-column.json`, written before the stand-in was built. The brain alone under `lineage`, every cell of the optic lobes graded, 1 s, measured over the last 0.2 s; nothing in a run is random. Light is a current of 20 mV held on the photoreceptors of the lit columns and on their senders: an experimenter's input. "Six" is the cells of the columns with exactly six outer photoreceptors of their own, "none" of those with none. Millivolts above rest, dark then lit.
+
+| Cell | The dataset's photoreceptors only: six | none | With the stand-in: six | none |
+|---|---|---|---|---|
+| [[L1]] | −38.7, −74.8 | −3.3, −4.3 | −39.2, −75.2 | −36.8, −73.2 |
+| L2 | −66.6, −103 | −18.9, −21.9 | −68.1, −104 | −65.2, −102 |
+| L3 (right side) | −21.4, −28.5 | −13.5, −13.8 | −20.5, −27.1 | −17.7, −23.4 |
+| Mi1 | −19.0, −20.1 | −25.5, −26.7 | −20.1, −20.8 | −19.0, −19.6 |
+| Tm1 | −23.0, −22.1 | −20.6, −20.8 | −22.9, −22.0 | −24.5, −24.1 |
+| Tm2 | −29.0, −29.9 | −21.7, −23.8 | −31.7, −31.7 | −30.3, −30.4 |
+| Mi4 | −15.8, −18.3 | −13.5, −15.6 | −17.3, −19.5 | −14.5, −16.0 |
+| Mi9 | −8.4, −8.6 | −7.5, −7.0 | −8.0, −8.4 | −7.7, −7.9 |
+| Tm9 | −6.0, −6.1 | −5.2, −5.2 | −5.7, −5.7 | −5.7, −5.8 |
+
+- **The stand-in does what it is declared to do.** With it, L1 and L2 of a column that has no photoreceptor sit within 3 mV of those of a whole column, dark and lit, where without it they were 35 and 48 mV apart in the dark and did not answer light.
+- **L3 is brought less far**: 2.8 mV short in the dark, 3.7 mV lit. Not looked into.
+- **One column lit, with the stand-in.** Light on column 18_19 of the right eye, which has no photoreceptor, takes its L1 from −42.7 to −80.6 mV and its L2 from −79.3 to −117; the L1 and L2 of the other columns without photoreceptors move by 0.2 mV or less. Light on column 13_16, which has six, takes its L1 from −25.5 to −48.3 and its L2 from −55.9 to −77.6. In the lamina the answer stays in the lit column.
+- **The medulla, one column lit**: Mi1 of 18_19 goes from −24.0 to −26.1 mV and Mi1 of 13_16 from −19.9 to −22.1. Both fall, where the fly's Mi1 rises to light ([[Behnia 2014#^c01]]).
+- **With every column lit, Mi1 does not rise and Tm1 does not fall anywhere**, as in section [[fidelity#32. Light through graded cells: the first run|32]]. L1 and L2 are then more than 35 mV below rest in every column before any light, which is below where their release stops (20 mV below rest).
+- **The outer photoreceptors** rest 0.45 mV above rest in the dark and at 20.2 mV lit, in every arm.
+- **The rest of the brain**: 1.47 spikes a second for a neuron of the central brain in the dark with the stand-in, 1.51 without.
+
+**Expectations: 11 of 14 met.** The three not met:
+
+- **Without the stand-in, light was to leave the cells of a column without photoreceptors where they were.** L1 moves by 1.0 mV and L2 by 3.0 mV. The inner photoreceptors of those columns are lit, and a few contacts of the outer ones go to other columns; which of the two it is was not looked into.
+- **With the stand-in, the L2 of a whole column was to stay where it was in the dark.** It sits 1.5 mV lower (L1 0.5 mV lower). Something reaches a column from its neighbours once they are no longer empty.
+
+**Cost.** Seven arms of two runs each took 79 s on twelve cores.

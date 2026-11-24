@@ -243,3 +243,11 @@ A little more a step than the spike it came from (3.9), since the ground and the
 - **The lazy kernel, which is what runs, is no slower.** The dense kernel with nothing happening took 1.52 s before and 1.88 s after; the two were run at different moments on a machine doing other work, the busy conditions go the other way, and it was not repeated, so whether that is the change or the machine is not known.
 - **The hashes are not the ones in the table of phase 2 above** (2026-11-13), on either commit. The spike counts and the edges delivered are the same as there. The state a hash is taken of has changed since that table was made; which change it was has not been looked up.
 - **With graded neurons**: the first experiment on the whole network, fourteen arms of two runs of one simulated second, ten of the arms with 95,501 graded neurons, took 140 s on twelve cores ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]). A timing of one fly with graded neurons, by condition, has not been made.
+
+## Senders in the kernel (2026-11-24)
+
+The same command on the commit that gave the kernel senders, graded cells that are not neurons of the graph ([[outer photoreceptors]]). No fly in the benchmark has one.
+
+- **Every result hash is the one in the table above**, for all eight rows, with the same spikes and edges delivered: a fly with no sender runs as it did.
+- **Times** (wall seconds per simulated second, best of the runs; the machine was doing other work, and the dense rows are slower than above by more than this change could explain): silent 2.31 dense and 0.000 lazy; sugar 4.07 and 3.15; hubs 4.60 and 4.19; visual 4.46 and 4.00. Not repeated on a quiet machine.
+- **With the stand-in**: seven arms of two runs of one simulated second, every cell of the optic lobes graded, four of the arms with the stand-in's senders, took 79 s on twelve cores ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]). One fly with senders against one without has not been timed ([[backlog]]).

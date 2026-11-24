@@ -131,6 +131,18 @@ From [[D002 the lineage preset|D002]] (2026-11-24).
 - **The comparison of signs between the two connectomes has no kept tool.** The lists in `signs-carried-from-the-other-connectome.json` and `candidates-*.json` came from a scratch script. If the comparison is wanted again it belongs in `tools/validate` beside `counts`.
 - **The count tables by pair of cell types take pairs with 20 contacts in the female whatever the male has**, which lets in pairs that are small in the male only. The experiments of 2026-11-21 name those tables by digest, so the rule was left as it is; a table by pair with the criterion on both sides is not written.
 
+## The stand-in for the outer photoreceptors: what is left
+
+Built 2026-11-24 as something a run switches on ([[outer photoreceptors]]). Left out or still to do:
+
+- **The simulated eye does not light the outer photoreceptors or the senders.** The harness's `ommatidium` entries reach R7 and R8 by `eye_column`, as firing rates. Light on a column is so far an experiment's `light` ([[Q023 photoreceptor columns|Q023]], step 6).
+- **The Python package and the app have none of it**: no senders, no `stand_ins`, no `light`, no `optic_column` in a selector made from Python.
+- **A recording does not hold the senders or the current on them.** A run with the stand-in made through `Live::act` is not reproduced from its recording alone.
+- **Cells it does not reach**: the amacrine cells, L4, and L3 on the left side, because the dataset places none of them in a column. L3's column could be inferred from its partners that have one and checked on the right side, where the dataset gives it.
+- **Nothing reaches a sender.** The contacts back onto a photoreceptor (9 on average) could be stood in for from the whole columns in the same way.
+- **Why some columns have seven to eleven outer photoreceptors** was not looked into; they get no sender.
+- **A sender is stepped at every step.** At most 1,771 of them; not timed against a fly without ([[benchmarks]]).
+
 ## Graded neurons: what is left
 
 Built 2026-11-24 as something a run switches on ([[graded neurons]]). Left out or still to do:
@@ -141,7 +153,7 @@ Built 2026-11-24 as something a run switches on ([[graded neurons]]). Left out o
 - **No timing of one fly with graded neurons** by condition ([[benchmarks]]), and no piece of the real graph among the golden files.
 - **If the cost needs it**: let a graded neuron send at most once in a set number of steps ([[graded neurons]], section 6).
 - **A neuron holding a current is always awake** in the lazy kernel, so 6,098 lit photoreceptors are stepped at every step. With a level this could be made to sleep.
-- **The stand-in for the outer photoreceptors** and **the photoreceptor's response to light** ([[Q023 photoreceptor columns|Q023]], steps 4 and 5).
+- **The stand-in for the outer photoreceptors** is built (2026-11-24; what is left of it is the next section). Still to do: **the photoreceptor's response to light** ([[Q023 photoreceptor columns|Q023]], steps 4 and 5).
 - **The receptors' own spontaneous firing as a declared stand-in** ([[Q016 resting state|Q016]]): decided on 2026-11-24 to be built switchable and on in no preset; not built.
 
 ## A mirror in the world

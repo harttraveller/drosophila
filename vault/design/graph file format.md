@@ -334,6 +334,8 @@ Not part of the file. The core carries small tables of what is known about a dat
 | Column | Dataset | What it is | Source |
 |---|---|---|---|
 | `eye_column` | `malecns-v1.0` | The column of the medulla a neuron belongs to, as its two hex coordinates (`12_07`), for the L1, R7 and R8 neurons assigned to columns: 892 columns on the right, 880 on the left. With `side` it names one ommatidium | Berg et al. 2025, supplementary table of optic column assignments; written by `uv run validate columns` |
+| `optic_column` | `malecns-v1.0` | The same name of a column, for every neuron that can be given one: 29,694 neurons. Three grounds of different standing: the dataset's annotation of fifteen cell types (`assignedOlHex1`, `assignedOlHex2`; 23,720 neurons), the spreadsheet's R7 and R8 (2,631), and for an outer photoreceptor the column most of its contacts onto L1, L2, L3 and T1 go to (3,343; the project's inference, [[outer photoreceptors]]). `eye_column` is kept as it was | The dataset's annotation table, the same spreadsheet, and the published graph file; written by `uv run validate columns` |
+| `outer_photoreceptors` | `malecns-v1.0` | For a neuron with an `optic_column`: how many outer photoreceptors its column has in the dataset, as text (`0` to `11`; the fly's column has six) | Counted from `optic_column` when the file is opened |
 
 A table is written by a tool from a published source and never by hand. A neuron the build left out of the graph is skipped.
 

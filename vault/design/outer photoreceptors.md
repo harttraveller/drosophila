@@ -1,4 +1,4 @@
-What stands in for the outer photoreceptors the dataset does not hold, so that light can be put on every column of the eye. Designed on 2026-11-24 for [[Q023 photoreceptor columns|Q023]], step 4, after the user said to go on with the eye. It is a stand-in in the sense of the project's rules: it supplies a part of the fly the data lacks, decides nothing, is declared here and in [[deviations]], is the same for every fly, and is off unless a run switches it on. No preset has it.
+What stands in for the outer photoreceptors the dataset does not hold, so that light can be put on every column of the eye. Designed on 2026-11-24 for [[Q023 photoreceptor columns|Q023]], step 4, after the user said to go on with the eye. It is a stand-in in the sense of the project's rules: it supplies a part of the fly the data lacks, decides nothing, is declared here and in [[deviations]], is the same for every fly, and is off unless a run switches it on. No preset has it. **Built and run the same day**: it does what is said here, and section 8 says what the run gave.
 
 ## Contents
 
@@ -9,6 +9,7 @@ What stands in for the outer photoreceptors the dataset does not hold, so that l
 5. Light, in an experiment
 6. The experiment, written before the code
 7. What it is not
+8. What it gave
 
 ## 1. What is missing
 
@@ -66,3 +67,13 @@ Counted by `scripts/eye-cells/cartridges.py` on the published MaleCNS graph file
 - **Not where a column looks.** Which direction a column's light comes from is [[Q023 photoreceptor columns|Q023]], step 1.
 - **Not complete.** The amacrine cells, L4 and the left side's L3 get nothing from it.
 - **Not in the Python package or the app.**
+
+## 8. What it gave
+
+2026-11-24. The code: [lamina.rs:78](../../crates/drosophila-core/src/sim/lamina.rs#L78) `pub struct Lamina {` for the columns and the stand-in, [graded.rs:241](../../crates/drosophila-core/src/kernel/graded.rs#L241) `pub(super) fn step_senders(` for the kernel's part, [annotations.rs:73](../../crates/drosophila-core/src/data/annotations.rs#L73) `pub fn optic_columns(` for each neuron's column.
+
+- **Checked as designed.** In the dense kernel a fly with senders gives, on its neurons, the same voltages to the last bit as a fly whose graph has each sender as a graded neuron; the lazy kernel agrees to a billionth of a millivolt (`crates/drosophila-core/tests/senders.rs`). A fly with no sender has the checkpoint and the result hashes it had ([[benchmarks]]).
+- **The run** ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]): L1 and L2 of a column with no photoreceptor come within 3 mV of those of a whole column, dark and lit. 11 of 14 expectations met; the three not met are small movements where none was predicted.
+- **What it showed about the eye** ([[findings#46. With every column given its photoreceptors, every L1 and L2 sits below where its release stops, and the only ones that were in range were the ones light could not reach|finding 46]]): with every column whole, every L1 and L2 is below where its release stops. That is [[Q032 where a graded cell rests|Q032]], and it is now the same in every column.
+- **Changed from the design:** nothing.
+- **Still left out:** the amacrine cells, L4, the left side's L3, anything back onto a sender; the Python package and the app; a recording does not hold the senders or their light ([[backlog]]).

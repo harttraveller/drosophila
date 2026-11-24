@@ -14,6 +14,7 @@ With every entry here left unused, the kernel is the published model: it matches
 8. The jointed body: stand-ins
 9. The lineage preset
 10. Neurons that do not spike
+11. Outer photoreceptors the dataset lacks: a stand-in
 
 ---
 
@@ -29,6 +30,7 @@ With every entry here left unused, the kernel is the published model: it matches
 | The `settled` preset: five changes to signs and weight | Model preset | No. The default is the published model | Unknown. Section 5 |
 | The `lineage` preset: six rules for signs and weight, each with its evidence | Model preset | In the app, yes, since 2026-11-24: Simulate opens under `latest`, which points to it (the user's choice). Elsewhere a run names its preset; the graph file that is built is the published model's | Closer in its signs, by the evidence of each rule; not shown closer in what the network does. Section 9 |
 | Neurons that do not spike: a graded neuron and the four constants of its release | Kernel | No. A run marks the neurons; no preset does | Closer in kind, since the fly's early visual cells do not spike. Not closer in what the cells then do: the constants are measured by no source. Section 10 |
+| A stand-in for the outer photoreceptors the dataset lacks: one sender for each column with fewer than six | Kernel and bench | No. A run names it; no preset does | Closer in what reaches the lamina: every column is then held and lit as a whole one is. Not a photoreceptor: no feedback onto it, no adaptation. Section 11 |
 | Per-fly gain, weight overlay, silencing; modulatory edges kept in the graph file | Kernel and graph file | Neutral until used | None until used. Section 6 |
 | A step of 0.5 ms | Model constant | No | Further: readouts move by 2% to 18% on MaleCNS ([[fidelity]], section [[fidelity#9. Step size\|9]]) |
 | 32-bit state; the lazy kernel | Kernel | Yes | None measurable: same spike counts ([[fidelity]], sections [[fidelity#2. The kernel against Brian2\|2]] and [[fidelity#10. 32-bit against 64-bit state\|10]]) |
@@ -172,7 +174,7 @@ Added 2026-11-24 ([[D002 the lineage preset|D002]] has the evidence for each rul
 
 ## 10. Neurons that do not spike
 
-Added 2026-11-24 ([[graded neurons]] is the design; [[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]], the first run). A fly can mark neurons graded: [graded.rs:52](../../crates/drosophila-core/src/kernel/graded.rs#L52) `pub struct Release {`. Such a neuron keeps the published model's two equations and never fires; it releases by its voltage, all the time, and a receiving neuron's synaptic variable is drawn to the level its graded senders hold. No neuron is graded unless a run marks it, and no preset marks any. With none marked the model is the published one to the bit.
+Added 2026-11-24 ([[graded neurons]] is the design; [[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]], the first run). A fly can mark neurons graded: [graded.rs:61](../../crates/drosophila-core/src/kernel/graded.rs#L61) `pub struct Release {`. Such a neuron keeps the published model's two equations and never fires; it releases by its voltage, all the time, and a receiving neuron's synaptic variable is drawn to the level its graded senders hold. No neuron is graded unless a run marks it, and no preset marks any. With none marked the model is the published one to the bit.
 
 | Departure from the published model | What it stands for | What would replace it |
 |---|---|---|
@@ -186,3 +188,18 @@ Added 2026-11-24 ([[graded neurons]] is the design; [[fidelity]], section [[fide
 - **It takes no decision for the fly, is the same for every fly, and is off unless a run switches it on.**
 - **The light in the first run is not part of this**: it is a current held on the photoreceptors by the experimenter (section 2), and its results are labelled so.
 
+
+## 11. Outer photoreceptors the dataset lacks: a stand-in
+
+Added 2026-11-24 ([[outer photoreceptors]] is the design; [[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]], the counts and the first run). A column of the fly's lamina has six outer photoreceptors. MaleCNS holds a third of them, and more than half of its columns have none. A run can give the fly one sender for each column with fewer than six ([lamina.rs:217](../../crates/drosophila-core/src/sim/lamina.rs#L217) `pub fn install<R: Real>(`; [graded.rs:215](../../crates/drosophila-core/src/kernel/graded.rs#L215) `pub(super) struct Sender<R> {`), with `"stand_ins": ["outer photoreceptors"]` in a variant. No preset has it, and without it nothing is changed.
+
+| Stand-in | What it stands for | Numbers and where they are from | What would replace it |
+|---|---|---|---|
+| One sender for each column with fewer than six outer photoreceptors: a graded cell that is not a neuron of the graph, with a current, a voltage and a release | The outer photoreceptors of that column that the dataset does not hold, together | That a whole column has six: the fly's anatomy, not a count from this dataset. The release rule and its constants are the graded neuron's (section 10) | The photoreceptors themselves, in a dataset whose lamina is whole |
+| Its contacts onto the column's L1, L2, L3 and T1 are what six photoreceptors make in a whole column, times the share missing | The missing photoreceptors' synapses | 212, 221, 38 and 6 contacts: the medians over the dataset's 240 columns with exactly six. Written by no hand: the core works them out from the graph. The sign is the model's for the dataset's own photoreceptors | Each column's own contacts |
+| An outer photoreceptor's column is read from where its contacts go | The column a photoreceptor's axon ends in, which the dataset does not state | `optic_column`, written by `uv run validate columns`; 3,343 of 3,377 placed | An assignment by the dataset's authors |
+| Nothing reaches a sender, and it reaches no amacrine cell, no L4, and on the left side no L3 | Nothing: these are left out. A photoreceptor of the dataset receives 9 contacts on average and makes 2 onto amacrine cells and L4 | The dataset places none of those cells in a column | Columns for those cells |
+
+- **Expected effect.** Closer in what the lamina receives: its cells are held in the dark and moved by light alike in every column ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]). It does not make the eye work: with it every L1 and L2 is out of its range in the dark ([[findings#46. With every column given its photoreceptors, every L1 and L2 sits below where its release stops, and the only ones that were in range were the ones light could not reach|finding 46]]).
+- **It takes no decision for the fly, is the same for every fly, and is off unless a run switches it on.**
+- **Light is not part of it.** A variant's `light` is a current held on the photoreceptors of named columns and on their senders: an experimenter's input (section 2), and its results are labelled so.

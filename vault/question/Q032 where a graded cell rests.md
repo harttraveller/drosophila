@@ -5,7 +5,6 @@ status: open
 opened: 2026-11-24
 kind: both
 raised-by: agent
-needs: the stand-in for the outer photoreceptors that the dataset lacks, to see single columns
 ---
 The model can now have neurons that do not spike ([[graded neurons]]). Their release is set by four numbers that are the same for every cell and that no source measures. With them, the cells of the lamina and medulla are pushed in the dark to where their release stops, and light then reaches Tm3 and not Mi1. What sets each cell's working point in the fly is not known to the project.
 
@@ -45,6 +44,7 @@ Everything the eye does after the photoreceptor depends on each cell being insid
 - **The lamina cells' mean voltage hardly moves between dark and light**: under 5 mV ([[Zheng 2006#^c32]]), and their responses are transient ([[Zheng 2006#^c05]]). In the model they fall by 20 mV and stay there for as long as the light is on.
 - **Models set the working point by hand or by fitting.** One gives L1 to L3 a leak level of −20 mV where every other cell has −50, with release above −50 ([[Borst 2025#^c09]], [[Borst 2025#^c10]]), and fits an input and an output gain for each of 65 cell types ([[Borst 2025#^c08]]); it could not match the lamina's step responses as well without a current that pulls the cell back ([[Borst 2025#^c22]], [[Borst 2025#^c28]]). Another fits a threshold for each cell type ([[Groschner 2022#^c20]]).
 - **In the model** ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]): a photoreceptor's release at rest alone holds an L1 that has the median 123 contacts 20.6 mV down, at the floor; L2, Mi1, Tm1 and Tm2 are below it on average with every optic lobe cell graded; halving and doubling the rate does not change which cells answer light.
+- **With the missing photoreceptors stood in for** ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]; [[findings#46. With every column given its photoreceptors, every L1 and L2 sits below where its release stops, and the only ones that were in range were the ones light could not reach|finding 46]]): every L1 sits 37 to 39 mV below rest in the dark and every L2 65 to 68 mV, in every column, against a floor of release 20 mV below rest. Six photoreceptors' release at rest is worth 35 mV on an L1 (212 contacts). The L1 cells that were within range in the first run were those of columns with no photoreceptor. Single columns can now be lit and read.
 - **The model's cells have no floor to their voltage.** A fly's cell cannot go below the reversal potential of the channel that inhibits it; here L2 reaches 82 mV below rest.
 
 ## Hypotheses
@@ -59,12 +59,13 @@ Everything the eye does after the photoreceptor depends on each cell being insid
 
 - 2026-11-24: the first run, with the constants as designed and `release_rate` halved and doubled ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]). Nothing was changed after seeing it.
 - 2026-11-24, later: the user found Laughlin 1987 and Uusitalo 1995a behind paywalls, and a public index of works lists no open copy of either. Six open sources were listed in their place from the works that cite them (Weckström 2010, Uusitalo 2000, Rusanen 2016, Mansour 2026, Kashef 2026a and 2026b). Only [[Mansour 2026]] could be fetched by a program and was read (48 claims); it gives no curve of release. The others are free to read and are for the user to save: Weckström 2010 first, which by its abstract is about what re-sets the synapse's working range.
+- 2026-11-24, after that: the stand-in for the missing outer photoreceptors was built and run ([[outer photoreceptors]]). Nothing about release was changed.
 - 2026-11-24, last: the user saved Weckström 2010; it was read into the vault (53 claims, numbers looked at on the page). It gives the mechanism that re-sets the synapse in the blowfly and, second-hand, three of Laughlin 1987's numbers. No constant was changed.
 - 2026-11-24: PubMed searched for recordings of the first synapse; thirteen sources added to the index, three abstracts read. Four that are open access were fetched and read into the vault the same day: [[Juusola 1995a]] (74 claims), [[Zheng 2009]] (50), [[Nikolaev 2009]] (47), [[Freifeld 2013]] (36).
 
 ## Next step
 
-1. Build the stand-in for the outer photoreceptors the dataset lacks ([[graded neurons]], section 11), so that every column is lit and a single column can be read. Half of what the first run measures is cells light cannot reach.
+1. **Done 2026-11-24**: the stand-in for the outer photoreceptors the dataset lacks ([[outer photoreceptors]]). Every column can be lit and a single column read.
 2. Read, once the user has saved them, the rest of the sources listed in [the index of sources](../../vault/source/index.md) on 2026-11-24 in place of the two that cannot be had ([[Weckstrom 2010]] is read): Uusitalo 2000 first, for where release stops, then Rivera-Alba 2011 for the contacts of a *Drosophila* cartridge. Nothing is to be set from an abstract. The curve of release against voltage itself (Laughlin 1987) may stay out of reach; a second-hand report of it in a source that is read goes under that source's leads and is said to be second-hand wherever it is used.
 3. Write H2 as an arm before any code for it: what a release that forgets a steady level would have to do to the first table of section 32. H5 is one form of it and is written as a second arm, with its time constant and its width from the blowfly said to be the blowfly's.
 
