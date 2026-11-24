@@ -118,6 +118,14 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c10|c10]] *measurement*. Line6 (about 7 local neurons per lobe) has 7 ± 1 GABA-positive cells, 0 Cha-positive and 0.4 ± 0.5 negative for both; Line3 and Line4 each have about 1 ± 1 Cha-positive cell among about 30 labelled.
 - [[Chou 2010#^c11|c11]] *observation*. The cells that are GABA-negative and Cha-positive among the cells labelled by GH298 (Line4) were excluded from its count of local neurons because they are projection neurons by single-cell clone analysis.
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c45|c45]] *observation*. Table 1 gives the sign of the response to ON and OFF stimuli, time course and transmitter of L1 to L5: L1 to L4 hyperpolarise to ON and depolarise to OFF, L5 the reverse; transmitters are glutamate for L1 and acetylcholine for L2 to L5.
+- [[Currier 2023#^c71|c71]] *observation*. Table 2 lists, for the ON-pathway medulla cells, the temporal class, selectivity, transmitter and where the output lands on T4: Mi1 ACh, centre; Mi4 GABA, trailing edge; Mi9 glutamate, leading edge; Tm3 ACh, centre; CT1 (medulla) GABA, trailing edge.
+- [[Currier 2023#^c72|c72]] *observation*. Table 2 lists, for the OFF-pathway medulla cells: Tm1 ACh, centre; Tm2 ACh, centre; Tm4 ACh, centre; Tm9 ACh, leading edge; CT1 (lobula) GABA, trailing edge, all feeding T5.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -148,6 +156,7 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 - [[Davis 2020#^c24|c24]] *observation*. All seven R8 targets that are in the dataset and identified by electron microscopy (Dm9, Mi1, Mi4, Mi15, R7, L1, Tm20) express one or more nicotinic subunits.
 - [[Davis 2020#^c27|c27]] *interpretation*. From the transcripts and the targets' receptors, the authors conclude that R8 cells have a dual histaminergic and cholinergic phenotype; the spatial pattern fits either co-release or separately regulated release from different vesicles at the same sites.
 - [[Davis 2020#^c38|c38]] *observation*. The inputs to T5 (Tm1, Tm2, Tm4, Tm9) are all cholinergic, whereas the inputs to T4 are a mixture of GABAergic (C3, Mi4), cholinergic (Mi1, Tm3) and glutamatergic (Mi9) cell types, which the authors take to suggest different input signs.
+- [[Davis 2020#^c54|c54]] *observation*. The inner (colour vision) R8 photoreceptors carry the tagged cholinergic protein VAChT-HA in their medulla terminals, including the dorsal rim R8 cells, which are specialised for polarised light and express rhodopsin Rh3, otherwise expressed in R7 cells.
 
 ### [[Eckstein 2024]]
 
@@ -177,6 +186,15 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
 - [[Fendl 2020#^c21|c21]] *observation*. Dα7 overexpressed in Mi1, a cell said by RNA sequencing not to express Dα7, goes to medulla layers 1 and 5, where Mi1 receives cholinergic input.
 - [[Fendl 2020#^c22|c22]] *interpretation*. The tagged Dα7 line marks nicotinic acetylcholine receptors in general and cannot show which subunits a synapse has.
 - [[Fendl 2020#^c23|c23]] *observation*. Overexpressed Dα7 is stronger in medulla layer 10 and lobula layer 1 than the endogenous protein, as judged by an antibody and by a Trojan-Gal4 line.
+- [[Fendl 2020#^c32|c32]] *interpretation*. The Dα7 sites in the centre of T4 and T5 dendrites are taken to be the cholinergic input of the central, fast, excitatory arm of the motion detector model: from Mi1 and Tm3 for T4, and from Tm1, Tm2 and Tm4 for T5.
+
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c24|c24]] *observation*. L1 is glutamatergic and L2 is cholinergic, though both receive closely matched R1 to R6 input in the lamina.
+- [[Gao 2008#^c25|c25]] *observation*. The ort driver intersected with the choline acetyltransferase driver was expressed in cholinergic Ort-expressing cells, which included L2, Tm2, Tm9 and Tm20.
+- [[Gao 2008#^c27|c27]] *observation*. Among the Ort-expressing neurons of the medulla, many were cholinergic or glutamatergic, few GABAergic, and none serotonergic or dopaminergic.
 
 ### [[Groschner 2022]]
 
@@ -234,6 +252,13 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 - [[Liu 2022#^c31|c31]] *model*. The model's cholinergic synaptic reversal potential is set to −10 mV.
 - [[Liu 2022#^c47|c47]] *interpretation*. The authors expect their predictions to apply to other cholinergic connections in the fly brain, and that synapses with other transmitters and receptors will meet different driving forces and conductance waveforms.
 
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c18|c18]] *anatomy*. Connections are predicted to be excitatory or inhibitory from the neurotransmitter predicted for the sending cell; most Dm types are predicted glutamatergic or GABAergic, all 14 Pm types GABAergic, and the existing Tm types generally cholinergic except three glutamatergic Tm5 types.
+- [[Matsliah 2024#^c19|c19]] *anatomy*. Tm5c is glutamatergic and Tm5a and Tm5b cholinergic, by the molecular and morphological studies the authors correspond with.
+
 ### [[McCarthy 2011]]
 
 Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
@@ -258,6 +283,13 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 - [[Minnick 2026#^c30|c30]] *anatomy*. The antennal-lobe local neurons are, by predicted transmitter, 161 glutamatergic, 146 GABAergic, 105 cholinergic, 14 serotonergic and 3 octopaminergic.
 - [[Minnick 2026#^c31|c31]] *model*. Both APL neurons are predicted cholinergic, so in the model they excite the Kenyon cells, while the connectome's own annotation lists GABA as verified for the APL.
 - [[Minnick 2026#^c52|c52]] *model*. The valence that sets approach or avoidance is the spike count of the approach-driving MBONs minus that of the avoidance-driving MBONs; of the 104 MBONs, 75 drive approach, 25 avoidance, 4 unsigned.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c39|c39]] *measurement*. Neurons predicted to release GABA take part in about 13 per cent fewer connections per presynapse than glutamatergic or cholinergic ones.
+- [[Nern 2025#^c42|c42]] *interpretation*. About half of the cell types of the optic lobe are cholinergic, taken as probably excitatory, and half express GABA or glutamate, taken as probably inhibitory.
 
 ### [[Ozdil 2026]]
 
@@ -338,3 +370,9 @@ Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C;
 - [[Yaksi 2010#^c48|c48]] *observation*. eLN-to-iLN synapses were almost completely blocked by either Cd2+ or mecamylamine.
 - [[Yaksi 2010#^c74|c74]] *measurement*. The probability of finding a connection from a randomly chosen PN onto an eLN was 100%.
 - [[Yaksi 2010#^c56|c56]] *interpretation*. Figure S1's summary: eLN-to-PN synapses are largely electrical, PN-to-eLN and eLN-to-iLN synapses are largely nicotinic cholinergic with an added electrical component.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c23|c23]] *model*. The model assumes that the feedback uses a transmitter that opens depolarising conductances on the photoreceptor terminals, possibly glutamate and/or acetylcholine.

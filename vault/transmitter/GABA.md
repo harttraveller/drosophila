@@ -116,6 +116,14 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c33|c33]] *interpretation*. The authors read the high spontaneous firing of pan-glomerular local neurons as a sign that they broadcast tonic inhibition across the lobe, and the inhibition of these cells by odours, because they are mainly GABAergic, as a disinhibition of the whole lobe in an odour.
 - [[Chou 2010#^c34|c34]] *interpretation*. The authors suggest that local neurons that avoid pheromone glomeruli and fire an early burst may inhibit the first 100 ms of projection neuron responses, when projection neuron firing peaks, and that selected pheromone glomeruli are left out of that inhibition.
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c58|c58]] *observation*. Amacrine cells provide GABAergic lateral inhibition to monopolar cells and feedback inhibition to photoreceptors; changing transmission in Lai alters the recovery time of photoreceptors and L2.
+- [[Currier 2023#^c71|c71]] *observation*. Table 2 lists, for the ON-pathway medulla cells, the temporal class, selectivity, transmitter and where the output lands on T4: Mi1 ACh, centre; Mi4 GABA, trailing edge; Mi9 glutamate, leading edge; Tm3 ACh, centre; CT1 (medulla) GABA, trailing edge.
+- [[Currier 2023#^c72|c72]] *observation*. Table 2 lists, for the OFF-pathway medulla cells: Tm1 ACh, centre; Tm2 ACh, centre; Tm4 ACh, centre; Tm9 ACh, leading edge; CT1 (lobula) GABA, trailing edge, all feeding T5.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -148,6 +156,8 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 - [[Davis 2020#^c42|c42]] *interpretation*. The authors suggest that some or all GABA-A receptors in L1 and L2 may be cation channels and not chloride channels, so that GABA could depolarise them; this rests on in vitro subunit findings of other studies and is not tested.
 - [[Davis 2020#^c43|c43]] *anatomy*. The main GABAergic inputs to L1 and L2 are the neurons C2 and C3, by synapse counts and the article's transmitter calls.
 - [[Davis 2020#^c44|c44]] *anatomy*. At single synapses of the reconstructed C2 cell in the medulla, postsynaptic cells with different GABA-A subunit profiles (Rdl and Grd) are found at the same synapse.
+- [[Davis 2020#^c60|c60]] *interpretation*. One speculative scenario: C2 cells, like Mi1, depolarise to light, and the GABA-gated cation channels (Grd and Lcch3) in L1 let C2 feed back negatively onto L1, returning its membrane potential nearer rest and speeding its response to later luminance changes.
+- [[Davis 2020#^c61|c61]] *interpretation*. If the GABA-A receptors in L1 were instead ordinary chloride channels, GABA would resemble the light response of L1 and give positive feedback, which the article finds less consistent with the transient response of L1 and L2 to light.
 
 ### [[Eckstein 2024]]
 
@@ -176,6 +186,13 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
     - contradicted by [[Fendl 2020#^c25]]
 - [[Fendl 2020#^c25|c25]] *observation*. Gaba-b-r1 transcripts were reported in T4/T5 by RNA sequencing, and the protein could not be confirmed there.
     - contradicts [[Fendl 2020#^c24]]
+- [[Fendl 2020#^c31|c31]] *interpretation*. Rdl on the proximal base of T4 and T5 dendrites, on the null side, is said to be the synaptic basis of null direction suppression.
+
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c27|c27]] *observation*. Among the Ort-expressing neurons of the medulla, many were cholinergic or glutamatergic, few GABAergic, and none serotonergic or dopaminergic.
 
 ### [[Groschner 2022]]
 
@@ -236,6 +253,12 @@ Adult female Drosophila melanogaster, 6 hours to 2 days after eclosion, raised a
 
 - [[Liu 2015#^c16|c16]] *observation*. Tonically active cool local neurons were found among both GABAergic and glutamatergic neurons.
 
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c18|c18]] *anatomy*. Connections are predicted to be excitatory or inhibitory from the neurotransmitter predicted for the sending cell; most Dm types are predicted glutamatergic or GABAergic, all 14 Pm types GABAergic, and the existing Tm types generally cholinergic except three glutamatergic Tm5 types.
+
 ### [[McCarthy 2011]]
 
 Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
@@ -277,6 +300,15 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c32|c32]] *interpretation*. The authors conclude that glutamatergic inhibition through GluClα and GABAergic inhibition through Rdl together mediate ON responses, and that GluClα is likely the receptor on all neurons postsynaptic to L1.
 - [[Molina-Obando 2019#^c41|c41]] *interpretation*. The authors take the fall in T4 calcium in the GluClα null to be GABAergic inhibition onto T4 dendrites, masked in the intact fly.
 - [[Molina-Obando 2019#^c44|c44]] *interpretation*. GluClα rescues mainly the peak part of the ON response and Rdl mainly the plateau, which the authors relate to GluClα desensitising fast while GABA receptors stay open as long as transmitter is present.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c39|c39]] *measurement*. Neurons predicted to release GABA take part in about 13 per cent fewer connections per presynapse than glutamatergic or cholinergic ones.
+- [[Nern 2025#^c40|c40]] *interpretation*. The fewer connections per presynapse of GABA neurons may mean a more targeted inhibition or a stronger GABA synapse.
+- [[Nern 2025#^c42|c42]] *interpretation*. About half of the cell types of the optic lobe are cholinergic, taken as probably excitatory, and half express GABA or glutamate, taken as probably inhibitory.
+- [[Nern 2025#^c47|c47]] *measurement*. Comparing the transmitter predicted for matched cell types in this volume and in FlyWire, 503 of 544 agreed (92.5 per cent), and 26 of the 33 mismatches not about histamine were glutamate here and GABA in FlyWire, with none the other way.
 
 ### [[Ozdil 2026]]
 

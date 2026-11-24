@@ -62,6 +62,13 @@ Female D. melanogaster, 1 to 4 days after eclosion, raised at 25 °C; ventral ne
 
 - [[Azevedo 2020#^c23|c23]] *observation*. The slope of the rising phase of the PSP grew with the rate of extension.
 
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c33|c33]] *interpretation*. The receptors found, GluClα, Rdl and Dα7, are ionotropic and fast and are presumed to add no temporal delay at the synapse; the slow, sustained signals of the two outer arms of the detector are said to be intrinsic to the input neurons.
+- [[Fendl 2020#^c34|c34]] *interpretation*. Slow metabotropic receptors for acetylcholine or GABA (for example Gaba-br2) are present in T4/T5 by RNA sequencing and could add a delay at the synapse; this cannot be excluded.
+
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
@@ -82,6 +89,14 @@ Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in
 Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
 
 - [[Groschner 2022#^c17|c17]] *model*. In the single-compartment model the small capacitive currents and their short time constants, compared with the steady-state amplitudes and the synaptic currents, made a differential equation for the voltage unnecessary, so the voltage was computed as the conductance-weighted mean of the reversal potentials.
+
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c28|c28]] *model*. Each synapse's conductance is a pulse of the stimulus passed through a rise stage and then a decay stage, each a first-order low-pass filter, times a Gaussian weight along the dendrite's preferred-null axis.
+- [[Gruntman 2018#^c29|c29]] *model*. In the first fitted solution the excitatory conductance has a rise time of 1.3 ms and a decay time of 6.2 ms, and the inhibitory one a rise of 1 ms and a decay of 307 ms.
+- [[Gruntman 2018#^c30|c30]] *model*. In the second fitted solution the excitatory conductance has a rise time of 1 ms and a decay time of 87 ms, and the inhibitory one a rise of 152 ms and a decay of 154 ms.
 
 ### [[Higuchi 2022]]
 

@@ -76,11 +76,54 @@ Female D. melanogaster, 2 to 3 days old, reared at 25 °C (recording temperature
 - [[Babski 2024#^c22|c22]] *measurement*. Cells were accepted only if their membrane potential was between −40 and −20 mV.
 - [[Babski 2024#^c23|c23]] *interpretation*. Fly neurons typically have membrane potential in the range of −40 to −20 mV, which the authors attribute to a persistent sodium conductance.
 
+### [[Behnia 2014]]
+
+Drosophila melanogaster, sex not stated, 1 to 2 days after eclosion, awake and immobilised, at room temperature (no number given); in vivo whole-cell current-clamp recording from the cell body of one medulla neuron per fly; light from a projector on a screen in front of the fly; voltage only, no spikes reported either way.
+
+- [[Behnia 2014#^c22|c22]] *observation*. The recorded cells sit near -60 mV once a small current is injected, and the authors say that holding between -50 and -60 mV did not change the character of the light responses; they take that range to span the likely physiological resting potentials.
+
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c10|c10]] *model*. The leak reversal potential is -50 mV for every neuron, except L1 to L3, where it is -20 mV.
+- [[Borst 2025#^c39|c39]] *interpretation*. A non-inactivating K-channel could produce the sag only if the cell's resting potential were rather hyperpolarized, whereas inactivating A-type K-channels could affect only the rebound.
+
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c13|c13]] *observation*. All fly photoreceptors depolarise in response to light.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
 
 - [[Dallmann 2026#^c04|c04]] *measurement*. At the start of tethered flight the spike rate and the membrane potential of RRN fell strongly and stayed low throughout flight.
+
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c01|c01]] *measurement*. In darkness the resting potential of wild-type (Canton-S) R1-R6 photoreceptors recorded in vivo was below -50 mV, and the response to a saturating bright pulse was above 40 mV.
+- [[Dau 2016#^c02|c02]] *measurement*. Dark-adapted wild-type R1-R6 photoreceptors rest at -61.8 ± 1.74 mV (mean ± SEM, 5 cells), in vivo.
+- [[Dau 2016#^c03|c03]] *observation*. Photoreceptors of the histamine-less mutant hdc JK910 rest about 6 mV more depolarised than wild type in darkness, in vivo.
+- [[Dau 2016#^c22|c22]] *interpretation*. Without the depolarising feedback conductances, a photoreceptor's resting potential in darkness settles to low values, hyperpolarised by its strong intrinsic potassium conductances.
+- [[Dau 2016#^c28|c28]] *interpretation*. Interneuron feedback is an excitatory input to R1-R6 photoreceptors that is stronger in darkness, because the lamina cells receive less histamine and so are more depolarised than in light; hence a photoreceptor's resting potential is more depolarised with feedback than without.
+- [[Dau 2016#^c36|c36]] *observation*. Feeding histamine to the mutant restores on- and off-transients in the ERG, and lowers the photoreceptors' resting potentials to the wild-type level (the rescued cells differ from the mutant's, p = 0.021, but not from wild type, p = 0.384).
+- [[Dau 2016#^c39|c39]] *measurement*. The mutant's resting potential was about 5.3 mV higher than wild type's before stimulation in the staircase experiment (p = 0.013).
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c38|c38]] *observation*. Ih, a hyperpolarisation-activated channel, is found in the dendrite area of T4 and T5 (medulla layer 10 and lobula plate layer 1, as the article writes it).
+
+### [[Fenk 2022]]
+
+Female Drosophila melanogaster (and D. suzukii for one figure), reared at 25 °C; 36 to 60 hours old for patch clamp, 2 to 5 days old for flight and walking; head fixed to the thorax and tethered; whole-cell current clamp from LC14, HS and VS cells with the bath at 25 to 26 °C; retina position followed by tracking the deep pseudopupil under infrared light.
+
+- [[Fenk 2022#^c09|c09]] *measurement*. The mean baseline membrane voltage of the six LC14 cells was −72.5 mV without optogenetic activation and −71.1 mV with it, with a standard deviation of 5.5 mV.
 
 ### [[Gouwens 2009]]
 
@@ -114,6 +157,14 @@ Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, col
 - [[Groschner 2022#^c19|c19]] *model*. The reversal potentials used for the model were −71 mV for glutamate, −21 mV for acetylcholine and −68 mV for GABA, with a leak reversal potential of −65.0 mV.
 - [[Groschner 2022#^c29|c29]] *measurement*. The peak voltage response of T4 to the ON edge was 18.10 ± 0.77 mV in wild type (53 cells) and 13.63 ± 1.05 mV with GluClα silenced (30 cells, P = 0.0008).
 
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c03|c03]] *measurement*. The membrane potential of recorded T4 cells was set to about −65 mV (not corrected for the liquid junction potential), which needed a constant hyperpolarising current of 0 to 3 pA.
+- [[Gruntman 2018#^c04|c04]] *observation*. The baseline membrane potential of T4 was typically stable before the stimulus.
+- [[Gruntman 2018#^c26|c26]] *model*. In the model the excitatory reversal potential is 0 mV, the inhibitory −70 mV and the resting potential −65 mV.
+
 ### [[Ho 2022]]
 
 Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
@@ -127,6 +178,19 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 - [[Hurkey 2023#^c12|c12]] *measurement*. Resting membrane potential of the flight motoneurons in the dissected preparation is about -60 mV.
 - [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
 - [[Hurkey 2023#^c43|c43]] *model*. The reversal potentials of the model are 55 mV for sodium and -72 mV for potassium.
+
+### [[Juusola 2001]]
+
+Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
+
+- [[Juusola 2001#^c01|c01]] *measurement*. In the dark the resting potential of the photoreceptor is between −60 and −75 mV, and a bright 1-ms flash depolarises it, to a maximum of about 75 mV in some cells, before it returns towards rest.
+- [[Juusola 2001#^c05|c05]] *measurement*. Under steady bright light the photoreceptor's mean potential levels off at 25 to 40 mV above the dark resting potential, and its voltage noise variance is much reduced.
+
+### [[Juusola 2017]]
+
+Adult Drosophila melanogaster, wild type (Canton-S and Berlin, red-eyed) and the histamine-free mutant hdc JK910, 2 to 10 days old, sex not stated; in vivo sharp-electrode recordings from R1-R6 photoreceptors at 19 or 25 °C (high-speed video of rhabdomeres at 21 °C), reared at 18 °C; and simulations of the authors' stochastic photoreceptor model.
+
+- [[Juusola 2017#^c01|c01]] *measurement*. Cells that were kept for study typically rested below -60 mV in darkness and gave responses above 45 mV to saturating light pulses.
 
 ### [[Kakaria 2017]]
 
@@ -207,3 +271,26 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 - [[Shiu 2024#^c06|c06]] *model*. The resting potential is set to -52 mV.
 - [[Shiu 2024#^c07|c07]] *model*. The reset potential after a spike is set to -52 mV, equal to the resting potential.
 - [[Shiu 2024#^c52|c52]] *interpretation*. The robustness to resting potential and threshold was not tested, because scaling W_syn is the same as scaling the distance between rest and threshold.
+
+### [[Song 2012]]
+
+Drosophila melanogaster R1-R6 outer photoreceptors. Whole-cell voltage clamp of dissociated ommatidia from newly eclosed w1118 flies at room temperature (20 ± 1 °C), and intracellular voltage recordings in vivo with sharp electrodes from wild-type red-eye flies at 25 °C (19 °C for the species comparison). A stochastic model of 30,000 microvilli with a Hodgkin-Huxley cell body, compared with those recordings.
+
+- [[Song 2012#^c21|c21]] *model*. The reversal potential of the light-sensitive channels is set to 0 mV, so each microvillus's current falls as the membrane depolarises.
+- [[Song 2012#^c22|c22]] *model*. The model's membrane voltage is initialised at the resting potential of -70 mV.
+- [[Song 2012#^c23|c23]] *model*. The conductance of the chloride leak sets the resting potential of the model cell, and the light-dependent conductance is not a separate part of the cell body, since the cascade stands for it.
+- [[Song 2012#^c27|c27]] *measurement*. Cells chosen for the recordings had a dark-adapted resting potential below -60 mV and responses above 50 mV to saturating light impulses.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c01|c01]] *measurement*. In the dark, the resting potential of a Drosophila photoreceptor recorded in the retina typically lies between -60 and -77 mV.
+- [[Zheng 2006#^c03|c03]] *measurement*. The resting potential of a photoreceptor axon in the lamina varies from -65 to -80 mV, and a bright pulse gives a rapid pre-spike or an enhanced rise followed by a depolarisation of 10 to 40 mV.
+- [[Zheng 2006#^c07|c07]] *measurement*. The resting potential of LMCs in the lamina varies from -40 to -70 mV.
+- [[Zheng 2006#^c13|c13]] *observation*. In vivo, dark-adapted wild-type and ort P306 photoreceptors have similar resting potentials and similar membrane impedances, the impedance being read from the voltage to a -0.01 nA step.
+- [[Zheng 2006#^c17|c17]] *measurement*. Warming shibire TS1 flies above 27 °C hyperpolarises their photoreceptors 10 to 15 mV below the resting potential of wild-type photoreceptors.
+- [[Zheng 2006#^c18|c18]] *measurement*. On warming from 20 to 30 °C the dark resting potential of a wild-type photoreceptor drops by 3.0 ± 5.2 mV (n = 8) and that of a shibire TS1 photoreceptor by 17.5 ± 6.2 mV (n = 8).
+- [[Zheng 2006#^c21|c21]] *interpretation*. The photoreceptor's more depolarised resting potential and faster voltage responses in wild type than in shibire TS1 at 28 °C are attributed at least partly to excitatory feedback from the lamina's interneurons, active in the dark as well as in light.
+- [[Zheng 2006#^c32|c32]] *observation*. The mean membrane potential of LMCs changed less than 5 mV when stimulation was switched from darkness to naturalistic light of different luminance, so mean light intensity had only a small influence on the mean LMC output.
+- [[Zheng 2006#^c33|c33]] *model*. In a schematic account with no feedback, phototransduction alone gives a 45 mV response from a resting potential of -85 mV (peaking near -40 mV); with feedback, the wild-type resting potential is -75 mV and the response peaks at -25 mV.

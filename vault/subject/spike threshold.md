@@ -68,6 +68,20 @@ Female D. melanogaster, 2 to 3 days old, reared at 25 °C (recording temperature
 
 - [[Babski 2024#^c13|c13]] *observation*. The four VUMd types have different average spike shapes; VUMd3 and VUMd4 have smaller and wider spikes than VUMd1 and VUMd2.
 
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c16|c16]] *model*. The activation function of every neuron in the main experiments is tanh, applied to the weighted sum of inputs less a threshold.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c35|c35]] *observation*. The voltage-gated sodium channel para is strongly present in the axonal fibres joining dendrite and axon terminal of T4 and T5.
+- [[Fendl 2020#^c36|c36]] *observation*. Pan-neuronally, para is sparse in the optic lobe: some bundles across the serpentine layer of the medulla and fibres in the chiasm between medulla, lobula and lobula plate.
+- [[Fendl 2020#^c37|c37]] *interpretation*. Whether T4 and T5 fire action potentials is left open: para, needed for sodium action potentials, lies in their axonal fibres, and functional studies are called for.
+
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
@@ -195,3 +209,16 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
 
 - [[Tobin 2017#^c42|c42]] *interpretation*. The current-voltage relationships of PNs are said to be fairly linear in the earlier study, so a passive model is taken as a first approximation; whether PN dendrites have voltage-gated conductances is not known.
+
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c02|c02]] *model*. In a model T5 neuron with a conventional sodium channel confined to the axon, action potentials evoked by depolarising dendritic current were readily detectable at the soma, even at extreme axial resistivity and soma diameter.
+- [[Vieira 2026#^c04|c04]] *model*. A model T5 neuron whose axonal sodium conductance matches the measured Para current does not produce repeated action potentials in response to depolarising current injection.
+- [[Vieira 2026#^c05|c05]] *model*. Spiking in the model T5 neuron was restored only when the Para inactivation curve was shifted leftward by at least 15 mV.
+- [[Vieira 2026#^c06|c06]] *measurement*. The Para sodium channel (isoform BG), coexpressed with tipE in S2R+ cells, has half-maximal activation at -41.1 ± 1.3 mV and half-maximal inactivation at -42.8 ± 2.2 mV, so the two voltages are almost the same.
+- [[Vieira 2026#^c07|c07]] *measurement*. Para gives a persistent current at membrane potentials between about -60 and -30 mV.
+- [[Vieira 2026#^c08|c08]] *observation*. Half-maximal activation and inactivation voltages of different splice variants of Para differ by 20 mV on average in other work; here the two are almost equal.
+- [[Vieira 2026#^c39|c39]] *model*. The leak conductance of the Hodgkin-Huxley-type thought experiment is 25 µS/cm² and its axonal sodium conductance 30 mS/cm².
+- [[Vieira 2026#^c40|c40]] *model*. With sodium channels moved from the axon to the whole cell at the same total conductance, the model T5 neuron stays silent for dendritic input that made it spike before, and a refit of the uniform conductance fails to restore the spike pattern.

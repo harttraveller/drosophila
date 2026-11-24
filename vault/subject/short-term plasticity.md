@@ -40,6 +40,12 @@ A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-bra
 
 - [[An 2026#^c11|c11]] *model*. The model omits neuromodulation, electrical synapses, plasticity and morphology, and assumes no firing at rest.
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c41|c41]] *interpretation*. Short-term depression of release and desensitisation of the receptor could each give L1 and L2 a sag but not a rebound; neither was modelled.
+
 ### [[Higuchi 2022]]
 
 A model, not an experiment. Female adult Drosophila whole brain, 18,728 neurons from FlyCircuit v1.2 (light-microscopy morphologies), multi-compartment Hodgkin-Huxley neurons, synapses placed by Peter's rule from distances, run on the supercomputer Fugaku with the NEURON K+ simulator; "Resting State" driven by Gaussian white noise current into one compartment per cell.
@@ -92,6 +98,13 @@ Female Drosophila melanogaster, 1 to 5 days old, raised at 25 °C, recorded at r
     - qualified by [[Mamiya 2018#^c11]]
 - [[Mamiya 2018#^c11|c11]] *measurement*. The extension-selective tonic responses grew over the three repeated swings, to 1.099 of the first and 1.176 of the second; the flexion-selective tonic responses in the same line fell to 0.927 and then rose to 1.016 (given as ratios of each response to the one before).
     - qualifies [[Mamiya 2018#^c10]]
+
+### [[Matulis 2020]]
+
+Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+
+- [[Matulis 2020#^c36|c36]] *interpretation*. Synaptic depletion of glutamatergic input is not the origin of Mi1 contrast adaptation; it arises downstream of L1 calcium signals.
+    - supports [[Matulis 2020#^c35]]
 
 ### [[Rozenfeld 2019]]
 

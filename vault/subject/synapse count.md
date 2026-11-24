@@ -131,6 +131,14 @@ Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), w
 - [[Berg 2026#^c24|c24]] *model*. A probabilistic graph traversal from the sensory neurons treats a neuron as certain to be reached when its upstream neuron makes up 30% or more of its inputs, with a linear rise in probability below that.
 - [[Berg 2026#^c39|c39]] *observation*. The cell type LHPV6q1 shows no wiring difference between male and female connectomes, although it is documented to differ between the sexes in electrophysiological properties including spontaneous firing rate.
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c05|c05]] *model*. Connection strength is the number of synapses and its sign is that of the presynaptic cell's transmitter and the postsynaptic receptor; the same rule gives the connections between neighbouring columns.
+- [[Borst 2025#^c08|c08]] *model*. Each cell type has an input gain, applied to all its input synapses, and an output gain, applied to all its output synapses, so the relative strengths set by synapse counts are kept.
+- [[Borst 2025#^c47|c47]] *anatomy*. On average the 13 fitted cell types receive 67% of their synaptic input from cells within the group, photoreceptors included, and 33% from other optic-lobe neurons.
+
 ### [[Braun 2024]]
 
 Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
@@ -161,6 +169,19 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c20|c20]] *measurement*. Each Line6 local neuron innervates on average 51.1 of the 54 glomeruli (131 cells, SEM 0.22); some glomeruli are nearly always innervated and a subset, most often VA1d, is often missed.
 - [[Chou 2010#^c21|c21]] *measurement*. The 161 patchy local neurons examined, from Lines 1, 3 and 5, innervate 161 different sets of glomeruli; each patchy cell takes about 13.1 ± 1.6 percent of the lobe volume (mean ± SD, 8 cells).
 
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c15|c15]] *model*. The input a neuron receives from a presynaptic neuron is taken to be proportional to the presynaptic activity and to the number of anatomical synapses between the two.
+
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c38|c38]] *anatomy*. R1 to R6 make strong synapses with L1, L2 and L3 and weaker ones with Lai and glia, through tetrad synapses in which one photoreceptor contacts four postsynaptic partners.
+- [[Currier 2023#^c61|c61]] *anatomy*. The main postsynaptic partners of L1 are Mi1 and Tm3; of L2, Tm1, Tm2 and Tm4; of L3, Mi1, Mi9, Tm9 and Tm20.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -175,6 +196,8 @@ Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell pa
 Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
 
 - [[Davis 2020#^c43|c43]] *anatomy*. The main GABAergic inputs to L1 and L2 are the neurons C2 and C3, by synapse counts and the article's transmitter calls.
+- [[Davis 2020#^c55|c55]] *anatomy*. Dm9 is a major presynaptic and postsynaptic partner of both R7 and R8, and is the only identified R7 or R8 target with both properties; other known targets appear to form few or no feedback synapses onto them.
+- [[Davis 2020#^c62|c62]] *anatomy*. L1 is the main input to both C2 and C3 cells, followed by the cholinergic L1 targets L5 and Mi1; the connections between L1 and C2 are strong and reciprocal.
 
 ### [[Eckstein 2024]]
 
@@ -206,6 +229,31 @@ A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of t
 - [[FPGAFly 2026#^c10|c10]] *model*. The connections are stored as 25.6M neuron-pair connections, each with a signed 18-bit weight.
 - [[FPGAFly 2026#^c14|c14]] *anatomy*. The largest fan-out of a neuron in the network is 11.2 thousand connections, and fan-out is heavy-tailed.
 
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c09|c09]] *anatomy*. Tm9 receives direct synaptic contacts from R8 and from L3.
+- [[Gao 2008#^c10|c10]] *anatomy*. A Tm5 cell, resembling Tm5a, receives direct synaptic contacts from R7 and from L3.
+- [[Gao 2008#^c11|c11]] *anatomy*. Tm2 receives synaptic contacts from L2 and L4 but not from R7 or R8, although it expresses Ort.
+- [[Gao 2008#^c14|c14]] *definition*. A synapse's direction of transmission is read from the T-bar ribbon in the presynaptic element.
+- [[Gao 2008#^c15|c15]] *anatomy*. Most R7 synapses are triads, and Dm8 supplies at least one of the three postsynaptic elements in essentially all R7 synapses.
+- [[Gao 2008#^c16|c16]] *anatomy*. Dm8 supplies about 38% of the identified elements postsynaptic to R7 terminals: 18 of 47.
+- [[Gao 2008#^c17|c17]] *measurement*. A single Dm8 cell overlaps 13 to 16 R7 terminals in stratum M6, 14.6 on average (SD 0.99, 15 cells).
+- [[Gao 2008#^c18|c18]] *anatomy*. Dm8 processes tile stratum M6 with partial overlap, so that each R7 terminal is presynaptic to one or two Dm8 cells.
+- [[Gao 2008#^c19|c19]] *anatomy*. Dm8 is presynaptic to Tm5 in stratum M6, and makes a few contacts onto a cell that resembles Tm9.
+- [[Gao 2008#^c32|c32]] *observation*. A presynaptic marker, synaptotagmin-HA, was found in the lobula axon terminals of all Ort-expressing Tm neurons examined, and also in their dendrite-like processes in the medulla, especially strata M7 to M10.
+
+### [[Garner 2024]]
+
+Adult female D. melanogaster brain, FAFB electron-microscopy volume (FlyWire v783), both optic lobes (the left lamina is partly detached); calcium imaging of ER neurons in 7 to 9 day old females, blue 450 nm stimuli, 2-photon, head-fixed; no recording from a photoreceptor or an optic-lobe cell.
+
+- [[Garner 2024#^c02|c02]] *anatomy*. The medulla has 782 Mi1 neurons on the left and 792 on the right in this brain.
+    - qualified by [[Garner 2024#^c03]]
+- [[Garner 2024#^c03|c03]] *anatomy*. A render of all Mi1 neurons of the right optic lobe is given as n = 796.
+    - qualifies [[Garner 2024#^c02]]
+- [[Garner 2024#^c14|c14]] *anatomy*. MeTu1 neurons receive their strongest input from Dm2 neurons that cover the whole visual field; on average 36 Dm2 neurons make 311 synapses onto one MeTu1 neuron.
+
 ### [[Gouwens 2009]]
 
 Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
@@ -219,6 +267,12 @@ Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in
 Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
 
 - [[Groschner 2022#^c25|c25]] *interpretation*. The differences between the model and the recordings could be due to selective synaptic delays or to the 15% of dendritic inputs from wide-field TmY15 and CT1 neurons that the model left out.
+
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c25|c25]] *model*. The model T4 is a passive, conductance-based cell on an EM reconstruction, with 99 excitatory and 55 inhibitory graded synapses (154 in all) spread along the dendrite in 11 intervals, 9 excitatory and 5 inhibitory per interval.
 
 ### [[Higuchi 2022]]
 
@@ -236,6 +290,19 @@ Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex viv
 - [[Ho 2022#^c15|c15]] *measurement*. In paired recordings R5 spikes gave a response in the EPG neuron in a minority of control pairs (4 of 30) and in more after sleep deprivation (8 of 25).
 - [[Ho 2022#^c21|c21]] *observation*. After sleep deprivation R5 neurons show more bouton-like puncta in single-cell dye fills, and a thicker ring; 12 h of recovery sleep reverses both.
 - [[Ho 2022#^c22|c22]] *measurement*. The GRASP signal between R5 and EPG neurons, relative to a tdTomato label, is larger after sleep deprivation.
+
+### [[Hoeller 2026]]
+
+Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right optic lobe, with the FlyWire female brain (v783b, left optic lobe) for one repeat. Eight visual-input cell types seeded a network model of information flow; its predictions were compared with published recordings (Table S2, not opened).
+
+- [[Hoeller 2026#^c05|c05]] *observation*. Columnar neurons make more synapses near the equator of the eye, but the input-normalised counts are more even across columns.
+- [[Hoeller 2026#^c07|c07]] *observation*. Large parts of both laminae, and with them many R1-R6 photoreceptors, are missing in the electron-microscopy dataset, and all lamina connectivity was left out of the analysis as less reliable.
+- [[Hoeller 2026#^c08|c08]] *observation*. Some R7 and R8 cells are missing or incompletely reconstructed; synthetic cells were added for 130 R7 and 113 R8 cells in the right optic lobe.
+- [[Hoeller 2026#^c09|c09]] *model*. Where an R7 or R8 cell was filled in, its connections between R7 and R8 were set to fixed synapse counts: 12 for R7 to R8 and 32 for R8 to R7.
+- [[Hoeller 2026#^c10|c10]] *model*. The other connections of a filled-in R7 or R8 were predicted by lasso regression from the synapse counts of the target cells in the column, with R-squared between 0.5 and 0.9 on held-out columns.
+- [[Hoeller 2026#^c11|c11]] *model*. Each connection's weight is its synapse count divided by the total postsynapses of the target cell.
+- [[Hoeller 2026#^c16|c16]] *anatomy*. Individual Mi4 neurons have R8 input weights from 0.001 to 0.177, which place them in layer 2 or layer 1.
+- [[Hoeller 2026#^c39|c39]] *observation*. The optic lobe dataset has about 53% average connection completion, with about 97% of presynaptic outputs and about 55% of postsynaptic inputs assigned to named neurons.
 
 ### [[Hurkey 2023]]
 
@@ -273,6 +340,46 @@ Adult female Drosophila melanogaster, 2-5 days after eclosion, raised at 25 °C 
 - [[Kazama 2009#^c20|c20]] *measurement*. Between 96 and 99.6 per cent of the spontaneous synaptic currents of a projection neuron have a time-locked partner in another projection neuron of the same glomerulus: 99.6 per cent (s.e.m. 0.1) in DM4 (3 pairs, all on opposite sides) and 96.1 per cent in DM6 (2 pairs).
 - [[Kazama 2009#^c21|c21]] *interpretation*. Each ORN axon is concluded to contact every projection neuron in its glomerulus.
 - [[Kazama 2009#^c29|c29]] *model*. In the model the number of release sites differs from ORN axon to ORN axon (Gaussian, mean 51, standard deviation 11), and 22 ORN fibres were given to each projection neuron, the result not depending on that number.
+
+### [[Kind 2021]]
+
+Adult female Drosophila melanogaster, right optic lobe, FAFB serial-section electron microscopy volume (Zheng et al. 2018), manual reconstruction of seven seed columns (four central, three dorsal rim); light microscopy of split-GAL4 and rhodopsin-reporter lines for confirmation. Wiring only: no physiology, no voltages, no time courses.
+
+- [[Kind 2021#^c01|c01]] *anatomy*. Over the seed columns (central and dorsal rim) 4043 synaptic connections from R7 and R8 were found, and 970 synaptic inputs to them.
+- [[Kind 2021#^c02|c02]] *anatomy*. A central R7 has on average 297 presynapses (range 274 to 322) and a central R8 on average 380 (range 356 to 417).
+- [[Kind 2021#^c03|c03]] *anatomy*. In the dorsal rim area an R7 has about as many presynapses as a central R7 (279 on average against 297), but an R8 has about 60% fewer (166 against 380).
+- [[Kind 2021#^c04|c04]] *anatomy*. Many synapses of the inner photoreceptors lie not in the medulla but on the axon bundles between lamina and medulla: 14% of R7's and 12% of R8's output synapses, and 16% of R7's and 27% of R8's input synapses.
+- [[Kind 2021#^c05|c05]] *anatomy*. The inner photoreceptors R7 and R8 of one ommatidium synapse onto each other: about 80% of the synaptic input to R8 from R7 was outside the medulla (mean 11.5 synapses per cell, range 9 to 17), and R8 gave R7 as many there (mean 10.3, range 5 to 13).
+- [[Kind 2021#^c06|c06]] *anatomy*. Over the four central seed columns R8 cells made 160 synapses onto R7 cells and R7 cells made 58 onto R8 cells, so R7 receives much more from R8 than R8 from R7.
+- [[Kind 2021#^c07|c07]] *anatomy*. Dm9 provided most of the synaptic input to R7 and R8 that did not come from other photoreceptors, 333 of 369 synapses (over 90%).
+- [[Kind 2021#^c08|c08]] *anatomy*. Six Dm9 cells took 16% of all R7 and R8 output synapses and gave 57% of all synaptic input to the seed columns' photoreceptors; one Dm9 cell occupied the seed columns and had the bulk.
+- [[Kind 2021#^c09|c09]] *anatomy*. The one Dm9 cell that occupied the seed columns received on average 92 synapses per seed column from R7 and R8 and gave 70 back; its input was biased to R8 (31% R7, 69% R8), its output was balanced (55% R7, 45% R8), and it contacted pale and yellow columns equally.
+- [[Kind 2021#^c10|c10]] *anatomy*. Dm9 cells in the dorsal rim also gave strong feedback to R7-DRA and R8-DRA; the pattern between R7, R8 and Dm9 is the same in central and dorsal rim columns.
+- [[Kind 2021#^c11|c11]] *anatomy*. Lamina cells L1 and L3 receive synapses from R7 and R8 in the medulla's distal layers and on the axons: 58% of the inner photoreceptor input to L1 and L3 was located in the optic chiasm.
+- [[Kind 2021#^c12|c12]] *anatomy*. Of the lamina monopolar cells, L3 was the strongest target of R7 and R8, with 80% of its inner photoreceptor input outside the medulla, in central and dorsal rim columns alike.
+- [[Kind 2021#^c13|c13]] *anatomy*. Over the four central seed columns L3 cells received 61 synapses from R7 and R8 (pale and yellow R7 19 and 17, pale and yellow R8 12 and 13), and L1 cells 38, mostly from pale R8 (21) and yellow R8 (14) with 3 from R7.
+- [[Kind 2021#^c18|c18]] *anatomy*. The cell types Mi1, Mi4 and Mi9, columnar cells with a role in the ON motion pathway, receive significant input from R7 and R8.
+- [[Kind 2021#^c19|c19]] *anatomy*. Over the four central seed columns Mi4 cells received 116 synapses, all from R8 (58 from pale and 58 from yellow R8), Mi1 cells 59, all from R8, and Mi9 cells 39.
+- [[Kind 2021#^c20|c20]] *anatomy*. Mi9 cells have strong pale and yellow biases in their photoreceptor input: R7 input 3 pale to 9 yellow, R8 input 26 pale to 1 yellow; 68% of Mi9's input was from pale R8.
+- [[Kind 2021#^c21|c21]] *anatomy*. In the dorsal rim, Mi1 and Mi9 receive markedly fewer synapses from R8-DRA than central Mi1 and Mi9 from R8, and Mi4 receives none (Mi1 3 per column on average, Mi9 4).
+- [[Kind 2021#^c22|c22]] *anatomy*. The lamina centrifugal cells C2 and C3 also receive photoreceptor input: C2 cells receive 26 synapses from R7 and R8 (20 from R7) over the central seed columns and C3 cells 3, all from yellow R8.
+- [[Kind 2021#^c23|c23]] *anatomy*. Lamina cells C2 and L3 also synapse back onto the inner photoreceptors, but very few synapses: C2 gave 5 to R7 and R8 and L3 gave 4 to pale R8.
+- [[Kind 2021#^c24|c24]] *anatomy*. A cell with processes in the distal medulla and in the chiasm that matches the octopaminergic neuron OA-AL2i3 made 5 synapses onto R7 and R8, in one yellow column only; the text calls it one of the rare cell types that make synapses onto photoreceptors.
+- [[Kind 2021#^c25|c25]] *anatomy*. The inner photoreceptors make infrequent synaptic contacts with glia as well as neurons.
+- [[Kind 2021#^c26|c26]] *anatomy*. Of the cells with more than two synapses from the photoreceptors, 224 were identified to cell type and 16 to cell class (240 of 244); these 240 account for 94% (3803 of 4043) of the photoreceptors' output synapses.
+- [[Kind 2021#^c27|c27]] *definition*. A pre-synapse was annotated wherever there was a T-bar on R7 or R8, and each had one annotated post-synaptic connection to every partner; synapse counts in the paper are numbers of these connections.
+- [[Kind 2021#^c28|c28]] *definition*. A target cell is called selective for R7 or R8 (or pale or yellow) when more than 65% of its input is from that source.
+- [[Kind 2021#^c29|c29]] *anatomy*. Dm8 cells are exclusively targets of R7 (no synapses from the seed column R8), and an individual R7 synapsed onto eight Dm8 cells on average (range 6 to 10).
+- [[Kind 2021#^c30|c30]] *anatomy*. Dm8 cells receive their densest R7 input in their home column (23% to 26% of a yellow-home cell's R7 input and 52% of a pale-home cell's) and weaker input from pale and yellow R7 cells spread irregularly around it, not just the nearest columns.
+- [[Kind 2021#^c31|c31]] *anatomy*. Dm11 was R7-selective (87% of its photoreceptor input from R7), covers about 9 columns, and two thirds of its seed-column input (44 of 63 synapses) was outside the medulla.
+- [[Kind 2021#^c32|c32]] *anatomy*. Dm2 is a columnar cell of one to two columns that took 77% of its seed-column photoreceptor input from R8 and 81% from pale cells.
+- [[Kind 2021#^c33|c33]] *anatomy*. Mi15 cells are R8-selective (91% of their seed-column input from R8) and 47% of their photoreceptor input was outside the medulla.
+- [[Kind 2021#^c34|c34]] *anatomy*. Tm5a, Tm5b, Tm5c and Tm20 cells were all found and are highly connected with R7 and R8, with a mean of 35 seed-column photoreceptor inputs per cell for Tm20, 27 for Tm5a, 23 for Tm5c and 24 for Tm5b.
+- [[Kind 2021#^c35|c35]] *anatomy*. Tm5a cells were innervated only by the R7 of their home yellow column, Tm5b by pale R7, Tm5c mostly by yellow R8, and Tm20, a columnar cell, selectively by R8.
+- [[Kind 2021#^c36|c36]] *anatomy*. ML1, a cell with a dendrite over about 20 medulla columns and an axon to the deepest layer of the lobula and the central brain, gets input only from R8s, pale and yellow, on average 25 synapses per cell from the seed columns; about 45 ML1 cells per optic lobe.
+- [[Kind 2021#^c37|c37]] *anatomy*. The seed columns' R7 cells gave 15% of their synapses to MeTu cells, which receive input only from R7 and project to the anterior optic tubercle; seven MeTu cells were found.
+- [[Kind 2021#^c38|c38]] *anatomy*. Most synapses of R7 and R8 go to a few cell types: in the central columns, Dm9 (445), Dm8 (396), MeTu (175), R7 (160) and Tm5c and Tm20 (140 each) head the list of 2707 synapses on 211 cells.
+- [[Kind 2021#^c39|c39]] *anatomy*. In the dorsal rim, R7-DRA and R8-DRA synapse onto each other as in the central columns: R7-DRA gave R8-DRA 13.7 synapses on average (4.9% of R7-DRA's output) and R8-DRA gave R7-DRA 36.0, with 48% and 15% of these outside the medulla.
 
 ### [[Lappalainen 2024]]
 
@@ -336,6 +443,14 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 - [[Liu 2022#^c45|c45]] *observation*. PN to Kenyon cell uEPSPs, from published recordings, were highly consistent with the PN-LHN relation between synapse density and amplitude, though modestly lower than predicted.
 - [[Liu 2022#^c46|c46]] *interpretation*. The relationship between synapse density and uEPSP amplitude is broadly similar across cell classes (PN-LHN, ORN-PN, PN-KC), but short-term plasticity matters to it.
 
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c04|c04]] *observation*. The automatic synapse detector misses the output synapses of photoreceptors, so the connection from photoreceptors to other types is qualitative and not quantitative, and the input fractions of other connections may be affected.
+- [[Matsliah 2024#^c09|c09]] *measurement*. The connection counts between the numerous types agree with an earlier reconstruction of seven medulla columns, with correlation 0.952 for the centre column and its six neighbours and 0.954 for the average of 100 columns and their neighbours.
+- [[Matsliah 2024#^c10|c10]] *anatomy*. T1 cells lack output synapses; the few outgoing T1 synapses found in the data were taken as false positives and discarded.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
@@ -358,6 +473,21 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 
 - [[Molina-Obando 2019#^c14|c14]] *interpretation*. T4/T5 still show ON responses at 2.5 µM picrotoxin when the responses of their main inputs Mi1 and Tm3 are gone, which the authors take to mean other neurons and a lack of local inhibition contribute to T4 responses.
 - [[Molina-Obando 2019#^c42|c42]] *interpretation*. ON selectivity is a multisynaptic computation that is robust to perturbations at individual synapses.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c26|c26]] *measurement*. Lamina cells and inner photoreceptors are undercounted in the volume: an estimated 2,777 lamina cells and 459 R7 and R8 photoreceptors are missing.
+- [[Nern 2025#^c30|c30]] *measurement*. About 600 unresolved bodies are R7 or R8 photoreceptors that were too incomplete or in columns that could not be called pale or yellow.
+- [[Nern 2025#^c34|c34]] *observation*. The lamina is the least complete neuropil of the optic lobe: the volume contains part of it, with stair-step edges, and the photoreceptor axons were hard to segment.
+- [[Nern 2025#^c35|c35]] *measurement*. Across the dataset 52.7 per cent of connections have both the presynaptic and the postsynaptic partner in a traced neuron (54.2 per cent without the lamina).
+- [[Nern 2025#^c36|c36]] *definition*. A connection is a presynapse paired with a postsynapse on another body, and presynapses are counted as T-bars.
+- [[Nern 2025#^c37|c37]] *measurement*. About 97 per cent of outputs through presynapses are assigned to a named neuron, against about 55 per cent of postsynapses.
+- [[Nern 2025#^c38|c38]] *measurement*. In the optic lobe the ratio of presynapses to postsynapses is about 1 to 6, kept across most layers.
+- [[Nern 2025#^c39|c39]] *measurement*. Neurons predicted to release GABA take part in about 13 per cent fewer connections per presynapse than glutamatergic or cholinergic ones.
+- [[Nern 2025#^c49|c49]] *measurement*. Most connections between optic lobe cells lie in the neuropils, but many lie in the chiasms: about 60 per cent of C2 to Mi15 connections are in the outer chiasm and about 30 per cent of Am1 to Tm3 connections in the inner chiasm.
+- [[Nern 2025#^c51|c51]] *interpretation*. The need for fast, high-resolution motion signals may be why the motion pathway has so many cells and synapses.
 
 ### [[Ozdil 2026]]
 

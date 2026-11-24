@@ -57,6 +57,25 @@ A simulation, not an experiment on a fly. The leaky integrate-and-fire whole-bra
 
 - [[An 2026#^c06|c06]] *model*. The synaptic delay is 1.8 ms.
 
+### [[Behnia 2014]]
+
+Drosophila melanogaster, sex not stated, 1 to 2 days after eclosion, awake and immobilised, at room temperature (no number given); in vivo whole-cell current-clamp recording from the cell body of one medulla neuron per fly; light from a projector on a screen in front of the fly; voltage only, no spikes reported either way.
+
+- [[Behnia 2014#^c35|c35]] *interpretation*. The authors point out that the recordings are at the cell body and the synapses onto T4 and T5 may add delay, so the true delays between the channels may be longer.
+
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c13|c13]] *model*. The connectome is run as a message-passing network for a fixed number of discrete steps, three by default and two to six in robustness checks, each step standing for one round of synaptic transmission.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c33|c33]] *interpretation*. The receptors found, GluClα, Rdl and Dα7, are ionotropic and fast and are presumed to add no temporal delay at the synapse; the slow, sustained signals of the two outer arms of the detector are said to be intrinsic to the input neurons.
+- [[Fendl 2020#^c34|c34]] *interpretation*. Slow metabotropic receptors for acetylcholine or GABA (for example Gaba-br2) are present in T4/T5 by RNA sequencing and could add a delay at the synapse; this cannot be excluded.
+
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
@@ -142,8 +161,20 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 - [[Shiu 2024#^c14|c14]] *model*. The delay from a spike to the change in the receiving neuron's potential is set to 1.8 ms.
 - [[Shiu 2024#^c53|c53]] *interpretation*. Robustness to the membrane time constant, the delay and the refractory period was not tested, on the argument that they only change overall firing rates.
 
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c26|c26]] *model*. A delay of 200 ms is added to the first and third input arms to make the three-arm detector.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
 
 - [[Yaksi 2010#^c69|c69]] *observation*. Differences between control and shakB2 PNs were often seen in the earliest epoch of the PN response.
+
+### [[Yang 2016]]
+
+Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.
+
+- [[Yang 2016#^c25|c25]] *interpretation*. Across four synapses (L2 to Tm1 and Tm2, L1 to Mi1 and Tm3), the postsynaptic voltage begins a short time after the presynaptic signal but develops more slowly, as if integrating it.

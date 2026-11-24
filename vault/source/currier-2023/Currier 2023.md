@@ -1,4 +1,635 @@
-## Sources
+---
+kind: source
+key: currier-2023
+title: "Visual processing in the fly, from photoreceptors to behavior"
+authors: Currier TA, Pang MM, Clandinin TR
+year: 2023
+journal: Genetics
+doi: 10.1093/genetics/iyad064
+stage: partial
+text: paper/PMC10213501.md
+conditions: A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text was read, the sections on the retina, lamina, medulla and lobula complex in full and the central-brain sections only for numbers on the eye; Tables 1 and 2 and the legends of Figures 3 to 5; from the publisher's XML
+---
+A review of fly vision from the compound eye to descending control. Read here only for the eye and the optic lobe up to the motion detectors T4 and T5: what the photoreceptors, the lamina and medulla cells are and signal, how the eye maps onto the lamina and medulla, and how direction of motion is computed. It gives almost no numbers.
+
+## Conditions
+
+- A review. Its statements rest on studies it cites, mostly in *Drosophila melanogaster*; the notes of the claims give the citation where the review gives one. Strain, sex, age and temperature: not stated.
+- Whether a response is a membrane potential or a calcium signal differs between the studies behind each statement; where the review says which, the claim says so.
+- The review gives no values for resting potential, time constants, latencies, gain or release as a function of voltage. A question about those is answered at the sources it cites (under Leads).
+
+## Claims
+
+- Each compound eye has about 750 hexagonally arrayed facets, the ommatidia. ^c01
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "Each compound eye contains ∼750 hexagonally arrayed facets called *ommatidia*"
+    - about:: [[ommatidial optics]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Each ommatidium collects light from about 5° of visual angle. ^c02
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "each collects light from about 5° of visual angle"
+    - about:: [[ommatidial optics]]
+    - note:: The review does not say whether this is the angle between neighbouring ommatidia or the acceptance angle of one.
+- Six photoreceptors, R1 to R6, respond broadly to UV and green light, with their rhabdomeres arranged around the outside of the ommatidium. ^c03
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "Six photoreceptors, designated R1–R6, are broadly responsive to UV and green light and have their rhabdomeres arranged around the outside of the ommatidium."
+    - about:: [[photoreceptor types]]
+- R7 and R8 are more narrowly tuned to particular wavelengths and stack their rhabdomeres at the centre of the ommatidium, R7 above R8. ^c04
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy; The retina converts light into neural signals
+    - quote:: "Two photoreceptor classes, R7 and R8, are more narrowly tuned to particular wavelengths and stack their rhabdomeres at the center of the ommatidium"
+    - quote:: "with R7 being superficial to R8 in the center of the ommatidium"
+    - about:: [[photoreceptor types]]
+- R1 to R6 express the rhodopsin Rh1, which is sensitive to UV and blue-green light with peaks at about 360 nm and 490 nm. ^c05
+    - kind:: anatomy
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "Rh1 is broadly sensitive to UV and blue–green light, with sensitivity peaks at ∼360 nm and ∼490 nm"
+    - about:: [[photoreceptor types]]
+    - note:: The review says the peaks reflect the sensitivity of Rh1 itself, screening pigments that shield against longer wavelengths and sensitizing pigments that pass energy from UV to the rhodopsin.
+- Each R7 and R8 generally expresses one of four rhodopsins; in "pale" ommatidia R7 expresses Rh3 and R8 expresses Rh5. ^c06
+    - kind:: anatomy
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "In contrast, each *R7* and *R8* cell generally expresses 1 of 4 different rhodopsin variants that are sensitive to different wavelengths"
+    - quote:: "In some ommatidia, designated “pale,” R7 cells express Rh3 and are paired with R8 cells that express Rh5"
+    - about:: [[photoreceptor types]]
+- In "yellow" ommatidia R7 expresses Rh4 and R8 expresses Rh6. ^c07
+    - kind:: anatomy
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "In other ommatidia, designated “yellow,” R7 cells that express Rh4 are paired with R8 cells that express Rh6"
+    - about:: [[photoreceptor types]]
+- In vivo the peaks are about 330 nm for Rh3 (UV), 435 nm for Rh5 (blue), 355 nm for Rh4 (UV) and 600 nm for Rh6 (red). ^c08
+    - kind:: measurement
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "Rh3 detects UV light with a peak at ∼330 nm, while Rh5 detects blue light with a peak at ∼435 nm in vivo"
+    - quote:: "In vivo, Rh4 detects UV light with a peak at ∼355 nm, while Rh6 detects red light with a peak at ∼600 nm"
+    - about:: [[photoreceptor types]]
+    - note:: The review says the Rh6 response is shaped by a blue-absorbing yellow pigment of the yellow ommatidia.
+- Pale and yellow ommatidia are spread through the eye at random, forming a mosaic that differs between flies. ^c09
+    - kind:: anatomy
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "Pale and yellow ommatidia are distributed throughout the eye in a stochastic manner, forming a mosaic that varies between flies"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- In dorsal rim area ommatidia both R7 and R8 express Rh3, and their rhabdomeres are altered so that each photoreceptor responds to one angle of polarisation. ^c10
+    - kind:: anatomy
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities; Overview of the compound eye and visual system anatomy
+    - quote:: "In dorsal rim area ommatidia, both R7 and R8 express Rh3 and have altered rhabdomere structures that align opsin molecules with specific polarization angles of light"
+    - quote:: "This specialization results in each dorsal rim area photoreceptor responding to light with a specific polarization angle"
+    - about:: [[photoreceptor types]], [[ommatidial optics]]
+- Across the dorsal rim area the photoreceptors as a population respond to light at any polarisation angle; the dorsal rim area is the dorsal-most part of the eye. ^c11
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "Across the dorsal rim area, the photoreceptor population as a whole can respond to light at any polarization angle."
+    - quote:: "In the dorsal-most part of the eye, called the *dorsal rim area*"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+- With age, R7 cells in dorsal-eye ommatidia come to express both Rh3 and Rh4, which broadens their spectral sensitivity. ^c12
+    - kind:: observation
+    - where:: Photoreceptor types express rhodopsin molecules with different wavelength sensitivities
+    - quote:: "as flies age, R7 cells in ommatidia in the dorsal eye express both Rh3 and Rh4, broadening their spectral sensitivity"
+    - about:: [[photoreceptor types]]
+- All fly photoreceptors depolarise in response to light. ^c13
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "All fly photoreceptors depolarize in response to light"
+    - about:: [[photoreceptor response]], [[resting membrane potential]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Light opens two cation channels, TRP and TRP-like, which carry mainly Ca2+ and depolarise the photoreceptor, resulting in synaptic transmission. ^c14
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "TRP and TRP-like channels primarily conduct Ca<sup>2+</sup> to depolarize the photoreceptor, resulting in synaptic transmission"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+- A photon absorbed by one rhodopsin molecule in dim light gives a small, discrete depolarisation, a quantum bump. ^c15
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "In dim light, the activation of 1 rhodopsin molecule by a single photon results in a small, discrete depolarization event, called a quantum bump"
+    - about:: [[photoreceptor response]]
+    - note:: No size or duration of a bump is given.
+- Under dim light the photoreceptor's response is the linear sum of many quantum bumps, so it scales linearly with light intensity. ^c16
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "the macroscopic response of photoreceptors can be thought of as the *linear* sum of many quantum bumps, meaning that the strength of photoreceptor responses scales linearly with light intensity"
+    - about:: [[photoreceptor response]]
+    - note:: No intensity range is given for "dim".
+- At higher luminance the photoreceptor's responses become proportionally smaller, faster and less noisy, and its dynamic range shifts to match the statistics of the stimulus. ^c17
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "photoreceptor responses become proportionally smaller, faster, and less noisy at higher luminance levels, and the dynamic range of photoreceptors also shifts to match stimulus statistics"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: No numbers are given.
+- Photoreceptor adaptation has several causes: Ca2+-dependent regulation of the phototransduction cascade, inactivation of microvillar compartments, and feedback from downstream neurons. ^c18
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "Multiple mechanisms drive photoreceptor adaptation, including Ca<sup>2+</sup>-dependent regulation of phototransduction cascade components, inactivation of microvillar compartments, and *feedback* from downstream neurons"
+    - about:: [[sensory adaptation]], [[photoreceptor response]]
+- Cleavage of PIP2 moves the rhabdomere membranes, which shifts the photoreceptor's viewing angle a little and quickly (a "microsaccade"). ^c19
+    - kind:: observation
+    - where:: The phototransduction cascade depolarizes the photoreceptor
+    - quote:: "This displacement creates a small, rapid shift in the viewing angle of the photoreceptor, thereby creating a “microsaccade”"
+    - about:: [[ommatidial optics]], [[photoreceptor response]]
+    - note:: No size of the shift is given. The review adds that microsaccades are said to increase acuity for fast-moving objects.
+- Muscles under the retina can shift the rhabdomeres together across the visual field, displacing the image, although the ommatidial lenses are fixed relative to the head. ^c20
+    - kind:: observation
+    - where:: Downstream visual signals guide retinal movements to allow active sensing
+    - quote:: "musculature under the retinal can coordinately shift the positions of each rhabdomere across the visual field, resulting in a displaced image"
+    - about:: [[ommatidial optics]]
+    - note:: The review says these movements follow the direction of visual motion and are engaged in walking and flight.
+- Light-evoked potentials in every photoreceptor type trigger the release of histamine. ^c21
+    - kind:: observation
+    - where:: Photoreceptors feed into circuits that process motion, color, and polarization via histaminergic transmission
+    - quote:: "In all photoreceptor types, light-evoked potentials trigger the release of the neurotransmitter *histamine*"
+    - about:: [[histamine]], [[photoreceptor response]], [[graded transmission]]
+    - note:: The review does not say whether release continues in the dark or how it depends on voltage.
+- Histamine is made in photoreceptors by histidine decarboxylase; mutants of its gene have normal light-evoked photoreceptor activity but lack downstream responses. ^c22
+    - kind:: observation
+    - where:: Photoreceptors feed into circuits that process motion, color, and polarization via histaminergic transmission
+    - quote:: "*Hdc* mutants display normal light-evoked photoreceptor activity but lack downstream responses"
+    - about:: [[histamine]]
+- Histamine is an inhibitory transmitter: it opens histamine-gated chloride channels encoded by ort or hisCl1. ^c23
+    - kind:: observation
+    - where:: Photoreceptors feed into circuits that process motion, color, and polarization via histaminergic transmission
+    - quote:: "Histamine acts as an inhibitory neurotransmitter by binding histamine-gated chloride channels encoded by the *ort* or *hisCl1* gene"
+    - about:: [[histamine]], [[sign of transmission]]
+- Ort is found in most postsynaptic targets of photoreceptors; HisCl1 only in lamina glia and R7/R8. ^c24
+    - kind:: anatomy
+    - where:: Photoreceptors feed into circuits that process motion, color, and polarization via histaminergic transmission
+    - quote:: "Ort is expressed in most postsynaptic targets of photoreceptors, while HisCl1 is expressed only in lamina glia and R7/R8 in the visual system"
+    - about:: [[histamine]], [[sign of transmission]]
+- Table 1 lists R1 to R6 as depolarised by ON stimuli and hyperpolarised by OFF stimuli, with a fast monophasic time course, histamine as transmitter, and a role in both ON and OFF motion. ^c25
+    - kind:: observation
+    - where:: Table 1
+    - quote:: "| *R1–R6*     | +             | −              | Fast, monophasic      | —                      | ON and OFF motion                       | Hist               |"
+    - quote:: "“+” indicates depolarization, while “−” indicates hyperpolarization"
+    - about:: [[photoreceptor response]], [[histamine]]
+- Flies without R1 to R6 have severe defects in the optomotor response under most conditions, yet can respond to optomotor stimuli without direct light on R1 to R6, likely through gap junctions between R7 or R8 and R6. ^c26
+    - kind:: interpretation
+    - where:: Photoreceptors feed into circuits that process motion, color, and polarization via histaminergic transmission
+    - quote:: "Flies lacking R1–R6 cells display severe defects in the optomotor responses under most conditions"
+    - quote:: "likely via gap junctions between the processes of R7 or R8 and R6 cells"
+    - about:: [[electrical synapses]], [[photoreceptor types]]
+    - note:: The gap-junction route is the review's "likely" reading of a cited study.
+- R7 and R8 have reciprocal inhibitory connections within an ommatidium that create colour opponency, and the opponent interactions extend between neighbouring ommatidia through Dm9. ^c27
+    - kind:: observation
+    - where:: Opponency contributes to color and polarized light processing in the medulla
+    - quote:: "reciprocal inhibitory connections between R7 and R8 cells within the same ommatidium create *color opponency*"
+    - quote:: "these opponent interactions can extend between neighboring ommatidia and are mediated by *Dm9* neurons"
+    - about:: [[photoreceptor types]], [[visual interneuron responses]], [[sign of transmission]]
+- Dm8 combines direct input from R7 and R8 with indirect input from R1 to R6. ^c28
+    - kind:: anatomy
+    - where:: Opponency contributes to color and polarized light processing in the medulla
+    - quote:: "A second interneuron, *Dm8*, additionally integrates direct input from R7 and R8 with indirect input from R1 to R6"
+    - about:: [[visual interneuron responses]], [[photoreceptor types]]
+- The eye is retinotopic: each point in visual space is represented by a column of neurons, and neighbouring points by neighbouring columns. ^c29
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "each point in visual space is represented by a *column* of neurons, with neighboring points in space corresponding to neighboring columns"
+    - about:: [[retinotopic map]]
+- The photoreceptors that look at one point in space are spread over nearby ommatidia, and their signals converge on a single lamina column (a cartridge) holding L1 to L5. ^c30
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "This light depolarizes a particular spatial arrangement of photoreceptors that look at the same point in space and are distributed across nearby ommatidia"
+    - quote:: "These signals are then represented by 5 monopolar cells, L1–L5, in a single columnar unit within the *lamina*"
+    - about:: [[retinotopic map]], [[photoreceptor types]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Because the rhabdomeres of R1 to R6 lie off the axis of the lens, each photoreceptor of one ommatidium looks at a different point in space. ^c31
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "As the rhabdomeres of R1–R6 cells are displaced from the central axis of the lens, each photoreceptor in the same ommatidium looks at a different point in space."
+    - about:: [[ommatidial optics]], [[retinotopic map]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Because of the curvature of the eye, R1 to R6 cells from six different ommatidia look at the same point in visual space and converge on the same column of lamina cells (neural superposition). ^c32
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "R1–R6 cells from 6 different ommatidia look at the same point in visual space and converge onto the same column of postsynaptic cells"
+    - about:: [[retinotopic map]], [[ommatidial optics]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- The lamina has as many columns as the retina has ommatidia, each bundle of photoreceptor axons from one ommatidium being associated with one column. ^c33
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "creating a reiterated array of columns in the lamina that matches the number of ommatidia in the retina"
+    - about:: [[retinotopic map]]
+    - note:: The review's wording is that the axons of an ommatidium are bundled and associated with a column of target cells; the map from ommatidium to the column it looks at is the superposition of the claim before.
+- The axons of R1 to R6 end in the lamina; those of R7 and R8 pass through it into the medulla. ^c34
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "The axons of R1–R6 photoreceptors terminate within the lamina, while those of R7 and R8 project through the lamina and into the medulla"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+- R7 and R8 that look at one point in space synapse in the same column of medulla neurons. ^c35
+    - kind:: anatomy
+    - where:: Overview of the compound eye and visual system anatomy
+    - quote:: "R7 and R8 inner photoreceptors that look at this same point in visual space synapse directly within the same column of medulla neurons"
+    - about:: [[retinotopic map]], [[photoreceptor types]]
+- Neural superposition is said to reduce noise and improve sensitivity in low light, by pooling photoreceptors that see the same point. ^c36
+    - kind:: interpretation
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "By pooling inputs from multiple photoreceptors that collect light from the same point in space, neural superposition reduces noise, improving sensitivity under low-light conditions."
+    - about:: [[retinotopic map]], [[sensory adaptation]]
+- The lamina holds five projection neurons per column, L1 to L5, which are all of its outputs, and processes of 12 types of neuron besides the photoreceptors. ^c37
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "Each column contains 5 types of *projection neurons* (L1–L5) that together represent all of the outputs of the lamina"
+    - quote:: "In addition to the photoreceptors, the lamina contains the processes of 12 types of neurons."
+    - about:: [[visual interneuron responses]]
+- R1 to R6 make strong synapses with L1, L2 and L3 and weaker ones with Lai and glia, through tetrad synapses in which one photoreceptor contacts four postsynaptic partners. ^c38
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "R1–R6 photoreceptor cells make strong synaptic connections with L1, L2, and L3 (Fig. 3c), as well as weaker connections with Lai and glia through tetrad synapses in which 1 presynaptic R cell synapses onto 4 postsynaptic partners"
+    - about:: [[synapse count]], [[visual interneuron responses]]
+- In the lamina L1, L3 and L5 are only postsynaptic; L2 and L4 are also presynaptic, so that L2 signals back to R1 to R6, L1, L4 and L5, and L4 to R1 to R6, L2, L5 and other L4 cells. ^c39
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "L1, L3, and L5 are solely postsynaptic in the lamina, but L2 and L4 are both presynaptic and postsynaptic"
+    - quote:: "This arrangement facilitates recurrent signaling from L2 to R1–R6, L1, L4, and L5, as well as from L4 to R1–R6, L2, L5, and other L4 cells."
+    - about:: [[visual interneuron responses]], [[photoreceptor response]]
+- The reciprocal connections between L2 and L4 can span neighbouring cartridges, unlike the other lamina connections, which stay at one point in visual space. ^c40
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "Unlike other connections in the lamina that stay within the same point in visual space, these reciprocal connections between L2 and L4 can span neighboring cartridges"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- The amacrine cell Lai makes pre- and postsynaptic connections with most other lamina cell types; C2 and C3 feed back from the medulla onto L1 to L3 and L5. ^c41
+    - kind:: anatomy
+    - where:: Lamina neurons receive feedforward synaptic input from photoreceptors R1–R6
+    - quote:: "The amacrine cell type Lai is also a prolific source of recurrent connections, forming pre- and postsynaptic connections with the majority of the other lamina cell types."
+    - quote:: "The centrifugal cells C2 and C3 provide yet another set of feedback connections, in this case from the medulla, onto L1–L3 and L5."
+    - about:: [[visual interneuron responses]]
+- L1 to L3 receive inhibitory histaminergic input from R1 to R6 and respond with graded potentials: they hyperpolarise to a light increment and depolarise to a light decrement. ^c42
+    - kind:: observation
+    - where:: Spatial receptive fields: L1–L5 respond to contrast in a spatially structured and cell type–specific manner
+    - quote:: "L1–L3 cells receive inhibitory histaminergic input from R1 to R6 and respond to input with graded potentials, hyperpolarizing in response to light increments (“ON” stimuli) and depolarizing in response to light decrements (“OFF” stimuli)"
+    - about:: [[visual interneuron responses]], [[graded transmission]], [[sign of transmission]], [[histamine]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- These voltage changes in L1 to L3 drive decreases and increases in intracellular calcium. ^c43
+    - kind:: observation
+    - where:: Spatial receptive fields: L1–L5 respond to contrast in a spatially structured and cell type–specific manner
+    - quote:: "These changes in membrane potential drive decreases and increases, respectively, in intracellular calcium levels"
+    - about:: [[visual interneuron responses]]
+- Calcium responses in L4 resemble those of L2; L5 responds oppositely, with calcium rising to ON and falling to OFF stimuli. ^c44
+    - kind:: observation
+    - where:: Spatial receptive fields: L1–L5 respond to contrast in a spatially structured and cell type–specific manner
+    - quote:: "*Calcium responses* in L4 resemble those of L2, whereas L5 responds oppositely, with calcium increases in response to ON stimuli and decreases in response to OFF stimuli"
+    - about:: [[visual interneuron responses]]
+    - note:: Calcium, not voltage; the review gives no voltage for L4 or L5.
+- Table 1 gives the sign of the response to ON and OFF stimuli, time course and transmitter of L1 to L5: L1 to L4 hyperpolarise to ON and depolarise to OFF, L5 the reverse; transmitters are glutamate for L1 and acetylcholine for L2 to L5. ^c45
+    - kind:: observation
+    - where:: Table 1
+    - quote:: "| *L1*        | −             | +              | Fast, biphasic        | Contrast and luminance | ON motion and some OFF motion           | Glu                |"
+    - quote:: "| *L2*        | −             | +              | Fast, biphasic        | Contrast               | OFF motion and some ON motion           | ACh                |"
+    - quote:: "| *L3*        | −             | +              | Slow, monophasic      | Luminance              | ON and OFF motion in low-light contexts | ACh                |"
+    - quote:: "| *L4*        | −             | +              | Fast, biphasic        | —                      | —                                       | ACh                |"
+    - quote:: "| *L5*        | +             | −              | Fast, biphasic        | —                      | —                                       | ACh                |"
+    - about:: [[visual interneuron responses]], [[glutamate]], [[acetylcholine]], [[sign of transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: The review gives no evidence for the transmitters in Table 1 beyond its citations.
+- L1 to L4 have OFF-centre, ON-surround receptive fields, so the best stimulus is a small dark spot on a brighter background; L5 has an ON centre and an OFF surround. ^c46
+    - kind:: observation
+    - where:: Spatial receptive fields: L1–L5 respond to contrast in a spatially structured and cell type–specific manner
+    - quote:: "L1–L4 all have OFF center, ON surround receptive fields, meaning the stimulus that would maximally depolarize these cells would be a small dark spot on a brighter background"
+    - quote:: "Conversely, L5 has a center-surround receptive field with an ON center and an OFF surround"
+    - about:: [[visual interneuron responses]]
+    - note:: No sizes of centre or surround are given.
+- In L2 the response to the centre alone and to the surround alone do not sum linearly to the response to both together. ^c47
+    - kind:: observation
+    - where:: Spatial receptive fields: L1–L5 respond to contrast in a spatially structured and cell type–specific manner
+    - quote:: "in L2, the response to center stimulation alone and the response to surround stimulation alone do not linearly sum to the response to center and surround stimulation together"
+    - about:: [[visual interneuron responses]]
+    - note:: Cuts against a model that adds a centre and a surround.
+- L1, L2, L4 and L5 have biphasic temporal filters acting over short timescales, so they respond to stimuli that change quickly; L3 has a monophasic filter. ^c48
+    - kind:: observation
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "L1, L2, L4, and L5 all have biphasic temporal filters that act over short timescales, meaning they tend to respond to stimuli that change more quickly"
+    - quote:: "L3, on the other hand, has a monophasic temporal filter"
+    - about:: [[visual interneuron responses]]
+    - note:: No time constants are given.
+- A biphasic filter has a positive and a negative lobe and suppresses responses from farther back in time, so the cell responds more to stimuli that change; a monophasic filter has one lobe, integrates over time and favours sustained stimuli (low-pass). ^c49
+    - kind:: definition
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "If a neuron's temporal filter has a single positive lobe, it is described as “monophasic.” Conversely, if it has both a positive lobe and a negative lobe, it is described as “biphasic.”"
+    - quote:: "monophasic filters integrate information over time, responding preferentially to sustained stimuli, and are sometimes referred to as “low-pass” filters"
+    - about:: [[visual interneuron responses]]
+- L3 encodes luminance and L2 encodes contrast, the change in luminance; L1 lies between and encodes both. ^c50
+    - kind:: observation
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "L3 encodes luminance, whereas L2 encodes *contrast*—the change in luminance"
+    - quote:: "L1 responses are intermediate between L2 and L3, encoding both contrast and luminance"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Against a model in which every lamina cell is a pure change detector: L3 is sustained.
+- The biphasic filters of L1 and L2 have different shapes for ON and OFF stimuli. ^c51
+    - kind:: observation
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "the biphasic filters of L1 and L2 have different shapes in response to ON and OFF stimuli"
+    - about:: [[visual interneuron responses]]
+    - note:: Cuts against one linear filter for both signs.
+- L1 and L2 change their responses to repeated naturalistic contrast sequences, and L5 adapts strongly to the range of stimulus contrasts, adjusting its sensitivity as that range changes. ^c52
+    - kind:: observation
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "L1 and L2 also alter their responses to repeated presentations of naturalistic contrast sequences to efficiently represent stimulus statistics"
+    - quote:: "L5 adapts strongly to the range of stimulus contrasts, adjusting their sensitivity as the contrast distribution changes"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Lawf2 depolarises and spikes to full-field ON flashes and responds selectively to low-frequency changes in luminance; its tuning is altered by flight and octopamine. ^c53
+    - kind:: observation
+    - where:: Temporal filters: lamina neurons encode distinct time-varying features of visual stimuli
+    - quote:: "Lawf2 responds to full-field ON flashes by depolarizing and spiking and responds selectively to low-frequency fluctuations in luminance."
+    - quote:: "the frequency tuning of Lawf2 is altered by flight and by *octopamine*"
+    - about:: [[visual interneuron responses]], [[octopamine]], [[spontaneous firing rate]]
+    - note:: A lamina cell that spikes, unlike L1 to L5. Octopamine is named for the other part of the claim.
+- Of the other lamina cells the visually evoked responses have mostly not been measured, and those of T1 are unknown. ^c54
+    - kind:: observation
+    - where:: Temporal filters; L1–L3 are critical for ON and OFF motion detection
+    - quote:: "While the visually evoked responses of most of the other lamina cell types have not been directly measured"
+    - quote:: "while the visually evoked responses of T1 cells are unknown"
+    - about:: [[visual interneuron responses]]
+- L1, L2 and L3 each carry information needed for both the ON and the OFF motion pathways, L3 especially in dim light. ^c55
+    - kind:: interpretation
+    - where:: L1–L3 are critical for ON and OFF motion detection
+    - quote:: "L1, L2, and L3 all contribute information critical to both the ON and OFF pathways, with L3 being particularly important in dim visual contexts"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: Revises the earlier view, which the review also gives, of L1 as ON and L2 and L3 as OFF.
+- Rescuing ort in only L1, L2 or L3 of ort mutants restores motion processing under some conditions, which suggests partial redundancy. ^c56
+    - kind:: interpretation
+    - where:: L1–L3 are critical for ON and OFF motion detection
+    - quote:: "When ort is rescued in L1, L2, or L3, motion processing is restored under some conditions, suggesting partial redundancy"
+    - about:: [[motion detection]], [[histamine]]
+- Silencing L4 gave no effect on ON or OFF responses in some conditions and modest impairment of OFF motion detection in others; L5 has not been found to play a role in ON or OFF motion detection. ^c57
+    - kind:: observation
+    - where:: L1–L3 are critical for ON and OFF motion detection
+    - quote:: "Silencing L4 led to divergent results, with some conditions showing no impact on ON or OFF responses and other conditions showing modest impairments to OFF motion detection"
+    - quote:: "L5 has not been found to play a role in ON or OFF motion detection thus far"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Amacrine cells provide GABAergic lateral inhibition to monopolar cells and feedback inhibition to photoreceptors; changing transmission in Lai alters the recovery time of photoreceptors and L2. ^c58
+    - kind:: observation
+    - where:: L1–L3 are critical for ON and OFF motion detection
+    - quote:: "there is evidence that amacrine cells provide GABAergic lateral inhibition to monopolar cells and feedback inhibition to photoreceptors"
+    - quote:: "perturbing synaptic transmission in Lai alters the recovery time of photoreceptors and L2"
+    - about:: [[visual interneuron responses]], [[GABA]], [[sensory adaptation]], [[photoreceptor response]]
+    - note:: The review says feedback and lateral connections alter the kinetics of visual responses; no values.
+- The medulla has about 100 molecularly defined cell types in at least 70 morphological classes, in a columnar array of ten layers, M1 to M10. ^c59
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "approximately 100 molecularly defined cell types, divided into at least 70 morphologically defined classes"
+    - quote:: "stratified into 10 spatially segregated layers (designated M1–M10)"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- Medulla cells take input from L1 to L5, R7 and R8, and feed back to the lamina via C2, C3 and possibly T1. ^c60
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "These medulla cell types receive input from L1–L5, R7, and R8, provide a dense network of connections among themselves, and feed back to the lamina via C2, C3, and possibly T1 neurons"
+    - about:: [[visual interneuron responses]]
+- The main postsynaptic partners of L1 are Mi1 and Tm3; of L2, Tm1, Tm2 and Tm4; of L3, Mi1, Mi9, Tm9 and Tm20. ^c61
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "The main feedforward postsynaptic partners of L1 are Mi1 and Tm3; those of L2 are Tm1, Tm2, and Tm4; and those of L3 are Mi1, Mi9, Tm9, and Tm20"
+    - about:: [[visual interneuron responses]], [[synapse count]]
+- L4 makes some synapses with Tm2 and Tm4; L5 receives from L cells, especially L1, and feeds back onto many L cells and medulla cells such as Mi4. ^c62
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "L4 also forms some synapses with Tm2 and Tm4, and L5 receives input from L cells, especially L1, and feeds that back onto many L cells and medulla cells, such as Mi4."
+    - about:: [[visual interneuron responses]]
+- Mi1, Mi4, Mi9 and Tm3 are the main presynaptic partners of T4 (the "ON motion pathway"); Tm1, Tm2, Tm4 and Tm9 those of T5 (the "OFF motion pathway"). ^c63
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "*Mi1*, *Mi4*, *Mi9*, and *Tm3* are the main presynaptic partners of T4"
+    - quote:: "*Tm1*, *Tm2*, *Tm4*, and *Tm9* are the main presynaptic partners of T5"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: "ON" and "OFF" name the detector a cell is upstream of, not the cell's own response (Figure 4 and 5 legends).
+- T4 and T5 also receive from cell types that get L1 and L3 information only indirectly, such as Mi4, CT1 and TmY15. ^c64
+    - kind:: anatomy
+    - where:: Medulla neurons relay information from L1–L5 and R7–R8 to the ON and OFF motion pathways
+    - quote:: "T4 and T5 also have inputs from medulla neuron types that only indirectly receive information from L1 and L3, such as Mi4, CT1, and TmY15"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Many medulla cells depolarise or hyperpolarise to ON stimuli only and respond much more weakly to OFF stimuli, or the reverse, unlike L1 and L2, which respond to both; the extreme is called half-wave rectification. ^c65
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "many cell types in the medulla only depolarize or hyperpolarize in response to ON stimuli, responding much more weakly to OFF stimuli or vice versa"
+    - quote:: "strong responses to 1 polarity and no responses to the opposite polarity—has classically been referred to as “half-wave rectification.”"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- ON and OFF selectivity can arise in the membrane potential or in intracellular calcium, so that medulla circuits can rectify by more than one mechanism. ^c66
+    - kind:: interpretation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "*ON* and *OFF selectivity* can emerge as differences at the level of either membrane potential or intracellular calcium"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: A model of the voltage alone may not reproduce a calcium-based selectivity.
+- Mi1, Tm3 and Mi4 are ON selective and Mi9 is OFF selective. ^c67
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "Mi1, Tm3, and Mi4 are ON selective, whereas Mi9 is OFF selective"
+    - about:: [[visual interneuron responses]]
+    - note:: Mi9 is an input to the ON detector T4 yet OFF selective; the legend of Figure 5 says it "responds negatively to ON stimuli".
+- Mi9's response to ON stimuli is negative, unlike the other inputs of the ON motion pathway. ^c68
+    - kind:: observation
+    - where:: Figure 5 legend
+    - quote:: "Mi9 responds negatively to ON stimuli, unlike the rest of the ON motion pathway inputs."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - supports:: [[Currier 2023#^c67]]
+- Tm3 has a large receptive-field centre compared with Mi1, Mi4 and Mi9; Mi1 and Tm3 have little or no surround and respond to small and full-field stimuli; Mi4 and Mi9 have antagonistic surrounds and prefer small stimuli about the size of their centres. ^c69
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "Tm3 has a relatively large receptive field center compared with Mi1, Mi4, and Mi9"
+    - quote:: "Mi1 and Tm3 have little to no surround and respond well to both small and full-field stimuli"
+    - quote:: "Mi4 and Mi9 have antagonistic surrounds and are selective to small-field stimuli that approximate the size of their centers"
+    - about:: [[visual interneuron responses]]
+    - note:: No sizes are given. Receptive fields of all four need integration across columns.
+- Mi1 and Tm3 have faster, biphasic filters (band-pass, emphasising rapid change); Mi4 and Mi9 slower, monophasic ones (low-pass, integrative); Tm3 is slightly faster than Mi1 in both voltage and calcium. ^c70
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "Mi1 and Tm3 having faster, biphasic linear filters and Mi4 and Mi9 having slower, monophasic linear filters"
+    - quote:: "Tm3 is slightly faster than Mi1 based on both voltage and calcium measurements"
+    - quote:: "Mi1 and Tm3 have band-pass properties and emphasize rapidly changing signals, while Mi4 and Mi9 have low-pass properties and are more integrative"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: No time constants are given.
+- Table 2 lists, for the ON-pathway medulla cells, the temporal class, selectivity, transmitter and where the output lands on T4: Mi1 ACh, centre; Mi4 GABA, trailing edge; Mi9 glutamate, leading edge; Tm3 ACh, centre; CT1 (medulla) GABA, trailing edge. ^c71
+    - kind:: observation
+    - where:: Table 2
+    - quote:: "| Mi1         | Fast, biphasic        | ON selective                        | ACh                | T4       | Center               |"
+    - quote:: "| Mi4         | Slow, monophasic      | ON selective                        | GABA               | T4       | Trailing edge        |"
+    - quote:: "| Mi9         | Slow, monophasic      | OFF selective                       | Glu                | T4       | Leading edge         |"
+    - quote:: "| Tm3         | Fast, biphasic        | ON selective                        | ACh                | T4       | Center               |"
+    - quote:: "| CT1 (med)   | Fast, biphasic        | ON selective                        | GABA               | T4       | Trailing edge        |"
+    - about:: [[visual interneuron responses]], [[motion detection]], [[sign of transmission]], [[GABA]], [[acetylcholine]], [[glutamate]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: The sign of Mi9's glutamate at T4 is not stated in the review.
+- Table 2 lists, for the OFF-pathway medulla cells: Tm1 ACh, centre; Tm2 ACh, centre; Tm4 ACh, centre; Tm9 ACh, leading edge; CT1 (lobula) GABA, trailing edge, all feeding T5. ^c72
+    - kind:: observation
+    - where:: Table 2
+    - quote:: "| Tm1         | Fast, biphasic        | OFF selective                       | ACh                | T5       | Center               |"
+    - quote:: "| Tm2         | Fast, biphasic        | OFF selective (with ON information) | ACh                | T5       | Center               |"
+    - quote:: "| Tm4         | Fast, biphasic        | OFF selective                       | ACh                | T5       | Center               |"
+    - quote:: "| Tm9         | Slow, monophasic      | OFF selective (with ON information) | ACh                | T5       | Leading edge         |"
+    - quote:: "| CT1 (lob)   | Fast, biphasic        | OFF selective (with ON information) | GABA               | T5       | Trailing edge        |"
+    - about:: [[visual interneuron responses]], [[motion detection]], [[sign of transmission]], [[GABA]], [[acetylcholine]]
+- Table 2 lists Dm8 (slow, monophasic, UV-green colour opponent, glutamate, output to Tm5c) and Dm9 (slow, biphasic, UV plus green colour selective, glutamate, output to R7/R8). ^c73
+    - kind:: observation
+    - where:: Table 2
+    - quote:: "| Dm8         | Slow, monophasic      | UV–green color opponent             | Glu                | Tm5c     | —                    |"
+    - quote:: "| Dm9         | Slow, biphasic        | UV + green color selective          | Glu                | R7/R8    | —                    |"
+    - about:: [[visual interneuron responses]], [[glutamate]], [[photoreceptor types]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+- The four main inputs to T5, Tm1, Tm2, Tm4 and Tm9, are all OFF selective with antagonistic surrounds. ^c74
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "The 4 key inputs to T5—Tm1, Tm2, Tm4, and Tm9—are all OFF selective and have antagonistic surrounds"
+    - about:: [[visual interneuron responses]]
+- Tm2, Tm9 and CT1 depolarise to OFF and hyperpolarise to ON stimuli, keeping ON information; Tm1 and Tm4 do not respond to ON stimuli under comparable conditions. ^c75
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "Tm2, Tm9, and CT1 depolarize in response to OFF and hyperpolarize in response to ON, thereby retaining ON information within the OFF pathway"
+    - quote:: "Tm1 and Tm4 are nonresponsive to ON stimuli under comparable conditions"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: Tm2, Tm9 and CT1 are not half-wave rectified; Tm1 and Tm4 are.
+- A subpopulation of Tm9 cells has a receptive-field centre several times wider than Tm1, Tm2, Tm4 and other Tm9 cells. ^c76
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "a subpopulation of Tm9 cells has a much larger receptive field center, with a diameter several times larger than those associated with Tm1, Tm2, Tm4, and nonwide-field Tm9 cells"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- Tm1, Tm2 and Tm4 are fast, biphasic, band-pass, Tm1 being slightly slower than Tm2; Tm9 is slow, monophasic and low-pass. ^c77
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "Tm1, Tm2, and Tm4 fall into the fast biphasic category and function as band-pass filters, with Tm1 being slightly slower than Tm2"
+    - quote:: "Tm9, in contrast, is slow and monophasic and therefore acts as a low-pass filter"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: No time constants are given.
+- A single CT1 cell in each optic lobe puts a neurite into every medulla and lobula column, giving input to every T4 and T5 cell; each neurite works as an independent unit with a small receptive field and a biphasic filter. ^c78
+    - kind:: anatomy
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "in each optic lobe, a single CT1 cell extends a neurite into each of the columns in the medulla and lobula, providing input to every T4 and T5 cell"
+    - quote:: "each columnar neurite acts as an independent processing unit with a small spatial receptive field and a biphasic temporal filter"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Against treating a cell as one compartment.
+- Some cells, such as Mi1, rescale their response amplitudes to match the range of stimulus contrasts; membrane potential changes are fairly uniform across a cell's compartments while calcium responses can differ. ^c79
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "some neuron types, like Mi1, can rapidly rescale their response amplitudes to match the dynamic range of the cell to the range of stimulus contrasts"
+    - quote:: "while changes in membrane potential are relatively uniform across subcellular compartments, calcium responses can vary"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Octopamine, a signal of the animal's locomotor state, can speed up and sharpen the biphasic filters of specific medulla neurons, tuning them to faster motion. ^c80
+    - kind:: observation
+    - where:: Medulla neuron responses vary in ON/OFF selectivity and degree of rectification
+    - quote:: "can accelerate and accentuate the biphasic temporal filters of specific medulla neurons, changes that tune these circuits to detecting faster motion signals"
+    - about:: [[visual interneuron responses]], [[octopamine]], [[motion detection]]
+    - note:: A neuromodulatory condition; the preparation is not stated.
+- Silencing Mi1 reduced T4, T5 and lobula plate tangential cell responses to ON edges and optomotor turning, while silencing Tm3 reduced mainly responses to fast ON motion; silencing Mi4 or Mi9 had little effect on T4. ^c81
+    - kind:: observation
+    - where:: Overlapping roles for medulla neurons in the emergence of ON/OFF motion selectivity
+    - quote:: "silencing Mi1 reduced T4, T5, and LPTC responses to moving ON edges at most stimulus velocities and contrasts and reduced optomotor turning"
+    - quote:: "Silencing Tm3, on the other hand, had a more subtle effect, preferentially reducing responses to fast ON motion"
+    - quote:: "Silencing Mi4 or Mi9 had little impact on T4 responses"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Activating Mi1 and Tm3 together excited T4 more than the sum of their separate effects, so the two inputs are combined nonlinearly. ^c82
+    - kind:: observation
+    - where:: Overlapping roles for medulla neurons in the emergence of ON/OFF motion selectivity
+    - quote:: "simultaneous activation of Mi1 and Tm3 excited T4 more than expected from their separate contributions, suggesting that these 2 inputs are combined nonlinearly"
+    - about:: [[motion detection]]
+- Silencing Mi4 or Mi9 raised behavioural responses to ON motion in some conditions, which suggests that they give inhibitory input. ^c83
+    - kind:: interpretation
+    - where:: Overlapping roles for medulla neurons in the emergence of ON/OFF motion selectivity
+    - quote:: "did increase behavioral responses to ON motion under some conditions, suggesting that these cells provide inhibitory inputs"
+    - about:: [[motion detection]], [[sign of transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: Mi9 is glutamatergic in Table 2.
+- Silencing Tm2 and Tm9 cut responses to OFF motion most, Tm1 and Tm4 less; silencing Tm9 together with L1 or L2 eliminated the behavioural response to OFF motion. ^c84
+    - kind:: observation
+    - where:: Overlapping roles for medulla neurons in the emergence of ON/OFF motion selectivity
+    - quote:: "silencing Tm2 and Tm9 produced the strongest reduction in responses to OFF motion, with more modest effects associated with silencing Tm1 and Tm4"
+    - quote:: "silencing Tm9 in combination with either L1 or L2 eliminated behavioral responses to OFF motion"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Tm9 is taken to be the essential bridge between L3 and T5. ^c85
+    - kind:: interpretation
+    - where:: Overlapping roles for medulla neurons in the emergence of ON/OFF motion selectivity
+    - quote:: "These results suggest that Tm9 is an essential bridge between L3 and T5"
+    - about:: [[motion detection]]
+- T4 receives its inputs in the proximal medulla and T5 in the lobula; their axon terminals lie in four lobula plate layers, each with its own direction selectivity, and keep the retinotopic arrangement. ^c86
+    - kind:: anatomy
+    - where:: T4 and T5 receive spatially offset inputs in a precise manner
+    - quote:: "T4 receives inputs in the proximal medulla, whereas T5 receives input in the lobula"
+    - quote:: "The axon terminals of T4 and T5 are organized into 4 layers within the lobula plate, each with different direction selectivity"
+    - quote:: "within each layer of the lobula plate, T4 and T5 terminals maintain the retinotopic arrangement of lamina and medulla columnar neurons"
+    - about:: [[motion detection]], [[retinotopic map]]
+- The inputs of T4 and T5 have receptive fields offset in visual space along the direction of motion each detects, so a moving stimulus crosses them one after the other. ^c87
+    - kind:: anatomy
+    - where:: T4 and T5 receive spatially offset inputs in a precise manner
+    - quote:: "T4 and T5 each receive inputs from presynaptic partners with receptive fields that are offset in visual space"
+    - quote:: "The orientation of this offset aligns with the direction of motion each cell detects"
+    - about:: [[motion detection]], [[retinotopic map]]
+    - note:: No size of the offset is given.
+- T4 receives on its leading edge from Mi9, in its centre from Mi1 and Tm3, and on its trailing edge from Mi4, CT1 and C3; T5 on its leading edge from Tm9, in its centre from Tm1, Tm2 and Tm4, and on its trailing edge from CT1. ^c88
+    - kind:: anatomy
+    - where:: T4 and T5 receive spatially offset inputs in a precise manner
+    - quote:: "T4 receives inputs on its leading edge from Mi9, in its center from Mi1 and Tm3, and on its trailing edge from Mi4, CT1, and C3. T5 receives inputs on its leading edge from Tm9, in its center from Tm1, Tm2, and Tm4, and on its trailing edge from CT1."
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: The leading edge is the input activated first by a stimulus moving in the preferred direction; the slow monophasic cells (Mi9, Tm9) sit on the leading edge (Table 2).
+- T4 and T5 have small receptive fields and depolarise strongly to motion in a preferred direction; each subtype at a point prefers a different direction and projects to one of four lobula plate layers. ^c89
+    - kind:: observation
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "T4 and T5 have small spatial receptive fields and depolarize strongly to motion in a specific direction, referred to as the *preferred direction* (*PD*)"
+    - quote:: "each subtype of T4 (or T5) responds to a different preferred direction and relays this information to 1 of the 4 layers of the lobula plate"
+    - about:: [[motion detection]], [[graded transmission]]
+- The dendrites of T4 and T5 are direction selective but the upstream medulla neurons are not, so direction selectivity first arises in the T4 and T5 dendrites. ^c90
+    - kind:: interpretation
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "While the dendrites of T4 and T5 are direction selective, the upstream medulla neurons are not, arguing that direction selectivity first emerges in the dendrites of T4 and T5"
+    - about:: [[motion detection]]
+- T4 and T5 are also orientation selective and prefer static bars orthogonal to their preferred direction. ^c91
+    - kind:: observation
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "T4 and T5 are also orientation selective and respond preferentially to static bars oriented orthogonally to the PD"
+    - about:: [[motion detection]]
+- Any direction-selective circuit must combine at least two spatially separated inputs with different temporal filters, one slower and more monophasic, so that one signal is delayed against the other. ^c92
+    - kind:: model
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "any direction selective circuit must combine information from at least 2 spatially separated inputs"
+    - quote:: "each of these inputs must have different temporal filters, with 1 of the 2 inputs being slower and more monophasic than the other, causing the input from 1 point in space to be “delayed” relative to the other"
+    - about:: [[motion detection]]
+    - note:: The conclusion of the classical models (Hassenstein-Reichardt, Barlow-Levick, motion energy), not a measurement. No delay in ms is given.
+- The classical models differ in how the two signals are combined (added, subtracted, multiplied or divided), giving enhancement in the preferred direction, suppression in the null direction, or both. ^c93
+    - kind:: model
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "The models differ in how a downstream element combines these 2 signals mathematically, either “adding” or “subtracting” the 2 signals linearly or “multiplying” or “dividing” the 2 signals nonlinearly"
+    - quote:: "the motion detector then generates either enhanced motion signals in the PD, or suppressed motion signals in the opposite direction [the “null direction” (ND)], or both"
+    - about:: [[motion detection]]
+- Studies have found evidence for preferred-direction enhancement or null-direction suppression in both T4 and T5, depending on method and stimulus, so the circuit may be more complex or flexible than the classical models. ^c94
+    - kind:: observation
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "depending on the measurement method or the stimulus used, different studies have found evidence for PD enhancement or ND suppression in both T4 and T5"
+    - about:: [[motion detection]]
+    - note:: Cuts against a single detector rule.
+- How T4 and T5 become direction selective is still under investigation. ^c95
+    - kind:: observation
+    - where:: Direction selectivity may involve both enhancing correct motion signals and suppressing incorrect signals
+    - quote:: "the mechanism by which T4 and T5 become direction selective remains under active investigation"
+    - about:: [[motion detection]]
+- Blocking synaptic transmission in T4 and T5 reduces both the excitatory preferred-direction and the inhibitory null-direction responses of lobula plate tangential cells, with ON or OFF specificity according to whether T4 or T5 was blocked. ^c96
+    - kind:: observation
+    - where:: T4 and T5 cells play critical roles in many motion-sensitive circuit computations and behaviors
+    - quote:: "blocking synaptic transmission in T4 and T5 substantially reduces both excitatory PD and inhibitory ND responses in LPTCs"
+    - quote:: "These effects are ON or OFF motion specific depending on whether T4 or T5 was silenced"
+    - about:: [[motion detection]], [[sign of transmission]]
+- Lobula plate tangential cells pool inputs from hundreds of T4 and T5 cells, and also receive inhibition from Lpi cells, which take input from T4 and T5 of the opposite preferred direction, giving motion opponency. ^c97
+    - kind:: anatomy
+    - where:: T4 and T5 cells play critical roles in many motion-sensitive circuit computations; LPTCs represent wide-field motion signals
+    - quote:: "pool inputs from hundreds of T4 and T5 cells"
+    - quote:: "These cells also receive inhibitory signals from *lobula plate interneurons* (*Lpi cells*), which draw inputs from T4 and T5 cells with the opposite directional preference."
+    - about:: [[motion detection]], [[sign of transmission]]
+- In the optic lobe, detailed physiological characterisation exists for only a fraction of the more than 100 anatomically identifiable cell types. ^c98
+    - kind:: observation
+    - where:: Conclusion
+    - quote:: "detailed physiological characterizations exist for only a fraction of the more than 100 anatomically identifiable cell types"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+
+## Leads
+
+Cited in the review for the matter; to be read there. The review gives the reference as author and year only; the full entries are in its reference list.
+
+- Photoreceptor adaptation, quantum bumps and the dynamics of the response: Juusola and Hardie 2001 (Light adaptation in Drosophila photoreceptors: I. Response dynamics and signaling efficiency at 25 degrees C. J Gen Physiol 117:3-25, doi 10.1085/jgp.117.1.3); Nikolaev et al. 2009; Zheng et al. 2009; Juusola and Song 2017; Wu and Pak 1975 (quantum bumps); Hardie and Franze 2012 (photomechanical responses).
+- Histamine release and its receptors: Pollack and Hofbauer 1991; Sarthy 1991; Hardie 1989; Burg et al. 1993; Pantazis et al. 2008.
+- The map and neural superposition: Braitenberg 1967; Kirschfeld 1967; Trujillo-Cenoz and Melamed 1966; Meinertzhagen and O'Neil 1991 and Rivera-Alba et al. 2011 (lamina synaptic organisation); Takemura et al. 2008, 2013, 2017 and Shinomiya et al. 2019 (connectome of lamina, medulla and T4/T5 inputs); Kind et al. 2021 (R7/R8 targets).
+- Lamina cell responses: Yang et al. 2016 (voltage imaging); Clark et al. 2011; Silies et al. 2013; Freifeld et al. 2013; Ketkar et al. 2020, 2022; Drews et al. 2020; Matulis et al. 2020; Tuthill et al. 2014 (Lawf2).
+- Medulla cell responses and temporal filters: Arenz et al. 2017; Behnia et al. 2014; Strother et al. 2017; Serbe et al. 2016; Fisher et al. 2015b; Meier et al. 2014; Meier and Borst 2019 (CT1); Ramos-Traslosheros and Silies 2021; Kohn et al. 2021.
+- Mechanism of direction selectivity: Maisak et al. 2013; Fisher et al. 2015a; Haag et al. 2016, 2017; Leong et al. 2016; Salazar-Gatzimas et al. 2016, 2018; Gruntman et al. 2018, 2019; Groschner et al. 2022; Borst's group on models (Eichner et al. 2011).
+- Not given by the review and so to be found elsewhere: the photoreceptor's resting and light voltage, its latency and fastest followed change, release as a function of voltage, the angle between ommatidia and the acceptance angle, the field of view, where the equator lies, time constants of lamina and medulla cells.
+- Supplementary files: none given; the article's figures are in `data/supplementary/` and were not looked at.
+
+## Unattended fetch
 
 Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

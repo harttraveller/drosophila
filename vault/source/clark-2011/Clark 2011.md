@@ -1,4 +1,330 @@
-## Sources
+---
+kind: source
+key: clark-2011
+title: "Defining the computational structure of the motion detector in Drosophila"
+authors: Clark DA, Bursztyn L, Horowitz MA, Schnitzer MJ, Clandinin TR
+year: 2011
+journal: Neuron
+doi: 10.1016/j.neuron.2011.05.023
+stage: partial
+text: paper/PMC3121538.md
+conditions: Drosophila melanogaster, sex and age not stated. Tethered flies walking on an air-suspended ball (turning), at 34 °C; two-photon imaging of the calcium indicator TN-XXL in L1 and L2 axon terminals in the medulla, with stimuli at 575 nm. Genetic silencing of L1 or L2 with shibire-ts. Plus a numerical model of an array of Hassenstein-Reichardt correlators.
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text (Summary, Introduction, Results, Discussion, Experimental Procedures, the figure legends), from the publisher's XML. The supplementary figures and methods were not given.
+---
+Flies with L1 or L2 silenced were tested on minimal motion stimuli (bar pairs, single edges), and calcium in the axon terminals of L1 and L2 in the medulla was imaged during flashes, moving edges and noise. The turning results are used to weight four "unit computations" of a Hassenstein-Reichardt correlator (HRC) in a numerical model that is then checked for edge selectivity. Nothing is recorded from a photoreceptor, a lamina cell's membrane voltage, T4 or T5.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*. Sex, age, rearing: not stated in the text given (supplementary methods not given).
+- Behaviour: tethered flies "walking on an air-suspended 6.13mm polypropylene ball", ball rotation read by two optical mice; each experiment 20 minutes at 34 °C, the restrictive temperature for shibire-ts. Screens 4 x 4 mm coherent fibre bundles, about 1 pixel per degree, updated at 240 Hz.
+- Silencing: shibire-ts expressed with L1a (split Gal4), L1b (c202a-Gal4) or L2 (21D-Gal4). L1a was not completely specific to L1.
+- Imaging: two-photon, ratiometric TN-XXL (a calcium indicator) in L1 terminals (medulla layers M1 and M5) and L2 terminals (M2); cold-anaesthetised flies, head capsule opened; stimuli in a narrow band centred on 575 nm; about 60 minutes a fly. Calcium is not membrane voltage, and the indicator's kinetics limit what it shows about time course.
+- Numbers of animals: given in the figure legends (N = 8 to 48 flies for behaviour; cells and flies for imaging are in the figures, not in the text).
+- Model: an array of HRCs with filters measured in wild-type flies and weights measured in L1- and L2-silenced flies; it contains no neuron or synapse model.
+- Definition used throughout: a "light" edge is a transition from dark to light, a "dark" edge from light to dark; "phi" stimuli are two points changing contrast in the same direction in sequence, "reverse phi" in opposite directions.
+
+## Claims
+
+- L1 axons end in medulla layers M1 and M5, and L2 axons end in layer M2. ^c01
+    - kind:: anatomy
+    - where:: Results, "L1 and L2 axon terminals respond similarly to light and dark flashes"; Figure 4A, B
+    - quote:: "L1 axons terminate in the M1 and M5 layers of the medulla, while L2 terminates in M2"
+    - about:: [[visual interneuron responses]]
+    - note:: Stated with a citation to Fischbach and Dittrich 1989; it is the layers the imaging was done in.
+- In the L1 terminal in medulla layer M1, calcium rises in dark periods and falls in light periods of alternating full-field light and dark epochs, the same sign as the L2 terminal. ^c02
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond similarly to light and dark flashes"; Figure 4C
+    - quote:: "showing increases in intracellular calcium levels during dark periods and decreases during light periods"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: Calcium in the axon terminal (TN-XXL), not membrane voltage and not release. A fall in calcium with light is the sign inversion of the photoreceptor synapse onto L1.
+- The L1 terminal in layer M5 responds to light and dark epochs with the same sign as the M1 terminal, but weaker. ^c03
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond similarly to light and dark flashes"; Figure 4C
+    - quote:: "The M5 terminal of L1 responded with the same polarity, but with an attenuated strength"
+    - about:: [[visual interneuron responses]]
+- The L2 terminal's calcium responds more to the offset of long light presentations than to the onset, as earlier reported; this was reproduced. ^c04
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond similarly to light and dark flashes"; Figure 4C, Figure S4D
+    - quote:: "observed more prominent responses to the offset of light than to the onset"
+    - quote:: "By applying bright and dark flashes, we reproduced the previously reported responses of L2"
+    - about:: [[visual interneuron responses]]
+    - note:: The first quote is the earlier work's description (Reiff 2010) which the second says was reproduced. The text does not give the size of the asymmetry; later it says the data "support the existence of some asymmetry under similar conditions" ([[Clark 2011#^c19]]).
+- To a light edge crossing at 80 degrees per second the calcium in the L1 M1 terminal falls and stays low until a dark edge passes, when it rises transiently and returns to baseline. ^c05
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond to both moving light and dark edges"; Figure 4D
+    - quote:: "The calcium signal in the L1M1 terminal decreased in response to the light edge passing, and remained low until the dark edge passed, when it increased transiently before returning to baseline."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The screen was white for four seconds between the two edges.
+- To the same edges the L2 terminal's calcium falls transiently for a light edge and rises transiently for a dark edge. ^c06
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond to both moving light and dark edges"; Figure 4D
+    - quote:: "The L2 terminal displayed a transient decrease in calcium in response to the light edge and a transient increase in response to the dark edge."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Both L1 and L2 terminals respond to both light and dark edges, with comparable magnitudes in L1 and a more pronounced response to dark edges in L2. ^c07
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond to both moving light and dark edges"; Figure 4E
+    - quote:: "the calcium signals of both L1 and L2 terminals showed responses to both edge types, with comparable magnitudes for L1 and a more pronounced response to dark edges for L2"
+    - about:: [[visual interneuron responses]]
+    - note:: It cuts against the account of L1 as an ON cell and L2 as an OFF cell, each carrying one sign of change.
+- The L1 and L2 terminals differ in how their calcium goes on over long stimuli. ^c08
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond to both moving light and dark edges"
+    - quote:: "although the L1 and L2 terminals respond with different long time scale kinetics"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Over a four-second light presentation the L2 terminal's calcium adapts back to near baseline. ^c09
+    - kind:: observation
+    - where:: Discussion, "Integrating imaging and electrophysiological studies of the responses of L1 and L2"
+    - quote:: "the L2 terminal adapted to long presentations of a contrast signal, returning to near baseline"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Over a four-second light presentation the L1 M1 terminal's calcium stays low, then returns to baseline with a small overshoot when the light is removed. ^c10
+    - kind:: observation
+    - where:: Discussion, "Integrating imaging and electrophysiological studies of the responses of L1 and L2"
+    - quote:: "the L1 M1 terminal retained low calcium levels throughout a four second light presentation, then returned to baseline with a small overshoot when the light was removed"
+    - about:: [[sensory adaptation]], [[visual interneuron responses]]
+- Under a full-field random intensity stimulus (standard deviation 35 percent contrast about a mean, 200 ms correlation time), bright periods lowered calcium and dim periods raised it, in L1 and L2 terminals. ^c11
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"; Figure 5A
+    - quote:: "intense periods of illumination prompted a reduction in intracellular calcium levels in both cell types. Periods of decreased illumination induced an increase in calcium levels"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: The stimulus was chosen so that strong adaptation cannot take place over times longer than about 200 ms ("effectively prevent strong adaptation from taking place on time scales longer than 200 ms").
+- With that stimulus the calcium signal correlated best with contrast 80 to 130 ms earlier. ^c12
+    - kind:: measurement
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"
+    - quote:: "the maximum correlation between contrast and calcium signal occurred with a delay of 80-130 ms"
+    - about:: [[visual interneuron responses]]
+    - note:: The text ties it to "the indicator kinetics, the imaging frame rate, and our observations of the flash responses": it is not a measure of the cell's own delay. "(data not shown)" in the source.
+- Calcium in the L1 terminals (M1 and M5) varies linearly with contrast presented 100 ms earlier: a straight line accounts for 97 percent (M1) and 89 percent (M5) of the variance of the mean response, and a quadratic term adds under 1 percent in each. ^c13
+    - kind:: measurement
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"; Figure 5B
+    - quote:: "A purely linear function accounted for 97% and 89% of the mean delayed response variance of the L1 signals in M1 and M5; a quadratic term accounted for less than 1% of additional variance in each case."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: Calcium in the terminal, around a mean luminance, contrast standard deviation 35 percent. It says nothing about the voltage or about release at larger contrasts.
+- Calcium in the L2 terminal varies linearly with contrast presented 100 ms earlier: a straight line accounts for 99.6 percent of the variance, and a quadratic term adds under 0.1 percent. ^c14
+    - kind:: measurement
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"; Figure 5B
+    - quote:: "a purely linear function accounted for 99.6% of the variance in L2 responses, while adding a quadratic term accounted for less than 0.1% of additional variance."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: The two statements differ in the stimulus: long light and dark epochs against a continuous random stimulus. The article says its data support "some asymmetry" under the first and near-linearity under the second ([[Clark 2011#^c19]]).
+- A linear-nonlinear model fitted to the calcium responses of L1 and L2 as a function of contrast history predicts them well, and predicted against actual responses is highly linear. ^c15
+    - kind:: observation
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"; Figure S5
+    - quote:: "These linear kernels were strongly predictive of the average responses of L1 and L2 to these stimuli"
+    - quote:: "plots of the actual responses versus those predicted by these filters were highly linear"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: The kernels are in a supplementary figure that was not given; no numbers in the text.
+- The authors find no evidence that edge selectivity arises from L1 passing contrast increases and L2 passing contrast decreases. ^c16
+    - kind:: interpretation
+    - where:: Results, "L1 and L2 axon terminals respond linearly to changes in contrast"
+    - quote:: "we found no evidence that edge selectivity could emerge simply through the directed transmission of contrast increases through L1 and contrast decreases through L2"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- Increases in contrast lowering calcium in both L1 terminals and the L2 terminal is consistent with a sign-inverting, histamine-gated chloride channel at the photoreceptor synapse onto L1 and L2. ^c17
+    - kind:: interpretation
+    - where:: Discussion, "Integrating imaging and electrophysiological studies of the responses of L1 and L2"
+    - quote:: "Consistent with a sign-inverting, histamine-gated chloride channel mediating L1 and L2 responses to photoreceptor input, we observed that increases in contrast caused decreases in intracellular calcium signals in both axonal terminals of L1, and the terminal of L2."
+    - about:: [[sign of transmission]], [[histamine]], [[visual interneuron responses]]
+    - note:: An inference from the sign of the calcium; the channel was not tested.
+- The authors take the persistence of calcium responses in L1 and L2 terminals over seconds to reflect adaptation at the synapse, not slow signalling that matters for motion detection. ^c18
+    - kind:: interpretation
+    - where:: Discussion, "Integrating imaging and electrophysiological studies of the responses of L1 and L2"
+    - quote:: "the calcium responses we measure in axonal terminals can persist for seconds"
+    - quote:: "it seems unlikely that such long time scales are useful in transmission of information relevant to motion detection. Instead, they likely reflect adaptation processes occurring at the synapse."
+    - about:: [[sensory adaptation]], [[graded transmission]]
+- Under long dark periods followed by light flashes the calcium signal in the L2 terminal is asymmetric, responding to darkening more than to brightening; under continuous dynamic illumination it varies nearly linearly with contrast. ^c19
+    - kind:: observation
+    - where:: Discussion, "Rectification emerges downstream of L1 and L2 terminals"
+    - quote:: "Our imaging data, using the same calcium indicator, support the existence of some asymmetry under similar conditions. However, our data also demonstrate that under continuous dynamical illumination, the calcium signal in this cell varies nearly linearly with contrast."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- The authors conclude that the fly's visual system is not organised into ON and OFF pathways in which L1 and L2 carry only increases and decreases of contrast respectively. ^c20
+    - kind:: interpretation
+    - where:: Discussion, "Rectification emerges downstream of L1 and L2 terminals"
+    - quote:: "these observations argue strongly that the fly visual system is not organized into ON and OFF pathways in which L1 and L2 pathways transmit information only about increases and decreases in contrast, respectively"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: It is the authors' reading of calcium in L1 and L2 terminals and of behaviour; the ON/OFF split they argue against is placed at the lamina by the cited work (Joesch 2010). The rectification, they say, is downstream.
+- The authors conclude that the rectification the correlator needs is not in L1 or L2 and so must be in the circuitry after them. ^c21
+    - kind:: interpretation
+    - where:: Discussion, "Rectification emerges downstream of L1 and L2 terminals"
+    - quote:: "this rectification is not implemented within L1 or L2, and therefore must be implemented in the circuitry downstream of these neurons"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Silencing synaptic output of L1 and L2 together with shibire-ts strongly suppresses turning to wide-field motion. ^c22
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure S3C
+    - quote:: "silencing both cells’ synapses using the genetically encoded inhibitor of endocytosis, *shibire**<sup>ts</sup>*, strongly suppressed responses to wide field motion"
+    - about:: [[motion detection]]
+- Silencing only L2 slightly reduces turning to dark edges and leaves turning to light edges and to a square-wave cylinder largely intact. ^c23
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure 3A, C, D, F, G, I
+    - quote:: "Silencing only L2, leaving L1 intact, slightly reduced responses to dark edges but left responses to light edges and cylinders largely intact"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Silencing only L1 almost eliminates turning to light edges and leaves turning to dark edges and to a cylinder intact. ^c24
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure 3B, C, E, F, H, I
+    - quote:: "silencing only L1, leaving L2 intact, had a strongly differential effect, almost eliminating responses to light edges, but leaving responses to dark edges and cylinders intact"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- With light and dark edges moving in opposite directions at equal speed (no net luminance change), control flies turned only slightly, in the direction of the light edge. ^c25
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure 3J-L
+    - quote:: "Control flies presented with this stimulus displayed only a small response, turning slightly in the direction of the light edge movement"
+    - about:: [[motion detection]]
+- With that stimulus flies with only L1 active turned with the light edges and flies with only L2 active turned with the dark edges. ^c26
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure 3J-L
+    - quote:: "When L2 was silenced, leaving only L1 intact, flies turned in the direction of the light edges"
+    - quote:: "Conversely, when L1 was silenced, flies turned in the direction of the dark edges"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- The edge preference of the L1 and L2 pathways is about the same when luminance is lowered tenfold. ^c27
+    - kind:: observation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"; Figure S3E
+    - quote:: "when luminance was decreased tenfold, the L1 and L2 pathways displayed approximately the same preference for light and dark edges"
+    - about:: [[motion detection]], [[sensory adaptation]]
+    - note:: The absolute luminance is not given in the text.
+- The authors conclude that L1 and L2 are preferentially required for the motion of light and dark edges respectively. ^c28
+    - kind:: interpretation
+    - where:: Results, "Behavioral responses to motion mediated by L1 and L2 are selective for contrast polarity"
+    - quote:: "L1 and L2 are preferentially required for to process the motion of light and dark edges, respectively"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Flies given bar pairs whose two bars change contrast independently respond to the joint contrast of the two bars, correlated at delays of 20 to 30 ms, and do not respond to either bar alone. ^c29
+    - kind:: measurement
+    - where:: Results, "Measuring the delay filters of the HRC for turning behavior in Drosophila"; Figure 2D
+    - quote:: "The flies did not react to the contrasts of the bars individually, but did respond to correlated intensities between the bars delayed by 20 to 30 ms (N=48 flies)."
+    - about:: [[motion detection]]
+    - note:: Turning behaviour of tethered, walking flies, not a recording from a neuron.
+- The delay filter of the correlator fitted to turning behaviour peaks near 25 ms. ^c30
+    - kind:: measurement
+    - where:: Results, "Measuring the delay filters of the HRC for turning behavior in Drosophila"; Figure 2E
+    - quote:: "The delay filter under these dynamical conditions peaked near 25 ms"
+    - about:: [[motion detection]]
+    - note:: Fitted to behaviour with a two-input kernel and a simple correlator model; the filter's shape is in Figure 2E, not given as a formula. Bars were 2 degrees wide with the pairs repeating every 15 degrees, so no more than two adjacent points in space were stimulated.
+- The turning response is linearly related to the response predicted from the correlator's kernel, consistent with a response to the product of contrasts. ^c31
+    - kind:: observation
+    - where:: Results, "Measuring the delay filters of the HRC for turning behavior in Drosophila"; Figure 2F
+    - quote:: "We compared the mean fly response to the response predicted by the HRC kernel, and found that the relationship was linear, consistent with flies responding to the product of contrasts, as predicted by the HRC"
+    - about:: [[motion detection]]
+    - note:: The text then says the kernel predicts only about 1 percent of the variance of the mean turning, which is dominated by stimulus-independent noise.
+- Turning to a rotating grating rises with temporal contrast frequency and falls off at high frequencies, at both spatial frequencies tried (60 and 20 degree period square waves). ^c32
+    - kind:: observation
+    - where:: Figure 1 legend, (C)
+    - quote:: "flies respond to increasing temporal contrast frequency with a characteristic increase and a fall-off at high frequencies"
+    - about:: [[motion detection]]
+    - note:: The frequency of the peak is in the figure, not in the text. N = 8 and 14 flies.
+- Flies turn in the direction predicted for sequential brightening of two neighbouring bars or sequential darkening ("phi"), and in the opposite direction for one bar brightening then the other darkening ("reverse phi"). ^c33
+    - kind:: observation
+    - where:: Results, "Drosophila implements all four unit computations of the HRC"; Figure 6A-C
+    - quote:: "flies turned in the direction predicted by the order and direction of the change in contrast when neighboring bars turned sequentially brighter or darker"
+    - quote:: "Accordingly, flies turned in the opposite direction to such sequential presentations"
+    - about:: [[motion detection]]
+    - note:: Bars 5 degrees wide, a spatially periodic pattern of identical pairs.
+- The size of the turn to these four bar sequences stays the same when the delay between the first bar and the second is one second. ^c34
+    - kind:: measurement
+    - where:: Results, "Drosophila implements all four unit computations of the HRC"; Figure 6D, E
+    - quote:: "The magnitude of the response remained unchanged even when the delay between when the first bar turned on relative to the second bar was one second"
+    - about:: [[motion detection]]
+    - note:: Compare the delay filter of about 25 ms from random bar pairs ([[Clark 2011#^c30]]): this is a behavioural result with sequential steps at 100 ms and 1 s.
+- The authors conclude that the delay arm of the correlator can carry contrast information for at least one second. ^c35
+    - kind:: interpretation
+    - where:: Results, "Drosophila implements all four unit computations of the HRC"
+    - quote:: "This means that the delay filter arm of the wild-type HRC can transmit information about contrast for at least one second."
+    - about:: [[motion detection]]
+- Flies with only L1 or only L2 functional respond strongly to both sequential bright-bright and sequential dark-dark bar pairs. ^c36
+    - kind:: observation
+    - where:: Results, "L1 and L2 pathways implement different subsets of the HRC unit computations"; Figure 7A-F
+    - quote:: "flies having only L1 or only L2 intact displayed strong responses to both sequential bright-bright and dark-dark stimuli"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: The prediction the authors had was the opposite (L1 for bright-bright, L2 for dark-dark).
+- Flies with only L1 functional lose the response to the bright-then-dark reverse-phi stimulus but keep the response to dark-then-bright. ^c37
+    - kind:: observation
+    - where:: Results, "L1 and L2 pathways implement different subsets of the HRC unit computations"; Figure 7G, I, J, L
+    - quote:: "Flies bearing only an intact L1-pathway lost responses to the bright-dark stimulus, but retained a normal response to a dark-bright stimulus"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Flies with only L2 functional respond strongly to the bright-then-dark reverse-phi stimulus and only weakly to dark-then-bright. ^c38
+    - kind:: observation
+    - where:: Results, "L1 and L2 pathways implement different subsets of the HRC unit computations"; Figure 7H, I, K, L
+    - quote:: "flies bearing only a functional L2-pathway responded strongly to a bright-dark stimulus, but only weakly to the dark-bright stimulus"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- The authors conclude that both L1 and L2 convey information on both positive and negative contrast changes to motion detection, the difference between them lying in the reverse-phi responses. ^c39
+    - kind:: interpretation
+    - where:: Results, "L1 and L2 pathways implement different subsets of the HRC unit computations"
+    - quote:: "both L1 and L2 convey information about both positive and negative contrast changes to motion detection, and that a key difference between the two pathways lies in their responses to reverse phi signals"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- A moving light edge or dark edge produces in two neighbouring points both a phi correlation and a reverse-phi correlation in the opposite direction; the reverse phi is specific to the edge type (dark-bright for a light edge, bright-dark for a dark edge). ^c40
+    - kind:: interpretation
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure 8A
+    - quote:: "The reverse phi signal is specific to the type of edge, with light edges associated with dark-bright reverse phi, and dark edges associated with bright-dark reverse phi."
+    - about:: [[motion detection]]
+- The model is an array of correlators whose four multiplications of filtered input are weighted differently in the L1 and L2 pathways, using the measured weights of the unit computations; the two pathways differ in nothing else. ^c41
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure 8B
+    - quote:: "the only difference between the two pathways in our model was the differential weightings of the four unit multiplications of the filtered intensity input"
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: The weights are in Figure 7 and the supplementary methods; the text gives no numbers.
+- The model includes only L1 and L2 as inputs, on the ground that they are thought sufficient for motion detection. ^c42
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"
+    - quote:: "as L1 and L2 pathways are thought to be completely sufficient for motion detection"
+    - quote:: "our model included only these inputs"
+    - about:: [[visual system model]]
+    - note:: The authors later say L4 has been proposed to play a prominent role and was not examined.
+- The model uses the delay filter and the behavioural response filter measured in wild-type flies. ^c43
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure 2
+    - quote:: "we used both our measured delay filter and the behavioral filter, taken from measurements of wild-type flies"
+    - about:: [[visual system model]], [[motion detection]]
+- The model has no measured physiological filter for L1 or L2; a high-pass filter is put in because blowfly lamina cells are reported to be high-pass or band-pass, suppressing absolute contrast over times longer than about 50 to 100 ms. ^c44
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"
+    - quote:: "the kinetics of genetically encoded calcium indicators are too slow to allow us to directly measure a physiological filter for L1 and L2"
+    - quote:: "The high-pass filter incorporated into our model was therefore made to be consistent with these measurements."
+    - about:: [[visual system model]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The measurements are of blowfly LMC cell bodies (Juusola 1995, Laughlin 1987), under similar intensities; see Leads. The time constant used is not in the text.
+- The high-pass filter is placed on the undelayed arm of the correlator so that the signal there falls to zero over a short time; without it, the two pathways would be expected to turn the fly toward static spatial gradients. ^c45
+    - kind:: model
+    - where:: Discussion, "Edge selectivity emerges from a weighted organization of the HRC"; Figure 8B
+    - quote:: "we included a high passing filter in the model (Figure 8B; compare with Figure S1A, B), so as to cause the signal on the un-delayed arm of the HRC to fall to zero over a short timescale"
+    - quote:: "if the non-delayed filter were to transmit too much of the DC component of the intensity, the result would be that the two pathways would individually promote turning responses to static spatial gradients"
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: The absence of such turning in L1- or L2-silenced flies is stated as "(data not shown)".
+- Edge selectivity is defined as the integrated light-edge response minus the integrated dark-edge response, divided by their sum. ^c46
+    - kind:: definition
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure 8C
+    - quote:: "We defined edge selectivity as the integrated light edge response minus the integrated dark edge response, divided by their sum."
+    - about:: [[visual system model]], [[motion detection]]
+- The model was checked against the sequential-bar responses of the silenced flies by construction, and a version with both pathways, given random contrast bar pairs, gave filters resembling the measured ones. ^c47
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure S7
+    - quote:: "this result is by construction"
+    - quote:: "yielded filters that closely resembled those measured in Figure 2"
+    - about:: [[visual system model]]
+    - note:: The first check is not independent of the data. No number is given for how close the filters are.
+- The modelled edge selectivity of the L1 and L2 pathways is close to the measured, with L1 slightly more selective than observed and L2 slightly less. ^c48
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"; Figure 8C
+    - quote:: "The modeled selectivity using our differentially weighted, asymmetric HRC array was close to the measured selectivity, with the L1 pathway predicted to be slightly more selective than we observed, and the L2 pathway predicted to be slightly less selective"
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: The measured values are in Figure 8C, not in the text.
+- The model's edge selectivity is relatively insensitive to its other parameters as long as the high-pass filters act over short times (under 100 ms), and weighting the phi stimuli equally while weighting the reverse phi differently is enough to produce it. ^c49
+    - kind:: model
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"
+    - quote:: "the edge selectivity observed using this model was relatively insensitive to many other parameters of the model, as long as the high pass filters operated under relatively short timescales (&lt;100 ms; data not shown)"
+    - quote:: "Simply weighting the phi stimuli equally, while differentially weighting the reverse phi stimuli is sufficient to produce edge selectivity (data not shown)."
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: Both results are "data not shown".
+- The authors conclude that an array of correlators weighted asymmetrically between the two pathways is sufficient to produce the edge-selective responses of the L1 and L2 pathways. ^c50
+    - kind:: interpretation
+    - where:: Results, "Pathway specific processing of reverse phi signals is sufficient to produce edge selectivity"
+    - quote:: "these simulations demonstrate that organizing the HRC into an asymmetric, weighted architecture is sufficient to produce appropriate edge-selective responses in the L1 and L2 pathways"
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: A sufficiency shown in a model; whether the circuit does it this way is not tested.
+
+## Leads
+
+- Acceptance angle and spacing of ommatidia, given as: "the spatial acceptance angle of the *Drosophila* ommatidium is 5.7°, and the separation between adjacent ommatidial centers is 5.1°" (Stavenga D. Angular and spectral sensitivity of fly photoreceptors. II. Dependence on facet lens F-number and rhabdomere type in Drosophila. J Comp Physiol A 189:189-202, 2003). To be read there for optics.
+- Electrical recordings from lamina monopolar cell bodies in blowfly: high-pass or band-pass filtering, with changes emphasised over times longer than about 50 to 100 ms; at dim light the membrane potential follows contrast, in bright light it responds most to change (Juusola M, Uusitalo R, Weckström M. Transfer of graded potentials at the photoreceptor-interneuron synapse. J Gen Physiol 105:117, 1995; Laughlin S, Howard J, Blakeslee B. Synaptic limitations to contrast coding in the retina of the blowfly Calliphora. Proc R Soc B 231:437, 1987).
+- Calcium in L2 terminals half-wave rectified, responding to darkening (Reiff D, Plett J, Mank M, Griesbeck O, Borst A. Visualizing retinotopic half-wave rectified input to the motion detection circuitry of Drosophila. Nat Neurosci 13:973-978, 2010).
+- ON and OFF pathways: blocking L1 or L2 output removes lobula plate tangential cell responses to light or dark edges (Joesch M, Schnell B, Raghu S, Reiff D, Borst A. ON and OFF pathways in Drosophila motion vision. Nature 468:300-304, 2010).
+- L1 and L2 necessary and individually sufficient for motion vision, with similar temporal properties, and at low contrast L1 for back-to-front and L2 for front-to-back motion (Rister J et al. Dissection of the peripheral motion channel in the visual system of Drosophila melanogaster. Neuron 56:155-170, 2007).
+- Delay filter of fly motion detectors by electrophysiology (Harris R, O'Carroll D, Laughlin S. Adaptation and the temporal delay filter of fly motion detectors. Vision Res 39:2603-2613, 1999), and a role for L4 (Zhu Y, Nern A, Zipursky S, Frye M. Peripheral visual circuits functionally segregate motion and phototaxis behaviors in the fly. Curr Biol 19:613-619, 2009).
+- The supplementary figures S1 to S7 and the supplementary methods (kernel fitting, the weights of the four unit computations, the model's filters and the high-pass time constant) were not given; the article's PDF, for its figures, is still wanted.
+
+## Unattended fetch
 
 Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

@@ -143,6 +143,12 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 
 - [[Chou 2010#^c01|c01]] *definition*. Local neurons are defined as neurons whose cell bodies are near the antennal lobe and whose processes are restricted to the antennal lobes.
 
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c21|c21]] *model*. With the weights set from measured synapse counts alone and no training, the biological connectome classified a blue or a yellow circle with 92% accuracy.
+
 ### [[Davie 2018]]
 
 Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
@@ -507,3 +513,9 @@ Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut 
 Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photon imaging of the central brain at 3 um isotropic and 1.2 Hz for about 25 minutes without explicit sensory stimuli (n=20); region-to-region correlations compared with counts from the hemibrain connectome (one fly, right half of the central brain). No electrophysiology, no model.
 
 - [[Turner 2021#^c13|c13]] *measurement*. The mesoscale structural network has a clustering coefficient 23% higher than random graphs of matched connection probability and a path length 3% longer, as in a small-world network.
+
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c38|c38]] *model*. The T5 and T4 skeletons are divided into compartments by the d-lambda rule with d-lambda 0.1, giving 430 and 320 compartments, and a soma of 2.6 µm diameter is added to each.

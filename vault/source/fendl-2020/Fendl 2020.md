@@ -9,7 +9,7 @@ doi: 10.7554/eLife.62953
 stage: partial
 text: paper/PMC7655108.md
 conditions: Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
-read: 2026-11-20, for which cells carry which receptors; Abstract, Introduction, Results, Discussion, Table 1 and figure legends, and the methods on fly strains; from the publisher's XML. The supplementary transcription (transparent reporting form) holds nothing on the matter.
+read: 2026-11-20, for which cells carry which receptors; Abstract, Introduction, Results, Discussion, Table 1 and figure legends, and the methods on fly strains; from the publisher's XML. The supplementary transcription (transparent reporting form) holds nothing on the matter. Read again 2026-11-20, for the eye, from light to the motion detectors: the Introduction, the FlpTag results on para and Ih, and the Discussion, for the detector mechanism and the signs and delays of T4/T5 inputs; from the publisher's XML.
 ---
 GFP-tagged receptor subunits (GluClα, Rdl, Dα7, Gaba-b-r1) were put in the motion-sensing neurons T4 and T5 of the fly's optic lobe, either by overexpression from a UAS line or, for GluClα and Gaba-b-r1, from a conditional tag in the gene itself (FlpTag), and imaged by confocal microscopy. The article reports which cells and which parts of a cell carry the tagged protein, and compares puncta counts with the synapse counts of an electron microscopy reconstruction (Shinomiya 2019). It is the optic lobe, not the central brain; only T4 and T5 (and, as controls, L1, T1 and Mi1) were examined.
 
@@ -199,8 +199,80 @@ GFP-tagged receptor subunits (GluClα, Rdl, Dα7, Gaba-b-r1) were put in the mot
     - quote:: "recent RNAseq studies lacked information about spatial distributions of transmitter receptors which can change the whole logic of wiring patterns and underlying synaptic signs"
     - about:: [[sign of transmission]]
     - bears-on:: [[Q031 where glutamate excites|Q031]]
+- Mi9 is said to turn an OFF signal into an ON signal in T4 by an inhibitory glutamatergic synapse: Mi9, with an OFF-center receptive field, inverts the polarity from Mi9-OFF to T4-ON. ^c28
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "this glutamatergic synapse will invert the polarity from Mi9-OFF to T4-ON"
+    - about:: [[motion detection]], [[visual interneuron responses]], [[sign of transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: The OFF-center receptive field of Mi9 is a result of other studies (Leads); no recording is in this article.
+- In darkness Mi9 is expected to inhibit T4 through glutamate and GluClα, and the inhibition is released when an ON edge moves into the receptive field. ^c29
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "Theoretically, in darkness, Mi9 inhibits T4 via glutamate and GluClα, and this inhibition is released upon an ON-edge moving into its receptive field."
+    - about:: [[motion detection]], [[visual interneuron responses]], [[graded transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: Implies that Mi9 releases glutamate at rest, in the dark. Reasoning from the receptor's place, not measured here.
+- Closing the chloride channels when Mi9's inhibition is released raises T4's input resistance and so is said to amplify a following excitatory input from Mi1 and Tm3, a mechanism a modelling study (Borst 2018) found able to account for preferred direction enhancement in T4. ^c30
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "The concomitant closure of chloride channels and subsequent increased input resistance in T4 cells results in an amplification of a subsequent excitatory input signal from Mi1 and Tm3."
+    - about:: [[motion detection]], [[input resistance]], [[visual system model]]
+    - note:: The authors add that some studies found no preferred direction enhancement in T4/T5, the enhancement seen with GCaMP possibly coming from a non-linear calcium-to-voltage step; if so, the role of Mi9 and GluClα must be reconsidered (Gruntman 2018 and 2019, Wienecke 2018, as cited).
+- Rdl on the proximal base of T4 and T5 dendrites, on the null side, is said to be the synaptic basis of null direction suppression. ^c31
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "T4 and T5 neurons possess the inhibitory GABA receptor subunit Rdl mainly on the proximal base on the null side of their dendrites, providing the synaptic basis for null direction suppression"
+    - about:: [[motion detection]], [[GABA]], [[sign of transmission]]
+    - note:: The simulations the authors cite (Arenz 2017, Borst 2018, Strother 2017) are said to show that direction selectivity falls without this inhibition (Leads).
+- The Dα7 sites in the centre of T4 and T5 dendrites are taken to be the cholinergic input of the central, fast, excitatory arm of the motion detector model: from Mi1 and Tm3 for T4, and from Tm1, Tm2 and Tm4 for T5. ^c32
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "the Dα7 signal in the center of T4/T5 dendrites discovered here, corresponds to ionotropic, cholinergic input from Mi1 and Tm3 for T4, and Tm1, Tm2 and Tm4 for T5"
+    - quote:: "These signals correspond to the central, fast, excitatory arm of the motion detector model."
+    - about:: [[motion detection]], [[acetylcholine]], [[sign of transmission]]
+    - note:: The tagged line marks nicotinic receptors in general (see the claim on that limit).
+- The receptors found, GluClα, Rdl and Dα7, are ionotropic and fast and are presumed to add no temporal delay at the synapse; the slow, sustained signals of the two outer arms of the detector are said to be intrinsic to the input neurons. ^c33
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "all of the receptor subunits GluClα, Rdl and Dα7 investigated here are ionotropic, fast receptors, which presumably do not add a temporal delay at the synaptic level"
+    - quote:: "such properties are already intrinsic properties of these input neurons"
+    - about:: [[motion detection]], [[synaptic delay]], [[synaptic time constant]], [[visual interneuron responses]]
+    - note:: No delay was measured. The intrinsic slowness of the outer-arm input neurons is cited to Arenz 2017 and Serbe 2016 (Leads).
+- Slow metabotropic receptors for acetylcholine or GABA (for example Gaba-br2) are present in T4/T5 by RNA sequencing and could add a delay at the synapse; this cannot be excluded. ^c34
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "we cannot exclude that slow, metabotropic receptor subunits for acetylcholine or GABA (e.g. Gaba-br2) which are also present in T4/T5 and could induce additional delays at the synaptic level"
+    - about:: [[synaptic delay]], [[synaptic time constant]], [[motion detection]]
+    - note:: A caveat to the claim above; not tested.
+- The voltage-gated sodium channel para is strongly present in the axonal fibres joining dendrite and axon terminal of T4 and T5. ^c35
+    - kind:: observation
+    - where:: Results, "FlpTag lines for Gaba-b-r1, para and Ih"; Figure 6D
+    - quote:: "para is strongly expressed in the axonal fibers connecting dendrites and axon terminals in T4/T5 neurons"
+    - about:: [[visual interneuron responses]], [[spike threshold]]
+    - note:: Tagged in the gene (FlpTag), so the endogenous protein. Not a recording of spikes.
+- Pan-neuronally, para is sparse in the optic lobe: some bundles across the serpentine layer of the medulla and fibres in the chiasm between medulla, lobula and lobula plate. ^c36
+    - kind:: observation
+    - where:: Results, "FlpTag lines for Gaba-b-r1, para and Ih"; Figure 6C
+    - quote:: "the pan-neuronal expression pattern is rather sparse with some bundles labeled in the medulla across the serpentine layer and axonal fibers in the chiasm between medulla, lobula and lobula plate"
+    - about:: [[visual interneuron responses]], [[spike threshold]]
+    - note:: The authors call it surprising. Whether other optic lobe cells spike is not asked.
+- Whether T4 and T5 fire action potentials is left open: para, needed for sodium action potentials, lies in their axonal fibres, and functional studies are called for. ^c37
+    - kind:: interpretation
+    - where:: Discussion, "Functional relevance of transmitter receptors and voltage-gated channels for Drosophila motion-sensitive neurons"
+    - quote:: "it will be interesting for future functional studies to investigate, if T4/T5 really fire action potentials and how this shapes their direction-selective response"
+    - about:: [[visual interneuron responses]], [[motion detection]], [[spike threshold]]
+    - note:: So the article does not say whether T4/T5 spike or signal by graded voltage.
+- Ih, a hyperpolarisation-activated channel, is found in the dendrite area of T4 and T5 (medulla layer 10 and lobula plate layer 1, as the article writes it). ^c38
+    - kind:: observation
+    - where:: Results, "FlpTag lines for Gaba-b-r1, para and Ih"; Figure 6F
+    - quote:: "Ih is localized to the T4 and T5 dendrite area in medulla layer 10 and lobula plate layer 1"
+    - about:: [[visual interneuron responses]], [[resting membrane potential]]
+    - note:: Pan-neuronally Ih is strongest in medulla layers M1 and M5, the lobula plate and Lo1. The channel's role in T4/T5 is not tested; its voltage dependence is from other studies (Leads).
 
 ## Leads
+
+- Eye matter, read 2026-11-20 (the optic lobe, from light to the motion detectors). The article has no measurement of a photoreceptor, a lamina cell or the optics, and no voltage or calcium recording. What it says of the matter is cited from others: T4 dendrites in medulla layer 10 compute the direction of moving bright edges (ON) and T5 dendrites in lobula layer 1 of moving dark edges (OFF), the four subtypes a to d projecting to four lobula plate layers, each preferring one cardinal direction (Maisak 2013, as cited); T4 and T5 are the first cells to respond to motion in a direction-selective way (Maisak 2013, Behnia 2014, Fisher 2015a, Arenz 2017, Strother 2017); the dendrites span around eight columns, each input sampling space retinotopically (Haag 2016, Shinomiya 2019); the three-arm detector model compares three neighbouring points by delay-and-compare, the central arm giving fast excitation, one flanking arm amplifying it for the preferred direction and the other inhibiting it for the null direction (Arenz 2017, Haag 2017); Mi9 has an OFF-center receptive field (Arenz 2017, Richter 2018, Drews 2020); the two outer arms provide slow, sustained signals intrinsic to their input neurons (Arenz 2017, Serbe 2016); Ih is activated below -50 mV, passes sodium and potassium and can depolarise a cell after hyperpolarisation (Magee 1999, Littleton and Ganetzky 2000, George 2009); LPi neurons receive cholinergic excitation from T4/T5 in one layer and inhibit tangential cells in the adjacent oppositely tuned layer through GluClα, giving a motion-opponent response (Mauss 2015); the optic lobe has parallel ON and OFF pathways (Joesch 2010, Borst and Helmstaedter 2015). The functional papers on T4/T5 inputs (Behnia 2014, Ammer 2015, Fisher 2015a and b, Serbe 2016, Arenz 2017, Strother 2017 and 2018, Drews 2020) are to be read there. The legend of Figure 1C and 1D (from Shinomiya 2019) places the inputs along the dendrite: T4, proximal base GABAergic CT1, Mi4 and C3, central area GABAergic TmY15 and cholinergic Mi1 and Tm3, distal tips cholinergic T4 of the same subtype and glutamatergic Mi9; T5, proximal base GABAergic CT1, central area GABAergic TmY15 and cholinergic Tm1, Tm2 and Tm4, distal tips cholinergic Tm9 and T5 of the same subtype. Gruntman 2018 and 2019 and Wienecke 2018 (as cited) found no preferred direction enhancement in T4/T5 voltage or calcium and propose a non-linear calcium-to-voltage step; Borst 2018 (as cited) is the biophysical model of preferred direction enhancement by Mi9 inhibition.
 
 - Takemura 2017 and Shinomiya 2019 (as the article cites them): the connectome of the medulla and the synapses onto T4 and T5 dendrites, by input cell type and by place on the dendrite. The article's Figure 1C and 1D (from Shinomiya 2019) give the transmitter of each input: Mi9 glutamatergic; CT1, Mi4, C3 and TmY15 GABAergic; Mi1, Tm3, Tm1, Tm2, Tm4, Tm9 and T4 or T5 of the same subtype cholinergic. T4 dendrites get glutamate, GABA and acetylcholine; T5 dendrites only GABA and acetylcholine.
 - Davis 2020 (Davis FP et al., a single-cell transcriptome atlas of the optic lobe, as the article cites it): RNA sequencing by cell type. As the article reports it, GluClα is the most highly expressed glutamate receptor in T4; T1 lacks GluClα, L1 lacks Rdl and Mi1 lacks Dα7; T4 and T5 express almost every nicotinic subunit except Dα6 and Dß3; T4 is cholinergic. To be read there, with its tables of expression by cell type.

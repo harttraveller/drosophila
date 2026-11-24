@@ -128,6 +128,13 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c24|c24]] *interpretation*. There is no evidence that L1 releases GABA together with glutamate.
     - supports [[Molina-Obando 2019#^c23]]
 
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c44|c44]] *model*. A network trained on the transmitters of 59 cell types predicted R8 as histamine; the same network predicted acetylcholine for Mi15, with limited predictions for other transmitters.
+- [[Nern 2025#^c45|c45]] *interpretation*. Most neurons signal with a single dominant transmitter and release the same at all terminals, but the prediction method cannot see peptide release or co-transmission.
+
 ### [[Ozdil 2026]]
 
 Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C, filmed at 100 frames a second; no neural recording. A connectome-derived leaky-integrator network (827 neurons, 104 clusters, from the FlyWire female brain, snapshot 783) trained by backpropagation to head and antennal movements, then perturbed in simulation.

@@ -82,6 +82,13 @@ Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 
 - [[Cachero 2026#^c02|c02]] *definition*. A neuron is called aminergic only if it co-expresses the vesicular monoamine transporter Vmat and the markers of one monoamine: Tdc2 present and Tbh absent for tyramine, Tdc2 and Tbh for octopamine, Ddc and ple for dopamine, Trh and Ddc for serotonin, Hdc for histamine.
 - [[Cachero 2026#^c05|c05]] *observation*. Aminergic transmission in the nerve cord belongs to a small number of primary neurons.
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c53|c53]] *observation*. Lawf2 depolarises and spikes to full-field ON flashes and responds selectively to low-frequency changes in luminance; its tuning is altered by flight and octopamine.
+- [[Currier 2023#^c80|c80]] *observation*. Octopamine, a signal of the animal's locomotor state, can speed up and sharpen the biphasic filters of specific medulla neurons, tuning them to faster motion.
+
 ### [[Davie 2018]]
 
 Adult Drosophila melanogaster brains, strains DGRP-551 and w1118, both sexes pooled (20 females and 20 males per dissociation), ages 0 to 50 days, raised at 25 °C; dissociated whole brains, single-cell RNA sequencing (10x Chromium), 56,902 cells kept after stringent filtering; clusters called from marker genes.
@@ -95,11 +102,30 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 
 - [[Davis 2020#^c30|c30]] *observation*. Receptors for serotonin, dopamine, octopamine and neuropeptides were widespread; octopamine receptors were expressed in broad but gene- and cell-type specific patterns, and Oamb protein was found in specific lamina neurons and glia, including Lawf2.
 
+### [[Kind 2021]]
+
+Adult female Drosophila melanogaster, right optic lobe, FAFB serial-section electron microscopy volume (Zheng et al. 2018), manual reconstruction of seven seed columns (four central, three dorsal rim); light microscopy of split-GAL4 and rhodopsin-reporter lines for confirmation. Wiring only: no physiology, no voltages, no time courses.
+
+- [[Kind 2021#^c24|c24]] *anatomy*. A cell with processes in the distal medulla and in the chiasm that matches the octopaminergic neuron OA-AL2i3 made 5 synapses onto R7 and R8, in one yellow column only; the text calls it one of the rare cell types that make synapses onto photoreceptors.
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
 
 - [[Minnick 2026#^c11|c11]] *model*. The sign of a neuron's output is +1 for acetylcholine, dopamine, serotonin, octopamine and tyramine and −1 for GABA, glutamate and histamine.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c46|c46]] *observation*. Predictions of octopamine, dopamine or serotonin are less reliable, for these were scarce in the training data and far exceed the number of types expected to use them.
+
+### [[Pang 2024]]
+
+Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
+
+- [[Pang 2024#^c19|c19]] *observation*. Octopamine receptor agonist chlordimeform (20 μM, bath) enlarges the second phase of the L1 and L2 dark responses relative to their first phases and leaves the light responses relatively unchanged.
+- [[Pang 2024#^c39|c39]] *model*. Under the octopamine agonist the fitted feedback weight rises to w = 10.40 for L1 and w = 23.63 for L2, with every other parameter held.
 
 ### [[Pospisil 2024]]
 

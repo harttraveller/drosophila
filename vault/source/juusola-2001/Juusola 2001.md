@@ -1,4 +1,351 @@
-## Sources
+---
+kind: source
+key: juusola-2001
+title: "Light adaptation in Drosophila photoreceptors: I. Response dynamics and signaling efficiency at 25°C"
+authors: Juusola M, Hardie RC
+year: 2001
+journal: The Journal of general physiology
+doi: 10.1085/jgp.117.1.3
+stage: partial
+text: paper/PMC2232468.md
+conditions: Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text (abstract, methods, results, discussion, figure legends); from the publisher's XML, numbers taken as printed.
+---
+Intracellular recordings in the living fly from the light-sensitive cells of the compound eye (R1-6), whose voltage was driven by light contrast and, in the same cell, by injected current, at five mean light levels. From the two the paper separates the phototransduction cascade (the light current) from the membrane that turns it into a voltage, and gives gain, speed, noise, quantum bumps and information capacity as the fly adapts. The article's authors are not named in the transcription; the names above are those of the grant holders in its acknowledgments, and the companion paper is cited there as Juusola and Hardie 2000.
+
+## Conditions
+
+- Animal: wild-type red-eyed *Drosophila melanogaster* from a laboratory culture, reared at 25°C; 1 to 7 days old; sex not stated.
+- Preparation: whole fly fixed by the back in a holder, proboscis stretched; a hole of a few ommatidia cut in the dorsal cornea and sealed with Vaseline; the fly survives up to 2 days. Body temperature held at 25°C for the data shown.
+- Recording: sharp microelectrodes (120 to 250 MΩ in the cell), compensated current clamp or balanced bridge, from green-sensitive R1-6 cells. A successful penetration is a 60 to 75 mV drop in electrode potential. Data are presented in detail only from cells with saturating impulse responses of at least 60 mV, dark input resistance of at least 300 MΩ and a dark resting potential below −60 mV. Each experiment was repeated in at least five cells unless stated; statistics are mean ± SD.
+- Stimulus: green LED point source subtending about 2° at 85 mm; five adapting backgrounds called BG-4 to BG0 (BG-4 about 300 effective photons/s, BG0 about 3 × 10^6 photons/s, calibrated by counting bumps); Gaussian pseudorandom contrast (white to 150 Hz; mean contrast about 0.32 in the text, 0.35 in the Figure 1 legend), 10 to 30 repeats; and, in the same cell, injected Gaussian current of up to 0.4 nA. Each experiment ran from the weakest background to the strongest.
+- Light contrast is defined in [[Juusola 2001#^c26]]. The light is a stimulus to one cell; where each cell sat in the eye, and which of R1-6 it was, is not stated.
+- Limits the paper states: information capacities are upper or lower bounds depending on the background (skewed signal or noise), and the electrode noise is left in the photoreceptor noise.
+- Not read: the supplementary files (figure images only).
+
+## Claims
+
+- In the dark the resting potential of the photoreceptor is between −60 and −75 mV, and a bright 1-ms flash depolarises it, to a maximum of about 75 mV in some cells, before it returns towards rest. ^c01
+    - kind:: measurement
+    - where:: Results, "Voltage Responses of Dark-adapted Photoreceptors"; Figure 3A
+    - quote:: "Photoreceptors respond with increasing depolarizations, sometimes reaching a maximum size of ∼75 mV, before returning towards the dark resting potential (−60 to −75 mV)."
+    - about:: [[photoreceptor response]], [[resting membrane potential]]
+    - note:: R1-6 cells of the intact fly, dark-adapted for 5 to 30 min. The cell depolarises to light; it does not hyperpolarise.
+- A flash of relative intensity 1 is about 10,000 effectively absorbed photons, and is about 3.3 times the brightest adapting background in rate. ^c02
+    - kind:: definition
+    - where:: Results, "Voltage Responses of Dark-adapted Photoreceptors"
+    - quote:: "where 1 equals ∼10,000 effectively absorbed photons; note that the light intensity of the brightest impulse is ∼3.3 times that of BG0"
+    - about:: [[photoreceptor response]]
+    - note:: The flash is 1 ms long, the background is a rate in photons per second, so the comparison is of the intensities as the paper states them.
+- The latency of the photoreceptor's voltage response shortens as the flash gets brighter, and the early rising phase often has a fast spike-like notch. ^c03
+    - kind:: observation
+    - where:: Results, "Voltage Responses of Dark-adapted Photoreceptors"; Figure 3A
+    - quote:: "The latency of the responses decreases with increasing stimulus intensity, and often their early rising phases show a spikelike event or notch similar to those reported in the axonal photoreceptor recordings of blowflies"
+    - about:: [[photoreceptor response]]
+    - note:: A notch on the rising phase of a graded response, not a spike train. The comparison with blowfly recordings is the paper's own pointer to other work.
+- In dim light the photoreceptor shows a noisy depolarisation of a few millivolts, the sum of single-photon responses (bumps) that arrive at irregular times. ^c04
+    - kind:: observation
+    - where:: Results, "Voltage Responses to Mean Light Intensities"; Figure 3C
+    - quote:: "Dim light induces a noisy depolarization of a few millivolts because of the summation of irregularly occurring single photon responses (bumps)."
+    - about:: [[photoreceptor response]]
+- Under steady bright light the photoreceptor's mean potential levels off at 25 to 40 mV above the dark resting potential, and its voltage noise variance is much reduced. ^c05
+    - kind:: measurement
+    - where:: Results, "Voltage Responses to Mean Light Intensities"; Figure 3C; Materials and methods, "Microelectrodes and Recording Criteria"
+    - quote:: "At higher light intensity levels, the voltage noise variance is much reduced and the mean membrane potential saturates at 25–40 mV above the dark resting potential."
+    - about:: [[photoreceptor response]], [[sensory adaptation]], [[resting membrane potential]]
+    - note:: Taken 20 s after the onset of the background.
+- The steady depolarisation at the brightest background (about 3 × 10^6 photons/s) is on average 39 ± 9% (n = 14) of the cell's largest impulse response in the dark. ^c06
+    - kind:: measurement
+    - where:: Results, "Voltage Responses to Mean Light Intensities"
+    - quote:: "is on average 39 ± 9% (*n* = 14) of that of the photoreceptor's maximum impulse response in darkness"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- Over a 10^4-fold rise in mean light the voltage signal to a given contrast grows in variance by (5 ± 1)^2 times, and then levels off like the mean potential. ^c07
+    - kind:: measurement
+    - where:: Results, "Voltage Responses to Dynamic Contrast Sequences"; Figure 4D, E
+    - quote:: "increases (5 ± 1)<sup>2</sup> times when the mean light intensity increases 10<sup>4</sup>-fold, before it saturates as does the mean membrane potential"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The Figure 4 legend gives "over 15-fold" for the average signal variance from BG-4 to BG0 and a rise of the mean of 28 mV.
+- The contrast response is Gaussian in distribution in dim light and slightly skewed to hyperpolarising values at the brighter backgrounds BG-1 and BG0. ^c08
+    - kind:: observation
+    - where:: Results, "Voltage Responses to Dynamic Contrast Sequences"; Figure 4C
+    - quote:: "slightly skewed to hyperpolarizing values at brighter adapting backgrounds (BG-1 and BG0)"
+    - about:: [[photoreceptor response]]
+    - note:: A compressive nonlinearity on depolarisation. The coherence at BG0 stays near unity, so the response is nearly linear ([[Juusola 2001#^c15]]).
+- Injected current gave purely Gaussian voltage signals at all backgrounds (n = 15), so the skew of the light response does not come from the voltage-gated channels of the membrane. ^c09
+    - kind:: observation
+    - where:: Results, "Photoreceptor Membrane during Natural-like Stimulation"; Figure 8C
+    - quote:: "Since the current injection produced signals that had always purely Gaussian distributions (scattered squares fitted with Gaussian; *n* = 15)"
+    - quote:: "is unlikely to have originated from voltage-dependent ion channels on the membrane"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+- The skew of the light response is suggested to reflect an asymmetry early in the transduction cascade between light increments and decrements. ^c10
+    - kind:: interpretation
+    - where:: Results, "Photoreceptor Membrane during Natural-like Stimulation"; Discussion, "The Photoreceptor Membrane Does Not Limit the Speed of the Phototransduction Cascade"
+    - quote:: "presumably mirrors some earlier asymmetry in the phototransduction cascade's response to light increments and decrements"
+    - about:: [[photoreceptor response]]
+- Voltage noise rises with mean light up to about BG-3 or BG-2, at first exceeding the signal, and then falls quickly at BG-1 and BG0. ^c11
+    - kind:: observation
+    - where:: Results, "Voltage Responses to Dynamic Contrast Sequences"; Figure 4F
+    - quote:: "The photoreceptor voltage noise (Fig. 4 B) increases with the mean light intensity until around BG-3 or BG-2, showing some cell to cell variability (Fig. 4 F), initially exceeding the corresponding signal, before rapidly diminishing at bright adapting backgrounds, BG-1 and BG0."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- The signal-to-noise ratio of the voltage response improves 30 to 90 times with light adaptation, roughly as the square root of intensity (as expected of photon noise), and flattens at the highest intensities. ^c12
+    - kind:: measurement
+    - where:: Results, "Voltage Responses to Dynamic Contrast Sequences"; Figure 4G
+    - quote:: "improves in the different investigated photoreceptors between 30 to 90 times with intensifying light adaptation"
+    - quote:: "the increase in *SNR**<sub>V</sub>* is roughly proportional to the square root of intensity, which is consistent with a photon noise-limited Poisson process"
+    - quote:: "at the highest intensities the *SNR**<sub>V</sub>* flattens"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- In dim light the signal power of the photoreceptor lies at low frequencies; brighter backgrounds move power to high frequencies and cut it at the low-frequency end. ^c13
+    - kind:: observation
+    - where:: Results, "The Signal and Noise Dynamics in the Frequency Domain"; Figure 5A
+    - quote:: "Under dim light conditions, most of the signal power occurs at low frequencies, but brightening the adapting background shifts the power towards high frequencies and attenuates its low frequency end."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The loss of low-frequency gain in bright light is the high-pass character of adaptation.
+- The 3-dB cut-off of the contrast-to-voltage gain rises with mean light and reaches about 25 Hz on average at the brightest background. ^c14
+    - kind:: measurement
+    - where:: Results, "Frequency Response Analysis"; Figure 6A, B
+    - quote:: "its 3-dB cut-off frequency (the point at which the gain falls to half of the maximum) shifts towards higher frequencies (Fig. 6 B) saturating on average ∼25 Hz at the brightest adapting background"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The paper defines the 3-dB point as where the gain falls to half of its maximum.
+- At the brightest background the coherence between contrast and voltage response is close to unity, so the response is approximately linear; at low backgrounds coherence is low and falls to near zero at low frequencies. ^c15
+    - kind:: observation
+    - where:: Results, "Frequency Response Analysis"; Figure 6E, F
+    - quote:: "is close to unity over the frequency range at BG0, indicating that the photoreceptor signals are approximately linear under these conditions"
+    - quote:: "the coherence values are already near zero at relatively low stimulus frequencies"
+    - about:: [[photoreceptor response]]
+    - note:: At low backgrounds the low coherence is largely noise in the signal estimate, not necessarily nonlinearity (the paper's reading).
+- The drop in low-frequency coherence with light adaptation is put down to low-frequency noise and to the speed of adaptation, a dynamic nonlinearity that lowers the gain of slow voltage responses as the mean light rises. ^c16
+    - kind:: interpretation
+    - where:: Results, "Frequency Response Analysis"
+    - quote:: "the speed of adaptation (a dynamic nonlinearity), which progressively reduces the gain of the low frequency voltage responses, as the photoreceptor adapts to higher mean light intensity levels"
+    - about:: [[sensory adaptation]], [[photoreceptor response]]
+- The photoreceptor's voltage response has a pure time delay (dead-time) that is largest, about 25 ms, at the dimmest background and falls roughly exponentially to about 10 ms at BG0. ^c17
+    - kind:: measurement
+    - where:: Results, "Frequency Response Analysis"; Figure 6C, D
+    - quote:: "It is largest (∼25 ms) at the dimmest adapting background of BG-4 and exponentially reduces to ∼10 ms at BG0."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The Figure 6 legend says "values close to 20 ms at BG-4" and the Discussion "from 20 to 10 ms"; the figure and discussion give 20 ms for the dim end.
+- The time to peak of the linear impulse response is halved, from about 40 ms at the lowest mean light to about 20 ms at the brightest. ^c18
+    - kind:: measurement
+    - where:: Results, "Frequency Response Analysis"; Figure 6G, H
+    - quote:: "is halved from ∼40 ms measured at the lowest mean light intensity to ∼20 ms at the brightest adapting background"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- The amplitude of the linear impulse response grows with mean light and saturates above BG-2, while its latency and total duration shorten; the rise time also shortens. ^c19
+    - kind:: observation
+    - where:: Results, "Frequency Response Analysis"; Figure 6G
+    - quote:: "Its amplitude increases with the mean light intensity, appearing to saturate at the adapting backgrounds above BG-2, whereas its latency and total duration are reduced."
+    - quote:: "Also, the rise time of the impulse response decreases with the increase in the adapting background."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The impulse response is of the voltage to a unit-contrast pulse on the given background.
+- The normalised impulse response is well fitted by a log-normal function with a time to peak and a width factor. ^c20
+    - kind:: model
+    - where:: Results, "Bump Latency Distribution"; Figure 7A
+    - quote:: "is well fitted by a log-normal function"
+    - about:: [[photoreceptor response]]
+    - note:: The function is given in the source as an equation that the transcription does not carry; the form is cited there to Payne and Howard 1981.
+- Information capacity of the photoreceptor rises from about 30 bits/s at BG-4 to about 200 bits/s at BG0. ^c21
+    - kind:: measurement
+    - where:: Results, "The Signal and Noise Dynamics in the Frequency Domain"; Figure 5E
+    - quote:: "the average information capacity increases from ∼30 bits/s at the background of BG-4 to ∼200 bits/s at BG0"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- At BG0 the mean information capacity is 216 ± 61 bits/s (n = 14), and it begins to saturate between 200 and 300 bits/s as the rate of transduction reactions nears its maximum. ^c22
+    - kind:: measurement
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"; Introduction
+    - quote:: "a mean information capacity of 216 ± 61 bits/s (*n* = 14)"
+    - quote:: "the photoreceptor information capacity starts to saturate ∼200–300 bits/s"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- The photoreceptor is not truly saturated at the brightest background: a contrast of 0.32 around it is still turned into an unattenuated contrast response. ^c23
+    - kind:: observation
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"
+    - quote:: "the photoreceptors were clearly not truly saturated in that a natural contrast modulation of 0.32 around this mean photon absorption rate was still translated into unattenuated contrast responses"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The sensitivity to contrast is kept over a 10^4-fold range of mean light, by adaptation, which is what keeps the cell from saturating.
+- The photoreceptor's information capacity at the brightest background is about 0.2 times that measured in the blowfly Calliphora under similar light, taken to mean that Drosophila processes visual information more slowly. ^c24
+    - kind:: interpretation
+    - where:: Results, "The Signal and Noise Dynamics in the Frequency Domain"
+    - quote:: "the average information capacity hence is ∼0.2 times that measured by"
+    - quote:: "which is consistent with the suggestion that *Drosophila* processes visual information more slowly than the fast-flying flies"
+    - about:: [[photoreceptor response]]
+    - note:: The comparison figure is from another study (see Leads).
+- The efficiency with which the photoreceptor codes light information rises from 5% in dim light to 17% in bright light. ^c25
+    - kind:: measurement
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"
+    - quote:: "the efficiency to code light information into a neural signal increases with the adapting background: from 5% under dim conditions to 17% during bright illumination"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Information capacity against the information content of the light taken as a Poisson process.
+- Light contrast is the change in light intensity divided by the mean light background; for the random stimulus the change is the standard deviation of the modulation. ^c26
+    - kind:: definition
+    - where:: Materials and methods, "Light Stimulation"
+    - quote:: "defined as a change in the light intensity (ΔY) divided by the mean light background"
+    - quote:: "ΔY is defined as the SD of the stimulus modulation"
+    - about:: [[photoreceptor response]]
+- The lowest adapting background, BG-4, is about 300 effective photons/s, and the light source subtends about 2°. ^c27
+    - kind:: definition
+    - where:: Materials and methods, "Light Stimulation"
+    - quote:: "The lowest adapting background applied, BG-4, was estimated to be ∼300 effective photons/s"
+    - quote:: "the light source subtended ∼2°"
+    - about:: [[photoreceptor response]]
+    - note:: Effective photons were counted as bumps in dim light, and the top background is given by the LED's output (about 3 × 10^6 photons/s, ten times above what the cell was found to detect, [[Juusola 2001#^c33]]).
+- The voltage noise of the dark-adapted photoreceptor is mostly the cell's own; its sources are suggested to be stochastic channel openings, noise from feedback synapses in the lamina, or spontaneous photoisomerisations. ^c28
+    - kind:: interpretation
+    - where:: Results, "Voltage Responses to Mean Light Intensities"
+    - quote:: "most is photoreceptor noise, possible sources being stochastic channel openings, noise from feedback synapses in the lamina, or spontaneous photoisomerizations"
+    - about:: [[photoreceptor response]]
+    - note:: "No further attempts were made to identify the dark noise source."
+- The recordings are from the green-sensitive R1-6 photoreceptors, which the paper calls the dominant input to the visual system. ^c29
+    - kind:: anatomy
+    - where:: Materials and methods, "Microelectrodes and Recording Criteria"
+    - quote:: "The recordings were carried out from green-sensitive R1-6 photoreceptor cells that are the dominant input to the *Drosophila* visual system"
+    - about:: [[photoreceptor types]]
+    - note:: Cited there to Strausfeld 1989. R7 and R8 were not recorded.
+- The average quantum bump gets shorter with light adaptation, from an effective duration of about 50 ms at BG-4 to about 10 ms at BG0. ^c30
+    - kind:: measurement
+    - where:: Results, "Bump Noise Analysis"; Figure 5F to H
+    - quote:: "Fig. 5 H shows how light adaptation reduces the bump duration from an average of 50 ms at the adapting background of BG-4 to ∼10 ms at BG0."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Effective duration is the length of a square pulse of equal power, from a Lorentzian fit to the light-induced voltage noise spectrum.
+- The mean bump amplitude falls about 50 to 100 times over the measured range of light levels; about 3 times of this is ohmic (lower resistance, smaller driving force) and about 15 to 30 times is a smaller light current. ^c31
+    - kind:: measurement
+    - where:: Discussion, "Light Adaptation Affects the Bump Waveform but Has a Relatively Small Influence on Bump Timing"
+    - quote:: "decreases ∼50–100-fold over the measured range of intensities, which does not include the fully dark-adapted state"
+    - quote:: "An ∼3-fold reduction can be directly attributed to ohmic behavior"
+    - quote:: "the estimated reduction in light current is still ∼15–30-fold"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Estimated from noise analysis with Campbell's theorem, not counted.
+- The bump rate estimated from the noise spectrum at BG-4 is 265 bumps/s against 300 bumps/s expected from counting bumps in dim light, and it rises linearly with light up to about BG-2 or BG-1. ^c32
+    - kind:: measurement
+    - where:: Results, "Bump Noise Analysis"; Discussion; Figure 5I
+    - quote:: "namely 265 bumps/s vs. 300 bumps/s, respectively, at BG-4"
+    - quote:: "Since bump rate rose linearly with intensity up to intensities of BG-2 or -1"
+    - about:: [[photoreceptor response]]
+- At BG0 the estimated bump rate falls short of the rate expected from the light; the photoreceptors could detect only a tenth of the photons, possibly because of an intracellular pupil that limits the light flux. ^c33
+    - kind:: observation
+    - where:: Results, "Bump Noise Analysis"; Discussion
+    - quote:: "the estimated rate falls short of the expected rate at the brightest adapting background (BG0), possibly because of the increased activation of the intracellular pupil mechanism"
+    - quote:: "Yet, the photoreceptors could only detect a tenth of them"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: The pupil is the authors' suggestion, not shown here.
+- The delay and spread of bump arrival times (the bump latency distribution) stays about the same across backgrounds: the first bump appears about 10 ms after a flash and the distribution peaks about 8 ms later, with at most a 5 ms shift of the peak and 10 ms in the absolute latency. ^c34
+    - kind:: measurement
+    - where:: Results, "Bump Latency Distribution"; Figure 7; Discussion
+    - quote:: "the first bump starts to appear ∼10 ms after the flash with a peak in the distribution ∼8 ms later"
+    - quote:: "with at most an ∼5-ms shift in the peak of the distribution and an ∼10-ms shift in the absolute latency (Fig. 7)"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Not defined at the lowest background, where the data were too noisy. Derived by three methods, all by deconvolution.
+- The bump latency distribution, not the bump shape, is the main determinant of the shape of the light-adapted impulse response, and so of the speed of the voltage signal. ^c35
+    - kind:: interpretation
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"
+    - quote:: "the latter is the main determinant of the shape of the light-adapted impulse response and, consequently, represents the major constraint on the overall frequency response of the photoreceptor signal"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+- Adaptation in the photoreceptor is a change of bump size and duration with a nearly fixed bump timing, so that gain falls and speed rises with light while the delay does not. ^c36
+    - kind:: interpretation
+    - where:: Discussion, "Light Adaptation Affects the Bump Waveform but Has a Relatively Small Influence on Bump Timing"
+    - quote:: "the reduction in bump amplitude and duration is the major process underlying the reduction in the absolute gain associated with adaptation"
+    - quote:: "The fact that a highly adaptive bump shape coincides with the relative invariability in the corresponding latency distribution"
+    - about:: [[sensory adaptation]], [[photoreceptor response]]
+- Each rhabdomere is estimated to have about 30,000 microvilli, each taken as one transduction unit that cannot register a second photon within the dead-time. ^c37
+    - kind:: model
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"
+    - quote:: "we assume that each microvillus is a transduction unit, and that a second photon being absorbed by a single microvillus within the dead-time cannot be detected"
+    - quote:: "we estimate that each rhabdomere has ∼30,000 microvilli"
+    - about:: [[photoreceptor response]]
+    - note:: The count is from "anatomical measurements of microvilli" that the paper does not show.
+- With a dead-time of 10 ms the bump rate is limited to about 100 events/s per microvillus, so that the cascade would saturate at about 3 × 10^6 absorbed photons/s; the measured saturation of the photon absorption is 0.1 to 0.2 of that, at 3 to 5 × 10^5 photons/s. ^c38
+    - kind:: model
+    - where:: Discussion, "The Photoreceptor Signaling Works Competently within the Imposed Physical Limits"
+    - quote:: "The measured 10-ms dead-time would, therefore, restrict the bump rate to ∼100 events/s/microvillus."
+    - quote:: "Here, the maximum rate of photon absorption appeared to saturate ∼0.1–0.2 of this theoretical maximum"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Our arithmetic: 100 events/s × 30,000 microvilli is 3 × 10^6 per second, as the paper gives.
+- The input resistance of the photoreceptor is 700 ± 540 MΩ in the dark (n = 9) and 320 ± 100 MΩ when fully light-adapted (n = 4), depolarised 25 to 40 mV; between cells in the dark it ranges from 300 to 1,200 MΩ. ^c39
+    - kind:: measurement
+    - where:: Materials and methods, "Microelectrodes and Recording Criteria"; Results, "Voltage Responses of Dark-adapted Photoreceptors"
+    - quote:: "The input resistance of the photoreceptors in the dark was 700 ± 540 MΩ (*n* = 9)"
+    - quote:: "320 ± 100 MΩ (*n* = 4)"
+    - quote:: "The input resistance appears to vary from 300 to 1,200 MΩ between cells"
+    - about:: [[input resistance]], [[photoreceptor response]]
+    - note:: The paper says these values are much higher than earlier intracellular ones and similar to patch-clamp ones.
+- The mean membrane capacitance of the photoreceptor is 52 ± 18 pF (n = 4), from the dark input resistance and time constant. ^c40
+    - kind:: measurement
+    - where:: Results, "Voltage Responses of Dark-adapted Photoreceptors"
+    - quote:: "yielding a mean cell capacitance of 52 ± 18 pF (*n* = 4)"
+    - about:: [[membrane capacitance]], [[photoreceptor response]]
+- In the dark the membrane charges with a single time constant of about 20 ms; when depolarised by bright light the time constant falls to between 1 and 3 ms, and is often better fitted by two exponentials. ^c41
+    - kind:: measurement
+    - where:: Materials and methods, "Microelectrodes and Recording Criteria"; Figure 2C
+    - quote:: "In the dark, membrane charging could be approximated with a single exponential time constant"
+    - quote:: "was reduced to between 1 and 3 ms"
+    - quote:: "often in light-adapted conditions, membrane charging was better fitted with two exponentials"
+    - about:: [[membrane time constant]], [[photoreceptor response]]
+    - note:: The dark value (about 20 ms) is in a formula with markup that the quote above leaves out; it reads "τ<sub>m</sub> ∼20 ms" in the text. From injected pseudorandom current; the Figure 2 example has 1.98 ms and a mean input resistance of 450 MΩ at BG0.
+- The membrane's 3-dB cut-off frequency for injected current is 45 ± 36 Hz (n = 5) in darkness and 145 ± 32 Hz (n = 6) at 3 × 10^6 photons/s. ^c42
+    - kind:: measurement
+    - where:: Results, "Light Adaptation Accelerates the Dynamics of Both Light Responses and Photoreceptor Membrane"; Figure 9B
+    - quote:: "In darkness, the mean cut-off frequency of the membrane is 45 ± 36 Hz (*n* = 5) and shifts to 145 ± 32 Hz (*n* = 6)"
+    - about:: [[membrane time constant]], [[photoreceptor response]], [[sensory adaptation]]
+- The membrane has strong time-dependent outward rectification starting near the resting potential: depolarising current pulses give square-wave-like responses that peak and fall back to a lower plateau, while hyperpolarising pulses give slower, nearly passive RC responses. ^c43
+    - kind:: observation
+    - where:: Results, "Voltage Responses of Dark-adapted Photoreceptors"; Figure 3B
+    - quote:: "The photoreceptors demonstrate strong, time-dependent, outward rectification"
+    - quote:: "By contrast, hyperpolarizing pulses evoke slower responses, which resemble passive RC charging."
+    - about:: [[photoreceptor response]], [[input resistance]]
+    - note:: Current pulses of 100 ms and up to 0.4 nA, in the dark; attributed to voltage-gated potassium channels (cited to Hardie 1991b).
+- As the mean light rises, the membrane impedance falls, extends to higher frequencies and lags the stimulus less, owing to more open light- and voltage-sensitive channels; the same current thus gives a smaller voltage. ^c44
+    - kind:: observation
+    - where:: Results, "Light Adaptation Accelerates the Dynamics of Both Light Responses and Photoreceptor Membrane"; Figure 8A, Figure 9A to C
+    - quote:: "The photoreceptor membrane impedance function (Fig. 9 A) is reduced at brighter backgrounds, covers a broader frequency band, and lags the stimulus slightly less (Fig. 9 C) than at dim illumination."
+    - quote:: "Hence, the same current stimulus produces smaller voltage responses."
+    - about:: [[input resistance]], [[membrane time constant]], [[sensory adaptation]]
+- The membrane turns injected Gaussian current into voltage linearly: coherence is between 0.84 and 0.9999, lowest below 5 Hz. ^c45
+    - kind:: measurement
+    - where:: Results, "Light Adaptation Accelerates the Dynamics of Both Light Responses and Photoreceptor Membrane"; Figure 9D
+    - quote:: "approaches unity (from 0.84 to 0.9999), being lowest at frequencies below 5 Hz"
+    - about:: [[photoreceptor response]], [[input resistance]]
+- The cut-off frequency of the membrane's impedance is always above that of the light response of the same cell: 3.1, 1.9, 3.2, 5.1 and 4.2 times higher from BG-4 to BG0 in the example cell. ^c46
+    - kind:: measurement
+    - where:: Figure 9 legend; Results, "Light Adaptation Accelerates the Dynamics of Both Light Responses and Photoreceptor Membrane"
+    - quote:: "in this particular photoreceptor, 3.1, 1.9, 3.2, 5.1, and 4.2 times higher, when going from BG-4 to BG0"
+    - about:: [[membrane time constant]], [[photoreceptor response]]
+    - note:: One cell.
+- The membrane does not limit the speed of the phototransduction cascade: its cut-off is far above that of the light current at every background, and only at the dimmest background does it noticeably limit the voltage response. ^c47
+    - kind:: observation
+    - where:: Results, "Adaptive Filtering by Phototransduction Cascade and Membrane Improves Signaling"; Discussion
+    - quote:: "At all adapting backgrounds, we found that the cut-off frequency of the photoreceptor membrane greatly exceeds that of the light current signal."
+    - quote:: "only under the dimmest (Fig. 10 A) conditions does the membrane significantly limit the frequency response of the voltage signal"
+    - about:: [[photoreceptor response]], [[membrane time constant]]
+    - note:: The light current is obtained by deconvolving the measured membrane impulse response from the voltage response, which assumes linearity. The voltage response is slower than the light current, which peaks first (Figure 10D).
+- The membrane acts as a low-pass filter for the transduction signal and so removes high-frequency noise in the light current; its band matches that noise at every background. ^c48
+    - kind:: observation
+    - where:: Results, "Adaptive Filtering by Phototransduction Cascade and Membrane Improves Signaling"; Figure 10
+    - quote:: "The high impedance photoreceptor membrane acts as a low-pass filter for the phototransduction signal"
+    - quote:: "we found a close spectral overlap between the high frequency roll-off of the light current noise and the membrane impedance at all the tested light intensity levels"
+    - about:: [[photoreceptor response]], [[graded transmission]]
+- The voltage noise spectrum of a photoreceptor is nearly the same whether the cell sees only a steady background, a contrast on it, or injected current, so the noise is taken to be dominated by bump noise. ^c49
+    - kind:: interpretation
+    - where:: Results, "Photoreceptor Membrane during Natural-like Stimulation"; Figure 8D
+    - quote:: "this indicates that the photoreceptor voltage noise is dominated by the bump noise"
+    - about:: [[photoreceptor response]]
+- The photoreceptor's signal-to-noise ratio is limited by photon shot noise at low light; at high light the Poisson light gives a good contrast signal and the limit is the speed of transduction, not the membrane. ^c50
+    - kind:: interpretation
+    - where:: Introduction; Discussion
+    - quote:: "At low light intensity levels, the fidelity of photoreceptor responses is limited by the photon shot noise."
+    - quote:: "Further light adaptation does not improve the signaling fidelity when the rate of the chemical reactions is already at its maximum in the majority of the transduction units."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+
+## Leads
+
+What the article reports of other sources on the matter, to be read there and not cited from here.
+
+- Juusola and Hardie 2000, "Light adaptation in *Drosophila* photoreceptors: II. Rising temperature increases the bandwidth of reliable signaling", *J. Gen. Physiol.*: the same cells and method at other temperatures over a 15°C range.
+- Juusola, Kouvalainen, Järvilehto, Weckström 1994, *J. Gen. Physiol.* 104:593-621: contrast gain, signal-to-noise ratio and linearity in light-adapted blowfly (Calliphora) photoreceptors, with dead-times and dynamics about twice as fast as here.
+- de Ruyter van Steveninck and Laughlin 1996, *Nature* 379:642-645, and *Int. J. Neural Sys.* 7:437-444: information rate and light adaptation of blowfly photoreceptors.
+- Weckström, Juusola, Laughlin 1992, *Proc. R. Soc. B* 250:83-89: presynaptic enhancement of signal transients in photoreceptor terminals (blowfly axon recordings; the notch on the rise of the response).
+- Juusola, French, Uusitalo, Weckström 1996, *Trends Neurosci.* 19:292-297: information processing by graded potential transmission through tonically active synapses.
+- Skingsley, Laughlin, Hardie 1995, *J. Comp. Physiol. A* 176:611-623: histamine-activated chloride channels in the large monopolar cells; cited here for the slow processing of Drosophila vision.
+- Henderson, Reuss, Hardie 2000, *J. Physiol.* 524:179-194: single photon responses in dark-adapted Drosophila photoreceptors and their regulation by Ca2+ (about 15 channels open at the peak of a dark-adapted bump).
+- Hardie and Minke 1995, *Cell Calcium* 18:256-274; Hevers and Hardie 1995, *Neuron* 14:845-856; Hardie 1991, *J. Neurosci.* 10:3079-3095: the voltage-gated potassium channels (slow delayed rectifier, fast transient A-current, an intermediate delayed rectifier) and the light-sensitive channels Trp and Trpl.
+- The article says nothing on the histamine the photoreceptors release, on their output synapse in the lamina, or on R7 and R8.
+
+## Unattended fetch
 
 Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

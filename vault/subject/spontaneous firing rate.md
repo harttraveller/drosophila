@@ -131,6 +131,12 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c31|c31]] *observation*. Some Line6 local neurons showed a transient burst at the onset of almost every odour, followed by inhibition; others showed sustained excitation, off-excitation and more odour-specific tuning.
 - [[Chou 2010#^c32|c32]] *measurement*. Mean and maximum odour-evoked rates, and spontaneous rates, are less variable within Line6 (16 cells) than across all recorded local neurons (92 cells).
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c53|c53]] *observation*. Lawf2 depolarises and spikes to full-field ON flashes and responds selectively to low-frequency changes in luminance; its tuning is altered by flight and octopamine.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.

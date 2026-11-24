@@ -9,7 +9,7 @@ doi: 10.1038/s41586-024-07939-3
 stage: partial
 text: paper/PMC11525180.md, data/supplementary/41586_2024_7939_MOESM1_ESM.md
 conditions: A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
-read: 2026-11-20, for the model's footing. The Main text, the Methods and the Extended Data legends of the transcription, and Supplementary Notes 2 and 3 and Supplementary Fig. 2 and 3 of the supplementary information; not the figures themselves and not the 478-page catalogue of predictions. From the publisher's XML (the supplementary text from a PDF, quoted as printed and not looked at on the page).
+read: 2026-11-20, for the model's footing. The Main text, the Methods and the Extended Data legends of the transcription, and Supplementary Notes 2 and 3 and Supplementary Fig. 2 and 3 of the supplementary information; not the figures themselves and not the 478-page catalogue of predictions. From the publisher's XML (the supplementary text from a PDF, quoted as printed and not looked at on the page). Read again 2026-11-20 for the eye, from light to the motion detectors: the whole of the Main text, the Methods and the Extended Data legends of the publisher's transcription, and Supplementary Notes 2 to 4 and Supplementary Fig. 7 of the supplement's transcription; the data guide was read; not the figures and not the catalogue of predictions.
 ---
 A recurrent network of the fly's optic-lobe motion pathways, with the connectivity taken from electron-microscopy reconstructions and the rest left free. Each neuron is a passive, non-spiking point neuron with a type-wide time constant and resting potential; a connection is its synapse count times one trained scale factor per cell-type pair, with a sign from the transmitter. The free parameters were trained so that the network computes optic flow, and the resulting responses were compared with published recordings, cell type by cell type.
 
@@ -275,9 +275,237 @@ A recurrent network of the fly's optic-lobe motion pathways, with the connectivi
     - quote:: "Our reductionist model cannot, for example, account for the role played in this circuit by electrical synapses<sup>[46]</sup>, nonlinear chemical synapses<sup>[47]</sup> and neuromodulation<sup>[48]</sup>."
     - about:: [[electrical synapses]], [[short-term plasticity]], [[whole-brain model]]
     - note:: What is omitted is also what the project's model omits; plasticity and adaptation are named by the authors only as future additions.
+- In the model the photoreceptors sit on a hexagonal lattice 31 columns across, 721 columns in all, spaced 13 pixels apart in the image they are shown. ^c42
+    - kind:: model
+    - where:: Methods, "Fly-eye rendering"
+    - quote:: "placing simulated photoreceptors in a 2D hexagonal array in pixel space, 31 columns across resulting in 721 columns in total, spaced 13 pixels apart"
+    - about:: [[ommatidial optics]], [[retinotopic map]], [[visual system model]]
+    - note:: No angle is given for the spacing of the photoreceptors here; see [[Lappalainen 2024#^c55]] for the angle the receptive fields are stated in.
+- The light a model photoreceptor receives is the plain mean of the greyscale pixels in the 13 by 13 pixel square around it. ^c43
+    - kind:: model
+    - where:: Methods, "Fly-eye rendering"
+    - quote:: "The transduced luminance at each photoreceptor is the greyscale mean value in the 13 × 13-pixel region surrounding it."
+    - about:: [[photoreceptor response]], [[ommatidial optics]], [[visual system model]]
+    - note:: A box average with no acceptance angle, no blur and no light adaptation: a stand-in for the eye's optics and for the first stage of transduction.
+- The 721-column model stands for the central visual field of the right eye only. ^c44
+    - kind:: model
+    - where:: Main, "DMN of the fly visual system"
+    - quote:: "to construct a consensus connectome for 64 cell types across the central visual field of the right eye"
+    - about:: [[retinotopic map]], [[visual system model]]
+- The model ignores neural superposition: the photoreceptors are one hexagonal array, and R1 to R8 of a column all take the same input. ^c45
+    - kind:: model
+    - where:: Methods, "Representing the model as a hexagonal convolutional neural network"
+    - quote:: "(ignoring neuronal superposition"
+    - about:: [[retinotopic map]], [[visual system model]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+    - note:: The statement that R1 to R8 of a column take the same input is from [[Lappalainen 2024#^c04]]; the eight photoreceptor types are all given the one luminance, so no photoreceptor of a neighbouring ommatidium reaches a column.
+- The optic lobe's columns correspond one to one with the ommatidia, and both are laid out as a hexagonal lattice. ^c46
+    - kind:: anatomy
+    - where:: Main, "DMN of the fly visual system"
+    - quote:: "columnar arrangement has a one-to-one correspondence with the ommatidia, both possessing a remarkably crystalline organization in a hexagonal lattice"
+    - about:: [[retinotopic map]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+    - note:: Stated as background with no measurement; the sentence that follows cites other work. It sits beside the model's choice to ignore neural superposition ([[Lappalainen 2024#^c45]]).
+- Photoreceptors R1 to R8 and the lamina cells L1 and L2 can respond to both light increments and light decrements. ^c47
+    - kind:: interpretation
+    - where:: Methods, "FRI"
+    - quote:: "cells such as R1–R8, L1 and L2 can be unrectified (that is, sensitive to both light increments and light decrements), which is not captured by our index"
+    - about:: [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: Stated without a reference or a number. The authors' index of ON or OFF preference cannot show it, so it is a limit of how their model was checked.
+- A cell is called ON-selective if it depolarizes more to an increase of light than to a decrease, and OFF-selective in the opposite case. ^c48
+    - kind:: definition
+    - where:: Main, "DMN ensemble predicts known activity"; "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "defined by whether a neuron depolarizes more strongly to an increase or decrease in stimulus intensity, respectively"
+    - quote:: "These cells either depolarize (which we call ON-selective) or hyperpolarize (which we call OFF-selective) in response to light-increment flashes."
+    - about:: [[visual interneuron responses]]
+- To a flash on one ommatidium, the model's lamina cells L1 and L2 hyperpolarize in two phases, L3 and L4 hyperpolarize in one phase, and L5 depolarizes. ^c49
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "the DMNs predict biphasic hyperpolarization in L1 and L2 and monophasic hyperpolarization in L3 and L4, as well as depolarization in L5"
+    - about:: [[visual interneuron responses]]
+    - note:: A prediction of the trained ensemble, in arbitrary units and with no time scale given in the text; the text counts all cell types but Tm4 as correct ([[Lappalainen 2024#^c32]]), the comparison being in Fig. 4e, which was not read.
+- In the model Mi1, Tm3 and Mi4 respond to an ON flash on one ommatidium with a brief depolarization. ^c50
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "for major T4 inputs, Mi1, Tm3 and Mi4 respond with transient depolarization to ON-flashes"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Flash durations 5 to 300 ms ([[Lappalainen 2024#^c56]]); no duration of the transient is given in the text.
+- In the model CT1(M10) responds to an ON flash with a longer, sustained depolarization. ^c51
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "CT1(M10) responds with a longer sustained depolarization"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- In the model Mi9 hyperpolarizes to an ON flash. ^c52
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "Mi9 hyperpolarizes."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- In the model Tm1, Tm2, Tm9 and CT1(Lo1) respond to an ON flash with a brief hyperpolarization. ^c53
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "For major T5 inputs, Tm1, Tm2, Tm9 and CT1(Lo1) respond with transient hyperpolarization"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The model's Tm3 and Tm4 have broad spatial receptive fields, two columns in radius (11.6 degrees), and the authors report this agrees with recordings. ^c54
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Fig. 4d
+    - quote:: "In agreement with experimental findings"
+    - quote:: "Tm3 and Tm4 have broad spatial receptive fields (two-column radius, 11.6°)"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+    - note:: The agreement is with references 28 and 43 of the article, not read here. Radius from single-ommatidium flashes ([[Lappalainen 2024#^c56]]). The same text gives 5.8 degrees for one column, so one column of the lattice is 5.8 degrees of visual angle in this model (our arithmetic: 11.6 / 2).
+- The model's Mi1, Mi4, Mi9, Tm1, Tm2, Tm9 and the CT1 compartments have narrow spatial receptive fields, one column in radius (5.8 degrees). ^c55
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Fig. 4d
+    - quote:: "Mi1, Mi4, Mi9, Tm1, Tm2, Tm9 and CT1 compartments in both medulla and lobula have narrow spatial receptive fields (single-column radius, 5.8°)"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+    - note:: The text says this agrees with recordings; see [[Lappalainen 2024#^c54]].
+- Single-ommatidium flashes lasted 5, 20, 50, 100, 200 or 300 ms, after 2 s of grey and followed by 5 s of grey. ^c56
+    - kind:: model
+    - where:: Methods, "Single-ommatidium flashes"
+    - quote:: "presented for [5, 20, 50, 100, 200, 300] ms after 2 s of grey-screen stimulation and followed by 5 s of grey-screen stimulation"
+    - about:: [[visual interneuron responses]]
+- The lamina, which the electron-microscopy sets do not hold, and the ommatidia were not taken from a connectome but from the authors' earlier hand-made model. ^c57
+    - kind:: model
+    - where:: Supplementary Note 2, "Lamina and ommatidia model"
+    - quote:: "Since neither FIB-19 nor FIB-25 contain the connections of the ommatidia or first neuropile, the lamina"
+    - quote:: "we reused and refined the existing hand-crafted model from our previous work"
+    - about:: [[visual system model]], [[photoreceptor types]]
+    - note:: That model is built from data of Rivera-Alba et al. and Tuthill et al. (references 92 to 94 of the supplement), under Leads. So the photoreceptor and lamina part of the circuit that gives the model's lamina responses is the authors' construction and not a reconstruction.
+- The lamina wide-field cells Lawf1 and Lawf2 are placed at a stride, 123 cells of each type in the model instead of one per column. ^c58
+    - kind:: model
+    - where:: Supplementary Note 2, "Non-columnar periodic cells"
+    - quote:: "we modeled them with an inferred spatial stride to occur more sparsely resulting in 123 cell of each type in our model"
+    - about:: [[visual system model]], [[retinotopic map]]
+- The Tm9 input to T5 had its asymmetry replaced by a Gaussian at the reported offset column, scaled to the reported number of input synapses, because the reconstruction did not capture it. ^c59
+    - kind:: model
+    - where:: Supplementary Note 2, "Additional proofreading"
+    - quote:: "We found that the reconstruction did not fully capture the asymmetry reported in [90] of the T5 anatomical receptive field of Tm9, which we then substituted by a Gaussian at the reported offset column scaled by the reported number of input synapses."
+    - about:: [[visual system model]], [[motion detection]]
+- Neurons with large tangential branches, among them the Dm and Pm cells, were not modelled, as they span many columns and are insufficiently segmented in the electron-microscopy sets. ^c60
+    - kind:: model
+    - where:: Supplementary Note 2, "Non-columnar single CT1 cell model"
+    - quote:: "we did in general not model any neurons with large tangential branches, such as Mt, Mt, Pm, Dm, which span many columns and are therefore insufficiently segmented in FIB-19 and FIB-25"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+    - note:: The supplement's text has "Mt, Mt" as printed. The single CT1 cell is the exception, modelled as two cell types ([[Lappalainen 2024#^c03]]).
+- In the model T4 is made direction selective by fast excitatory input together with inhibitory input that is offset in space and delayed in time. ^c61
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Extended Data Fig. 7a
+    - quote:: "fast excitatory input and offset delayed inhibitory input currents enable T4 in the model to detect motion, in agreement with experimental findings"
+    - about:: [[motion detection]]
+    - note:: The agreement is with Gruntman et al. 2018 (reference 27), under Leads. No delay is given in numbers in the text.
+- In the model the difference between a T4 neuron's response to motion in its preferred and in its null direction arises mainly from when the Mi4 inhibition arrives. ^c62
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Extended Data Fig. 7a
+    - quote:: "The differential response of T4 neurons to motion in the preferred versus null direction is primarily produced by the differential timing of inhibition from Mi4."
+    - quote:: "The inhibition from Mi4 cells is delayed for PD-motion (darkest blue, solid), allowing strong depolarization of T4."
+    - about:: [[motion detection]]
+- In the model, for motion in the null direction, Mi4 cells cancel the excitation from Mi1 with matching inhibition from the trailing side of the receptive field. ^c63
+    - kind:: model
+    - where:: Extended Data Fig. 7a legend
+    - quote:: "For ND-motion, Mi4 cells cancel excitatory currents from Mi1 with matching inhibition from the trailing side of the receptive field"
+    - about:: [[motion detection]]
+- In the model Mi1 and Tm3 excite T4 whichever way the stimulus moves. ^c64
+    - kind:: model
+    - where:: Extended Data Fig. 7a legend
+    - quote:: "Tm3 and Mi1 cells excite T4 agnostic to PD vs. ND motion."
+    - about:: [[motion detection]]
+- In the model the preferred-direction ON-motion response of T4 is driven by Mi1 over about a two-column radius. ^c65
+    - kind:: model
+    - where:: Extended Data Fig. 7a legend
+    - quote:: "driven by excitatory Mi1 current inputs (darkest red, solid) from roughly a two-column radius of Mi1 cells"
+    - about:: [[motion detection]], [[retinotopic map]]
+- In the model T4 neurons of one preferred direction excite each other, which raises the response to motion that is coherent across the visual field. ^c66
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Extended Data Fig. 7a
+    - quote:: "excitatory T4-to-T4 currents between neurons with the same preferred direction lead to an increased response to coherent motion across the visual field"
+    - about:: [[motion detection]]
+    - note:: The authors say that work on T4 has largely looked at feedforward inputs, and that their model gives lateral connectivity between T4 neurons an important role. No recording of it is cited.
+- In the model CT1 adds a weaker inhibition of T4 from the same place as Mi4's; Mi9 and TmY15 are said to contribute through different inhibitory mechanisms for the two directions. ^c67
+    - kind:: model
+    - where:: Extended Data Fig. 7a legend
+    - quote:: "CT1 shadows the Mi4 mechanism with similar but weaker inhibition from the same location of the receptive field"
+    - quote:: "Our model suggests mechanisms involving Mi9 cells and TmY15 cells: both contribute to T4 motion detection by different inhibitory mechanisms for PD-motion with respect to ND-motion."
+    - about:: [[motion detection]]
+- In the model the T5 response to its preferred direction is driven by excitation from Tm1 and Tm9; Tm1 contributes from a centred two-column radius and Tm9 from cells one column towards the leading side. ^c68
+    - kind:: model
+    - where:: Extended Data Fig. 8a legend
+    - quote:: "Tm1 currents come from a centered, two-column radius of Tm1 cells."
+    - quote:: "Tm9 inputs come from cells offset by one column towards the leading side of the receptive field."
+    - about:: [[motion detection]], [[retinotopic map]]
+- In the model the Tm9 excitation of T5 arrives late for motion in the null direction. ^c69
+    - kind:: model
+    - where:: Extended Data Fig. 8a legend
+    - quote:: "We observe delayed excitation from Tm9 cells for ND-motion."
+    - about:: [[motion detection]]
+- In the model, for motion in the null direction, CT1(Lo1) cancels the excitation of T5 with strong inhibition from the trailing side of the receptive field; for the preferred direction its inhibition is delayed, so T5 depolarizes strongly. ^c70
+    - kind:: model
+    - where:: Extended Data Fig. 8a legend; Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "CT1(Lo1) cells cancel excitatory currents with strong inhibitory currents from the trailing side of the receptive field leading to the weak ND response."
+    - quote:: "For PD-motion, inhibition from CT1(Lo1) cells is delayed allowing strong T5 depolarization."
+    - about:: [[motion detection]]
+- The model's T4 and T5 responses show suppression for motion in the null direction but no enhancement for the preferred direction. ^c71
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Extended Data Figs. 7b and 8b
+    - quote:: "voltage response predictions by our model show null direction suppression but no preferred direction enhancement"
+    - about:: [[motion detection]]
+    - note:: The text says this is consistent with voltage measurements (references 27 and 40, not read here). Moving bars about 9 degrees wide and 20.25 degrees high, over 45 degrees (Extended Data Fig. 7 legend).
+- In the model's T4c, an ON flash on the leading side of the receptive field gives a fast depolarization and an ON flash on the trailing side a delayed hyperpolarization. ^c72
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Fig. 4f
+    - quote:: "ON-flashes on the leading side of the receptive field of the ON-contrast, upwards-direction-selective T4c cell lead to fast depolarization, whereas ON-flashes on the trailing side lead to delayed hyperpolarization"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: Flashes of 20 ms. The text says it matches recordings (Gruntman et al. 2018, under Leads); no delay in ms is in the text.
+- In the model the T5c response to an OFF impulse is the inverse of the T4c response to an ON impulse, resembling its space-time receptive field. ^c73
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"; Extended Data Fig. 9a
+    - quote:: "As T5c is OFF-selective, its OFF-impulse responses are inverted, resembling the T4c spatio-temporal receptive field"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- The space-time receptive fields of motion-selective cells such as T4 and T5 cannot be split into a spatial and a temporal part. ^c74
+    - kind:: model
+    - where:: Main, "Predicted mechanism of T4 and T5 tuning"
+    - quote:: "For motion-selective neurons such as T4 and T5, the spatio-temporal receptive fields are not separable in space and time."
+    - about:: [[motion detection]]
+- Direction selectivity in the two tuned clusters of the model goes with opposite preferred contrasts of Mi4 and Mi9, which give T4 its flanking inhibition; the right T4 direction goes with the right contrasts of Mi4 and Mi9. ^c75
+    - kind:: model
+    - where:: Main, "Predictions cluster across DMN ensemble"
+    - quote:: "direction selectivity in the two tuned clusters is associated with opposite preferred contrast tuning of Mi4 and Mi9 neurons, which provide direct flanking inhibitory input to T4 neurons"
+    - quote:: "Models with the correct direction selectivity for T4 neurons also predict the correct contrast selectivity for Mi4 and M9 neurons, and vice versa"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: Mi4 is known to be ON-selective and Mi9 OFF-selective (Fig. 3 legend). The wrong-direction solutions have the two contrast preferences swapped, so the sign of Mi4 and Mi9 is what fixes the direction in the model.
+- In the model's best cluster T4c receives central depolarizing input from Mi1 and Tm3 and dorsal hyperpolarizing input from Mi4 and CT1(M10) for ON motion. ^c76
+    - kind:: model
+    - where:: Fig. 3e legend
+    - quote:: "T4c receives central depolarizing input from Mi1 and Tm3 and dorsal hyperpolarizing input from Mi4 and CT1(M10)"
+    - about:: [[motion detection]], [[sign of transmission]]
+- In the model, the offset of excitatory or inhibitory inputs in space does not by itself predict which cell types are direction selective: 19 cell types have asymmetric multicolumnar inputs and 12 are predicted to be motion selective. ^c77
+    - kind:: model
+    - where:: Main, "DMN ensemble predicts known activity"
+    - quote:: "we estimated that 19 cell types receive asymmetric, multicolumnar inputs (Methods and Extended Data Fig. 5b), but found that only 12 are predicted to be motion selective by the ensemble"
+    - quote:: "Spatial offset of excitatory and/or inhibitory inputs did not correlate strongly with direction selectivity"
+    - about:: [[motion detection]], [[retinotopic map]]
+    - note:: Cuts against an account in which asymmetric input is enough.
+- The model's TmY3 is not driven by any known motion-selective cell and is suggested to be a motion detector independent of T4 and T5. ^c78
+    - kind:: interpretation
+    - where:: Main, "DMN ensemble predicts known activity"; Supplementary Note 4
+    - quote:: "TmY3 neurons do not receive inputs from other known motion-selective neurons suggesting the possibility that these neurons constitute a parallel motion computation pathway from T4 and T5 neurons"
+    - about:: [[motion detection]]
+    - note:: A prediction, not tested; the clusters of the ensemble disagree on its direction and contrast.
+- The decoder of the model attends mainly to the ON-motion-selective T4 cell types. ^c79
+    - kind:: model
+    - where:: Supplementary Fig. 7 legend
+    - quote:: "The decoder attends primarily to the ON-motion selective T4 cell types."
+    - about:: [[motion detection]], [[visual system model]]
+- Moving edges used to test direction selectivity moved over -13.5 to 13.5 degrees at six speeds from 13.92 to 145 degrees per second. ^c80
+    - kind:: model
+    - where:: Methods, "Moving-edge stimuli"
+    - quote:: "Their movement ranged from −13.5° to 13.5° visual angle"
+    - quote:: "13.92° s<sup>−1</sup> to 145° s<sup>−1</sup>"
+    - about:: [[motion detection]]
+    - note:: The text reports no preferred speed or temporal frequency; correlations with the measured tuning curve were taken at the best of the six speeds, "to make the correlation measure robust to potential variations in preferred speeds".
 
 ## Leads
 
+- For the eye: reference 31 of the article (not named in the passages read): the source of "roughly 700–900 ommatidia typically found in the fruit fly retina"; reference 70, neural superposition. Tuthill et al. 2013, Neuron 79, 128-140, and 2014, Neuron 82, 887-895, and Rivera-Alba et al. 2011 (references 92 to 94 of the supplement): the data the lamina and ommatidia model was made from; Tschopp, Reiser and Turaga 2018 (arXiv 1806.04793, reference 91): the earlier hand-made model itself. Gruntman et al. 2018, Nature Neuroscience 21, 250-257 (reference 88 of the supplement): T4 recordings the mechanism was compared with. The 26 studies of neural activity the temporal responses and receptive fields were checked against are listed in the supplement's references 88 and 96 to 121 and in the supplementary table of references; the figures of that comparison (Fig. 4d,e) were not read.
+- The per-cell-type spatial and temporal receptive fields, flash responses and learned time constants and resting potentials of L1 to L5, Mi1, Tm1 to Tm4, Tm9 and others are in the catalogue of predictions (478 pages, figures only), not read.
 - Gruntman et al. (reference 27 of this article): voltage and current recordings of T4 neurons, used to check the model's mechanism, and the source for the single-compartment approximation. To be read there for membrane properties of optic-lobe neurons.
 - Reference 30 of the article (not named in the passages read): the transcriptomic data of the fly optic lobe's neurotransmitters and receptors, from which the signs were taken ("cell-type-specific transcriptomics data from ref. 30"). To be read there for what decides the sign of glutamate and cholinergic cells.
 - Meier and Borst, "Extreme Compartmentalization in a Drosophila Amacrine Cell", Current Biology 29, 1545-1550.e2 (2019) (reference 96 of the supplement): the evidence that CT1 terminals act as independent units.

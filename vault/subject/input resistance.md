@@ -65,6 +65,20 @@ Female D. melanogaster, 2 to 3 days old, reared at 25 °C (recording temperature
 
 - [[Babski 2024#^c21|c21]] *measurement*. Cells were accepted only if their input resistance was between 400 MΩ and 1.5 GΩ; octopaminergic descending neurons with smaller cell bodies typically had 1 to 1.5 GΩ, the others lower.
 
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c16|c16]] *definition*. The membrane input resistance of a dark-adapted R1-R6 photoreceptor is taken from the most hyperpolarised voltage evoked by a -0.04 nA current step, as voltage over current.
+- [[Dau 2016#^c17|c17]] *measurement*. Input resistance of wild-type dark-adapted R1-R6 photoreceptors is 159 ± 17.8 MΩ (4 cells), in vivo; the mutant's is 170.5 ± 40.4 MΩ.
+- [[Dau 2016#^c20|c20]] *observation*. Voltage responses of dark-adapted photoreceptors to injected current steps (±0.04 to ±0.3 nA) were indistinguishable between wild type and the mutant, and the voltage-gated potassium currents were similar.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c30|c30]] *interpretation*. Closing the chloride channels when Mi9's inhibition is released raises T4's input resistance and so is said to amplify a following excitatory input from Mi1 and Tm3, a mechanism a modelling study (Borst 2018) found able to account for preferred direction enhancement in T4.
+
 ### [[Gouwens 2009]]
 
 Adult female Drosophila, 2 to 10 days after eclosion, temperature not stated; in vivo whole-cell patch clamp and cell-attached recording from antennal lobe projection neurons (mostly glomerulus DM1) with a Gal4-driven GFP label, antennae removed in most experiments; passive compartmental model fitted in NEURON.
@@ -102,6 +116,15 @@ Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days 
 - [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
 - [[Hurkey 2023#^c50|c50]] *model*. In the model the coupling coefficient of a pair at hyperpolarized voltage is g_gap / (g_gap + g_L); in the simulated measurement it is the voltage change of the coupled cell over that of the uncoupled one.
 - [[Hurkey 2023#^c56|c56]] *model*. In the model, gap junctions act as an effective extra leak and capacitance, so they change the firing rates of the coupled cells.
+
+### [[Juusola 2001]]
+
+Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
+
+- [[Juusola 2001#^c39|c39]] *measurement*. The input resistance of the photoreceptor is 700 ± 540 MΩ in the dark (n = 9) and 320 ± 100 MΩ when fully light-adapted (n = 4), depolarised 25 to 40 mV; between cells in the dark it ranges from 300 to 1,200 MΩ.
+- [[Juusola 2001#^c43|c43]] *observation*. The membrane has strong time-dependent outward rectification starting near the resting potential: depolarising current pulses give square-wave-like responses that peak and fall back to a lower plateau, while hyperpolarising pulses give slower, nearly passive RC responses.
+- [[Juusola 2001#^c44|c44]] *observation*. As the mean light rises, the membrane impedance falls, extends to higher frequencies and lags the stimulus less, owing to more open light- and voltage-sensitive channels; the same current thus gives a smaller voltage.
+- [[Juusola 2001#^c45|c45]] *measurement*. The membrane turns injected Gaussian current into voltage linearly: coherence is between 0.84 and 0.9999, lowest below 5 Hz.
 
 ### [[Kakaria 2017]]
 
@@ -145,6 +168,12 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 
 - [[Shiu 2024#^c09|c09]] *model*. The membrane resistance is set to 10 kOhm cm2.
 
+### [[Song 2012]]
+
+Drosophila melanogaster R1-R6 outer photoreceptors. Whole-cell voltage clamp of dissociated ommatidia from newly eclosed w1118 flies at room temperature (20 ± 1 °C), and intracellular voltage recordings in vivo with sharp electrodes from wild-type red-eye flies at 25 °C (19 °C for the species comparison). A stochastic model of 30,000 microvilli with a Hodgkin-Huxley cell body, compared with those recordings.
+
+- [[Song 2012#^c26|c26]] *observation*. The membrane's voltage responses to current pulses in the dark are simulated by the Hodgkin-Huxley model and compared with in vivo intracellular recordings.
+
 ### [[Tobin 2017]]
 
 Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
@@ -155,9 +184,30 @@ Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut 
 - [[Tobin 2017#^c41|c41]] *model*. The conclusions of the models held when the constants of two other recorded PNs from the earlier study were used, apart from a small left to right difference in unitary EPSP with one of them.
 - [[Tobin 2017#^c42|c42]] *interpretation*. The current-voltage relationships of PNs are said to be fairly linear in the earlier study, so a passive model is taken as a first approximation; whether PN dendrites have voltage-gated conductances is not known.
 
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c37|c37]] *model*. The model's passive membrane is a specific membrane resistance of 20 kΩ·cm², an axial resistivity of 250 Ω·cm and a specific capacitance of 1 µF/cm², taken as standard for invertebrate neurons and consistent with input resistance measured in T4 neurons.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
 
 - [[Yaksi 2010#^c71|c71]] *measurement*. The shakB2 mutation significantly raised PN input resistance in PNs that normally receive relatively strong lateral excitation (VC1 and VC2) and not in DA1 and DM1.
 - [[Yaksi 2010#^c72|c72]] *observation*. The shakB2 mutation did not increase the spiking responses of VC1 PNs to their direct ORN input, although PN input resistance rose.
+
+### [[Yang 2016]]
+
+Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.
+
+- [[Yang 2016#^c07|c07]] *anatomy*. Mi1 is about 50 μm long, its main neurite 200 to 300 nm across and its arbors made of many processes of 200 nm or less.
+- [[Yang 2016#^c12|c12]] *model*. The Mi1 model uses a specific membrane capacitance of 1 μF/cm2, and sweeps the axial resistance from 40 to 420 Ω cm and the specific membrane resistance from 1 to 21 kΩ cm2.
+- [[Yang 2016#^c13|c13]] *model*. In the Mi1 model, a range of axial and membrane resistances predicts the measured decay of amplitude from layer M1 to layers M5 and M10 at once.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c13|c13]] *observation*. In vivo, dark-adapted wild-type and ort P306 photoreceptors have similar resting potentials and similar membrane impedances, the impedance being read from the voltage to a -0.01 nA step.
+- [[Zheng 2006#^c14|c14]] *measurement*. The peak membrane impedance of photoreceptors is typically over 100 MΩ at 20 °C, and warming to 30 °C more than halves it.

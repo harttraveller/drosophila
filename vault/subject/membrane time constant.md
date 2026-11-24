@@ -64,6 +64,19 @@ A theory and simulation study of firing-rate recurrent networks (a "teacher" and
 - [[Beiran 2025#^c01|c01]] *model*. All neurons of the networks share one time constant, which is set to one so that other times are in units of it.
 - [[Beiran 2025#^c10|c10]] *model*. In that teacher a different tonic input is given for each kind of motion, and the time constant of premotor and motor neurons is 0.2 (in the units of the study).
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c11|c11]] *model*. All neurons have the same membrane capacitance and leak conductance, giving a membrane time constant of 40 ms for a cell cut off from all synaptic input.
+- [[Borst 2025#^c45|c45]] *interpretation*. With identical membrane time constants in all neurons, the sustained and transient response dynamics can in principle be reproduced, all differences being due to connectivity; yet the fit never reaches the quality of a model with an H-current in the lamina cells, which the author takes to point to a principal limit of such a model.
+
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c19|c19]] *definition*. The membrane time constant is taken as the input resistance times the capacitance.
+
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
@@ -93,11 +106,35 @@ Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, col
 - [[Groschner 2022#^c16|c16]] *model*. Varying the axial resistivity and the membrane resistance over a biophysically plausible range had negligible effects on the output of the compartmental model.
 - [[Groschner 2022#^c17|c17]] *model*. In the single-compartment model the small capacitive currents and their short time constants, compared with the steady-state amplitudes and the synaptic currents, made a differential equation for the voltage unnecessary, so the voltage was computed as the conductance-weighted mean of the reversal potentials.
 
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c32|c32]] *model*. The fitted membrane resistivity is printed as 10e4 Ω cm² in the first solution and 10e3 Ω cm² in the second; the axial resistivity is 100 Ω cm in both.
+- [[Gruntman 2018#^c33|c33]] *model*. The fits fell into clusters: either fast (under 10 ms) excitatory time constants with a slow membrane time constant, or slower excitatory time constants with a negligible membrane time constant.
+- [[Gruntman 2018#^c39|c39]] *model*. The single-compartment model is C dV/dt = −g_L (V − V_L) − g_E (V − V_E) − g_I (V − V_I), with the time constant C/g_L.
+
 ### [[Hurkey 2023]]
 
 Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
 
 - [[Hurkey 2023#^c42|c42]] *model*. The leak conductance of a model motoneuron is 0.008624 µS, and its leak reversal potential is -60 mV.
+
+### [[Juusola 2001]]
+
+Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
+
+- [[Juusola 2001#^c41|c41]] *measurement*. In the dark the membrane charges with a single time constant of about 20 ms; when depolarised by bright light the time constant falls to between 1 and 3 ms, and is often better fitted by two exponentials.
+- [[Juusola 2001#^c42|c42]] *measurement*. The membrane's 3-dB cut-off frequency for injected current is 45 ± 36 Hz (n = 5) in darkness and 145 ± 32 Hz (n = 6) at 3 × 10^6 photons/s.
+- [[Juusola 2001#^c44|c44]] *observation*. As the mean light rises, the membrane impedance falls, extends to higher frequencies and lags the stimulus less, owing to more open light- and voltage-sensitive channels; the same current thus gives a smaller voltage.
+- [[Juusola 2001#^c46|c46]] *measurement*. The cut-off frequency of the membrane's impedance is always above that of the light response of the same cell: 3.1, 1.9, 3.2, 5.1 and 4.2 times higher from BG-4 to BG0 in the example cell.
+- [[Juusola 2001#^c47|c47]] *observation*. The membrane does not limit the speed of the phototransduction cascade: its cut-off is far above that of the light current at every background, and only at the dimmest background does it noticeably limit the voltage response.
+
+### [[Juusola 2017]]
+
+Adult Drosophila melanogaster, wild type (Canton-S and Berlin, red-eyed) and the histamine-free mutant hdc JK910, 2 to 10 days old, sex not stated; in vivo sharp-electrode recordings from R1-R6 photoreceptors at 19 or 25 °C (high-speed video of rhabdomeres at 21 °C), reared at 18 °C; and simulations of the authors' stochastic photoreceptor model.
+
+- [[Juusola 2017#^c41|c41]] *interpretation*. The authors give R1-R6 a faster output than R7 and R8 because each integrates twice as many bumps (about 30,000 microvilli against about 15,000) and has, they think, a smaller membrane time constant.
 
 ### [[Kakaria 2017]]
 
@@ -136,6 +173,13 @@ Behaviour of adult female Canton-S and DGRP flies, 2 to 5 days old, starved 4 to
 
 - [[Maesani 2015#^c16|c16]] *model*. The time constant tau of each neuron was allowed to range from 0.05 to 50.
 
+### [[Matulis 2020]]
+
+Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+
+- [[Matulis 2020#^c22|c22]] *observation*. The shape and kinetics of the Mi1 voltage filter did not differ strongly between the two contrast conditions.
+    - qualifies [[Matulis 2020#^c15]]
+
 ### [[Minnick 2026]]
 
 A model, not an animal. The BANC connectome of an adult female brain and ventral nerve cord (172,433 neurons, 35.7 million synapses) run as leaky integrate-and-fire units with the parameters of Shiu et al. 2023, in Brian 2 at 0.1 ms, alone and inside the NeuroMechFly body (MuJoCo); driven by Poisson spike trains; sign by the predicted transmitter of the sending neuron. No recordings from flies.
@@ -173,8 +217,28 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 - [[Shiu 2024#^c12|c12]] *definition*. The membrane time scale is the product of the membrane capacitance and the membrane resistance.
 - [[Shiu 2024#^c53|c53]] *interpretation*. Robustness to the membrane time constant, the delay and the refractory period was not tested, on the argument that they only change overall firing rates.
 
+### [[Song 2012]]
+
+Drosophila melanogaster R1-R6 outer photoreceptors. Whole-cell voltage clamp of dissociated ommatidia from newly eclosed w1118 flies at room temperature (20 ± 1 °C), and intracellular voltage recordings in vivo with sharp electrodes from wild-type red-eye flies at 25 °C (19 °C for the species comparison). A stochastic model of 30,000 microvilli with a Hodgkin-Huxley cell body, compared with those recordings.
+
+- [[Song 2012#^c24|c24]] *model*. The cell body is a Hodgkin-Huxley model with fast-inactivating Shaker and slow delayed-rectifier (Shab) potassium conductances and potassium and chloride leaks.
+- [[Song 2012#^c31|c31]] *interpretation*. The membrane of fly photoreceptors has a much wider bandwidth than the cascade, so it acts as an adjustable scale and does not limit the information transmitted.
+
 ### [[Tobin 2017]]
 
 Adult female D. melanogaster brain, 8 to 10 days old, one animal, fixed and cut for serial-section electron microscopy (not a recording); glomerulus DM6 of the antennal lobe on both sides, with passive compartmental models (NEURON) built on the reconstructed projection neurons and on electrophysiology of other flies from earlier studies; no temperature given.
 
 - [[Tobin 2017#^c33|c33]] *model*. Model membrane: uniform, passive, with specific membrane resistance 20.8 kΩ cm², specific capacitance 0.8 µF/cm² and axial resistivity 266.1 Ω cm, all taken from whole-cell recordings of DM1 PNs in another study.
+
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c27|c27]] *model*. The inhibitory presynaptic neuron's signal is low-pass filtered by raising its membrane capacitance.
+- [[Vieira 2026#^c37|c37]] *model*. The model's passive membrane is a specific membrane resistance of 20 kΩ·cm², an axial resistivity of 250 Ω·cm and a specific capacitance of 1 µF/cm², taken as standard for invertebrate neurons and consistent with input resistance measured in T4 neurons.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c34|c34]] *interpretation*. Feedback conductances at the photoreceptor terminal shorten the photoreceptor's membrane time constant and so make its response faster; without them the time constant is large and the rise slow.

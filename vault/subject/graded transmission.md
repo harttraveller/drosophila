@@ -42,11 +42,28 @@ Adult Drosophila, sex and age not stated, reared at 25 °C; head fixed and tilte
 
 - [[Aimon 2019#^c17|c17]] *observation*. Single-trial time series were good enough to show graded potentials (optic lobe components, with light onset and offset) and spike-like signals possibly of several action potentials (antennal lobe, mushroom body, lateral horn; spontaneous activity and odour responses).
 
+### [[Behnia 2014]]
+
+Drosophila melanogaster, sex not stated, 1 to 2 days after eclosion, awake and immobilised, at room temperature (no number given); in vivo whole-cell current-clamp recording from the cell body of one medulla neuron per fly; light from a projector on a screen in front of the fly; voltage only, no spikes reported either way.
+
+- [[Behnia 2014#^c01|c01]] *measurement*. Mi1 and Tm3 depolarise strongly and transiently at the onset of a 1 s light step, and then hyperpolarise briefly to below the level before the step at light offset.
+- [[Behnia 2014#^c05|c05]] *measurement*. Tm1 and Tm2 hyperpolarise at light onset and depolarise strongly at light offset: the opposite of Mi1 and Tm3.
+- [[Behnia 2014#^c29|c29]] *measurement*. From the nonlinearities fitted to the noise responses, Mi1 and Tm3 respond more strongly to brightness increments than to decrements.
+- [[Behnia 2014#^c30|c30]] *measurement*. From the nonlinearities fitted to the noise responses, Tm1 and Tm2 are less hyperpolarised by brightness increments and more depolarised by brightness decrements than the linear prediction.
+- [[Behnia 2014#^c35|c35]] *interpretation*. The authors point out that the recordings are at the cell body and the synapses onto T4 and T5 may add delay, so the true delays between the channels may be longer.
+
 ### [[Beiran 2025]]
 
 A theory and simulation study of firing-rate recurrent networks (a "teacher" and a "student" with the same weights and different single-neuron gains and biases); no animal was measured. Three teachers built from connectomes: larval Drosophila premotor-motor circuit (178 premotor, 52 motor neurons), adult Drosophila central complex (hemibrain, 153 neurons), larval zebrafish hindbrain. Teacher activity is synthetic.
 
 - [[Beiran 2025#^c29|c29]] *interpretation*. Systems that rely on spike synchrony, on compartmentalised interactions or on specific ion channels are said to be out of reach of a rate model.
+
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c01|c01]] *model*. Each model neuron is an electrically compact, single-compartment, conductance-based graded element, with no spikes.
+- [[Borst 2025#^c09|c09]] *model*. A neuron's output is rectified with respect to a constant threshold of -50 mV: the voltage above it, and nothing below it, drives its synapses.
 
 ### [[Chou 2010]]
 
@@ -58,6 +75,67 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c29|c29]] *observation*. In an odour, spontaneous spiking in many pan-glomerular local neurons shut down completely, sometimes after a brief burst at odour onset, while others modestly increased their firing.
 - [[Chou 2010#^c30|c30]] *observation*. Local neurons that avoid the pheromone glomerulus VA1d and often DL3 and enter all others (about 15 percent of the cells of Lines 1 to 7 in the collection; 9 of 93 cells recorded) have a transient burst of excitation at odour onset and fire a higher share of their spikes in the first 100 ms of the response than other local neurons (p < 0.01, t-test).
 - [[Chou 2010#^c31|c31]] *observation*. Some Line6 local neurons showed a transient burst at the onset of almost every odour, followed by inhibition; others showed sustained excitation, off-excitation and more odour-specific tuning.
+
+### [[Clark 2011]]
+
+Drosophila melanogaster, sex and age not stated. Tethered flies walking on an air-suspended ball (turning), at 34 °C; two-photon imaging of the calcium indicator TN-XXL in L1 and L2 axon terminals in the medulla, with stimuli at 575 nm. Genetic silencing of L1 or L2 with shibire-ts. Plus a numerical model of an array of Hassenstein-Reichardt correlators.
+
+- [[Clark 2011#^c13|c13]] *measurement*. Calcium in the L1 terminals (M1 and M5) varies linearly with contrast presented 100 ms earlier: a straight line accounts for 97 percent (M1) and 89 percent (M5) of the variance of the mean response, and a quadratic term adds under 1 percent in each.
+- [[Clark 2011#^c14|c14]] *measurement*. Calcium in the L2 terminal varies linearly with contrast presented 100 ms earlier: a straight line accounts for 99.6 percent of the variance, and a quadratic term adds under 0.1 percent.
+- [[Clark 2011#^c15|c15]] *observation*. A linear-nonlinear model fitted to the calcium responses of L1 and L2 as a function of contrast history predicts them well, and predicted against actual responses is highly linear.
+- [[Clark 2011#^c18|c18]] *interpretation*. The authors take the persistence of calcium responses in L1 and L2 terminals over seconds to reflect adaptation at the synapse, not slow signalling that matters for motion detection.
+- [[Clark 2011#^c19|c19]] *observation*. Under long dark periods followed by light flashes the calcium signal in the L2 terminal is asymmetric, responding to darkening more than to brightening; under continuous dynamic illumination it varies nearly linearly with contrast.
+
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c14|c14]] *model*. Neurons keep no state between steps: each step computes a new activation only from the incoming synaptic input, as if the neuron fired and reset before the next step.
+
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c14|c14]] *observation*. Light opens two cation channels, TRP and TRP-like, which carry mainly Ca2+ and depolarise the photoreceptor, resulting in synaptic transmission.
+- [[Currier 2023#^c21|c21]] *observation*. Light-evoked potentials in every photoreceptor type trigger the release of histamine.
+- [[Currier 2023#^c42|c42]] *observation*. L1 to L3 receive inhibitory histaminergic input from R1 to R6 and respond with graded potentials: they hyperpolarise to a light increment and depolarise to a light decrement.
+- [[Currier 2023#^c65|c65]] *observation*. Many medulla cells depolarise or hyperpolarise to ON stimuli only and respond much more weakly to OFF stimuli, or the reverse, unlike L1 and L2, which respond to both; the extreme is called half-wave rectification.
+- [[Currier 2023#^c66|c66]] *interpretation*. ON and OFF selectivity can arise in the membrane potential or in intracellular calcium, so that medulla circuits can rectify by more than one mechanism.
+- [[Currier 2023#^c75|c75]] *observation*. Tm2, Tm9 and CT1 depolarise to OFF and hyperpolarise to ON stimuli, keeping ON information; Tm1 and Tm4 do not respond to ON stimuli under comparable conditions.
+- [[Currier 2023#^c89|c89]] *observation*. T4 and T5 have small receptive fields and depolarise strongly to motion in a preferred direction; each subtype at a point prefers a different direction and projects to one of four lobula plate layers.
+
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c05|c05]] *observation*. A wild-type R1-R6 photoreceptor responds to a brief (10 ms) light pulse with a graded depolarisation whose rise time is similar over most intensities tested.
+- [[Dau 2016#^c21|c21]] *interpretation*. A photoreceptor's voltage response is the joint outcome of three components: the light-induced currents, light-insensitive membrane conductances, and synaptic feedback from interneurons.
+- [[Dau 2016#^c28|c28]] *interpretation*. Interneuron feedback is an excitatory input to R1-R6 photoreceptors that is stronger in darkness, because the lamina cells receive less histamine and so are more depolarised than in light; hence a photoreceptor's resting potential is more depolarised with feedback than without.
+- [[Dau 2016#^c31|c31]] *interpretation*. The major interneuron feedback to photoreceptors cannot be inhibitory: missing inhibitory feedback would increase modulation in the mutant's output, but the opposite is seen.
+- [[Dau 2016#^c37|c37]] *measurement*. In wild-type R1-R6 photoreceptors, the response to naturalistic stimulation at Mid and Bright carries extra, band-pass modulation that is lacking in the mutant, with a peak in power near 10 Hz, over 2 to 44 Hz.
+- [[Dau 2016#^c38|c38]] *interpretation*. The extra modulation in wild-type photoreceptor output is concluded to come from interneuron feedback, because histamine rescue restores it.
+- [[Dau 2016#^c44|c44]] *model*. The photoreceptor's response to light is concluded to be formed of two components in vivo, the phototransduction response and the excitatory feedback response from interneurons.
+
+### [[Davis 2020]]
+
+Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
+
+- [[Davis 2020#^c58|c58]] *interpretation*. L1 cells are taken to hyperpolarise to an increase in luminance, because histamine from the photoreceptors opens ort chloride channels.
+- [[Davis 2020#^c59|c59]] *interpretation*. The reduced glutamate secretion that follows is thought to depolarise L1 targets such as Mi1, through closing of GluClα channels.
+- [[Davis 2020#^c60|c60]] *interpretation*. One speculative scenario: C2 cells, like Mi1, depolarise to light, and the GABA-gated cation channels (Grd and Lcch3) in L1 let C2 feed back negatively onto L1, returning its membrane potential nearer rest and speeding its response to later luminance changes.
+- [[Davis 2020#^c61|c61]] *interpretation*. If the GABA-A receptors in L1 were instead ordinary chloride channels, GABA would resemble the light response of L1 and give positive feedback, which the article finds less consistent with the transient response of L1 and L2 to light.
+
+### [[Fendl 2020]]
+
+Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains imaged by confocal microscopy (GFP-tagged receptor subunits, by overexpression in T4/T5 under Gal4 or by a conditional tag in the gene itself); pupae heat-shocked for sparse labelling of single cells.
+
+- [[Fendl 2020#^c29|c29]] *interpretation*. In darkness Mi9 is expected to inhibit T4 through glutamate and GluClα, and the inhibition is released when an ON edge moves into the receptive field.
+
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c08|c08]] *interpretation*. Flies lacking both known histamine-gated channels, Ort and HisCl1, were not entirely blind and still showed very weak fast phototaxis, which the authors take to mean that some transmission from photoreceptors to the first-order cells may remain.
 
 ### [[Gouwens 2009]]
 
@@ -77,17 +155,55 @@ Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, col
 - [[Groschner 2022#^c22|c22]] *model*. The authors checked the fitted parameters with simulation-based inference on 20,000 simulations: the chosen values fell within regions of high conditional probability among all parameter sets compatible with the measured voltages.
 - [[Groschner 2022#^c24|c24]] *model*. The passive single-compartment model reproduced the T4 voltage responses to all four edge stimuli (ON and OFF, two directions), and the authors found it did so rather faithfully.
 
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c02|c02]] *observation*. Recordings from T4 only occasionally show very weak, fast transients of about 1 to 2 mV that could not be verified as spikes; the responses analysed are graded, sub-threshold changes of the membrane potential.
+- [[Gruntman 2018#^c22|c22]] *interpretation*. The authors suggest that the missing selectivity comes from inhibition acting as a shunt, where a small inhibitory current can remove a much larger excitatory one, which a sum of potentials undercounts.
+- [[Gruntman 2018#^c25|c25]] *model*. The model T4 is a passive, conductance-based cell on an EM reconstruction, with 99 excitatory and 55 inhibitory graded synapses (154 in all) spread along the dendrite in 11 intervals, 9 excitatory and 5 inhibitory per interval.
+- [[Gruntman 2018#^c39|c39]] *model*. The single-compartment model is C dV/dt = −g_L (V − V_L) − g_E (V − V_E) − g_I (V − V_I), with the time constant C/g_L.
+- [[Gruntman 2018#^c47|c47]] *model*. With negligible membrane time constant, the relative membrane potential change is (E − αI)/(1 + E + I), with α = (V_L − V_I)/(V_E − V_L), E = g_E/g_L, I = g_I/g_L; this is the expression used in the summary schematic.
+- [[Gruntman 2018#^c48|c48]] *model*. A response to two sets of conductances can be larger than the sum of the responses to each, when one is hyperpolarising and the other depolarising, under a condition on the conductances.
+
 ### [[Hurkey 2023]]
 
 Adult male Drosophila melanogaster (Canton-S and split-GAL4 lines), 2 to 5 days old. Spikes of the five dorsal longitudinal flight motoneurons (MN1-5) recorded from their muscle fibres in tethered flight; paired whole-cell patch recordings of MN somata in the dissected nerve cord (2 to 3 days old, legs and wings removed); temperature of recording not stated. A single-compartment conductance-based model of one MN and of five MNs coupled by gap junctions (Brian2).
 
 - [[Hurkey 2023#^c29|c29]] *measurement*. The afterhyperpolarization of a motoneuron spike crosses the electrical synapse better (coupling coefficient 0.042 ± 0.04) than the brief spike overshoot (0.01 ± 0.004).
 
+### [[Juusola 2001]]
+
+Wild-type red-eyed Drosophila melanogaster, 1 to 7 days old, sex not stated, intact fly in vivo at 25°C; intracellular sharp-electrode recordings (current clamp) from green-sensitive R1-6 photoreceptors through a hole in the dorsal cornea; green LED point source of about 2°, five adapting backgrounds in about 1-log-unit steps (about 300 to 3 × 10^6 effective photons/s), Gaussian contrast stimuli and injected current.
+
+- [[Juusola 2001#^c09|c09]] *observation*. Injected current gave purely Gaussian voltage signals at all backgrounds (n = 15), so the skew of the light response does not come from the voltage-gated channels of the membrane.
+- [[Juusola 2001#^c48|c48]] *observation*. The membrane acts as a low-pass filter for the transduction signal and so removes high-frequency noise in the light current; its band matches that noise at every background.
+
+### [[Juusola 2017]]
+
+Adult Drosophila melanogaster, wild type (Canton-S and Berlin, red-eyed) and the histamine-free mutant hdc JK910, 2 to 10 days old, sex not stated; in vivo sharp-electrode recordings from R1-R6 photoreceptors at 19 or 25 °C (high-speed video of rhabdomeres at 21 °C), reared at 18 °C; and simulations of the authors' stochastic photoreceptor model.
+
+- [[Juusola 2017#^c30|c30]] *measurement*. Dark-adapted histamine-free hdc JK910 photoreceptors had narrower receptive fields (8.44 ± 0.32°, 18 cells) than wild type, by 10.9% (p = 0.0397); light-adapted cells did not differ significantly.
+- [[Juusola 2017#^c31|c31]] *interpretation*. The authors take the wider dark-adapted receptive field of wild type to come from excitatory lateral feedback from lamina cells, pooling signals from neighbouring cartridges, which is lost when photoreceptors release no histamine.
+
 ### [[Kakaria 2017]]
 
 A model, not an experiment. 60 model neurons of the protocerebral bridge and ellipsoid body circuit (connectivity from light-microscopy morphology catalogues), leaky integrate-and-fire, MATLAB, Euler step 0.1 ms; driven by Poisson spikes upstream of the E-PG neurons. Checked only against the published calcium imaging of the same neurons in the fly.
 
 - [[Kakaria 2017#^c32|c32]] *model*. A non-spiking graded-potential version of the circuit can also keep a bump with no input, but without the quick bump formation, precision or strong choice between competitors of the spiking version.
+
+### [[Kind 2021]]
+
+Adult female Drosophila melanogaster, right optic lobe, FAFB serial-section electron microscopy volume (Zheng et al. 2018), manual reconstruction of seven seed columns (four central, three dorsal rim); light microscopy of split-GAL4 and rhodopsin-reporter lines for confirmation. Wiring only: no physiology, no voltages, no time courses.
+
+- [[Kind 2021#^c40|c40]] *interpretation*. In central and dorsal rim columns the connection pattern between the inner photoreceptors of one ommatidium and with Dm9 is the same, which the authors read as lateral inhibition between the photoreceptors and gain modulation by Dm9 serving both colour and polarization.
+- [[Kind 2021#^c41|c41]] *interpretation*. The synapses between inner photoreceptors outside the medulla likely contribute to the colour-opponent responses seen in central R7 and R8 terminals and to the polarization-opponent signals of DRA photoreceptors.
+
+### [[Langen 2015]]
+
+Drosophila melanogaster pupae, 20 to 40 h after puparium formation, imaged live through the eye by two-photon microscopy (sex, temperature not stated in the main text); fixed pupal brains for cartridge spacing; a computational model of growth cone sorting. The adult wiring facts are background statements, not measured here.
+
+- [[Langen 2015#^c18|c18]] *interpretation*. The lamina is brought between the eye and the medulla in development, which is said to align eye and lamina with the shortest axons for transmitting graded potentials.
 
 ### [[Lappalainen 2024]]
 
@@ -116,6 +232,25 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 
 - [[Liu 2022#^c38|c38]] *model*. Input only to the axon arbor of the model LHN, even all PN inputs at high rates, cannot depolarize the spike initiation zone to threshold but strongly depolarizes the axon.
 
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c22|c22]] *anatomy*. Lai, thought to mediate lateral inhibition in the lamina, has Lawf2 as a strong input and L3, T1, R1 to R6 and L2 as targets of cluster 8 (Lai and Lawf1); pathways R1-6 to Lai to R1-6 and R1-6 to Lai to L3 are named.
+
+### [[Matulis 2020]]
+
+Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+
+- [[Matulis 2020#^c18|c18]] *observation*. In whole-cell recordings of Mi1 the membrane voltage trace showed no visible sign of where the contrast changed, as if the gain compensated for the change of contrast at once.
+- [[Matulis 2020#^c20|c20]] *observation*. The voltage of Mi1 depolarizes after positive contrast stimuli, that is, the cell is ON in its membrane potential.
+- [[Matulis 2020#^c23|c23]] *observation*. Mi1 voltage showed no saturation: against a single linear prediction there was no sigmoidal shape, so the gain difference between contrasts is not membrane voltage saturation.
+- [[Matulis 2020#^c34|c34]] *observation*. Glutamate was released onto the Mi1 dendrites (layers M1 and M5) during contrast decrements, measured with iGluSnFR expressed in Mi1.
+- [[Matulis 2020#^c36|c36]] *interpretation*. Synaptic depletion of glutamatergic input is not the origin of Mi1 contrast adaptation; it arises downstream of L1 calcium signals.
+    - supports [[Matulis 2020#^c35]]
+- [[Matulis 2020#^c38|c38]] *model*. A linear-nonlinear-linear model of Mi1 voltage: the stimulus is filtered by a high-pass filter L1(t) = (1 - t/τ1) exp(-t/τ1) with τ1 = 30 ms, passed through tanh with a scale γ = 0.01, and filtered by a low-pass filter L2(t) = (t/τ2) exp(-t/τ2) with τ2 = 50 ms.
+- [[Matulis 2020#^c41|c41]] *interpretation*. Saturation at the glutamate transduction step, filtered in time to give the membrane voltage, is one possible place for the LNL model's saturation.
+
 ### [[Molina-Obando 2019]]
 
 Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell-type-specific GluClα experiments), imaging at room temperature (20 °C); head-fixed in vivo two-photon calcium imaging (GCaMP6f) and glutamate imaging (iGluSnFR) in visual neurons Mi1, Tm3, L1 and T4/T5 under full-field light flashes and moving edges, with picrotoxin or MPEP bath-applied, or with GluClα or Rdl mutated; GluClα currents recorded in Xenopus oocytes (22 to 25 °C).
@@ -128,6 +263,14 @@ Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C
 
 - [[Ozdil 2026#^c04|c04]] *model*. A neuron's release is its voltage rectified at zero, f(x) = max(0, x): a graded output, with no spike.
 
+### [[Pang 2024]]
+
+Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
+
+- [[Pang 2024#^c23|c23]] *anatomy*. L1 and L2 are described as non-spiking neurons that receive inhibitory input from the R1 to R6 photoreceptors.
+- [[Pang 2024#^c24|c24]] *interpretation*. The authors take a positive response of L1 or L2 (depolarization) to mean increased release of neurotransmitter and a negative response (hyperpolarization) to mean decreased release.
+- [[Pang 2024#^c29|c29]] *model*. The model has an effective voltage variable v for L1 or L2 and a feedback variable y: the time constant tau_v times the rate of change of v equals minus v, minus w times y, plus the input; the feedback is a slower, sign-inverted version of the cell's output.
+
 ### [[Seki 2010]]
 
 Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining), reared at 25 °C; isolated brain with the antennae removed (no olfactory input, no odour); whole-cell current-clamp from cell bodies of GAL4-labelled local neurons held at about -50 mV, spikes evoked by 3 s current steps; GABA and ChAT immunostaining of the GAL4 lines. Recording temperature not stated.
@@ -137,6 +280,13 @@ Adult female Drosophila melanogaster, 2-12 days old (1-2 days for ChAT staining)
 - [[Seki 2010#^c30|c30]] *interpretation*. The authors suggest that local circuits of tightly connected glomeruli could contribute to lateral inhibition and input integration by subthreshold activity.
 - [[Seki 2010#^c31|c31]] *interpretation*. The authors suggest that NP1227 class 1 bursting LNs may enhance input timing and coordinate projection neuron activity, as external tufted cells with periglomerular cells do in the vertebrate olfactory bulb.
 
+### [[Sharkey 2020]]
+
+Drosophila melanogaster, sex not stated, 4 to 12 days after eclosion, flies reared at 22 °C; whole-eye electroretinogram (ERG) near the equator of the eye, wide-field light, flies with only chosen photoreceptor types able to respond (norpA rescue), dark adapted 30 min then 15 min; n = 6 flies per genotype (4 in one).
+
+- [[Sharkey 2020#^c35|c35]] *interpretation*. The sum of the mean responses of all single rescues matches the wild-type ERG response, and the authors conclude that the voltage output of the photoreceptors sums linearly at the level of the retina.
+- [[Sharkey 2020#^c39|c39]] *interpretation*. The authors find at the photoreceptor soma no detectable interaction between inner R7 and R8 receptor pairs, no direct enhancement or inhibition, and put the spectral opponency of the first synapse downstream of the soma.
+
 ### [[Shiu 2024]]
 
 A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult female FlyWire brain (materialization v.630), run in Brian2, silent unless driven; compared with calcium imaging and optogenetic activation and silencing in 3 to 21 day old flies (female) at 22 °C, proboscis-extension and antennal-grooming circuits.
@@ -144,9 +294,62 @@ A leaky integrate-and-fire model of all 127,400 proofread neurons of the adult f
 - [[Shiu 2024#^c23|c23]] *model*. Every neuron is treated identically as a spiking neuron; morphology and the dynamics of different receptors are ignored.
 - [[Shiu 2024#^c42|c42]] *model*. The model does not include gap junctions, non-spiking neurons, internal state or long-range neuropeptides.
 
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c01|c01]] *interpretation*. T4 and T5 neurons are thought, from whole-cell recordings made at their somata, to transmit by graded potentials and not by spike trains.
+- [[Vieira 2026#^c13|c13]] *model*. The window current of Para gives a sustained supralinearity: the voltage deflection of the model T5 neuron to depolarising current exceeds the passive, linear expectation.
+- [[Vieira 2026#^c22|c22]] *model*. In the circuit model a presynaptic cell's synaptic conductance is a sigmoid of its membrane potential, g = 1 / (1 + exp(-(Vm - Vt)/k)).
+- [[Vieira 2026#^c23|c23]] *model*. The graded synapse of the circuit model has a threshold voltage of -55 mV and a slope of 2 mV.
+- [[Vieira 2026#^c35|c35]] *interpretation*. The model T5 neuron does not produce action potentials but uses the window current of axonal Para channels to compute the direction of visual motion.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
 
 - [[Yaksi 2010#^c14|c14]] *observation*. All the odours in a chemically diverse test panel evoked similar eLN responses, whatever their structure or the total ORN activity they produced.
 - [[Yaksi 2010#^c15|c15]] *observation*. Every eLN recorded was broadly tuned to odours and sensitive to weak ORN input.
+
+### [[Yang 2016]]
+
+Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.
+
+- [[Yang 2016#^c08|c08]] *measurement*. In Mi1, the voltage response to a light flash gets smaller away from medulla layer M1, where most input arrives, but its time course is largely the same in the cell body and in layers M1, M5 and M10.
+- [[Yang 2016#^c11|c11]] *model*. The NEURON model of Mi1 has only passive membrane properties, and synaptic input is simulated as current injected into the arbor in layer M1.
+- [[Yang 2016#^c14|c14]] *interpretation*. Membrane potential changes spread passively through Mi1, say the authors, who do not exclude a role for active conductances.
+- [[Yang 2016#^c16|c16]] *measurement*. The voltage response is larger in the dendrites of Tm1 and Tm2 than in the axon terminals of L2, their presynaptic partner.
+- [[Yang 2016#^c17|c17]] *measurement*. The voltage responses of Tm1 and Tm2 peak later and last longer than those of L2.
+- [[Yang 2016#^c21|c21]] *measurement*. Between L1 and its postsynaptic cells Mi1 and Tm3 the sign of the voltage response is inverted, so that Mi1 and Tm3 depolarize to light; between L2 and Tm1 and Tm2 it is not.
+- [[Yang 2016#^c22|c22]] *measurement*. The voltage responses of Mi1 and Tm3 are larger and slower than those of their presynaptic partner L1.
+- [[Yang 2016#^c25|c25]] *interpretation*. Across four synapses (L2 to Tm1 and Tm2, L1 to Mi1 and Tm3), the postsynaptic voltage begins a short time after the presynaptic signal but develops more slowly, as if integrating it.
+- [[Yang 2016#^c27|c27]] *interpretation*. The larger voltage signal in the postsynaptic dendrite may carry weak input on to the postsynaptic cell's axon terminal and may matter for low-contrast input, given the poor quantum efficiency of the fly's compound eye.
+- [[Yang 2016#^c28|c28]] *interpretation*. Tm1 and Tm2 are thought to be non-spiking; Tm3 and Mi1 are stated not to be spiking neurons, and the voltage in them has the same waveform and kinetics throughout the cell.
+- [[Yang 2016#^c29|c29]] *observation*. In Tm3, Mi1 and Tm1 the voltage waveform is similar along the whole cell while the amplitude falls away from the main site of input (layer M1 for Tm3 and Mi1, layer M2 for Tm1), which the authors read as passive spread.
+- [[Yang 2016#^c30|c30]] *observation*. In Tm3, calcium responses to a 25 ms light flash in the cell body and layer M5 are much smaller than in layers M1 and M10, though the voltage amplitudes do not predict this.
+- [[Yang 2016#^c31|c31]] *observation*. Calcium in any compartment of Tm3, Mi1 and Tm1 could not be predicted from the voltage in that compartment nor from the calcium in other parts of the same cell.
+- [[Yang 2016#^c32|c32]] *observation*. In Mi1, the calcium response in layer M10 is biphasic and relatively fast, while in layers M1 and M5 it is monophasic and slower to peak. In Tm3 and Mi1 calcium is slowest in the cell body.
+- [[Yang 2016#^c33|c33]] *observation*. In Tm1, calcium responses in all arbors are similar in amplitude and kinetics, like the voltage responses, though cell body responses are slow and small.
+- [[Yang 2016#^c34|c34]] *interpretation*. Because calcium is needed for release and all these regions hold presynaptic active zones, the authors suggest that Tm3 and Mi1 could send different signals from different arbors.
+- [[Yang 2016#^c37|c37]] *observation*. In L1 and L2, the amplitude of calcium and voltage responses varies largely linearly with contrast.
+- [[Yang 2016#^c39|c39]] *measurement*. Tm3 calcium is half-wave rectified: depolarization gives large calcium increases and hyperpolarization minimal decreases, so Tm3 calcium is selective for light.
+- [[Yang 2016#^c40|c40]] *observation*. Mi1 shows results similar to Tm3: voltage responds to both and calcium is selective for light.
+- [[Yang 2016#^c41|c41]] *measurement*. Tm1 voltage responds strongly to both light and dark, while its calcium responses to decrements are much stronger than to increments.
+- [[Yang 2016#^c42|c42]] *observation*. Tm2 shows results similar to Tm1.
+- [[Yang 2016#^c43|c43]] *observation*. Controls with another voltage indicator (ASAP1 I67T Q397R), another calcium indicator (GCaMP6m) and a calcium chelator show the rectification is not caused by the indicators; GCaMP6f decreases much more with chelator than with visual stimuli.
+- [[Yang 2016#^c44|c44]] *interpretation*. Contrast selectivity arises where voltage becomes calcium in the third-order cells (Mi1, Tm3, Tm1, Tm2), not in the voltage.
+- [[Yang 2016#^c47|c47]] *interpretation*. To make both ON and OFF cells depolarize, one pathway needs a sign inversion after the rectifying voltage to calcium step; here it is between L1 and its targets, and the L1 pathway becomes ON selective, the L2 pathway OFF selective.
+- [[Yang 2016#^c48|c48]] *interpretation*. The authors suggest that thresholding by voltage-gated calcium channels underlies the half-wave rectification.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c05|c05]] *observation*. LMCs of wild-type flies respond to photoreceptor depolarisation with a graded and phasic (transient) hyperpolarisation.
+- [[Zheng 2006#^c09|c09]] *observation*. The size of the wild-type LMC response to light pulses is relatively constant across the intensities tested, while that of ort P306 LMCs grows with brightness and stays smaller.
+- [[Zheng 2006#^c20|c20]] *observation*. The difference between wild-type and shibire TS1 photoreceptor responses at 28 °C, taken as the waveform of the feedback, shows very little delay and resembles an inverted LMC response, adding to the rising and decaying phases of the photoreceptor's response.
+- [[Zheng 2006#^c21|c21]] *interpretation*. The photoreceptor's more depolarised resting potential and faster voltage responses in wild type than in shibire TS1 at 28 °C are attributed at least partly to excitatory feedback from the lamina's interneurons, active in the dark as well as in light.
+- [[Zheng 2006#^c22|c22]] *model*. The model assumes that the feedback from the lamina's interneurons to photoreceptor terminals is fast, depends on voltage and has a maintained, tonic component.
+- [[Zheng 2006#^c24|c24]] *model*. The model's sign rule: light depolarises the photoreceptor, the LMCs hyperpolarise because the first (histaminergic) synapses invert the sign, their release falls, and so the excitatory feedback to the photoreceptor terminal falls.
+- [[Zheng 2006#^c25|c25]] *model*. The more depolarised the interneurons are, the more transmitter they are taken to release onto the photoreceptor terminals, raising the excitatory conductance there.
+- [[Zheng 2006#^c28|c28]] *observation*. The photoreceptor's noise variance follows the LMC potential, peaking when LMCs hyperpolarise the most.

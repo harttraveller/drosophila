@@ -85,6 +85,14 @@ Female D. melanogaster, 1 to 4 days after eclosion, raised at 25 °C; ventral ne
 - [[Azevedo 2020#^c28|c28]] *measurement*. A recording from a motor neuron in the R81A06-Gal4 line rested at −67 mV; passive flexion hyperpolarised it and extension caused an 8 mV EPSP.
 - [[Azevedo 2020#^c33|c33]] *observation*. The authors find no GABAergic axons in the fly leg: a Gad1-Gal4 line for GABAergic neurons does not label any axons there, so the motor neurons do not inhibit the leg muscles directly.
 
+### [[Behnia 2014]]
+
+Drosophila melanogaster, sex not stated, 1 to 2 days after eclosion, awake and immobilised, at room temperature (no number given); in vivo whole-cell current-clamp recording from the cell body of one medulla neuron per fly; light from a projector on a screen in front of the fly; voltage only, no spikes reported either way.
+
+- [[Behnia 2014#^c13|c13]] *measurement*. The linear temporal filter of Mi1 and Tm3 has a large positive lobe, which keeps the sign of the contrast, and a shallow negative lobe.
+- [[Behnia 2014#^c14|c14]] *measurement*. The linear temporal filter of Tm1 and Tm2 has a large negative lobe, which inverts the sign of the contrast, and a shallow positive lobe.
+- [[Behnia 2014#^c39|c39]] *interpretation*. If Mi1 is delayed relative to Tm3, direction selectivity in T4 could arise by combining the two with opposite signs onto T4, one inhibitory and one excitatory.
+
 ### [[Beiran 2025]]
 
 A theory and simulation study of firing-rate recurrent networks (a "teacher" and a "student" with the same weights and different single-neuron gains and biases); no animal was measured. Three teachers built from connectomes: larval Drosophila premotor-motor circuit (178 premotor, 52 motor neurons), adult Drosophila central complex (hemibrain, 153 neurons), larval zebrafish hindbrain. Teacher activity is synthetic.
@@ -114,6 +122,13 @@ Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), w
 - [[Berg 2026#^c36|c36]] *observation*. Feedforward connections between superclasses have predominantly excitatory transmitter compositions, while feedback connections (for example central brain to optic lobes) are more inhibitory.
 - [[Berg 2026#^c37|c37]] *interpretation*. The cell type vPN1 is strongly predicted to be GABAergic, which is taken to mean it cannot directly excite pC1, though it is reported to appear to excite them; a disinhibitory route (vPN1 inhibits a male-specific mAL, which inhibits pC1) is proposed.
 - [[Berg 2026#^c38|c38]] *interpretation*. Wiring downstream of visual projection neurons includes sign inversion by male-specific inhibitory interneurons, for example VES200m.
+
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c05|c05]] *model*. Connection strength is the number of synapses and its sign is that of the presynaptic cell's transmitter and the postsynaptic receptor; the same rule gives the connections between neighbouring columns.
+- [[Borst 2025#^c06|c06]] *model*. The connectivity matrix was split into an excitatory and an inhibitory matrix with non-negative entries, and a neuron's total excitatory and inhibitory conductance is the sum over its inputs weighted by synaptic strength.
 
 ### [[Braun 2024]]
 
@@ -148,6 +163,36 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c12|c12]] *observation*. Most krasavietz-Gal4 (Line9) local neurons are GABA-positive, in disagreement with an earlier report of 39 percent, and the same counts were got in two laboratories.
 - [[Chou 2010#^c13|c13]] *anatomy*. Ipsilaterally projecting local neurons fall into five broad shapes by how much of the lobe they fill: the whole lobe, all but a few glomeruli, a continuous region, discontinuous or patchy regions, and one to three glomeruli; bilaterally projecting ones have heterogeneous ipsilateral and contralateral patterns.
 
+### [[Clark 2011]]
+
+Drosophila melanogaster, sex and age not stated. Tethered flies walking on an air-suspended ball (turning), at 34 °C; two-photon imaging of the calcium indicator TN-XXL in L1 and L2 axon terminals in the medulla, with stimuli at 575 nm. Genetic silencing of L1 or L2 with shibire-ts. Plus a numerical model of an array of Hassenstein-Reichardt correlators.
+
+- [[Clark 2011#^c02|c02]] *observation*. In the L1 terminal in medulla layer M1, calcium rises in dark periods and falls in light periods of alternating full-field light and dark epochs, the same sign as the L2 terminal.
+- [[Clark 2011#^c11|c11]] *observation*. Under a full-field random intensity stimulus (standard deviation 35 percent contrast about a mean, 200 ms correlation time), bright periods lowered calcium and dim periods raised it, in L1 and L2 terminals.
+- [[Clark 2011#^c17|c17]] *interpretation*. Increases in contrast lowering calcium in both L1 terminals and the L2 terminal is consistent with a sign-inverting, histamine-gated chloride channel at the photoreceptor synapse onto L1 and L2.
+
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c17|c17]] *model*. Each synaptic gain is the hyperbolic tangent of a learned parameter, so the effective weight lies between minus one and one times the synapse count, and a synapse can become excitatory or inhibitory during learning.
+- [[Correig 2026#^c18|c18]] *model*. In an alternative configuration the sign of each connection is taken from the transmitter annotations of FlyWire, with gains kept between 0 and 1; this was explored in supplementary experiments and not used in the main analyses.
+
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c23|c23]] *observation*. Histamine is an inhibitory transmitter: it opens histamine-gated chloride channels encoded by ort or hisCl1.
+- [[Currier 2023#^c24|c24]] *anatomy*. Ort is found in most postsynaptic targets of photoreceptors; HisCl1 only in lamina glia and R7/R8.
+- [[Currier 2023#^c27|c27]] *observation*. R7 and R8 have reciprocal inhibitory connections within an ommatidium that create colour opponency, and the opponent interactions extend between neighbouring ommatidia through Dm9.
+- [[Currier 2023#^c42|c42]] *observation*. L1 to L3 receive inhibitory histaminergic input from R1 to R6 and respond with graded potentials: they hyperpolarise to a light increment and depolarise to a light decrement.
+- [[Currier 2023#^c45|c45]] *observation*. Table 1 gives the sign of the response to ON and OFF stimuli, time course and transmitter of L1 to L5: L1 to L4 hyperpolarise to ON and depolarise to OFF, L5 the reverse; transmitters are glutamate for L1 and acetylcholine for L2 to L5.
+- [[Currier 2023#^c71|c71]] *observation*. Table 2 lists, for the ON-pathway medulla cells, the temporal class, selectivity, transmitter and where the output lands on T4: Mi1 ACh, centre; Mi4 GABA, trailing edge; Mi9 glutamate, leading edge; Tm3 ACh, centre; CT1 (medulla) GABA, trailing edge.
+- [[Currier 2023#^c72|c72]] *observation*. Table 2 lists, for the OFF-pathway medulla cells: Tm1 ACh, centre; Tm2 ACh, centre; Tm4 ACh, centre; Tm9 ACh, leading edge; CT1 (lobula) GABA, trailing edge, all feeding T5.
+- [[Currier 2023#^c83|c83]] *interpretation*. Silencing Mi4 or Mi9 raised behavioural responses to ON motion in some conditions, which suggests that they give inhibitory input.
+- [[Currier 2023#^c96|c96]] *observation*. Blocking synaptic transmission in T4 and T5 reduces both the excitatory preferred-direction and the inhibitory null-direction responses of lobula plate tangential cells, with ON or OFF specificity according to whether T4 or T5 was blocked.
+- [[Currier 2023#^c97|c97]] *anatomy*. Lobula plate tangential cells pool inputs from hundreds of T4 and T5 cells, and also receive inhibition from Lpi cells, which take input from T4 and T5 of the opposite preferred direction, giving motion opponency.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -155,6 +200,15 @@ Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell pa
 - [[Dallmann 2026#^c08|c08]] *interpretation*. RRN is predicted from the neurotransmitter classification of the connectome to be cholinergic, which the authors take to mean it excites its targets.
 - [[Dallmann 2026#^c13|c13]] *model*. In that analysis GABAergic and glutamatergic neurons were given negative weights, on the ground that they are frequently inhibitory in Drosophila, and neurons whose transmitter prediction was unreliable were given weight zero.
 - [[Dallmann 2026#^c14|c14]] *observation*. The descending neurons predicted to receive the most net excitation were the same whether glutamatergic intermediate neurons were taken as inhibitory or as excitatory.
+
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c29|c29]] *interpretation*. The 6 mV higher resting potential in the mutant is explained by lack of inhibitory histaminergic input to lamina monopolar cells and amacrine cells, which depolarises these cells tonically, in darkness and in light, and so raises the excitatory load on R1-R6.
+- [[Dau 2016#^c30|c30]] *interpretation*. Histamine feedforward from the photoreceptor is sign-inverting and hyperpolarising for the lamina cell it reaches.
+- [[Dau 2016#^c31|c31]] *interpretation*. The major interneuron feedback to photoreceptors cannot be inhibitory: missing inhibitory feedback would increase modulation in the mutant's output, but the opposite is seen.
+- [[Dau 2016#^c34|c34]] *interpretation*. The mutant is effectively blind because neurotransmission from its photoreceptors to the lamina interneurons is missing, though its photoreceptors may sample light normally; no other transmitter or gap-junction route was found in the ERG or the flight test.
 
 ### [[Davie 2018]]
 
@@ -195,6 +249,9 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 - [[Davis 2020#^c45|c45]] *definition*. To map receptor expression onto synapses, a receptor gene was called on in a target cell type at p(on) of at least 0.8 and off at anything below that; target cell types not profiled were scored as unknown.
 - [[Davis 2020#^c46|c46]] *definition*. Cell types are named by the anatomy of the cells a driver labels, confirmed by layer pattern and single-cell labelling; a driver may label a group of related types, and some of the 67 types are strictly groups.
 - [[Davis 2020#^c47|c47]] *observation*. Matched against single cell clusters of the optic lobe and the whole brain, few of the article's cell type profiles have a one-to-one cluster (T1, Tm1, Dm8, Dm9, Pm3); several match one cluster together (R1-6, R7, R8 subtypes in cluster 53; L1 to L5 in cluster 20; Lawf1 and Lawf2; T4 and T5), and others have none (Dm4, Dm11, Mi4, Tm2, Tm20, LPLC1).
+- [[Davis 2020#^c56|c56]] *interpretation*. Dm9 is predicted to receive hyperpolarising input from R7 and R8 through the histamine receptor ort, and excitatory input from L3 and Dm8.
+- [[Davis 2020#^c58|c58]] *interpretation*. L1 cells are taken to hyperpolarise to an increase in luminance, because histamine from the photoreceptors opens ort chloride channels.
+- [[Davis 2020#^c59|c59]] *interpretation*. The reduced glutamate secretion that follows is thought to depolarise L1 targets such as Mi1, through closing of GluClα channels.
 
 ### [[Eckstein 2024]]
 
@@ -253,12 +310,32 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
 - [[Fendl 2020#^c20|c20]] *interpretation*. T5 dendrites have about 60 cholinergic input synapses (from Tm9, at the distal tips) with no matching Dα7 puncta; they are suggested to act through other receptors, such as muscarinic ones.
 - [[Fendl 2020#^c26|c26]] *interpretation*. RNA sequencing is judged not to settle which receptors a cell uses at which input: transcript and protein levels are not tied, and transcripts carry no place in the cell.
 - [[Fendl 2020#^c27|c27]] *interpretation*. A receptor's place on a cell is said to be able to change which input is excited or inhibited, so that transcripts alone can mislead about the sign of a connection.
+- [[Fendl 2020#^c28|c28]] *interpretation*. Mi9 is said to turn an OFF signal into an ON signal in T4 by an inhibitory glutamatergic synapse: Mi9, with an OFF-center receptive field, inverts the polarity from Mi9-OFF to T4-ON.
+- [[Fendl 2020#^c31|c31]] *interpretation*. Rdl on the proximal base of T4 and T5 dendrites, on the null side, is said to be the synaptic basis of null direction suppression.
+- [[Fendl 2020#^c32|c32]] *interpretation*. The Dα7 sites in the centre of T4 and T5 dendrites are taken to be the cholinergic input of the central, fast, excitatory arm of the motion detector model: from Mi1 and Tm3 for T4, and from Tm1, Tm2 and Tm4 for T5.
 
 ### [[FPGAFly 2026]]
 
 A model, not an animal. Frozen fixed-point leaky integrate-and-fire network of the whole MaleCNS v1.0 (166.7k neurons, 25.6M connections), 0.1 ms step, run on an FPGA and in software; driven by constant drive to lamina neurons and a pulse encoding of 16x16 MNIST images. Checked against its own uncompressed-format version, not against the fly.
 
 - [[FPGAFly 2026#^c10|c10]] *model*. The connections are stored as 25.6M neuron-pair connections, each with a signed 18-bit weight.
+
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c14|c14]] *definition*. A synapse's direction of transmission is read from the T-bar ribbon in the presynaptic element.
+- [[Gao 2008#^c23|c23]] *observation*. Dm8 is likely glutamatergic: the driver combining ort with the vesicular glutamate transporter was expressed in Dm8, Tm5c and L1 neurons, and in glia-like medulla cells.
+- [[Gao 2008#^c24|c24]] *observation*. L1 is glutamatergic and L2 is cholinergic, though both receive closely matched R1 to R6 input in the lamina.
+- [[Gao 2008#^c25|c25]] *observation*. The ort driver intersected with the choline acetyltransferase driver was expressed in cholinergic Ort-expressing cells, which included L2, Tm2, Tm9 and Tm20.
+- [[Gao 2008#^c27|c27]] *observation*. Among the Ort-expressing neurons of the medulla, many were cholinergic or glutamatergic, few GABAergic, and none serotonergic or dopaminergic.
+- [[Gao 2008#^c33|c33]] *interpretation*. Tm9 and Tm5 may be colour-opponent cells that subtract the L3 luminance signal from the R7 or R8 chromatic signal.
+
+### [[Garner 2024]]
+
+Adult female D. melanogaster brain, FAFB electron-microscopy volume (FlyWire v783), both optic lobes (the left lamina is partly detached); calcium imaging of ER neurons in 7 to 9 day old females, blue 450 nm stimuli, 2-photon, head-fixed; no recording from a photoreceptor or an optic-lobe cell.
+
+- [[Garner 2024#^c10|c10]] *anatomy*. MeTu3b neurons receive direct inhibitory input from ultraviolet-sensitive R7 photoreceptors and indirect input from blue/green-sensitive R8 cells through Mi15.
 
 ### [[Gouwens 2009]]
 
@@ -283,6 +360,15 @@ Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, col
 - [[Groschner 2022#^c30|c30]] *interpretation*. Currents evoked in T4 by GABA showed inward rectification, which the authors suggest could be due to GABA-B receptors coupled to inwardly rectifying potassium channels.
 - [[Groschner 2022#^c31|c31]] *model*. In the compartmental model the somatic reversal potential departed from the dendritic one for acetylcholine currents but not for glutamate or GABA currents.
 
+### [[Gruntman 2018]]
+
+Female D. melanogaster, 1 to 2 days old, reared in constant light at 24 °C; in vivo whole-cell current-clamp recordings from T4 cell bodies (split-GAL4 SS02344 driving GFP), head-fixed, left side of the brain, green LED display; 17 cells. The model is a passive conductance-based T4 on an EM reconstruction (NEURON), fitted to the recordings.
+
+- [[Gruntman 2018#^c11|c11]] *observation*. Hyperpolarising inputs appear only on the trailing side of the receptive field, most clearly for the longer flashes.
+- [[Gruntman 2018#^c26|c26]] *model*. In the model the excitatory reversal potential is 0 mV, the inhibitory −70 mV and the resting potential −65 mV.
+- [[Gruntman 2018#^c36|c36]] *model*. With all inhibitory conductance changes set to zero, the model's directional selectivity index is abolished at all speeds.
+- [[Gruntman 2018#^c43|c43]] *interpretation*. The arrangement of cholinergic and GABAergic inputs on the T4 dendrite, as the authors read it from earlier anatomy, agrees with leading-side excitation and trailing-side inhibition measured here.
+
 ### [[Higuchi 2022]]
 
 A model, not an experiment. Female adult Drosophila whole brain, 18,728 neurons from FlyCircuit v1.2 (light-microscopy morphologies), multi-compartment Hodgkin-Huxley neurons, synapses placed by Peter's rule from distances, run on the supercomputer Fugaku with the NEURON K+ simulator; "Resting State" driven by Gaussian white noise current into one compartment per cell.
@@ -299,6 +385,15 @@ Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex viv
 - [[Ho 2022#^c11|c11]] *observation*. No R5 neuron carried a reporter for the vesicular glutamate transporter, and no vGluT signal was seen in the ellipsoid body ring.
 - [[Ho 2022#^c13|c13]] *observation*. Spikes in an R5 neuron evoke small depolarizations in a paired EPG neuron, and these were nearly abolished by the nicotinic acetylcholine receptor blocker mecamylamine (50 µM).
 - [[Ho 2022#^c14|c14]] *interpretation*. The authors conclude that cholinergic signalling from R5 neurons produces the excitatory response in EPG neurons.
+
+### [[Hoeller 2026]]
+
+Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right optic lobe, with the FlyWire female brain (v783b, left optic lobe) for one repeat. Eight visual-input cell types seeded a network model of information flow; its predictions were compared with published recordings (Table S2, not opened).
+
+- [[Hoeller 2026#^c18|c18]] *model*. Mi9 is among the cell types predicted to be inhibitory, and it is almost purely feedforward.
+- [[Hoeller 2026#^c25|c25]] *model*. Adding a negative sign for inhibitory neurons did not make the ON/OFF predictions more accurate than the unsigned ones.
+- [[Hoeller 2026#^c26|c26]] *model*. In the signed propagation L1 was given a positive sign although its predicted transmitter is glutamate, because L1 is treated as the ON input.
+- [[Hoeller 2026#^c27|c27]] *model*. The sign rule used in the signed version is GABA and glutamate minus one, acetylcholine plus one, any other or unknown transmitter plus one.
 
 ### [[Hurkey 2023]]
 
@@ -341,6 +436,12 @@ Adult Drosophila melanogaster, sex, age and temperature of the tests not stated 
 - [[Karuppudurai 2014#^c20|c20]] *interpretation*. Tm5c is said to receive inhibitory histamine input directly from R8, and both the direct R8 path and the indirect R7, Dm8, Tm5c path are said to give sign-inverting signals to Tm5c.
 - [[Karuppudurai 2014#^c21|c21]] *interpretation*. Dm8 receives inhibitory histamine input from about 16 R7 photoreceptors and gives excitatory glutamate input to one Tm5c neuron, or at most a few.
 
+### [[Kind 2021]]
+
+Adult female Drosophila melanogaster, right optic lobe, FAFB serial-section electron microscopy volume (Zheng et al. 2018), manual reconstruction of seven seed columns (four central, three dorsal rim); light microscopy of split-GAL4 and rhodopsin-reporter lines for confirmation. Wiring only: no physiology, no voltages, no time courses.
+
+- [[Kind 2021#^c40|c40]] *interpretation*. In central and dorsal rim columns the connection pattern between the inner photoreceptors of one ommatidium and with Dm9 is the same, which the authors read as lateral inhibition between the photoreceptors and gain modulation by Dm9 serving both colour and polarization.
+
 ### [[Lappalainen 2024]]
 
 A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic lobe motion pathways, 45,669 non-spiking threshold-linear neurons on a hexagonal lattice of 721 columns, built from FIB-25 and FIB-19 electron-microscopy reconstructions of the fly optic lobe (right eye), driven only through the photoreceptors; time constants, resting potentials and one scale factor per connection trained on optic flow from Sintel films; compared with 26 published studies of neural activity.
@@ -355,6 +456,7 @@ A model, not a measurement. 64 cell types (65 counting CT1 twice) of the optic l
 - [[Lappalainen 2024#^c32|c32]] *model*. The model gets the response of one cell type wrong: Tm4 is predicted to depolarize in the single-ommatidium flash test, which the authors call incorrect; the temporal response of every other tested cell type was correct.
 - [[Lappalainen 2024#^c33|c33]] *model*. Models with random cell and synapse parameters but the full connectome predict preferred contrast well and direction selectivity poorly.
 - [[Lappalainen 2024#^c34|c34]] *model*. Accurate preferred contrast needs the connection signs to be known; with the signs given it does not need the synapse counts or strengths to be known.
+- [[Lappalainen 2024#^c76|c76]] *model*. In the model's best cluster T4c receives central depolarizing input from Mi1 and Tm3 and dorsal hyperpolarizing input from Mi4 and CT1(M10) for ON motion.
 
 ### [[Li 2016]]
 
@@ -406,6 +508,29 @@ Adult Drosophila melanogaster, sex, age and temperature not stated here (recordi
 Behaviour of adult female Canton-S and DGRP flies, 2 to 5 days old, starved 4 to 6 h, 25 °C, walking alone in a flat arena 50 mm x 10 mm x 1.3 mm, tracked at 20 frames a second; no neurons were recorded. The model is a continuous-time recurrent network of 1 to 5 rate neurons with noise, fitted to the lengths of walking and stationary bouts.
 
 - [[Maesani 2015#^c17|c17]] *model*. The bias of each neuron was allowed to range from -10 to 10, and each connection weight from -20 to 20.
+
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c12|c12]] *interpretation*. L1 is placed in the ON channel although it is an OFF cell, because L1 is inhibitory (glutamatergic), so its effect on downstream cells is like that of an excitatory ON cell.
+- [[Matsliah 2024#^c18|c18]] *anatomy*. Connections are predicted to be excitatory or inhibitory from the neurotransmitter predicted for the sending cell; most Dm types are predicted glutamatergic or GABAergic, all 14 Pm types GABAergic, and the existing Tm types generally cholinergic except three glutamatergic Tm5 types.
+- [[Matsliah 2024#^c19|c19]] *anatomy*. Tm5c is glutamatergic and Tm5a and Tm5b cholinergic, by the molecular and morphological studies the authors correspond with.
+- [[Matsliah 2024#^c25|c25]] *anatomy*. Three Y types and all Tlp types are predicted glutamatergic and reciprocally connected with T4/T5 of particular preferred directions; the LPi family is proposed to mediate opponent interactions between cells activated by different directions of motion.
+
+### [[Matulis 2020]]
+
+Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+
+- [[Matulis 2020#^c30|c30]] *observation*. With L1 silenced by tetanus toxin, Mi1 responded to light decrement steps and not only increments; its responses to increments were delayed.
+    - supported by [[Matulis 2020#^c33]]
+- [[Matulis 2020#^c31|c31]] *observation*. With L1 silenced, the Mi1 filters were small, and almost half of the Mi1 cells responded more strongly to contrast decrements.
+- [[Matulis 2020#^c32|c32]] *observation*. Picrotoxin at 100 micromolar, which blocks GABA-A receptors and glutamate-gated chloride channels, greatly reduced the Mi1 filter amplitudes, and most cells became sensitive to contrast decrements.
+    - supported by [[Matulis 2020#^c33]]
+- [[Matulis 2020#^c33|c33]] *interpretation*. Mi1 becomes a weak OFF cell when its input from L1 is removed.
+    - supports [[Matulis 2020#^c30]]
+    - supports [[Matulis 2020#^c32]]
+- [[Matulis 2020#^c37|c37]] *interpretation*. Mi1 is thought to receive glutamate through a glutamate-gated chloride channel, which would invert the sign of the signal from L1 and make Mi1 ON.
 
 ### [[McCarthy 2011]]
 
@@ -482,6 +607,17 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
 - [[Molina-Obando 2019#^c42|c42]] *interpretation*. ON selectivity is a multisynaptic computation that is robust to perturbations at individual synapses.
 - [[Molina-Obando 2019#^c43|c43]] *interpretation*. Mi1 and Tm3 ON responses are lost whenever GluClα is disrupted in the whole visual system and kept when it is disrupted in one cell type.
 
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c41|c41]] *interpretation*. The sign of a connection depends mainly on the presynaptic transmitter and on the receptors of the postsynaptic cell.
+- [[Nern 2025#^c42|c42]] *interpretation*. About half of the cell types of the optic lobe are cholinergic, taken as probably excitatory, and half express GABA or glutamate, taken as probably inhibitory.
+- [[Nern 2025#^c43|c43]] *interpretation*. Glutamatergic Dm3 output is called probably inhibitory, and Tm1 input to Dm3 excitatory.
+- [[Nern 2025#^c45|c45]] *interpretation*. Most neurons signal with a single dominant transmitter and release the same at all terminals, but the prediction method cannot see peptide release or co-transmission.
+- [[Nern 2025#^c46|c46]] *observation*. Predictions of octopamine, dopamine or serotonin are less reliable, for these were scarce in the training data and far exceed the number of types expected to use them.
+- [[Nern 2025#^c47|c47]] *measurement*. Comparing the transmitter predicted for matched cell types in this volume and in FlyWire, 503 of 544 agreed (92.5 per cent), and 26 of the 33 mismatches not about histamine were glutamate here and GABA in FlyWire, with none the other way.
+
 ### [[Oh 2013]]
 
 Adult D. melanogaster, mostly 4 to 6 day old females (males in a supplementary figure), 25 °C, 12 h light and 12 h dark or constant darkness; one fly to a glass tube with 4% sucrose and 2% agar; sleep from beam crossings in Drosophila Activity Monitors, with sleep defined as over 5 min of inactivity. Mutants, RNAi, Gal4 drivers and fed histamine. No electrophysiology.
@@ -499,6 +635,13 @@ Behaviour in tethered adult female Drosophila on an air-supported ball at 25 °C
 - [[Ozdil 2026#^c19|c19]] *anatomy*. By the predicted transmitter, about 77% of the neurons of the network are excitatory but they give about 55% of its synapses, so inhibitory neurons give more synapses each.
 - [[Ozdil 2026#^c29|c29]] *measurement*. Activating the c23 neurons (inhibitory in the model) with light for 3 s in flies already grooming made the antenna-foreleg distance rise and held it so, which means that grooming was suppressed, in some cases with a change to other behaviours such as foreleg rubbing.
 - [[Ozdil 2026#^c30|c30]] *interpretation*. The authors take c23 ('asteroid') neurons to inhibit one another reciprocally, and to inhibit their ipsilateral excitatory circuit and the targeted antenna's aMN4.
+
+### [[Pang 2024]]
+
+Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
+
+- [[Pang 2024#^c01|c01]] *measurement*. In the living fly, L1 and L2 both first hyperpolarize to a 20 ms light flash from gray, and reach their peak at the same time.
+- [[Pang 2024#^c23|c23]] *anatomy*. L1 and L2 are described as non-spiking neurons that receive inhibitory input from the R1 to R6 photoreceptors.
 
 ### [[Pool 2014]]
 
@@ -625,6 +768,14 @@ Adult female Drosophila, 5 days old, pan-neuronal GCaMP6s, head-fixed, two-photo
 
 - [[Turner 2021#^c01|c01]] *observation*. The hemibrain connectome holds no information on neuromodulators, the sign of each synapse or electrical synapses.
 
+### [[Vieira 2026]]
+
+Ion channels tagged in vivo in adult Drosophila optic lobes (confocal); channel gating measured in Drosophila S2R+ cells at 22 to 23 °C (whole-cell voltage clamp); T5 and T4 neurons then modelled as multicompartment Hodgkin-Huxley-type cells on electron-microscopy skeletons (Jaxley), with a three-input motion-detector circuit. No recording from a photoreceptor or lamina cell.
+
+- [[Vieira 2026#^c16|c16]] *interpretation*. Preferred-direction enhancement in OFF-selective T5 neurons is stated to be of elusive mechanism, and unlikely to involve disinhibition because T5 neurons lack the appropriate presynaptic partners.
+- [[Vieira 2026#^c18|c18]] *interpretation*. During motion in the antipreferred direction, shunting inhibition is stated to cancel coincident inputs to T4 and T5 neurons.
+- [[Vieira 2026#^c24|c24]] *model*. In the circuit model the reversal potential is 0 mV at the excitatory synapses and -60 mV at the inhibitory synapse.
+
 ### [[Yaksi 2010]]
 
 Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C; in vivo whole-cell patch-clamp at the soma of local neurons and projection neurons of the antennal lobe (recording temperature not stated); wild type and the gap-junction mutant shakB2; odours for 500 ms; optogenetics (ChR2) and paired recordings.
@@ -652,3 +803,22 @@ Adult female Drosophila melanogaster, 1-3 days after eclosion, raised at 25 °C;
 - [[Yaksi 2010#^c67|c67]] *interpretation*. eLNs are involved in recruiting GABAergic inhibition, presumably through their excitatory synapses onto iLNs.
     - supported by [[Yaksi 2010#^c65]]
 - [[Yaksi 2010#^c75|c75]] *observation*. eLN synapses onto iLNs are stronger than their synapses onto PNs.
+
+### [[Yang 2016]]
+
+Adult female Drosophila, age and temperature not stated. Awake, head fixed, window cut in the cuticle at the back of the head, two-photon imaging (920 nm) of genetically encoded voltage (ASAP2f) and calcium (GCaMP6f) indicators in single cell types, at 38.9 Hz resampled to 120 Hz. Blue (447/60 nm) full-screen flashes on a screen of about 80° by 50°.
+
+- [[Yang 2016#^c15|c15]] *measurement*. The dendrites of Tm1 and Tm2 hyperpolarize to light flashes and depolarize to dark flashes, as the axon terminals of L2 do.
+- [[Yang 2016#^c21|c21]] *measurement*. Between L1 and its postsynaptic cells Mi1 and Tm3 the sign of the voltage response is inverted, so that Mi1 and Tm3 depolarize to light; between L2 and Tm1 and Tm2 it is not.
+- [[Yang 2016#^c23|c23]] *observation*. In medulla layer M5, L1 to Mi1 and Tm3 shows the same changes of sign, amplitude and kinetics as in layer M1.
+- [[Yang 2016#^c24|c24]] *interpretation*. The synapse from L2 to Tm1 and Tm2 preserves the sign of the voltage response; the one from L1 to Mi1 and Tm3 inverts it. Both, in the authors' view, pass the signal on with larger amplitude and slower kinetics, as parallel ON and OFF channels.
+- [[Yang 2016#^c47|c47]] *interpretation*. To make both ON and OFF cells depolarize, one pathway needs a sign inversion after the rectifying voltage to calcium step; here it is between L1 and its targets, and the L1 pathway becomes ON selective, the L2 pathway OFF selective.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c05|c05]] *observation*. LMCs of wild-type flies respond to photoreceptor depolarisation with a graded and phasic (transient) hyperpolarisation.
+- [[Zheng 2006#^c23|c23]] *model*. The model assumes that the feedback uses a transmitter that opens depolarising conductances on the photoreceptor terminals, possibly glutamate and/or acetylcholine.
+- [[Zheng 2006#^c24|c24]] *model*. The model's sign rule: light depolarises the photoreceptor, the LMCs hyperpolarise because the first (histaminergic) synapses invert the sign, their release falls, and so the excitatory feedback to the photoreceptor terminal falls.
+- [[Zheng 2006#^c26|c26]] *interpretation*. The assumption that amacrine cells hyperpolarise to light increments (sign-inverting) is held likely to be correct, but it was not measured.

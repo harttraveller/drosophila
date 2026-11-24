@@ -1,4 +1,329 @@
-## Sources
+---
+kind: source
+key: borst-2025
+title: "Differential temporal filtering in the fly optic lobe"
+authors: Borst A
+year: 2025
+journal: Journal of Computational Neuroscience
+doi: 10.1007/s10827-025-00914-5
+stage: partial
+text: paper/PMC12672718.md
+conditions: A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text (abstract, introduction, methods, results, discussion) and the captions of Figures 1 to 7, from the publisher's XML. The formulas are missing from the transcription (see Conditions), and no figure was looked at.
+---
+A network model of the optic lobe in which every neuron is a graded, non-spiking element with the same leak and capacitance. The input and output gain of each cell type are fitted by gradient descent so that the receptive fields and step responses of 13 cell types match calcium-imaging data. The fit is made with and without an H-current in the lamina cells, to ask where the transient and sustained responses come from.
+
+## Conditions
+
+- What was modelled: a linear array of five columns, each of 65 cell types (325 neurons). Each neuron is an electrically compact single compartment with a capacitive current, an excitatory and an inhibitory synaptic current, a leak current and, in some runs, an H-current. The model is a simulation of the fly's optic lobe, not a measurement.
+- Wiring: the connectivity matrix of Shinomiya 2019 (intra- and inter-columnar parts supplied by J. Lappalainen), strength by synapse number, sign by transmitter and receptor.
+- Input: a depolarizing current step into R1 to R8 of the central column; responses read in the central column only.
+- Data it was fitted to: impulse responses of 13 cell types (L1 to L5, Mi1, Tm3, Mi4, Mi9, Tm1, Tm2, Tm4, Tm9, from the captions of Figure 1 and Figure 4) obtained by calcium imaging with white-noise stimuli and reverse correlation, in Arenz 2017 and Drews 2020. They carry no information about membrane voltage; animals, age, sex and temperature are not stated here.
+- Fit: cost as a fraction of the data power; 20 optimisations from random starts, with and without the H-current.
+- Not in the transcription: all equations were lost in the conversion, so the values of the membrane capacitance, the leak conductance, the two reversal potentials, the H-current's parameters and the cost function's form are not in the file; the time constant of 40 ms and the other numbers in the running text are. The code and data are said to be on GitHub (axelborst/temporal_filtering).
+- A limit the article states: only 13 of the 65 cell types have data, so the model is "highly under-constrained"; synaptic depression and receptor desensitisation were not modelled.
+
+## Claims
+
+- Each model neuron is an electrically compact, single-compartment, conductance-based graded element, with no spikes. ^c01
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "Each neuron *i* was modeled as an electrically compact single-compartment, conductance-based graded element"
+    - about:: [[visual system model]], [[graded transmission]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- The network is five adjacent columns in a line, each with 65 cell types, 325 neurons in all; every column has the same properties. ^c02
+    - kind:: model
+    - where:: Results, first paragraph
+    - quote:: "This resulted in a network of 325 neurons with an overall connectivity combining the intra- and inter-columnar connections"
+    - quote:: "Each column contained 65 cell types, each with identical properties across all columns."
+    - about:: [[visual system model]], [[retinotopic map]]
+- The fly has about 800 optical columns in a two-dimensional hexagonal arrangement. ^c03
+    - kind:: anatomy
+    - where:: Results, first paragraph
+    - quote:: "the 2-dimensional, hexagonal arrangement of about 800 optical columns in the fly"
+    - about:: [[retinotopic map]], [[ommatidial optics]]
+    - note:: Stated in passing, with no reference at the place.
+- Five columns were enough because no columnar neuron's receptive field is taken to exceed 30 degrees, which is five times the receptive field of the photoreceptors feeding one column. ^c04
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "the receptive fields of none of the columnar neurons considered exceeds 30 degrees, i.e. 5 times the receptive field of the photoreceptors providing input to a single column"
+    - about:: [[ommatidial optics]], [[visual interneuron responses]], [[visual system model]]
+    - note:: Our arithmetic: 30 degrees over 5 is 6 degrees for a photoreceptor's receptive field. Not otherwise given in the text, and no reference at the place.
+- Connection strength is the number of synapses and its sign is that of the presynaptic cell's transmitter and the postsynaptic receptor; the same rule gives the connections between neighbouring columns. ^c05
+    - kind:: model
+    - where:: Results, first paragraph; Abstract
+    - quote:: "with the strength of each connection corresponding to the number of synapses and the sign based on the known transmitter phenotype of each cell and its postsynaptic receptor"
+    - quote:: "The sign of the input is determined according to the known transmitter type of the presynaptic neuron and the receptor on the postsynaptic side."
+    - about:: [[sign of transmission]], [[synapse count]], [[visual system model]]
+    - note:: The text does not say which transmitter-receptor pairs were counted as excitatory and which as inhibitory.
+- The connectivity matrix was split into an excitatory and an inhibitory matrix with non-negative entries, and a neuron's total excitatory and inhibitory conductance is the sum over its inputs weighted by synaptic strength. ^c06
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "was split into an excitatory and an inhibitory matrix"
+    - quote:: "containing non-negative entries only"
+    - about:: [[sign of transmission]], [[synaptic strength per contact]], [[visual system model]]
+    - note:: The reversal potentials and the conductance equation were lost from the transcription.
+- The branches of L4 cells in neighbouring columns were assumed to be electrically isolated from one another. ^c07
+    - kind:: model
+    - where:: Results, first paragraph
+    - quote:: "except for L4 cells, whose branches in neighboring columns were assumed to be electrically isolated"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+- Each cell type has an input gain, applied to all its input synapses, and an output gain, applied to all its output synapses, so the relative strengths set by synapse counts are kept. ^c08
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "By applying the output gain of a neuron uniformly to all its postsynaptic downstream neurons, and the input gain to all its presynaptic input neurons, the relative strength of connectivity as set by the number of synapses determined in the EM was preserved."
+    - about:: [[synaptic strength per contact]], [[synapse count]], [[visual system model]]
+- A neuron's output is rectified with respect to a constant threshold of -50 mV: the voltage above it, and nothing below it, drives its synapses. ^c09
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "The output of each neuron *j* was rectified with respect to a constant threshold ('*trld*') set to -50 mV."
+    - about:: [[graded transmission]], [[visual system model]]
+    - note:: The statement is the text's; that nothing is released below the threshold follows from "rectified". The threshold equals the leak reversal of most cells, so a cell at rest releases nothing; for L1 to L3 (leak reversal -20 mV) it does not (our arithmetic).
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- The leak reversal potential is -50 mV for every neuron, except L1 to L3, where it is -20 mV. ^c10
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "*E*<sub>*leak*</sub> was set to -50 mV for all neurons in the circuit, except for lamina cells L1-L3 where *E*<sub>*leak*</sub> was set to -20 mV."
+    - about:: [[resting membrane potential]], [[visual system model]]
+    - note:: Without synaptic input a cell would sit at its leak reversal (our arithmetic from the model's form); the text gives no resting levels of the model cells with input.
+- All neurons have the same membrane capacitance and leak conductance, giving a membrane time constant of 40 ms for a cell cut off from all synaptic input. ^c11
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "Importantly, all neurons were given the same capacitance and leak conductance, and, thus had uniform intrinsic passive membrane properties."
+    - quote:: "resulting in a membrane time-constant of 40 ms for an electrically passive neuron isolated from all synaptic input"
+    - about:: [[membrane time constant]], [[membrane capacitance]], [[visual system model]]
+    - note:: The values of the capacitance and the conductance were lost from the transcription.
+- In some runs an H-current was put into all five lamina cells, in others not. It is described by a logistic steady-state activation and a voltage-dependent time constant, and integrated at 10 ms steps. ^c12
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "In part of the model simulations, this current was inserted into the five lamina cells, in other simulations it was not."
+    - quote:: "I modeled the H-current by two functions, its steady-state activation characteristic , and its voltage-dependent time-constant"
+    - quote:: "numerical integration of the following 1 st -oder differential equation at a temporal resolution of 10 ms"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: The values of the half-activation voltage, the slope and the time-constant parameter were lost from the transcription.
+- There are 130 free parameters (an input and an output gain for each of 65 cell types); the H-current adds 8 (5 maximum conductances and 3 shape parameters shared by the lamina cells), making 138. ^c13
+    - kind:: model
+    - where:: Methods, Model; Results
+    - quote:: "the total number of free parameters, thus, amounted to 130"
+    - quote:: "so total number of free parameters increased to 138"
+    - about:: [[visual system model]]
+- The stimulus is a depolarizing current step injected into photoreceptors R1 to R8 of the central column, taken as a local light pulse. ^c14
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "a depolarizing current step was injected into photoreceptors R1 to R8 within the central column, equivalent to a light pulse delivered locally"
+    - about:: [[photoreceptor response]], [[visual system model]]
+    - note:: The photoreceptor is one of the same graded elements, not given a light response of its own: no gain, saturation, adaptation or histamine release is modelled in the text.
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- The spatial receptive field of each cell is read from how a step in one column spreads into the neighbouring columns, at five positions. ^c15
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "its spread into the other neighboring columns was used to determine the spatial receptive field of each neuron type within the central column at 5 different locations"
+    - about:: [[visual interneuron responses]], [[retinotopic map]], [[visual system model]]
+- Each response is followed for 2 s at 10 ms steps (200 steps), measured against the membrane potential at stimulus onset at 0.5 s. ^c16
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "described its temporal dynamics over 2 s at a temporal resolution of 10 ms, i.e., in T = 200 time steps"
+    - quote:: "Model responses were evaluated with respect to the membrane potential at stimulus onset, which was at t = 0.5 s."
+    - about:: [[visual system model]]
+- Because the data are calcium signals, model voltages were passed through a first-order low-pass filter with a 50 ms time constant before comparison. ^c17
+    - kind:: model
+    - where:: Methods, Model
+    - quote:: "the voltage responses of the model neurons were finally fed through a 1 st -order low-pass filter with 50 ms time-constant"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+    - note:: What is compared is the filtered voltage, so differences faster than about 50 ms were not tested.
+- The data are normalized impulse responses from calcium imaging, integrated to step responses; they hold no information about membrane voltage, and their maximum was set to 20 mV arbitrarily. ^c18
+    - kind:: model
+    - where:: Methods, Data
+    - quote:: "These data represented normalized impulse responses which were integrated over time to result in step responses and contained no information about membrane voltage."
+    - quote:: "I arbitrarily set the maximum of all data to 20 mV response magnitude."
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: So the fit fixes the shape of each response in time and space, not its size in mV.
+- A constant level of 40% of the peak was added to the step responses of L1 and L2, so that they have a sustained part as electrophysiological recordings show. ^c19
+    - kind:: model
+    - where:: Methods, Data
+    - quote:: "a DC level of 40% of the peak value was added to their step responses"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: The text cites Laughlin 1987 (blowfly) for the response character; the 40% is the author's choice.
+- The cost is the deviation of the model from the data as a fraction of the data power, over 13 cell types, 5 positions and 200 time points. ^c20
+    - kind:: definition
+    - where:: Methods, Cost function
+    - quote:: "The cost function expresses the deviation of the model from the data responses as a fraction of the data power"
+    - about:: [[visual system model]]
+    - note:: The formula was lost from the transcription.
+- The parameters were fitted by the Adam optimiser in three rounds of 10,000 steps with learning rate 0.1, 0.01 and 0.001, from a random start, 20 times with and 20 times without an H-current. ^c21
+    - kind:: model
+    - where:: Methods, Parameter optimization
+    - quote:: "Starting from a random parameter set, the optimizer was applied in three consecutive rounds with 10,000 steps each, decreasing the learning rate from 0.1 to 0.01 to 0.001."
+    - quote:: "resulting in 20 different models with an H-current, and 20 models without an H-current"
+    - about:: [[visual system model]]
+- With the same leak and capacitance in every cell and no H-current, the model matched the data with a final cost of about 7%. ^c22
+    - kind:: model
+    - where:: Results; Figure 4
+    - quote:: "leading to a final cost of about 7% (Fig. 4)"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+- Without an H-current the model reproduced the transient responses of L1, L2, L4, Mi1, Tm3, Tm1, Tm2 and Tm4 and the sustained responses of L3, Mi4, Mi9 and Tm9. ^c23
+    - kind:: model
+    - where:: Results; Figure 4
+    - quote:: "the transient responses of lamina neurons L1, L2 and L4, as well as of medullar neurons Mi1, Tm3, Tm1, Tm2 and Tm4 were replicated by the model, together with the sustained responses of L3, Mi4, Mi9 and Tm9"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: Only the connectivity and the gains make the differences, since every cell had the same passive membrane.
+- The strong antagonistic surround of L3 and Mi4 was reproduced by the model with no H-current, which shows that connections between columns can account for these receptive fields. ^c24
+    - kind:: interpretation
+    - where:: Results; Figure 4
+    - quote:: "the pronounced antagonistic surround of lamina neuron L3 and medulla neuron Mi4 was well captured by the model, indicating that inter-columnar connectivities can account for their spatial receptive field profiles"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- Without an H-current, L5 responded in a sustained way in the model although the real cell is transient. ^c25
+    - kind:: model
+    - where:: Results; Figure 4
+    - quote:: "However, unlike its biological counterpart, lamina neuron L5 responded in a sustained way."
+    - about:: [[visual interneuron responses]], [[visual system model]]
+- Without an H-current, the response amplitudes of L5 and Tm4 fell short of the measured ones. ^c26
+    - kind:: model
+    - where:: Results; Figure 4
+    - quote:: "its response amplitude, as well as the one of medulla neuron Tm4, fell short of the respective measured amplitudes"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+- Without an H-current, many model responses rang, which the author takes to be instability in feedback loops. ^c27
+    - kind:: model
+    - where:: Results; Figure 4
+    - quote:: "many responses showed ringing, indicating some sort of instability within feed-back loops"
+    - about:: [[network stability]], [[visual system model]]
+    - note:: A result about the model's feedback among graded cells; relevant to any attempt to give the eye graded cells.
+- With an H-current in the lamina cells the final cost fell to about 3%, and the fits were in most cases almost indistinguishable from the data. ^c28
+    - kind:: model
+    - where:: Results; Figure 5
+    - quote:: "with a final cost of only 3% (Fig. 5)"
+    - quote:: "The resulting receptive field properties of the 13 selected neuron types were in most cases almost indistinguishable from the experimental data"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+- With the H-current, Tm3 and Tm4 were the only cells whose model response was clearly smaller than the real one. ^c29
+    - kind:: model
+    - where:: Results; Figure 5
+    - quote:: "The only significant deviation was seen in medulla neurons Tm3 and Tm4 where the model responses had a smaller amplitude than the real neurons."
+    - about:: [[visual interneuron responses]], [[visual system model]]
+- With the H-current, ringing was almost absent and the division into transient and sustained cells was as clear as in the data. ^c30
+    - kind:: model
+    - where:: Results; Figure 5
+    - quote:: "Furthermore, ringing was almost completely absent in the responses."
+    - quote:: "Most importantly, the distinction between transient and sustained cells in the model was as clear as in the data."
+    - about:: [[network stability]], [[visual interneuron responses]], [[visual system model]]
+- With the H-current in the lamina cells, the spatial receptive fields of L3 and Mi4 had antagonistic surrounds and that of Tm3 extended over several columns, as in the data. ^c31
+    - kind:: model
+    - where:: Results; Figure 5
+    - quote:: "As in the data, the spatial profiles of the receptive fields of lamina cell L3 and medulla neuron Mi4 had antagonistic surrounds, and that of medulla cell Tm3 was extending over several columns."
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- Switching the H-current off after fitting with it raised the cost to more than 100%, and every model neuron then responded in a sustained way. ^c32
+    - kind:: model
+    - where:: Results; Figure 6
+    - quote:: "This procedure led to a dramatic break-down of the match between model and data, quantified by a cost of more than 100% (Fig. 6)."
+    - quote:: "Importantly, all model neurons now responded in a sustained way, i.e., have lost their transient nature."
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: The gains were not refitted after switching it off.
+- Across 20 runs, the 10 best models without an H-current had costs of 7% to about 11%, and the 10 best with it all below 4%, a cost reduction of about 50%. ^c33
+    - kind:: model
+    - where:: Results; Figure 7A, B
+    - quote:: "Without an H-current, final model costs ranged from 7% to about 11% (Fig. 7A), while costs of the 10 best models with an H-current all were found below 4% (Fig. 7B)."
+    - quote:: "This means that introduction of an H-current led to a cost reduction of about 50%."
+    - about:: [[visual system model]]
+- Parameters of different runs were highly correlated within each condition, but differed between models with and without an H-current: input and output gains were in general smaller without it. ^c34
+    - kind:: model
+    - where:: Results; Figure 7C to F
+    - quote:: "In each model category, parameters were highly correlated (Fig. 7C, D) indicating that different optimization runs converged on a similar parameter set each time."
+    - quote:: "with input and output gains being in general smaller for models without an H-current compared to models with an H-current"
+    - about:: [[visual system model]], [[synaptic strength per contact]]
+- When every lamina cell was given an H-current, fitting consistently gave a large maximum conductance in L1 and L2, a small one in L4 and L5 and zero in L3. ^c35
+    - kind:: model
+    - where:: Results; Discussion
+    - quote:: "optimization consistently converged on models where only lamina cells L1 and L2 had a large maximum H-current conductance, a small one in lamina cells L4 and L5, and zero in lamina cell L3"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+    - note:: The text says this agrees approximately with transcriptome data of Davis 2020 (a lead below). L5, a transient cell in the data, gets only a small conductance.
+- The optimal H-current parameters agree qualitatively with those of H-currents in thalamic neurons of vertebrates. ^c36
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "The optimal parameters found in the simulations above agree qualitatively with the ones determined for H-currents of thalamic neurons in vertebrates"
+    - about:: [[visual interneuron responses]]
+- None of the HCN channel isoforms has been characterised electrophysiologically, so the H-current's properties in the fly are open to adjustment in the model. ^c37
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "none of the HCN-isoforms has so far been characterized in electrophysiological experiments, leaving their specific properties in the dark and open to parameter adjustment"
+    - about:: [[visual interneuron responses]], [[visual system model]]
+- A response with a transient hyperpolarization, a sag and a rebound can arise in two ways: from the difference of two low-pass filters with different time constants, or from intrinsic active membrane properties such as a hyperpolarization-activated current or the deactivation of a K-current. ^c38
+    - kind:: interpretation
+    - where:: Results; Figure 3
+    - quote:: "Such a response can be caused by two different mechanisms: (1) Low-pass filtering the light response with two different time-constants and taking the difference between the two outputs (Fig. 3A, B) or by (2) intrinsic, active membrane properties of the lamina cells (Fig. 3C-F)."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- A non-inactivating K-channel could produce the sag only if the cell's resting potential were rather hyperpolarized, whereas inactivating A-type K-channels could affect only the rebound. ^c39
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "such inactivating K-channels can only affect the rebound depolarization seen in L1 and L2, but not the sag in their hyperpolarizing response to light"
+    - quote:: "For the latter, a non-inactivating K-channel would be required with the resting membrane potential of the neuron rather hyperpolarized (Fig. 3E, F)."
+    - about:: [[visual interneuron responses]], [[resting membrane potential]]
+    - note:: The text goes on to say that L1 and L2 rest at about -38 mV, from Zettler 1987 and Rusanen 2016 (a lead below); that is the argument for the H-current over a K-current.
+- If photoreceptors release a rather constant amount of transmitter during light, the transient hyperpolarization of L1 and L2 could arise from inactivation of the histamine receptor or from a later depolarizing current, from other neurons or from an intrinsic current such as the H-current. ^c40
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "Assuming a rather constant transmitter release from photoreceptors during light stimulation, the transient nature of the hyperpolarization in the postsynaptic lamina cells could come about by an inactivation of the histamine receptor or by a subsequent depolarizing current."
+    - about:: [[histamine]], [[photoreceptor response]], [[visual interneuron responses]]
+    - note:: An assumption about the photoreceptor's release, not a measurement.
+- Short-term depression of release and desensitisation of the receptor could each give L1 and L2 a sag but not a rebound; neither was modelled. ^c41
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "Such synaptic mechanisms were not considered in this simulation study."
+    - quote:: "In case of lamina cells L1 and L2, both short-term depression and receptor desensitization could cause a sag in the hyperpolarizing response, but would not lead to a rebound depolarization."
+    - about:: [[short-term plasticity]], [[sensory adaptation]], [[visual interneuron responses]]
+- High-pass filtering within the lamina seems to be the most critical for the dynamics of the medulla and lobula neurons after it. ^c42
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "high-pass filtering occurring within the lamina seems to be most critical for the dynamic properties of downstream neurons in the medulla and lobula"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- Differences in the intrinsic membrane properties of L1 to L3 are most critical for the dynamics of all later medulla neurons; the H-current in L1 and L2 but not L3 decides whether the medulla neurons feeding T4 (ON) and T5 (OFF) are transient or sustained. ^c43
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "the H-current expressed in lamina cells L1 and L2 but not in L3 determines the transient vs. sustained nature of medulla neurons providing input to motion-sensitive neurons T4 in the ON- and T5 in the OFF-pathway"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The transient behaviour of most second-order interneurons is not made by feedback loops but inherited from the first-order interneurons. ^c44
+    - kind:: interpretation
+    - where:: Introduction
+    - quote:: "I conclude that transient behavior of most second-order interneurons is not created by feed-back loops but rather inherited from first-order interneurons."
+    - about:: [[visual interneuron responses]]
+    - note:: Rests on a model fitted to 13 of 65 cell types, with the gains of the later cells free.
+- With identical membrane time constants in all neurons, the sustained and transient response dynamics can in principle be reproduced, all differences being due to connectivity; yet the fit never reaches the quality of a model with an H-current in the lamina cells, which the author takes to point to a principal limit of such a model. ^c45
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "it is possible to replicate the response dynamics of sustained and transient lamina and medulla neurons by using identical membrane time-constants in all model neurons (Fig. 4)"
+    - quote:: "the model with homogeneous passive, membrane parameters never reaches the quality of fit that is obtained by a model with H-currents in lamina neurons"
+    - about:: [[membrane time constant]], [[visual system model]]
+- Data exist for only 13 of the 65 simulated cell types, and the vast majority have unknown response properties, so the model is highly under-constrained. ^c46
+    - kind:: interpretation
+    - where:: Discussion
+    - quote:: "the vast majority of neurons has unknown response properties making the model presented above highly under-constrained"
+    - about:: [[visual system model]]
+- On average the 13 fitted cell types receive 67% of their synaptic input from cells within the group, photoreceptors included, and 33% from other optic-lobe neurons. ^c47
+    - kind:: anatomy
+    - where:: Discussion
+    - quote:: "On average, the 13 cell types receive 67% of their synaptic input from cells within this group, including photoreceptors, and 33% from other neurons in the optic lobe."
+    - about:: [[synapse count]], [[visual system model]]
+    - note:: From the connectome matrix used; the text gives no reference or method for the figure.
+- The model predicts that knocking down the HCN channel by RNAi should alter the response dynamics of columnar medulla neurons and strongly impair direction selectivity in T4 and T5. ^c48
+    - kind:: interpretation
+    - where:: Discussion; Abstract
+    - quote:: "this study further predicts that knocking down the transcript of the gene encoding for the HCN-channel by RNAi should not only alter response dynamics of columnar medulla neurons, but also strongly impair direction-selectivity in T4 and T5 cells"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: A prediction, not tested in the text.
+
+## Leads
+
+- Step responses and receptive fields of L1 to L5, Mi1, Tm3, Mi4, Mi9, Tm1, Tm2, Tm4 and Tm9 by calcium imaging and reverse correlation: Arenz A, Drews MS, Richter FG, Ammer G, Borst A (2017) The temporal tuning of the Drosophila motion detectors is determined by the dynamics of their input elements. Current Biology 27:929-944; Drews MS et al. (2020) Dynamic signal compression for robust motion vision in flies. Current Biology 30:209-221.
+- L1 and L2 hyperpolarise to a light pulse with a sag and a rebound after it, in the blowfly: Zettler F, Straka H (1987) Synaptic chloride channels generating hyperpolarizing on-responses in monopolar neurons of the blowfly visual system. J Exp Biol 131:435-438; Laughlin SB, Howard J, Blakeslee B (1987) Synaptic limitations to contrast coding in the retina of the blowfly Calliphora. Proc R Soc Lond B 231:437-467.
+- Histamine from photoreceptors opens a chloride conductance in the lamina cell: Hardie RC (1989) A histamine-activated chloride channel involved in neurotransmission at a photoreceptor synapse. Nature 339:704-706.
+- L1 and L2 rest at about -38 mV: Zettler and Straka 1987 and Rusanen J, Weckstroem M (2016) Frequency-selective transmission of graded signals in large monopolar neurons of the blowfly Calliphora vicina compound eye. J Neurophysiol 115:2052-2064.
+- Strong electrical coupling between L1 and L2: Joesch M, Schnell B, Raghu S, Reiff DF, Borst A (2010) ON and OFF pathways in Drosophila motion vision. Nature 468:300-304.
+- HCN expression (11 isoforms, one high in L1 and L5, intermediate in L2 and L4, zero in L3) and the A-type K-channels Shaker and Shal in L2 and L3: Davis FP et al. (2020) A genetic, genomic, and computational resource for exploring neural circuit function. eLife e50901; Guer B, Sporar K, Lopez-Behling A, Silies M (2020) Distinct expression of potassium channels regulates visual response properties of lamina neurons in Drosophila melanogaster. J Comp Physiol A 206:273-287.
+- The wiring used: Shinomiya K et al. (2019) Comparisons between the ON- and OFF-edge motion pathways in the Drosophila brain. eLife 8:e40025; the whole-brain connectome: Dorkenwald S et al. (2024) Nature 634:124-138.
+- Delayed and undelayed signals from neighbouring locations are combined in motion detection, which needs input neurons of different dynamics: Borst A, Haag J, Mauss AS (2020) How fly neurons compute the direction of visual motion. J Comp Physiol A 206:109-124; Borst A, Groschner LN (2023) How flies see motion. Annu Rev Neurosci 46:17-37; Kim JS et al. (2014) Nature 509:331-336.
+- A network model of the optic lobe trained on optic flow, with a free time constant for each cell and 734 free parameters: Lappalainen et al. (2024) Connectome-constrained networks predict neural activity across the fly visual system. Nature 634:1132-1140.
+- Other ON and OFF and transient or sustained results: Strother JA, Nern A, Reiser MB (2014) Curr Biol 24:976-983; Behnia R et al. (2014) Nature 512:427-430; Kohn JR et al. (2021) Curr Biol 31:5249-5260; Borst A, Drews M, Meier M (2020) Curr Opin Physiol 16:1-10.
+- The article's code and data are on GitHub (axelborst/temporal_filtering); the 14 images in data/supplementary/ were not looked at (the transcription has the figure captions only).
+
+## Unattended fetch
 
 Fetched: 2026-11-17, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

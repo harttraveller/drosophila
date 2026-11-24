@@ -113,6 +113,13 @@ A theory and simulation study of firing-rate recurrent networks (a "teacher" and
 - [[Beiran 2025#^c18|c18]] *model*. A small L2 penalty on the loss was added when training the larval students, to reduce instabilities in the solutions.
 - [[Beiran 2025#^c19|c19]] *model*. Students for the central complex, with the right weights but gains and biases that did not come from the teacher, did not behave as ring attractors: the connectivity alone does not give a stable attractor.
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c27|c27]] *model*. Without an H-current, many model responses rang, which the author takes to be instability in feedback loops.
+- [[Borst 2025#^c30|c30]] *model*. With the H-current, ringing was almost absent and the division into transient and sustained cells was as clear as in the data.
+
 ### [[Braun 2024]]
 
 Adult female D. melanogaster, 2 to 9 days (imaging) or 4 to 8 days (behaviour) after eclosion, raised at 25 °C; two-photon calcium imaging (GCaMP6s, about 16 frames a second) of descending-neuron axons in the neck connective, flies tethered over a treadmill, with optogenetic activation of named neurons; connectome analysis of the FlyWire female brain (FAFB) snapshot 630. Room temperature during imaging is not stated.
@@ -128,6 +135,12 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c18|c18]] *interpretation*. The authors read the correlation between the innervation of a glomerulus by local neurons and its receptor neuron drive as consistent with the density of inhibitory innervation being adapted to the average afferent input to each glomerulus, if the odours are representative of natural ones.
     - supports [[Chou 2010#^c17]]
 - [[Chou 2010#^c33|c33]] *interpretation*. The authors read the high spontaneous firing of pan-glomerular local neurons as a sign that they broadcast tonic inhibition across the lobe, and the inhibition of these cells by odours, because they are mainly GABAergic, as a disinhibition of the whole lobe in an odour.
+
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c25|c25]] *model*. In the biological connectome, activity spreads from the eye to the rest of the brain gradually over the propagation steps, though a large share of neurons (about 80%) is reached in very few steps.
 
 ### [[FPGAFly 2026]]
 

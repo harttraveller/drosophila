@@ -118,6 +118,14 @@ Adult Drosophila melanogaster, mostly 0 to 14 day old females for the anatomy (r
 - [[Chou 2010#^c05|c05]] *anatomy*. Some local neurons are dopaminergic and a large number, mostly ventral, are glutamatergic, by staining for tyrosine hydroxylase and for the vesicular glutamate transporter.
 - [[Chou 2010#^c07|c07]] *observation*. No overlap with vGLUT staining was seen for Lines 3, 4 and 6, and some Line1 neurons in the ventral cluster are vGLUT-positive but are not local neurons; no serotonin-positive local neurons were found. All three are "data not shown".
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c45|c45]] *observation*. Table 1 gives the sign of the response to ON and OFF stimuli, time course and transmitter of L1 to L5: L1 to L4 hyperpolarise to ON and depolarise to OFF, L5 the reverse; transmitters are glutamate for L1 and acetylcholine for L2 to L5.
+- [[Currier 2023#^c71|c71]] *observation*. Table 2 lists, for the ON-pathway medulla cells, the temporal class, selectivity, transmitter and where the output lands on T4: Mi1 ACh, centre; Mi4 GABA, trailing edge; Mi9 glutamate, leading edge; Tm3 ACh, centre; CT1 (medulla) GABA, trailing edge.
+- [[Currier 2023#^c73|c73]] *observation*. Table 2 lists Dm8 (slow, monophasic, UV-green colour opponent, glutamate, output to Tm5c) and Dm9 (slow, biphasic, UV plus green colour selective, glutamate, output to R7/R8).
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -150,6 +158,8 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 - [[Davis 2020#^c36|c36]] *interpretation*. Dm9 is predicted to lack GluClα, so that glutamatergic input to Dm9 from Dm8 may be excitatory; Dm9 and Lai are both glutamatergic and express the histamine receptor ort.
 - [[Davis 2020#^c37|c37]] *interpretation*. The same glutamate released by Lai is predicted to have very different effects on different targets, because of the receptors they carry; glutamate may be inhibitory or excitatory depending on them.
 - [[Davis 2020#^c38|c38]] *observation*. The inputs to T5 (Tm1, Tm2, Tm4, Tm9) are all cholinergic, whereas the inputs to T4 are a mixture of GABAergic (C3, Mi4), cholinergic (Mi1, Tm3) and glutamatergic (Mi9) cell types, which the authors take to suggest different input signs.
+- [[Davis 2020#^c63|c63]] *interpretation*. A proposed depolarising feedback from photoreceptor targets lets photoreceptors operate over a very wide range of light levels, from moonlight to bright sunlight; the article suggests that Lai cells, which express ort and so are thought to hyperpolarise in light, release more glutamate and give this feedback through EKAR in the photoreceptors.
+- [[Davis 2020#^c64|c64]] *interpretation*. T1 and L3 do not express VGlut, but may influence glutamate levels in the lamina through the plasma membrane glutamate transporter Eaat1, which is strongly expressed in T1 rather than in glia.
 
 ### [[Eckstein 2024]]
 
@@ -174,6 +184,15 @@ Drosophila melanogaster, sex and age not stated, raised at 25 °C; fixed brains 
 
 - [[Fendl 2020#^c10|c10]] *interpretation*. T4 is concluded to receive an inhibitory glutamatergic input from Mi9, through GluClα.
 
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c23|c23]] *observation*. Dm8 is likely glutamatergic: the driver combining ort with the vesicular glutamate transporter was expressed in Dm8, Tm5c and L1 neurons, and in glia-like medulla cells.
+- [[Gao 2008#^c24|c24]] *observation*. L1 is glutamatergic and L2 is cholinergic, though both receive closely matched R1 to R6 input in the lamina.
+- [[Gao 2008#^c26|c26]] *observation*. Tm5c, unlike Tm5a and Tm5b, expresses the vesicular glutamate transporter.
+- [[Gao 2008#^c27|c27]] *observation*. Among the Ort-expressing neurons of the medulla, many were cholinergic or glutamatergic, few GABAergic, and none serotonergic or dopaminergic.
+
 ### [[Groschner 2022]]
 
 Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, cold-anaesthetised and fixed in a mount; in vivo whole-cell patch clamp of T4 neurons and their columnar inputs in the left optic lobe, room temperature 21 to 23 °C, with visual stimulation, glutamate puffed on the dendrites, and GluClα knocked down by RNAi in T4; a passive single-compartment conductance model and a 2,012-compartment passive model of one T4 neuron.
@@ -189,6 +208,12 @@ Female Drosophila melanogaster, 2 to 24 h after eclosion for the recordings, col
 Adult female Drosophila melanogaster, 4 to 10 days old, reared at 25 °C; ex vivo brain, perforated patch-clamp from the cell body of EPG (compass) neurons and, in pairs, R5 ring neurons, at ZT0-3, after 12 h of mechanical sleep deprivation or undisturbed sleep; recording temperature not stated.
 
 - [[Ho 2022#^c11|c11]] *observation*. No R5 neuron carried a reporter for the vesicular glutamate transporter, and no vGluT signal was seen in the ellipsoid body ring.
+
+### [[Hoeller 2026]]
+
+Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right optic lobe, with the FlyWire female brain (v783b, left optic lobe) for one repeat. Eight visual-input cell types seeded a network model of information flow; its predictions were compared with published recordings (Table S2, not opened).
+
+- [[Hoeller 2026#^c26|c26]] *model*. In the signed propagation L1 was given a positive sign although its predicted transmitter is glutamate, because L1 is treated as the ON input.
 
 ### [[Kakaria 2017]]
 
@@ -236,6 +261,24 @@ Adult female Drosophila melanogaster, 6 hours to 2 days after eclosion, raised a
 - [[Liu 2015#^c17|c17]] *observation*. All six glutamatergic local neurons recorded were excited by cooling and inhibited by warming, like the cool local neurons.
 - [[Liu 2015#^c18|c18]] *interpretation*. The glutamatergic local neurons were taken to be inhibitory, with GABA and glutamate named as the two main inhibitory transmitters of the brain; the authors did not test the sign of the glutamatergic neurons' output in this paper.
 
+### [[Matsliah 2024]]
+
+One adult female Drosophila brain, electron microscopy, FlyWire connectome version 783 (proofreading to 30 September 2023); right optic lobe analysed, left optic lobe typed afterwards. Synapses detected automatically. A connectome, not a recording of activity.
+
+- [[Matsliah 2024#^c12|c12]] *interpretation*. L1 is placed in the ON channel although it is an OFF cell, because L1 is inhibitory (glutamatergic), so its effect on downstream cells is like that of an excitatory ON cell.
+- [[Matsliah 2024#^c18|c18]] *anatomy*. Connections are predicted to be excitatory or inhibitory from the neurotransmitter predicted for the sending cell; most Dm types are predicted glutamatergic or GABAergic, all 14 Pm types GABAergic, and the existing Tm types generally cholinergic except three glutamatergic Tm5 types.
+- [[Matsliah 2024#^c19|c19]] *anatomy*. Tm5c is glutamatergic and Tm5a and Tm5b cholinergic, by the molecular and morphological studies the authors correspond with.
+- [[Matsliah 2024#^c25|c25]] *anatomy*. Three Y types and all Tlp types are predicted glutamatergic and reciprocally connected with T4/T5 of particular preferred directions; the LPi family is proposed to mediate opponent interactions between cells activated by different directions of motion.
+
+### [[Matulis 2020]]
+
+Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+
+- [[Matulis 2020#^c34|c34]] *observation*. Glutamate was released onto the Mi1 dendrites (layers M1 and M5) during contrast decrements, measured with iGluSnFR expressed in Mi1.
+- [[Matulis 2020#^c35|c35]] *measurement*. The glutamate input to Mi1 responded more strongly to high-contrast than to low-contrast flicker, with a gain ratio significantly lower than that of Mi1 calcium and similar to that of L1 calcium.
+    - supported by [[Matulis 2020#^c36]]
+- [[Matulis 2020#^c37|c37]] *interpretation*. Mi1 is thought to receive glutamate through a glutamate-gated chloride channel, which would invert the sign of the signal from L1 and make Mi1 ON.
+
 ### [[McCarthy 2011]]
 
 Adult female D. melanogaster (pdf-gal4;UAS-DsRedII), 3 to 7 days after eclosion, 12:12 light:dark at 25 °C, brain explant at 22 °C in saline, whole-cell patch clamp of large ventrolateral clock neurons (lLNv), mostly at ZT22 to ZT3; drugs bath applied, TTX for voltage clamp.
@@ -271,6 +314,15 @@ Adult female Drosophila melanogaster, 2 to 5 days old (8 to 10 days for the cell
     - supports [[Molina-Obando 2019#^c23]]
 - [[Molina-Obando 2019#^c25|c25]] *interpretation*. The Mi1 and Tm3 responses to light ON do not arise through the connection from L1 alone, but a GABAergic synapse involving Rdl is likely involved upstream of Mi1 and Tm3.
 - [[Molina-Obando 2019#^c32|c32]] *interpretation*. The authors conclude that glutamatergic inhibition through GluClα and GABAergic inhibition through Rdl together mediate ON responses, and that GluClα is likely the receptor on all neurons postsynaptic to L1.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c39|c39]] *measurement*. Neurons predicted to release GABA take part in about 13 per cent fewer connections per presynapse than glutamatergic or cholinergic ones.
+- [[Nern 2025#^c42|c42]] *interpretation*. About half of the cell types of the optic lobe are cholinergic, taken as probably excitatory, and half express GABA or glutamate, taken as probably inhibitory.
+- [[Nern 2025#^c43|c43]] *interpretation*. Glutamatergic Dm3 output is called probably inhibitory, and Tm1 input to Dm3 excitatory.
+- [[Nern 2025#^c47|c47]] *measurement*. Comparing the transmitter predicted for matched cell types in this volume and in FlyWire, 503 of 544 agreed (92.5 per cent), and 26 of the 33 mismatches not about histamine were glutamate here and GABA in FlyWire, with none the other way.
 
 ### [[Ozdil 2026]]
 
@@ -324,3 +376,9 @@ Adult female Drosophila melanogaster (mated, fed or deprived of yeast, amino aci
 - [[Tastekin 2025#^c03|c03]] *anatomy*. The neuron type CB0041 is a putative glutamatergic neuron, one cell per hemisphere.
 - [[Tastekin 2025#^c05|c05]] *observation*. Silencing the putatively glutamatergic neuron CB0041 slightly lengthened yeast feeding bursts in yeast-deprived flies (p = 0.06, not significant) and significantly lengthened them in fully fed flies, with no change in sucrose burst length.
 - [[Tastekin 2025#^c06|c06]] *interpretation*. The authors say a glutamatergic neuron may act as an inhibitory or an excitatory one depending on the glutamate receptors of its targets, so silencing it could have complex consequences; they offer this to explain why silencing CB0041 lengthens bursts although its dorsal taste-peg inputs are excitatory and silencing those inputs shortens them.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c23|c23]] *model*. The model assumes that the feedback uses a transmitter that opens depolarising conductances on the photoreceptor terminals, possibly glutamate and/or acetylcholine.

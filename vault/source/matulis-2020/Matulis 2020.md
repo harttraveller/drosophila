@@ -1,4 +1,410 @@
-## Sources
+---
+kind: source
+key: matulis-2020
+title: "Heterogeneous Temporal Contrast Adaptation in Drosophila Direction-Selective Circuits"
+authors: Matulis CA, Chen J, Gonzalez-Suarez AD, Behnia R, Clark DA
+year: 2020
+journal: Current Biology
+doi: 10.1016/j.cub.2019.11.077
+stage: partial
+text: paper/PMC7003801.md
+conditions: Female Drosophila, 24 to 48 h after eclosion, reared at 25 or 29 °C (room temperature for tetanus toxin flies); head-fixed in vivo; calcium imaging (GCaMP6f, two-photon, about 13 Hz) in most cell types and whole-cell current clamp in Mi1 (3 cells); green light (565/24 nm), mean 100 cd/m2, binary flicker alternating 0.2 and 0.9 contrast in 5 s epochs. Temperature of recording not stated.
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text (Summary, Results, Discussion, STAR Methods, figure legends); from the publisher's XML. Figures were not seen (no PDF), so values that appear only in figures are not claims; the supplementary figures S1 to S6 and Tables S1 and S2 were not given.
+---
+Contrast adaptation was measured across the early motion circuit of the fly: calcium signals in photoreceptors R1 to R6, lamina cells L1 to L5, and Mi1, Mi4, Mi9, Tm1, Tm2, Tm3, Tm4, Tm9, T4 and T5, and membrane voltage in Mi1. Mechanisms were tested with tetanus toxin silencing and a glutamate indicator. A linear-nonlinear-linear model of Mi1 and Hassenstein-Reichardt correlator models of motion detection were built.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*, female, recorded 24 to 48 hours after eclosion. Genotypes are in Table S1 (not given). Grown at 25 °C or 29 °C; flies for tetanus toxin silencing were grown at room temperature (the genotypes seemed lethal at higher temperatures). Temperature during recording: not stated.
+- Preparation: head-fixed, cuticle removed to expose the optic lobe, in vivo, under a two-photon microscope for less than 45 minutes; panoramic screens around the fly; green light through two 565/24 nm filters, 180 Hz frame rate, mean intensity 100 cd/m2. Electrophysiology used a single screen in front of the fly at 240 Hz.
+- Calcium indicator GCaMP6f, recorded at about 13 Hz at 930 nm; iGluSnFR for glutamate. Calcium and glutamate indicators have slow and fast kinetics respectively; the voltage recording was sampled at 10 kHz and down-sampled to 120 Hz. Whole-cell current clamp of Mi1 in 3 cells in 3 flies.
+- Stimulus: stochastic binary full-field flicker alternating 5 s epochs of low (0.2) and high (0.9) contrast ("stochastic binary noise that interleaved epochs of high (0.9) and low (0.2) contrast, each lasting for 5 seconds"); flicker at 30 Hz for calcium, 60 Hz for glutamate, 120 Hz for voltage. The first 2 s of each epoch were left out of the filters. Gain: [[Matulis 2020#^c08]] and [[Matulis 2020#^c19]].
+- ROIs were chosen by their response to a full-field flash or a moving bar (the 30% most responsive ROIs of the right polarity in each fly), so cells with receptive fields off the screen are left out.
+- Numbers of flies are in the figure legends (for example 4 flies for photoreceptors, 13 for L1, 36 for Mi1 dendrites, 8 for Mi1 axons).
+- The signal in almost every cell type is calcium, not voltage. Calcium reports a rectified, slow transform of voltage; the one voltage record is Mi1.
+- The article reports no spikes or voltages of photoreceptors, no quantum bumps, no resting levels and no histamine measurements.
+
+## Claims
+
+- Photoreceptors R1 to R6 in the lamina were close to linear in their calcium response to a change of contrast between 0.2 and 0.9, with a gain ratio of about 1. ^c01
+    - kind:: measurement
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1E
+    - quote:: "As in vertebrate retina, photoreceptors were quite linear (ratio ~1)."
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - note:: Calcium of R1 to R6 axons in the lamina, GCaMP6f, 4 flies. Contrast steps at a mean of 100 cd/m2 in green light; this says nothing of adaptation to the mean light level.
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+- Photoreceptors do not adapt to contrast. ^c02
+    - kind:: interpretation
+    - where:: Discussion, "Contrast adaptation in ON pathways could account for perceptual asymmetries in flies"
+    - quote:: "In the fly, the photoreceptors do not adapt to contrast, mirroring findings in vertebrate retina"
+    - about:: [[photoreceptor response]], [[sensory adaptation]]
+    - supports:: [[Matulis 2020#^c01]]
+    - note:: Rests on the calcium gain ratio of about 1 for R1 to R6; adaptation to the mean light level is not tested.
+- The lamina cells L1 to L4 showed relatively little contrast adaptation in their calcium signals. ^c03
+    - kind:: measurement
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1E
+    - quote:: "L1 to L4 showed relatively little contrast adaptation"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- The lamina cell L5 showed strong contrast adaptation in its calcium signal, with a low-to-high contrast gain ratio near 3.5 (4.5 is complete adaptation). ^c04
+    - kind:: measurement
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1E
+    - quote:: "L5 showed more complete contrast adaptation, with a ratio near 3.5"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- L1, L2 and L3, which receive direct input from photoreceptors, showed relatively linear calcium responses to contrast, while cells further along could adapt strongly (L5) or stay mostly linear (L4). ^c05
+    - kind:: observation
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"
+    - quote:: "the cells L1–3, which receive direct inputs from photoreceptors"
+    - quote:: "showed relatively linear responses, while downstream cells could show strong adaptation (L5) or could be mostly linear (L4)"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: That L1 to L3 receive direct photoreceptor input is the article's citation of another study, not a result here.
+- The most strongly adapting cells (L5, Mi1 and Mi4) are all in the ON-motion pathway. ^c06
+    - kind:: observation
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1E
+    - quote:: "The most strongly adapting cells (L5, Mi1, and Mi4) were all in the ON-motion pathway"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[motion detection]]
+- In the OFF-motion pathway one cell type, Tm2, showed some contrast adaptation; the other OFF-pathway cells recorded (Tm1, Tm4, Tm9) showed less. ^c07
+    - kind:: observation
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1E
+    - quote:: "the OFF-motion pathway had one cell type (Tm2) that showed some contrast adaptation"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[motion detection]]
+    - note:: The clause on Tm1, Tm4 and Tm9 is the text's wording for the pathway as a whole ("low contrast adaptation measured in Tm1, 2, 4, and 9 cells", [[Matulis 2020#^c43]]); no value per cell is printed in the text.
+- The degree of contrast adaptation of a cell is the ratio of the peak of the linear filter fitted in the low-contrast epochs to the peak of the filter fitted in the high-contrast epochs. A ratio of 1 means linear, 4.5 (the ratio of the two contrasts) means complete adaptation, and a ratio below 1 means more gain at high contrast. ^c08
+    - kind:: definition
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; STAR Methods, "Assessing the degree of contrast adaptation"
+    - quote:: "The ratio of the peaks of the low- and high-contrast linear filters gives a measure of the degree of contrast adaptation"
+    - quote:: "A ratio of 1 is perfectly linear, while a ratio of 4.5 is completely adapting"
+    - quote:: "A contrast ratio less than 1 indicates higher gain for higher contrast stimuli"
+    - about:: [[sensory adaptation]]
+    - note:: Filters are fitted by ordinary least squares to the flicker and the cell's response, which is a calcium signal for most cells.
+- In most cell types the calcium signal was higher in the high-contrast epochs (a baseline shift), as some retinal cells depolarize at high contrast. ^c09
+    - kind:: observation
+    - where:: Results, "Measurements of temporal contrast adaptation in the direction-selective circuit"; Figure 1D
+    - quote:: "In most cells, these reflect more calcium during the high-contrast epochs."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Mi1 has dendrites in medulla layers M1 and M5 and axon terminals in layers M9 and M10. ^c10
+    - kind:: anatomy
+    - where:: Figure 2 legend, panel A
+    - quote:: "Mi1 has dendrites in medulla layers M1 and M5, and axon terminals in medulla layers M9 and M10"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+- In both the dendrites and the axon terminals of Mi1 the calcium responses to repeated noise were similar in amplitude in low-contrast and high-contrast epochs, and the filters showed strong gain changes. ^c11
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure 2B, 2C
+    - quote:: "In both dendrites and axon terminals, the responses to the repeated noise stimuli were similar in amplitude for low- and high-contrast epochs"
+    - quote:: "The filters for the high- and low-contrast epochs in both axons and dendrites displayed strong changes in gain"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Mi1 calcium signals showed no saturation in the high-contrast epochs (the true signal against the prediction of the normalised linear filters), so neither the indicator nor the calcium signal saturated. ^c12
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure S2
+    - quote:: "In both dendrites and axons, there was no apparent signal saturation when the true signal was plotted against the prediction of normalized linear filters"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- The other cell types of the circuit did not show saturation either, by the same measure. ^c13
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure S1
+    - quote:: "Based on this measure of signal saturation, the other cells across this circuit also did not show saturation"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In Mi1 axon terminals the filter kinetics did not change substantially between low-contrast and high-contrast epochs. ^c14
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure 2D
+    - quote:: "In the axon terminals, there was no substantial change in the filter kinetics between low- and high-contrast epochs."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- In Mi1 dendrites the calcium filter in low-contrast epochs was faster, its half-decay time after the peak coming earlier (p = 0.0014, two-tailed Wilcoxon signed-rank test); in the retina high-contrast responses tend to be faster. ^c15
+    - kind:: measurement
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure 2D
+    - quote:: "in the dendrites, the low-contrast epoch showed faster kinetics, since the half-decay time after the peak occurs earlier (p=0.0014, two-tailed Wilcoxon signed-rank test)"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - qualifies:: [[Matulis 2020#^c14]]
+- Changes in filter kinetics like those in Mi1 dendrites were visible in many other cell types. ^c16
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure S2
+    - quote:: "Changes in kinetics similar to those in Mi1 were visible in many other cell types (Figure S2)."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- When the contrast flicker was shown only in a disk 10 degrees across over the receptive fields of Mi1 cells, contrast adaptation remained: the low-contrast gain was slightly reduced against the full-field flicker, and the gain ratio only slightly so, also with a 20 degree disk. ^c17
+    - kind:: observation
+    - where:: Results, "Mi1 calcium measurements show strong contrast adaptation"; Figure 2E, Figure S2
+    - quote:: "the low-contrast gain was slightly reduced compared to the full-field stimulus, and the gain ratio was only slightly reduced in this case and in the case of a 20° disk"
+    - quote:: "Thus, local visual stimulation of Mi1 elicits contrast adaptation."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[retinotopic map]]
+    - note:: ROIs were chosen as those whose receptive fields centre on the disk; the text gives no receptive field size for Mi1.
+- In whole-cell recordings of Mi1 the membrane voltage trace showed no visible sign of where the contrast changed, as if the gain compensated for the change of contrast at once. ^c18
+    - kind:: observation
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure 3B, 3C
+    - quote:: "in traces of membrane voltage, it was often difficult to distinguish where the contrast changes took place"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[graded transmission]]
+    - note:: 3 cells in 3 flies.
+- The local gain of a cell is the slope of the best-fit line between the prediction of a single filter fitted to the whole response and the true response, in each 100 ms bin; it is normalised to 1 in the high-contrast epoch. ^c19
+    - kind:: definition
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; STAR Methods, "Assessing the degree of contrast adaptation", method 3; Figure 3 legend
+    - quote:: "computed the best fit linear transformation between the linear prediction and the true response, and defined that slope as the local gain"
+    - quote:: "We then binned all time points into 100 ms bins."
+    - about:: [[sensory adaptation]]
+- The voltage of Mi1 depolarizes after positive contrast stimuli, that is, the cell is ON in its membrane potential. ^c20
+    - kind:: observation
+    - where:: Figure 3 legend, panel C
+    - quote:: "The cell depolarizes after positive contrast stimuli."
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: Patch clamp in current clamp; no resting voltage or amplitude in mV is given in the text.
+- The linear filter of Mi1 voltage changed in gain by a factor of about 4 between low-contrast and high-contrast epochs, which nearly cancels the change of input contrast from 0.2 to 0.9. ^c21
+    - kind:: measurement
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure 3D
+    - quote:: "The gain change was approximately a factor of 4, which compensates almost completely for the change in input variance (from 0.2 to 0.9 in the contrast envelopes)."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: 3 cells in 3 flies.
+- The shape and kinetics of the Mi1 voltage filter did not differ strongly between the two contrast conditions. ^c22
+    - kind:: observation
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure 3D
+    - quote:: "There were not strong differences in the kinetics or shape of the filter under the two contrast conditions"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[membrane time constant]]
+    - qualifies:: [[Matulis 2020#^c15]]
+    - note:: The calcium filter of Mi1 dendrites does change its kinetics with contrast; the voltage filter does not.
+- Mi1 voltage showed no saturation: against a single linear prediction there was no sigmoidal shape, so the gain difference between contrasts is not membrane voltage saturation. ^c23
+    - kind:: observation
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure S3
+    - quote:: "there is no sigmoidal shape to these curves"
+    - quote:: "Therefore, the gain differences between high- and low-contrast epochs are not the result of membrane voltage saturation."
+    - about:: [[visual interneuron responses]], [[sensory adaptation]], [[graded transmission]]
+- The Mi1 voltage gain moved from about 4 to about 1 within 100 to 200 ms after the contrast went from low to high, the same scale as the Mi1 linear filter. ^c24
+    - kind:: measurement
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure 3E, 3F
+    - quote:: "the gain changed quickly, moving from ~4 to ~1 on the scale of 100–200 ms, which is the same scale of the Mi1 response linear filter"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: Gain is relative, set to 1 in the high-contrast epoch; the direction (low to high) is by the text's statement that this change was the faster one.
+- The Mi1 voltage gain recovered more slowly when contrast went from high to low, on a timescale of 300 to 400 ms. ^c25
+    - kind:: measurement
+    - where:: Results, "Electrophysiological measurements in Mi1 show fast, almost complete contrast adaptation"; Figure 3F
+    - quote:: "the gain change when the contrast switched from low to high appeared faster than when the contrast switched from high to low, which occurred on a timescale closer to 300–400 ms"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Silencing the synaptic output of Mi1 with tetanus toxin left Mi1 contrast adaptation in its calcium signal unaffected. ^c26
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 does not depend on feedback from Mi1"; Figure 4B, 4C
+    - quote:: "but this manipulation did not affect contrast adaptation"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- Silencing Mi1 with tetanus toxin strengthened the Mi1 calcium response to light increments. ^c27
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 does not depend on feedback from Mi1"; Figure S4
+    - quote:: "Silencing Mi1 actually strengthened"
+    - quote:: "responses to light increments"
+    - about:: [[visual interneuron responses]]
+    - note:: The two quotes are pieces of one sentence ("Silencing Mi1 actually strengthened Mi1's responses to light increments").
+- With L5 silenced, Mi1 responded to light increments as before but showed larger calcium decreases to light decrements; its contrast adaptation was not affected. ^c28
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not inherited from L5 or L3"; Figure 4D to 4F, Figure S4
+    - quote:: "Mi1 responded similarly to light increments, but showed larger calcium decreases to light decrements"
+    - quote:: "contrast adaptation in Mi1 was not affected"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- With L3 silenced, Mi1 contrast adaptation was unchanged. ^c29
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not inherited from L5 or L3"; Figure 4G to 4I
+    - quote:: "indicating that synaptic input from L3 is not required for contrast adaptation in Mi1"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- With L1 silenced by tetanus toxin, Mi1 responded to light decrement steps and not only increments; its responses to increments were delayed. ^c30
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Figure S4
+    - quote:: "In this case, Mi1 responded to light decrement steps, rather than just increment steps"
+    - quote:: "Its responses to the light increment steps were delayed, appearing 0.5–l seconds after the contrast change"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: The text prints "0.5-l seconds", which is 0.5 to 1 s. The authors suggest the late increment responses are rebounds after an initial hyperpolarization.
+- With L1 silenced, the Mi1 filters were small, and almost half of the Mi1 cells responded more strongly to contrast decrements. ^c31
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Figure 4K, Figure S4
+    - quote:: "the filters in these experiments showed small amplitudes, indicating that Mi1 was not driven strongly by our flickering stimulus"
+    - quote:: "a large fraction—almost half—of Mi1 cells showed stronger responses to contrast decrements when L1 was silenced"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - note:: The authors attribute the spread among cells to possible incomplete penetrance of the L1 driver line.
+- Picrotoxin at 100 micromolar, which blocks GABA-A receptors and glutamate-gated chloride channels, greatly reduced the Mi1 filter amplitudes, and most cells became sensitive to contrast decrements. ^c32
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; STAR Methods, "Pharmacology"; Figure S4
+    - quote:: "filter amplitudes in the presence of picrotoxin were greatly reduced, though most cells became sensitive to contrast decrements"
+    - quote:: "we bath applied 100 uM picrotoxin"
+    - about:: [[visual interneuron responses]], [[sign of transmission]], [[glutamate receptors]]
+    - note:: Picrotoxin acts throughout the brain, so the effect is not specific to L1.
+- Mi1 becomes a weak OFF cell when its input from L1 is removed. ^c33
+    - kind:: interpretation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Discussion, "Organization of inputs to Mi1"
+    - quote:: "Mi1 becomes a weak OFF cell when that input is eliminated"
+    - quote:: "Mi1 could transform from a strongly-responding ON cell into a weakly-responding OFF cell"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+    - supports:: [[Matulis 2020#^c30]], [[Matulis 2020#^c32]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+- Glutamate was released onto the Mi1 dendrites (layers M1 and M5) during contrast decrements, measured with iGluSnFR expressed in Mi1. ^c34
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Figure 4L, Figure S4
+    - quote:: "Glutamate was released at these synapses during contrast decrements"
+    - about:: [[glutamate]], [[visual interneuron responses]], [[graded transmission]]
+    - note:: The authors read this as release by L1, which depolarizes to decrements; that L1 is glutamatergic and its polarity are other studies' results.
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+- The glutamate input to Mi1 responded more strongly to high-contrast than to low-contrast flicker, with a gain ratio significantly lower than that of Mi1 calcium and similar to that of L1 calcium. ^c35
+    - kind:: measurement
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Figure 4M, 4N, Figure S4
+    - quote:: "The responses to high-contrast stimuli were larger than to low-contrast stimuli."
+    - quote:: "The gain ratios between high- and low-contrast were significantly lower than observed in Mi1 calcium signals, and similar to those observed in L1 calcium signals"
+    - about:: [[glutamate]], [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: 16 flies, 1184 ROIs; the glutamate indicator was recorded with 60 Hz flicker.
+- Synaptic depletion of glutamatergic input is not the origin of Mi1 contrast adaptation; it arises downstream of L1 calcium signals. ^c36
+    - kind:: interpretation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"; Discussion, "A model for fast contrast adaptation in Mi1 neurons"
+    - quote:: "This suggests that synaptic depletion of glutamatergic inputs is not the origin of Mi1 contrast adaptation."
+    - quote:: "Mi1 contrast adaptation must arise downstream of L1 calcium signals"
+    - about:: [[short-term plasticity]], [[sensory adaptation]], [[graded transmission]]
+    - supports:: [[Matulis 2020#^c35]]
+- Mi1 is thought to receive glutamate through a glutamate-gated chloride channel, which would invert the sign of the signal from L1 and make Mi1 ON. ^c37
+    - kind:: interpretation
+    - where:: Results, "Contrast adaptation in Mi1 is not a result of synaptic depletion in L1"
+    - quote:: "Mi1 expresses a glutamate-gated chloride channel"
+    - quote:: "would invert signals from L1, generating ON signals in Mi1"
+    - about:: [[glutamate receptors]], [[sign of transmission]], [[glutamate]]
+    - note:: That Mi1 expresses the channel is the article's citation of other studies, not shown here.
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+- A linear-nonlinear-linear model of Mi1 voltage: the stimulus is filtered by a high-pass filter L1(t) = (1 - t/τ1) exp(-t/τ1) with τ1 = 30 ms, passed through tanh with a scale γ = 0.01, and filtered by a low-pass filter L2(t) = (t/τ2) exp(-t/τ2) with τ2 = 50 ms. ^c38
+    - kind:: model
+    - where:: STAR Methods, "LNL model for contrast adaptation"; Figure 4O
+    - quote:: "r_{LNL}(t)=\tanh (\frac{s*L_1}{\gamma})*L_2"
+    - quote:: "with *τ*<sub>1</sub> = 30 ms"
+    - quote:: "with a scaling factor *γ* = 0.01"
+    - quote:: "with *τ*<sub>2</sub> = 50 ms"
+    - about:: [[visual system model]], [[graded transmission]], [[sensory adaptation]]
+    - note:: The stimulus is contrast; γ = 0.01 is on the contrast scale (the stimulus has contrast 0.2 or 0.9), so tanh is saturated at either contrast. Both filters were scaled to normalise the integral of the squared function.
+- The parameters of the LNL model were chosen by eye to give the right phenomenology and not fitted to data. ^c39
+    - kind:: model
+    - where:: STAR Methods, "LNL model for contrast adaptation"
+    - quote:: "The model functional forms and parameters were chosen by eye to approximate the response properties we measured in Mi1"
+    - about:: [[visual system model]]
+- The LNL model with fixed parameters reproduces the fast gain changes in Mi1 voltage and the dependence of the extracted filter on contrast; fitted by LN models its nonlinearity shows no saturation, because the second filter hides it. ^c40
+    - kind:: model
+    - where:: Results, "A model with fixed parameters accounts for fast, complete contrast adaptation"; Figure 4P, 4Q, Figure S4
+    - quote:: "This model reproduces the fast linear gain changes observed in Mi1 voltage"
+    - quote:: "when the model responses to high- and low-contrast epochs are fitted to LN models, no saturation is visible in the nonlinearities"
+    - quote:: "the linear filter that comes after the saturating nonlinearity hides the saturation when the data is fit with LN models"
+    - about:: [[visual system model]], [[sensory adaptation]]
+    - note:: Checked against the Mi1 voltage gain and, "in rough agreement", the calcium filters; no error figure is given.
+- Saturation at the glutamate transduction step, filtered in time to give the membrane voltage, is one possible place for the LNL model's saturation. ^c41
+    - kind:: interpretation
+    - where:: Discussion, "A model for fast contrast adaptation in Mi1 neurons"
+    - quote:: "One possibility is that there is saturation at the glutamate transduction step, which is then filtered in time to generate the membrane voltage readings"
+    - about:: [[graded transmission]], [[sensory adaptation]], [[glutamate receptors]]
+- With a 1 Hz drifting sine grating of 30 degree wavelength, Mi1 calcium responded strongly with a 1 Hz oscillation, Tm3 more weakly but with clear 1 Hz oscillations, and T4 strongly when the grating moved in its preferred direction. ^c42
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Figure 5B to 5D
+    - quote:: "Mi1 neurons responded strongly to the sinusoids when there was no added flicker, exhibiting a strong oscillation at 1 Hz"
+    - quote:: "Tm3 neurons responded more weakly, but showed clear oscillations at 1 Hz"
+    - quote:: "Likewise, T4 neurons responded strongly when this stimulus was presented in their preferred direction"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The OFF-pathway cells Tm1, Tm2, Tm4 and Tm9 showed less contrast adaptation than the ON-pathway ones, which is read as a reduced adaptation in T5 compared with T4. ^c43
+    - kind:: interpretation
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"
+    - quote:: "Our measurements of T5 pathway neurons showed less contrast adaptation than in the T4 pathway (Figure 1)"
+    - quote:: "These results suggest that the low contrast adaptation measured in Tm1, 2, 4, and 9 cells reflects a reduced contrast adaptation in downstream T5 neurons."
+    - about:: [[visual interneuron responses]], [[motion detection]], [[sensory adaptation]]
+    - supports:: [[Matulis 2020#^c07]]
+- Adding 0.6-contrast flicker to the grating lowered the amplitude of the Mi1 oscillations but did not attenuate the Tm3 responses to the grating, and it strongly suppressed T4. ^c44
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Figure 5E to 5G
+    - quote:: "Mi1 neurons still responded to the sinusoid, but with lower amplitude oscillations"
+    - quote:: "in Tm3, responses to the sinusoid were not attenuated by the addition of flicker"
+    - quote:: "T4 cell responses were strongly suppressed when the flicker was added"
+    - about:: [[visual interneuron responses]], [[motion detection]], [[sensory adaptation]]
+- With added flicker the baseline calcium of Mi1 and Tm3 rose gradually. ^c45
+    - kind:: observation
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"
+    - quote:: "In both Mi1 and Tm3 signals, there was a gradual increase in baseline calcium when flicker was added"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+- The amplitude of the 1 Hz component fell in Mi1 as flicker contrast grew, and was nearly constant in Tm3; the mean T4 response fell similarly to that of Mi1. ^c46
+    - kind:: measurement
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Figure 5H to 5J
+    - quote:: "For Mi1, this amplitude decreased as the amplitude of the flicker increased, consistent with strong contrast adaptation."
+    - quote:: "For Tm3, this amplitude was relatively invariant to the flicker contrast."
+    - quote:: "Plotted this way, T4 showed a decrease similar to Mi1"
+    - about:: [[visual interneuron responses]], [[motion detection]], [[sensory adaptation]]
+    - note:: Mi1 6 flies, Tm3 27 flies, T4 15 flies, T5 12 flies. Responses normalised to each fly's maximum.
+- T5 had slightly smaller mean responses with added flicker and adapted less than T4 to the two highest flicker contrasts (p = 0.02, two-tailed Wilcoxon signed-rank test). ^c47
+    - kind:: measurement
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Figure 5J
+    - quote:: "it had slightly smaller mean responses when higher contrast flicker was added"
+    - quote:: "T5 adapted less strongly than T4 to the high contrast stimuli, as quantified by the mean suppression of the two highest contrast conditions relative to the no flicker condition (p=0.02, two-tailed Wilcoxon signed-rank test)"
+    - about:: [[motion detection]], [[sensory adaptation]]
+- The drop in T4 response with added flicker is consistent with, but not proved to follow from, the loss of Mi1 gain: other inputs to T4, including Mi4, could also change gain. ^c48
+    - kind:: interpretation
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Discussion
+    - quote:: "This is consistent with decreases in Mi1 activity leading to smaller T4 responses."
+    - quote:: "Other inputs to T4, including Mi4, could also change their response gain, so we do not attribute the changes in T4 only to changes in Mi1."
+    - quote:: "suggesting that T4 could inherit its gain changes from Mi1 and other cells that feed into it"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- Mi1 reports contrast with adaptation and so discards the absolute contrast, while Tm3 reports input contrast faithfully over a broad range. ^c49
+    - kind:: interpretation
+    - where:: Discussion, "Different roles for Mi1 and Tm3"
+    - quote:: "Tm3 faithfully reports the input contrast over a broad range of inputs, while Mi1 adapts to recent contrast changes and discards absolute contrast information."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - supports:: [[Matulis 2020#^c46]]
+- Mi1 did not change its kinetics with its gain, unlike many retinal cells; this may keep the velocity tuning of downstream motion detectors unchanged. ^c50
+    - kind:: interpretation
+    - where:: Discussion, "Contrast adaptation improves direction-selective signals in natural scenes"
+    - quote:: "Interestingly, Mi1 neurons did not change their kinetics with their gain changes in the way that many vertebrate retina cells do."
+    - quote:: "This could be in order not to alter the tuning of downstream motion computations to different input velocities, which relies critically on the kinetics of input signals"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: True of the Mi1 voltage and axon calcium; not of the dendritic calcium ([[Matulis 2020#^c15]]).
+- A Hassenstein-Reichardt correlator with a delay line f and a non-delay line g, where f(t) = t/τ^2 exp(-t/τ) and g is the time derivative of f, with τ = 200 ms, gives the output of two points s1 and s2 as [s1*f][s2*g] - [s2*f][s1*g]. ^c51
+    - kind:: model
+    - where:: STAR Methods, "Direction-selective models in response to sinusoids with added noise"
+    - quote:: "r_{HRC}(t)=[s_1*f_{HRC}][s_2*g_{HRC}]-[s_2*f_{HRC}][s_1*g_{HRC}]"
+    - quote:: "g_{HRC}(t)=\frac{d}{dt}f_{HRC}(t)"
+    - quote:: "*τ*<sub>*hrc*</sub> = 200ms"
+    - about:: [[visual system model]], [[motion detection]]
+    - note:: Used for Figure S5 and, "the same HRC model", for the natural-scene simulations; the text says its parameters were chosen to match estimates from other studies and gives no value for the spacing between the two points. Responses in Figure S5 were time-averaged and positively rectified.
+- Neither the classical HRC nor a more realistic biophysical T4 model (with 3 spatially separated inputs as conductances), neither of which has upstream contrast adaptation, changed its response to a sinusoid when flicker was added. ^c52
+    - kind:: model
+    - where:: Results, "Contrast adaptation in direction-selective signals is commensurate with upstream adaptation"; Figure S5
+    - quote:: "neither of which possess upstream contrast adaptation, responses of the models were unchanged"
+    - about:: [[visual system model]], [[motion detection]]
+- The natural-scene input of the motion detector model was blurred by a Gaussian of 5.7 degrees full width at half maximum, to stand for the blurring of each ommatidium, and local contrast was taken over a Gaussian of 25 degrees. ^c53
+    - kind:: model
+    - where:: STAR Methods, "Processing of natural images"
+    - quote:: "we chose FWHM<sub>*blur*</sub> = 5.7°"
+    - quote:: "we chose FWHM<sub>*cont*</sub> = 25°"
+    - quote:: "These processing steps account for the spatial blurring in individual ommatidia"
+    - about:: [[ommatidial optics]], [[visual system model]]
+    - note:: The text cites another study for the ommatidial blurring; no value of an acceptance angle is measured here.
+- The model's scene velocities were Gaussian with zero mean and a standard deviation of 100 degrees per second, to match the turning of walking flies. ^c54
+    - kind:: model
+    - where:: STAR Methods, "Downstream effects of contrast adaptation"
+    - quote:: "The distribution of velocities was chosen to be Gaussian with zero mean and 100 °/s standard deviation"
+    - about:: [[visual system model]], [[motion detection]]
+- Perfect contrast adaptation, modelled by rescaling each scene to unit variance, raised the fraction of response variance explained by the velocity, in an HRC on natural scenes, from about 20% to over 50% (one arm adapted) and to more than 80% (both arms). ^c55
+    - kind:: model
+    - where:: Results, "Contrast adaptation improves velocity estimation with naturalistic inputs"; Figure 6C
+    - quote:: "The standard HRC without upstream contrast adaptation performed modestly, with the mean response for each velocity explaining ~20% of the response variance"
+    - quote:: "when contrast adaptation was added to either input arm, the fraction of variance explained increased to over 50%"
+    - quote:: "When contrast adaptation was added to both arms, the fraction of variance explained increased to more than 80%"
+    - about:: [[visual system model]], [[motion detection]], [[sensory adaptation]]
+    - note:: A simulation on the authors' own scene set; not a measurement in the fly.
+- With inputs rectified to ON only or OFF only, the ON HRC performed poorly against the OFF HRC without adaptation, and adding contrast adaptation helped the ON channel substantially more. ^c56
+    - kind:: model
+    - where:: Results, "Contrast adaptation improves velocity estimation with naturalistic inputs"; Figure 6D, Figure S6
+    - quote:: "the ON HRC performed poorly compared to the OFF HRC"
+    - quote:: "the degree of improvement was substantially larger for the ON channel than for the OFF channel"
+    - about:: [[visual system model]], [[motion detection]], [[sensory adaptation]]
+- The contrast-adaptation improvement of the motion detector does not depend on limits of signal range, since the HRC has none, but on less variable encoding of motion across scenes. ^c57
+    - kind:: interpretation
+    - where:: Discussion, "Contrast adaptation in ON pathways could account for perceptual asymmetries in flies"
+    - quote:: "Rather, the benefits to the system are due to a less variable encoding of motion across scenes."
+    - about:: [[motion detection]], [[sensory adaptation]]
+- The responses of individual Mi1 and Tm3 neurons show relative phase shifts to the moving sinusoid. ^c58
+    - kind:: observation
+    - where:: STAR Methods, "Analysis of Mi1 and Tm3 responses to moving sinusoids with added flicker"
+    - quote:: "the responses of individual Mi1 and Tm3 neurons exhibit relative phase shifts"
+    - about:: [[visual interneuron responses]], [[retinotopic map]]
+    - note:: Traces were aligned by their response to a moving bar, which gives receptive field centres; no size or angle is stated.
+
+## Leads
+
+- Mi1 responds in a graded way to contrasts of different size, and its basal properties have been measured with calcium and voltage: Behnia et al. 2014 Nature 512, 427 and Yang et al. 2016 Cell 166, 245 (the article's [15] and [16]); also Salazar-Gatzimas 2018, Arenz 2017 (for the time courses and delays used for the HRC parameters).
+- Mi1 and Tm3 inputs to T4, and the effect of silencing them: Ammer et al. 2015 (the article's [26]) and Strother 2017 (the article's [30]).
+- L1 to L3 receive photoreceptor input; L1 is the main input to Mi1 by synapse count, L5 second; other inputs to Mi1 include R8, T2 and C2: Takemura et al. 2017 eLife 6, e24394 and Meinertzhagen and O'Neil 1991 (the article's [29] and [38]).
+- L5 likely gives cholinergic input to Mi1; L1 is likely glutamatergic and depolarizes to decrements: Davis et al. 2018 (the article's [37]), Molina-Obando et al. 2019 (the article's [36]), Tuthill 2013 (the article's [41]), Silies 2013 (the article's [42] or [41]).
+- L2, Tm1, Tm2 depolarize to contrast decrements (Behnia 2014); L3 depolarizes to light decrements (Silies 2013).
+- The ommatidial blurring behind the 5.7 degree filter: Stavenga 2003 (the article's [81], "Angular and spectral sensitivity of fly photoreceptors. II").
+- Supplementary Figures S1 to S6 and Tables S1 and S2 (genotypes, stimuli) were not given; Figure S4 holds the step responses of Mi1 with silencing and the glutamate signals.
+- The cited retinal literature on contrast adaptation (Baccus and Meister 2002, Kim and Rieke 2001) is not on the matter.
+
+## Unattended fetch
 
 Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 

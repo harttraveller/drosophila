@@ -40,12 +40,49 @@ A fast transmitter, the photoreceptors' among others (from memory). The publishe
 
 <!-- Written by `uv run vault build` from the sources' notes. Not edited by hand. -->
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c40|c40]] *interpretation*. If photoreceptors release a rather constant amount of transmitter during light, the transient hyperpolarization of L1 and L2 could arise from inactivation of the histamine receptor or from a later depolarizing current, from other neurons or from an intrinsic current such as the H-current.
+
 ### [[Cachero 2026]]
 
 Drosophila melanogaster ventral nerve cord (VNC, not the brain), both sexes, 6, 24, 36 and 48 h after puparium formation, raised at 25 °C, 92 animals of several genotypes; dissociated cells, 10x Chromium single-cell RNA sequencing; transmitter calls are by transcripts of marker genes, not by receptors.
 
 - [[Cachero 2026#^c02|c02]] *definition*. A neuron is called aminergic only if it co-expresses the vesicular monoamine transporter Vmat and the markers of one monoamine: Tdc2 present and Tbh absent for tyramine, Tdc2 and Tbh for octopamine, Ddc and ple for dopamine, Trh and Ddc for serotonin, Hdc for histamine.
 - [[Cachero 2026#^c05|c05]] *observation*. Aminergic transmission in the nerve cord belongs to a small number of primary neurons.
+
+### [[Clark 2011]]
+
+Drosophila melanogaster, sex and age not stated. Tethered flies walking on an air-suspended ball (turning), at 34 °C; two-photon imaging of the calcium indicator TN-XXL in L1 and L2 axon terminals in the medulla, with stimuli at 575 nm. Genetic silencing of L1 or L2 with shibire-ts. Plus a numerical model of an array of Hassenstein-Reichardt correlators.
+
+- [[Clark 2011#^c17|c17]] *interpretation*. Increases in contrast lowering calcium in both L1 terminals and the L2 terminal is consistent with a sign-inverting, histamine-gated chloride channel at the photoreceptor synapse onto L1 and L2.
+
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c21|c21]] *observation*. Light-evoked potentials in every photoreceptor type trigger the release of histamine.
+- [[Currier 2023#^c22|c22]] *observation*. Histamine is made in photoreceptors by histidine decarboxylase; mutants of its gene have normal light-evoked photoreceptor activity but lack downstream responses.
+- [[Currier 2023#^c23|c23]] *observation*. Histamine is an inhibitory transmitter: it opens histamine-gated chloride channels encoded by ort or hisCl1.
+- [[Currier 2023#^c24|c24]] *anatomy*. Ort is found in most postsynaptic targets of photoreceptors; HisCl1 only in lamina glia and R7/R8.
+- [[Currier 2023#^c25|c25]] *observation*. Table 1 lists R1 to R6 as depolarised by ON stimuli and hyperpolarised by OFF stimuli, with a fast monophasic time course, histamine as transmitter, and a role in both ON and OFF motion.
+- [[Currier 2023#^c42|c42]] *observation*. L1 to L3 receive inhibitory histaminergic input from R1 to R6 and respond with graded potentials: they hyperpolarise to a light increment and depolarise to a light decrement.
+- [[Currier 2023#^c56|c56]] *interpretation*. Rescuing ort in only L1, L2 or L3 of ort mutants restores motion processing under some conditions, which suggests partial redundancy.
+
+### [[Dau 2016]]
+
+Drosophila, wild-type Canton-S and the histamine-less null mutant hdc JK910, 3 to 7 days old females (in vivo), 19 ± 1 °C; sharp-electrode intracellular recordings from R1-R6 somata in the intact fly in current clamp, with a 525 nm LED; whole-cell patch clamp of dissociated ommatidia at 20 ± 1 °C; ERG; electron micrographs.
+
+- [[Dau 2016#^c03|c03]] *observation*. Photoreceptors of the histamine-less mutant hdc JK910 rest about 6 mV more depolarised than wild type in darkness, in vivo.
+- [[Dau 2016#^c28|c28]] *interpretation*. Interneuron feedback is an excitatory input to R1-R6 photoreceptors that is stronger in darkness, because the lamina cells receive less histamine and so are more depolarised than in light; hence a photoreceptor's resting potential is more depolarised with feedback than without.
+- [[Dau 2016#^c29|c29]] *interpretation*. The 6 mV higher resting potential in the mutant is explained by lack of inhibitory histaminergic input to lamina monopolar cells and amacrine cells, which depolarises these cells tonically, in darkness and in light, and so raises the excitatory load on R1-R6.
+- [[Dau 2016#^c30|c30]] *interpretation*. Histamine feedforward from the photoreceptor is sign-inverting and hyperpolarising for the lamina cell it reaches.
+- [[Dau 2016#^c32|c32]] *measurement*. In the mutant, the ERG has no on- and off-transients, which the wild type has, and its slow photoreceptor component is smaller (-7.5 ± 1.3 mV against -14.6 ± 0.8 mV in wild type, to a 1 s very bright 640 nm pulse).
+- [[Dau 2016#^c34|c34]] *interpretation*. The mutant is effectively blind because neurotransmission from its photoreceptors to the lamina interneurons is missing, though its photoreceptors may sample light normally; no other transmitter or gap-junction route was found in the ERG or the flight test.
+- [[Dau 2016#^c35|c35]] *observation*. No light-evoked voltage response was found in intracellular penetrations of the mutant's lamina monopolar cells (LMCs).
+- [[Dau 2016#^c36|c36]] *observation*. Feeding histamine to the mutant restores on- and off-transients in the ERG, and lowers the photoreceptors' resting potentials to the wild-type level (the rescued cells differ from the mutant's, p = 0.021, but not from wild type, p = 0.384).
 
 ### [[Davie 2018]]
 
@@ -65,12 +102,49 @@ Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in 
 - [[Davis 2020#^c26|c26]] *anatomy*. At one reconstructed R8 cell's presynaptic sites, cell types with and without histamine receptor expression are often next to the same presynapse; for a reconstructed R7 cell this is not so, and all of R7's targets express a histamine receptor.
 - [[Davis 2020#^c27|c27]] *interpretation*. From the transcripts and the targets' receptors, the authors conclude that R8 cells have a dual histaminergic and cholinergic phenotype; the spatial pattern fits either co-release or separately regulated release from different vesicles at the same sites.
 - [[Davis 2020#^c36|c36]] *interpretation*. Dm9 is predicted to lack GluClα, so that glutamatergic input to Dm9 from Dm8 may be excitatory; Dm9 and Lai are both glutamatergic and express the histamine receptor ort.
+- [[Davis 2020#^c51|c51]] *observation*. Among the cell types profiled, histaminergic output is represented only by the photoreceptor neurons.
+- [[Davis 2020#^c53|c53]] *interpretation*. Photoreceptors specifically express CG8468, an orphan transporter of the SLC16 family, and CG45782 (lovit), an SLC45 family member recently reported as a putative histamine transporter; the article names CG8468 as a candidate vesicular or plasma membrane transporter of histamine, which is unidentified in any species.
+- [[Davis 2020#^c56|c56]] *interpretation*. Dm9 is predicted to receive hyperpolarising input from R7 and R8 through the histamine receptor ort, and excitatory input from L3 and Dm8.
+- [[Davis 2020#^c58|c58]] *interpretation*. L1 cells are taken to hyperpolarise to an increase in luminance, because histamine from the photoreceptors opens ort chloride channels.
 
 ### [[Eckstein 2024]]
 
 Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
 
 - [[Eckstein 2024#^c09|c09]] *observation*. 114 photoreceptor neurons R1-8, which may express histamine and possibly acetylcholine, are predicted octopamine in FlyWire.
+
+### [[Gao 2008]]
+
+Drosophila melanogaster, sex, age and temperature of the anatomy not stated; light and serial-section electron microscopy of the medulla (672 sections of 60 nm), single-cell genetic labelling with ort-promoter drivers; no recording from any cell; behaviour by phototaxis in groups of flies (22 or 33 °C for shibire).
+
+- [[Gao 2008#^c01|c01]] *observation*. Expressing Ort, the histamine-gated chloride channel, in ort mutants with an ort-promoter driver restored the on and off transients of the electroretinogram, which report transmission in the lamina, at least qualitatively.
+- [[Gao 2008#^c02|c02]] *observation*. Expressing Ort only in lamina neurons L1 and L2 rescued the electroretinogram, at least qualitatively, and the optomotor defects of ort mutants.
+- [[Gao 2008#^c03|c03]] *anatomy*. The ort-promoter driver reported expression in lamina neurons L1 to L3.
+- [[Gao 2008#^c04|c04]] *anatomy*. The ort-promoter driver labelled four types of transmedulla neurons, Tm2, Tm5, Tm9 and Tm20, in single-cell clones.
+- [[Gao 2008#^c05|c05]] *anatomy*. The ort-promoter driver also labelled, at a lower frequency, the centrifugal neuron C2, T2, and the medulla cells Dm8, other amacrine-like cells and glia-like cells.
+- [[Gao 2008#^c06|c06]] *observation*. Mi1 did not express Ort although a part of the ort promoter drove expression in it.
+- [[Gao 2008#^c07|c07]] *anatomy*. A HisCl1 promoter driver expressed strongly in the epithelial glia of the lamina and in poorly characterised medulla cells.
+- [[Gao 2008#^c08|c08]] *interpretation*. Flies lacking both known histamine-gated channels, Ort and HisCl1, were not entirely blind and still showed very weak fast phototaxis, which the authors take to mean that some transmission from photoreceptors to the first-order cells may remain.
+
+### [[Garner 2024]]
+
+Adult female D. melanogaster brain, FAFB electron-microscopy volume (FlyWire v783), both optic lobes (the left lamina is partly detached); calcium imaging of ER neurons in 7 to 9 day old females, blue 450 nm stimuli, 2-photon, head-fixed; no recording from a photoreceptor or an optic-lobe cell.
+
+- [[Garner 2024#^c10|c10]] *anatomy*. MeTu3b neurons receive direct inhibitory input from ultraviolet-sensitive R7 photoreceptors and indirect input from blue/green-sensitive R8 cells through Mi15.
+
+### [[Hoeller 2026]]
+
+Connectome analysis, no recording. Male CNS connectome (male-cns:v1.0), right optic lobe, with the FlyWire female brain (v783b, left optic lobe) for one repeat. Eight visual-input cell types seeded a network model of information flow; its predictions were compared with published recordings (Table S2, not opened).
+
+- [[Hoeller 2026#^c27|c27]] *model*. The sign rule used in the signed version is GABA and glutamate minus one, acetylcholine plus one, any other or unknown transmitter plus one.
+
+### [[Juusola 2017]]
+
+Adult Drosophila melanogaster, wild type (Canton-S and Berlin, red-eyed) and the histamine-free mutant hdc JK910, 2 to 10 days old, sex not stated; in vivo sharp-electrode recordings from R1-R6 photoreceptors at 19 or 25 °C (high-speed video of rhabdomeres at 21 °C), reared at 18 °C; and simulations of the authors' stochastic photoreceptor model.
+
+- [[Juusola 2017#^c30|c30]] *measurement*. Dark-adapted histamine-free hdc JK910 photoreceptors had narrower receptive fields (8.44 ± 0.32°, 18 cells) than wild type, by 10.9% (p = 0.0397); light-adapted cells did not differ significantly.
+- [[Juusola 2017#^c31|c31]] *interpretation*. The authors take the wider dark-adapted receptive field of wild type to come from excitatory lateral feedback from lamina cells, pooling signals from neighbouring cartridges, which is lost when photoreceptors release no histamine.
+- [[Juusola 2017#^c32|c32]] *observation*. Histamine-free hdc JK910 photoreceptors cannot pass information to their targets, the lamina monopolar cells and the amacrine cells, and so cannot receive their light-driven feedback; such photoreceptors resolved two moving dots at least as well as wild type.
 
 ### [[Karuppudurai 2014]]
 
@@ -95,6 +169,12 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 
 - [[Minnick 2026#^c11|c11]] *model*. The sign of a neuron's output is +1 for acetylcholine, dopamine, serotonin, octopamine and tyramine and −1 for GABA, glutamate and histamine.
 
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c44|c44]] *model*. A network trained on the transmitters of 59 cell types predicted R8 as histamine; the same network predicted acetylcholine for Mi15, with limited predictions for other transmitters.
+
 ### [[Oh 2013]]
 
 Adult D. melanogaster, mostly 4 to 6 day old females (males in a supplementary figure), 25 °C, 12 h light and 12 h dark or constant darkness; one fly to a glass tube with 4% sucrose and 2% agar; sleep from beam crossings in Drosophila Activity Monitors, with sleep defined as over 5 min of inactivity. Mutants, RNAi, Gal4 drivers and fed histamine. No electrophysiology.
@@ -115,3 +195,16 @@ Adult D. melanogaster, mostly 4 to 6 day old females (males in a supplementary f
 - [[Oh 2013#^c21|c21]] *observation*. Fed histamine did not cut sleep in flies whose PDF neurons were ablated (hid, rpr) or silenced (shibire ts at 29 °C), while it did in controls and in ort-neuron-ablated flies.
 - [[Oh 2013#^c22|c22]] *interpretation*. The HisCl1 receptor is a chloride channel, which would be expected to inhibit a neuron. Yet it is needed in PDF neurons to promote wake, so the authors suggest it may excite them, as chloride channels have been said to do elsewhere.
 - [[Oh 2013#^c23|c23]] *interpretation*. The fly's histamine receptors are histamine-gated chloride channels, unlike the G-protein-coupled receptors of mammals; the authors say a metabotropic histamine receptor is being sought in the fly.
+
+### [[Pang 2024]]
+
+Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
+
+- [[Pang 2024#^c12|c12]] *observation*. In flies null for the histamine-gated chloride channel ort, L2 does not respond to light.
+- [[Pang 2024#^c13|c13]] *observation*. Restoring ort in L2 alone in an ort-null fly brings back the photoreceptor-driven first phase and a biphasic response to both light and dark flashes.
+
+### [[Zheng 2006]]
+
+Adult Drosophila melanogaster, wild-type red-eyed Oregon, and the mutants ort P306, ebony and shibire TS1; 1 to 12 days old for recordings in vivo, a few hours old for dissociated photoreceptors. Sharp-electrode intracellular recordings from R1-R6 photoreceptors (in the retina, and a few axons in the lamina) and from large monopolar cells (LMCs) of the lamina, in vivo at 25.0 ± 0.5 °C unless stated; whole-cell patch clamp of dissociated photoreceptors at 20 °C. Stimulus: a green LED (525 nm) subtending 5° at the cell's receptive-field centre, pulses of 10 ms or a 1 s naturalistic pattern.
+
+- [[Zheng 2006#^c24|c24]] *model*. The model's sign rule: light depolarises the photoreceptor, the LMCs hyperpolarise because the first (histaminergic) synapses invert the sign, their release falls, and so the excitatory feedback to the photoreceptor terminal falls.

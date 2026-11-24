@@ -83,6 +83,22 @@ A theory and simulation study of firing-rate recurrent networks (a "teacher" and
 - [[Beiran 2025#^c08|c08]] *model*. The overall scale of the central-complex weight matrix was set so that the largest eigenvalue has real part 0.8, and only then were gains and biases trained.
 - [[Beiran 2025#^c09|c09]] *model*. In the larval fly premotor-motor teacher, weights come from existing synapses, signed by transmitter identity where it is known, and normalised by the percent of input received by the receiving neuron.
 
+### [[Borst 2025]]
+
+A model, not an experiment. Five adjacent columns of the fly optic lobe, 65 cell types each, every cell a single-compartment conductance-based graded unit; wiring from the electron-microscopy connectome of Shinomiya 2019; fitted to calcium-imaging step responses of 13 cell types from Arenz 2017 and Drews 2020 (tethered flies, by those studies).
+
+- [[Borst 2025#^c06|c06]] *model*. The connectivity matrix was split into an excitatory and an inhibitory matrix with non-negative entries, and a neuron's total excitatory and inhibitory conductance is the sum over its inputs weighted by synaptic strength.
+- [[Borst 2025#^c08|c08]] *model*. Each cell type has an input gain, applied to all its input synapses, and an output gain, applied to all its output synapses, so the relative strengths set by synapse counts are kept.
+- [[Borst 2025#^c34|c34]] *model*. Parameters of different runs were highly correlated within each condition, but differed between models with and without an H-current: input and output gains were in general smaller without it.
+
+### [[Correig 2026]]
+
+A model, not an experiment. FlyWire FAFB v783 connectome (139,255 neurons, 54.5 million synaptic contacts) run as a message-passing network of tanh units with an eye front end of Voronoi cells; trained on synthetic colour, shape and numerosity images.
+
+- [[Correig 2026#^c15|c15]] *model*. The input a neuron receives from a presynaptic neuron is taken to be proportional to the presynaptic activity and to the number of anatomical synapses between the two.
+- [[Correig 2026#^c17|c17]] *model*. Each synaptic gain is the hyperbolic tangent of a learned parameter, so the effective weight lies between minus one and one times the synapse count, and a synapse can become excitatory or inhibitory during learning.
+- [[Correig 2026#^c19|c19]] *model*. The experiments of the main text train only one gain for each connection (edges-only), with neuronal thresholds fixed and a linear decision layer trained as well.
+
 ### [[Dallmann 2026]]
 
 Female Drosophila melanogaster, 2 to 5 days old, raised at 25 °C; whole-cell patch clamp of one identified cell type (the Roadrunner neurons, RRN) in head-fixed flies on an air-supported ball (walking, resting, walking attempts) or tethered in flight. Connectome analysis in FAFB/FlyWire v783 and MANC.
@@ -269,6 +285,13 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 - [[Minnick 2026#^c38|c38]] *model*. Every pathway tested onto an identified neuron conducts at some drive if it supplies at least 2% of that neuron's input, and the seven supplying 0.03% or less do not.
 - [[Minnick 2026#^c39|c39]] *model*. LC4 alone, supplying 2.2% of the giant fibre's input, is silent at 40 Hz drive and conducts from 80 Hz; LPLC2, supplying 6.5%, drives it at 44.7 Hz.
 - [[Minnick 2026#^c53|c53]] *model*. Dopamine-gated depression of the Kenyon-cell to MBON synapses of the aversive compartments takes their mean weight from 0.513 to 0.138 mV after six paired episodes.
+
+### [[Nern 2025]]
+
+Male Drosophila melanogaster, 5 days old, Canton S G1 x w1118; the right optic lobe of one fixed, stained brain, imaged by FIB-SEM at 20 µm slabs; anatomy only (no recording), neurotransmitters predicted from the EM images and checked against FISH and the literature.
+
+- [[Nern 2025#^c38|c38]] *measurement*. In the optic lobe the ratio of presynapses to postsynapses is about 1 to 6, kept across most layers.
+- [[Nern 2025#^c40|c40]] *interpretation*. The fewer connections per presynapse of GABA neurons may mean a more targeted inhibition or a stronger GABA synapse.
 
 ### [[Ozdil 2026]]
 

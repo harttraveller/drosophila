@@ -67,6 +67,12 @@ Adult male Drosophila melanogaster, 5 days old, one animal (sample Z0720-07m), w
 
 - [[Berg 2026#^c06|c06]] *anatomy*. Detection is of presynaptic T-bars and of postsynaptic partners; the text names no other kind of synapse.
 
+### [[Currier 2023]]
+
+A review of the literature on the visual system of Drosophila melanogaster; no data of its own ("No data was generated as part of this manuscript"). Every statement is the review's account of work it cites; animal, sex, age, temperature and preparation are not given for any single result.
+
+- [[Currier 2023#^c26|c26]] *interpretation*. Flies without R1 to R6 have severe defects in the optomotor response under most conditions, yet can respond to optomotor stimuli without direct light on R1 to R6, likely through gap junctions between R7 or R8 and R6.
+
 ### [[Eckstein 2024]]
 
 Adult Drosophila melanogaster, female brain (FAFB-FlyWire, FAFB-Catmaid) and a partial brain (HemiBrain), male ventral nerve cord (MANC) briefly. Electron microscopy of presynaptic sites; a neural network predicts one of six transmitters per synapse, trained on cell types whose transmitter was known from the literature. Nothing about activity or physiology was measured.
@@ -158,6 +164,12 @@ A model, not an animal. The BANC connectome of an adult female brain and ventral
 - [[Minnick 2026#^c35|c35]] *model*. The giant fibre's output onto the tergotrochanteral motor neuron is 13 chemical synapses, 0.5% of that neuron's input, and the pathway does not conduct.
 - [[Minnick 2026#^c36|c36]] *model*. Adding one connection by hand, standing for the electrical part, makes the motor neuron follow the giant fibre from 104 synapse equivalents (7.9% of its input, 19 Hz) and one for one from 208.
 - [[Minnick 2026#^c37|c37]] *anatomy*. The connectome holds only the chemical part of the giant-fibre-to-motor-neuron connection.
+
+### [[Pang 2024]]
+
+Female D. melanogaster, 5 to 8 days after eclosion, raised at 25 °C; head fixed, left optic lobe exposed, room-temperature saline; in vivo two-photon imaging of the voltage indicator ASAP2f in the axon terminals of L1 (medulla layer M1) and L2 (layer M2); 20 ms full-field flashes of 482 nm light from gray; model fitted to those responses.
+
+- [[Pang 2024#^c18|c18]] *interpretation*. A possible cause of the second phase of the L2 dark response is a cell-intrinsic depolarization-activated hyperpolarization (voltage-gated potassium channels, a calcium-activated potassium channel or a calcium-activated chloride channel), or electrical coupling between L1 and L2; none was tested.
 
 ### [[Shiu 2024]]
 

@@ -9,7 +9,7 @@ doi: 10.7554/eLife.50901
 stage: partial
 text: paper/PMC7034979.md
 conditions: Adult Drosophila melanogaster, 4 to 7 days old, sex not sorted (anatomy done in females), reared at 25 °C; nuclei pulled from heads with INTACT or TAPIN using split-GAL4 drivers, RNA-seq (Illumina HiSeq 2500), transcripts in TPM; a two-state mixture model turns TPM into a probability that a gene is on in a cell type. Optic lobe, mushroom body, central complex and muscle cell types.
-read: 2026-11-20, for which cells carry which receptors; the Results (the mixture model, its accuracy, transmitter markers, receptor expression, the three connectome examples), the Discussion and the Methods on inference and on mapping receptors onto synapses; from the publisher's XML. The supplementary Word file (key resources table) was looked at and holds no expression data.
+read: 2026-11-20, for which cells carry which receptors; the Results (the mixture model, its accuracy, transmitter markers, receptor expression, the three connectome examples), the Discussion and the Methods on inference and on mapping receptors onto synapses; from the publisher's XML. The supplementary Word file (key resources table) was looked at and holds no expression data. 2026-11-20, for the eye, from light to the motion detectors; the whole text of paper/PMC7034979.md was searched for the photoreceptor, the lamina and medulla cells, columns and motion detection, and the Introduction, the Results on photoreceptor markers, R8, GABA-A and glutamate receptors in the lamina, the figure legends of Figures 1, 7 (supplement 1), 8 and 9, and the Discussion were read; the supplementary transcriptions were not read for this matter; from the publisher's XML.
 ---
 Transcriptomes of 100 split-GAL4 driver lines covering 67 cell types (mostly of the visual system) were measured from purified nuclei (TAPIN-seq and INTACT-seq). A two-component mixture model turned each gene's transcript abundance into a probability of being expressed. The article uses it to assign transmitters, to survey transmitter receptors, and to read the likely sign of connections in the lamina and medulla.
 
@@ -331,8 +331,127 @@ Transcriptomes of 100 split-GAL4 driver lines covering 67 cell types (mostly of 
     - about:: [[sign of transmission]]
     - note:: Cluster numbers are those of Davie 2018's whole-brain map for the clusters named. Not about receptors: it limits how far a single-cell receptor call can be carried to a named cell type.
 
+- The optic lobes have about 750 visual columns arranged retinotopically, each of similar cellular composition. ^c48
+    - kind:: anatomy
+    - where:: Figure 1A legend
+    - quote:: "The optic lobes have a repetitive structure of ~750 retinotopically arranged visual columns of similar cellular composition."
+    - about:: [[retinotopic map]]
+    - bears-on:: [[Q023 photoreceptor columns|Q023]]
+    - note:: No count of ommatidia is given, and no link between a column and an ommatidium or a direction in the world.
+- The main synaptic region of the lamina holds the processes of some 13,000 cells that belong to only 17 main cell types, 14 neuronal and three glial. ^c49
+    - kind:: anatomy
+    - where:: Figure 1C legend
+    - quote:: "contains processes of some 13,000 cells but these belong to only 17 main cell types: 14 neuronal and three glial"
+    - about:: [[retinotopic map]]
+    - note:: A few lamina tangential cells (Lat) lie outside the main neuropile, by the legend.
+- Some optic lobe cell types have one cell per column; others are less numerous, each cell contributing to several columns. ^c50
+    - kind:: anatomy
+    - where:: Figure 1C legend
+    - quote:: "some cell types are present at one cell per column, while others are less numerous with cells that each contribute to several columns"
+    - about:: [[retinotopic map]]
+    - note:: Which types are which is in Figure 1C, not in the text.
+- Among the cell types profiled, histaminergic output is represented only by the photoreceptor neurons. ^c51
+    - kind:: observation
+    - where:: Results, "Profiles identify candidate neurotransmitter output for most neuron types"
+    - quote:: "which in our dataset is only represented by photoreceptor neurons"
+    - about:: [[histamine]], [[photoreceptor types]]
+    - note:: The quoted clause is about the search for transcription factors that predict histaminergic output. What it says is that no other profiled cell type was histaminergic by the markers.
+- A set of 108 genes marks the photoreceptors against the other profiled cells (expressed in all photoreceptor cell types, in at most two cells outside, and at a higher abundance than in any outside); they include the signalling genes Arr2 and Galphaq and the transporters trpl and Eaat2. ^c52
+    - kind:: observation
+    - where:: Results, "Examining the relation between cell types using transcriptomes"; Figure 4B
+    - quote:: "We used these criteria to identify markers for photoreceptors (n = 108)"
+    - quote:: "genes enriched in photoreceptors include signaling components (*Arr2*, *Galphaq*) and transporters (*trpl*, *Eaat2*) with known physiological roles"
+    - about:: [[photoreceptor types]]
+    - note:: The three criteria are in the sentence before the quote. The text does not say which photoreceptor drivers were grouped; the profiled drivers are R1-6, R7 and R8 by [[Davis 2020#^c10]], [[Davis 2020#^c16]] and [[Davis 2020#^c23]].
+- Photoreceptors specifically express CG8468, an orphan transporter of the SLC16 family, and CG45782 (lovit), an SLC45 family member recently reported as a putative histamine transporter; the article names CG8468 as a candidate vesicular or plasma membrane transporter of histamine, which is unidentified in any species. ^c53
+    - kind:: interpretation
+    - where:: Results, "Co-expression of canonical small molecule transmitters with non-canonical transmitters is widespread"
+    - quote:: "This gene might represent a candidate vesicular or plasma membrane transporter of histamine, which remains unidentified in any species."
+    - quote:: "We also observed photoreceptor-specific expression of *CG45782* (*lovit*), a member of the SLC45 sucrose transporter family recently reported as a putative histamine transporter"
+    - about:: [[histamine]], [[photoreceptor response]]
+    - note:: The expression is a measurement; that CG8468 carries histamine is the authors' guess and is untested here. Xu and Wang 2019 is cited for lovit.
+- The inner (colour vision) R8 photoreceptors carry the tagged cholinergic protein VAChT-HA in their medulla terminals, including the dorsal rim R8 cells, which are specialised for polarised light and express rhodopsin Rh3, otherwise expressed in R7 cells. ^c54
+    - kind:: observation
+    - where:: Results, "Presynaptic cholinergic markers and absence of histamine receptors in some postsynaptic targets"; Figure 8A
+    - quote:: "including the specialized polarized light-responsive R8-cells in the dorsal rim of the medulla"
+    - quote:: "The latter express the rhodopsin Rh3 (which is otherwise expressed in R7s"
+    - about:: [[photoreceptor types]], [[acetylcholine]]
+    - note:: The statement about Rh3 in the dorsal rim cites Fortini and Rubin 1990 and is not shown by this article. In the dorsal rim R7 and R8 cells project to very similar medulla layers (Figure 8 legend).
+- Dm9 is a major presynaptic and postsynaptic partner of both R7 and R8, and is the only identified R7 or R8 target with both properties; other known targets appear to form few or no feedback synapses onto them. ^c55
+    - kind:: anatomy
+    - where:: Results, "Comparisons of cell shape, synaptic connectivity and receptor expression…"
+    - quote:: "Dm9 is both a major pre- and postsynaptic partner of R7 and R8; it is the only identified R7/R8 target with these properties (other known R7 or R8 targets appear to form few if any feedback synapses on these cells)."
+    - about:: [[photoreceptor types]], [[synapse count]]
+    - note:: From the medulla reconstruction of Takemura et al. 2013 and 2015 by the article's framing; no synapse numbers are given in the text.
+- Dm9 is predicted to receive hyperpolarising input from R7 and R8 through the histamine receptor ort, and excitatory input from L3 and Dm8. ^c56
+    - kind:: interpretation
+    - where:: Results, "Comparisons of cell shape, synaptic connectivity and receptor expression…"
+    - quote:: "Dm9 cells are predicted to receive hyperpolarizing R7 and R8 input via ort and excitatory input from the photoreceptor targets L3 and Dm8"
+    - about:: [[histamine]], [[sign of transmission]], [[visual interneuron responses]]
+    - note:: A prediction from receptor transcripts and connectivity, not recorded. Compare [[Davis 2020#^c36]], where the excitatory input from Dm8 rests on the absence of GluClα.
+- Dm9 receives input from photoreceptors of different spectral tuning, directly from R7 and R8 and indirectly from R7 through Dm8 and from R1-6 through L3. ^c57
+    - kind:: anatomy
+    - where:: Results, "Comparisons of cell shape, synaptic connectivity and receptor expression…"; Figure 9J
+    - quote:: "Dm9 cells receive input from photoreceptor neurons with different spectral tuning. This input involves direct (R7, R8) and indirect pathways (R7 via Dm8, R1-6 via L3)"
+    - about:: [[photoreceptor types]], [[retinotopic map]]
+    - note:: The article suggests this could support a role in colour processing and matches Dm9 to an unidentified ort-expressing type proposed for R7 and R8 colour opponency (Schnaitmann et al. 2018).
+- L1 cells are taken to hyperpolarise to an increase in luminance, because histamine from the photoreceptors opens ort chloride channels. ^c58
+    - kind:: interpretation
+    - where:: Results, "Potentially excitatory GABA-A receptors in lamina monopolar cells"; Figure 9C
+    - quote:: "L1 cells hyperpolarize in response to luminance increases (as histamine from photoreceptors opens ort chloride channels)."
+    - about:: [[visual interneuron responses]], [[histamine]], [[sign of transmission]], [[graded transmission]]
+    - note:: Stated as the premise of the illustrated circuit, not measured in this article. The expression of ort in L1 is [[Davis 2020#^c25]]. No size or time course is given.
+- The reduced glutamate secretion that follows is thought to depolarise L1 targets such as Mi1, through closing of GluClα channels. ^c59
+    - kind:: interpretation
+    - where:: Results, "Potentially excitatory GABA-A receptors in lamina monopolar cells"; Figure 9C
+    - quote:: "The resulting reduced secretion of glutamate is thought to depolarize L1 targets such as Mi1 (via closing of *GluClalpha* channels)."
+    - about:: [[visual interneuron responses]], [[glutamate receptors]], [[sign of transmission]], [[graded transmission]]
+    - bears-on:: [[Q031 where glutamate excites|Q031]]
+    - note:: "Thought to" is the article's wording; the transmitter of L1 is glutamate by the article's markers (see [[Davis 2020#^c38]] for Mi1 as cholinergic). Whether the sign inverts in the fly is not tested here.
+- One speculative scenario: C2 cells, like Mi1, depolarise to light, and the GABA-gated cation channels (Grd and Lcch3) in L1 let C2 feed back negatively onto L1, returning its membrane potential nearer rest and speeding its response to later luminance changes. ^c60
+    - kind:: interpretation
+    - where:: Results, "Potentially excitatory GABA-A receptors in lamina monopolar cells"
+    - quote:: "One plausible, though speculative scenario, is that similar to Mi1, C2 cells also depolarize in response to light."
+    - quote:: "GABA-gated cation channels in L1 (formed by Grd and Lcch3) would enable negative feedback (counter-acting) from C2 to L1, which for example could return the membrane potential closer to resting levels – speeding up the response to subsequent luminance changes."
+    - about:: [[visual interneuron responses]], [[GABA]], [[sensory adaptation]], [[graded transmission]]
+    - note:: The article says that telling this apart from the other possibilities needs future experiments.
+- If the GABA-A receptors in L1 were instead ordinary chloride channels, GABA would resemble the light response of L1 and give positive feedback, which the article finds less consistent with the transient response of L1 and L2 to light. ^c61
+    - kind:: interpretation
+    - where:: Results, "Potentially excitatory GABA-A receptors in lamina monopolar cells"
+    - quote:: "By contrast, opening of conventional GABA-A receptors (GABA-gated chloride channels) in L1 would resemble a light response (opening of histamine-gated chloride channels), and thus provide positive (reinforcing) feedback in this case."
+    - quote:: "The latter possibility appears less consistent with the transient nature of the L1 (and L2) response to light"
+    - about:: [[visual interneuron responses]], [[GABA]], [[sensory adaptation]], [[graded transmission]]
+    - note:: The transience of L1 and L2 is cited from Jarvilehto and Zettler 1971 and Laughlin and Hardie 1978 and is not shown here; see Leads.
+- L1 is the main input to both C2 and C3 cells, followed by the cholinergic L1 targets L5 and Mi1; the connections between L1 and C2 are strong and reciprocal. ^c62
+    - kind:: anatomy
+    - where:: Results, "Potentially excitatory GABA-A receptors in lamina monopolar cells"; Figure 9C
+    - quote:: "Conversely, L1 is the main input to both C2 and C3 cells, followed by the cholinergic L1 targets L5 and Mi1."
+    - quote:: "These strong connections (illustrated for C2 in Figure 9C)"
+    - about:: [[synapse count]], [[visual interneuron responses]]
+    - note:: By the article's reading of the lamina and medulla reconstructions; no counts are given in the text. Together with [[Davis 2020#^c43]] this makes an L1, C2 loop.
+- A proposed depolarising feedback from photoreceptor targets lets photoreceptors operate over a very wide range of light levels, from moonlight to bright sunlight; the article suggests that Lai cells, which express ort and so are thought to hyperpolarise in light, release more glutamate and give this feedback through EKAR in the photoreceptors. ^c63
+    - kind:: interpretation
+    - where:: Results, "Comparisons of cell shape, synaptic connectivity and receptor expression…"
+    - quote:: "Photoreceptor neurons function over an extremely wide range of light levels, from moonlight to bright sunlight."
+    - quote:: "increased glutamate release from Lai could provide such light-dependent feedback via EKAR in R-cells"
+    - about:: [[photoreceptor response]], [[sensory adaptation]], [[glutamate]], [[glutamate receptors]]
+    - note:: The mechanism that raises photoreceptor output at low light and lowers it at higher light is proposed by Zheng et al. 2009; reduced photoreceptor responses at low light after loss of Lai output or EKAR function are from Hu et al. 2015. Neither is measured in this article.
+- T1 and L3 do not express VGlut, but may influence glutamate levels in the lamina through the plasma membrane glutamate transporter Eaat1, which is strongly expressed in T1 rather than in glia. ^c64
+    - kind:: interpretation
+    - where:: Results, "Diverse patterns of glutamate receptor expression in the targets of a single local interneuron type in the lamina"
+    - quote:: "T1 and L3, while not expressing *VGlut*, might also influence glutamate levels in the lamina via the *Eaat1* plasma membrane glutamate transporter."
+    - about:: [[glutamate]], [[visual interneuron responses]]
+    - note:: The expression is a transcript call; the effect on lamina glutamate is the authors' suggestion. T1 releases none of the four fast transmitters by [[Davis 2020#^c20]].
+- T4 and T5 cells each divide into four subtypes that prefer motion in one of four cardinal directions and differ in anatomy, among other things the lobula plate layer to which they project. ^c65
+    - kind:: anatomy
+    - where:: Results, "Examining the relation between cell types using transcriptomes"
+    - quote:: "T4 and T5 cells can each be further divided into four subtypes that preferentially respond to motion in one of four cardinal directions and differ in anatomical details such as the lobula plate layer to which they project axons."
+    - about:: [[motion detection]]
+    - note:: Stated as background without a citation. The article's split-GAL4 lines do not isolate single subtypes, so the T4 and T5 profiles are of mixed subtypes.
+
 ## Leads
 
+- Eye matter, read 2026-11-20: the article holds no measurement of a photoreceptor's or a lamina cell's voltage, no optics, no mechanism or tuning of motion detection, and no graded-synapse transfer. What it gives for the eye is the transmitter and receptor map ([[Davis 2020#^c14]] to [[Davis 2020#^c44]]) and the circuit readings in [[Davis 2020#^c48]] to [[Davis 2020#^c65]]. The ON and OFF motion detection pathways supply T4 and T5, respectively (Takemura et al. 2017; Shinomiya et al. 2019, as cited in the Figure 7, supplement 1 legend); the functional signs of the inputs to T4 and T5 (Strother et al. 2017); photoreceptors release histamine (Hardie 1987; Sarthy 1991); HisCl1 and ort mediate histaminergic transmission by photoreceptors (Pantazis et al. 2008); transient responses of L1 and L2 to light (Jarvilehto and Zettler 1971; Laughlin and Hardie 1978); depolarising feedback onto photoreceptors that sets output over the range of light levels (Zheng et al. 2009); T1 function (Tuthill et al. 2013); R7 and R8 colour opponency and Dm9 (Schnaitmann et al. 2018). All are to be read there.
 - The expression table by cell type and gene (probabilities and TPM): the interactive table at http://www.opticlobe.com (not fetched; "to be looked at by hand" in the fetch record below), and the raw and processed transcriptome data at NCBI GEO, accession GSE116969. The article's Supplementary file 1 holds (A) all drivers, (B) RNA-seq samples, (C) benchmark entries, (D) marker genes, (E) anatomy details, (F) buffers; none is the expression matrix. The figure 7A heatmap of receptor calls has no source-data table in the text read. The code (http://github.com/fredpdavis/opticlobe) is cloned in `repo/opticlobe/` and holds sample lists and the Stan models, not the called matrix, as far as the folder listing shows.
 - Glutamate receptor calls for the lamina (Figures 7A, 9F) and a GABA-A table (Figure 9B) are only in the figures, not in the text read. A reader should take them from opticlobe.com or the GEO data.
 - Kenyon cells cholinergic: Barnstedt et al. 2016; Crocker et al. 2016. ChAT, Gad1 and VGlut in Mi1, Mi4 and Mi9, by FISH and immunolabelling: Long et al. 2017; Takemura et al. 2017. Earlier transmitter assignments by reporter transgenes that this article disagrees with: Raghu and Borst 2011; Varija Raghu et al. 2011; Raghu et al. 2013.

@@ -1,4 +1,355 @@
-## Sources
+---
+kind: source
+key: behnia-2014
+title: "Processing properties of ON and OFF pathways for Drosophila motion detection"
+authors: Behnia R, Clark DA, Carter AG, Clandinin TR, Desplan C
+year: 2014
+journal: Nature
+doi: 10.1038/nature13427
+stage: partial
+text: paper/PMC4243710.md
+conditions: Drosophila melanogaster, sex not stated, 1 to 2 days after eclosion, awake and immobilised, at room temperature (no number given); in vivo whole-cell current-clamp recording from the cell body of one medulla neuron per fly; light from a projector on a screen in front of the fly; voltage only, no spikes reported either way.
+read: 2026-11-20, for the eye, from light to the motion detectors; the whole text, the Methods, the Extended Data legends and the figure legends; from the publisher's XML. The figures themselves were not seen (no PDF), so no value was read from a plot.
+---
+Whole-cell patch recordings in the living fly from four medulla neurons that follow the lamina cells L1 and L2: Mi1, Tm3 (after L1) and Tm1, Tm2 (after L2). Their voltage was recorded to light steps, flashes, moving bars and a Gaussian noise flicker; a linear filter and a static nonlinearity were fitted to each, and the fitted filters were used as the two inputs of a Hassenstein-Reichardt correlator in a model.
+
+## Conditions
+
+- Animal: *Drosophila melanogaster*; strain given only as the Gal4 lines used to mark the cell (686-Gal4 for Tm2, Bsh-Gal4 for Mi1, R13E12-Gal4 for Tm3, 27b-Gal4 for Tm1, otd-Gal4 for Tm2). Sex: not stated. Age: briefly anaesthetised with carbon dioxide within 1 to 2 days of eclosion, tested at least 3 hours later.
+- Reared at 25 C; recorded "at room temperature" (no number given).
+- Preparation: awake, immobilised in foil; a window cut in the back of the head at the edge of the retina to reach the cell bodies of medulla cortex neurons; the eyes were facing down under the foil. Electrodes 6 to 12 MOhm. One neuron was recorded per fly. Recordings were discarded if input resistance or resting potential changed greatly.
+- The recording is from the cell body, not the axon terminal: the authors say that this "may only approximate the true axonal response of the neurons" ([[Behnia 2014#^c35]]).
+- Holding: a small constant hyperpolarising current (0 to 5 pA) was injected after break-in in most cells, to bring the potential near -60 mV ([[Behnia 2014#^c22]]).
+- Stimulus: grey-scale images on a screen 55 mm by 55 mm, 40 mm from the fly; mean radiance 1.1 W/Sr/m2, about 250 cd/m2; updated at 240 Hz. Full-field flashes and steps, bars moving at 100 and 400 degrees a second, a full-field Gaussian flicker (standard deviation 50% contrast, exponential correlation time 10 ms, 10 s long), and for the model data a grid of 256 squares, each about 5 degrees across, each with Gaussian noise of correlation time 50 ms, 200 s long.
+- Numbers of cells differ by figure: step and flash responses Mi1 7, Tm3 10, Tm1 10, Tm2 11 (Extended Data Figure 1); noise filters Mi1 7, Tm3 11, Tm1 15, Tm2 14 (Figure 3); spatio-temporal filters Mi1 4, Tm3 8, Tm1 8, Tm2 7 (Extended Data Figure 6); moving bars 2, 2, 2 and 3 (Extended Data Figure 3).
+- Analysis: a linear filter by the method of Baccus and Meister 2002, voltage first passed through a 60 Hz notch and a high-pass at 0.008 Hz; the static nonlinearity is the actual response binned against the linear prediction.
+- Cells that were "tonic" (Mi1, 65%; Tm3, 18%) were excluded from every analysis by the authors ([[Behnia 2014#^c24]]). Everything below that is said of Mi1 and Tm3 is of the "transient" class unless stated.
+- No photoreceptor, lamina cell, T4 or T5 was recorded. No voltage is given in millivolts in the text; amplitudes are given only as fractions of one another.
+
+## Claims
+
+- Mi1 and Tm3 depolarise strongly and transiently at the onset of a 1 s light step, and then hyperpolarise briefly to below the level before the step at light offset. ^c01
+    - kind:: measurement
+    - where:: Results, first paragraph on step responses; Figure 2A; Extended Data Figure 1A
+    - quote:: "Both Mi1 and Tm3 responded with a strong, transient depolarization at the onset of a 1 s light step, and then transiently hyperpolarized to below pre-stimulus levels at light offset"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+    - note:: Steps from dark; the text gives no millivolt amplitude.
+- In Mi1 the hyperpolarisation at light offset is 11% (SEM 3.5%) of the depolarisation at onset. ^c02
+    - kind:: measurement
+    - where:: Results; Extended Data Figure 1C
+    - quote:: "in Mi1, the offset hyperpolarization amplitude was only 11% (SEM=3.5%) of the onset depolarization"
+    - about:: [[visual interneuron responses]]
+    - note:: n = 7 cells by the legend of Extended Data Figure 1.
+- In Tm3 the hyperpolarisation at light offset is 36.6% (SEM 7.1%) of the depolarisation at onset. ^c03
+    - kind:: measurement
+    - where:: Results; Extended Data Figure 1C
+    - quote:: "while in Tm3, this fraction was 36.6% (SEM=7.1%)"
+    - about:: [[visual interneuron responses]]
+    - note:: n = 10 cells by the legend of Extended Data Figure 1.
+- A 200 ms flash gives Mi1 and Tm3 a sharper depolarisation than a 1 s step, the hyperpolarisation at offset cutting short the depolarisation. ^c04
+    - kind:: observation
+    - where:: Results; Figure 2A left
+    - quote:: "A brief flash of light (200 ms) elicited a sharper depolarization in both cells, with the offset hyperpolarization terminating the depolarization phase of the response"
+    - about:: [[visual interneuron responses]]
+- Tm1 and Tm2 hyperpolarise at light onset and depolarise strongly at light offset: the opposite of Mi1 and Tm3. ^c05
+    - kind:: measurement
+    - where:: Results; Figure 2B; Extended Data Figure 1B
+    - quote:: "Tm1 and Tm2 hyperpolarized at light onset, and depolarized strongly at light offset"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- In Tm1 the hyperpolarisation at light onset is 26.1% (SEM 3.8%) as large as the depolarisation at offset. ^c06
+    - kind:: measurement
+    - where:: Results; Extended Data Figure 1C
+    - quote:: "The hyperpolarization of Tm1 evoked by stimulus onset was 26.1% (SEM=3.8%) as large as the depolarization evoked at offset"
+    - about:: [[visual interneuron responses]]
+    - note:: n = 10 cells by the legend of Extended Data Figure 1.
+- In Tm2 the hyperpolarisation at light onset is 17.7% (SEM 2.3%) as large as the depolarisation at offset. ^c07
+    - kind:: measurement
+    - where:: Results; Extended Data Figure 1C
+    - quote:: "for Tm2, this number was 17.7% (SEM=2.3%)"
+    - about:: [[visual interneuron responses]]
+    - note:: n = 11 cells by the legend of Extended Data Figure 1.
+- When flashes follow each other rapidly, these cells repolarise while the voltage is still peaking or decaying from the flash before. ^c08
+    - kind:: observation
+    - where:: Results; Figure 2B middle
+    - quote:: "rapid sequential presentations of light caused repolarization of these cells while their membrane potential was still peaking or decaying from a previous flash"
+    - about:: [[visual interneuron responses]]
+    - note:: The sentence is said of Tm1 and Tm2 in the text, and the middle panel cited is Figure 2B; the stimulus is four consecutive flashes (250 ms by Extended Data Figure 1, 500 ms by the legend of Figure 2).
+- Mi1, Tm3, Tm1 and Tm2 all keep a sustained response through a 5 s brightness increment or decrement from an intermediate grey. ^c09
+    - kind:: observation
+    - where:: Results; Extended Data Figure 2
+    - quote:: "All four neurons displayed a sustained response for both brightness increments and decrements"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: The sustained part is given as a fraction of the peak in the legend of Extended Data Figure 2; the text gives no fraction. The legend says that all but a few of the distributions differ from zero (P below 0.05).
+- The amplitude of the response of Mi1, Tm3, Tm1 and Tm2 to a moving bar does not depend on the direction of motion: they are not direction selective. ^c10
+    - kind:: observation
+    - where:: Results; Extended Data Figure 3
+    - quote:: "All four neurons responded to moving bars with a sharp depolarization (Extended data Figure 3A and B) but the amplitude of these responses was independent of the direction of motion"
+    - quote:: "The response amplitude was independent of the direction of motion in all cases."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Bars at 100 and 400 degrees a second, four directions, only 2 to 3 cells each. White bar on dark for Mi1 and Tm3, black bar on light for Tm1 and Tm2, so all four depolarise to the bar.
+- The mean responses of Mi1 and Tm3 to the same noise flicker are very alike (correlation 0.91 between the mean traces). ^c11
+    - kind:: measurement
+    - where:: Results; Figure 3A
+    - quote:: "The responses of Mi1 and Tm3 to the noise stimuli were very similar (r=0.91 between mean response traces)"
+    - about:: [[visual interneuron responses]]
+- The mean responses of Tm1 and Tm2 to the same noise flicker are alike (correlation 0.90 between the mean traces). ^c12
+    - kind:: measurement
+    - where:: Results; Figure 3D
+    - quote:: "Mean Tm1 and Tm2 responses to these noise stimuli were also similar to one another (r=0.90)"
+    - about:: [[visual interneuron responses]]
+- The linear temporal filter of Mi1 and Tm3 has a large positive lobe, which keeps the sign of the contrast, and a shallow negative lobe. ^c13
+    - kind:: measurement
+    - where:: Results; Figure 3B left and legend; Extended Data Figures 4A, 5A, 5B
+    - quote:: "temporal filters that comprised a large positive lobe reflecting a sign-conserving relationship between the input contrast and the neural response"
+    - quote:: "The filters are comprised of a large positive lobe (arrow) and shallow negative lobe"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+- The linear temporal filter of Tm1 and Tm2 has a large negative lobe, which inverts the sign of the contrast, and a shallow positive lobe. ^c14
+    - kind:: measurement
+    - where:: Results; Figure 3D, E left and legend; Extended Data Figures 4B, 5E, 5G
+    - quote:: "temporal filters that included a large negative lobe, reflecting a sign-inversion between the contrast input and the neural response"
+    - quote:: "The filters are comprised of a large negative lobe (arrow) and a shallow positive lobe"
+    - about:: [[visual interneuron responses]], [[sign of transmission]]
+- The Mi1 filter peaks on average 71 ms (SEM 3.8 ms) after a contrast change. ^c15
+    - kind:: measurement
+    - where:: Results; Figure 3B right
+    - quote:: "For Mi1 the average peak response time was 71 ms after a contrast change (SEM=3.8 ms)"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Noise of correlation time 10 ms, full field, 50% contrast; recorded at the cell body.
+- The Tm3 filter peaks on average 53 ms (SEM 5.2 ms) after a contrast change. ^c16
+    - kind:: measurement
+    - where:: Results; Figure 3B right
+    - quote:: "it was 53 ms (SEM=5.2 ms) for Tm3"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The Tm1 filter peaks on average 56 ms (SEM 3.8 ms) after a contrast change. ^c17
+    - kind:: measurement
+    - where:: Results; Figure 3E right
+    - quote:: "the average peak time was 56 ms (SEM=3.8 ms) for Tm1"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The Tm2 filter peaks on average 43 ms (SEM 2.7 ms) after a contrast change. ^c18
+    - kind:: measurement
+    - where:: Results; Figure 3E right
+    - quote:: "43 ms (SEM=2.7 ms) for Tm2"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The Mi1 filter peaks 18 ms later than the Tm3 filter. ^c19
+    - kind:: measurement
+    - where:: Results; Figure 3B right and legend
+    - quote:: "a difference of 18 ms existed between the peak times of the filters for Mi1 and Tm3"
+    - quote:: "There is, on average, an 18ms delay between the peak of Mi1 filters and Tm3 filters."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Given as significant (p below 0.01, a t-test). A small difference between two means each with an error of 4 to 5 ms.
+- The Tm1 filter peaks 13 ms later than the Tm2 filter. ^c20
+    - kind:: measurement
+    - where:: Results; Figure 3E right and legend
+    - quote:: "The difference in latency between the two cells was 13 ms"
+    - quote:: "The average delay between the peak of Tm1 and Tm2 filters is 13ms."
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Given as significant (p below 0.002).
+- The responses of Mi1, Tm3, Tm1 and Tm2 to the noise flicker are robust and reproducible, with no systematic difference between identical presentations. ^c21
+    - kind:: observation
+    - where:: Methods, "Visual stimulation"; Extended Data Figure 4
+    - quote:: "the response of each of the four cell types to this stimulus was robust and highly reproducible, with no systematic differences observed across identical presentations of the same stimulus"
+    - about:: [[visual interneuron responses]]
+    - note:: The statement is about all four cell types, not only Mi1 and Tm3; the coherence of each is in Extended Data Figure 4C, the values not given in the text.
+- The recorded cells sit near -60 mV once a small current is injected, and the authors say that holding between -50 and -60 mV did not change the character of the light responses; they take that range to span the likely physiological resting potentials. ^c22
+    - kind:: observation
+    - where:: Methods, "Electrophysiology"
+    - quote:: "in order to bring the membrane potential close to −60 mV, which had no effects on the character of light responses while the potential was in the range of −50mV to −60mV, spanning the likely range of physiological resting potentials"
+    - about:: [[resting membrane potential]], [[visual interneuron responses]]
+    - note:: The resting level is not measured here: it is set by the holding current (0 to 5 pA) and the "likely" range is the authors' view. The cell type it applies to is not stated, so it is read as all four.
+- Against the light-step responses, the noise flicker gives smaller differences between the responses to brightness increments and decrements. ^c23
+    - kind:: observation
+    - where:: Results; Figure 3C, F
+    - quote:: "The noise stimuli evoked smaller response asymmetries than those observed with brightness steps"
+    - quote:: "possibly because these stimuli use smaller changes in intensity than our step stimuli"
+    - about:: [[visual interneuron responses]]
+    - note:: The reason given is the authors' guess.
+- Two classes of Mi1 were found. In the "tonic" class, 65% of the recorded Mi1 cells, the cell depolarised to a brightness increment, stayed depolarised for as long as the light was on and returned to its earlier level only when the light went off. ^c24
+    - kind:: observation
+    - where:: Methods, "Electrophysiology"; Extended Data Figures 2, 9
+    - quote:: "The second class (65% of recorded Mi1 neurons) comprised cells that depolarized in response to brightness increments, but responded tonically (i.e., persistently) during light presentation and returned to pre-step levels only when the light was turned off"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: This cuts against the transient Mi1 on which the rest of the note stands: more than half the Mi1 cells recorded were of the other kind.
+- Tonic Mi1 cells depolarise fully to very small increases in light and, being then depolarised, cannot respond strongly to a further increase. ^c25
+    - kind:: observation
+    - where:: Methods, "Electrophysiology"; Extended Data Figure S2B
+    - quote:: "These Mi1 neurons depolarized fully in response to very small increases in light and, given their elevated membrane potential, could not respond strongly to further brightness increments"
+    - about:: [[visual interneuron responses]], [[sensory adaptation]]
+    - note:: "Figure S2B" is as the text writes it; the legends in the file are Extended Data Figure 9 (a, b). A saturation of the response with light.
+- A Mi1 cell can pass from the transient class to the tonic class over a few minutes and then stays tonic; the reverse was never seen. ^c26
+    - kind:: observation
+    - where:: Methods, "Electrophysiology"
+    - quote:: "In some instances, cells switched from the transient class to this tonic class over a few minutes, and remained tonic thereafter. The converse switch from tonic to transient was never observed."
+    - about:: [[visual interneuron responses]]
+- A small fraction of Tm3 cells (18%) showed the same tonic behaviour. ^c27
+    - kind:: observation
+    - where:: Methods, "Electrophysiology"
+    - quote:: "A similar phenomenon was also observed in a small fraction of Tm3 neurons (18%)"
+    - about:: [[visual interneuron responses]]
+- The authors judge the tonic Mi1 and Tm3 recordings non-physiological, and leave them out of all later analyses. ^c28
+    - kind:: interpretation
+    - where:: Methods, "Electrophysiology"
+    - quote:: "For these reasons we believe that the tonic neuronal measurements are non-physiological, and have excluded those neurons’ responses from all subsequent analyses."
+    - about:: [[visual interneuron responses]]
+    - note:: A belief, not shown: the reasons given are the switch from transient to tonic over minutes, never the reverse, and the saturation. A model that wants the fly's Mi1 should know that a majority of recordings were set aside.
+- From the nonlinearities fitted to the noise responses, Mi1 and Tm3 respond more strongly to brightness increments than to decrements. ^c29
+    - kind:: measurement
+    - where:: Results; Figure 3C; Extended Data Figures 5B, 5D
+    - quote:: "the nonlinearities extracted for Mi1 and Tm3 revealed that these cells respond more strongly to brightness increments than to decrements"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- From the nonlinearities fitted to the noise responses, Tm1 and Tm2 are less hyperpolarised by brightness increments and more depolarised by brightness decrements than the linear prediction. ^c30
+    - kind:: measurement
+    - where:: Results; Figure 3F; Extended Data Figures 5F, 5H
+    - quote:: "both Tm1 and Tm2 neurons were less hyperpolarized in response to brightness increments and more depolarized in response to brightness decrements than predicted by the linear model"
+    - about:: [[visual interneuron responses]], [[graded transmission]]
+- The authors call the different gains for increments and decrements partial half-wave rectification. ^c31
+    - kind:: interpretation
+    - where:: Results
+    - quote:: "Such differences in gain for brightness increments and decrements reflect partial half-wave rectification"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The authors take the more linear responses of Mi1 and Tm3, compared with Tm1 and Tm2, to be why the light-edge model is less selective. ^c32
+    - kind:: interpretation
+    - where:: Results; Figure 4C
+    - quote:: "due to the more linear responses measured in Mi1 and Tm3 as compared to Tm1 and Tm2"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+- The filters of Mi1 and Tm3, and of Tm1 and Tm2, act as band-pass filters: they suppress high-frequency input. ^c33
+    - kind:: interpretation
+    - where:: Results, discussion of delays
+    - quote:: "since both filters we measured both act as band pass filters, they suppress high frequency inputs, while still producing delay differences between the channels"
+    - about:: [[visual interneuron responses]], [[motion detection]]
+    - note:: Said of the measured filters in general, in the discussion of the two pairs; the text shows no frequency response of its own for this, only the Fourier amplitudes of Extended Data Figure 7a, b.
+- The delay between Mi1 and Tm3 (and Tm1 and Tm2) is roughly ten times smaller than the delay of the idealised motion detector models that fit many experiments. ^c34
+    - kind:: interpretation
+    - where:: Results, discussion of delays
+    - quote:: "The relative delays we measured between the peak responses in these cells is roughly 10 times smaller than previously calculated for idealized motion detector models that fit a host of experimental data."
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: In the idealised model one channel is unfiltered and the other low-pass with time constant of about 150 ms for a 1 Hz optimum ([[Behnia 2014#^c43]]).
+- The authors point out that the recordings are at the cell body and the synapses onto T4 and T5 may add delay, so the true delays between the channels may be longer. ^c35
+    - kind:: interpretation
+    - where:: Results, discussion of delays
+    - quote:: "we performed somatic recordings that may only approximate the true axonal response of the neurons"
+    - quote:: "could impose additional delays to either input channel prior to a correlation operation"
+    - about:: [[motion detection]], [[graded transmission]], [[synaptic delay]]
+- Mi1 has processes at layers M1 and M5 of the medulla and ends in the most proximal layers; Tm3 has processes at M1 and M5 and goes to the proximal medulla and the superficial layers of the lobula. ^c36
+    - kind:: anatomy
+    - where:: Extended Data Figure 8 legend
+    - quote:: "Mi1 neurons present processes at the level of M1 and M5 and terminate in the most proximal layers of the medulla."
+    - quote:: "Tm3 neurons present processes at the medulla layers M1 and M5 and project to proximal layers of the medulla and superficial layers of the lobula."
+    - about:: [[retinotopic map]], [[visual interneuron responses]]
+    - note:: Single-cell clones (flip-out for Mi1, twin-spot MARCM for Tm3); the 686-Gal4 line also sparsely labels Tm2, which was told apart visually and functionally.
+- Mi1 and Tm3 together with L1 are placed in the light-edge pathway and Tm1 and Tm2 with L2 in the dark-edge pathway, the authors' scheme. ^c37
+    - kind:: interpretation
+    - where:: Results, last paragraph before Methods; Figure 1B legend
+    - quote:: "our data are consistent with a model in which Mi1 and Tm3 represent central components of the input channels of a correlator detecting moving light edges, while Tm1 and Tm2 represent analogous components for a correlator that is tuned to detect moving dark edges"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+    - note:: What they conclude from the recordings and the model, not a direct measurement of T4 or T5.
+- The authors say the asymmetric responses to increments and decrements support separate ON and OFF channels. ^c38
+    - kind:: interpretation
+    - where:: Results
+    - quote:: "The asymmetric responses of these four neurons to brightness increments and decrements corroborates previous studies that argued for separate processing of ON and OFF inputs by distinct channels"
+    - about:: [[motion detection]], [[visual interneuron responses]]
+- If Mi1 is delayed relative to Tm3, direction selectivity in T4 could arise by combining the two with opposite signs onto T4, one inhibitory and one excitatory. ^c39
+    - kind:: interpretation
+    - where:: Results
+    - quote:: "the observed direction selectivity in T4 could be accomplished by combining Mi1 and Tm3 inputs with opposite signs onto T4 (one inhibitory and the other excitatory)"
+    - about:: [[motion detection]], [[sign of transmission]]
+    - note:: A suggestion from the earlier anatomy of the receptive fields; not tested here.
+- A correlator model whose two inputs are the measured Mi1 and Tm3 filters and nonlinearities has its peak response at about 1 Hz when driven by moving sine waves of 20% contrast; so does one built from Tm1 and Tm2. ^c40
+    - kind:: model
+    - where:: Results; Figure 4B
+    - quote:: "we observed a peak response at approximately 1 Hz for both the Mi1/Tm3 and the Tm1/Tm2 models"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: The filters used are those from the 200 s grid noise experiment (Extended Data Figure 6), not those of Figure 3.
+- The authors say this temporal-frequency optimum compares favourably with those measured in blowflies and Drosophila. ^c41
+    - kind:: interpretation
+    - where:: Results
+    - quote:: "This computed TFO compares favorably to the optima measured in blowflies and *Drosophila*"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: The measured optima are in ref. 14 of the article (Borst, Haag, Reiff 2010); no value is given in this text.
+- In the model, the Tm1/Tm2 correlator is highly selective for dark edges over a range of speeds, and the Mi1/Tm3 correlator is only mildly selective for light edges. ^c42
+    - kind:: model
+    - where:: Results; Figure 4C
+    - quote:: "The Tm1/Tm2 model was highly selective for dark edges over a range of speeds."
+    - quote:: "The Mi1/Tm3 model was only mildly selective for light edges"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: 100% contrast edges moving over a grey background.
+- In the classical correlator one input is unfiltered and the other is low-pass filtered with time constant tau, and the maximum response is at a frequency of 1/(2 pi tau), 1 Hz when tau is about 150 ms. ^c43
+    - kind:: model
+    - where:: Methods, "Toy model"; Extended Data Figure 7C
+    - quote:: "which has a maximum value at ω = 1/τ, or a frequency of 1/2πτ cycles per second, which equals 1 Hz when τ~150 ms"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: A derivation for a filter and a delta function; the 150 ms is, in the authors' words, "the origin of the 150 ms time constant often referred to in the literature".
+- In the model, a timing difference of about 15 ms between two band-pass input channels can give a temporal-frequency optimum of 1 Hz. ^c44
+    - kind:: model
+    - where:: Results, discussion of delays; Extended Data Figure 7
+    - quote:: "a timing difference of ~15 ms can result in a TFO of 1 Hz"
+    - about:: [[motion detection]], [[visual system model]]
+- In the toy model with two first-order low-pass filters, time constants 40 and 55 ms, which roughly match the peak times found in Tm2 and Tm1, the optimum is about 2 Hz. ^c45
+    - kind:: model
+    - where:: Methods, "Toy model"; Extended Data Figure 7D
+    - quote:: "with time constants of 40 and 55 ms, which roughly match the peak times we found in Tm2 and Tm1"
+    - quote:: "This combination of filters gives a frequency optimum around 2 Hz"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: The authors say these pure low-pass filters "look quite different from the biphasic filters we found empirically": the peak time is not the time constant of a low-pass filter.
+- Many pairs of low-pass time constants give an optimum in the range 1 to 3 Hz. ^c46
+    - kind:: model
+    - where:: Methods, "Toy model"; Extended Data Figure 7E
+    - quote:: "There are many combinations of these two filter values that result in contrast frequency optima in 1–3 Hz range."
+    - about:: [[motion detection]], [[visual system model]]
+- Much of the fall of the model response at high frequencies comes from the low-pass character of the filters rather than from the phase term. ^c47
+    - kind:: model
+    - where:: Methods, "Toy model"; Extended Data Figure 7A, B
+    - quote:: "Much of the decrease in response at higher frequencies comes from the low-pass nature of the filters, rather than from the phase term."
+    - about:: [[motion detection]], [[visual system model]]
+- The phase term of the model is 0.1 to 0.4 for the two measured filter pairs around 1 Hz. ^c48
+    - kind:: model
+    - where:: Methods, "Toy model"
+    - quote:: "The phase terms are 0.1–0.4 for these filter pairings in the region around 1 Hz."
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: The legend of Extended Data Figure 7 gives "between 0.2 and 0.4" for the same terms.
+- The detailed model takes two inputs, called photoreceptors, with Gaussian angular acceptance functions 5.1 degrees apart. ^c49
+    - kind:: model
+    - where:: Methods, "Detailed model"
+    - quote:: "Two photoreceptors, *a* and *b*, with Gaussian angular acceptance functions and spacing, Δϕ, equal to 5.1°"
+    - about:: [[visual system model]], [[ommatidial optics]], [[retinotopic map]]
+    - note:: The inputs are an idealised pair of neighbouring inputs; no photoreceptor voltage, adaptation or noise is modelled. The spacing is not derived from the number of ommatidia in the text.
+- The width of the Gaussian acceptance function of each model input was chosen to match a full width at half maximum of 5.7 degrees. ^c50
+    - kind:: model
+    - where:: Methods, "Detailed model"
+    - quote:: "was chosen to match the measured full-width-half-maximum value of 5.7°"
+    - about:: [[visual system model]], [[ommatidial optics]]
+    - note:: The value is from ref. 37 (Stavenga 2003), not measured here; the text calls it a measured value of the photoreceptor.
+- Each model input signal is passed through the measured temporal filter of the cell and then through its measured static nonlinearity; the pair is Tm2 with Tm1, or Tm3 with Mi1. ^c51
+    - kind:: model
+    - where:: Methods, "Detailed model"
+    - quote:: "where the pairing was Tm2-and-Tm1 or Tm3-and-Mi1"
+    - quote:: "After filtering, the signals were transformed by the empirical nonlinearities"
+    - about:: [[visual system model]], [[visual interneuron responses]]
+    - note:: A linear-nonlinear cascade of voltage in, voltage out; no synapse or release model between the photoreceptor stage and the medulla cells.
+- The model output combines the four filtered signals in the antisymmetric way of the correlator: the product of the second filter at one input and the first at the other, less the mirror product. ^c52
+    - kind:: model
+    - where:: Methods, "Detailed model", equation (1)
+    - quote:: "R(t)=F_{2a}(t)\cdot F_{1b}(t)-F_{2b}(t)\cdot F_{1a}(t)"
+    - about:: [[motion detection]], [[visual system model]]
+    - note:: The multiplication is the only nonlinearity combining the arms and it is applied to the voltages as they are, with no thresholding or release function.
+
+## Leads
+
+- Photoreceptors R1 to R6 are said to be needed for motion detection and to synapse onto L1, L2 and L3: Meinertzhagen I, O'Neil S. J Comp Neurol 305:232-263 (1991); Rister J, et al. Neuron 56:155-170 (2007).
+- L1 and L2 hyperpolarise to light increments and depolarise to decrements, and carry both increments and decrements: Clark DA et al. Neuron 70:1165-1177 (2011) (ref. 3 of the article).
+- L1 leads to light-edge pathways and L2, with L1 and L3, to dark-edge pathways: Joesch M et al. Nature 468:300-304 (2010); Clark et al. 2011; Tuthill JC et al. Neuron 79:128-140 (2013); Silies M et al. Neuron 79:111-127 (2013).
+- EM reconstruction: Tm3 and Mi1 receive most of the synapses of L1; Tm1 and Tm2 are main targets of L2; Mi1 and Tm3 together are over 80% of the presynaptic input to T4; Tm1 and Tm2 feed T5: Takemura S et al. Nature 500:175-181 (2013); Shinomiya K et al. Curr Biol 24:1-9 (2014); Meier M et al. Curr Biol (2014); Bausenwein and Fischbach, Cell Tissue Res 270:25-35 (1992).
+- T4 respond to moving light edges and T5 to dark edges; both needed for the lobula plate tangential cells: Maisak MS et al. Nature 500:212-216 (2013); Schnell B et al. J Comp Physiol A 198:389-395 (2012).
+- Tm2 calcium responses to brightness decrements and lack of direction selectivity: ref. 18 of the article (Meier et al. 2014).
+- Motion responses with up to 10 s between luminance changes at two points: Clark et al. 2011 and Eichner H et al. Neuron 70:1155-1164 (2011) (refs 3 and 19).
+- Delays inferred from tangential cell recordings and behaviour, not much larger than the peak differences found here: Clark et al. 2011; Borst A and Bahde S, Biol Cybern 55:59-69 (1986); Joesch M et al. Curr Biol 18:368-374 (2008).
+- Temporal frequency optima in blowflies and Drosophila, and the idealised 150 ms low-pass delay: Borst A, Haag J, Reiff DF. Annu Rev Neurosci 33:49-70 (2010); Franceschini N et al. (1989); Borst and Egelhaaf, Trends Neurosci 12:297-306 (1989).
+- Acceptance angle of the photoreceptor (full width at half maximum 5.7 degrees, as the model uses it): Stavenga D. J Comp Physiol A 189:189-202 (2003).
+- Contrast gain reduction in fly motion adaptation: Harris RA, O'Carroll DC, Laughlin SB. Neuron 28:595-606 (2000).
+- GABAergic lateral interactions in the early stages of visual processing: Freifeld L et al. Neuron 78:1075-1089 (2013).
+- Mi1 receptive fields and the Mi1 and Tm3 map onto the T4 arbor: Takemura et al. 2013. Receptive field heat maps of the four cells are in Extended Data Figure 6A (a picture, not in the text).
+- The article's PDF would give the figures (amplitudes in millivolts, filter shapes, nonlinearities); not given here.
+
+## Unattended fetch
 
 Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.
 
