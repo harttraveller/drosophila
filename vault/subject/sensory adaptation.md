@@ -6,7 +6,58 @@ How a receptor's or an early sensory cell's response to a held stimulus changes 
 
 ## What the sources say
 
-Not yet written.
+*2026-11-24, from 15 sources.*
+
+**What was measured in the fly, and in which cell.** Nearly all the voltage measurements are of the outer photoreceptors R1-R6, in vivo, with sharp electrodes: [[Juusola 2001]], [[Dau 2016]], [[Zheng 2006]], [[Juusola 2017]]. Beyond them there are whole-cell voltage recordings of Mi1 only ([[Behnia 2014]], [[Matulis 2020]]), and of the lamina monopolar cells (LMCs) in one study ([[Zheng 2006#^c32]]). Everything else is calcium imaging (Clark 2011, Matulis 2020), a whole-eye electroretinogram (Sharkey 2020), phototaxis (Gao 2008) or a model. No source here measures the resting voltage or release of L1, L2, L3 or Mi4 directly, or of T4 and T5.
+
+**Where they agree: a photoreceptor's gain falls and its speed rises as the light brightens.**
+- Responses become proportionally smaller and faster at higher luminance ([[Zheng 2006#^c08]]; a review reports the same, [[Currier 2023#^c17]]). The time to peak of the linear impulse response halves, from about 40 ms to about 20 ms, over the five backgrounds ([[Juusola 2001#^c18]]); the delay and the response duration shorten ([[Juusola 2001#^c19]], [[Juusola 2001#^c17]]).
+- The cause lies in the shape of the quantum bump. The average bump gets shorter, about 50 ms to about 10 ms ([[Juusola 2001#^c30]]), and its amplitude falls 50 to 100 times, about 3 times of that from the membrane (lower resistance, smaller driving force) and about 15 to 30 times from a smaller light current ([[Juusola 2001#^c31]]). Bump timing stays nearly fixed ([[Juusola 2001#^c34]], [[Juusola 2001#^c36]]). In vivo recordings give the same direction ([[Song 2012#^c17]], [[Song 2012#^c18]]), and in bright light the bumps are close to their smallest, so a larger response holds more bumps, not larger ones ([[Juusola 2017#^c14]]).
+- The membrane itself speeds up: its 3-dB cut-off for injected current goes from 45 ± 36 Hz in darkness to 145 ± 32 Hz at the brightest background ([[Juusola 2001#^c42]]), from more open light- and voltage-sensitive channels ([[Juusola 2001#^c44]]).
+- The mean voltage compresses. In bright steady light it levels off 25 to 40 mV above the dark resting potential ([[Juusola 2001#^c05]]), and the voltage response to naturalistic light is about one third as large for a series 100 times dimmer ([[Song 2012#^c32]]).
+
+**Numbers a graded photoreceptor could be built from** (R1-R6, in vivo, current clamp, wild type; stimuli differ between rows, so the rows are not on one light scale):
+
+| Quantity | Value | Light | Source |
+|---|---|---|---|
+| Peak of a 1 s pulse, from rest | 18.62 ± 4.28 / 48.60 ± 4.14 / 51.35 ± 3.64 mV (SEM, 5 cells) | Dim / Mid / Bright, 19 ± 1 °C | [[Dau 2016#^c06]] |
+| Plateau of a 1 s pulse | 12.51 ± 3.29 / 27.28 ± 3.86 / 22.36 ± 2.23 mV | same | [[Dau 2016#^c07]] |
+| Steady depolarisation | 25 to 40 mV above dark rest; 39 ± 9% (n = 14) of the largest dark impulse response | brightest background, 25 °C | [[Juusola 2001#^c05]], [[Juusola 2001#^c06]] |
+| Time constant of decay of response size over repeated naturalistic stimulation | 2.83 ± 0.06 s (7 cells) | Mid | [[Dau 2016#^c24]] |
+| Mean response relaxes to a less depolarised level | about 15 to 20 s | Mid and Bright; at Dim it stays unchanged | [[Dau 2016#^c23]] |
+| Adaptation of a response to a repeated stimulus | within about 2 s | very bright | [[Juusola 2017#^c07]] |
+| 3-dB cut-off of contrast-to-voltage gain | about 25 Hz | brightest background | [[Juusola 2001#^c14]] |
+| 3-dB cut-off of the membrane, injected current | 45 ± 36 Hz (n = 5) dark; 145 ± 32 Hz (n = 6) bright | 3 × 10^6 photons/s | [[Juusola 2001#^c42]] |
+| Time to peak, linear impulse response | about 40 ms to about 20 ms | dimmest to brightest | [[Juusola 2001#^c18]] |
+| Output range | about 60 mV and about 200 Hz, for light changing about a million-fold | a model's account of recordings | [[Juusola 2017#^c02]] |
+| Information capacity | about 30 bits/s (BG-4) to 216 ± 61 bits/s (BG0, n = 14) | dim to bright | [[Juusola 2001#^c21]], [[Juusola 2001#^c22]] |
+
+**Where they differ.**
+- **Peak against plateau.** A photoreceptor's response to a long pulse has an initial peak and a plateau; the peak is large for Mid and Bright pulses and not for Dim ones ([[Dau 2016#^c08]], [[Song 2017#^c10]]). At Bright the plateau is lower than at Mid ([[Dau 2016#^c07]]), and the largest responses were at the dimmest background, not the brightest ([[Juusola 2017#^c06]]). The mean voltage of Juusola's backgrounds levels off instead ([[Juusola 2001#^c05]]). The two used different stimuli (pulses against steady backgrounds), so this is not a clash of numbers.
+- **Where the adaptation comes from.** The refractory microvillus (about 30,000 per cell, each refractory 50 to 300 ms after a bump) gives a fast automatic adaptation by fewer bumps: this is a model ([[Juusola 2017#^c11]], [[Juusola 2017#^c12]], [[Song 2017#^c05]]). In that model the share of photons that give a bump falls from 100% to 1% ([[Song 2017#^c08]]), and light adaptation comes about half from fewer bumps and half from smaller bumps at 10^5 photons/s ([[Song 2017#^c14]]); another run of the model gives about 60% from fewer microvilli ([[Song 2012#^c13]]). Smaller bumps are put down to calcium feedback and to the fall in driving force as the cell depolarises ([[Dau 2016#^c10]], [[Song 2012#^c28]], [[Song 2017#^c16]]). A review adds feedback from downstream neurons, from amacrine cells, and inactivation of microvillar compartments, and reports these without primary data here ([[Currier 2023#^c18]], [[Currier 2023#^c58]]).
+- **Pupil and photomechanics, the light the cell receives.** Rhabdomeres move within 8 to 20 ms of a flash, by 0.2 to 1.2 µm ([[Juusola 2017#^c21]]); a bright flash shifts the receptive field by 0.5 to 4.0° ([[Juusola 2017#^c22]]); moderately light-adapted acceptance angle is 7.70 ± 0.52° (6 cells), 18.44 ± 3.5% narrower than dark-adapted ([[Juusola 2017#^c28]]). Photoreceptors may detect only about a tenth of the photons at the brightest background, possibly because of an intracellular pupil ([[Juusola 2001#^c33]]). The models leave out the pupil and slower processes ([[Song 2012#^c40]], [[Song 2017#^c24]]).
+- **Contrast adaptation against light adaptation.** In calcium, R1-R6 are close to linear between contrasts 0.2 and 0.9 (gain ratio about 1), read as no adaptation to contrast ([[Matulis 2020#^c01]], [[Matulis 2020#^c02]]); that is a calcium signal, in the lamina, not the voltage of the cells that Juusola and Dau recorded, and it is a test of contrast at a fixed mean, not of mean light.
+
+**Cells after the photoreceptor.**
+- Lamina: L1 to L4 show little contrast adaptation in calcium ([[Matulis 2020#^c03]]); L5 adapts strongly, gain ratio near 3.5, where 4.5 is complete ([[Matulis 2020#^c04]], [[Matulis 2020#^c08]]). A review reports that L3 encodes luminance, L2 contrast and L1 both ([[Currier 2023#^c50]]); the connectome analysis proposes L3 as the one sustained L type, a luminance channel ([[Matsliah 2024#^c20]], a clustering of wiring and not a recording). Mean LMC voltage moved less than 5 mV between darkness and naturalistic light, so mean light changed the mean output little ([[Zheng 2006#^c32]]), and the LMC output becomes more transient and peaks before the photoreceptor's ([[Zheng 2006#^c08]]).
+- L1 and L2 terminals, by calcium over 4 s of light: L2 adapts back to near baseline ([[Clark 2011#^c09]]); L1 stays low, with a small overshoot at light off ([[Clark 2011#^c10]], [[Clark 2011#^c05]], [[Clark 2011#^c06]]). The authors take this to be adaptation at the synapse ([[Clark 2011#^c18]]); this is their reading. Matulis 2020 finds that the glutamate input to Mi1 follows L1 calcium in gain and that synaptic depletion is not the source of Mi1's adaptation ([[Matulis 2020#^c35]], [[Matulis 2020#^c36]]).
+- Mi1: voltage, in whole-cell recordings. Mi1, Tm3, Tm1 and Tm2 all keep a sustained response through 5 s steps ([[Behnia 2014#^c09]]). 65% of Mi1 cells are "tonic": depolarised for as long as the light is on ([[Behnia 2014#^c24]]); they depolarise fully to small increases and then cannot respond strongly to more ([[Behnia 2014#^c25]]). Mi1's voltage gain changes by a factor of about 4 between contrasts 0.2 and 0.9 ([[Matulis 2020#^c21]]), moving within 100 to 200 ms for low to high contrast and 300 to 400 ms the other way ([[Matulis 2020#^c24]], [[Matulis 2020#^c25]]), with no saturation ([[Matulis 2020#^c23]]) and little change of filter shape ([[Matulis 2020#^c22]]). It is not lost when Mi1's own output, L5 or L3 is silenced ([[Matulis 2020#^c26]], [[Matulis 2020#^c28]], [[Matulis 2020#^c29]]). The strongly adapting cells (L5, Mi1, Mi4) are all on the ON side ([[Matulis 2020#^c06]]); Tm2 shows some adaptation and Tm1, Tm4, Tm9 less ([[Matulis 2020#^c07]]); T5 adapts less than T4 ([[Matulis 2020#^c47]]), a calcium result.
+- A model of Mi1 voltage from Matulis 2020 is a high-pass filter (τ 30 ms), tanh, and a low-pass filter (τ 50 ms) ([[Matulis 2020#^c38]]). It reproduces the fast gain change with fixed parameters ([[Matulis 2020#^c40]]). Those are the authors' choices fitted to Mi1 voltage, not measured constants. The model of Borst 2025 says a transient hyperpolarisation, sag and rebound may come from two low-pass filters of different time constants or from active membrane currents, and that depression or desensitisation would give L1 and L2 a sag but not a rebound; it does not model them ([[Borst 2025#^c38]], [[Borst 2025#^c41]]). Clark 2011 has no measured filter for L1 and L2 and puts in a high-pass filter after blowfly reports ([[Clark 2011#^c44]]).
+- Speculation from gene expression: C2 may feed GABA back onto L1 through cation-gated channels, and Lai cells may give depolarising feedback to photoreceptors ([[Davis 2020#^c60]], [[Davis 2020#^c61]], [[Davis 2020#^c63]]). These are inferences from RNA, not recordings.
+
+**Behaviour and the eye as a whole.** In phototaxis light adaptation lowers sensitivity by about two orders of magnitude to UV and green, and R1 to R6 drive fast phototaxis ([[Gao 2008#^c37]], [[Gao 2008#^c39]]); this is a group behaviour, not a cell's gain. In the electroretinogram a deep red background lowered the sensitivity of reduced-screening flies, read as adaptation ([[Sharkey 2020#^c18]]), and the curve was fitted with a Naka-Rushton function ([[Sharkey 2020#^c37]]).
+
+**Against the model's assumption** (that light makes the photoreceptor fire spikes, and the spikes silence later cells).
+- The recorded outer photoreceptor responds with a graded voltage that adapts with light and has a 25 to 40 mV plateau, not a spike train ([[Juusola 2001#^c05]], [[Dau 2016#^c06]], [[Dau 2016#^c07]]). A unit with fixed gain would miss the fall of gain and the speeding up described above.
+- The cells after it carry sustained or adapting signals in voltage (Mi1: [[Behnia 2014#^c24]], [[Matulis 2020#^c21]]), which a silencing spike would not.
+
+**For it:** nothing on the page shows photoreceptors firing spikes.
+
+**Not settled by these.**
+- Any resting voltage or release rate of L1, L2, L3, Mi4, Tm cells, T4 or T5; the sources give voltage only for R1-R6, LMCs and Mi1, and in calcium for the rest.
+- Whether the LMC's compression is its own or inherited. [[Dau 2016#^c25]] sees no flattening of voltage distribution in R1-R6 as is often seen in wild-type LMCs.
+- The first-order time constant of a photoreceptor's adaptation at the mean light, which the pages give as 2 to 3 s ([[Juusola 2017#^c07]], [[Dau 2016#^c24]]) and as 15 to 20 s for the mean ([[Dau 2016#^c23]]); these are different measures and the sources do not reconcile them.
+- All the adaptation constants of R1-R6 are from the dorsal or somatic recording and one wavelength (green or 525 nm); the other receptor types are not given.
 
 ## In the project
 

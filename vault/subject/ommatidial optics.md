@@ -7,7 +7,54 @@ Where each ommatidium of the eye looks and how much of the world it takes in: th
 
 ## What the sources say
 
-Not yet written.
+*2026-11-24, from 24 sources.*
+
+- **They agree on the layout.** The eye is a hexagonal array of facets, each an ommatidium, about 800 in number: [[Wernet 2011#^c01]], [[Langen 2015#^c01]], [[Sharkey 2020#^c01]], [[Matsliah 2024#^c02]], [[Kind 2021#^c44]]; about 750 in [[Zhao 2025#^c01]], and a review reports about 750 ([[Currier 2023#^c01]]). Medulla columns match lenses one for one, except for some lenses at the edge ([[Nern 2025#^c01]], [[Hoeller 2026#^c03]]). Each ommatidium's photoreceptors look at different points in space, and photoreceptors of six ommatidia that look at the same point converge on one lamina cartridge ([[Langen 2015#^c04]], [[Langen 2015#^c05]], [[Fenk 2022#^c01]]; a review reports the same, [[Currier 2023#^c31]], [[Currier 2023#^c32]]).
+- **Counts differ a little, by what was counted.**
+
+| Source | Value | What | Preparation | Claim |
+|---|---|---|---|---|
+| Hilbrant 2014 | 761.9 ± 10.8 ommatidia | D. melanogaster Oregon-R females, retinas | stained, counted by hand on confocal scans | [[Hilbrant 2014#^c01]] |
+| Hilbrant 2014 | 60.2 ± 11.5 (SE) fewer in males | across strains | same | [[Hilbrant 2014#^c02]] |
+| Currea 2023 | 979 by program, 975 by hand | one D. mauritiana eye | micro-CT | [[Currea 2023#^c03]] |
+| Kind 2021 | 779 medulla columns (297 pale, 42 dorsal rim) | one female, right medulla | EM | [[Kind 2021#^c14]] |
+| Matsliah 2024 | about 800, probably the true column count | one female | EM | [[Matsliah 2024#^c07]] |
+
+  The 800 of the other sources is a rounded figure; the two direct counts of D. melanogaster give 762 (females) and 779 columns. D. mauritiana has more ommatidia than D. melanogaster ([[Hilbrant 2014#^c01]], [[Currea 2023#^c03]]). The dorsal rim area is about 40 ommatidia, whatever the sex or species ([[Hilbrant 2014#^c03]]), 42 columns in one medulla ([[Kind 2021#^c16]]).
+- **The angle between neighbours is not measured in the fly's eye here; it is assumed or inferred.**
+
+| Source | Value | Of what | How obtained | Claim |
+|---|---|---|---|---|
+| Currea 2023 | 3.31° (sphere), 3.87° (cone axes), 3.85° (model) | D. mauritiana, median | micro-CT anatomy, not D. melanogaster | [[Currea 2023#^c05]], [[Currea 2023#^c06]] |
+| Fenk 2022 | about 5° | D. melanogaster | assumed, to convert pixels to degrees | [[Fenk 2022#^c19]] |
+| Fenk 2022 | 3.25° | D. suzukii | taken from sign inversion at about 6.5° wavelength | [[Fenk 2022#^c20]] |
+| Juusola 2017 | 4.5° | cited by the source | no method given on the page | [[Juusola 2017#^c38]] |
+| Gruntman 2018 | about 6° | offset of T4's depolarising and hyperpolarising inputs, set beside the ommatidial separation by the source | whole-cell recording of T4, fly | [[Gruntman 2018#^c13]], [[Gruntman 2018#^c14]] |
+| Behnia 2014 | 5.1° | model inputs | model choice | [[Behnia 2014#^c49]] |
+
+  Zhao 2025 shows that the angle is not one number: it is smallest at the front near the equator and grows away from it ([[Zhao 2025#^c23]]); vertical neighbours are closest along the equator and horizontal neighbours in the front ([[Zhao 2025#^c24]]); the hexagons are sheared in a pattern of quadrants ([[Zhao 2025#^c25]]). That is from micro-CT of female heads. It gives no single value in the claims on this page.
+- **Acceptance angle: a model-free measurement and the textbook value differ by about a factor of two.** In vivo recordings from R1-R6 give the half-maximum width of the receptive field (a voltage measure, [[Juusola 2017#^c26]]):
+
+| Source | Value | Cell and state | Preparation | Claim |
+|---|---|---|---|---|
+| Juusola 2017 | 9.47 ± 0.36° (SEM, 19 cells; 7.00 to 11.65°) | R1-R6, dark adapted | sharp electrode, in vivo | [[Juusola 2017#^c27]] |
+| Juusola 2017 | 7.70 ± 0.52° (6 cells), 18.44 ± 3.5% narrower | R1-R6, moderately light adapted | same | [[Juusola 2017#^c28]] |
+| Juusola 2017 | 8.44 ± 0.32° (18 cells) | R1-R6 of histamine-free hdc JK910, dark adapted | same, mutant | [[Juusola 2017#^c30]] |
+| Juusola 2017 | 3.8 to 5.0° | waveguide optics from structure, as the source cites it | not measured | [[Juusola 2017#^c29]] |
+| Juusola 2017 | 8.1° narrowing to 4.0° as a dot crosses | model | model | [[Juusola 2017#^c25]] |
+| Currier 2023 | about 5° | a review reports, per ommatidium | review | [[Currier 2023#^c02]] |
+| Behnia 2014 | 5.7° FWHM | chosen for the model inputs | model | [[Behnia 2014#^c50]] |
+| Matulis 2020 | 5.7° FWHM Gaussian | blur used in a motion-detector model, to stand for each ommatidium | model | [[Matulis 2020#^c53]] |
+
+  The measured width is about twice what waveguide optics predicts ([[Juusola 2017#^c29]]). Models in this group use about 5.7°; no recording on this page gives that value. The narrowest recorded cell had 5.73° ([[Juusola 2017#^c37]]). No claim here says why the models' 5.1° spacing and 5.7° width were chosen.
+- **The receptive field moves.** Muscles under the retina move the photoreceptors while the lenses stay fixed ([[Fenk 2022#^c04]], [[Juusola 2017#^c24]]), by a peak-to-peak span of about 15° when driven optogenetically ([[Fenk 2022#^c05]], [[Zhao 2025#^c22]]); mean pseudopupil displacement was 5.7° and sliding LC14 voltage curves by it made curves with and without retinal movement match ([[Fenk 2022#^c11]]). Light alone moves the rhabdomeres: a bright flash shifts the receptive field by 0.5 to 4.0° ([[Juusola 2017#^c22]], [[Juusola 2017#^c21]], [[Juusola 2017#^c23]]); the 4.0° narrowing is a model's ([[Juusola 2017#^c25]]). The degrees are computed from movement in µm, not measured as a field ([[Juusola 2017#^c22]] note). Small movements of 1 to 3.5° were seen in about half the cells in a fixed fly ([[Juusola 2017#^c40]]).
+- **Where each ommatidium looks.** [[Zhao 2025#^c17]] takes the viewing direction as the vector from the photoreceptor tips to the centre of the lens. The surface normal gives a different direction, little near the centre and very much towards the front ([[Zhao 2025#^c18]]). Maps of three females are quite consistent ([[Zhao 2025#^c20]]). Field of view of one eye: up to straight up, 70° below the horizon, from under 10° across the midline in front to about 155° behind ([[Zhao 2025#^c19]]); the two eyes overlap by under 20° and leave a blind spot of about 50° behind ([[Zhao 2025#^c21]]); [[Fenk 2022#^c23]] gives a binocular overlap of about 15°. Currea 2023 outputs an axis for each ommatidium but prints no field of view ([[Currea 2023#^c09]]). There is no fovea ([[Fenk 2022#^c25]]).
+- **Linking ommatidia to medulla columns is done by alignment, and the arrangements differ.** Garner 2024 aligns a microCT eye map and the medulla on the equator ([[Garner 2024#^c05]]), found by photoreceptors per cartridge ([[Garner 2024#^c06]]); Zhao 2025 does a one-to-one matching between two flies, from the equator and central meridian ([[Zhao 2025#^c27]]). The medulla is laid out more like a square grid turned 45°, the lenses on a nearly regular hexagon ([[Zhao 2025#^c08]]). The front of the visual field lies in the posterior-medial medulla ([[Garner 2024#^c07]]). Correig 2026 instead assumes that each Voronoi cell around R7 positions is one ommatidium's region ([[Correig 2026#^c03]], [[Correig 2026#^c04]]). The three are models or alignments, not recordings of where a column looks.
+- **Does the eye resolve finer than the lattice?** The sources split. Fenk 2022 finds that motion responses invert below a wavelength near twice the angle ([[Fenk 2022#^c18]]), no consistent response finer than that ([[Fenk 2022#^c21]]), and no hyperacuity ([[Fenk 2022#^c22]]); both retinal and walking responses changed sign at 5 to 10° ([[Fenk 2022#^c17]]). Juusola 2017 sees single photoreceptors resolve dots 1.7 to 6.8° apart ([[Juusola 2017#^c38]]), followed bars down to about 1° wavelength with no aliasing in flight ([[Juusola 2017#^c39]]), and a model with a fixed receptive field did not resolve dots 6.8° apart at 409°/s ([[Juusola 2017#^c36]]). The difference is in behaviour (walking and retinal movement against flight) and in stimulus; the claims do not say which settles it. For T4, whose arbor is about 3 to 4 columns, a 20° receptive field was measured ([[Gruntman 2018#^c42]]). T4/T5 tuning is of calcium signal, and its variation across the map could be inherited from the lattice ([[Henning 2022#^c32]]; our reading: an interpretation, not shown). T4b preferred-direction vectors subtend 10 to 15° and H2 tuning follows the grid at five of six places ([[Zhao 2025#^c53]], [[Zhao 2025#^c51]], [[Zhao 2025#^c52]]).
+- **What the models do with optics.** Lappalainen 2024 gives each photoreceptor the plain mean of a 13 by 13 pixel square, on a 721-column lattice ([[Lappalainen 2024#^c42]], [[Lappalainen 2024#^c43]]); Correig 2026 averages pixels in each cell ([[Correig 2026#^c05]]); Pang 2024 blurs with a Gaussian ([[Pang 2024#^c41]]); Borst 2025 sets a receptive-field limit of 30°, five times the photoreceptors', and a 5-column patch ([[Borst 2025#^c04]]); Vieira 2026 delays inputs by the angle times the cosine of the motion angle over speed ([[Vieira 2026#^c25]]). All are choices of the model.
+- **Specialised and unequal ommatidia.** Pale and yellow ommatidia are randomly distributed ([[Wernet 2011#^c04]]). Dorsal rim photoreceptors each respond to one angle of polarisation, with R7 and R8 about orthogonal at 82° ± 8° ([[Currier 2023#^c10]], [[Wernet 2011#^c09]]). Screening pigment changes spectral peaks of some receptor types: Rh5 moved 435 to 455 nm, Rh6 back 45 nm to 555 nm, Rh3 and Rh4 unchanged ([[Sharkey 2020#^c15]], [[Sharkey 2020#^c16]], [[Sharkey 2020#^c24]]); an ERG near the equator with wide-field light, not a single cell. Lateral interactions were minimal at the receptive-field centre: 1° and 5° stimuli gave the same response ([[Zheng 2006#^c36]]).
+- **Not settled by these:** a D. melanogaster interommatidial angle by direct anatomy (Currea's numbers are D. mauritiana); a measured acceptance angle in D. melanogaster for the other photoreceptor types than R1-R6; and how a column's viewing direction is fixed, since three methods are in use and no claim compares them.
+- **Against the model's assumption** that each photoreceptor sits at its column's direction with no optics: R1-R6 of one ommatidium look at different points ([[Langen 2015#^c05]]), receptive fields are about 8 to 9.5° wide in vivo ([[Juusola 2017#^c27]], [[Juusola 2017#^c28]]) against a lattice of 3 to 5°, and they move with light and muscle ([[Juusola 2017#^c22]], [[Fenk 2022#^c05]]). **For it:** columns and lenses match one for one ([[Nern 2025#^c01]]), and the eye maps onto the medulla in the same hexagonal order ([[Hoeller 2026#^c03]]); the viewing direction can be assigned per column by alignment ([[Zhao 2025#^c27]]).
 
 ## In the project
 

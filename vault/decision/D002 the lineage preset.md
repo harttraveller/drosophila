@@ -56,6 +56,14 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 - **Rule 5 takes the prediction of a monoamine at its word**, and the prediction of serotonin is the least reliable there is ([[Eckstein 2024#^c04]]). On FlyWire the predictor called Kenyon cells dopaminergic and a fifth of the olfactory receptor neurons serotonergic ([[Eckstein 2024#^c07]], [[Eckstein 2024#^c08]]); in MaleCNS's table all 4,064 Kenyon cells and all 2,639 olfactory receptor neurons are cholinergic, so the rule does not silence them here. Monoamine neurons are expected to release a fast transmitter as well ([[Eckstein 2024#^c16]]).
 - **Rule 6 is one number for a difference that is not one number.** Detection differs by region ([[Berg 2026#^c03]]); counts differ between individuals and between hemispheres, so that a connection of 420 synapses against 237 is not a significant difference ([[Berg 2026#^c16]], [[Berg 2026#^c22]]); and what a contact does depends on the receiving cell ([[Liu 2022#^c12]]). Another group runs the published weight unscaled on a third connectome ([[Minnick 2026#^c08]]).
 
+*Added 2026-11-24, after 36 sources were read for the eye.* They put 152 more claims on the decision's two subjects; a helper drafted the marks and reasons from each claim's statement, 37 of them `used`; the claims cited below were each opened at their source's note. No rule is changed by them. What they add:
+
+- **Rule 1, for, in the eye:** the glutamatergic synapse of L1 onto Mi1 and Tm3 inverts the sign, where the cholinergic one of L2 onto Tm1 and Tm2 keeps it ([[Yang 2016#^c21]], [[Yang 2016#^c24]]), and Mi1 is thought to take glutamate through a chloride channel ([[Matulis 2020#^c37]], an interpretation). This is inhibition by glutamate read from the voltages on the two sides of one synapse, not a recording of the receptor's current.
+- **Rule 1, against:** the dataset's own authors say that a connection's sign depends on the receiving cell's receptors as well as on the transmitter ([[Nern 2025#^c41]]).
+- **Rule 4, for:** the cells of the lamina hyperpolarise when the photoreceptors depolarise ([[Zheng 2006#^c05]], [[Pang 2024#^c01]]), and a mutant without histamine has photoreceptors resting 6 mV higher, which its authors explain by lamina cells left depolarised for want of histamine's inhibition ([[Dau 2016#^c29]], an interpretation). Another model's rule gives histamine, with every transmitter it does not name, a positive sign ([[Hoeller 2026#^c27]]); that is a convention of the model and no evidence about the fly.
+- **Rule 5, against:** in the optic lobe too the predictions of the monoamines are the less reliable ones ([[Nern 2025#^c46]]).
+- **Rule 6, against:** the outputs of the photoreceptors are underdetected in FlyWire ([[Matsliah 2024#^c04]]), so the one factor is wrong for the connections out of the photoreceptors in particular; and in the male's optic lobe about 97% of presynaptic sites are assigned to a neuron against about 55% of postsynaptic ones ([[Nern 2025#^c37]], [[Hoeller 2026#^c39]]), so a count is as much a measure of how far the tracing went as of the connection.
+
 ## Claims
 
 | Claim | | Why |
@@ -660,155 +668,155 @@ Found when every claim on the two subjects was weighed against the rules (the ta
 | [[Yaksi 2010#^c73]] | set aside | About how excitatory local neurons connect to projection neurons, not the count of contacts or the sign of local neurons generally |
 | [[Yaksi 2010#^c74]] | set aside | About how excitatory local neurons connect to projection neurons, not the count of contacts or the sign of local neurons generally |
 | [[Yaksi 2010#^c75]] | used | Rule 3, against: eLN synapses onto iLNs are stronger than onto PNs, so their excitatory output is substantial |
-| [[Behnia 2014#^c13]] | open | |
-| [[Behnia 2014#^c14]] | open | |
-| [[Behnia 2014#^c39]] | open | |
-| [[Borst 2025#^c05]] | open | |
-| [[Borst 2025#^c06]] | open | |
-| [[Borst 2025#^c08]] | open | |
-| [[Borst 2025#^c47]] | open | |
-| [[Clark 2011#^c02]] | open | |
-| [[Clark 2011#^c11]] | open | |
-| [[Clark 2011#^c17]] | open | |
-| [[Correig 2026#^c15]] | open | |
-| [[Correig 2026#^c17]] | open | |
-| [[Correig 2026#^c18]] | open | |
-| [[Currier 2023#^c23]] | open | |
-| [[Currier 2023#^c24]] | open | |
-| [[Currier 2023#^c27]] | open | |
-| [[Currier 2023#^c38]] | open | |
-| [[Currier 2023#^c42]] | open | |
-| [[Currier 2023#^c45]] | open | |
-| [[Currier 2023#^c61]] | open | |
-| [[Currier 2023#^c71]] | open | |
-| [[Currier 2023#^c72]] | open | |
-| [[Currier 2023#^c83]] | open | |
-| [[Currier 2023#^c96]] | open | |
-| [[Currier 2023#^c97]] | open | |
-| [[Dau 2016#^c29]] | open | |
-| [[Dau 2016#^c30]] | open | |
-| [[Dau 2016#^c31]] | open | |
-| [[Dau 2016#^c34]] | open | |
-| [[Davis 2020#^c55]] | open | |
-| [[Davis 2020#^c56]] | open | |
-| [[Davis 2020#^c58]] | open | |
-| [[Davis 2020#^c59]] | open | |
-| [[Davis 2020#^c62]] | open | |
-| [[Fendl 2020#^c28]] | open | |
-| [[Fendl 2020#^c31]] | open | |
-| [[Fendl 2020#^c32]] | open | |
-| [[Gao 2008#^c09]] | open | |
-| [[Gao 2008#^c10]] | open | |
-| [[Gao 2008#^c11]] | open | |
-| [[Gao 2008#^c14]] | open | |
-| [[Gao 2008#^c15]] | open | |
-| [[Gao 2008#^c16]] | open | |
-| [[Gao 2008#^c17]] | open | |
-| [[Gao 2008#^c18]] | open | |
-| [[Gao 2008#^c19]] | open | |
-| [[Gao 2008#^c23]] | open | |
-| [[Gao 2008#^c24]] | open | |
-| [[Gao 2008#^c25]] | open | |
-| [[Gao 2008#^c27]] | open | |
-| [[Gao 2008#^c32]] | open | |
-| [[Gao 2008#^c33]] | open | |
-| [[Garner 2024#^c02]] | open | |
-| [[Garner 2024#^c03]] | open | |
-| [[Garner 2024#^c10]] | open | |
-| [[Garner 2024#^c14]] | open | |
-| [[Gruntman 2018#^c11]] | open | |
-| [[Gruntman 2018#^c25]] | open | |
-| [[Gruntman 2018#^c26]] | open | |
-| [[Gruntman 2018#^c36]] | open | |
-| [[Gruntman 2018#^c43]] | open | |
-| [[Hoeller 2026#^c05]] | open | |
-| [[Hoeller 2026#^c07]] | open | |
-| [[Hoeller 2026#^c08]] | open | |
-| [[Hoeller 2026#^c09]] | open | |
-| [[Hoeller 2026#^c10]] | open | |
-| [[Hoeller 2026#^c11]] | open | |
-| [[Hoeller 2026#^c16]] | open | |
-| [[Hoeller 2026#^c18]] | open | |
-| [[Hoeller 2026#^c25]] | open | |
-| [[Hoeller 2026#^c26]] | open | |
-| [[Hoeller 2026#^c27]] | open | |
-| [[Hoeller 2026#^c39]] | open | |
-| [[Kind 2021#^c01]] | open | |
-| [[Kind 2021#^c02]] | open | |
-| [[Kind 2021#^c03]] | open | |
-| [[Kind 2021#^c04]] | open | |
-| [[Kind 2021#^c05]] | open | |
-| [[Kind 2021#^c06]] | open | |
-| [[Kind 2021#^c07]] | open | |
-| [[Kind 2021#^c08]] | open | |
-| [[Kind 2021#^c09]] | open | |
-| [[Kind 2021#^c10]] | open | |
-| [[Kind 2021#^c11]] | open | |
-| [[Kind 2021#^c12]] | open | |
-| [[Kind 2021#^c13]] | open | |
-| [[Kind 2021#^c18]] | open | |
-| [[Kind 2021#^c19]] | open | |
-| [[Kind 2021#^c20]] | open | |
-| [[Kind 2021#^c21]] | open | |
-| [[Kind 2021#^c22]] | open | |
-| [[Kind 2021#^c23]] | open | |
-| [[Kind 2021#^c24]] | open | |
-| [[Kind 2021#^c25]] | open | |
-| [[Kind 2021#^c26]] | open | |
-| [[Kind 2021#^c27]] | open | |
-| [[Kind 2021#^c28]] | open | |
-| [[Kind 2021#^c29]] | open | |
-| [[Kind 2021#^c30]] | open | |
-| [[Kind 2021#^c31]] | open | |
-| [[Kind 2021#^c32]] | open | |
-| [[Kind 2021#^c33]] | open | |
-| [[Kind 2021#^c34]] | open | |
-| [[Kind 2021#^c35]] | open | |
-| [[Kind 2021#^c36]] | open | |
-| [[Kind 2021#^c37]] | open | |
-| [[Kind 2021#^c38]] | open | |
-| [[Kind 2021#^c39]] | open | |
-| [[Kind 2021#^c40]] | open | |
-| [[Lappalainen 2024#^c76]] | open | |
-| [[Matsliah 2024#^c04]] | open | |
-| [[Matsliah 2024#^c09]] | open | |
-| [[Matsliah 2024#^c10]] | open | |
-| [[Matsliah 2024#^c12]] | open | |
-| [[Matsliah 2024#^c18]] | open | |
-| [[Matsliah 2024#^c19]] | open | |
-| [[Matsliah 2024#^c25]] | open | |
-| [[Matulis 2020#^c30]] | open | |
-| [[Matulis 2020#^c31]] | open | |
-| [[Matulis 2020#^c32]] | open | |
-| [[Matulis 2020#^c33]] | open | |
-| [[Matulis 2020#^c37]] | open | |
-| [[Nern 2025#^c26]] | open | |
-| [[Nern 2025#^c30]] | open | |
-| [[Nern 2025#^c34]] | open | |
-| [[Nern 2025#^c35]] | open | |
-| [[Nern 2025#^c36]] | open | |
-| [[Nern 2025#^c37]] | open | |
-| [[Nern 2025#^c38]] | open | |
-| [[Nern 2025#^c39]] | open | |
-| [[Nern 2025#^c41]] | open | |
-| [[Nern 2025#^c42]] | open | |
-| [[Nern 2025#^c43]] | open | |
-| [[Nern 2025#^c45]] | open | |
-| [[Nern 2025#^c46]] | open | |
-| [[Nern 2025#^c47]] | open | |
-| [[Nern 2025#^c49]] | open | |
-| [[Nern 2025#^c51]] | open | |
-| [[Pang 2024#^c01]] | open | |
-| [[Pang 2024#^c23]] | open | |
-| [[Vieira 2026#^c16]] | open | |
-| [[Vieira 2026#^c18]] | open | |
-| [[Vieira 2026#^c24]] | open | |
-| [[Yang 2016#^c15]] | open | |
-| [[Yang 2016#^c21]] | open | |
-| [[Yang 2016#^c23]] | open | |
-| [[Yang 2016#^c24]] | open | |
-| [[Yang 2016#^c47]] | open | |
-| [[Zheng 2006#^c05]] | open | |
-| [[Zheng 2006#^c23]] | open | |
-| [[Zheng 2006#^c24]] | open | |
-| [[Zheng 2006#^c26]] | open | |
+| [[Behnia 2014#^c13]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Behnia 2014#^c14]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Behnia 2014#^c39]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Borst 2025#^c05]] | set aside | A model's assumption, not evidence about the fly. |
+| [[Borst 2025#^c06]] | set aside | A model's construction, not evidence about the fly. |
+| [[Borst 2025#^c08]] | used | Rule 6, against: another model gives each cell type its own gain instead of one factor for all contacts. |
+| [[Borst 2025#^c47]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Clark 2011#^c02]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Clark 2011#^c11]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Clark 2011#^c17]] | used | Rule 4, for: calcium falling with contrast in L1 and L2 fits the histamine-gated chloride channel that inhibits. |
+| [[Correig 2026#^c15]] | set aside | A model's assumption, not evidence about the fly. |
+| [[Correig 2026#^c17]] | set aside | How a model learns its gains. |
+| [[Correig 2026#^c18]] | set aside | A model's alternative choice of sign, not evidence about the fly. |
+| [[Currier 2023#^c23]] | used | Rule 4, for, as a review reports it: histamine opens chloride channels and is inhibitory. |
+| [[Currier 2023#^c24]] | used | Rule 4, for, as a review reports it: ort is on most photoreceptor targets but HisCl1 only on glia and R7/R8, so the receptor varies by cell. |
+| [[Currier 2023#^c27]] | used | Rule 4, for, as a review reports it: histamine makes reciprocal inhibition between R7 and R8. |
+| [[Currier 2023#^c38]] | set aside | Wiring of photoreceptors, not the sign or the scale. |
+| [[Currier 2023#^c42]] | used | Rule 4, for, as a review reports it: L1 to L3 get inhibitory histaminergic input and hyperpolarise to light. |
+| [[Currier 2023#^c45]] | used | Rule 4, for, as a review reports it: L1 to L4 hyperpolarise to ON, though L1 is glutamatergic and L2 to L5 cholinergic. |
+| [[Currier 2023#^c61]] | set aside | Who the partners of L1 to L3 are, not the sign. |
+| [[Currier 2023#^c71]] | set aside | A review's table of transmitters of motion cells, left to the eye's work. |
+| [[Currier 2023#^c72]] | set aside | A review's table of transmitters of motion cells, left to the eye's work. |
+| [[Currier 2023#^c83]] | used | Rule 1, for, as a review reports it: silencing glutamatergic Mi9 suggests it gives inhibitory input. |
+| [[Currier 2023#^c96]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Currier 2023#^c97]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Dau 2016#^c29]] | used | Rule 4, for: a mutant lacking histamine input shows lamina cells tonically depolarised, so histamine inhibits them. |
+| [[Dau 2016#^c30]] | used | Rule 4, for: histamine feedforward hyperpolarises the lamina cell it reaches. |
+| [[Dau 2016#^c31]] | set aside | About feedback to photoreceptors, not about the rules. |
+| [[Dau 2016#^c34]] | set aside | About what the histamine mutant shows of blindness, not the sign of the connection. |
+| [[Davis 2020#^c55]] | set aside | Who Dm9 contacts, not the sign or the scale. |
+| [[Davis 2020#^c56]] | used | Rule 4, for: R7 and R8 hyperpolarise Dm9 through ort; Rule 1, against: excitatory input from Dm8, probably glutamatergic. |
+| [[Davis 2020#^c58]] | used | Rule 4, for: photoreceptor histamine opens ort chloride channels and hyperpolarises L1. |
+| [[Davis 2020#^c59]] | used | Rule 1, for: reduced glutamate from L1 closes GluCl channels and depolarises Mi1, so glutamate inhibits there. |
+| [[Davis 2020#^c62]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Fendl 2020#^c28]] | used | Rule 1, for: Mi9's glutamatergic synapse onto T4 is said to be inhibitory. |
+| [[Fendl 2020#^c31]] | set aside | About a GABA receptor in T4 and T5, which the rules do not cover. |
+| [[Fendl 2020#^c32]] | set aside | About a cholinergic receptor in T4 and T5, which the rules do not cover. |
+| [[Gao 2008#^c09]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c10]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c11]] | set aside | A cell type with a receptor but no photoreceptor input, which the decision does not weigh. |
+| [[Gao 2008#^c14]] | set aside | A definition of how a synapse's direction is read. |
+| [[Gao 2008#^c15]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c16]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c17]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c18]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c19]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gao 2008#^c23]] | set aside | A cell type's transmitter in the eye, left to the eye's work. |
+| [[Gao 2008#^c24]] | set aside | Transmitters of L1 and L2 in the eye, left to the eye's work. |
+| [[Gao 2008#^c25]] | set aside | Transmitters of Ort-expressing cells in the eye, left to the eye's work. |
+| [[Gao 2008#^c27]] | set aside | Transmitters of Ort-expressing cells in the eye, left to the eye's work. |
+| [[Gao 2008#^c32]] | set aside | Where a presynaptic marker lies, not the rules. |
+| [[Gao 2008#^c33]] | set aside | A guess about colour opponency, not the rules. |
+| [[Garner 2024#^c02]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Garner 2024#^c03]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Garner 2024#^c10]] | used | Rule 4, for: R7 gives direct inhibitory input to MeTu3b. |
+| [[Garner 2024#^c14]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Gruntman 2018#^c11]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Gruntman 2018#^c25]] | set aside | A model's construction, not evidence about the fly. |
+| [[Gruntman 2018#^c26]] | set aside | A model's construction, not evidence about the fly. |
+| [[Gruntman 2018#^c36]] | set aside | A model's construction, not evidence about the fly. |
+| [[Gruntman 2018#^c43]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Hoeller 2026#^c05]] | set aside | A pattern in counts across the eye, not the scale between datasets. |
+| [[Hoeller 2026#^c07]] | set aside | What is missing in the lamina, not about the rules. |
+| [[Hoeller 2026#^c08]] | set aside | Filled-in cells of the eye's dataset, not about the rules. |
+| [[Hoeller 2026#^c09]] | set aside | A model's assumption for filled-in cells, not evidence about the fly. |
+| [[Hoeller 2026#^c10]] | set aside | A model's method for filled-in cells, not evidence about the fly. |
+| [[Hoeller 2026#^c11]] | set aside | A model's choice of weight, not evidence about the fly. |
+| [[Hoeller 2026#^c16]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Hoeller 2026#^c18]] | set aside | A model's predicted sign for one cell type, not evidence about the fly. |
+| [[Hoeller 2026#^c25]] | set aside | A model result on whether signs help, not evidence about the fly. |
+| [[Hoeller 2026#^c26]] | set aside | A model's choice of sign for L1, not evidence about the fly. |
+| [[Hoeller 2026#^c27]] | used | Rule 4, against: another model signs histamine, as any other transmitter, excitatory, by convention. |
+| [[Hoeller 2026#^c39]] | used | Rule 6, against: only about 55 per cent of postsynapses are assigned against 97 per cent of outputs, so counts depend on detection. |
+| [[Kind 2021#^c01]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c02]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c03]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c04]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c05]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c06]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c07]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c08]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c09]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c10]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c11]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c12]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c13]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c18]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c19]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c20]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c21]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c22]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c23]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c24]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c25]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c26]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c27]] | set aside | A definition of what a count of connections is. |
+| [[Kind 2021#^c28]] | set aside | A definition of selectivity. |
+| [[Kind 2021#^c29]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c30]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c31]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c32]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c33]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c34]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c35]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c36]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c37]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c38]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c39]] | set aside | A count of contacts or cells, not the sign or the scale across datasets. |
+| [[Kind 2021#^c40]] | used | Rule 4, for: the photoreceptor input is read as lateral inhibition between R7 and R8 and from Dm9. |
+| [[Lappalainen 2024#^c76]] | set aside | A model's cluster of signs for T4, not evidence about the fly. |
+| [[Matsliah 2024#^c04]] | used | Rule 6, against: the detector misses photoreceptor outputs in FlyWire, so counts from photoreceptors are qualitative and one factor cannot hold there. |
+| [[Matsliah 2024#^c09]] | used | Rule 6, for: FlyWire's counts agree closely with an earlier reconstruction of the same columns. |
+| [[Matsliah 2024#^c10]] | set aside | A cell type's missing outputs, not the sign or the scale. |
+| [[Matsliah 2024#^c12]] | used | Rule 1, for: L1 is glutamatergic and so inhibitory, which is how the dataset reads it. |
+| [[Matsliah 2024#^c18]] | set aside | A predicted transmitter by cell type, left to the eye's work. |
+| [[Matsliah 2024#^c19]] | set aside | One cell type's transmitter in the eye, left to the eye's work. |
+| [[Matsliah 2024#^c25]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Matulis 2020#^c30]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Matulis 2020#^c31]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Matulis 2020#^c32]] | used | Rule 1, for: picrotoxin blocks glutamate-gated chloride channels and changes Mi1's response, so glutamate acts as an inhibitory input there. |
+| [[Matulis 2020#^c33]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Matulis 2020#^c37]] | used | Rule 1, for: Mi1 receives glutamate through a chloride channel, which inverts the sign of the signal from L1. |
+| [[Nern 2025#^c26]] | set aside | A count of missing cells, not of the sign or the scale. |
+| [[Nern 2025#^c30]] | set aside | A count of unresolved cells, not of the sign or the scale. |
+| [[Nern 2025#^c34]] | set aside | The completeness of the lamina, not about the rules. |
+| [[Nern 2025#^c35]] | used | Rule 6, against: only about half of connections are complete, so a count depends on what is traced. |
+| [[Nern 2025#^c36]] | set aside | A definition of what a connection count is. |
+| [[Nern 2025#^c37]] | used | Rule 6, against: presynapses and postsynapses are assigned differently, so a ratio of contacts depends on method. |
+| [[Nern 2025#^c38]] | set aside | A ratio of presynapses to postsynapses, not the scale across datasets. |
+| [[Nern 2025#^c39]] | used | Rule 6, against: counts per presynapse differ by predicted transmitter, so a single factor is not uniform. |
+| [[Nern 2025#^c41]] | used | Rule 1, against: the sign of a connection depends on the presynaptic transmitter and on the postsynaptic receptors. |
+| [[Nern 2025#^c42]] | set aside | An assumption that cholinergic cells excite and the rest inhibit, not a measurement. |
+| [[Nern 2025#^c43]] | set aside | An assumption about one cell type's output sign, not a measurement. |
+| [[Nern 2025#^c45]] | used | Rules 1 and 5, for and against: most neurons release one dominant transmitter, but the method cannot see co-transmission. |
+| [[Nern 2025#^c46]] | used | Rule 5, against: predictions of the monoamines are the less reliable ones. |
+| [[Nern 2025#^c47]] | used | Rule 1, for: predicted transmitters agree between datasets in 92.5 per cent of types, and the glutamate-GABA mismatches run one way. |
+| [[Nern 2025#^c49]] | set aside | Where contacts lie in the optic lobe, not the sign or the scale. |
+| [[Nern 2025#^c51]] | set aside | A speculation about the motion pathway, not about the rules. |
+| [[Pang 2024#^c01]] | used | Rule 4, for: L1 and L2 hyperpolarise to light, the histamine response. |
+| [[Pang 2024#^c23]] | used | Rule 4, for: L1 and L2 are described as receiving inhibitory input from R1 to R6. |
+| [[Vieira 2026#^c16]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Vieira 2026#^c18]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Vieira 2026#^c24]] | set aside | A model's construction, not evidence about the fly. |
+| [[Yang 2016#^c15]] | set aside | About the eye's own circuit, which the decision leaves to the eye's work. |
+| [[Yang 2016#^c21]] | used | Rule 1, for: the glutamatergic L1 synapse onto Mi1 and Tm3 inverts the sign, while L2's cholinergic one does not. |
+| [[Yang 2016#^c23]] | used | Rule 1, for: L1's glutamatergic synapses invert the sign in layer M5 as in M1. |
+| [[Yang 2016#^c24]] | used | Rule 1, for: the glutamatergic L1 synapse inverts the response, while the cholinergic L2 one preserves it. |
+| [[Yang 2016#^c47]] | used | Rule 1, for: a sign inversion after L1 makes its pathway ON, consistent with glutamate inhibiting. |
+| [[Zheng 2006#^c05]] | used | Rule 4, for: lamina cells hyperpolarise to photoreceptor depolarisation, the histamine response. |
+| [[Zheng 2006#^c23]] | set aside | A model's assumption about feedback transmitter, not evidence about the fly. |
+| [[Zheng 2006#^c24]] | set aside | A model's sign rule, not evidence about the fly. |
+| [[Zheng 2006#^c26]] | set aside | An assumption stated as not measured, about amacrine cells. |

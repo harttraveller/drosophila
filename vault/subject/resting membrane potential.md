@@ -41,6 +41,34 @@ The voltage across a neuron's membrane when it is not being driven.
 - The −52 mV lies inside the measured range: it is near the −51 to −55 mV of three of the single flexor motor neurons ([[Azevedo 2020#^c29]]) and the −53 mV of the corrected Liu value (our arithmetic above). The slow flexor motor neuron, at −48 mV and 3 mV from the model's threshold, is the nearest fly cell to the model's 7 mV gap in these claims ([[Azevedo 2020#^c03]]).
 - [[Babski 2024#^c22]] and [[Liu 2015#^c02]] put rest far more depolarised (−40 to −20 mV; −40 mV) than any model here; one is a selection rule and the other an uncorrected estimate, so neither is a firm measurement against the model.
 
+*Added 2026-11-24, from the 10 sources read for the eye.*
+
+- **Photoreceptors rest lower than the single value of the model, in every fly recording given.** Dark resting potentials of R1-R6 in vivo, by sharp electrode (table). No source on this page records a photoreceptor near −52 mV. Taking the model's −52 mV, the recorded values lie 8 to 25 mV below it (our arithmetic, from [[Zheng 2006#^c01]]).
+
+| Source | Cell type | Dark rest | Preparation and method | Claim |
+|---|---|---|---|---|
+| [[Zheng 2006]] | R1-R6, in the retina | −60 to −77 mV | in vivo, sharp electrode, 25 °C | [[Zheng 2006#^c01]] |
+| [[Zheng 2006]] | R1-R6 axons in the lamina | −65 to −80 mV | in vivo, sharp electrode | [[Zheng 2006#^c03]] |
+| [[Juusola 2001]] | R1-6, green-sensitive | −60 to −75 mV | in vivo, sharp electrode, 25 °C | [[Juusola 2001#^c01]] |
+| [[Dau 2016]] | R1-R6, wild type | −61.8 ± 1.74 mV (SEM, 5 cells) | in vivo, sharp electrode, 19 °C | [[Dau 2016#^c02]] |
+| [[Dau 2016]], [[Juusola 2017]], [[Song 2012]] | R1-R6 | below −50 mV; below −60 mV; below −60 mV | in vivo; cells were kept for study by this rule, so a floor, not a mean | [[Dau 2016#^c01]], [[Juusola 2017#^c01]], [[Song 2012#^c27]] |
+| [[Fenk 2022]] | LC14 (a visual projection neuron) | −72.5 mV mean (6 cells, SD 5.5 mV) | whole-cell, in vivo | [[Fenk 2022#^c09]] |
+| [[Zheng 2006]] | large monopolar cells (LMCs) | −40 to −70 mV | in vivo, sharp electrode | [[Zheng 2006#^c07]] |
+| [[Behnia 2014]] | one medulla neuron per fly | near −60 mV with small injected current | in vivo whole-cell | [[Behnia 2014#^c22]] |
+| [[Gruntman 2018]] | T4 | held at about −65 mV (not junction-corrected) | in vivo whole-cell; set by 0 to 3 pA of current | [[Gruntman 2018#^c03]] |
+
+- **They agree on photoreceptors:** about −60 to −77 mV, across three groups, with the same kind of electrode. The Dau, Juusola and Song floors are selection rules and add no mean ([[Song 2012#^c27]]). Cells that were chosen because they responded above 40 to 50 mV are a selected sample.
+- **What a light does to the photoreceptor is a depolarisation, measured in the fly.** A bright flash takes it up to about 75 mV in some cells ([[Juusola 2001#^c01]]); the response to a saturating pulse is above 40 mV ([[Dau 2016#^c01]]). Under steady bright light the mean level stays 25 to 40 mV above the dark rest ([[Juusola 2001#^c05]]). Rest is therefore not a threshold for a spike, and the cell moves tens of millivolts from it.
+- **Lamina feedback bears on the photoreceptor's rest.** The histamine-less mutant rests about 6 mV more depolarised than wild type ([[Dau 2016#^c03]]), by 5.3 mV in the staircase experiment ([[Dau 2016#^c39]]); feeding it histamine brings the rest back to wild type ([[Dau 2016#^c36]]). Warming shibire TS1 flies above 27 °C hyperpolarises their photoreceptors 10 to 15 mV below wild type ([[Zheng 2006#^c17]]), and wild type fell 3.0 ± 5.2 mV and shibire 17.5 ± 6.2 mV from 20 to 30 °C ([[Zheng 2006#^c18]]). The authors of both explain this by excitatory feedback from lamina cells that is active in the dark ([[Dau 2016#^c28]], [[Zheng 2006#^c21]]; interpretations). The two manipulations differ (no histamine; vesicle release blocked by heat), and the sources do not say which cell supplies the feedback.
+- **What the sources give for a model of the cell, as a model.** [[Song 2012#^c23]] has a chloride leak set the model's rest, and [[Song 2012#^c22]] starts its voltage at −70 mV, with the light channel's reversal at 0 mV ([[Song 2012#^c21]]). [[Zheng 2006#^c33]], a schematic account, gives −85 mV without feedback and −75 mV with it. [[Dau 2016#^c22]] says without feedback the cell rests low through its potassium conductances (an interpretation).
+- **Rest of the cells after the photoreceptor.** LMCs rest from −40 to −70 mV, a 30 mV spread within one type ([[Zheng 2006#^c07]]). Their mean potential moved by less than 5 mV between darkness and naturalistic light ([[Zheng 2006#^c32]]). That bears on a unit that rests at a level and then moves with light: for this cell the move in mean is small. The T4 value is a held level chosen by the experimenters, with no corrected rest of the cell itself ([[Gruntman 2018#^c03]]); [[Gruntman 2018#^c04]] says the baseline was usually stable. Behnia holds between −50 and −60 mV and takes that range as the likely physiological rest, with no change in the light responses ([[Behnia 2014#^c22]]).
+- **Models of the optic lobe set a leak level per cell, not one.** [[Borst 2025#^c10]] uses −50 mV for every neuron except L1 to L3, at −20 mV; it is a model parameter, fitted to calcium-imaging step responses of 13 cell types, not to voltage. [[Gruntman 2018#^c26]] uses −65 mV for T4, matching the level the cells were held at. [[Borst 2025#^c39]] says a sag in a response would need a rather hyperpolarised rest (an interpretation). [[Fendl 2020#^c38]] found Ih, a hyperpolarisation-activated channel, in the dendrite area of T4 and T5 in fixed brains; it says where the channel is and gives no voltage.
+- **Not settled by these.** Whether the sharp-electrode photoreceptor values include any junction or seal error, which the claims do not say. A resting value for the cells between (L1 to L5, Mi, Tm, Mi1) is not here. The corrected rest of T4 and T5 is not here.
+
+**Against the model's assumption** (one rest, −52 mV): photoreceptors rest at −60 to −77 mV in three groups of recordings ([[Zheng 2006#^c01]], [[Juusola 2001#^c01]], [[Dau 2016#^c02]]), LMCs over a 30 mV range ([[Zheng 2006#^c07]]), and a lamina-feedback manipulation moves a photoreceptor's rest by about 6 mV ([[Dau 2016#^c03]]). The optic-lobe models that give cells their own level ([[Borst 2025#^c10]], [[Gruntman 2018#^c26]]) agree in kind.
+
+**For it:** none of these claims. The nearest is Behnia's −50 to −60 mV for a medulla neuron ([[Behnia 2014#^c22]]), which was held and not measured.
+
 ## In the project
 
 - One value for every neuron, which is also the value a neuron is reset to after a spike: [model.rs:68](../../crates/drosophila-core/src/kernel/model.rs#L68) `v_rest: -52.0,`

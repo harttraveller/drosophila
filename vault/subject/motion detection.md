@@ -7,7 +7,74 @@ How the direction of image motion is computed in T4 and T5 from their inputs, an
 
 ## What the sources say
 
-Not yet written.
+*2026-11-24, from 17 sources.*
+
+**Where they agree**
+
+- **T4 is the ON (bright-edge) detector and T5 the OFF (dark-edge) detector** ([[Zhao 2025#^c31]], [[Matsliah 2024#^c14]], [[Klapoetke 2017#^c02]]). Each comes in four subtypes that prefer four directions and end in four lobula plate layers ([[Klapoetke 2017#^c01]], [[Klapoetke 2017#^c03]], [[Zhao 2025#^c35]], [[Nern 2025#^c11]]). This is wiring and labelling, not a voltage.
+- **The cells before T4 and T5 are not direction selective.** Mi1, Tm3, Tm1 and Tm2 gave the same response amplitude to a bar in every direction, in whole-cell recordings at the cell body of a fly, 2 to 3 cells each ([[Behnia 2014#^c10]]). A review reports that direction selectivity first arises in the T4 and T5 dendrites ([[Currier 2023#^c90]]).
+- **T4 itself is direction selective in voltage.** In whole-cell recordings from 17 T4 cells a bright bar gave small depolarisations to most directions and large ones within about 90 degrees of the preferred ([[Gruntman 2018#^c05]]); the selectivity index was above zero at all four bar speeds and was stronger at the two slower ones ([[Gruntman 2018#^c06]], [[Gruntman 2018#^c07]]).
+- **A T4 dendrite reads several columns.** It spans about six medulla columns ([[Nern 2025#^c10]], [[Zhao 2025#^c38]]). Its inputs sit at different places along the dendrite ([[Zhao 2025#^c43]]). A review reports leading-edge, centre and trailing-edge inputs: Mi9, Mi1 and Tm3, and Mi4, CT1 and C3 for T4; Tm9, Tm1, Tm2 and Tm4, and CT1 for T5 ([[Currier 2023#^c88]]).
+- **Every detector needs two spatially separated inputs with different timing**, as a model statement ([[Currier 2023#^c92]]), and the fly data are read in that frame by [[Behnia 2014#^c35]], [[Clark 2011#^c29]] and [[Gruntman 2018#^c14]].
+
+**What was measured in the fly, and the numbers a graded unit could be built from**
+
+Time to peak of the filter fitted to each cell's voltage response to full-field noise (50% contrast, correlation time 10 ms), whole-cell at the cell body, awake fly ([[Behnia 2014#^c15]] to [[Behnia 2014#^c18]]):
+
+| Cell | Pathway | Filter peak after contrast change | Claim |
+|---|---|---|---|
+| Mi1 | ON | 71 ms (SEM 3.8) | [[Behnia 2014#^c15]] |
+| Tm3 | ON | 53 ms (SEM 5.2) | [[Behnia 2014#^c16]] |
+| Tm1 | OFF | 56 ms (SEM 3.8) | [[Behnia 2014#^c17]] |
+| Tm2 | OFF | 43 ms (SEM 2.7) | [[Behnia 2014#^c18]] |
+
+- Mi1 peaks 18 ms after Tm3 and Tm1 13 ms after Tm2 ([[Behnia 2014#^c19]], [[Behnia 2014#^c20]]). The recordings are at the cell body, so the delay at the synapses onto T4 and T5 may be longer ([[Behnia 2014#^c35]]).
+- The same four cells respond with partial half-wave rectification: different gains for increments and decrements, less in Mi1 and Tm3 than in Tm1 and Tm2 ([[Behnia 2014#^c31]], [[Behnia 2014#^c32]]). The authors read their filters as band-pass ([[Behnia 2014#^c33]]). A review reports Mi1, Tm3, Tm1, Tm2 and Tm4 as fast and biphasic and Mi4, Mi9 and Tm9 as slow and monophasic ([[Currier 2023#^c70]], [[Currier 2023#^c77]]).
+- **No claim on this page gives a resting voltage, a membrane time constant, or whether any of these cells release transmitter at rest.** Every claim above is for the response to a stimulus.
+- **Behaviour gives a delay, not a cell's property.** Turning behaviour fitted by a correlator gave a delay filter peaking near 25 ms ([[Clark 2011#^c30]]), responses to the joint contrast of two bars at delays of 20 to 30 ms ([[Clark 2011#^c29]]), and a delay arm that carries contrast for at least one second ([[Clark 2011#^c35]]).
+- **In a T4 cell**, the onset time of a flash response is constant across the receptive field while the decay time depends on position ([[Gruntman 2018#^c15]]). Fast excitation on the leading side and slower inhibition on the trailing side explain this, not a delay between offset inputs ([[Gruntman 2018#^c16]], an interpretation). The leading side alone is blind to motion; selectivity needs the trailing side and arises by suppression of the null-direction response ([[Gruntman 2018#^c19]]).
+- **Adaptation** (calcium imaging, not voltage, except 3 whole-cell Mi1 cells): L5, Mi1 and Mi4 adapt most, all in the ON pathway ([[Matulis 2020#^c06]]); Tm2 adapted somewhat and Tm1, Tm4 and Tm9 less ([[Matulis 2020#^c07]]). With flicker added, the 1 Hz response fell in Mi1 and was nearly constant in Tm3 ([[Matulis 2020#^c46]]), and T5 adapted less than T4 ([[Matulis 2020#^c47]]). Mi1 did not change its kinetics with its gain ([[Matulis 2020#^c50]]). That T4's fall follows from Mi1's loss of gain is not proved ([[Matulis 2020#^c48]]).
+- **Rectification sits at calcium.** In voltage and calcium imaging with indicators, Tm3 calcium is half-wave rectified (depolarisation gives large rises, hyperpolarisation small falls) ([[Yang 2016#^c39]]). The authors say selectivity arises where voltage becomes calcium and is stronger in calcium than in voltage ([[Yang 2016#^c44]], [[Yang 2016#^c46]]). A calcium signal is not release.
+- **Population tuning** (calcium, T4/T5 terminals, 14 flies, 3537 units): tuning is not uniform around the circle ([[Henning 2022#^c05]]), and cells fall into six classes tuned to the diagonals of the eye's hexagonal array ([[Henning 2022#^c12]], [[Henning 2022#^c31]]). Near the eye's centre the four T4 types match four cardinal directions, but over a spherical eye they cannot stay orthogonal ([[Zhao 2025#^c36]], [[Zhao 2025#^c37]]). The lobula plate's axes lie at 45 degrees to the horizontal ([[Klapoetke 2017#^c09]]).
+- **Downstream cells** (recordings in the fly): HS cells depolarise to front-to-back and hyperpolarise to back-to-front motion, to retinal movements under 1 degree ([[Fenk 2022#^c26]], [[Fenk 2022#^c27]]). H2 is a spiking wide-field cell fed by T4b and T5b, and its subthreshold responses give the same preferred direction as its spikes ([[Zhao 2025#^c44]], [[Zhao 2025#^c49]]). LPi4-3 is directionally selective and is concluded to inhibit LPLC2 ([[Klapoetke 2017#^c15]], [[Klapoetke 2017#^c20]]; calcium and optogenetics). The LPi family is proposed to give opponency, and some Y and Tlp types are predicted glutamatergic ([[Matsliah 2024#^c25]]).
+
+**Where they differ**
+
+- **How T4 turns timing into direction.**
+  - Voltage in T4 shows no sign of a Hassenstein-Reichardt detector: no excitation across the field, no delayed leading side, no preferred-direction enhancement ([[Gruntman 2018#^c44]]). Setting all inhibitory conductances to zero in a model fitted to these cells abolishes the index at every speed ([[Gruntman 2018#^c36]]). The summed single-position responses give about half the measured index ([[Gruntman 2018#^c21]]); the rest is suggested to be shunting ([[Gruntman 2018#^c22]]).
+  - A correlator built from the measured Mi1 and Tm3 (or Tm1 and Tm2) filters peaks near 1 Hz ([[Behnia 2014#^c40]], a model), and the authors suggest Mi1 and Tm3 could meet T4 with opposite signs ([[Behnia 2014#^c39]]).
+  - A trained network of non-spiking threshold-linear units reaches fast excitation plus offset delayed inhibition on its own ([[Lappalainen 2024#^c61]]), and shows null suppression and no preferred-direction enhancement ([[Lappalainen 2024#^c71]]). That is a model's result, not a fit to T4 voltage.
+  - Models with preferred-direction enhancement: release of Mi9's glutamate inhibition raises T4's input resistance and so amplifies Mi1 and Tm3 ([[Fendl 2020#^c30]]); multiplicative disinhibition drives it in T4 ([[Vieira 2026#^c17]]). Both are interpretations. Gruntman says calcium may show an enhancement the voltage lacks ([[Gruntman 2018#^c49]]). A review reports evidence for enhancement or suppression, by method and stimulus ([[Currier 2023#^c94]]).
+  - A model T5 gets direction from the window current of axonal Para channels, with no imposed multiplication ([[Vieira 2026#^c13]], [[Vieira 2026#^c30]], [[Vieira 2026#^c35]]); the enhancement in T5 is called of elusive mechanism ([[Vieira 2026#^c16]]).
+- **Whether L1 is ON and L2 OFF.** Behaviour with each lamina cell silenced finds no ON/OFF split: L1 and L2 each carry both signs, the difference being in reverse-phi responses ([[Clark 2011#^c16]], [[Clark 2011#^c36]], [[Clark 2011#^c39]]). Voltage imaging reads an inversion from L1 to Mi1 and Tm3 and none from L2 to Tm1 and Tm2 ([[Yang 2016#^c24]], [[Yang 2016#^c47]]). The authors of [[Behnia 2014#^c38]] say the asymmetric responses support separate ON and OFF channels. These rest on different methods (walking, imaging, patch).
+- **How short the delays are.** The measured 13 to 18 ms differences are about ten times smaller than in idealised models ([[Behnia 2014#^c34]]), and the classical correlator's 1 Hz optimum needs a time constant near 150 ms ([[Behnia 2014#^c43]]). A model with two low-pass filters of 40 and 55 ms gives about 2 Hz ([[Behnia 2014#^c45]]). Models choose their own values: 200 ms ([[Matulis 2020#^c51]]), 200 ms arms at 25 degrees per second ([[Vieira 2026#^c26]], [[Vieira 2026#^c25]]).
+- **Spatial sampling.** Gruntman sets the T4 receptive-field offset (6 degrees) beside the angle between ommatidia ([[Gruntman 2018#^c14]]). Walking and eye-movement responses invert at 5 to 10 degrees and show no consistent response finer than twice that angle ([[Fenk 2022#^c17]], [[Fenk 2022#^c21]]; spatial aliasing is predicted by [[Fenk 2022#^c18]]). In a flight simulator every tested fly followed bars down to about 1 degree with no sign of aliasing ([[Juusola 2017#^c39]]). These two do not agree for the same angles; the behaviours differ.
+
+**What models assume or give, apart from measurements**
+
+- A trained model gives Mi1, Tm3 and Mi4 a brief depolarisation to an ON flash, Mi9 a hyperpolarisation, and Tm1, Tm2, Tm9 and CT1(Lo1) a brief hyperpolarisation ([[Lappalainen 2024#^c50]], [[Lappalainen 2024#^c52]], [[Lappalainen 2024#^c53]]). Mi1 and Tm3 excite T4 whichever way the stimulus moves ([[Lappalainen 2024#^c64]]), and the null-direction suppression comes mainly from when Mi4 inhibition arrives ([[Lappalainen 2024#^c62]]). Its Tm9 input to T5 was replaced by a Gaussian, because the reconstruction did not capture the asymmetry ([[Lappalainen 2024#^c59]]).
+- A conductance model of the optic lobe finds that high-pass filtering in the lamina matters most for the later dynamics, and that the H-current in L1 and L2 decides whether the medulla cells feeding T4 and T5 are transient or sustained ([[Borst 2025#^c42]], [[Borst 2025#^c43]]). Its HCN-knockdown prediction is not tested here ([[Borst 2025#^c48]]).
+- Perfect contrast adaptation, modelled by rescaling, improves a correlator's reading of velocity on natural scenes ([[Matulis 2020#^c55]]).
+
+**Not settled by these**
+
+- Whether T4 and T5 fire spikes is left open: the sodium channel Para lies in their axonal fibres ([[Fendl 2020#^c37]]). Their transmission by graded potentials is inferred from recordings at the cell body ([[Vieira 2026#^c01]]).
+- Whether Mi1 and Tm3 are delayed relative to each other enough, and in which direction, at the synapse onto T4 ([[Behnia 2014#^c35]]).
+- Whether the preferred-direction enhancement exists in voltage ([[Gruntman 2018#^c49]], [[Currier 2023#^c94]]).
+- Whether metabotropic receptors add a synaptic delay ([[Fendl 2020#^c34]]), against the fast ionotropic receptors found ([[Fendl 2020#^c33]]).
+- Whether T5 works as T4 does ([[Gruntman 2018#^c50]]: suggested, not shown). No claim here is a T5 voltage recording.
+
+**Against the model's assumption** (one spiking unit, one time constant, one sign per transmitter)
+
+- A fixed 20 ms low-pass unit cannot give the biphasic, band-pass filters measured in Mi1, Tm3, Tm1 and Tm2 ([[Behnia 2014#^c33]]), nor the hyperpolarisations a model gives to an ON flash ([[Lappalainen 2024#^c53]]).
+- A connection's sign is not set by the sender's transmitter alone: the lamina-to-medulla step inverts the voltage in one pathway and preserves it in the other ([[Yang 2016#^c24]], an interpretation).
+- Direction in T4 rests on inhibition arriving later and from the trailing side ([[Gruntman 2018#^c16]], [[Gruntman 2018#^c36]]). A spiking, rectified unit would lose the shunting that carries about half of the selectivity ([[Gruntman 2018#^c21]], [[Gruntman 2018#^c22]]).
+
+**For it**
+
+- Acetylcholine excites and GABA inhibits in the cells that make T4's centre and trailing inputs, as a review reports ([[Currier 2023#^c71]], [[Currier 2023#^c72]]). Receptor expression read in fixed brains is consistent: cholinergic Dα7 at the centre of the dendrites, Rdl on the null side ([[Fendl 2020#^c31]], [[Fendl 2020#^c32]]).
+- **Glutamate inhibits on T4**, by an interpretation from the presence of GluClα, not from a recording ([[Fendl 2020#^c29]]). This is one cell type's result and bears on the question whether glutamate excites or inhibits elsewhere.
+- A non-spiking T4 and T5 is the reading of [[Vieira 2026#^c01]] and [[Vieira 2026#^c35]] (a model), and a graded unit is what [[Gruntman 2018#^c47]] and [[Gruntman 2018#^c34]] fitted to T4 voltage.
 
 ## In the project
 

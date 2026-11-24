@@ -6,7 +6,53 @@ A published model of the fly's eye or early visual system: what it assumes, its 
 
 ## What the sources say
 
-Not yet written.
+*2026-11-24, from 19 sources.*
+
+- **Almost everything here is a model, not a measurement.** Of the 19 sources, [[Borst 2025]], [[Lappalainen 2024]], [[Correig 2026]], [[Hoeller 2026]], [[Vieira 2026]], [[Clark 2011]], [[Song 2012]], [[Song 2017]] and the model parts of [[Pang 2024]], [[Gruntman 2018]], [[Yang 2016]], [[Matulis 2020]], [[Behnia 2014]], [[Zheng 2006]] and [[Juusola 2017]] give numbers that a model chose or fitted. Fitted values below say to what they were fitted.
+- **They agree that the unit is a graded one, with a threshold and a sign from the transmitter.** The two whole-circuit models use cells with no spikes ([[Borst 2025#^c01]], [[Lappalainen 2024]] in its header). Connection strength is the synapse count and the sign is the sending cell's transmitter ([[Borst 2025#^c05]]). A cell's output is rectified about a fixed voltage ([[Borst 2025#^c09]]); the circuit model of T5 puts a sigmoid of membrane voltage on each synapse ([[Vieira 2026#^c22]]). [[Zheng 2006#^c24]] assumes, for the fly's first synapse, that more depolarised cells release more.
+- **They differ in how far down the circuit they go.** [[Correig 2026#^c20]] has no cell-type dynamics at all: one tanh unit, no memory between steps ([[Correig 2026#^c14]]). [[Hoeller 2026#^c12]] passes activation along a connection with a probability, and takes no time. [[Borst 2025]] and [[Lappalainen 2024]] have time constants and resting levels per cell.
+
+| Quantity | Value | Cell | Source and what the value is |
+|---|---|---|---|
+| Leak reversal (rest with no input) | -50 mV; -20 mV for L1 to L3 | all cells; L1 to L3 | model's choice, [[Borst 2025#^c10]] |
+| Output threshold | -50 mV, only voltage above it drives synapses | all cells | model's choice, [[Borst 2025#^c09]] |
+| Membrane time constant | 40 ms, cut off from input | all cells | model's choice, [[Borst 2025#^c11]] |
+| Synaptic gate | threshold -55 mV, slope 2 mV, sigmoid | T5's three input cells | model's choice, no evidence given, [[Vieira 2026#^c23]] |
+| Reversal potentials | 0 mV excitatory, -60 mV inhibitory | T5 inputs | model's choice, [[Vieira 2026#^c24]] |
+| Rest, reversals | -65 mV; 0 and -70 mV | T4 | model's choice, [[Gruntman 2018#^c26]] |
+| Excitatory conductance rise/decay | 1.3 / 6.2 ms, or 1 / 87 ms | T4 | fitted to 17 T4 whole-cell recordings, two solutions, [[Gruntman 2018#^c29]], [[Gruntman 2018#^c30]] |
+| Inhibitory conductance rise/decay | 1 / 307 ms, or 152 / 154 ms | T4 | same fits, [[Gruntman 2018#^c29]], [[Gruntman 2018#^c30]] |
+| Membrane resistivity | printed 10e4 or 10e3 Ω cm² | T4 | fitted, notation ambiguous, [[Gruntman 2018#^c32]] |
+| Passive membrane | 20 kΩ·cm², 250 Ω·cm, 1 µF/cm² | T4, T5 | model's choice, "standard", [[Vieira 2026#^c37]] |
+| Fast time constant tau_v | 12.7 ms (L1), 13.1 ms (L2) | L1, L2 terminals | fitted to ASAP2f voltage-indicator flash responses, [[Pang 2024#^c32]], [[Pang 2024#^c33]] |
+| Feedback time constant tau_y | 165 ms (L1), 561 ms (L2) | L1, L2 terminals | same fit, [[Pang 2024#^c32]], [[Pang 2024#^c33]] |
+| Input delay | 16.7 ms | L1, L2 | chosen from a sweep, [[Pang 2024#^c34]] |
+| Mi1 filter | high-pass 30 ms, tanh, low-pass 50 ms | Mi1 | chosen by eye, not fitted, [[Matulis 2020#^c38]], [[Matulis 2020#^c39]] |
+| Time constants | 40 and 55 ms, low-pass | Tm2, Tm1 | roughly match the peak times of measured filters, [[Behnia 2014#^c45]] |
+| Photoreceptor, no feedback | rest -85 mV, response 45 mV, peak near -40 mV | R1-R6 | a schematic, [[Zheng 2006#^c33]] |
+| Photoreceptor, with feedback | rest -75 mV, peak -25 mV | R1-R6 | same schematic, [[Zheng 2006#^c33]] |
+
+- **Photoreceptor and lamina.** The one measured account is [[Zheng 2006]]'s feedback model: the lamina cells hyperpolarise to light because the first synapse inverts the sign ([[Zheng 2006#^c24]]), and their release then falls, so a tonic excitatory feedback to the photoreceptor terminal falls ([[Zheng 2006#^c22]], [[Zheng 2006#^c23]]). Its voltages are a schematic ([[Zheng 2006#^c33]]). [[Song 2012]] and [[Song 2017]] model one R1 to R6 photoreceptor (30,000 microvilli, bumps, Hodgkin-Huxley membrane) and match intracellular recordings in waveform, signal-to-noise ratio and information rate ([[Song 2017#^c19]], [[Song 2012#^c38]]). [[Juusola 2017#^c17]] reports 633 bits/s for the model against up to 850 in recordings. It leaves out the pupil, structural adaptation and the network ([[Juusola 2017#^c19]]).
+- **L1 and L2.** [[Pang 2024]] fits a feedback loop to voltage-indicator fluorescence (not millivolts) in the terminals, r² 0.92 to 0.95 on flashes ([[Pang 2024#^c36]]). Feedback is driven mostly by dark for L1 (g = 0.0277) and less so for L2 (g = 0.169) ([[Pang 2024#^c30]], [[Pang 2024#^c32]], [[Pang 2024#^c33]]). With feedback removed the naturalistic fit drops from 0.90 to 0.56 ([[Pang 2024#^c38]]). [[Borst 2025#^c19]] adds a constant 40% of peak to L1 and L2 step responses because recordings show a sustained part. [[Clark 2011#^c44]] has no measured L1 or L2 filter and puts in a high-pass one from blowfly reports.
+- **Mi1.** [[Yang 2016#^c11]] to [[Yang 2016#^c13]]: a passive NEURON model with swept resistances predicts the measured decay of ASAP2f signal from layer M1 to M5 and M10. The values are in a figure only. [[Matulis 2020#^c38]] is the only Mi1 temporal model; it was not fitted ([[Matulis 2020#^c39]]).
+- **T4 and T5.** In [[Gruntman 2018]] a passive conductance model fitted to flashes predicts moving-bar responses it was not fitted to ([[Gruntman 2018#^c34]], [[Gruntman 2018#^c35]]). Setting the inhibitory conductance to zero abolishes directional selectivity ([[Gruntman 2018#^c36]]). A single compartment does almost as well ([[Gruntman 2018#^c38]]), with the form in [[Gruntman 2018#^c39]]. [[Vieira 2026#^c30]] gets direction selectivity in T5 with no multiplicative stage. The fits fell in two clusters, fast excitation with a slow membrane or slower excitation with a negligible one ([[Gruntman 2018#^c33]]). [[Fendl 2020#^c30]] (the authors' interpretation, no recording behind it on this page) says that closing chloride channels raises T4's input resistance and amplifies later excitation.
+- **Optics and sampling.** Models blur with a Gaussian of 5.7 degrees full width at half maximum ([[Behnia 2014#^c50]], [[Matulis 2020#^c53]]); the Behnia note says the value is from earlier work, not measured there. [[Pang 2024#^c41]] blurs and adds a 10 ms integration. Models differ in sampling. [[Lappalainen 2024#^c43]] takes the mean of a 13 by 13 pixel square; [[Correig 2026#^c05]] averages pixels in a Voronoi cell about each R7; both give all of a column's photoreceptors the same input ([[Lappalainen 2024#^c45]], [[Correig 2026#^c06]]). [[Juusola 2017#^c36]] measured in R1-R6 that two dots 6.8 degrees apart were resolved, which a model that convolves the receptive field with the impulse response did not do at 409 degrees a second; [[Juusola 2017#^c25]] gives a narrowing acceptance angle (8.1 to 4.0 degrees) as the model's account.
+- **How the whole-circuit fits were done.** [[Borst 2025]] fits input and output gains for 65 types (130 free parameters, [[Borst 2025#^c13]]) to calcium step responses of 13 types. The data hold no information about voltage and their maximum was set to 20 mV ([[Borst 2025#^c18]]); model voltages were low-pass filtered at 50 ms before comparison ([[Borst 2025#^c17]]). With one leak and capacitance everywhere the cost was about 7% ([[Borst 2025#^c22]]); with an H-current in lamina cells about 3% ([[Borst 2025#^c28]]). Without it L5 stayed sustained though it is transient ([[Borst 2025#^c25]]) and many responses rang ([[Borst 2025#^c27]]). No fly HCN isoform has been characterised ([[Borst 2025#^c37]]). [[Lappalainen 2024]] trained time constants, resting potentials and one scale per connection on optic flow, not on recordings of these cells.
+- **What the models share by omission.** Neither [[Lappalainen 2024#^c60]] (Dm and Pm cells left out) nor [[Borst 2025#^c07]] (L4 branches isolated) models every cell. [[Lappalainen 2024#^c57]] takes the lamina and ommatidia from a hand-made model, not a connectome. Only 13 of 65 types have data ([[Borst 2025#^c46]]); a review reports detailed physiology for only a fraction of the over 100 types ([[Currier 2023#^c98]]).
+- **Contrast preference from the wiring alone.** [[Hoeller 2026#^c23]]: weights from L1 (ON) and L2 (OFF) give the right preference for 45 of 54 cell types; adding a negative sign for inhibitory neurons did not improve it ([[Hoeller 2026#^c25]]). That is a graph propagation, not a voltage.
+- **Where the photoreceptors look.** The models take it from the lattice, not from measurement: the hexagonal columns ([[Matsliah 2024#^c34]]) or the 3D positions of the R1 to R8 terminals projected to a plane ([[Correig 2026#^c02]]). [[Wernet 2011#^c19]]: the connections of R7p and R8p to the cells after them are not known by subtype.
+- **Not settled by these.** The resting voltage of any lamina or medulla cell in millivolts, other than [[Zheng 2006#^c33]]'s schematic and the model's choices above. How much a cell releases at rest. Which time constant a graded unit should have (Gruntman's fits give both a slow and a negligible membrane). Whether the model's 40 ms is near any measured cell.
+
+**Against the model's assumption**
+
+- That light reaches nothing after the photoreceptor because the cells are silent: every circuit model here uses cells with no spikes and gets responses downstream ([[Borst 2025#^c01]], [[Borst 2025#^c23]], [[Lappalainen 2024#^c79]]).
+- That one resting level and one time constant fit all: [[Borst 2025#^c45]] finds identical membrane time constants never fit as well as an H-current in the lamina; L1 to L3 have a different leak reversal ([[Borst 2025#^c10]]); [[Pang 2024]] finds different L1 and L2 time constants.
+- That the sign is the transmitter's alone: [[Zheng 2006#^c24]] has the sign flip at the first synapse; [[Hoeller 2026#^c25]] found signing did not help its contrast predictions.
+- That each column's photoreceptors look at their column's point: both [[Lappalainen 2024#^c45]] and [[Correig 2026#^c06]] do this by assumption, and [[Juusola 2017#^c37]] says a photoreceptor's acceptance angle would have to be 3.70 degrees or less to match one measurement. The question of where each looks is not answered by a measurement here.
+
+**For it**
+
+- A threshold-linear or rectified graded unit with connection strength from synapse counts and sign from transmitter reproduces many responses: [[Borst 2025#^c23]], [[Hoeller 2026#^c23]]. Weights from measured synapse counts alone, with no training, classify a coloured circle at 92% ([[Correig 2026#^c21]], a tanh model).
 
 ## In the project
 

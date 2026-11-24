@@ -27,6 +27,25 @@ Neurons that signal with a continuously varying voltage and release, with no act
 
 - In the one cell type tested for it, antennal lobe projection neurons, output needs spikes ([[Gouwens 2009#^c35]]). The non-spiking circuit model performed worse than the spiking one ([[Kakaria 2017#^c32]]), but that is a model result for one circuit.
 
+*Added 2026-11-24, from the 21 sources read for the eye.*
+
+- **Measured in the fly: the photoreceptor and lamina cells are graded.** R1-R6 give a graded depolarisation to a brief light pulse (in vivo sharp electrode, [[Dau 2016#^c05]]). Large monopolar cells of the lamina answer with a graded, transient hyperpolarisation ([[Zheng 2006#^c05]]). Voltage imaging (ASAP2f, not millivolts) in the terminals of L1 and L2 varies largely linearly with contrast ([[Yang 2016#^c37]]), and calcium in them does too ([[Clark 2011#^c13]], [[Clark 2011#^c14]]). A review reports that light opens TRP channels and that L1 to L3 hyperpolarise to a light increment ([[Currier 2023#^c14]], [[Currier 2023#^c42]]).
+- **Which way, by cell type (recordings).** Mi1 and Tm3 depolarise at light onset and dip below the prestep level at offset; Tm1 and Tm2 do the opposite ([[Behnia 2014#^c01]], [[Behnia 2014#^c05]]). Between L1 and Mi1 and Tm3 the voltage sign is inverted; between L2 and Tm1 and Tm2 it is not ([[Yang 2016#^c21]]). Mi1 voltage is ON ([[Matulis 2020#^c20]]). A review reports that T4 and T5 depolarise strongly to motion in the preferred direction ([[Currier 2023#^c89]]).
+- **Release and sign.** What the sources show of release is indirect. Glutamate was released onto Mi1 dendrites during contrast decrements (iGluSnFR, [[Matulis 2020#^c34]]). Authors read a depolarisation of L1 or L2 as more release and a hyperpolarisation as less ([[Pang 2024#^c24]]); that is a reading. They take Mi9 to inhibit T4 through glutamate in darkness ([[Fendl 2020#^c29]]), and the fall of L1 glutamate to depolarise Mi1 ([[Davis 2020#^c59]]). Flies lacking both histamine-gated channels keep very weak phototaxis, which the authors take as possible remaining transmission ([[Gao 2008#^c08]]).
+- **Rest.** R1-R6 are more depolarised at rest with lamina feedback than without, and the feedback is excitatory and stronger in darkness (interpretation and model, [[Dau 2016#^c28]], [[Dau 2016#^c31]], [[Zheng 2006#^c21]], [[Zheng 2006#^c22]]). This agrees with Mi9 activity in darkness ([[Groschner 2022#^c08]]).
+- **Speed and filtering.** Passive membrane filtering in R1-R6 is low-pass ([[Juusola 2001#^c48]]); injected current gave Gaussian signals, so voltage-gated channels do not skew the response ([[Juusola 2001#^c09]]). Postsynaptic voltages begin shortly after the presynaptic ones and develop more slowly, as if integrating ([[Yang 2016#^c25]]); Mi1 and Tm3 are larger and slower than L1 ([[Yang 2016#^c22]]). Matulis models Mi1 voltage with filter constants of 30 ms and 50 ms ([[Matulis 2020#^c38]]).
+- **Gain and threshold.** Mi1 voltage shows no saturation ([[Matulis 2020#^c23]]). Rectification comes after voltage: Tm3 and Mi1 calcium is half-wave rectified though voltage follows both signs ([[Yang 2016#^c39]], [[Yang 2016#^c40]]); a review reports the same for medulla cells ([[Currier 2023#^c65]]). Model thresholds differ: -50 mV ([[Borst 2025#^c09]]), -55 mV with a 2 mV slope ([[Vieira 2026#^c23]], [[Vieira 2026#^c22]]), and per-cell fits to T4 inputs ([[Groschner 2022#^c21]]). These are choices or fits to T4 voltages, not measured release thresholds.
+- **Where the sources differ.** Lateral inhibition between photoreceptors is read from wiring ([[Kind 2021#^c40]]); no interaction between R7 and R8 was found in the ERG at the soma ([[Sharkey 2020#^c39]]), and that signal is a whole-eye field potential.
+- **Not settled by these.** No source gives millivolts of release per millivolt for any cell. Recordings are at cell bodies ([[Behnia 2014#^c35]]).
+
+**Against the model's assumption** (spikes silence cells; light reaches nothing)
+
+- Cells from R1-R6 to Mi1 carry graded light signals ([[Dau 2016#^c05]], [[Zheng 2006#^c05]], [[Behnia 2014#^c01]]); T4 and T5 are thought graded ([[Vieira 2026#^c01]]).
+
+**For it**
+
+- A connectome network model also gives every neuron a stateless unit that acts as if it fired and reset each step ([[Correig 2026#^c14]]); this is a model choice, not a measurement.
+
 ## In the project
 
 - The model has none: a neuron has no effect on another until it crosses threshold, and then its full effect.

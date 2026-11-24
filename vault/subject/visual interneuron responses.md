@@ -7,9 +7,78 @@ How the cells between the photoreceptors and the motion detectors answer light: 
 
 ## What the sources say
 
-Not yet written.
+*2026-11-24, from 20 sources.*
 
-## In the project
+**What is measured in the fly, by cell, and what is only a calcium signal.** Almost all voltage results are for the lamina monopolar cells L1 and L2 and the medulla cells Mi1, Tm3, Tm1, Tm2 (and T4). Where a result is a fluorescence or a calcium signal, it is marked.
+
+| Cell | Voltage to a light increment | Voltage to a decrement | Preparation, method | Claim |
+|---|---|---|---|---|
+| L1, L2 terminals | hyperpolarise, transient | depolarise | in vivo, voltage indicator ASAP2f (fluorescence, not mV) | [[Yang 2016#^c01]], [[Yang 2016#^c20]], [[Pang 2024#^c01]], [[Pang 2024#^c02]] |
+| lamina monopolar cell (type not determined) | graded, phasic hyperpolarisation, up to 45 mV | not reported | in vivo sharp electrode | [[Zheng 2006#^c05]], [[Zheng 2006#^c06]] |
+| Mi1, Tm3 | strong transient depolarisation | brief hyperpolarisation below the pre-step level, 11% (Mi1) and 36.6% (Tm3) of the onset response | in vivo whole-cell, soma | [[Behnia 2014#^c01]], [[Behnia 2014#^c02]], [[Behnia 2014#^c03]] |
+| Tm1, Tm2 | hyperpolarise (26.1% and 17.7% of the offset response) | strong depolarisation | in vivo whole-cell, soma | [[Behnia 2014#^c05]], [[Behnia 2014#^c06]], [[Behnia 2014#^c07]] |
+| Tm1, Tm2 dendrites | hyperpolarise | depolarise | ASAP2f | [[Yang 2016#^c15]] |
+| T4 | depolarises to a small ON flash; graded, no verified spikes | hyperpolarising input only on the trailing side of the field | in vivo whole-cell, soma | [[Gruntman 2018#^c01]], [[Gruntman 2018#^c02]], [[Gruntman 2018#^c11]] |
+
+- **They agree on the signs.** L1 and L2 hyperpolarise to light and depolarise to dark ([[Yang 2016#^c01]], [[Pang 2024#^c01]], [[Zheng 2006#^c05]]). The sign is inverted from L1 to Mi1 and Tm3, which depolarise to light, and kept from L2 to Tm1 and Tm2, which hyperpolarise to light ([[Yang 2016#^c21]], [[Yang 2016#^c24]]; the same signs in the electrode recordings, [[Behnia 2014#^c01]], [[Behnia 2014#^c05]]). A review reports the same for L1 to L4 and the reverse for L5 ([[Currier 2023#^c45]]).
+- **Voltage responses are graded and not spiking in the cells recorded.** Behnia reports voltage only. Yang gives Tm1 and Tm2 as thought non-spiking and Tm3 and Mi1 as stated not to spike ([[Yang 2016#^c28]]). T4 shows at most unverified 1 to 2 mV transients ([[Gruntman 2018#^c02]]). Whether T4 and T5 spike is left open by [[Fendl 2020#^c37]]; a model with sodium channels only at the Para level of the axon does not spike repeatedly ([[Vieira 2026#^c04]]; a model result). A review reports that Lawf2 depolarises and spikes ([[Currier 2023#^c53]]).
+- **Both signs are present in the voltage, but the cells are not linear.** L1 and L2 voltage responses are strong to both light and dark, slightly larger to increments ([[Yang 2016#^c35]]) and mostly linear in contrast ([[Yang 2016#^c37]]). Light and dark flashes do not give sign-inverted copies of one waveform ([[Yang 2016#^c05]], [[Pang 2024#^c04]]). L1's light response is nearly monophasic and its dark response biphasic ([[Pang 2024#^c05]]); L2 is biphasic to both, with a depolarising second phase after the light response ([[Pang 2024#^c03]], [[Pang 2024#^c06]]).
+- **Rectification: voltage differs from calcium.** In the medulla, voltage is partly rectified: Mi1 and Tm3 respond more to increments, Tm1 and Tm2 more to decrements, by the nonlinearities fitted to noise responses ([[Behnia 2014#^c29]], [[Behnia 2014#^c30]]). Imaging gives modest voltage rectification, but Tm3 and Mi1 calcium selective for light and Tm1 and Tm2 calcium selective for dark ([[Yang 2016#^c38]], [[Yang 2016#^c39]], [[Yang 2016#^c41]], [[Yang 2016#^c45]]). Yang puts the contrast selectivity where voltage becomes calcium ([[Yang 2016#^c44]]; the authors' conclusion). Calcium in a compartment could not be predicted from the voltage there ([[Yang 2016#^c31]]). So calcium results here (Clark, Matulis) are not voltages.
+- **L1 and L2 terminal calcium follows contrast linearly.** In L1 and L2 terminals calcium falls with light and rises with dark ([[Clark 2011#^c02]], [[Clark 2011#^c11]]), a straight line fitting 97% (L1, M1), 89% (L1, M5) and 99.6% (L2) of the variance of the mean response to contrast 100 ms earlier ([[Clark 2011#^c13]], [[Clark 2011#^c14]]). L2 calcium adapts back to near baseline over 4 s of light, L1 (M1) stays low ([[Clark 2011#^c09]], [[Clark 2011#^c10]]).
+
+**Resting level, release at rest, and a sustained response.**
+
+| Cell | Value | What it is | Claim |
+|---|---|---|---|
+| lamina monopolar cells | resting potential -40 to -70 mV | in vivo electrode; relative to the retina's intercellular space | [[Zheng 2006#^c07]] |
+| Mi1, Tm3, Tm1, Tm2 | held near -60 mV; -50 to -60 mV did not change response character | set by holding current, 0 to 5 pA; the range is the authors' view of likely rest | [[Behnia 2014#^c22]] |
+| LMC mean potential | changed under 5 mV from dark to naturalistic light | in vivo electrode | [[Zheng 2006#^c32]] |
+
+- Neither source measures a resting level cleanly. The first is wide and the second is imposed. No source here gives a resting level for L1, L2, Tm1, Tm2 or Tm3 by type.
+- **Release at rest is assumed, not measured here.** [[Pang 2024#^c24]] takes depolarisation to mean more transmitter release and hyperpolarisation less (the authors' reading). [[Davis 2020#^c59]] says reduced glutamate release from L1 depolarises Mi1 (interpretation). A model of the lamina has feedback driven by the interneurons' depolarisation ([[Zheng 2006#^c25]]; a model assumption). Glutamate is released onto Mi1 dendrites in M1 and M5 during contrast decrements, by iGluSnFR, which is a measurement of release ([[Matulis 2020#^c34]]). The size of the release at rest is not given.
+- **Sustained against transient.** Mi1 and Tm3 keep a sustained response through a 5 s step from grey, as do Tm1 and Tm2 ([[Behnia 2014#^c09]]). Behnia found two Mi1 classes: a "tonic" one (65% of cells) that stays depolarised for as long as the light is on and saturates at small increments ([[Behnia 2014#^c24]], [[Behnia 2014#^c25]]), which the authors judged non-physiological and excluded ([[Behnia 2014#^c28]]). For L3, Matsliah proposes from connectivity clustering that it has the only sustained response among the L types ([[Matsliah 2024#^c20]], an interpretation); a review reports L3 with a monophasic filter and L1, L2, L4, L5 biphasic ([[Currier 2023#^c48]]).
+
+**Speed.**
+
+| Cell | Time | What it is | Claim |
+|---|---|---|---|
+| Mi1 | 71 ms (SEM 3.8) | peak of the linear filter, noise, soma, in vivo | [[Behnia 2014#^c15]] |
+| Tm3 | 53 ms (SEM 5.2) | same | [[Behnia 2014#^c16]] |
+| Tm1 | 56 ms (SEM 3.8) | same | [[Behnia 2014#^c17]] |
+| Tm2 | 43 ms (SEM 2.7) | same | [[Behnia 2014#^c18]] |
+| L2 | about 17 ms | delay of the start of the impulse response from light onset, ASAP2f, sampled every 8.3 ms | [[Yang 2016#^c06]] |
+| photoreceptor to LMC | 9 ms | photoreceptor begins to depolarise 9 ms after a bright pulse, then the LMC begins to hyperpolarise; one typical pair | [[Zheng 2006#^c04]] |
+| L1 and L2 | tau_v 12.7 and 13.1 ms; tau_y 165 and 561 ms | fitted model constants (to ASAP2f fluorescence), not measured membrane time constants | [[Pang 2024#^c32]], [[Pang 2024#^c33]] |
+| L1, L2 terminal calcium | peaks 80 to 130 ms after contrast | calcium | [[Clark 2011#^c12]] |
+
+- Medulla cells are slower than their inputs. Mi1 and Tm3 voltages are larger and slower than L1's ([[Yang 2016#^c22]]); Tm1 and Tm2 peak later and last longer than L2 ([[Yang 2016#^c17]]). Yang reads this as integration ([[Yang 2016#^c25]]). Tm2 is a little earlier than Tm1 and Tm3 earlier than Mi1 ([[Yang 2016#^c19]], [[Behnia 2014#^c19]], [[Behnia 2014#^c20]]).
+- Mi1's voltage time course is largely the same in the cell body and layers M1, M5 and M10, and the amplitude falls away from the input layer, which Yang reads as passive spread ([[Yang 2016#^c08]], [[Yang 2016#^c29]]). So one voltage per cell is a fair first description by these claims for Mi1, Tm3 and Tm1.
+- Brighter light makes the LMC output more transient ([[Zheng 2006#^c08]]).
+
+**Adaptation and gain.**
+
+- L1 to L4 calcium shows little contrast adaptation; L5, Mi1 and Mi4 show strong adaptation (L5 gain ratio about 3.5, 4.5 being complete) ([[Matulis 2020#^c03]], [[Matulis 2020#^c04]], [[Matulis 2020#^c06]]). Tm2 some, Tm1, Tm4 and Tm9 less ([[Matulis 2020#^c07]]).
+- In Mi1 voltage, the filter gain changed by a factor of about 4 between 0.2 and 0.9 contrast ([[Matulis 2020#^c21]]), over 100 to 200 ms going to high contrast and 300 to 400 ms coming back ([[Matulis 2020#^c24]], [[Matulis 2020#^c25]]), with no saturation in the voltage ([[Matulis 2020#^c23]]). The voltage trace showed no sign of the contrast change ([[Matulis 2020#^c18]]); three cells were recorded. Tm3 reports contrast faithfully ([[Matulis 2020#^c49]], interpretation).
+- Calcium baselines rose in high-contrast epochs ([[Matulis 2020#^c09]]).
+- L1 and L2 responses to a light flash change with a block of their own output or of the cells that receive the photoreceptors: L2's second phase goes when those cells are silenced ([[Pang 2024#^c10]]), and L1's silenced output broadens the first phase ([[Pang 2024#^c08]]). The authors conclude the L2 second phase is recurrent ([[Pang 2024#^c17]]).
+
+**What is a model result and what is measured.** [[Borst 2025]] fits single-compartment graded units to calcium step data, with an arbitrary 20 mV maximum ([[Borst 2025#^c18]]) and a 50 ms low-pass for calcium ([[Borst 2025#^c17]]). Its fits need an H-current in the lamina (cost about 3% against about 7%, [[Borst 2025#^c22]], [[Borst 2025#^c28]]); without it models give sustained responses ([[Borst 2025#^c32]]). The H-current's fly properties are not known ([[Borst 2025#^c37]]), and the authors name other ways to produce a sag ([[Borst 2025#^c38]], [[Borst 2025#^c41]]). [[Lappalainen 2024]] trained threshold-linear units; its signs agree with the measured ones for Mi1, Tm3, Mi4 (brief depolarisation), Tm1, Tm2, Tm9 (brief hyperpolarisation) ([[Lappalainen 2024#^c50]], [[Lappalainen 2024#^c53]]), and L1 and L2 hyperpolarise in two phases ([[Lappalainen 2024#^c49]]). These are what the models give, not measurements.
+
+**Where they differ.**
+
+- **Whether L1 and L2 are ON/OFF channels.** Clark reads calcium in L1 and L2 as responding to both signs and finds no ON or OFF split ([[Clark 2011#^c16]], [[Clark 2011#^c20]]); the silencing results go the other way ([[Clark 2011#^c24]], [[Clark 2011#^c23]]). Behnia says asymmetric responses support separate channels ([[Behnia 2014#^c38]]). Yang puts the split in the third-order calcium ([[Yang 2016#^c44]]).
+- **L1's second phase.** Pang finds L1 monophasic to light and L2 biphasic ([[Pang 2024#^c03]]); a review reports biphasic filters for L1, L2, L4, L5 ([[Currier 2023#^c48]]). A review's account; Pang and Yang are the primary results.
+- **Silencing L1 changes Mi1.** Mi1 then also responds to decrements, and is a weak OFF cell ([[Matulis 2020#^c30]], [[Matulis 2020#^c33]]); Mi1 is ON-selective otherwise ([[Currier 2023#^c67]]).
+
+**Receptive fields (question Q023).** No source on this page measures a width in degrees in a fly for these cells. Qualitatively: Mi1 and Tm3 have little or no surround; Tm3 has a large centre; Mi4 and Mi9 have antagonistic surrounds (a review reports, [[Currier 2023#^c69]]). Lamina L1 to L4 have OFF-centre ON-surround fields (a review reports, [[Currier 2023#^c46]]). Anatomy: Tm2, Tm20 and Tm9 arbors lie in one column, Tm5b spans about five ([[Gao 2008#^c30]]); Tm3 cannot be assigned to columns and L4 is multicolumnar ([[Nern 2025#^c06]]); L2 and L4 connect across neighbouring cartridges ([[Currier 2023#^c40]], review). Models: Tm3 and Tm4 two columns in radius (11.6 degrees), the others one column (5.8 degrees) ([[Lappalainen 2024#^c54]], [[Lappalainen 2024#^c55]]); most early-layer anatomical fields span fewer than ten columns ([[Hoeller 2026#^c34]]); Borst assumes none exceeds 30 degrees ([[Borst 2025#^c04]]). Propagated sizes correlate 0.96 with measured sizes but only partly capture shape ([[Hoeller 2026#^c31]], [[Hoeller 2026#^c32]]). No source here gives where a photoreceptor looks.
+
+**Sign and glutamate (question Q031).** L1 is glutamatergic and L2 cholinergic ([[Gao 2008#^c24]]); the review table gives glutamate for L1 and acetylcholine for L2 to L5 ([[Currier 2023#^c45]]). With L1 hyperpolarising to light and Mi1 and Tm3 depolarising ([[Yang 2016#^c21]]), the L1 synapse acts as sign-inverting, which is what an inhibitory glutamate action would give; Davis reads this as glutamate through GluClα (interpretation, [[Davis 2020#^c59]]). Fendl reads the Mi9 to T4 synapse likewise: Mi9 glutamate inhibits T4 in darkness ([[Fendl 2020#^c29]], interpretation, from receptor labelling). Picrotoxin, which blocks glutamate-gated chloride channels and GABA-A receptors, turns Mi1 toward decrements ([[Matulis 2020#^c32]]). Matsliah treats L1's glutamate as inhibitory ([[Matsliah 2024#^c12]]); Hoeller gives L1 a positive sign although its transmitter is glutamate ([[Hoeller 2026#^c26]]), a modelling choice. No source here gives a sign for glutamate in the lamina to medulla synapse from a direct recording of the postsynaptic receptor.
+
+**Not settled by these.** Resting levels by cell type. Release at rest. The true time constants of the membranes (all the speeds above are filter peaks or fitted values). Whether Mi9, Mi4, Tm4, Tm9, L3, L4, L5 and the C cells have measured voltages: here their data are calcium or model ([[Currier 2023#^c98]], review). Where the H-current is. Whether the Mi1 tonic class is real ([[Behnia 2014#^c26]]).
+
+**Against the model's assumption** (light reaches nothing further; photoreceptors spike and silence the cells after them). In the fly, light does reach the cells after L1 and L2: Mi1 and Tm3 depolarise to light and Tm1 and Tm2 hyperpolarise, with graded voltage changes ([[Behnia 2014#^c01]], [[Behnia 2014#^c05]], [[Yang 2016#^c21]]). The fly's L1 and L2 hyperpolarise to light, and the next cells' sign depends on the synapse: inverted for L1 to Mi1 and Tm3, kept for L2 to Tm1 and Tm2 ([[Yang 2016#^c24]]). A rule that every cell after a photoreceptor is silenced by light does not match Mi1 and Tm3, which are driven up. Pang takes hyperpolarisation as less release and depolarisation as more ([[Pang 2024#^c24]], the authors' reading). Photoreceptor spikes are not addressed by these sources.
+
+**For it.** The sign of the photoreceptor's effect on L1 and L2 (histamine, inhibitory) agrees: [[Currier 2023#^c42]] (a review reports), [[Clark 2011#^c17]] (consistent with, not shown) and [[Pang 2024#^c12]] (L2 of ort-null flies does not respond to light). The medulla cells recorded show graded voltage with passive spread within the cell ([[Yang 2016#^c29]]), which fits a unit holding one voltage per cell.
 
 Not yet written.
 
