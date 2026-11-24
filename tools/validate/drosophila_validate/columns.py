@@ -14,18 +14,44 @@ table of a MaleCNS graph file when it is opened.
 
 The spreadsheet is read with the standard library only, so that this needs no
 dependency.
+
+A second table says which column each neuron belongs to, for every neuron that
+can be given one, from three sources of different standing:
+
+- `dataset`: the two hex coordinates the dataset's own annotation table gives
+  the neuron (`assignedOlHex1`, `assignedOlHex2`): the neurons of fifteen cell
+  types of the lamina and medulla.
+- `spreadsheet`: the R7 and R8 neurons of the supplementary table above.
+- `contacts`: an outer photoreceptor (`R1-R6`), which neither source places.
+  It is given the column that most of its contacts onto L1, L2, L3 and T1 go
+  to, counted in the published graph file. This is the project's inference
+  (`vault/design/outer photoreceptors.md`), not the dataset's statement.
 """
 
 import hashlib
+import math
 import re
 import zipfile
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
-from .measure import repository
+import numpy as np
+import numpy.typing as npt
+from pyarrow import feather
+
+from .measure import graph_file, repository
+
+type Ints = npt.NDArray[np.int64]
+type Column = tuple[str, int, int]
 
 SOURCE = ".local/reference/2025malecns/supplemental_data/optic-column-type-assignments-v1.0.xlsx"
 OUTPUT = "crates/drosophila-core/annotations/eye-columns-malecns-v1.0.csv"
+BY_NEURON = "crates/drosophila-core/annotations/optic-columns-malecns-v1.0.csv"
+ANNOTATIONS = Path.home() / ".drosophila" / "body-annotations-male-cns-v1.0-minconf-0.5.feather"
+ANCHORS = ("L1", "L2", "L3", "T1")
+"""The cell types of the lamina that the dataset assigns to a column and that the
+outer photoreceptors contact: a photoreceptor's column is read from them."""
 SHEETS = {"Right OL": "R", "Left OL": "L"}
 SPACE = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 RELATION = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
@@ -116,3 +142,101 @@ def run() -> None:
     for side, (columns, l1, r7, r8) in counts.items():
         print(f"{side}: {columns} columns; L1 in {l1}, R7 in {r7}, R8 in {r8}")
     print(f"{OUTPUT}: written from {SOURCE} (sha256 {digest[:16]})")
+    by_neuron(source)
+
+
+def by_neuron(spreadsheet: Path) -> None:
+    """Writes the column of every neuron that can be given one."""
+    if not ANNOTATIONS.exists():
+        raise SystemExit(f"{ANNOTATIONS} is not there: it is part of the MaleCNS release")
+    file = graph_file("malecns-v1.0")
+    kinds = [value or "" for value in file.neuron_text("type")]
+    sides = [value or "" for value in file.neuron_text("side")]
+    row_of = {int(body): row for row, body in enumerate(file.body_ids())}
+    column: dict[int, Column] = {}
+    how: dict[int, str] = {}
+
+    table = feather.read_table(
+        ANNOTATIONS, columns=["bodyId", "assignedOlHex1", "assignedOlHex2"]
+    ).to_pydict()
+    for identity, hex1, hex2 in zip(
+        table["bodyId"], table["assignedOlHex1"], table["assignedOlHex2"], strict=True
+    ):
+        row = row_of.get(int(identity))
+        # A float that is not a number is the table's way of saying none.
+        if row is None or hex1 is None or hex2 is None or math.isnan(hex1) or math.isnan(hex2):
+            continue
+        column[row] = (sides[row], int(hex1), int(hex2))
+        how[row] = "dataset"
+
+    differ = 0
+    book = sheets(spreadsheet)
+    for name, side in SHEETS.items():
+        rows = book[name]
+        at = {title: rows[0].index(title) for title in ("column", "L1", "R7", "R8")}
+        for cells in rows[1:]:
+            if not cells or not cells[at["column"]]:
+                continue
+            match = re.fullmatch(rf"ME_{side}_col_(\d+)_(\d+)", cells[at["column"]])
+            if match is None:
+                raise SystemExit(f"{name}: a column called {cells[at['column']]}")
+            here = (side, int(match.group(1)), int(match.group(2)))
+            for kind in ("L1", "R7", "R8"):
+                text = body(cells[at[kind]])
+                row = row_of.get(int(text)) if text else None
+                if row is None:
+                    continue
+                if row in column:
+                    differ += column[row] != here
+                else:
+                    column[row] = here
+                    how[row] = "spreadsheet"
+    print(f"neurons the two sources place differently: {differ}")
+
+    stored = file.graph().arrays()
+    offsets: Ints = np.frombuffer(stored[0], dtype="<u4").astype(np.int64)
+    targets: Ints = np.frombuffer(stored[1], dtype="<u4").astype(np.int64)
+    contacts: Ints = np.abs(np.frombuffer(stored[2], dtype="<i2").astype(np.int64))
+    unplaced = 0
+    for row, kind in enumerate(kinds):
+        if kind != "R1-R6":
+            continue
+        votes: Counter[Column] = Counter()
+        for edge in range(int(offsets[row]), int(offsets[row + 1])):
+            target = int(targets[edge])
+            if kinds[target] in ANCHORS and how.get(target) == "dataset":
+                votes[column[target]] += int(contacts[edge])
+        # The most contacts; of two columns with as many, the one that sorts first.
+        best = min(votes.items(), key=lambda item: (-item[1], item[0]), default=None)
+        if best is None or best[0][0] != sides[row]:
+            unplaced += 1
+            continue
+        column[row] = best[0]
+        how[row] = "contacts"
+
+    digest = hashlib.sha256(ANNOTATIONS.read_bytes()).hexdigest()
+    sheet = hashlib.sha256(spreadsheet.read_bytes()).hexdigest()
+    lines = [
+        "# The column of the medulla, and so of the lamina and of the eye, that a neuron of",
+        "# the MaleCNS animal belongs to, for every neuron that can be given one. `how` says",
+        "# on what ground: `dataset`, the hex coordinates of the dataset's annotation table",
+        f"# ({ANNOTATIONS.name}, sha256 {digest});",
+        f"# `spreadsheet`, the R7 and R8 of {spreadsheet.name}",
+        f"# (sha256 {sheet}); `contacts`, an outer photoreceptor placed by",
+        "# this project where most of its contacts onto L1, L2, L3 and T1 go, in the graph",
+        f"# file {file.id}.",
+        "# Written by `uv run validate columns`; do not edit by hand.",
+        "body,side,hex1,hex2,how",
+    ]
+    bodies = file.body_ids()
+    for row in sorted(column):
+        side, hex1, hex2 = column[row]
+        lines.append(f"{int(bodies[row])},{side},{hex1},{hex2},{how[row]}")
+    output = repository() / BY_NEURON
+    output.write_text("\n".join(lines) + "\n")
+    grounds = Counter(how.values())
+    print(
+        f"{BY_NEURON}: {len(column)} neurons ("
+        + ", ".join(f"{ground} {count}" for ground, count in sorted(grounds.items()))
+        + f"); outer photoreceptors that could not be placed: {unplaced}"
+    )

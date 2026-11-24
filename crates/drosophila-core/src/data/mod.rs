@@ -20,7 +20,7 @@ mod sources;
 mod table;
 mod units;
 
-pub use annotations::{EyeColumn, eye_columns};
+pub use annotations::{EyeColumn, OpticColumn, Placed, eye_columns, optic_columns};
 pub use error::DataError;
 pub use file::GraphFile;
 pub use flywire::{FlyWireSources, build_flywire};
