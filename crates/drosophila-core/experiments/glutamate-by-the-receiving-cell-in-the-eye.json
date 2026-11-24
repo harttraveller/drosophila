@@ -1,0 +1,173 @@
+{
+  "name": "glutamate by the receiving cell, in the eye",
+  "about": "Hypothesis H2 of Q031 where the data allow it. The transcripts of 53 visual cell types (Davis 2020, the deposit's table 7b) call the glutamate-gated chloride channel GluClα on in nearly all of them, together with genes of excitatory glutamate receptors, so a sign cannot be read from them; but in a few the channel is called off, and there glutamate has only the excitatory receptors to act on: L1, Dm9, Tm9, T1 and the photoreceptors. In MaleCNS the photoreceptors R7 and R8 get 58% and 69% of their input contacts from one glutamate cell type, Dm9, and Dm9 gets 12% of its from Dm8. The arms reverse the model's sign for glutamate onto those receiving types, and, in a second arm, onto Tm5c as well, which another study finds without the channel (Karuppudurai 2014, claim c13). The scene is the striped drum of `seeing-by-photoreceptors.json`, with the light on each ommatidium put on its R7 and R8 and no measured feature of the image given to the brain.",
+  "source": "Davis et al. 2020; Karuppudurai et al. 2014",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "photoreceptors",
+      "about": "Light on the photoreceptors, no measured features; the model's signs.",
+      "scenario": {
+        "hear": {
+          "flow_pitch": false,
+          "flow_yaw": false,
+          "loom_expansion": false,
+          "loom_size": false,
+          "target_size": false,
+          "ommatidium": true
+        }
+      }
+    },
+    {
+      "name": "photoreceptors, glutamate excites the cells without the chloride channel",
+      "extends": [
+        "photoreceptors"
+      ],
+      "edges": [
+        {
+          "from": {
+            "transmitter": [
+              "glutamate"
+            ]
+          },
+          "to": {
+            "type": [
+              "L1",
+              "Dm9",
+              "Tm9",
+              "T1",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear"
+            ]
+          },
+          "scale": -1.0
+        }
+      ]
+    },
+    {
+      "name": "the same, and onto Tm5c",
+      "extends": [
+        "photoreceptors"
+      ],
+      "edges": [
+        {
+          "from": {
+            "transmitter": [
+              "glutamate"
+            ]
+          },
+          "to": {
+            "type": [
+              "L1",
+              "Dm9",
+              "Tm9",
+              "T1",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear",
+              "Tm5c"
+            ]
+          },
+          "scale": -1.0
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "R7 and R8": {
+      "type": [
+        "R7y",
+        "R7p",
+        "R7d",
+        "R7_unclear",
+        "R8y",
+        "R8p",
+        "R8d",
+        "R8_unclear"
+      ]
+    },
+    "Dm8": {
+      "type": [
+        "Dm8a",
+        "Dm8b"
+      ]
+    },
+    "Dm9": {
+      "type": [
+        "Dm9"
+      ]
+    },
+    "Tm5c": {
+      "type": [
+        "Tm5c"
+      ]
+    },
+    "Tm9": {
+      "type": [
+        "Tm9"
+      ]
+    },
+    "T1": {
+      "type": [
+        "T1"
+      ]
+    },
+    "L1": {
+      "type": [
+        "L1"
+      ]
+    },
+    "Mi1": {
+      "type": [
+        "Mi1"
+      ]
+    },
+    "T4a": {
+      "type": [
+        "T4a"
+      ]
+    },
+    "optic lobe": {
+      "superclass": [
+        "ol_intrinsic"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "R7 and R8",
+      "variant": "photoreceptors",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "by construction: the light is put on these cells",
+      "source": "this project's harness"
+    },
+    {
+      "measure": "Dm9",
+      "variant": "photoreceptors, glutamate excites the cells without the chloride channel",
+      "is": "higher",
+      "than": "photoreceptors",
+      "in_fly": "no recording read. What the receptors predict: Dm9 lacks the chloride channel, so glutamate from Dm8 may excite it",
+      "source": "Davis et al. 2020 (claim c36)"
+    }
+  ],
+  "seeds": 4
+}

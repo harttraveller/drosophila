@@ -342,6 +342,10 @@ Transcriptomes of 100 split-GAL4 driver lines covering 67 cell types (mostly of 
 - Synapse-level data used: Takemura et al. 2013, 2015 (medulla and lamina); Rivera-Alba et al. 2011 (lamina counts).
 - The single-cell optic lobe and whole-brain maps this one is compared with: Konstantinides et al. 2018; Davie et al. 2018.
 
+## Files
+
+- `data/geo-GSE116969/`: the deposit's eleven data tables and their description, fetched by the user from NCBI GEO (accession GSE116969) on 2026-11-24. Tables 7a and 7b are the abundance and the probability of expression of each modelled gene in each of 77 cell types; [[glutamate receptor calls by cell type]] is read from them. They were not compared with the article's figures.
+
 ## Unattended fetch
 
 Fetched: 2026-11-18, by `uv run intake`, unattended. **Nothing here was looked at by a reader.** This is what the program fetched and what its checks reported.

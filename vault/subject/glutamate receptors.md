@@ -53,6 +53,8 @@ The receptors through which glutamate acts on a neuron or a muscle: the chloride
 
 **Against the model's assumption, added:** three predicted cases of excitation, all from receptor transcripts ([[Davis 2020#^c36]], [[Davis 2020#^c37]], [[Karuppudurai 2014#^c13]]). **For it, added:** GluClα is on in most profiled cell types ([[Davis 2020#^c31]]) and sits at the synapse where the one recorded inhibition by glutamate in the living fly takes place ([[Fendl 2020#^c05]], [[Groschner 2022#^c01]]).
 
+*Added 2026-11-24, from the data of [[Davis 2020]]:* the calls for every profiled cell type are in [[glutamate receptor calls by cell type]]. GluClα is called on in 66 of 77 cell types and off in 10, among them [[L1]], Dm9, Tm9, T1 and the photoreceptors; wherever it is on in a neuron, genes of excitatory glutamate receptors are on as well.
+
 ## In the project
 
 - The model has no receptors: the sending neuron's transmitter gives the sign ([[sign of transmission]]).

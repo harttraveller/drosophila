@@ -712,7 +712,7 @@ Lacin H et al. Neurotransmitter identity is acquired in a lineage-restricted man
 Davis FP et al. A genetic, genomic, and computational resource for exploring neural circuit function. *eLife* 9, 2020.
 
 - **Link:** [doi:10.7554/elife.50901](https://doi.org/10.7554/eLife.50901) · open (PMC7034979)
-- **Still wanted (2026-11-18, after an unattended fetch):** http://www.opticlobe.com: to be looked at by hand.
+- **Fetched by the user, 2026-11-24:** the deposit's data tables at NCBI GEO (GSE116969), in `data/geo-GSE116969/`. http://www.opticlobe.com, the same table to explore by hand, was not needed.
 - **Data and code:** <http://www.opticlobe.com> (named in the abstract; not opened)
 - **Folder:** `davis-2020` · [[Davis 2020]]
 - A · article

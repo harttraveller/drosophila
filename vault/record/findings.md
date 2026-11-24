@@ -445,3 +445,14 @@ Each entry says what was **seen** and what it **might mean**. What is still to b
 - **Why it matters:** it is the shape of a variant to replace `settled`: fewer neurons silenced (about 2,600 of the 3,177, in place of all), every remaining change with a stated reason, and a stronger answer to sugar. It is not yet a preset: it does nothing for the antennal lobe without the unsourced override, and it loses nothing `settled` has only if that override is kept.
 - **Open question:** [[Q012 lln1 bc sign|Q012]], [[Q014 cause of runaway|Q014]].
 
+## 42. Where the eye's glutamate can be signed from receptors it is excitatory, and in the model it makes no difference
+
+2026-11-24 ([[glutamate receptor calls by cell type]]; [[fidelity]], section [[fidelity#28. Glutamate by the receiving cell, in the eye|28]]). Hypothesis H2 of [[Q031 where glutamate excites|Q031]], with the data the user fetched.
+
+- **Read from the data of [[Davis 2020]]:** of 77 profiled cell types, 66 have the inhibitory glutamate channel called on, and each of those that is a neuron has excitatory receptor genes on beside it. The transcripts give no sign for them. Ten have the channel called off, among them [[L1]], Dm9, Tm9, T1 and all the photoreceptors.
+- **Seen in the connectome:** the inner photoreceptors R7 and R8 get more than half of all their input from one glutamate cell type, Dm9, which lacks the channel itself and takes glutamate from Dm8. So the first loop of colour vision in the fly, photoreceptor to Dm8 to Dm9 and back to the photoreceptor, is one the model signs inhibitory at two of its steps where the receptors say excitatory.
+- **Seen in the model:** reversing those signs changes nothing at all, to the last digit. The photoreceptors fire, their histamine silences what they reach, and nothing after that fires in either arm.
+- **Might mean:** the receiver-based sign is now known for a small, important set of connections, and it is the opposite of the model's there. It cannot matter until the cells of the eye have a level to rise and fall from: in the fly they are held at a resting level and signal by departures from it ([[Molina-Obando 2019#^c04]], [[Groschner 2022#^c08]]). That makes the order of the eye's work plain: graded cells with a resting level first ([[limitations#^B2|B2]], [[limitations#^B8|B8]]), and the signs of this table with them, since a resting level with the wrong sign would be worse than silence.
+- **Why it matters:** it settles what the receptor data can and cannot give. A table of signs by receiving cell cannot be built for the brain from transcripts, because nearly every cell has both kinds of receptor. It can be built for the cells that lack the inhibitory channel, and that list is short and is in the eye.
+- **Open question:** [[Q031 where glutamate excites|Q031]], [[Q023 photoreceptor columns|Q023]].
+

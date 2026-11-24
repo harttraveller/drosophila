@@ -1009,3 +1009,31 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 - Sugar on the legs reaches its relays under every candidate and the proboscis motor neuron under none that is stable. It gets there only in the arm that is saturated.
 - After the other senses the antennal lobe keeps firing under every candidate. With the 30 neurons of [[lLN1_bc]] made inhibitory as well, which is the one change of `settled` that has no source, the lineage rule leaves 545 spikes a second.
 
+## 28. Glutamate by the receiving cell, in the eye
+
+2026-11-24, for [[Q031 where glutamate excites|Q031]], hypothesis H2. `glutamate-by-the-receiving-cell-in-the-eye.json`; a world (the striped drum of section [[fidelity#20. Seeing by photoreceptors, and the eye of the animal|20]]), `settled`, 4 seeds, the light on each ommatidium put on its R7 and R8 and no measured feature of the image given to the brain.
+
+**Where the sign can be read from receptors.** By the data of [[Davis 2020]] ([[glutamate receptor calls by cell type]]) the chloride channel is called off in [[L1]], Dm9, Tm9, T1 and the photoreceptors. What glutamate neurons give those types in MaleCNS:
+
+| Receiving type | Input contacts | From glutamate neurons | Mostly from |
+|---|---|---|---|
+| R8 | 104,828 | 72,258 (69%) | Dm9 68,542 |
+| R7 | 133,378 | 76,991 (58%) | Dm9 72,334 |
+| Dm9 | 156,951 | 25,541 (16%) | Dm8b 10,322, Dm8a 8,129, Dm9 4,457 |
+| T1 | 406,118 | 62,514 (15%) | Dm6 25,476, Dm19 18,018 |
+| Tm9 | 208,247 | 22,511 (11%) | Dm12 12,144, Mi13 5,037 |
+| [[L1]] | 368,682 | 2,660 (1%) | Dm9 1,026, Dm1 781 |
+| Tm5c ([[Karuppudurai 2014#^c13]]) | 207,280 | 38,695 (19%) | aMe17e 7,179, Dm9 5,861 |
+
+- These are 0.5% of the 53 million contacts glutamate neurons make, and more than half of everything the inner photoreceptors receive.
+
+**The arms.** The model's sign for glutamate reversed onto those receiving types; and onto Tm5c as well.
+
+| | R7 and R8, Hz | Dm8, Dm9, Tm5c, Tm9, T1, [[L1]], Mi1, T4a | Optic lobe, Hz per neuron | Turn with the drum |
+|---|---|---|---|---|
+| The model's signs | 46.4 | 0 | 0.002 | 0.004 ± 0.016 |
+| Glutamate excites the cells without the channel | 46.4 | 0 | 0.002 | 0.004 ± 0.016 |
+| The same, and onto Tm5c | 46.4 | 0 | 0.002 | 0.004 ± 0.016 |
+
+- Every measure is the same in the three arms to the last digit. The cells whose glutamate would now excite do not fire: the photoreceptors' histamine inhibits their targets, and a silent cell sends nothing, whatever its sign.
+

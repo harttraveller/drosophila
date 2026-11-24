@@ -7,3 +7,8 @@ The user returned after a few days, agreed the next step (turn the runaway resul
 - **What is left is [[Q012 lln1 bc sign|Q012]]**: one cell type of the antennal lobe, whose sign the predictions and the network's stability disagree on.
 
 Not done: no preset was added and no decision note written, because the candidate does nothing for the antennal lobe without the one override that has no source. The lists of lineages were made by a scratch script and are written into the experiment files; a kept generator goes with the variant when it is built. Sugar on the legs does not reach the proboscis under any stable candidate.
+
+## Later the same day: the optic lobe's receptor data
+
+The user fetched the deposit of [[Davis 2020]] from GEO. From it: [[glutamate receptor calls by cell type]] (made by `scripts/receptor-calls/table.py`), one experiment ([[fidelity]], section [[fidelity#28. Glutamate by the receiving cell, in the eye|28]]) and [[findings#42. Where the eye's glutamate can be signed from receptors it is excitatory, and in the model it makes no difference|finding 42]]. The inhibitory glutamate channel is transcribed in most cell types beside excitatory receptors, so transcripts give a sign only for the few cell types that lack it; those are in the eye, and reversing the model's sign there changes nothing while the cells are silent. [[Q031 where glutamate excites|Q031]] and [[glutamate receptors]] say so. Not done: the deposit's tables were not compared with the article's figures; the other receptor families (GABA, acetylcholine, histamine) were not tabulated.
+
