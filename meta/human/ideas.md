@@ -63,3 +63,7 @@ An IDE and toolkit for neuro-programming and experimentation. Ideally we can mak
 ## Review
 
 - https://www.youtube.com/watch?v=3n3YHf4_Qtk
+
+## agent dev improvements
+
+Have claude go through it's own transcript and see what utilities it used, classifying them. Using pathlib.Path to read text seems incredibly common, along with python for regex replacement. It also consistently creates edit functions to do stuff. Maybe better to have these be CLI tools?
