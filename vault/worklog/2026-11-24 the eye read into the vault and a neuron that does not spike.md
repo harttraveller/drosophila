@@ -50,3 +50,10 @@ The user said on 2026-11-24 to start on the eye ([[Q023 photoreceptor columns|Q0
 - **The helpers' statements were not all read against their texts.** The program checks each quote; the claims cited in the records and the design were each opened, and four statements of mine were corrected against them.
 - **The receptors' spontaneous firing as a declared stand-in** ([[Q016 resting state|Q016]]), decided earlier the same day, is not built.
 - **For the user:** the older recordings of the fly's first visual synapse that [[Q032 where a graded cell rests|Q032]] needs are not in the index; they have to be found and fetched.
+
+## Later the same day
+
+- **The recordings [[Q032 where a graded cell rests|Q032]] needs were looked for.** Thirteen sources on the first visual synapse and the lamina's wiring are now in the index, with citations as PubMed gives them. Four are open and were fetched by `uv run intake`; three were read into the vault by helpers: [[Juusola 1995a]] (74 claims), [[Zheng 2009]] (50), [[Freifeld 2013]] (36). Nikolaev 2009 is fetched and not read.
+- **What they show**: the first synapse does not have one gain or one working point. In the blowfly its gain runs from about 13 in the dimmest light to about 1 in the brightest, and the lamina cell's mean potential comes back to its dark level as the light rises; in *Drosophila* the relation re-sets within seconds. The graded cell as built has a fixed curve, which is what these rule out.
+- **Three abstracts** (cited as abstracts in [[references]]) say the curve of release against voltage has been measured in larger flies, with numbers unlike the ones I chose. Those articles are not open, and are for the user to fetch: Laughlin 1987 and Uusitalo 1995a first.
+- [[D002 the lineage preset|D002]] weighs eight more claims.
