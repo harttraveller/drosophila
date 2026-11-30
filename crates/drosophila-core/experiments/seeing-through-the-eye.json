@@ -1,0 +1,479 @@
+{
+  "name": "seeing through the eye",
+  "about": "A tethered fly views a striped drum through its photoreceptors alone (all geometry-measured motion and loom channels off). Tests whether Zhao 2025 measured ommatidial optics, 5.7 deg acceptance blur, graded phototransduction, and the MaleCNS graded/rectified optic lobe produce emergent direction selectivity in T4a/T4b, T5a/T5b, HS/H2, and steering when the drum turns left (+1 rad/s), right (-1 rad/s), or stands still (0 rad/s).",
+  "source": "Zhao 2025 (eye optics), Behnia 2014 (5.7 deg acceptance angle), Dau 2016 and Juusola 2001 (phototransduction steady plateau), Davis 2020 and Karuppudurai 2014 (optic-lobe glutamate receptors), Weckstrom 2010 (blowfly cartridge potential)",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "intact",
+      "about": "spiking photoreceptors baseline (R7/R8 rate encoder, no measured visual features)",
+      "scenario": {
+        "seconds": 2.0,
+        "flip": false,
+        "hear": {
+          "flow_pitch": false,
+          "flow_yaw": false,
+          "loom_expansion": false,
+          "loom_size": false,
+          "target_size": false,
+          "ommatidium": true
+        }
+      }
+    },
+    {
+      "name": "graded_measured_left",
+      "about": "graded/rectified optic lobe + Zhao 2025 measured eye + 5.7 deg acceptance + phototransduction, drum turning left (+1 rad/s: front-to-back on left eye, back-to-front on right eye)",
+      "extends": [
+        "intact"
+      ],
+      "model": {
+        "release_adapt": 100.0
+      },
+      "graded_rectified": [
+        {
+          "superclass": [
+            "ol_intrinsic"
+          ]
+        }
+      ],
+      "graded": [
+        {
+          "superclass": [
+            "ol_sensory"
+          ]
+        },
+        {
+          "type": [
+            "L1",
+            "L2",
+            "L3",
+            "Mi9"
+          ]
+        }
+      ],
+      "stand_ins": [
+        "outer photoreceptors",
+        "phototransduction"
+      ],
+      "scenario": {
+        "optics": {
+          "geometry": "measured",
+          "acceptance_deg": 5.7
+        }
+      }
+    },
+    {
+      "name": "graded_measured_right",
+      "about": "same as graded_measured_left with drum turning right (-1 rad/s: back-to-front on left eye, front-to-back on right eye)",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "graded_measured_still",
+      "about": "same as graded_measured_left with a stationary striped drum (0 rad/s)",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "graded_uniform_left",
+      "about": "same as graded_measured_left but with the guessed uniform 5 deg spherical eye and pinhole rays",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "scenario": {
+        "optics": {
+          "geometry": "uniform",
+          "acceptance_deg": 0.0
+        }
+      }
+    },
+    {
+      "name": "graded_pinhole_left",
+      "about": "same as graded_measured_left with Zhao 2025 measured eye and 1-ray pinhole sampling (0 deg acceptance)",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "scenario": {
+        "optics": {
+          "geometry": "measured",
+          "acceptance_deg": 0.0
+        }
+      }
+    },
+    {
+      "name": "graded_q031_left",
+      "about": "graded_measured_left plus Q031 excitatory glutamate onto optic-lobe types lacking GluClalpha (Davis 2020, Karuppudurai 2014)",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "edges": [
+        {
+          "from": {
+            "transmitter": [
+              "glutamate"
+            ]
+          },
+          "to": {
+            "type": [
+              "R1-R6",
+              "R7y",
+              "R7p",
+              "R7d",
+              "R7_unclear",
+              "R8y",
+              "R8p",
+              "R8d",
+              "R8_unclear",
+              "Tm5c",
+              "Tm9",
+              "Mi1",
+              "Tm2",
+              "T4a",
+              "T4b",
+              "T4c",
+              "T4d",
+              "T5a",
+              "T5b",
+              "T5c",
+              "T5d"
+            ]
+          },
+          "scale": -1.0
+        }
+      ]
+    },
+    {
+      "name": "graded_q031_right",
+      "about": "graded_q031_left with drum turning right (-1 rad/s)",
+      "extends": [
+        "graded_q031_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "graded_h5_left",
+      "about": "graded_measured_left plus the blowfly lamina cartridge field potential (Weckstrom 2010)",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "stand_ins": [
+        "cartridge potential"
+      ]
+    },
+    {
+      "name": "graded_dark",
+      "about": "dark control: same graded/rectified optic lobe with ommatidium channel off",
+      "extends": [
+        "graded_measured_left"
+      ],
+      "scenario": {
+        "hear": {
+          "ommatidium": false
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "HS_L": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "HS_R": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "H2_L": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "H2_R": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "VS_L": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "VS_R": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "DNa02_L": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "DNa02_R": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "visual_projection": {
+      "superclass": [
+        "visual_projection"
+      ]
+    },
+    "central_brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    }
+  },
+  "read_voltage": {
+    "R1-R6": {
+      "type": [
+        "R1-R6"
+      ]
+    },
+    "L1": {
+      "type": [
+        "L1"
+      ]
+    },
+    "L2": {
+      "type": [
+        "L2"
+      ]
+    },
+    "Mi1": {
+      "type": [
+        "Mi1"
+      ]
+    },
+    "Tm3": {
+      "type": [
+        "Tm3"
+      ]
+    },
+    "Tm1": {
+      "type": [
+        "Tm1"
+      ]
+    },
+    "Tm2": {
+      "type": [
+        "Tm2"
+      ]
+    },
+    "T4a_L": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4b_L": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4a_R": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T4b_R": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5a_L": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5b_L": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5a_R": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5b_R": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "R"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "v:R1-R6",
+      "variant": "graded_measured_left",
+      "is": "above",
+      "value": 5.0,
+      "in_fly": "photoreceptors depolarise in a lit arena (Dau 2016, Juusola 2001)",
+      "source": "Dau 2016"
+    },
+    {
+      "measure": "v:L1",
+      "variant": "graded_measured_left",
+      "is": "below",
+      "value": -1.0,
+      "in_fly": "L1 hyperpolarises in light via histaminergic inhibition (Zheng 2006, Gao 2008)",
+      "source": "Zheng 2006"
+    },
+    {
+      "measure": "v:T4a_L",
+      "variant": "graded_measured_left",
+      "is": "higher",
+      "than": "graded_measured_right",
+      "by": 0.1,
+      "in_fly": "left-eye T4a prefers front-to-back motion (drum turning left > right)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "v:T4b_L",
+      "variant": "graded_measured_right",
+      "is": "higher",
+      "than": "graded_measured_left",
+      "by": 0.1,
+      "in_fly": "left-eye T4b prefers back-to-front motion (drum turning right > left)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "v:T4a_R",
+      "variant": "graded_measured_right",
+      "is": "higher",
+      "than": "graded_measured_left",
+      "by": 0.1,
+      "in_fly": "right-eye T4a prefers front-to-back motion (drum turning right > left)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "v:T4b_R",
+      "variant": "graded_measured_left",
+      "is": "higher",
+      "than": "graded_measured_right",
+      "by": 0.1,
+      "in_fly": "right-eye T4b prefers back-to-front motion (drum turning left > right)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "HS_L",
+      "variant": "graded_measured_left",
+      "is": "higher",
+      "than": "graded_measured_right",
+      "by": 0.5,
+      "in_fly": "left HS cells prefer front-to-back motion (drum turning left > right)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "H2_R",
+      "variant": "graded_measured_left",
+      "is": "higher",
+      "than": "graded_measured_right",
+      "by": 0.5,
+      "in_fly": "right H2 prefers back-to-front motion (drum turning left > right)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "turn_gain",
+      "variant": "graded_measured_left",
+      "is": "above",
+      "value": 0.05,
+      "in_fly": "a walking fly follows a rotating striped drum (from memory)",
+      "source": "none read"
+    }
+  ],
+  "seeds": 2
+}

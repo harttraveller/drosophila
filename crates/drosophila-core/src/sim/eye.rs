@@ -21,6 +21,8 @@
 //! rule of this project's, since the dataset does not give it (open question
 //! Q023).
 
+use serde::{Deserialize, Serialize};
+
 /// A vector in millimetres, or a direction.
 pub type Vector = [f64; 3];
 
@@ -221,6 +223,35 @@ pub struct View {
     pub target: [Option<Seen>; 2],
 }
 
+/// How each ommatidium's viewing direction is laid out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EyeGeometry {
+    /// The project's uniform 5° spherical rule ([`EyeShape::default`]).
+    #[default]
+    Uniform,
+    /// Measured ommatidial viewing directions from `Zhao 2025` female micro-CT
+    /// optics mapped onto MaleCNS medulla hex coordinates (`eye-directions-malecns-v1.0.csv`).
+    Measured,
+}
+
+/// Optical settings of the simulated compound eyes.
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct EyeOptics {
+    pub geometry: EyeGeometry,
+    /// Full width at half maximum of each ommatidium's Gaussian angular
+    /// acceptance function, in degrees (`Behnia 2014`: 5.7°; `Juusola 2017`:
+    /// 7.7° light-adapted, 9.47° dark-adapted). `0.0` casts one central ray.
+    pub acceptance_deg: f64,
+}
+
+impl EyeOptics {
+    pub fn is_default(&self) -> bool {
+        self.geometry == EyeGeometry::Uniform && self.acceptance_deg == 0.0
+    }
+}
+
 /// The two eyes of a fly.
 ///
 /// An ommatidium is named by the two hex coordinates of the column of the
@@ -228,13 +259,10 @@ pub struct View {
 /// have the ommatidia of the MaleCNS animal: 880 on the left and 892 on the
 /// right ([`crate::data::eye_columns`]).
 ///
-/// Where each looks is laid out by a rule, since the dataset does not give it.
-/// The two hex axes run up and forwards and up and backwards, so that the sum
-/// of the coordinates rises towards the top of the eye (which is where the
-/// dataset puts the dorsal rim) and their difference runs from back to front
-/// (which end is the front is a guess). The lattice is wrapped on the sphere
-/// about the direction the middle of the eye looks in, at one spacing between
-/// neighbours.
+/// Where each looks is either laid out by a uniform 5° spherical rule
+/// ([`EyeGeometry::Uniform`], the default so existing recordings and tests are
+/// unchanged) or taken from `Zhao 2025`'s measured micro-CT eye map mapped onto
+/// MaleCNS ([`EyeGeometry::Measured`], `vault/design/eye geometry and phototransduction.md`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Eyes {
     pub shape: EyeShape,
@@ -243,6 +271,9 @@ pub struct Eyes {
     directions: [Vec<(Vector, f64, f64)>; 2],
     /// The hex coordinates of each, in the same order.
     hexes: [Vec<(u8, u8)>; 2],
+    /// Angular standard deviation of the Gaussian acceptance function (radians);
+    /// 0.0 means a single central ray per ommatidium.
+    acceptance_sigma: f64,
 }
 
 impl Default for Eyes {
@@ -259,7 +290,62 @@ impl Default for Eyes {
     }
 }
 
+/// Standard deviation in radians of a Gaussian with full width at half maximum `fwhm_deg`.
+fn fwhm_deg_to_sigma(fwhm_deg: f64) -> f64 {
+    if fwhm_deg <= 0.0 {
+        0.0
+    } else {
+        fwhm_deg.to_radians() / (2.0 * (2.0 * std::f64::consts::LN_2).sqrt())
+    }
+}
+
 impl Eyes {
+    /// MaleCNS eyes configured by `optics` (uniform or `Zhao 2025` measured
+    /// viewing directions, with optional Gaussian acceptance blur).
+    pub fn from_optics(optics: EyeOptics) -> Self {
+        let mut eyes = match optics.geometry {
+            EyeGeometry::Uniform => Self::default(),
+            EyeGeometry::Measured => Self::measured(),
+        };
+        eyes.acceptance_sigma = fwhm_deg_to_sigma(optics.acceptance_deg);
+        eyes
+    }
+
+    /// MaleCNS eyes using the measured `Zhao 2025` viewing directions.
+    pub fn measured() -> Self {
+        let rows = crate::data::eye_directions("malecns-v1.0").expect("the crate carries them");
+        let mut directions = [Vec::new(), Vec::new()];
+        let mut hexes = [Vec::new(), Vec::new()];
+        for row in rows {
+            let eye = usize::from(!row.left);
+            let ray = row.direction;
+            let len = length(ray);
+            let unit = if len > 0.0 {
+                scale(ray, 1.0 / len)
+            } else {
+                ray
+            };
+            directions[eye].push((
+                unit,
+                unit[1].atan2(unit[0]),
+                unit[2].clamp(-1.0, 1.0).asin(),
+            ));
+            hexes[eye].push((row.hex1, row.hex2));
+        }
+        Self {
+            shape: EyeShape::default(),
+            directions,
+            hexes,
+            acceptance_sigma: 0.0,
+        }
+    }
+
+    /// Sets the Gaussian angular acceptance FWHM in degrees (`0.0` for single-ray).
+    pub fn with_acceptance_deg(mut self, fwhm_deg: f64) -> Self {
+        self.acceptance_sigma = fwhm_deg_to_sigma(fwhm_deg);
+        self
+    }
+
     /// Eyes with these ommatidia, each named by its hex coordinates.
     pub fn new(shape: EyeShape, left: &[(u8, u8)], right: &[(u8, u8)]) -> Self {
         let (azimuth, elevation) = shape.centre;
@@ -291,6 +377,7 @@ impl Eyes {
                 right.iter().map(|hex| look(hex, true)).collect(),
             ],
             hexes: [left.to_vec(), right.to_vec()],
+            acceptance_sigma: 0.0,
         }
     }
 
@@ -326,6 +413,19 @@ impl Eyes {
 
     /// What the eyes see of a scene from a pose.
     pub fn look(&self, scene: &dyn Scene, pose: &Pose) -> View {
+        // Degree-5 7-point 2D isotropic Gaussian quadrature ring (radius 2*sigma,
+        // centre weight 1/2, 6 ring rays at 60 deg intervals with weight 1/12 each).
+        const RING: [(f64, f64); 6] = [
+            (1.0, 0.0),
+            (0.5, 0.866_025_403_784_438_6),
+            (-0.5, 0.866_025_403_784_438_6),
+            (-1.0, 0.0),
+            (-0.5, -0.866_025_403_784_438_6),
+            (0.5, -0.866_025_403_784_438_6),
+        ];
+        let blur = self.acceptance_sigma > 0.0;
+        let (sin_r, cos_r) = (2.0 * self.acceptance_sigma).sin_cos();
+
         let mut view = View::default();
         let blobs = scene.blobs();
         for eye in 0..2 {
@@ -338,7 +438,7 @@ impl Eyes {
             for &(ray, azimuth, elevation) in &self.directions[eye] {
                 let world = to_world(&pose.rotation, ray);
                 let hit = scene.cast(origin, world);
-                light.push(hit.map_or_else(|| scene.sky(world), |hit| hit.luminance));
+                let centre_light = hit.map_or_else(|| scene.sky(world), |hit| hit.luminance);
                 // The image motion each kind of movement of the head would
                 // give at this ommatidium, for a unit of that movement.
                 let east = [-azimuth.sin(), azimuth.cos(), 0.0];
@@ -347,6 +447,22 @@ impl Eyes {
                     -elevation.sin() * azimuth.sin(),
                     elevation.cos(),
                 ];
+                let sampled = if blur {
+                    let mut acc = 0.5 * centre_light;
+                    for &(ce, cn) in &RING {
+                        let tangent = add(scale(east, ce), scale(north, cn));
+                        let local = add(scale(ray, cos_r), scale(tangent, sin_r));
+                        let sample_world = to_world(&pose.rotation, local);
+                        let lum = scene
+                            .cast(origin, sample_world)
+                            .map_or_else(|| scene.sky(sample_world), |h| h.luminance);
+                        acc += lum / 12.0;
+                    }
+                    acc
+                } else {
+                    centre_light
+                };
+                light.push(sampled);
                 let templates = [
                     scale(east, side * elevation.cos()),
                     north,
@@ -734,5 +850,66 @@ mod tests {
         assert!(close(back[0], 0.2, 1e-12) && close(back[1], -0.5, 1e-12));
         assert!(close(dot(turned[0], turned[1]), 0.0, 1e-12));
         assert!(close(length(cross(turned[0], turned[1])), 1.0, 1e-12));
+    }
+
+    #[test]
+    fn measured_eyes_and_acceptance_blur_behave_physically() {
+        let measured = Eyes::measured();
+        assert_eq!((measured.count(0), measured.count(1)), (880, 892));
+        assert_eq!(
+            measured,
+            Eyes::from_optics(EyeOptics {
+                geometry: EyeGeometry::Measured,
+                acceptance_deg: 0.0,
+            })
+        );
+        // Uniform luminance is preserved exactly by the 7-ray Gaussian quadrature.
+        let drum = Drum {
+            radius: 100.0,
+            turn: 0.0,
+            ball: None,
+        };
+        let blurred = Eyes::from_optics(EyeOptics {
+            geometry: EyeGeometry::Measured,
+            acceptance_deg: 5.7,
+        });
+        let v_pin = measured.look(&drum, &still());
+        let v_blur = blurred.look(&drum, &still());
+        assert!(close(v_pin.mean[0], 0.5, 1e-12));
+        assert!(close(v_blur.mean[0], 0.5, 1e-12));
+        assert!(close(v_blur.mean[1], 0.5, 1e-12));
+
+        // Across a sharp vertical step edge (luminance 1 for y > 0, 0 for y <= 0),
+        // pinhole rays are strictly binary {0, 1}, while 5.7 deg Gaussian blur
+        // produces intermediate values on ommatidia near the boundary.
+        struct StepEdge;
+        impl Scene for StepEdge {
+            fn cast(&self, _origin: Vector, direction: Vector) -> Option<Hit> {
+                Some(Hit {
+                    distance: 10.0,
+                    luminance: if direction[1] > 0.0 { 1.0 } else { 0.0 },
+                    velocity: [0.0; 3],
+                    textured: true,
+                    blob: None,
+                })
+            }
+            fn sky(&self, _direction: Vector) -> f64 {
+                0.0
+            }
+            fn blobs(&self) -> Vec<Blob> {
+                Vec::new()
+            }
+        }
+        let edge_pin = measured.look(&StepEdge, &still());
+        let edge_blur = blurred.look(&StepEdge, &still());
+        assert!(edge_pin.light[0].iter().all(|&v| v == 0.0 || v == 1.0));
+        let intermediate = edge_blur.light[0]
+            .iter()
+            .filter(|&&v| v > 0.0 && v < 1.0)
+            .count();
+        assert!(
+            intermediate > 0,
+            "Gaussian acceptance blur must soften a sharp edge"
+        );
     }
 }

@@ -99,8 +99,18 @@ pub struct Simulation<M: Mind, B: Body> {
 }
 
 impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
-    /// Puts creatures in a world. They must share one tick length.
+    /// Puts creatures in a world with default eyes. They must share one tick length.
     pub fn new(world: World, creatures: Vec<Creature<M, B>>) -> Result<Self, SimError> {
+        Self::with_eyes(world, creatures, Eyes::default())
+    }
+
+    /// Puts creatures in a world with the given compound eyes. They must share
+    /// one tick length.
+    pub fn with_eyes(
+        world: World,
+        creatures: Vec<Creature<M, B>>,
+        eyes: Eyes,
+    ) -> Result<Self, SimError> {
         let Some(first) = creatures.first() else {
             return Err(SimError::World("a simulation needs a creature".to_owned()));
         };
@@ -137,7 +147,7 @@ impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
             acted: vec![Vec::new(); creatures.len()],
             world,
             creatures,
-            eyes: Eyes::default(),
+            eyes,
             slots,
             inputs: Vec::new(),
             tallies,

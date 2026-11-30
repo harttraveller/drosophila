@@ -33,11 +33,11 @@ use std::fmt;
 
 pub use body::{Anatomy, Body, BodyKind, Flat, FlyBody, Ground, Mode, Parts, ReducedBody, Shape};
 pub use creature::{Beat, Clock, Creature, Mind, QUIET};
-pub use eye::{Eyes, View};
+pub use eye::{EyeGeometry, EyeOptics, Eyes, View};
 pub use figure::{FLY_FIGURE, Figure, Surface};
 pub use fly::{Checkpoint, Fly, Options, Replay};
 pub use jointed::{DRIVEN, HINGES, JointedBody, Muscles, PHYSICS_STEP, Stance};
-pub use lamina::{Cartridge, Lamina, Light};
+pub use lamina::{Cartridge, Lamina, Light, Phototransduction};
 pub use live::{Act, Gauge, Gauges, Live};
 pub use recording::{Frame, Mark, Recording, What};
 pub use scenario::{Event, Outcome, Scenario, Start, WorldRecording};

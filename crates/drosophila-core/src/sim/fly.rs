@@ -3,6 +3,7 @@
 use std::sync::Arc;
 
 use super::SimError;
+use super::lamina::Phototransduction;
 use super::recording::{self, Mark, Recording, What};
 use crate::data::GraphFile;
 use crate::harness::{Condition, Harness, InputKind, Layout, Rig};
@@ -41,6 +42,7 @@ impl Default for Options {
 pub struct Checkpoint {
     brain: Vec<u8>,
     rig: Rig,
+    phototransduction: Option<Phototransduction>,
     ticks: u64,
     fresh: bool,
 }
@@ -73,6 +75,9 @@ pub struct Fly<R: Real> {
     /// Nothing has happened since the fly was made or reset.
     fresh: bool,
     recording: Option<Recording>,
+    /// Optional graded phototransduction stand-in converting `ommatidium`
+    /// light values to photoreceptor and stand-in sender currents each tick.
+    phototransduction: Option<Phototransduction>,
 }
 
 impl<R: Real> Fly<R> {
@@ -142,7 +147,27 @@ impl<R: Real> Fly<R> {
             ticks: 0,
             fresh: true,
             recording: None,
+            phototransduction: None,
         })
+    }
+
+    /// Installs or removes the graded phototransduction stand-in that converts
+    /// `ommatidium` sensor values into depolarising photoreceptor and stand-in
+    /// sender currents each tick.
+    pub fn set_phototransduction(
+        &mut self,
+        phototransduction: Option<Phototransduction>,
+    ) -> Result<(), SimError> {
+        if let Some(previous) = &mut self.phototransduction {
+            previous.reset(&mut self.brain)?;
+        }
+        self.phototransduction = phototransduction;
+        Ok(())
+    }
+
+    /// Whether the graded phototransduction stand-in is installed.
+    pub fn has_phototransduction(&self) -> bool {
+        self.phototransduction.is_some()
     }
 
     // ---- the loop ------------------------------------------------------------
@@ -160,7 +185,17 @@ impl<R: Real> Fly<R> {
         if let Some(recording) = &mut self.recording {
             recording.push(self.ticks, sensors);
         }
-        let actuators = self.rig.tick(&mut self.brain, sensors, self.steps)?;
+        let actuators = if let Some(photo) = &mut self.phototransduction {
+            photo.apply(&mut self.brain, sensors, self.rig.condition())?;
+            // Zero the ommatidium sensor channel before the harness sees it so
+            // any spiking R7/R8 rate encoder does not double-drive photoreceptors.
+            let (start, end) = photo.ommatidium_range();
+            let mut filtered = sensors.to_vec();
+            filtered[start..end].fill(0.0);
+            self.rig.tick(&mut self.brain, &filtered, self.steps)?
+        } else {
+            self.rig.tick(&mut self.brain, sensors, self.steps)?
+        };
         self.ticks += 1;
         self.fresh = false;
         if let Some(recording) = &mut self.recording {
@@ -273,6 +308,9 @@ impl<R: Real> Fly<R> {
     /// changed weights) are kept; calibration and a recording in progress are not.
     pub fn reset(&mut self, seed: Option<u64>) -> Result<(), SimError> {
         self.rig.reset(&mut self.brain)?;
+        if let Some(photo) = &mut self.phototransduction {
+            photo.reset(&mut self.brain)?;
+        }
         self.brain.reset();
         if let Some(seed) = seed {
             self.brain.set_seed(seed);
@@ -289,6 +327,7 @@ impl<R: Real> Fly<R> {
         Checkpoint {
             brain: self.brain.checkpoint(),
             rig: self.rig.clone(),
+            phototransduction: self.phototransduction.clone(),
             ticks: self.ticks,
             fresh: self.fresh,
         }
@@ -299,6 +338,7 @@ impl<R: Real> Fly<R> {
     pub fn restore(&mut self, checkpoint: &Checkpoint) -> Result<(), SimError> {
         self.brain.restore(&checkpoint.brain)?;
         self.rig = checkpoint.rig.clone();
+        self.phototransduction = checkpoint.phototransduction.clone();
         // The checkpoint's rig may watch other groups than this fly's did.
         self.rig.attach(&mut self.brain)?;
         self.rig.resync(&mut self.brain);

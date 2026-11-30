@@ -1234,3 +1234,56 @@ fn silence_beats_gain_and_overlapping_holds_restore_when_a_step_ends() {
             .all(|preset| preset.graded_rectified.is_empty())
     );
 }
+
+#[test]
+fn report_markdown_handles_arms_with_different_measures_and_measured_optics_replays() {
+    let lab = lab();
+    let bench = lab.bench();
+    // Arm 1 rotates a striped drum (producing `turn_gain` and `turn_with`);
+    // Arm 2 has a stationary drum (no `turn_gain`) and uses measured optics + 5.7 deg blur.
+    let exp = Experiment::from_json(
+        r#"{
+            "name": "mixed drum arms",
+            "variants": [
+                {
+                    "name": "still_measured",
+                    "scenario": {
+                        "optics": {"geometry": "measured", "acceptance_deg": 5.7},
+                        "world": {"arena": {"wall": {"stripes": {"pairs": 12, "dark": 0.1, "bright": 0.9, "turn_rate": 0.0}}}}
+                    }
+                }
+            ],
+            "protocol": {
+                "world": {
+                    "scenario": {
+                        "name": "drum",
+                        "seconds": 0.2,
+                        "world": {"arena": {"radius": 30.0, "wall_height": 40.0, "wall": {"stripes": {"pairs": 12, "dark": 0.1, "bright": 0.9, "turn_rate": 1.0}}}},
+                        "flies": [{"position": [0.0, 0.0, 0.0], "yaw": 0.0}],
+                        "tether": "fixed",
+                        "primary": "turn_gain"
+                    }
+                }
+            },
+            "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    let report = bench
+        .run(
+            &exp,
+            Keep {
+                traces: false,
+                recordings: true,
+            },
+        )
+        .unwrap();
+    let md = report.markdown();
+    assert!(md.contains("still_measured"));
+    // Both arms replay bit-for-bit deterministically.
+    for arm in &report.arms {
+        let recording = arm.recording.as_ref().unwrap();
+        let fly = bench.fly(&arm.variant, exp.tick_ms, 0).unwrap();
+        recording.replay(vec![fly]).unwrap();
+    }
+}

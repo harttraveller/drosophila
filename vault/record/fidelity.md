@@ -1371,3 +1371,50 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 **Expectations: 14 of 15 met.** Every dark-quietness expectation, all six fly ON/OFF expectations (`L1`, `L2`, `Mi1`, `Tm3`, `Tm1`, `Tm2`), `T4`, both paired `L1 excitatory` controls, and both single-column H5 expectations are met. The 1 not met is `visual_projection` rising by > 0.5 Hz in `[0.62, 0.72] s` (it rose +0.049 Hz in `[0.62, 0.72] s` and peaked +0.51 Hz later at `0.80–0.84 s`).
 
 **Verification & cost.** Dense `f64` matches Brian2 (`method="exact"`) to `< 1e-9` mV on the new golden file `graded-rectified-adapt` (20/20 golden files pass `uv run generate-golden --check`). All eight `bench_kernel` hashes remain bit-identical ([[benchmarks]]). Sixteen arms (intact + 15 variants) × 2 seeds × 1.5 s took 477.3 s on twelve cores.
+
+## 36. Seeing through the eye: Zhao 2025 optics and graded phototransduction in a striped drum
+
+2026-11-30, for [[Q023 photoreceptor columns|Q023]] steps 1, 5 and 6 ([[eye geometry and phototransduction]] is the design). `crates/drosophila-core/experiments/seeing-through-the-eye.json`, written before any code for `EyeOptics` or `Phototransduction` existed, run via `target/release/flybench run --traces crates/drosophila-core/experiments/seeing-through-the-eye.json` on MaleCNS graph `48585d6a`, harness `f80da04e`, under preset `settled`. Tethered walking fly (`walk_drive = 0.5`, `tether = fixed`, `flip = false`, `2.0 s`, `tick_ms = 20.0`, 2 seeds with `swing = pi` so stripe phase varies across seeds) in the 12-stripe-pair drum of `turn.json` (`turn_rate = ±1.0 rad/s` or `0.0`), with all geometry-measured visual features (`flow_yaw`, `flow_pitch`, `loom_*`, `target_size`) switched **off** and `ommatidium` switched **on**. All non-intact arms use `graded_rectified` on `ol_intrinsic`, tonic `graded` on `ol_sensory`, `L1`–`L3`, and `Mi9`, `release_adapt = 100 ms`, `"outer photoreceptors"`, and `"phototransduction"`.
+
+**Eye map calibration (`uv run validate eye-map`).** MaleCNS `T4a`–`T4d` `Mi9 -> Mi4` synaptic centroids verify on both eyes that `+(hex1 + hex2)` points dorsal (`T4c` `+2.68` L / `+2.84` R, `T4d` `−3.08` L / `−3.15` R) and `+(hex1 - hex2)` points anterior (`T4a` front-to-back `−1.72` L / `−1.80` R, `T4b` back-to-front `+1.89` L / `+1.94` R), confirming the earlier sign guess in `Eyes::new` and the first optic chiasm reflection relative to [[Zhao 2025]]'s lens coordinates ([[Zhao 2025#^c16]]). The thin-plate spline from `Zhao 2025`'s 778 female right-eye ommatidia achieves `0.221°` mean (`0.554°` 95th percentile) 5-fold CV angular error, giving MaleCNS azimuth `[-153.4°, +5.6°]` (R) / `[-5.6°, +153.4°]` (L), elevation `[-69.8°, +84.4°]`, 31 R / 27 L binocular overlap columns, and dorsal rim elevation mean `+57°` to `+59°`.
+
+**Whole-run means across arms (`0–2.0 s`, 2 seeds).** Voltages (`v:*`) are millivolts above rest; rates (`HS_*`, `H2_*`, `VS_*`, `DNa02_*`, `visual_projection`, `central_brain`) are Hz per neuron; `spikes` is whole-network spikes/s.
+
+| Measure | `intact` (spiking) | `graded_dark` | `still` (0 rad/s) | `measured_left` (+1 rad/s) | `measured_right` (−1 rad/s) | `uniform_left` (5°, 0°) | `pinhole_left` (meas., 0°) | `q031_left` (+1 rad/s) | `q031_right` (−1 rad/s) | `h5_left` (+1 rad/s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v:R1-R6` | −0.00 | +0.23 | +17.40 | +17.45 | +17.44 | +17.05 | +16.59 | +17.64 | +17.63 | +17.45 |
+| `v:L1` | −0.37 | −41.51 | −43.28 | −43.16 | −43.16 | −43.12 | −43.02 | −43.03 | −43.02 | −41.95 |
+| `v:L2` | −0.12 | −50.87 | −52.06 | −52.28 | −52.23 | −52.23 | −52.39 | −51.85 | −51.79 | −51.81 |
+| `v:Mi1` | −0.35 | −19.49 | −19.98 | −20.29 | −20.37 | −20.47 | −20.73 | +13.56 | +13.58 | −20.50 |
+| `v:Tm3` | −0.04 | −18.26 | −18.58 | −18.30 | −18.40 | −18.25 | −18.42 | −18.12 | −18.13 | −18.03 |
+| `v:Tm1` | −0.04 | +8.75 | +9.49 | +8.98 | +8.94 | +8.74 | +8.41 | +7.49 | +7.66 | +7.90 |
+| `v:Tm2` | −0.15 | +5.94 | +7.28 | +6.97 | +6.96 | +6.95 | +6.43 | +26.85 | +26.82 | +5.58 |
+| `v:T4a_L` | −0.02 | −6.44 | −6.41 | −6.24 | −6.22 | −6.15 | −6.18 | +2.19 | +2.18 | −6.11 |
+| `v:T4b_L` | −0.02 | −8.14 | −8.42 | −8.32 | −8.21 | −8.18 | −8.19 | +1.65 | +1.60 | −8.05 |
+| `v:T4a_R` | −0.03 | −9.27 | −9.14 | −8.94 | −8.94 | −8.85 | −8.92 | +4.00 | +3.87 | −8.94 |
+| `v:T4b_R` | −0.03 | −11.59 | −11.47 | −11.48 | −11.48 | −11.35 | −11.43 | +3.07 | +3.00 | −11.38 |
+| `v:T5a_L` | −0.03 | −3.64 | −3.78 | −3.56 | −3.51 | −3.46 | −3.42 | −2.65 | −2.72 | −3.29 |
+| `v:T5b_L` | −0.03 | −4.77 | −5.15 | −4.99 | −4.84 | −4.84 | −4.77 | −3.64 | −3.75 | −4.58 |
+| `v:T5a_R` | −0.06 | −4.92 | −4.93 | −4.49 | −4.50 | −4.38 | −4.43 | −2.58 | −2.80 | −4.29 |
+| `v:T5b_R` | −0.05 | −6.57 | −6.57 | −6.32 | −6.33 | −6.18 | −6.27 | −3.86 | −4.06 | −6.04 |
+| `HS_L` | 0.00 | 8.33 | 5.92 | 7.33 | 9.75 | 9.75 | 10.42 | 11.92 | 11.33 | 9.58 |
+| `HS_R` | 0.00 | 8.50 | 6.42 | 9.92 | 10.08 | 11.50 | 13.33 | 23.17 | 20.08 | 15.25 |
+| `H2_L` | 0.00 | 15.50 | 19.50 | 20.00 | 19.75 | 22.00 | 21.75 | 31.75 | 32.25 | 21.50 |
+| `H2_R` | 0.00 | 18.00 | 21.75 | 27.00 | 23.75 | 23.25 | 26.50 | 31.75 | 36.25 | 22.50 |
+| `VS_L` | 0.00 | 19.83 | 23.14 | 27.08 | 26.39 | 28.89 | 29.78 | 34.00 | 35.03 | 30.28 |
+| `VS_R` | 0.00 | 28.39 | 30.47 | 36.39 | 35.31 | 38.83 | 39.28 | 39.56 | 42.44 | 39.28 |
+| `DNa02_L` | 0.50 | 6.00 | 4.75 | 4.25 | 4.50 | 4.50 | 5.00 | 4.50 | 4.25 | 4.25 |
+| `DNa02_R` | 0.00 | 5.00 | 3.50 | 4.75 | 3.75 | 3.50 | 3.25 | 4.50 | 3.00 | 3.75 |
+| `visual_projection` | 0.016 | 0.407 | 0.436 | 0.509 | 0.513 | 0.541 | 0.603 | 0.622 | 0.627 | 0.601 |
+| `central_brain` | 0.05 | 0.20 | 0.23 | 0.28 | 0.25 | 0.30 | 0.31 | 0.39 | 0.40 | 0.32 |
+| `spikes` | 130,583 | 20,218 | 21,218 | 24,857 | 23,774 | 25,364 | 27,833 | 30,418 | 32,272 | 28,273 |
+| `turn_gain` | +0.068 | +0.070 | — | −0.021 | +0.028 | +0.067 | +0.221 | +0.046 | −0.220 | +0.105 |
+
+- **World light reaches the whole visual cascade cleanly without runaway:** spiking `intact` leaves `HS = H2 = VS = 0.00 Hz` (`visual_projection = 0.016 Hz`, reproducing section [[fidelity#20. Seeing by photoreceptors, and the eye of the animal|20]]). Under graded/rectified optic lobes + phototransduction, `R1-R6` depolarise to `+17.45 mV` (`Dau 2016#^c07`), `L1` and `L2` hyperpolarise, and rotating stripes raise `HS` (`5.9 -> 7.3–9.8 Hz` L, `6.4 -> 9.9–10.1 Hz` R), `H2_R` (`21.8 -> 27.0 Hz`), `VS` (`23.1 -> 27.1 Hz` L, `30.5 -> 36.4 Hz` R), and `visual_projection` (`0.436 -> 0.509 Hz`) above the stationary drum while keeping whole-network firing at `24,857 spikes/s`.
+- **Optical filtering:** `5.7°` Gaussian acceptance blur (`Behnia 2014#^c50`) softens edge steps relative to 1-ray pinhole (`pinhole_left`: `visual_projection` `0.603` vs `0.509 Hz`, `spikes` `27,833` vs `24,857`), and `Zhao 2025` measured geometry differs cleanly from the uniform `5°` sphere (`uniform_left`: `HS_R` `11.50` vs `9.92 Hz`, `visual_projection` `0.541` vs `0.509 Hz`).
+- **Direction selectivity and optomotor turning do not yet emerge cleanly:** only `v:T4b_L` meets its directional expectation (`−8.21` right vs `−8.32` left, `+0.11 mV`); `T4a_L/R` and `T4b_R` show `≤ 0.02 mV` mean difference between opposite drum rotations; `H2_R` leans in the predicted direction (`27.0` left vs `23.8 Hz` right; `+6.25 Hz` in the post-transient `t >= 0.4 s` trace), within 2-seed variance, while `HS_L` is inverted (`7.33` left vs `9.75 Hz` right) and `turn_gain` is `−0.021 ± 0.051`.
+- **Glutamate sign caution (`q031_left/right`):** reversing glutamate onto `Mi1`, `Tm2`, `T4`, and `T5` depolarises `Mi1` (`−20.3 -> +13.6 mV`), `Tm2` (`+7.0 -> +26.8 mV`), and `T4` (`−6…−11 -> +1.6…+4.0 mV`) and doubles `HS_R` (`9.9 -> 23.2 Hz`), but degrades directional asymmetry (`H2_R` inverts to `31.8` left vs `36.3 Hz` right), confirming that `L1 -> Mi1` and `Mi9 -> T4` inhibition must be preserved.
+
+**Expectations: 3 of 9 met** (`v:R1-R6 > 5`, `v:L1 < −1`, `v:T4b_L` higher for right than left drum). The 6 not met are `v:T4a_L`, `v:T4a_R`, `v:T4b_R`, `HS_L`, `H2_R`, and `turn_gain > 0.05`.
+
+**Cost.** Ten arms × 2 seeds × 2.0 s took 404.4 s on eight cores.

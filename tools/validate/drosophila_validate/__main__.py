@@ -9,6 +9,7 @@ from . import (
     atlas,
     columns,
     counts,
+    eye_map,
     flywire,
     legs,
     lineage,
@@ -23,6 +24,10 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[], None]]] = {
     "atlas": ("MaleCNS: every sensory unit pulsed, every output unit read", atlas.run),
     "columns": ("MaleCNS: write the table of eye columns the core carries", columns.run),
     "counts": ("MaleCNS: write the table of contact counts against FlyWire's", counts.run),
+    "eye-map": (
+        "MaleCNS: write the Zhao 2025 measured ommatidial viewing directions",
+        eye_map.run,
+    ),
     "flywire": ("Shiu's published results on FlyWire v630, reproduced", flywire.run),
     "flywire-smell": ("the published model on FlyWire v783 with its nose firing", flywire.smell),
     "legs": ("MaleCNS: sugar on the legs against sugar at the proboscis", legs.run),

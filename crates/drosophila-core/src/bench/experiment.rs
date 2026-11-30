@@ -423,22 +423,30 @@ impl Report {
             out += &format!(" {} |", arm.name);
         }
         out += &format!("\n|---|{}\n", "---|".repeat(self.arms.len()));
-        let names: Vec<&String> = self.arms.first().map_or_else(Vec::new, |arm| {
-            arm.measures
-                .keys()
-                .filter(|name| {
-                    self.arms.iter().any(|arm| {
-                        let summary = arm.measures[*name];
-                        summary.mean != 0.0 || summary.spread != 0.0
-                    })
+        let all_names: std::collections::BTreeSet<&String> = self
+            .arms
+            .iter()
+            .flat_map(|arm| arm.measures.keys())
+            .collect();
+        let names: Vec<&String> = all_names
+            .into_iter()
+            .filter(|name| {
+                self.arms.iter().any(|arm| {
+                    arm.measures
+                        .get(*name)
+                        .is_some_and(|summary| summary.mean != 0.0 || summary.spread != 0.0)
                 })
-                .collect()
-        });
+            })
+            .collect();
         for name in names {
             out += &format!("| `{name}` |");
             for arm in &self.arms {
-                let summary = arm.measures[name];
-                out += &format!(" {} ± {} |", number(summary.mean), number(summary.spread));
+                match arm.measures.get(name) {
+                    Some(summary) => {
+                        out += &format!(" {} ± {} |", number(summary.mean), number(summary.spread));
+                    }
+                    None => out += " — |",
+                }
             }
             out += "\n";
         }

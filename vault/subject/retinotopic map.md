@@ -52,7 +52,7 @@ Which photoreceptors of which ommatidia end in which cartridge of the lamina and
 
 ## In the project
 
-- A column's direction is the project's rule: the dataset's two hex coordinates wrapped on a sphere, with one end of the horizontal axis guessed to be the front ([eye.rs:165](../../crates/drosophila-core/src/sim/eye.rs#L165) `spacing: 5.0_f64.to_radians(),`; [[limitations#^A7|limitation A7]]).
+- A column's direction is the project's rule: the dataset's two hex coordinates wrapped on a sphere, with one end of the horizontal axis guessed to be the front ([eye.rs:167](../../crates/drosophila-core/src/sim/eye.rs#L167) `spacing: 5.0_f64.to_radians(),`; [[limitations#^A7|limitation A7]]).
 - The published map from column to viewing direction ([[Zhao 2025]]) has not been taken in ([[Q023 photoreceptor columns|Q023]], step 1).
 - Only L1 and the inner photoreceptors carry `eye_column`; the dataset's own coordinates for every columnar cell are in the neuron table and not yet read ([[fidelity]], section [[fidelity#31. What MaleCNS holds of the eye's first cells|31]]).
 - The six outer photoreceptors of one cartridge, which in the fly come from six ommatidia, are not modelled at all.

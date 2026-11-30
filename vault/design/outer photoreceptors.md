@@ -70,7 +70,7 @@ Counted by `scripts/eye-cells/cartridges.py` on the published MaleCNS graph file
 
 ## 8. What it gave
 
-2026-11-24. The code: [lamina.rs:121](../../crates/drosophila-core/src/sim/lamina.rs#L121) `pub struct Lamina {` for the columns and the stand-in, [graded.rs:713](../../crates/drosophila-core/src/kernel/graded.rs#L713) `pub(super) fn step_senders(` for the kernel's part, [annotations.rs:73](../../crates/drosophila-core/src/data/annotations.rs#L73) `pub fn optic_columns(` for each neuron's column.
+2026-11-24. The code: [lamina.rs:138](../../crates/drosophila-core/src/sim/lamina.rs#L138) `pub struct Lamina {` for the columns and the stand-in, [graded.rs:713](../../crates/drosophila-core/src/kernel/graded.rs#L713) `pub(super) fn step_senders(` for the kernel's part, [annotations.rs:77](../../crates/drosophila-core/src/data/annotations.rs#L77) `pub fn optic_columns(` for each neuron's column.
 
 - **Checked as designed.** In the dense kernel a fly with senders gives, on its neurons, the same voltages to the last bit as a fly whose graph has each sender as a graded neuron; the lazy kernel agrees to a billionth of a millivolt (`crates/drosophila-core/tests/senders.rs`). A fly with no sender has the checkpoint and the result hashes it had ([[benchmarks]]).
 - **The run** ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]): L1 and L2 of a column with no photoreceptor come within 3 mV of those of a whole column, dark and lit. 11 of 14 expectations met; the three not met are small movements where none was predicted.

@@ -58,7 +58,7 @@ Where each ommatidium of the eye looks and how much of the world it takes in: th
 
 ## In the project
 
-- The simulated eye has no optics: an ommatidium takes the light along one direction, neighbours 5 degrees apart ([eye.rs:165](../../crates/drosophila-core/src/sim/eye.rs#L165) `spacing: 5.0_f64.to_radians(),`; [[limitations#^A7|limitation A7]]; [[deviations]], section [[deviations#4. Visual input at motion and loom cells|4]]).
+- The simulated eye has no optics: an ommatidium takes the light along one direction, neighbours 5 degrees apart ([eye.rs:167](../../crates/drosophila-core/src/sim/eye.rs#L167) `spacing: 5.0_f64.to_radians(),`; [[limitations#^A7|limitation A7]]; [[deviations]], section [[deviations#4. Visual input at motion and loom cells|4]]).
 - The acceptance angles measured in the fly, 8 to 9.5 degrees, are wider than that spacing; nothing in the simulation blurs. Not yet weighed by a decision ([[Q023 photoreceptor columns|Q023]]).
 
 ## Claims

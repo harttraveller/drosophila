@@ -38,6 +38,10 @@ const MALECNS_EYE_COLUMNS: &str = include_str!("../../annotations/eye-columns-ma
 const MALECNS_OPTIC_COLUMNS: &str =
     include_str!("../../annotations/optic-columns-malecns-v1.0.csv");
 
+/// Measured ommatidial viewing unit vectors for MaleCNS, written by `uv run validate eye-map`.
+const MALECNS_EYE_DIRECTIONS: &str =
+    include_str!("../../annotations/eye-directions-malecns-v1.0.csv");
+
 /// On what ground a neuron is given its column.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Placed {
@@ -117,6 +121,48 @@ impl EyeColumn {
     pub fn name(&self) -> String {
         format!("{:02}_{:02}", self.hex1, self.hex2)
     }
+}
+
+/// The measured viewing unit vector of one ommatidium in the head frame
+/// (`+x` forward, `+y` left, `+z` up).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EyeDirection {
+    /// `true` for the left eye.
+    pub left: bool,
+    pub hex1: u8,
+    pub hex2: u8,
+    pub direction: [f64; 3],
+}
+
+/// The measured ommatidial viewing directions the crate carries for a dataset
+/// (`Zhao 2025` female micro-CT optics mapped onto MaleCNS medulla hex
+/// coordinates), right eye first and then left. `None` for a dataset it has
+/// none for.
+pub fn eye_directions(dataset: &str) -> Option<Vec<EyeDirection>> {
+    (dataset == "malecns-v1.0").then(|| {
+        MALECNS_EYE_DIRECTIONS
+            .lines()
+            .filter(|line| !line.starts_with('#') && !line.starts_with("side,") && !line.is_empty())
+            .map(|line| {
+                let cells: Vec<&str> = line.split(',').collect();
+                assert_eq!(
+                    cells.len(),
+                    6,
+                    "the direction table has six columns: {line}"
+                );
+                EyeDirection {
+                    left: cells[0] == "L",
+                    hex1: cells[1].parse().expect("a hex coordinate"),
+                    hex2: cells[2].parse().expect("a hex coordinate"),
+                    direction: [
+                        cells[3].parse().expect("x component"),
+                        cells[4].parse().expect("y component"),
+                        cells[5].parse().expect("z component"),
+                    ],
+                }
+            })
+            .collect()
+    })
 }
 
 /// The eye columns the crate carries for a dataset, right eye first and then
@@ -277,5 +323,47 @@ mod tests {
         );
         assert!(added[2].1[1].as_deref().unwrap().parse::<u32>().unwrap() >= 1);
         assert!(added[1].1[0].is_none() && added[2].1[2].is_none());
+    }
+
+    #[test]
+    fn the_malecns_eye_directions_are_unit_and_mirror_symmetric() {
+        let cols = eye_columns("malecns-v1.0").unwrap();
+        let dirs = eye_directions("malecns-v1.0").unwrap();
+        assert_eq!(dirs.len(), cols.len());
+        let mut by_key = HashMap::new();
+        for (col, dir) in cols.iter().zip(&dirs) {
+            assert_eq!(
+                (col.left, col.hex1, col.hex2),
+                (dir.left, dir.hex1, dir.hex2)
+            );
+            let [x, y, z] = dir.direction;
+            let norm = (x * x + y * y + z * z).sqrt();
+            assert!((norm - 1.0).abs() < 1e-6, "non-unit norm {norm}");
+            by_key.insert((dir.left, dir.hex1, dir.hex2), dir.direction);
+        }
+        // Columns present on both sides are exact sagittal mirror images (y -> -y).
+        let mut mirrored = 0;
+        for dir in dirs.iter().filter(|d| !d.left) {
+            if let Some(&left) = by_key.get(&(true, dir.hex1, dir.hex2)) {
+                assert!((left[0] - dir.direction[0]).abs() < 1e-6);
+                assert!((left[1] + dir.direction[1]).abs() < 1e-6);
+                assert!((left[2] - dir.direction[2]).abs() < 1e-6);
+                mirrored += 1;
+            }
+        }
+        assert!(mirrored > 800);
+        // Frontal binocular overlap exists on both eyes.
+        assert!(dirs.iter().any(|d| !d.left && d.direction[1] > 0.0));
+        assert!(dirs.iter().any(|d| d.left && d.direction[1] < 0.0));
+        // Dorsal rim area sits in the upper hemisphere (mean elevation > 50 deg).
+        let dra_el: Vec<f64> = cols
+            .iter()
+            .zip(&dirs)
+            .filter(|(c, _)| c.kind == "DRA")
+            .map(|(_, d)| d.direction[2].clamp(-1.0, 1.0).asin().to_degrees())
+            .collect();
+        assert_eq!(dra_el.len(), 82);
+        assert!(dra_el.iter().sum::<f64>() / dra_el.len() as f64 > 50.0);
+        assert!(eye_directions("test-v1").is_none());
     }
 }

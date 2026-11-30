@@ -29,7 +29,8 @@ use serde::{Deserialize, Serialize};
 
 use super::{Fly, SimError};
 use crate::data::{GraphFile, Table};
-use crate::harness::InputKind;
+use crate::harness::channels::ommatidium;
+use crate::harness::{Condition, InputKind, Layout};
 use crate::kernel::{self, FieldCompartment, Graph, Real};
 
 /// The cell types of a column the outer photoreceptors release onto and the
@@ -46,6 +47,22 @@ pub const OUTER_PHOTORECEPTORS: &str = "outer photoreceptors";
 /// The name of the blowfly lamina cartridge extracellular field potential stand-in
 /// (`Weckstrom 2010`, *Calliphora vicina*; hypothesis H5 of Q032), as a variant lists it.
 pub const CARTRIDGE_POTENTIAL: &str = "cartridge potential";
+
+/// The name of the graded photoreceptor phototransduction stand-in
+/// (`vault/design/eye geometry and phototransduction.md`, Q023 steps 5–6),
+/// converting each column's `ommatidium` world luminance into a depolarising
+/// receptor current on every photoreceptor (`R1-R6`, `R7`, `R8`) and stand-in
+/// sender of that column.
+pub const PHOTOTRANSDUCTION: &str = "phototransduction";
+
+/// Asymptotic depolarisation of the compressive phototransduction curve in mV
+/// above dark rest (`Dau 2016#^c07`, `Juusola 2001#^c05`: 22–40 mV steady bright
+/// plateau).
+pub const PHOTOTRANSDUCTION_VMAX_MV: f64 = 30.0;
+
+/// Half-saturation world radiance (`L in [0, 1]`) of the compressive
+/// phototransduction curve `V_max * L / (L + L_half)`.
+pub const PHOTOTRANSDUCTION_HALF: f64 = 0.25;
 
 /// First-order time constant of the blowfly lamina cartridge field potential
 /// to dim steps (`Weckstrom 2010#^c24`, *Calliphora*, not *Drosophila*), in ms.
@@ -483,6 +500,171 @@ impl Lamina {
         }
         Ok(())
     }
+
+    /// Builds the graded phototransduction stand-in linking each ommatidium's
+    /// sensor slot in `layout` to its cartridge's photoreceptors (`R1-R6`, `R7`,
+    /// `R8`) and, where installed, its `"outer photoreceptors"` stand-in sender.
+    pub fn phototransduction(
+        &self,
+        layout: &Layout,
+        senders: Option<&[Option<u32>]>,
+    ) -> Phototransduction {
+        let (_, channel) = layout
+            .channel("ommatidium")
+            .expect("the channel list has ommatidium");
+        let start = layout
+            .slot("ommatidium", channel.elements.first().expect("non-empty"))
+            .expect("ommatidium start slot");
+        let end = start + channel.elements.len();
+        let mut columns = Vec::with_capacity(self.cartridges.len());
+        for (index, cartridge) in self.cartridges.iter().enumerate() {
+            let sender = senders.and_then(|s| s[index]);
+            if cartridge.photoreceptors.is_empty() && sender.is_none() {
+                continue;
+            }
+            let Some((h1, h2)) = parse_hex(&cartridge.column) else {
+                continue;
+            };
+            let (Ok(h1), Ok(h2)) = (u8::try_from(h1), u8::try_from(h2)) else {
+                continue;
+            };
+            let side = if cartridge.left { "left" } else { "right" };
+            let element = format!("{side}.{}", ommatidium(h1, h2));
+            let Some(slot) = layout.slot("ommatidium", &element) else {
+                continue;
+            };
+            let mirror_slot = layout.mirrored_slot("ommatidium", &element).unwrap_or(slot);
+            columns.push(PhototransductionColumn {
+                slot,
+                mirror_slot,
+                neurons: cartridge.photoreceptors.clone(),
+                sender,
+                last: 0.0,
+            });
+        }
+        Phototransduction {
+            ommatidium_start: start,
+            ommatidium_end: end,
+            v_max: PHOTOTRANSDUCTION_VMAX_MV,
+            half: PHOTOTRANSDUCTION_HALF,
+            columns,
+            frozen: None,
+        }
+    }
+}
+
+/// One column driven by [`Phototransduction`].
+#[derive(Debug, Clone)]
+struct PhototransductionColumn {
+    slot: usize,
+    mirror_slot: usize,
+    neurons: Vec<u32>,
+    sender: Option<u32>,
+    last: f64,
+}
+
+/// Graded phototransduction stand-in (`vault/design/eye geometry and phototransduction.md`):
+/// maps each ommatidium's luminance `L in [0, 1]` from the `ommatidium` sensor
+/// channel to a compressive depolarising receptor current `v_max * L / (L + half)`
+/// (in mV above dark rest) on that column's photoreceptors and stand-in sender.
+#[derive(Debug, Clone)]
+pub struct Phototransduction {
+    ommatidium_start: usize,
+    ommatidium_end: usize,
+    v_max: f64,
+    half: f64,
+    columns: Vec<PhototransductionColumn>,
+    frozen: Option<Vec<f64>>,
+}
+
+impl Phototransduction {
+    /// Receptor current in millivolts above dark rest for world luminance `light`.
+    pub fn current(&self, light: f64) -> f64 {
+        let l = light.clamp(0.0, 1.0);
+        if l <= 0.0 {
+            0.0
+        } else {
+            self.v_max * l / (l + self.half)
+        }
+    }
+
+    /// Slot range `[start, end)` of the `ommatidium` sensor channel consumed by
+    /// this stand-in.
+    pub(crate) fn ommatidium_range(&self) -> (usize, usize) {
+        (self.ommatidium_start, self.ommatidium_end)
+    }
+
+    /// Number of columns driven.
+    pub fn column_count(&self) -> usize {
+        self.columns.len()
+    }
+
+    /// Applies one tick's `ommatidium` sensor values to `brain`, respecting
+    /// `condition` identically to [`crate::harness::Rig`].
+    pub(crate) fn apply<R: Real>(
+        &mut self,
+        brain: &mut kernel::Fly<R>,
+        sensors: &[f64],
+        condition: Condition,
+    ) -> Result<(), SimError> {
+        let suppress = matches!(condition, Condition::BlankInput | Condition::NoInput);
+        if condition == Condition::FrozenInput && self.frozen.is_none() {
+            self.frozen = Some(sensors[self.ommatidium_start..self.ommatidium_end].to_vec());
+        }
+        let crossed = condition == Condition::SidesCrossed;
+        let v_max = self.v_max;
+        let half = self.half;
+        let start = self.ommatidium_start;
+        for column in &mut self.columns {
+            let current = if suppress {
+                0.0
+            } else {
+                let slot = if crossed {
+                    column.mirror_slot
+                } else {
+                    column.slot
+                };
+                let light = match &self.frozen {
+                    Some(frozen) => frozen[slot - start],
+                    None => sensors[slot],
+                };
+                let l = light.clamp(0.0, 1.0);
+                if l <= 0.0 {
+                    0.0
+                } else {
+                    v_max * l / (l + half)
+                }
+            };
+            if (current - column.last).abs() > 0.0 {
+                for &neuron in &column.neurons {
+                    brain.set_current(neuron, current)?;
+                }
+                if let Some(sender) = column.sender {
+                    brain.set_sender_current(sender, current)?;
+                }
+                column.last = current;
+            }
+        }
+        Ok(())
+    }
+
+    /// Clears cached currents and frozen input after a reset, zeroing the
+    /// currents this stand-in drove on `brain`.
+    pub(crate) fn reset<R: Real>(&mut self, brain: &mut kernel::Fly<R>) -> Result<(), SimError> {
+        self.frozen = None;
+        for column in &mut self.columns {
+            if column.last != 0.0 {
+                for &neuron in &column.neurons {
+                    brain.set_current(neuron, 0.0)?;
+                }
+                if let Some(sender) = column.sender {
+                    brain.set_sender_current(sender, 0.0)?;
+                }
+                column.last = 0.0;
+            }
+        }
+        Ok(())
+    }
 }
 
 #[cfg(test)]
@@ -658,5 +840,76 @@ mod tests {
                 .stand_in(&cartridge(11, [one(1), one(2), one(3), one(4)]))
                 .is_empty()
         );
+    }
+
+    #[test]
+    fn phototransduction_drives_photoreceptors_and_senders_under_conditions() {
+        let (table, graph) = small();
+        let lamina = Lamina::from_table(&table, &graph).unwrap();
+        let network = kernel::Network::new(std::sync::Arc::new(graph), kernel::Model::shiu());
+        let mut brain = kernel::Fly::<f64>::new(network.unwrap(), kernel::Kernel::Dense, 0);
+        let senders = lamina.install(&mut brain).unwrap();
+        let layout = Layout::new();
+        let mut photo = lamina.phototransduction(&layout, Some(&senders));
+        assert_eq!(photo.column_count(), 3);
+        assert_eq!(photo.current(0.0), 0.0);
+        let c_mid = photo.current(0.25);
+        assert!((c_mid - 15.0).abs() < 1e-12);
+        assert!(photo.current(1.0) > c_mid);
+
+        let mut sensors = vec![0.0; layout.sensor_count()];
+        let slot_1 = layout
+            .slot("ommatidium", &format!("right.{}", ommatidium(1, 1)))
+            .unwrap();
+        let slot_3 = layout
+            .slot("ommatidium", &format!("right.{}", ommatidium(1, 3)))
+            .unwrap();
+        sensors[slot_1] = 0.25;
+        sensors[slot_3] = 1.0;
+
+        photo
+            .apply(&mut brain, &sensors, Condition::Intact)
+            .unwrap();
+        // Column 01_01: rows 0..=6 (six R1-R6 + one R7) receive 15.0 mV.
+        for row in 0..=6 {
+            assert!((brain.current(row) - 15.0).abs() < 1e-12);
+        }
+        // Column 01_03: no real PRs, stand-in sender 1 receives 24.0 mV.
+        assert!((brain.sender_current(1).unwrap() - 24.0).abs() < 1e-12);
+        // Column 01_02: dark -> 0.0 mV on PRs and sender 0.
+        assert_eq!(brain.current(7), 0.0);
+        assert_eq!(brain.sender_current(0).unwrap(), 0.0);
+
+        // BlankInput suppresses all photoreceptor and sender currents.
+        photo
+            .apply(&mut brain, &sensors, Condition::BlankInput)
+            .unwrap();
+        assert_eq!(brain.current(0), 0.0);
+        assert_eq!(brain.sender_current(1).unwrap(), 0.0);
+
+        // SidesCrossed reads the left eye's slot for right-eye columns.
+        let left_slot_1 = layout
+            .slot("ommatidium", &format!("left.{}", ommatidium(1, 1)))
+            .unwrap();
+        sensors[slot_1] = 0.0;
+        sensors[left_slot_1] = 1.0;
+        photo
+            .apply(&mut brain, &sensors, Condition::SidesCrossed)
+            .unwrap();
+        assert!((brain.current(0) - 24.0).abs() < 1e-12);
+
+        // FrozenInput locks to the first tick's values.
+        photo.reset(&mut brain).unwrap();
+        assert_eq!(brain.current(0), 0.0);
+        sensors[slot_1] = 0.25;
+        photo
+            .apply(&mut brain, &sensors, Condition::FrozenInput)
+            .unwrap();
+        assert!((brain.current(0) - 15.0).abs() < 1e-12);
+        sensors[slot_1] = 0.0;
+        photo
+            .apply(&mut brain, &sensors, Condition::FrozenInput)
+            .unwrap();
+        assert!((brain.current(0) - 15.0).abs() < 1e-12);
     }
 }

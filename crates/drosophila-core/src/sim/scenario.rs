@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use super::SimError;
 use super::body::{Body, BodyKind, FlyBody};
 use super::creature::{Beat, Clock, Creature, Mind};
-use super::eye::Vector;
+use super::eye::{EyeOptics, Eyes, Vector};
 use super::live::{Act, Live};
 use super::simulation::{Simulation, Tether};
 use super::world::{Edit, Pattern, World};
@@ -69,6 +69,10 @@ pub struct Scenario {
     /// with legs moved by physics.
     #[serde(default, skip_serializing_if = "BodyKind::is_reduced")]
     pub body: BodyKind,
+    /// Compound-eye optics: uniform 5° sphere (default) or `Zhao 2025` measured
+    /// viewing directions, with optional Gaussian acceptance angle.
+    #[serde(default, skip_serializing_if = "EyeOptics::is_default")]
+    pub optics: EyeOptics,
     pub flies: Vec<Start>,
     /// Sensor values the experimenter holds for the whole run, by name:
     /// `walk_drive`, `taste_labellum.sugar`. Each is listed with the results.
@@ -171,6 +175,12 @@ impl Scenario {
             return Err(SimError::World(format!(
                 "{}: a scenario runs for more than no time",
                 scenario.name
+            )));
+        }
+        if !scenario.optics.acceptance_deg.is_finite() || scenario.optics.acceptance_deg < 0.0 {
+            return Err(SimError::World(format!(
+                "{}: acceptance_deg ({}) must be finite and non-negative",
+                scenario.name, scenario.optics.acceptance_deg
             )));
         }
         Ok(scenario)
@@ -306,7 +316,11 @@ impl Scenario {
             }
             creatures.push(creature);
         }
-        let mut simulation = Simulation::new(self.world.clone(), creatures)?;
+        let mut simulation = Simulation::with_eyes(
+            self.world.clone(),
+            creatures,
+            Eyes::from_optics(self.optics),
+        )?;
         simulation.tether(self.tether);
         for (name, value) in &self.inputs {
             simulation.set_input(name, *value)?;

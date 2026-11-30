@@ -26,7 +26,7 @@ use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
 use crate::kernel::{GradedKind, Graph, Model, Real, Release};
-use crate::sim::lamina::{CARTRIDGE_POTENTIAL, OUTER_PHOTORECEPTORS};
+use crate::sim::lamina::{CARTRIDGE_POTENTIAL, OUTER_PHOTORECEPTORS, PHOTOTRANSDUCTION};
 use crate::sim::{Edit, Fly, Lamina, Light, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
@@ -961,13 +961,14 @@ impl Variant {
                 }
             }
         }
-        if let Some(unknown) = self
-            .stand_ins
-            .iter()
-            .find(|name| !matches!(name.as_str(), OUTER_PHOTORECEPTORS | CARTRIDGE_POTENTIAL))
-        {
+        if let Some(unknown) = self.stand_ins.iter().find(|name| {
+            !matches!(
+                name.as_str(),
+                OUTER_PHOTORECEPTORS | CARTRIDGE_POTENTIAL | PHOTOTRANSDUCTION
+            )
+        }) {
             return Err(wrong(format!(
-                "variant {}: no stand-in called {unknown}; there are {OUTER_PHOTORECEPTORS} and {CARTRIDGE_POTENTIAL}",
+                "variant {}: no stand-in called {unknown}; there are {OUTER_PHOTORECEPTORS}, {CARTRIDGE_POTENTIAL} and {PHOTOTRANSDUCTION}",
                 self.name
             )));
         }
@@ -979,7 +980,8 @@ impl Variant {
             .stand_ins
             .iter()
             .any(|name| name == CARTRIDGE_POTENTIAL);
-        if has_outer || has_fp || !self.light.is_empty() {
+        let has_photo = self.stand_ins.iter().any(|name| name == PHOTOTRANSDUCTION);
+        if has_outer || has_fp || has_photo || !self.light.is_empty() {
             let graph = Arc::clone(fly.brain().network().graph());
             let lamina = Lamina::of(file, &graph)?;
             if has_outer || has_fp {
@@ -996,6 +998,10 @@ impl Variant {
             };
             if has_fp {
                 lamina.install_cartridge_potential(fly.brain_mut(), senders.as_deref())?;
+            }
+            if has_photo {
+                let photo = lamina.phototransduction(fly.layout(), senders.as_deref());
+                fly.set_phototransduction(Some(photo))?;
             }
             for light in &self.light {
                 if light.is_timed() {
