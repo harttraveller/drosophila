@@ -351,9 +351,9 @@ class KernelBrain(Brain):
     @override
     def advance(self, ms: float = TICK_MS) -> None:
         """Runs the kernel for `ms` of fly time, in whole ticks of 20 ms."""
-        self._apply()
-        sensors = self._sensors()
         for _ in range(max(1, round(ms / TICK_MS))):
+            self._apply()
+            sensors = self._sensors()
             started = time.perf_counter()
             actuators = self.engine.tick(sensors)
             self.kernel_seconds += time.perf_counter() - started
@@ -509,6 +509,7 @@ class KernelBrain(Brain):
                 "t_run": seconds * 1000.0,
                 "n_run": trials,
                 "w_syn": self.model.weight_mv,
+                "input_weight": float(shiu.default_params["w_syn"] * shiu.default_params["f_poi"]),
                 "dt": STEP_MS,
             },
             seed=self.seed,

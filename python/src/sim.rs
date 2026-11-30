@@ -164,6 +164,7 @@ impl Fly {
     /// and a recording in progress are forgotten.
     #[pyo3(signature = (seed=None))]
     fn reset(&mut self, seed: Option<u64>) -> PyResult<()> {
+        self.replay = None;
         on!(&mut self.inner, fly => fly.reset(seed).map_err(to_python))
     }
 
@@ -177,6 +178,7 @@ impl Fly {
     /// Returns to a checkpoint taken from this fly or from another of the same
     /// graph, harness, model and precision. A recording in progress ends.
     fn restore(&mut self, checkpoint: &FlyCheckpoint) -> PyResult<()> {
+        self.replay = None;
         on!(&mut self.inner, fly => fly.restore(&checkpoint.inner).map_err(to_python))
     }
 

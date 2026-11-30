@@ -91,7 +91,7 @@ fn labels(names: &[&str]) -> Vec<String> {
 
 /// The label of the same thing on the other side of the body: `left` and `right`
 /// exchange, and so do a leading `L` and `R` on a leg. Anything else is itself.
-fn mirrored(label: &str) -> String {
+pub(crate) fn mirrored(label: &str) -> String {
     let (head, tail) = label.split_once('.').map_or((label, ""), |(a, b)| (a, b));
     let other = match head {
         "left" => "right".to_owned(),

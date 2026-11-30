@@ -370,7 +370,8 @@ impl<R: Real> Fly<R> {
     /// neuron ignores it, as it ignores everything.
     pub fn set_current(&mut self, neuron: u32, millivolts: f64) -> Result<(), KernelError> {
         let index = self.check(neuron)?;
-        if !millivolts.is_finite() {
+        let value = R::from_f64(millivolts);
+        if !millivolts.is_finite() || !value.to_f64().is_finite() {
             return Err(KernelError::Current { neuron, millivolts });
         }
         if self.current.is_empty() {
@@ -379,7 +380,7 @@ impl<R: Real> Fly<R> {
             }
             self.current = vec![R::ZERO; self.neuron_count()];
         }
-        self.current[index] = R::from_f64(millivolts);
+        self.current[index] = value;
         if self.kernel == Kernel::Lazy && millivolts != 0.0 {
             self.keep_awake(index);
         }
@@ -485,7 +486,8 @@ impl<R: Real> Fly<R> {
     /// gains did not exist.
     pub fn set_gain(&mut self, neuron: u32, gain: f64) -> Result<(), KernelError> {
         let index = self.check(neuron)?;
-        if !gain.is_finite() || gain < 0.0 {
+        let value = R::from_f64(gain);
+        if !gain.is_finite() || !value.to_f64().is_finite() || gain < 0.0 {
             return Err(KernelError::Gain { neuron, gain });
         }
         if self.gain.is_empty() {
@@ -498,7 +500,7 @@ impl<R: Real> Fly<R> {
             // The gain scales the level its graded inputs hold it at.
             self.touch(index);
         }
-        self.gain[index] = R::from_f64(gain);
+        self.gain[index] = value;
         Ok(())
     }
 
@@ -528,7 +530,7 @@ impl<R: Real> Fly<R> {
             self.touch(target as usize);
             let graded = self.graded.as_deref_mut().expect("a graded neuron");
             let arrived = i64::from(graded.arrived(source));
-            graded.pull[target as usize] += i64::from(contacts - before) * arrived;
+            graded.pull[target as usize] += (i64::from(contacts) - i64::from(before)) * arrived;
         }
         Ok(())
     }
@@ -601,6 +603,9 @@ impl<R: Real> Fly<R> {
         }
         self.touch(index);
         if graded {
+            // A graded neuron has no refractory period; clear any left over
+            // from spiking so Dense and Lazy send its release on the same step.
+            self.cells[index].frozen_until = 0;
             let neurons = self.neuron_count();
             let (model, release) = (self.net.model, self.release);
             let state = self
@@ -625,6 +630,9 @@ impl<R: Real> Fly<R> {
         }
         state.sent[index] = 0;
         state.is[index] = false;
+        if state.is_neutral() {
+            self.graded = None;
+        }
         Ok(())
     }
 
@@ -685,13 +693,14 @@ impl<R: Real> Fly<R> {
     /// Holds a current on a sender, in the millivolts it would settle at.
     pub fn set_sender_current(&mut self, sender: u32, millivolts: f64) -> Result<(), KernelError> {
         self.sender(sender)?;
-        if !millivolts.is_finite() {
+        let value = R::from_f64(millivolts);
+        if !millivolts.is_finite() || !value.to_f64().is_finite() {
             return Err(KernelError::Release(format!(
                 "a current of {millivolts} mV on sender {sender}"
             )));
         }
         let state = self.graded.as_deref_mut().expect("a fly with a sender");
-        state.senders[sender as usize].current = R::from_f64(millivolts);
+        state.senders[sender as usize].current = value;
         Ok(())
     }
 
@@ -741,6 +750,9 @@ impl<R: Real> Fly<R> {
             list.retain(|&(sender, _)| (sender as usize) < neurons);
         }
         state.sent.truncate(neurons);
+        if state.is_neutral() {
+            self.graded = None;
+        }
     }
 
     /// Whether a neuron is graded.
@@ -763,9 +775,13 @@ impl<R: Real> Fly<R> {
     /// The release a graded neuron last sent, in steps of [`Release::step`].
     /// Zero for a neuron that is not graded.
     pub fn sent(&self, neuron: u32) -> i32 {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return 0;
+        }
         self.graded
             .as_deref()
-            .map_or(0, |graded| graded.sent[neuron as usize])
+            .map_or(0, |graded| graded.sent[index])
     }
 
     /// The level a neuron's graded inputs hold its synaptic variable at, in

@@ -218,6 +218,49 @@ impl Scenario {
         for event in &mut mirror.events {
             event.edit = edit(&event.edit);
         }
+        let mirror_channel = |name: &str| -> (String, f64) {
+            let (channel, element) = name.split_once('.').map_or((name, ""), |(c, e)| (c, e));
+            let flipped = if element.is_empty() {
+                channel.to_owned()
+            } else {
+                format!("{channel}.{}", crate::harness::channels::mirrored(element))
+            };
+            let negates = matches!(
+                (channel, element),
+                (
+                    "walk_turn"
+                        | "walk_sideways"
+                        | "flight_yaw"
+                        | "flight_roll"
+                        | "flow_roll"
+                        | "flow_side"
+                        | "loom_azimuth"
+                        | "target_azimuth",
+                    _
+                ) | ("head", "yaw" | "roll")
+                    | ("angular_velocity", "x" | "z")
+                    | ("linear_acceleration" | "gravity_direction", "y")
+            );
+            (flipped, if negates { -1.0 } else { 1.0 })
+        };
+        mirror.inputs = self
+            .inputs
+            .iter()
+            .map(|(name, &value)| {
+                let (flipped, sign) = mirror_channel(name);
+                (flipped, value * sign)
+            })
+            .collect();
+        mirror.clock = self
+            .clock
+            .iter()
+            .map(|(name, beat)| {
+                let (flipped, sign) = mirror_channel(name);
+                let mut beat = *beat;
+                beat.value *= sign;
+                (flipped, beat)
+            })
+            .collect();
         mirror
     }
 

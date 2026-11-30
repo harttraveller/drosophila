@@ -463,3 +463,48 @@ fn gauges_give_the_rates_a_command_is_read_from() {
     assert!(during.iter().sum::<f64>() > 5.0, "{during:?}");
     assert!(spikes > 0.0 && gauges.spikes() >= 0.0);
 }
+
+#[test]
+fn elevated_cylinder_does_not_collide_and_mirrored_flips_inputs_and_clock() {
+    let mut world = World::default();
+    let floating: drosophila_core::sim::Thing = serde_json::from_str(
+        r#"{"name":"floating","form":{"cylinder":{"radius":2.0,"height":5.0}},"position":[0.0,0.0,10.0],"solid":true}"#,
+    )
+    .unwrap();
+    world.things.push(floating);
+    let mut body = ReducedBody::new(
+        &drosophila_core::harness::Layout::default(),
+        [0.0, 0.0, 0.0],
+        0.0,
+    );
+    body.state_mut().position = [0.0, 0.0, 0.0];
+    let struck = world.hold(&mut body, &[]);
+    assert!(struck.is_empty());
+    assert_eq!(body.state().position, [0.0, 0.0, 0.0]);
+
+    let mut scenario = Scenario::from_json(
+        r#"{
+            "name": "mirror check",
+            "seconds": 0.2,
+            "flies": [{"position": [0.0, 1.0, 0.0], "yaw": 0.3}],
+            "inputs": {
+                "flow_yaw.left": 2.0,
+                "loom_azimuth.left": 0.5,
+                "walk_drive": 0.8
+            },
+            "clock": {
+                "walk_turn": {"value": 0.4},
+                "foreleg_reach.left": {"value": 1.0}
+            },
+            "primary": "path"
+        }"#,
+    )
+    .unwrap();
+    let mirrored = scenario.mirrored();
+    assert_eq!(mirrored.inputs["flow_yaw.right"], 2.0);
+    assert_eq!(mirrored.inputs["loom_azimuth.right"], -0.5);
+    assert_eq!(mirrored.inputs["walk_drive"], 0.8);
+    assert_eq!(mirrored.clock["walk_turn"].value, -0.4);
+    assert_eq!(mirrored.clock["foreleg_reach.right"].value, 1.0);
+    scenario.inputs.clear();
+}

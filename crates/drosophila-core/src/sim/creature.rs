@@ -262,6 +262,18 @@ impl<M: Mind, B: Body> Creature<M, B> {
         surroundings: &[f64],
         ground: &dyn Ground,
     ) -> Result<Vec<f64>, SimError> {
+        self.tick_with_overrides(surroundings, &[], ground)
+    }
+
+    /// One tick with explicit experimenter sensor overrides applied after the
+    /// body writes its own sensors, so held inputs on body-owned channels are
+    /// not overwritten.
+    pub fn tick_with_overrides(
+        &mut self,
+        surroundings: &[f64],
+        overrides: &[(usize, f64)],
+        ground: &dyn Ground,
+    ) -> Result<Vec<f64>, SimError> {
         if surroundings.len() != self.heard.len() {
             return Err(SimError::Harness(HarnessError::Sensors {
                 expected: self.heard.len(),
@@ -270,6 +282,9 @@ impl<M: Mind, B: Body> Creature<M, B> {
         }
         let mut sensors = surroundings.to_vec();
         self.body.sense(&mut sensors);
+        for &(slot, value) in overrides {
+            sensors[slot] = value;
+        }
         for (value, &heard) in sensors.iter_mut().zip(&self.heard) {
             if !heard {
                 *value = 0.0;

@@ -108,15 +108,14 @@ def run() -> None:
         cells["bodyId"], cells["superclass"], cells["type"], cells["flywireType"], strict=True
     ):
         name = matched or kind
-        if not name:
+        if not name or superclass not in BRAIN:
             continue
         code = names.setdefault(name, len(names))
         male_cells[code] = male_cells.get(code, 0) + 1
-        if superclass in BRAIN:
-            male_match[int(body)] = code
-            kind_of.setdefault(code, superclass)
-            if kind:
-                own.setdefault(code, set()).add(kind)
+        male_match[int(body)] = code
+        kind_of.setdefault(code, superclass)
+        if kind:
+            own.setdefault(code, set()).add(kind)
     size = len(names)
 
     female = parquet.read_table(
@@ -148,8 +147,10 @@ def run() -> None:
     brain_contacts = int(male["weight"].to_numpy()[keep].sum())
 
     for name, per_cell in ((OUTPUT, False), (PER_CELL, True)):
-        rows: list[tuple[str, str, float]] = []
-        pairs, male_total, female_total = 0, 0, 0
+        # Two matched names can share a MaleCNS (from, to) pair; accumulate
+        # contact-weighted numerators and denominators instead of taking one arbitrarily.
+        merged: dict[tuple[str, str], list[float]] = {}
+        pairs, male_total, female_total = 0, 0.0, 0.0
         for (pre, post), contacts in male_sums.items():
             theirs = female_sums.get((pre, post), 0)
             ours, others = male_cells.get(post, 0), female_cells.get(post, 0)
@@ -157,21 +158,17 @@ def run() -> None:
             if theirs < LEAST or others == 0 or not (per_cell or alike):
                 continue
             pairs += 1
+            scaled = theirs * ours / others if per_cell else float(theirs)
             male_total += contacts
-            female_total += theirs
-            # Per receiving cell: the female's contacts onto one cell of the type
-            # over the male's onto one of his.
-            scale = theirs * ours / (contacts * others) if per_cell else theirs / contacts
-            rows.extend(
-                (a, b, scale) for a in sorted(own.get(pre, ())) for b in sorted(own.get(post, ()))
-            )
-        # Two matched names can share a male type; the first pair written stands.
-        seen: set[tuple[str, str]] = set()
+            female_total += scaled
+            for a in sorted(own.get(pre, ())):
+                for b in sorted(own.get(post, ())):
+                    acc = merged.setdefault((a, b), [0.0, 0.0])
+                    acc[0] += scaled
+                    acc[1] += contacts
         lines = ["from\tto\tscale"]
-        for a, b, scale in sorted(rows):
-            if (a, b) not in seen:
-                seen.add((a, b))
-                lines.append(f"{a}\t{b}\t{scale:.4f}")
+        for (a, b), (num, den) in sorted(merged.items()):
+            lines.append(f"{a}\t{b}\t{num / den:.4f}")
         text = "\n".join(lines) + "\n"
         name.parent.mkdir(parents=True, exist_ok=True)
         name.write_text(text, encoding="utf-8")
@@ -185,7 +182,7 @@ def run() -> None:
         )
         print(f"  {pairs} pairs of matched types; {len(lines) - 1} pairs of MaleCNS types written")
         print(
-            f"  they hold {male_total} of the {brain_contacts} contacts of the male's brain"
+            f"  they hold {int(male_total)} of the {brain_contacts} contacts of the male's brain"
             f" ({100 * male_total / brain_contacts:.0f}%)"
         )
         print(

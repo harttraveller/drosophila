@@ -48,7 +48,11 @@ impl Graph {
     /// neuron keeps its targets and the sign of its output; which connection is
     /// strong and which is weak is lost.
     pub fn weights_shuffled(&self, seed: u64) -> Self {
-        let mut sizes: Vec<i16> = self.counts().iter().map(|count| count.abs()).collect();
+        let mut sizes: Vec<i16> = self
+            .counts()
+            .iter()
+            .map(|count| count.saturating_abs())
+            .collect();
         Shuffler::new(seed).shuffle(&mut sizes);
         let counts = self
             .counts()
@@ -78,7 +82,7 @@ impl Graph {
             let row = self.row_ptr()[neuron as usize] as usize
                 ..self.row_ptr()[neuron as usize + 1] as usize;
             for count in &mut counts[row] {
-                *count = sign * count.abs();
+                *count = sign * count.saturating_abs();
             }
         }
         Self::from_parts(self.row_ptr().to_vec(), self.targets().to_vec(), counts)
@@ -98,7 +102,6 @@ impl Graph {
         let row_ptr = self.row_ptr();
         let mut shuffler = Shuffler::new(seed);
         let mut targets = self.targets().to_vec();
-        shuffler.shuffle(&mut targets);
         let edges = targets.len();
         let row_of = |neuron: usize| row_ptr[neuron] as usize..row_ptr[neuron + 1] as usize;
         // The source of each edge, to find the row an exchange partner is in.
@@ -107,26 +110,49 @@ impl Graph {
             source_of[row_of(neuron)].fill(neuron as u32);
         }
 
+        // A single shuffle can land in a configuration where no two-edge swap
+        // removes a repeat (for example a dense three-neuron graph). Bound the
+        // retries per repeat and restart with a fresh shuffle when stuck.
+        let retry_limit = edges.saturating_mul(16).max(64);
         let mut seen: HashSet<u32> = HashSet::new();
-        for neuron in 0..neurons {
-            seen.clear();
-            for edge in row_of(neuron) {
-                while !seen.insert(targets[edge]) {
-                    // This target is already in the row. Exchange it with the target
-                    // of a random edge elsewhere, if that leaves both rows without
-                    // a repeat; otherwise try another.
-                    let other = shuffler.below(edges);
-                    let other_row = row_of(source_of[other] as usize);
-                    let (mine, theirs) = (targets[edge], targets[other]);
-                    let fits_here =
-                        !seen.contains(&theirs) && !targets[row_of(neuron)].contains(&theirs);
-                    let fits_there = other_row.start != row_of(neuron).start
-                        && !targets[other_row].contains(&mine);
-                    if fits_here && fits_there {
-                        targets.swap(edge, other);
+        let mut repaired = false;
+        for _attempt in 0..64 {
+            shuffler.shuffle(&mut targets);
+            let mut stuck = false;
+            'rows: for neuron in 0..neurons {
+                seen.clear();
+                for edge in row_of(neuron) {
+                    let mut retries = 0usize;
+                    while !seen.insert(targets[edge]) {
+                        if retries >= retry_limit {
+                            stuck = true;
+                            break 'rows;
+                        }
+                        retries += 1;
+                        // This target is already in the row. Exchange it with the target
+                        // of a random edge elsewhere, if that leaves both rows without
+                        // a repeat; otherwise try another.
+                        let other = shuffler.below(edges);
+                        let other_row = row_of(source_of[other] as usize);
+                        let (mine, theirs) = (targets[edge], targets[other]);
+                        let fits_here = !targets[row_of(neuron)].contains(&theirs);
+                        let fits_there = other_row.start != row_of(neuron).start
+                            && !targets[other_row].contains(&mine);
+                        if fits_here && fits_there {
+                            targets.swap(edge, other);
+                        }
                     }
                 }
             }
+            if !stuck {
+                repaired = true;
+                break;
+            }
+        }
+        if !repaired {
+            // Only reachable when the degree sequence has almost no simple
+            // realisations (such as a complete graph); keep the valid input.
+            targets.copy_from_slice(self.targets());
         }
 
         // Put each row in ascending order of target, each count staying with its edge.
@@ -284,5 +310,30 @@ mod tests {
             assert_eq!(in_degrees(&rewired), in_degrees(&real));
             assert_eq!(rewired.out_edges(0).0.len(), 11);
         }
+    }
+
+    #[test]
+    fn rewiring_terminates_on_dense_and_complete_graphs() {
+        // 3-neuron dense graph where a bad initial shuffle has no valid 2-edge swap.
+        let dense = Graph::from_parts(
+            vec![0, 3, 5, 6],
+            vec![0, 1, 2, 0, 1, 0],
+            vec![1, 2, 3, 4, 5, 6],
+        )
+        .unwrap();
+        for seed in 0..50 {
+            let rewired = dense.rewired(seed);
+            assert_eq!(rewired.row_ptr(), dense.row_ptr());
+            assert_eq!(in_degrees(&rewired), in_degrees(&dense));
+        }
+        // Complete 3-neuron graph (only one simple realization exists).
+        let complete = Graph::from_parts(
+            vec![0, 3, 6, 9],
+            vec![0, 1, 2, 0, 1, 2, 0, 1, 2],
+            vec![1; 9],
+        )
+        .unwrap();
+        let rewired = complete.rewired(0);
+        assert_eq!(in_degrees(&rewired), in_degrees(&complete));
     }
 }

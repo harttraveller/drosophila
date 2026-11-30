@@ -107,3 +107,19 @@ def test_a_checkpoint_and_a_reset_bring_back_the_same_future(settled: rs.GraphFi
     assert out["proboscis_extend"] == pytest.approx(0.0)
     with pytest.raises(IndexError):
         one.set_silenced([10**9])
+
+    # Resetting or restoring a fly clears any replay in progress.
+    one.reset()
+    one.record(hash_every=5)
+    for _ in range(5):
+        one.tick(feeding)
+    rec = one.finish_recording()
+    assert rec is not None
+    one.start_replay(rec)
+    one.reset()
+    with pytest.raises(RuntimeError, match="no replay is in progress"):
+        one.step_replay()
+    one.start_replay(rec)
+    one.restore(checkpoint)
+    with pytest.raises(RuntimeError, match="no replay is in progress"):
+        one.step_replay()

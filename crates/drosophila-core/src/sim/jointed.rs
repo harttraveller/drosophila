@@ -377,9 +377,10 @@ impl JointedBody {
         state.position = [position[0], position[1], position[2] - self.standing];
         state.velocity = velocity;
         state.yaw = forward[1].atan2(forward[0]);
-        // Nose down and left side down are positive.
+        // Nose down and left side down are positive; match eye::rotation's
+        // Z-Y-(-X) convention across all pitch angles and inverted poses.
         state.pitch = (-forward[2]).clamp(-1.0, 1.0).asin();
-        state.roll = (-left_up).clamp(-1.0, 1.0).asin();
+        state.roll = (-left_up).atan2(axes[2][2]);
         state.roll_rate = -turning[0];
         state.pitch_rate = turning[1];
         state.yaw_rate = turning[2];
@@ -446,6 +447,7 @@ impl Body for JointedBody {
         let weight = self.engine.mechanism().mass() * -self.engine.gravity[2];
         let mut down = [0.0; 6];
         let mut carried = [0.0; 6];
+        let before_velocity = self.rest.state.velocity;
         for _ in 0..steps {
             self.engine.step(PHYSICS_STEP, &self.drives);
             for foot in 0..6 {
@@ -456,11 +458,25 @@ impl Body for JointedBody {
                 }
             }
         }
-        let steps = f64::from(steps);
+        let steps_f = f64::from(steps);
         self.write_state(
-            down.map(|count| count / steps),
-            carried.map(|sum| sum / steps),
+            down.map(|count| count / steps_f),
+            carried.map(|sum| sum / steps_f),
         );
+        // Proper acceleration felt by the root, in the body's own frame (mm/s^2).
+        let elapsed = steps_f * PHYSICS_STEP;
+        let axes = self.engine.body(0).0;
+        let after_velocity = self.rest.state.velocity;
+        let felt_world = [
+            (after_velocity[0] - before_velocity[0]) / elapsed - self.engine.gravity[0],
+            (after_velocity[1] - before_velocity[1]) / elapsed - self.engine.gravity[1],
+            (after_velocity[2] - before_velocity[2]) / elapsed - self.engine.gravity[2],
+        ];
+        self.rest.state.felt = std::array::from_fn(|col| {
+            axes[0][col] * felt_world[0]
+                + axes[1][col] * felt_world[1]
+                + axes[2][col] * felt_world[2]
+        });
     }
 
     fn sense(&self, sensors: &mut [f64]) {

@@ -94,7 +94,7 @@ fn presets_are_variants_and_variants_fold_what_they_extend() {
     let lineage = Variant::preset("lineage").unwrap();
     assert!(lineage.model["weight"] < 0.275);
     assert!(lineage.edge_table.is_none());
-    assert_eq!(lineage.signs.len(), 8);
+    assert_eq!(lineage.signs.len(), 10);
     // `latest` points to a preset the crate carries and gives it under its own name.
     assert_eq!(
         Variant::preset(Variant::LATEST).unwrap().name,
@@ -1035,4 +1035,93 @@ fn a_variant_marks_neurons_graded_and_an_experiment_reads_their_voltage() {
         bench.run(&broken, Keep::default()),
         Err(SimError::Kernel(_))
     ));
+}
+
+#[test]
+fn silence_beats_gain_and_overlapping_holds_restore_when_a_step_ends() {
+    let lab = lab();
+    let bench = lab.bench();
+    // Silence + overlapping gain on the same relay must keep it silent.
+    let exp = Experiment::from_json(
+        r#"{
+            "name": "silence and holds",
+            "variants": [
+                {
+                    "name": "silenced with gain",
+                    "silence": [{"type": ["DNa02"]}],
+                    "gain": [{"where": {"type": ["DNa02"]}, "gain": 2.0}],
+                    "sensors": {"taste_labellum.sugar": 1.0}
+                },
+                {
+                    "name": "base hold plus step hold",
+                    "hold": [{"where": {"type": ["MN9"]}, "current": 12.0}]
+                }
+            ],
+            "protocol": {
+                "brain": {
+                    "seconds": 0.6,
+                    "steps": [
+                        {"from": 0.0, "until": 0.2, "hold": [{"where": {"type": ["MN9"]}, "current": 5.0}]}
+                    ],
+                    "window": [0.3, 0.6]
+                }
+            },
+            "read": {
+                "relay": {"type": ["DNa02"]},
+                "motor": {"type": ["MN9"]}
+            },
+            "seeds": 2
+        }"#,
+    )
+    .unwrap();
+    let report = bench.run(&exp, Keep::default()).unwrap();
+    assert_eq!(
+        report.arm("silenced with gain").unwrap().measures["relay"].mean,
+        0.0
+    );
+    assert_eq!(
+        report.arm("silenced with gain").unwrap().measures["motor"].mean,
+        0.0
+    );
+    // After the 0.0-0.2 s step ends, the variant's 12 mV hold must still drive MN9.
+    assert!(report.arm("base hold plus step hold").unwrap().measures["motor"].mean > 20.0);
+
+    // Invalid window is refused instead of silently returning zero.
+    let bad_window = Experiment::from_json(
+        r#"{
+            "name": "bad window",
+            "protocol": {"brain": {"seconds": 0.2, "window": [0.2, 0.1]}},
+            "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    assert!(bench.run(&bad_window, Keep::default()).is_err());
+
+    // Action traces still pad to the full run length when read & read_voltage are empty.
+    let action_only = Experiment::from_json(
+        r#"{
+            "name": "action trace only",
+            "protocol": {
+                "brain": {
+                    "seconds": 0.4,
+                    "steps": [{"from": 0.2, "sensors": {"taste_labellum.sugar": 1.0}}]
+                }
+            },
+            "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    let trace_report = bench
+        .run(
+            &action_only,
+            Keep {
+                traces: true,
+                recordings: false,
+            },
+        )
+        .unwrap();
+    let trace = trace_report.arm("intact").unwrap().trace.as_ref().unwrap();
+    let prob = &trace.series["act:proboscis_extend"];
+    assert_eq!(prob.len(), 20);
+    assert!(prob[..10].iter().all(|&v| v == 0.0));
 }

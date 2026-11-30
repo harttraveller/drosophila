@@ -467,3 +467,26 @@ fn a_run_does_not_depend_on_how_it_is_split_into_ticks() {
     assert_eq!(again.hash(), script.body().hash());
     assert_eq!(again.state().position, [0.0; 3]);
 }
+
+#[test]
+fn imu_gravity_direction_and_roll_rate_match_body_frame() {
+    let script = Script::new();
+    let mut body = script.body();
+    body.state_mut().pitch = 0.4;
+    body.state_mut().roll = 0.5;
+    body.state_mut().roll_rate = 1.25;
+    let gx = script.sensed(&body, "gravity_direction", "x");
+    let gy = script.sensed(&body, "gravity_direction", "y");
+    let gz = script.sensed(&body, "gravity_direction", "z");
+    // Must be unit length and equal to to_head(rotation(yaw, pitch, roll), [0, 0, -1]).
+    assert!(close(gx * gx + gy * gy + gz * gz, 1.0, 1e-12));
+    assert!(close(gx, 0.4_f64.sin(), 1e-12));
+    assert!(close(gy, 0.4_f64.cos() * 0.5_f64.sin(), 1e-12));
+    assert!(close(gz, -0.4_f64.cos() * 0.5_f64.cos(), 1e-12));
+    // Positive roll is left side down, which is negative angular velocity about +x.
+    assert!(close(
+        script.sensed(&body, "angular_velocity", "x"),
+        -1.25,
+        1e-12
+    ));
+}

@@ -490,6 +490,25 @@ def test_checkpoint_restore_and_replay_reproduce_a_run() -> None:
     fly.restore(checkpoint)
     assert [fly.step() for _ in range(5)] == after
 
+    # Checkpoint/restore also preserves sense-slot and sink state.
+    seen_slew: list[float] = []
+    fly2 = scripted_fly()
+    fly2.act.steer(slew=0.5)(lambda v: seen_slew.append(float(v)))
+    fly2.step(taste=Taste(sugar=50.0))
+    cp2 = fly2.checkpoint()
+    assert fly2.sense.taste._held is not None
+    expected_tail: list[float] = []
+    seen_slew.clear()
+    for _ in range(3):
+        fly2.step(taste=Taste(sugar=10.0))
+    expected_tail = list(seen_slew)
+    fly2.restore(cp2)
+    assert fly2.sense.taste._held == Taste(sugar=50.0)
+    seen_slew.clear()
+    for _ in range(3):
+        fly2.step(taste=Taste(sugar=10.0))
+    assert seen_slew == expected_tail
+
     ticks = recording.ticks
     replayed = fly.replay(recording)
     assert len(replayed) == ticks

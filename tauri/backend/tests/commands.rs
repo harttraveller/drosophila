@@ -956,6 +956,8 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         alone.step().unwrap();
     }
     ask(&backend, json!({"cmd": "step", "ticks": 50}));
+    // Asking to record when already recording must be a no-op and keep tick indexing intact.
+    ask(&backend, json!({"cmd": "record", "on": true}));
     let bytes = at_tick(&backend, 50);
     let state = alone.simulation().creatures()[0].body().state();
     let flies = section(&opened, &bytes, "flies");

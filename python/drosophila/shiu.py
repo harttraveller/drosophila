@@ -62,7 +62,7 @@ def model_of(params: Mapping[str, float]) -> dict[str, float]:
         "refractory": merged["t_rfc"],
         "delay": merged["t_dly"],
         "weight": merged["w_syn"],
-        "input_weight": merged["w_syn"] * merged["f_poi"],
+        "input_weight": merged.get("input_weight", merged["w_syn"] * merged["f_poi"]),
     }
 
 

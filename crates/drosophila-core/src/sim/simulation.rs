@@ -264,15 +264,24 @@ impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
 
         // 2. Every creature ticks, side by side when there are several.
         let world = &self.world;
+        let overrides: Vec<(usize, f64)> = self
+            .inputs
+            .iter()
+            .map(|&(_, slot, value)| (slot, value))
+            .collect();
         if self.creatures.len() == 1 {
-            self.acted[0] = self.creatures[0].tick(&surroundings[0], world)?;
+            self.acted[0] =
+                self.creatures[0].tick_with_overrides(&surroundings[0], &overrides, world)?;
         } else {
+            let overrides = overrides.as_slice();
             let results: Vec<Result<Vec<f64>, SimError>> = std::thread::scope(|scope| {
                 let handles: Vec<_> = self
                     .creatures
                     .iter_mut()
                     .zip(&surroundings)
-                    .map(|(creature, values)| scope.spawn(move || creature.tick(values, world)))
+                    .map(|(creature, values)| {
+                        scope.spawn(move || creature.tick_with_overrides(values, overrides, world))
+                    })
                     .collect();
                 handles
                     .into_iter()
@@ -290,17 +299,17 @@ impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
         self.world.advance(seconds);
         self.ticks += 1;
 
-        // 4. Each body meets the world, in order.
+        // 4. Each body meets the world, in order. Precompute neighbours once
+        // and update each creature's entry in place after it is moved.
+        let mut neighbours = self.neighbours();
+        let mut others = Vec::with_capacity(self.creatures.len().saturating_sub(1));
         for index in 0..self.creatures.len() {
-            // The others as they stand now: those before this one in the order
-            // have already been moved.
-            let others: Vec<Neighbour> = self
-                .neighbours()
-                .into_iter()
-                .enumerate()
-                .filter(|&(other, _)| other != index)
-                .map(|(_, neighbour)| neighbour)
-                .collect();
+            others.clear();
+            for (other, neighbour) in neighbours.iter().enumerate() {
+                if other != index {
+                    others.push(*neighbour);
+                }
+            }
             let creature = &mut self.creatures[index];
             let tally = &mut self.tallies[index];
             let struck = !self.world.hold(creature.body_mut(), &others).is_empty();
@@ -313,6 +322,10 @@ impl<M: Mind + Send, B: Body + Send> Simulation<M, B> {
                 tally.ingested += taken;
                 tally.first_intake.get_or_insert(now);
             }
+            let anatomy = creature.body().anatomy();
+            neighbours[index].centre = anatomy.centre;
+            neighbours[index].radius = anatomy.radius;
+            neighbours[index].velocity = anatomy.velocity;
             let state = creature.body().state();
             if state.proboscis > 0.5 {
                 tally.proboscis_out += seconds;

@@ -908,7 +908,9 @@ impl World {
             match thing.form {
                 Form::Sphere { radius } => near(thing.position, radius + anatomy.radius),
                 Form::Cylinder { radius, height } => {
-                    if centre[2] - anatomy.radius <= thing.position[2] + height {
+                    if centre[2] - anatomy.radius <= thing.position[2] + height
+                        && centre[2] + anatomy.radius >= thing.position[2]
+                    {
                         // The nearest point of the post's axis at the body's height.
                         near(
                             [thing.position[0], thing.position[1], centre[2]],
@@ -956,7 +958,9 @@ impl World {
                     (sum * sum - offset[2] * offset[2]).max(0.0).sqrt()
                 }
                 Form::Cylinder { radius, height } => {
-                    if centre[2] - anatomy.radius < thing.position[2] + height {
+                    if centre[2] - anatomy.radius < thing.position[2] + height
+                        && centre[2] + anatomy.radius > thing.position[2]
+                    {
                         radius + anatomy.radius
                     } else {
                         0.0

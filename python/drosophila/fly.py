@@ -601,11 +601,30 @@ class Fly:
         self._recording = None
 
     def checkpoint(self) -> dict[str, Any]:
-        """The brain's state plus every decoder's (filters, baselines, refractory timers)."""
+        """The brain's state plus every decoder's, sense slot's and sink's state."""
         return {
             "brain": self.brain.checkpoint(),
             "decoders": {
                 s.action.name: copy.deepcopy(s.decoder) for s in self.act if s.decoder is not None
+            },
+            "senses": {
+                s.sense.name: {
+                    "gain": s.gain,
+                    "lost": s.lost,
+                    "due_ms": s._due_ms,
+                    "seen_ms": s._seen_ms,
+                    "held": copy.deepcopy(s._held),
+                    "held_gain": s._held_gain,
+                    "first": copy.deepcopy(s._first),
+                }
+                for s in self.sense
+            },
+            "actions": {
+                s.action.name: {
+                    "value": copy.deepcopy(s.value),
+                    "sinks": [(sink.due_ms, copy.deepcopy(sink.last)) for sink in s._sinks],
+                }
+                for s in self.act
             },
             "tick": self._tick,
         }
@@ -615,6 +634,25 @@ class Fly:
         for slot in self.act:
             if slot.decoder is not None:
                 slot.decoder = copy.deepcopy(checkpoint["decoders"][slot.action.name])
+            if "actions" in checkpoint and slot.action.name in checkpoint["actions"]:
+                saved = checkpoint["actions"][slot.action.name]
+                slot.value = copy.deepcopy(saved["value"])
+                for sink, (due_ms, last) in zip(slot._sinks, saved["sinks"], strict=False):
+                    sink.due_ms = due_ms
+                    sink.last = copy.deepcopy(last)
+        if "senses" in checkpoint:
+            for slot in self.sense:
+                if slot.sense.name in checkpoint["senses"]:
+                    saved = checkpoint["senses"][slot.sense.name]
+                    slot.gain = saved["gain"]
+                    slot.lost = saved["lost"]
+                    slot._due_ms = saved["due_ms"]
+                    slot._seen_ms = saved["seen_ms"]
+                    slot._held = copy.deepcopy(saved["held"])
+                    slot._held_gain = saved["held_gain"]
+                    slot._first = copy.deepcopy(saved["first"])
+                    with slot._lock:
+                        slot._pushed = []
         self._tick = checkpoint["tick"]
         # A recording in progress would no longer describe one run.
         self._recording = None

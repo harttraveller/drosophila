@@ -223,8 +223,34 @@ fn fill(value: &mut serde_json::Value, selector: &serde_json::Value) {
 }
 
 impl Screen {
+    fn normalize(mut self) -> Result<Self, SimError> {
+        let fixed = |names: &mut Vec<String>| {
+            for name in names {
+                *name = Variant::fixed(name).to_owned();
+            }
+        };
+        fixed(&mut self.experiment.base);
+        for variant in &mut self.experiment.variants {
+            fixed(&mut variant.extends);
+        }
+        if self
+            .experiment
+            .variants
+            .iter()
+            .any(|variant| variant.name.is_empty())
+        {
+            return Err(wrong(format!(
+                "{}: every variant needs a name",
+                self.experiment.name
+            )));
+        }
+        Ok(self)
+    }
+
     pub fn from_json(json: &str) -> Result<Self, SimError> {
-        serde_json::from_str(json).map_err(|error| wrong(format!("screen: {error}")))
+        let screen: Self =
+            serde_json::from_str(json).map_err(|error| wrong(format!("screen: {error}")))?;
+        screen.normalize()
     }
 
     /// Reads a screen file. In place of `experiment` it may give
@@ -246,7 +272,9 @@ impl Screen {
                 .map_err(|error| wrong(format!("screen: {error}")))?;
             object.insert("experiment".to_owned(), experiment);
         }
-        serde_json::from_value(value).map_err(|error| wrong(format!("screen: {error}")))
+        let screen: Self =
+            serde_json::from_value(value).map_err(|error| wrong(format!("screen: {error}")))?;
+        screen.normalize()
     }
 
     /// The candidates: for each, its value in the column the screen groups by,

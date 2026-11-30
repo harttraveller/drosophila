@@ -792,7 +792,7 @@ impl Variant {
                     count =
                         (f64::from(count) * table.scale(source, target as usize)).round() as i32;
                 }
-                let count = count.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16;
+                let count = count.clamp(-i32::from(i16::MAX), i32::from(i16::MAX)) as i16;
                 if count != 0 {
                     targets.push(target);
                     counts.push(count);
@@ -901,6 +901,11 @@ impl Variant {
     /// inputs, gains and graded neurons. A reset removes held inputs, so call
     /// this after one.
     pub fn apply<R: Real>(&self, fly: &mut Fly<R>, file: &GraphFile) -> Result<(), SimError> {
+        for gain in &self.gain {
+            for row in self.rows(file, &gain.neurons)? {
+                fly.brain_mut().set_gain(row, gain.gain)?;
+            }
+        }
         for selector in &self.silence {
             for row in self.rows(file, selector)? {
                 fly.brain_mut().set_silenced(row, true)?;
@@ -910,11 +915,6 @@ impl Variant {
         for selector in &self.mute {
             for row in self.rows(file, selector)? {
                 fly.brain_mut().set_silenced(row, true)?;
-            }
-        }
-        for gain in &self.gain {
-            for row in self.rows(file, &gain.neurons)? {
-                fly.brain_mut().set_gain(row, gain.gain)?;
             }
         }
         for hold in &self.hold {

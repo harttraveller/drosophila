@@ -479,8 +479,10 @@ impl Session {
     /// The snapshot of a tick that has been made, if it is still kept.
     pub fn snapshot_at(&self, tick: u64) -> Option<Arc<Vec<u8>>> {
         let past = self.shared.past.lock().expect("no holder panics");
-        let first = past.snapshots.front()?.0;
-        let index = usize::try_from(tick.checked_sub(first)?).ok()?;
+        let index = past
+            .snapshots
+            .binary_search_by_key(&tick, |&(stored, _)| stored)
+            .ok()?;
         past.snapshots
             .get(index)
             .map(|(_, bytes)| Arc::clone(bytes))
@@ -708,6 +710,9 @@ impl Runner {
                 self.structure += 1;
             }
             Request::Record(on) => {
+                if on == self.record {
+                    return;
+                }
                 self.record = on;
                 // A new stretch of ticks starts here, or what was kept goes.
                 self.shape = None;
@@ -717,6 +722,7 @@ impl Runner {
                     let mut past = self.shared.past.lock().expect("no holder panics");
                     past.snapshots.clear();
                     past.bytes = 0;
+                    self.eras.clear();
                 }
                 self.structure += 1;
             }
@@ -970,6 +976,19 @@ impl Runner {
         }
         let bytes = Arc::new(self.bytes(false, 0));
         let mut past = self.shared.past.lock().expect("no holder panics");
+        let replaced = if let Some((last_tick, last_bytes)) = past.snapshots.back_mut()
+            && *last_tick == tick
+        {
+            let old_len = last_bytes.len();
+            *last_bytes = Arc::clone(&bytes);
+            Some(old_len)
+        } else {
+            None
+        };
+        if let Some(old_len) = replaced {
+            past.bytes = past.bytes - old_len + bytes.len();
+            return;
+        }
         past.bytes += bytes.len();
         past.snapshots.push_back((tick, bytes));
         while past.bytes > KEPT_BYTES {

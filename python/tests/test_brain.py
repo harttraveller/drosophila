@@ -262,3 +262,18 @@ def test_senses_and_actions_written_as_functions_run_beside_the_harness() -> Non
 
     alone, both = spikes(flow=True, current=0.0), spikes(flow=True, current=10.0)
     assert both > alone > 0
+
+
+def test_multi_tick_advance_expires_pulse_on_time() -> None:
+    brain = KernelBrain(Model.settled())
+    brain.pulse(HS, 20.0, mv=25.0, side="left")
+    # Advance 100 ms (5 ticks) in a single call; the pulse must expire after 20 ms,
+    # not remain active for all 5 ticks.
+    brain.advance(100.0)
+    one_shot = brain.spikes(HS, side="left")
+
+    stepped = KernelBrain(Model.settled())
+    stepped.pulse(HS, 20.0, mv=25.0, side="left")
+    for _ in range(5):
+        stepped.advance(20.0)
+    assert one_shot == stepped.spikes(HS, side="left")

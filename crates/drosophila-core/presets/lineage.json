@@ -1,6 +1,6 @@
 {
   "name": "lineage",
-  "about": "The published model with its signs and its weight carried over to MaleCNS on stated evidence. A neuron with no usable transmitter prediction takes the sign of its hemilineage where the lineage has one clear fast transmitter, and has no effect where none speaks for it; a local neuron of the antennal lobe inhibits unless predicted GABA or glutamate already; histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; and a contact weighs the published 0.275 mV times 0.609, the ratio of FlyWire's contact counts to MaleCNS's. The evidence for each is in vault/decision (D002) and vault/record/deviations.md.",
+  "about": "The published model with its signs and its weight carried over to MaleCNS on stated evidence. A neuron with no usable transmitter prediction takes the sign of its hemilineage where the lineage has one clear fast transmitter, and has no effect where none speaks for it; a local neuron of the antennal lobe that is predicted cholinergic or has no prediction inhibits; histamine inhibits; dopamine, serotonin and octopamine neurons have no fast effect; and a contact weighs the published 0.275 mV times 0.609, the ratio of FlyWire's contact counts to MaleCNS's. The evidence for each is in vault/decision (D002) and vault/record/deviations.md.",
   "model": {
     "weight": 0.16748
   },
@@ -288,6 +288,31 @@
         ]
       },
       "sign": -1
+    },
+    {
+      "where": {
+        "transmitter": [
+          "unclear",
+          "absent"
+        ],
+        "itoleeHl": [
+          "CREa1_dorsal",
+          "CREa2_medial"
+        ]
+      },
+      "sign": 0
+    },
+    {
+      "where": {
+        "transmitter": [
+          "unclear",
+          "absent"
+        ],
+        "trumanHl": [
+          "00B"
+        ]
+      },
+      "sign": 0
     },
     {
       "where": {

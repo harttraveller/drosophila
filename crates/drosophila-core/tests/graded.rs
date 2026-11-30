@@ -487,3 +487,45 @@ fn a_finer_step_of_release_changes_the_voltages_by_less_than_the_step_is_worth()
     );
     assert!(finest > 0.5);
 }
+
+#[test]
+fn marking_a_refractory_neuron_graded_agrees_between_dense_and_lazy() {
+    let edges = [(0, 1, 50)];
+    let mut dense = Fly::<f64>::new(network(&graph(2, &edges)), Kernel::Dense, 0);
+    let mut lazy = Fly::<f64>::new(network(&graph(2, &edges)), Kernel::Lazy, 0);
+    // Fire neuron 0 so it enters its refractory period.
+    dense.add_events(&[(0, 0)]).unwrap();
+    lazy.add_events(&[(0, 0)]).unwrap();
+    dense.advance(1).unwrap();
+    lazy.advance(1).unwrap();
+    // Mark neuron 0 graded while still refractory; Dense and Lazy must match.
+    dense.set_graded(0, true).unwrap();
+    lazy.set_graded(0, true).unwrap();
+    dense.advance(50).unwrap();
+    lazy.advance(50).unwrap();
+    assert_eq!(dense.sent(0), lazy.sent(0));
+    assert!(dense.sent(0) > 0);
+    assert!((dense.voltage(1) - lazy.voltage(1)).abs() < 1e-9);
+    // Out-of-range neuron on `sent` returns 0 rather than reading a sender.
+    dense.add_sender(&[(1, 10)]).unwrap();
+    dense.advance(1).unwrap();
+    assert_eq!(dense.sent(2), 0);
+}
+
+#[test]
+fn graded_weight_swing_and_f32_overflow_are_safe() {
+    let mut fly = Fly::<f64>::new(network(&graph(2, &[])), Kernel::Dense, 0);
+    fly.set_graded(0, true).unwrap();
+    fly.advance(30).unwrap();
+    fly.set_weight(0, 1, -1_500_000_000).unwrap();
+    // Large sign flip would overflow i32 if subtracted before widening to i64.
+    fly.set_weight(0, 1, 1_500_000_000).unwrap();
+    assert!(fly.level(1) > 0.0);
+
+    // f64 values that overflow f32 must be refused on Fly<f32>.
+    let mut f32_fly = Fly::<f32>::new(network(&graph(2, &[])), Kernel::Lazy, 0);
+    assert!(f32_fly.set_current(0, 1e100).is_err());
+    assert!(f32_fly.set_gain(0, 1e100).is_err());
+    let sender = f32_fly.add_sender(&[(1, 10)]).unwrap();
+    assert!(f32_fly.set_sender_current(sender, 1e100).is_err());
+}

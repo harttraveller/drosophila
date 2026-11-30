@@ -833,8 +833,9 @@ impl ReducedBody {
         TRIPOD.map(|offset| (state.leg_phase + offset).fract() < duty)
     }
 
-    /// One step in the air.
-    fn fly(&mut self, actuators: &[f64], ground: &dyn Ground) {
+    /// One step in the air. Returns the lift produced (in body weights), for
+    /// energy accounting.
+    fn fly(&mut self, actuators: &[f64], ground: &dyn Ground) -> f64 {
         let shape = self.shape;
         let parts = self.parts;
         let slots = &self.slots;
@@ -919,11 +920,8 @@ impl ReducedBody {
             felt[axis] = acceleration + weight;
         }
         // What the body feels, in its own frame: along, to the left, and up.
-        state.felt = [
-            felt[0] * cos + felt[1] * sin,
-            -felt[0] * sin + felt[1] * cos,
-            felt[2],
-        ];
+        let axes = rotation(state.yaw, state.pitch, state.roll);
+        state.felt = crate::sim::eye::to_head(&axes, felt);
         state.speed = state.velocity[0] * cos + state.velocity[1] * sin;
         state.side_speed = -state.velocity[0] * sin + state.velocity[1] * cos;
 
@@ -944,6 +942,7 @@ impl ReducedBody {
             state.pitch_rate = 0.0;
             state.roll_rate = 0.0;
         }
+        lift
     }
 
     pub(super) fn spend(&mut self, lift: f64) {
@@ -1009,10 +1008,7 @@ impl Body for ReducedBody {
                     }
                     0.0
                 }
-                Mode::Airborne => {
-                    self.fly(actuators, ground);
-                    1.0
-                }
+                Mode::Airborne => self.fly(actuators, ground),
             };
             self.spend(lift);
             self.state.time += STEP;
@@ -1043,12 +1039,13 @@ impl Body for ReducedBody {
             };
         }
         sensors[slots.wing_state] = f64::from(u8::from(state.airborne()));
-        // About the body's own axes: along (roll), to the left (pitch), up (yaw).
-        let rates = [state.roll_rate, state.pitch_rate, state.yaw_rate];
-        // Gravity as the body sees it: straight down when level.
+        // About the body's own axes (right-hand rule): along (-roll_rate, since
+        // positive roll puts the left side down), to the left (pitch_rate), up (yaw_rate).
+        let rates = [-state.roll_rate, state.pitch_rate, state.yaw_rate];
+        // Gravity as the body sees it: to_head(rotation(yaw, pitch, roll), [0, 0, -1]).
         let down = [
-            state.pitch.sin() * state.roll.cos(),
-            state.roll.sin(),
+            state.pitch.sin(),
+            state.pitch.cos() * state.roll.sin(),
             -state.pitch.cos() * state.roll.cos(),
         ];
         for axis in 0..3 {

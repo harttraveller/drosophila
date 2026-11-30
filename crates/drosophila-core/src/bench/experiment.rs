@@ -553,6 +553,7 @@ pub(super) struct Meter {
     volt_sums: Vec<f64>,
     tick_ms: f64,
     ticks: u64,
+    trace_ticks: usize,
     spikes: f64,
     last_total: u64,
     group_spikes: Vec<f64>,
@@ -593,6 +594,7 @@ impl Meter {
             volts: Arc::clone(volts),
             tick_ms,
             ticks: 0,
+            trace_ticks: 0,
             spikes: 0.0,
             last_total: 0,
             trace: trace.then(BTreeMap::new),
@@ -613,6 +615,7 @@ impl Meter {
         };
         self.last_total = total;
         let seconds = self.tick_ms / 1000.0;
+        self.trace_ticks += 1;
         if counted {
             self.ticks += 1;
             self.spikes += fired as f64;
@@ -679,9 +682,9 @@ impl Meter {
         let trace = self.trace.map(|mut series| {
             // An action's series starts when it first acts; pad it at the front
             // so that every series has a value for every tick.
-            let length = series.values().map(Vec::len).max().unwrap_or(0);
+            let length = self.trace_ticks;
             for values in series.values_mut() {
-                let missing = length - values.len();
+                let missing = length.saturating_sub(values.len());
                 values.splice(0..0, std::iter::repeat_n(0.0, missing));
             }
             Trace {
@@ -829,13 +832,13 @@ impl Bench<'_> {
                             steps,
                             window,
                         } => {
-                            // What the arm holds on the senses is a step that lasts
-                            // the whole run.
+                            // What the arm holds on the senses and neurons is a
+                            // step that lasts the whole run.
                             let mut all = vec![Step {
                                 from: 0.0,
                                 until: None,
                                 sensors: arms[arm].sensors.clone(),
-                                hold: Vec::new(),
+                                hold: arms[arm].hold.clone(),
                             }];
                             all.extend(steps.iter().cloned());
                             self.brain(fly, meter, *seconds, &all, *window)
@@ -939,6 +942,11 @@ impl Bench<'_> {
         let tick = fly.tick_ms() / 1000.0;
         let ticks = (seconds / tick).round() as u64;
         let [from, to] = window.unwrap_or([0.0, seconds]);
+        if !(from.is_finite() && to.is_finite() && from >= 0.0 && from < to && from < seconds) {
+            return Err(wrong(format!(
+                "invalid window [{from}, {to}] for a {seconds} s protocol"
+            )));
+        }
         // Per step: the slots of its sensor values, and the rows of its holds.
         let mut plans = Vec::with_capacity(steps.len());
         for step in steps {
@@ -967,15 +975,40 @@ impl Bench<'_> {
             }
             plans.push((step, slots, holds, false));
         }
+        // Collect all neurons touched by any step hold so overlapping holds sum
+        // rather than overwrite each other when a step starts or ends.
+        let mut held_rates: BTreeMap<u32, f64> = BTreeMap::new();
+        let mut held_currents: BTreeMap<u32, f64> = BTreeMap::new();
+        for (_, _, holds, _) in &plans {
+            for (hold, rows) in holds {
+                if hold.rate.is_none() && hold.current.is_none() {
+                    return Err(wrong(format!(
+                        "a hold on {} gives neither a rate nor a current",
+                        hold.neurons.to_json()
+                    )));
+                }
+                if hold.rate.is_some() {
+                    for &row in rows {
+                        held_rates.insert(row, 0.0);
+                    }
+                }
+                if hold.current.is_some() {
+                    for &row in rows {
+                        held_currents.insert(row, 0.0);
+                    }
+                }
+            }
+        }
         for index in 0..ticks {
             let now = index as f64 * tick;
             let mut sensors = vec![0.0; layout.sensor_count()];
+            let mut holds_changed = false;
             for (step, slots, holds, on) in &mut plans {
                 let active =
                     now + 1e-9 >= step.from && step.until.is_none_or(|until| now + 1e-9 < until);
                 if active != *on {
-                    for (hold, rows) in holds.iter() {
-                        hold.apply(&mut fly, rows, active)?;
+                    if !holds.is_empty() {
+                        holds_changed = true;
                     }
                     *on = active;
                 }
@@ -983,6 +1016,33 @@ impl Bench<'_> {
                     for &(slot, value) in slots.iter() {
                         sensors[slot] += value;
                     }
+                }
+            }
+            if holds_changed {
+                held_rates.values_mut().for_each(|v| *v = 0.0);
+                held_currents.values_mut().for_each(|v| *v = 0.0);
+                for (_, _, holds, on) in &plans {
+                    if !*on {
+                        continue;
+                    }
+                    for (hold, rows) in holds {
+                        if let Some(rate) = hold.rate {
+                            for &row in rows {
+                                *held_rates.entry(row).or_insert(0.0) += rate;
+                            }
+                        }
+                        if let Some(current) = hold.current {
+                            for &row in rows {
+                                *held_currents.entry(row).or_insert(0.0) += current;
+                            }
+                        }
+                    }
+                }
+                for (&row, &value) in &held_rates {
+                    fly.drive(crate::harness::InputKind::Rate, &[row], value)?;
+                }
+                for (&row, &value) in &held_currents {
+                    fly.drive(crate::harness::InputKind::Current, &[row], value)?;
                 }
             }
             let acted = fly.tick(&sensors)?;
@@ -1020,12 +1080,32 @@ fn world(
     })
 }
 
+/// Two-sided 95% Student's t critical value for `df` degrees of freedom.
+fn t_critical_95(df: usize) -> f64 {
+    const TABLE: [f64; 30] = [
+        12.7062, 4.3027, 3.1824, 2.7764, 2.5706, 2.4469, 2.3646, 2.3060, 2.2622, 2.2281, 2.2010,
+        2.1788, 2.1604, 2.1448, 2.1314, 2.1199, 2.1098, 2.1009, 2.0930, 2.0860, 2.0796, 2.0739,
+        2.0687, 2.0639, 2.0595, 2.0555, 2.0518, 2.0484, 2.0452, 2.0423,
+    ];
+    if df == 0 {
+        return 0.0;
+    }
+    if df <= TABLE.len() {
+        TABLE[df - 1]
+    } else {
+        let d = df as f64;
+        1.95996 + 2.37227 / d + 2.8225 / (d * d)
+    }
+}
+
 /// Whether a report meets an expectation.
 fn judge(report: &Report, expectation: &Expectation) -> Result<Outcome, SimError> {
-    let measure = |name: &str| -> Result<Summary, SimError> {
-        let arm = report
+    let find_arm = |name: &str| -> Result<&Arm, SimError> {
+        report
             .arm(name)
-            .ok_or_else(|| wrong(format!("{}: no variant called {name}", report.experiment)))?;
+            .ok_or_else(|| wrong(format!("{}: no variant called {name}", report.experiment)))
+    };
+    let measure = |arm: &Arm| -> Result<Summary, SimError> {
         arm.measures
             .get(&expectation.measure)
             .copied()
@@ -1037,24 +1117,67 @@ fn judge(report: &Report, expectation: &Expectation) -> Result<Outcome, SimError
             })
     };
     let count = (report.seeds as f64).max(1.0);
-    let found = measure(&expectation.variant)?;
+    let own_arm = find_arm(&expectation.variant)?;
+    let found = measure(own_arm)?;
     let own = found.spread * found.spread / count;
+    let df_one = (report.seeds as usize).saturating_sub(1);
     let (against, noise) = match expectation.is {
-        Relation::Above | Relation::Below => (expectation.value, 2.0 * own.sqrt()),
+        Relation::Above | Relation::Below => {
+            let t = if df_one > 0 {
+                t_critical_95(df_one)
+            } else {
+                0.0
+            };
+            (expectation.value, t * own.sqrt())
+        }
         _ => {
-            let other = measure(expectation.than.as_deref().unwrap_or("intact"))?;
-            (
-                other.mean,
-                2.0 * (own + other.spread * other.spread / count).sqrt(),
-            )
+            let other_arm = find_arm(expectation.than.as_deref().unwrap_or("intact"))?;
+            let other = measure(other_arm)?;
+            // Arms run on the same seeds, so use paired differences when the
+            // per-seed runs are present; otherwise fall back to unpaired SE.
+            let se_and_df = if own_arm.runs.len() == other_arm.runs.len() && own_arm.runs.len() >= 2
+            {
+                let diffs: Vec<f64> = own_arm
+                    .runs
+                    .iter()
+                    .zip(&other_arm.runs)
+                    .filter_map(|(a, b)| {
+                        Some(a.get(&expectation.measure)? - b.get(&expectation.measure)?)
+                    })
+                    .collect();
+                if diffs.len() == own_arm.runs.len() {
+                    let s = Summary::of(&diffs);
+                    Some((s.spread / (diffs.len() as f64).sqrt(), diffs.len() - 1))
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
+            let noise = match se_and_df {
+                Some((se, df)) => t_critical_95(df) * se,
+                None => {
+                    let df = df_one * 2;
+                    let t = if df > 0 { t_critical_95(df) } else { 0.0 };
+                    t * (own + other.spread * other.spread / count).sqrt()
+                }
+            };
+            (other.mean, noise)
         }
     };
     let difference = found.mean - against;
     let margin = expectation.by.max(noise);
     let met = match expectation.is {
-        Relation::Higher | Relation::Above => difference > margin,
-        Relation::Lower | Relation::Below => -difference > margin,
-        Relation::Same => difference.abs() <= margin,
+        Relation::Higher | Relation::Above => difference > margin.max(1e-12),
+        Relation::Lower | Relation::Below => -difference > margin.max(1e-12),
+        Relation::Same => {
+            if expectation.by > 0.0 {
+                // Equivalence within `by`: the 95% confidence interval lies inside ±by.
+                difference.abs() + noise <= expectation.by
+            } else {
+                difference.abs() <= noise
+            }
+        }
     };
     Ok(Outcome {
         expectation: expectation.clone(),

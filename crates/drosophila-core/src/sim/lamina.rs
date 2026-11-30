@@ -290,6 +290,10 @@ impl Lamina {
                 "light on column {missing}: there is no such column"
             )));
         }
+        let suppressed = matches!(
+            fly.condition(),
+            crate::harness::Condition::BlankInput | crate::harness::Condition::NoInput
+        );
         let mut rows = Vec::new();
         for (index, cartridge) in self.cartridges.iter().enumerate() {
             if !lit(cartridge) {
@@ -297,7 +301,8 @@ impl Lamina {
             }
             rows.extend_from_slice(&cartridge.photoreceptors);
             if let Some(sender) = senders.and_then(|senders| senders[index]) {
-                fly.brain_mut().set_sender_current(sender, light.current)?;
+                let current = if suppressed { 0.0 } else { light.current };
+                fly.brain_mut().set_sender_current(sender, current)?;
             }
         }
         if !rows.is_empty() {
