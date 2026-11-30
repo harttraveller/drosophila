@@ -7,7 +7,9 @@
 mod common;
 
 use common::network::{graph, network, random_edges};
-use drosophila_core::kernel::{FieldCompartment, Fly, Kernel, KernelError, Model, Release};
+use drosophila_core::kernel::{
+    FieldCompartment, Fly, GradedKind, Kernel, KernelError, Model, Release,
+};
 
 const KERNELS: [Kernel; 2] = [Kernel::Dense, Kernel::Lazy];
 
@@ -729,4 +731,101 @@ fn field_pools_distinguish_wide_field_from_single_column_and_agree_between_kerne
     restored.restore(&bytes).unwrap();
     assert_eq!(restored.state_hash(), single_lazy.state_hash());
     assert_eq!(restored.field_potential(0), single_lazy.field_potential(0));
+}
+
+#[test]
+fn rectified_graded_neurons_stay_silent_in_darkness_and_fire_downstream_on_depolarisation() {
+    // 0 (tonic PR) -120-> 1 (tonic L1) -60-> 2 (rectified Mi1) +200-> 4 (spiking ON VPN)
+    //                                 +60-> 3 (rectified Tm1) +200-> 5 (spiking OFF VPN)
+    let edges = [
+        (0, 1, -120),
+        (1, 2, -60),
+        (1, 3, 60),
+        (2, 4, 200),
+        (3, 5, 200),
+    ];
+    let make = |kernel| {
+        let mut fly = Fly::<f64>::new(network(&graph(6, &edges)), kernel, 0);
+        fly.set_release(Release {
+            adapt: 50.0,
+            ..Release::proposed()
+        })
+        .unwrap();
+        fly.set_graded_kind(0, GradedKind::Tonic).unwrap();
+        fly.set_graded_kind(1, GradedKind::Tonic).unwrap();
+        fly.set_graded_kind(2, GradedKind::Rectified).unwrap();
+        fly.set_graded_kind(3, GradedKind::Rectified).unwrap();
+        fly.readout_mut().count_neurons(Some(6));
+        fly
+    };
+    let mut dense = make(Kernel::Dense);
+    let mut lazy = make(Kernel::Lazy);
+    assert_eq!(dense.graded_neurons(), vec![0, 1, 2, 3]);
+    assert_eq!(dense.rectified_neurons(), vec![2, 3]);
+    assert!(dense.is_rectified(2) && !dense.is_rectified(1) && !dense.is_rectified(4));
+
+    // Settle in dark (500 ms), then verify both rectified neurons release 0
+    // and both spiking VPNs remain completely silent over 200 ms of darkness.
+    dense.advance(5_000).unwrap();
+    lazy.advance(5_000).unwrap();
+    dense.readout_mut().clear_counts();
+    lazy.readout_mut().clear_counts();
+    dense.advance(2_000).unwrap();
+    lazy.advance(2_000).unwrap();
+    assert_eq!(dense.readout().neuron_counts().unwrap(), [0, 0, 0, 0, 0, 0]);
+    assert_eq!(lazy.readout().neuron_counts().unwrap(), [0, 0, 0, 0, 0, 0]);
+    assert_eq!((dense.sent(2), dense.sent(3)), (0, 0));
+
+    // Light ON onset (+20 mV on neuron 0 for 80 ms): Mi1 (2) depolarises above baseline
+    // and fires ON VPN (4), while Tm1 (3) hyperpolarises and stays rectified at 0,
+    // keeping OFF VPN (5) completely silent.
+    dense.set_current(0, 20.0).unwrap();
+    lazy.set_current(0, 20.0).unwrap();
+    dense.advance(800).unwrap();
+    lazy.advance(800).unwrap();
+    let on_dense = dense.readout().neuron_counts().unwrap().to_vec();
+    let on_lazy = lazy.readout().neuron_counts().unwrap().to_vec();
+    assert_eq!(on_dense, on_lazy);
+    assert!(on_dense[4] > 0, "ON VPN should fire at light onset");
+    assert_eq!(on_dense[5], 0, "OFF VPN should stay silent at light onset");
+    for n in 0..6 {
+        assert!((dense.voltage(n) - lazy.voltage(n)).abs() < 1e-6);
+        assert!((dense.adapt(n) - lazy.adapt(n)).abs() < 1e-6);
+        assert_eq!(dense.sent(n), lazy.sent(n));
+    }
+
+    // Settle in sustained light (420 ms more = 500 ms total), then checkpoint.
+    dense.advance(4_200).unwrap();
+    lazy.advance(4_200).unwrap();
+    let bytes = lazy.checkpoint();
+    let mut restored = Fly::<f64>::new(network(&graph(6, &edges)), Kernel::Lazy, 99);
+    restored.restore(&bytes).unwrap();
+    assert_eq!(restored.state_hash(), lazy.state_hash());
+    assert_eq!(restored.rectified_neurons(), vec![2, 3]);
+
+    // Light OFF onset (current back to 0 for 80 ms): L1 rebounds depolarising above its
+    // adapted baseline, driving rectified Tm1 (3) to fire OFF VPN (5) while ON VPN (4)
+    // stays silent!
+    dense.readout_mut().clear_counts();
+    lazy.readout_mut().clear_counts();
+    restored.readout_mut().clear_counts();
+    dense.set_current(0, 0.0).unwrap();
+    lazy.set_current(0, 0.0).unwrap();
+    restored.set_current(0, 0.0).unwrap();
+    dense.advance(800).unwrap();
+    lazy.advance(800).unwrap();
+    restored.advance(800).unwrap();
+    assert_eq!(lazy.state_hash(), restored.state_hash());
+    let off_dense = dense.readout().neuron_counts().unwrap();
+    let off_lazy = lazy.readout().neuron_counts().unwrap();
+    assert_eq!(off_dense, off_lazy);
+    assert!(off_dense[5] > 0, "OFF VPN should fire at light offset");
+    assert_eq!(off_dense[4], 0, "ON VPN should stay silent at light offset");
+
+    // Switching a rectified neuron to tonic and back to spiking works cleanly.
+    restored.set_graded_kind(2, GradedKind::Tonic).unwrap();
+    assert_eq!(restored.rectified_neurons(), vec![3]);
+    assert!(restored.is_graded(2) && !restored.is_rectified(2));
+    restored.set_graded_kind(2, GradedKind::Spiking).unwrap();
+    assert!(!restored.is_graded(2));
 }

@@ -87,6 +87,8 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
     if case.graded:
         # Likewise only where there are any.
         out["graded"] = list(case.graded)
+        if case.rectified:
+            out["rectified"] = list(case.rectified)
         release_doc: dict[str, float] = {
             "release_rest": case.release.rest,
             "release_span": case.release.span,

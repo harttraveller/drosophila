@@ -227,6 +227,9 @@ def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOpe
     release = case.release
     graded = np.zeros(case.neurons, dtype=bool)
     graded[list(case.graded)] = True
+    rectified = np.zeros(case.neurons, dtype=bool)
+    rectified[list(case.rectified)] = True
+    rest = np.where(rectified, 0.0, release.rest)
     quiet = np.zeros(case.neurons, dtype=bool)
     quiet[list(case.silenced)] = True
     contacts = np.zeros((case.neurons, case.neurons), dtype=np.int64)
@@ -244,7 +247,7 @@ def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOpe
         above_rest = np.asarray(neurons.v / mV, dtype=np.float64) - model.v_rest
         if release.adapt > 0.0:
             above_rest = above_rest - np.asarray(neurons.a / mV, dtype=np.float64)
-        steps = np.floor((above_rest + release.rest) / release.step + 0.5)
+        steps = np.floor((above_rest + rest) / release.step + 0.5)
         now = np.clip(steps, 0.0, ceiling).astype(np.int64)
         now[~graded | quiet] = 0
         in_transit.append(now - sent)

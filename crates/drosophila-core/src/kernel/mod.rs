@@ -35,7 +35,7 @@ use std::fmt;
 
 pub use brain::Brain;
 pub use fly::{Fly, Kernel, Network, Stats};
-pub use graded::{FieldCompartment, Release};
+pub use graded::{FieldCompartment, GradedKind, Release};
 pub use graph::{Graph, GraphError};
 pub use model::Model;
 pub use overlay::Overlay;

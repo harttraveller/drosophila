@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use drosophila_core::kernel::rng::{self, Stream};
-use drosophila_core::kernel::{Fly, Graph, Kernel, Model, Network, Real, Release};
+use drosophila_core::kernel::{Fly, GradedKind, Graph, Kernel, Model, Network, Real, Release};
 use serde::Deserialize;
 
 /// A graph from (source, target, signed contacts) triples in any order.
@@ -97,6 +97,8 @@ pub struct Golden {
     /// the files of the published model, which has no such neuron.
     #[serde(default)]
     pub graded: Vec<u32>,
+    #[serde(default)]
+    pub rectified: Vec<u32>,
     #[serde(default)]
     pub release: BTreeMap<String, f64>,
     pub spike_steps: Vec<u32>,
@@ -191,6 +193,9 @@ impl Golden {
             fly.set_release(release).unwrap();
             for &neuron in &self.graded {
                 fly.set_graded(neuron, true).unwrap();
+            }
+            for &neuron in &self.rectified {
+                fly.set_graded_kind(neuron, GradedKind::Rectified).unwrap();
             }
         }
         let events: Vec<(u64, u32)> = self

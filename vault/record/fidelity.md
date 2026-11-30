@@ -1325,3 +1325,49 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 **Expectations: 10 of 13 met.** All 6 fly ON/OFF expectations for H2 (`L1`, `L2`, `Mi1`, `Tm3`, `Tm1`, `Tm2`) and all 4 H5 / H5+H2 expectations are met. The 3 not met are the two `L1 excitatory` controls and the `no release at rest` control: the experiment compared their lit absolute voltages against `light, adapt 100 ms` rather than against their own dark arms, and both manipulations shifted dark `Mi1`/`Tm3` upward by 30 to 43 mV even though the light-evoked changes reversed/vanished in the traces above. Left as written rather than altered after running.
 
 **Verification & cost.** Dense `f64` matches Brian2 (`method="exact"` on `dv/dt`, `dg/dt`, `da/dt`) to `< 1e-9` mV on two new golden files (`graded-adapt-chain`, `graded-adapt-events`; 19/19 golden files pass `uv run generate-golden --check`). All eight `bench_kernel` hashes are bit-identical ([[benchmarks]]). Seventeen arms × 2 seeds × 1.5 s took 391.6 s on twelve cores.
+
+## 35. Rectified graded release in the optic lobe and Q031 excitatory glutamate
+
+2026-11-30, for [[Q032 where a graded cell rests|Q032]] (Next Step 4) and [[Q031 where glutamate excites|Q031]] ([[rectified graded release]] is the design). `crates/drosophila-core/experiments/rectified-optic-lobe.json`, written before any code for rectified graded release existed, run via `target/release/flybench run --traces crates/drosophila-core/experiments/rectified-optic-lobe.json` on MaleCNS graph `48585d6a`, harness `f80da04e`, under preset `lineage` with `"outer photoreceptors"` and `release_adapt = 100 ms` in every non-intact arm. **Light is an experimenter's input**: `+20 mV` from `0.6 s` to `1.1 s`, after `0.6 s` of dark settling, followed by `0.4 s` back in the dark (1.5 s total, `tick_ms = 20.0`, 2 deterministic seeds). Every condition has its own paired dark arm. Summary window: ON onset `[0.62, 0.72] s`.
+
+**Dark baseline quietness (`[0.62, 0.72] s`, no light): Hypothesis A1/A2 vs all-tonic baseline and Hypothesis B (`release_rest = 5 mV`).**
+
+| Dark arm (`release_adapt = 100 ms`) | Whole network, spikes/s | `visual_projection`, Hz | `visual_centrifugal`, Hz | `cb_intrinsic`, Hz | `HSN` / `H2` / `VS` / `LPLC2` / `LC4`, Hz |
+|---|---:|---:|---:|---:|---|
+| `all tonic adapt 100 ms` (Finding 47) | 930,480 | 54.6 | 45.7 | 9.18 | 335 / 355 / 297 / 183 / 172 |
+| `all tonic rest 5 mV` (Hypothesis B) | 175,120 | 6.66 | 12.3 | 2.12 | 235 / 205 / 205 / 95.2 / 33.5 |
+| `minimal tonic (PR+L1-L3+Mi9)` (A1) | **11,400** | **0.442** | **2.88** | **0.113** | 0 / 10 / 8.9 / 0 / 0 |
+| `lamina tonic (PR+lamina+Mi9)` (A2) | 15,360 | 0.628 | 3.04 | 0.190 | 0 / 15 / 10 / 0 / 0.95 |
+| `minimal tonic + H5` (A1 + blowfly FP) | 11,450 | 0.449 | 2.82 | 0.111 | 0 / 10 / 8.9 / 0 / 0 |
+| `minimal tonic + Q031 glutamate` | **8,400** | **0.337** | **2.49** | **0.093** | 0 / 25 / 10 / 0 / 0 |
+
+- **Half-wave rectifying deeper medulla and lobula cells (`minimal tonic`, A1) cuts dark `visual_projection` firing by 123.6× (54.6 to 0.442 Hz), `cb_intrinsic` by 81.2× (9.18 to 0.113 Hz), and whole-brain firing by 81.6× (930,480 to 11,400 spikes/s).** Uniformly lowering `release_rest` to 5 mV (Hypothesis B) leaves motion and looming VPNs firing at 33 to 235 Hz in total darkness while shrinking medulla ON/OFF amplitudes 2 to 3×.
+
+**ON onset window `[0.62, 0.72] s`: light minus paired dark (dark baseline in parentheses), in millivolts above rest.**
+
+| Cell type | In the fly, to light | All tonic 100 ms | All tonic rest 5 mV | Minimal tonic (A1) | Lamina tonic (A2) | A1 + Q031 Glu | A1, L1 excitatory |
+|---|---|---|---|---|---|---|---|
+| [[L1]] | falls | −17.8 (−27.6) | −18.4 (−7.0) | −18.1 (−35.1) | −18.1 (−33.9) | −18.1 (−35.0) | −18.8 (−34.7) |
+| L2 | falls | −14.1 (−68.8) | −14.4 (−21.0) | −13.3 (−47.3) | −13.3 (−60.3) | −13.2 (−47.3) | −11.7 (−46.4) |
+| L3 | falls | −3.11 (−16.1) | −2.56 (−4.36) | −2.85 (−5.40) | −2.80 (−7.02) | −2.86 (−5.37) | −2.73 (−5.20) |
+| L5 | rises | +1.80 (−9.76) | +0.49 (−3.48) | +1.73 (−4.78) | +1.64 (−10.4) | +1.68 (−4.78) | **−9.23** (+21.6) |
+| Mi1 | rises | +5.86 (−43.2) | +2.01 (−15.7) | +4.09 (−17.2) | +4.29 (−12.2) | +4.01 (−17.2) | **−6.20** (+9.02) |
+| Tm3 | rises | +8.22 (−6.99) | +3.30 (−5.76) | +5.96 (−16.5) | +6.05 (−8.48) | +5.66 (−16.5) | **−7.69** (+8.86) |
+| Mi4 | rises (ON) | +2.39 (−3.51) | +0.83 (−2.52) | +1.97 (−8.86) | +1.93 (−1.87) | +1.98 (−8.83) | +1.42 (−8.70) |
+| Mi9 | falls (OFF) | −1.03 (+0.71) | −0.68 (−0.74) | −1.08 (+8.04) | −1.02 (+7.04) | −1.07 (+8.07) | −0.59 (+8.42) |
+| T4 | rises (ON) | +2.46 (−3.85) | +1.01 (−6.02) | +1.22 (−7.63) | +1.22 (−8.44) | +0.70 (−6.44) | **−0.09** (−7.20) |
+| Tm1 | falls | −3.01 (−36.2) | −1.62 (−16.1) | −5.29 (+10.2) | −4.66 (+6.49) | −5.27 (+10.2) | −1.01 (+8.73) |
+| Tm2 | falls | −1.74 (−22.1) | −0.51 (−15.5) | −2.06 (+3.60) | −1.47 (+4.32) | −2.35 (+3.52) | +0.16 (+3.90) |
+| Tm9 | falls (OFF) | −1.04 (−0.71) | −0.31 (−2.48) | −0.88 (+3.36) | −0.91 (+2.96) | **−1.23** (+4.35) | −0.19 (+3.51) |
+| T5 | falls (OFF) | −1.90 (+6.29) | −0.07 (−5.87) | −1.05 (−4.14) | −1.35 (−3.83) | **−1.60** (−2.43) | +0.31 (−3.57) |
+| Dm9 | falls | −27.9 (−25.3) | −23.0 (−7.21) | −21.7 (−18.2) | −21.7 (−20.8) | −22.0 (−16.6) | −21.2 (−18.6) |
+| Tm5c | falls | −1.32 (+11.7) | −1.69 (+2.50) | −1.94 (+8.14) | −1.87 (+8.10) | −1.98 (+8.97) | −1.85 (+8.33) |
+
+- **Single-column blowfly cartridge potential (A1 + H5, `18_19` vs wide-field, `[0.62, 0.72] s`):** `L1 of 18_19` falls −29.0 mV (vs −9.70 mV wide-field), `Mi1 of 18_19` rises +10.25 mV (vs +1.32 mV wide-field, 7.8× larger), `Tm1 of 18_19` falls −19.15 mV (vs −3.51 mV, 5.5× larger), and `Tm2 of 18_19` falls −18.61 mV (vs −3.15 mV, 5.9× larger), while dark VPN firing remains at 0.449 Hz.
+- **Paired `L1 excitatory` control:** compared against its own dark arm, flipping `L1` cleanly inverts `Mi1` (−6.20 mV), `Tm3` (−7.69 mV), and `L5` (−9.23 mV), and abolishes `T4` ON depolarisation (−0.09 mV).
+- **Q031 optic-lobe excitatory glutamate ([[Davis 2020]], [[Karuppudurai 2014#^c13]]):** reversing glutamate onto `L1`, `Dm9`, `Tm9`, `T1`, `R1-R6`, `R7*`, `R8*`, and `Tm5c` on live ON/OFF pathways reduces dark spiking by another 26% (`8,400` vs `11,400 spikes/s`; VPNs `0.337` vs `0.442 Hz`), strengthens ON hyperpolarisation in `Tm9` (mean −1.23 vs −0.88 mV; peak matched-tick delta −2.38 vs −1.50 mV at 0.70 s) and `T5` (mean −1.60 vs −1.05 mV; peak −3.31 vs −1.76 mV at 0.70 s), boosts `Tm5c` OFF rebound 2.9× (+3.13 vs +1.08 mV at 1.16 s), sustains `Dm9` OFF depolarisation (+14 to +21 mV from 1.14 to 1.36 s instead of rebounding to −7.2 mV), and leaves `L1`/`Mi1`/`Tm3` intact.
+- **Latency of spiking VPN responses & residual dark oscillation:** inside `[0.62, 0.72] s`, `visual_projection` rose only `+0.049 Hz` (`0.442` to `0.491 Hz`) in A1. In the full 75-tick traces, the multi-layer graded cascade reaches spiking VPNs at `0.80–0.88 s` (200–280 ms after onset), where `visual_projection` rises `+0.51 Hz` above dark (`LC4` +18.3 Hz in A1, +31.3 Hz in Q031, +84.1 Hz in A2; `LPLC2` +1.9 Hz in A1, +4.1 Hz in A2). In darkness, `L1` settles flat by `0.10 s`, while `L2`/`Tm1`/`Tm2` drift slowly through `1.4 s` and a mild ~12–15 Hz dark ripple (±1.5 mV in `T4`/`T5`, brief bursts in `VS`/`H2`/`HSN`) persists from the ~20 tonic-driven VPNs and recurrent loops.
+
+**Expectations: 14 of 15 met.** Every dark-quietness expectation, all six fly ON/OFF expectations (`L1`, `L2`, `Mi1`, `Tm3`, `Tm1`, `Tm2`), `T4`, both paired `L1 excitatory` controls, and both single-column H5 expectations are met. The 1 not met is `visual_projection` rising by > 0.5 Hz in `[0.62, 0.72] s` (it rose +0.049 Hz in `[0.62, 0.72] s` and peaked +0.51 Hz later at `0.80–0.84 s`).
+
+**Verification & cost.** Dense `f64` matches Brian2 (`method="exact"`) to `< 1e-9` mV on the new golden file `graded-rectified-adapt` (20/20 golden files pass `uv run generate-golden --check`). All eight `bench_kernel` hashes remain bit-identical ([[benchmarks]]). Sixteen arms (intact + 15 variants) × 2 seeds × 1.5 s took 477.3 s on twelve cores.

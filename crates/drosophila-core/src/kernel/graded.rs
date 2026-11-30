@@ -70,6 +70,35 @@ use super::fly::Cell;
 use super::model::{Coefficients, Model, SHORT};
 use super::real::Real;
 
+/// How a neuron signals: by spiking, by tonic graded release (`release_rest`
+/// above zero at rest), or by half-wave rectified graded release (zero at rest,
+/// releasing only when depolarised above its baseline).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+pub enum GradedKind {
+    /// Ordinary spiking neuron of the published model.
+    Spiking = 0,
+    /// Graded neuron releasing tonically at rest ([`Release::of`]).
+    Tonic = 1,
+    /// Half-wave rectified graded neuron releasing nothing at rest and growing
+    /// above its baseline ([`Release::of_rectified`]).
+    Rectified = 2,
+}
+
+impl GradedKind {
+    /// Whether this neuron does not spike and releases gradedly.
+    #[inline]
+    pub const fn is_graded(self) -> bool {
+        !matches!(self, Self::Spiking)
+    }
+
+    /// Whether this neuron is a half-wave rectified graded neuron.
+    #[inline]
+    pub const fn is_rectified(self) -> bool {
+        matches!(self, Self::Rectified)
+    }
+}
+
 /// The constants of graded release, the same for every graded neuron. None of
 /// them is a measurement; see the module's documentation.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -172,6 +201,30 @@ impl Release {
             steps.min(f64::from(self.ceiling())) as i32
         } else {
             0
+        }
+    }
+
+    /// The release, in steps, of a half-wave rectified graded neuron `u`
+    /// millivolts above its baseline: zero at rest and below, growing above
+    /// zero with the same `step` and `ceiling` as [`Release::of`].
+    #[inline]
+    pub fn of_rectified(&self, u: f64) -> i32 {
+        let steps = (u / self.step + 0.5).floor();
+        if steps > 0.0 {
+            steps.min(f64::from(self.ceiling())) as i32
+        } else {
+            0
+        }
+    }
+
+    /// The release, in steps, of a graded neuron of `kind` at `u` millivolts
+    /// above its baseline.
+    #[inline]
+    pub fn of_kind(&self, kind: GradedKind, u: f64) -> i32 {
+        match kind {
+            GradedKind::Spiking => 0,
+            GradedKind::Tonic => self.of(u),
+            GradedKind::Rectified => self.of_rectified(u),
         }
     }
 
@@ -477,8 +530,8 @@ pub(super) struct Graded<R> {
     pub(super) release: Release,
     /// Millivolts of level for one unit of pull.
     pub(super) scale: R,
-    /// Whether each neuron is graded.
-    pub(super) is: Vec<bool>,
+    /// How each neuron signals (spiking, tonic graded, or rectified graded).
+    pub(super) kind: Vec<GradedKind>,
     /// Per neuron (and then per sender), the release it last sent, in steps.
     /// Zero for a neuron that is not graded.
     pub(super) sent: Vec<i32>,
@@ -492,7 +545,7 @@ pub(super) struct Graded<R> {
     /// Working storage: the changes sent at the current step.
     pub(super) changed: Vec<(u32, i32)>,
     /// The senders that are not neurons. Sender `i` is known to `sent` and to
-    /// the changes in transit as number `is.len() + i`.
+    /// the changes in transit as number `kind.len() + i`.
     pub(super) senders: Vec<Sender<R>>,
     /// Per neuron, the slow adapted baseline voltage `a` above rest. Empty when
     /// `release.adapt == 0.0`.
@@ -530,7 +583,7 @@ impl<R: Real> Graded<R> {
         Self {
             release,
             scale: R::from_f64(release.millivolts(model)),
-            is: vec![false; neurons],
+            kind: vec![GradedKind::Spiking; neurons],
             sent: vec![0; neurons],
             pull: vec![0; neurons],
             ring: vec![Vec::new(); model.delay_steps() as usize],
@@ -540,6 +593,23 @@ impl<R: Real> Graded<R> {
             adapt_tables,
             fields: None,
         }
+    }
+
+    #[inline]
+    pub(super) fn is_graded(&self, neuron: usize) -> bool {
+        self.kind[neuron].is_graded()
+    }
+
+    #[inline]
+    pub(super) fn has_rectified(&self) -> bool {
+        self.kind.iter().any(|k| k.is_rectified())
+    }
+
+    #[inline]
+    pub(super) fn release_for_neuron(&self, neuron: usize, u: R) -> i32 {
+        let baseline = self.baseline_for_neuron(neuron);
+        self.release
+            .of_kind(self.kind[neuron], (u - baseline).to_f64())
     }
 
     #[inline]
@@ -582,7 +652,7 @@ impl<R: Real> Graded<R> {
     #[inline]
     pub(super) fn baseline_for_sender(&self, index: usize) -> R {
         if let Some(fields) = &self.fields {
-            let pool = fields.membership[self.is.len() + index];
+            let pool = fields.membership[self.kind.len() + index];
             if pool != u32::MAX {
                 return fields.compartments[pool as usize].potential;
             }
@@ -629,7 +699,7 @@ impl<R: Real> Graded<R> {
 
     /// Computes and queues the release of every sender.
     pub(super) fn send_senders_release(&mut self) {
-        let first = self.is.len();
+        let first = self.kind.len();
         for index in 0..self.senders.len() {
             let u = self.senders[index].u;
             let baseline = self.baseline_for_sender(index);
@@ -651,7 +721,7 @@ impl<R: Real> Graded<R> {
         let Some(fields) = self.fields.as_mut() else {
             return;
         };
-        let neurons = self.is.len();
+        let neurons = self.kind.len();
         for (index, compartment) in fields.compartments.iter().enumerate() {
             if compartment.sources.is_empty() {
                 fields.values[index] = R::ZERO;
@@ -685,14 +755,14 @@ impl<R: Real> Graded<R> {
     /// change of release is delivered; [`Graded::give_back`] returns them.
     /// Nothing for a neuron.
     pub(super) fn take_edges(&mut self, sender: u32) -> Vec<(u32, i32)> {
-        match (sender as usize).checked_sub(self.is.len()) {
+        match (sender as usize).checked_sub(self.kind.len()) {
             Some(index) => std::mem::take(&mut self.senders[index].edges),
             None => Vec::new(),
         }
     }
 
     pub(super) fn give_back(&mut self, sender: u32, edges: Vec<(u32, i32)>) {
-        if let Some(index) = (sender as usize).checked_sub(self.is.len()) {
+        if let Some(index) = (sender as usize).checked_sub(self.kind.len()) {
             self.senders[index].edges = edges;
         }
     }
@@ -732,6 +802,7 @@ impl<R: Real> Graded<R> {
         if self.is_field_tracked(neuron) {
             return false;
         }
+        let kind = self.kind[neuron];
         let sent = self.sent[neuron];
         if !self.adapt.is_empty() {
             let a = self.adapt[neuron].to_f64();
@@ -741,11 +812,11 @@ impl<R: Real> Graded<R> {
             let lo = uf.min(gf).min(lf).min(a);
             let hi = uf.max(gf).max(lf).max(a);
             let span = hi - lo;
-            self.release.of(-span) == sent && self.release.of(span) == sent
+            self.release.of_kind(kind, -span) == sent && self.release.of_kind(kind, span) == sent
         } else {
-            self.release.of(u.to_f64()) == sent
-                && self.release.of(g.to_f64()) == sent
-                && self.release.of(level.to_f64()) == sent
+            self.release.of_kind(kind, u.to_f64()) == sent
+                && self.release.of_kind(kind, g.to_f64()) == sent
+                && self.release.of_kind(kind, level.to_f64()) == sent
         }
     }
 
@@ -773,17 +844,17 @@ impl<R: Real> Graded<R> {
     /// Whether nothing here would change what the fly does: no neuron graded,
     /// no sender, no field pools, no pull, nothing in transit.
     pub(super) fn is_neutral(&self) -> bool {
-        !self.is.contains(&true)
+        !self.kind.iter().any(|k| k.is_graded())
             && self.senders.is_empty()
             && self.fields.is_none()
             && self.pull.iter().all(|&pull| pull == 0)
             && self.ring.iter().all(Vec::is_empty)
     }
 
-    /// Whether checkpoints need the extended marker (`GRADED\x00\x03`) rather
-    /// than the earlier markers that know neither adaptation nor field pools.
+    /// Whether checkpoints need the extended layout (`GRADED\x00\x03` or
+    /// `GRADED\x00\x04`) rather than the earlier markers.
     pub(super) fn needs_extended_checkpoint(&self) -> bool {
-        self.release.is_adapting() || self.fields.is_some()
+        self.release.is_adapting() || self.fields.is_some() || self.has_rectified()
     }
 
     /// Back to the start: nothing sent, nothing pulled, nothing in transit,
@@ -850,6 +921,19 @@ mod tests {
         };
         assert_eq!(silent.of(0.0), 0);
         assert_eq!(silent.of(1.0), 4);
+        assert_eq!(release.of_rectified(0.0), 0);
+        assert_eq!(release.of_rectified(-1e-12), 0);
+        assert_eq!(release.of_rectified(0.124), 0);
+        assert_eq!(release.of_rectified(0.126), 1);
+        assert_eq!(release.of_rectified(-10.0), 0);
+        assert_eq!(release.of_rectified(1.0), 4);
+        assert_eq!(release.of_rectified(40.0), 160);
+        assert_eq!(release.of_rectified(100.0), 160);
+        assert_eq!(release.of_rectified(f64::NAN), 0);
+        assert_eq!(release.of_kind(GradedKind::Spiking, 10.0), 0);
+        assert_eq!(release.of_kind(GradedKind::Tonic, 0.0), 80);
+        assert_eq!(release.of_kind(GradedKind::Rectified, 0.0), 0);
+        assert_eq!(release.of_kind(GradedKind::Rectified, 1.0), 4);
     }
 
     #[test]

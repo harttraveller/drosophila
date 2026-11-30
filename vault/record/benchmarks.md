@@ -259,3 +259,11 @@ The same `bench_kernel` command after adding opt-in adaptive graded release (`re
 - **Every result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts and edges delivered.
 - **Times** (wall seconds per simulated second, best of 3): silent 2.284 dense and 0.000 lazy; sugar 3.749 dense and 2.905 lazy; hubs 4.174 dense and 3.981 lazy; visual 4.052 dense and 3.638 lazy. Lazy is slightly faster than on 2026-11-24.
 - **With adaptive graded release and cartridge field pools**: seventeen arms × 2 seeds × 1.5 s (16 arms with 95,501 graded optic-lobe neurons and 1,531 stand-in senders) took 391.6 s on twelve cores ([[fidelity]], section [[fidelity#34. Adaptive graded release (H2) and blowfly cartridge field potential (H5)|34]]). Adaptive runs cost more than fixed-release runs because cells remain inside their release range and active across the optic lobe instead of hitting the −20 mV floor and sleeping.
+
+## Half-wave rectified graded release in the kernel (2026-11-30)
+
+The same `bench_kernel` command after replacing `Graded::is: Vec<bool>` with `Graded::kind: Vec<GradedKind>` (`Spiking`/`Tonic`/`Rectified`, same 1 byte per neuron; [[rectified graded release]]). No fly in the benchmark uses graded neurons.
+
+- **Every result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts and edges delivered.
+- **Times** (wall seconds per simulated second, best of 3): silent 1.913 dense and 0.000 lazy; sugar 3.408 dense and 2.994 lazy; hubs 3.944 dense and 3.949 lazy; visual 3.750 dense and 3.671 lazy.
+- **With rectified optic lobes**: sixteen arms × 2 seeds × 1.5 s (15 arms with 95,501 graded optic-lobe neurons and 1,531 stand-in senders) took 477.3 s on twelve cores ([[fidelity]], section [[fidelity#35. Rectified graded release in the optic lobe and Q031 excitatory glutamate|35]]).

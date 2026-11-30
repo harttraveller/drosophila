@@ -76,7 +76,7 @@ impl<R: Real> Fly<R> {
                 c
             };
             match graded.as_deref_mut() {
-                Some(graded) if graded.is[neuron] => {
+                Some(graded) if graded.is_graded(neuron) => {
                     if graded.is_adapting() {
                         graded.step_neuron_adapt(
                             neuron,
@@ -90,8 +90,7 @@ impl<R: Real> Fly<R> {
                         let release = if silenced.get(neuron) {
                             0
                         } else {
-                            let baseline = graded.baseline_for_neuron(neuron);
-                            graded.release.of((cell.u - baseline).to_f64())
+                            graded.release_for_neuron(neuron, cell.u)
                         };
                         graded.send(neuron as u32, release);
                     }
@@ -109,12 +108,11 @@ impl<R: Real> Fly<R> {
                 graded.step_senders_state(k);
                 graded.step_fields(cells);
                 for (neuron, cell) in cells.iter().enumerate() {
-                    if graded.is[neuron] && now >= cell.frozen_until {
+                    if graded.is_graded(neuron) && now >= cell.frozen_until {
                         let release = if silenced.get(neuron) {
                             0
                         } else {
-                            let baseline = graded.baseline_for_neuron(neuron);
-                            graded.release.of((cell.u - baseline).to_f64())
+                            graded.release_for_neuron(neuron, cell.u)
                         };
                         graded.send(neuron as u32, release);
                     }

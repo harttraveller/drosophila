@@ -25,7 +25,7 @@ use serde::{Deserialize, Serialize};
 use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
-use crate::kernel::{Graph, Model, Real, Release};
+use crate::kernel::{GradedKind, Graph, Model, Real, Release};
 use crate::sim::lamina::{CARTRIDGE_POTENTIAL, OUTER_PHOTORECEPTORS};
 use crate::sim::{Edit, Fly, Lamina, Light, Scenario, SimError};
 
@@ -213,10 +213,17 @@ pub struct Variant {
     /// Inputs held for the whole run.
     pub hold: Vec<Hold>,
     pub gain: Vec<Gain>,
-    /// Neurons that do not spike: they release by their voltage, all the time
-    /// (`vault/design/graded neurons.md`). In no preset.
+    /// Neurons that do not spike: they release tonically by their voltage,
+    /// all the time (`vault/design/graded neurons.md`). Applied after
+    /// `graded_rectified`, so a neuron matching both is tonic. In no preset.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub graded: Vec<Selector>,
+    /// Neurons that do not spike and half-wave rectify at release: zero at
+    /// rest, releasing only when depolarised above their baseline
+    /// (`vault/design/rectified graded release.md`). Applied before `graded`.
+    /// In no preset.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub graded_rectified: Vec<Selector>,
     /// Stand-ins the fly is given, by name: parts of the fly the dataset lacks,
     /// each declared in `vault/record/deviations.md`. `outer photoreceptors` is
     /// the one there is (`vault/design/outer photoreceptors.md`). In no preset.
@@ -378,6 +385,8 @@ impl Variant {
         self.hold.extend(other.hold.iter().cloned());
         self.gain.extend(other.gain.iter().cloned());
         self.graded.extend(other.graded.iter().cloned());
+        self.graded_rectified
+            .extend(other.graded_rectified.iter().cloned());
         for name in &other.stand_ins {
             if !self.stand_ins.contains(name) {
                 self.stand_ins.push(name.clone());
@@ -409,6 +418,7 @@ impl Variant {
             && self.hold.is_empty()
             && self.gain.is_empty()
             && self.graded.is_empty()
+            && self.graded_rectified.is_empty()
             && self.stand_ins.is_empty()
             && self.light.is_empty()
             && self.sensors.is_empty()
@@ -494,6 +504,12 @@ impl Variant {
         for selector in &self.graded {
             out.push(format!(
                 "neurons {} do not spike and release by their voltage",
+                selector.to_json()
+            ));
+        }
+        for selector in &self.graded_rectified {
+            out.push(format!(
+                "neurons {} do not spike and release only above their baseline (rectified)",
                 selector.to_json()
             ));
         }
@@ -926,16 +942,22 @@ impl Variant {
         for hold in &self.hold {
             hold.apply(fly, &self.rows(file, &hold.neurons)?, true)?;
         }
-        if !self.graded.is_empty() {
+        if !self.graded.is_empty() || !self.graded_rectified.is_empty() {
             // The constants cannot be set under a graded neuron, and after a
             // reset the fly has them already.
             let release = self.release();
             if fly.brain().release() != release {
                 fly.brain_mut().set_release(release)?;
             }
+            for selector in &self.graded_rectified {
+                for row in self.rows(file, selector)? {
+                    fly.brain_mut()
+                        .set_graded_kind(row, GradedKind::Rectified)?;
+                }
+            }
             for selector in &self.graded {
                 for row in self.rows(file, selector)? {
-                    fly.brain_mut().set_graded(row, true)?;
+                    fly.brain_mut().set_graded_kind(row, GradedKind::Tonic)?;
                 }
             }
         }

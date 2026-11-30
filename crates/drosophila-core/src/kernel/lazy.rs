@@ -78,7 +78,7 @@ impl<R: Real> Cell<R> {
         neuron: usize,
     ) {
         if let Some(graded) = graded
-            && graded.is[neuron]
+            && graded.is_graded(neuron)
             && let Some(tables) = &graded.adapt_tables
         {
             let from = self.at.max(self.frozen_until);
@@ -116,7 +116,7 @@ impl<R: Real> Cell<R> {
                     return false;
                 }
                 let level = graded.level(neuron, gain);
-                if graded.is[neuron] {
+                if graded.is_graded(neuron) {
                     silenced || graded.settled(neuron, self.u, self.g, level)
                 } else {
                     self.can_sleep(k, Some(level))
@@ -181,7 +181,7 @@ impl<R: Real> Fly<R> {
                         R::ZERO
                     };
                     if let Some(graded) = graded.as_deref_mut()
-                        && graded.is[neuron as usize]
+                        && graded.is_graded(neuron as usize)
                         && graded.is_adapting()
                     {
                         graded.step_neuron_adapt(
@@ -198,12 +198,11 @@ impl<R: Real> Fly<R> {
                 let sleeps = match graded.as_deref_mut() {
                     // A graded neuron does not fire. It sends its release if that has
                     // changed.
-                    Some(graded) if graded.is[neuron as usize] => {
+                    Some(graded) if graded.is_graded(neuron as usize) => {
                         let release = if quiet {
                             0
                         } else {
-                            let baseline = graded.baseline_for_neuron(neuron as usize);
-                            graded.release.of((cell.u - baseline).to_f64())
+                            graded.release_for_neuron(neuron as usize, cell.u)
                         };
                         graded.send(neuron, release);
                         cell.idle(k, Some(graded), neuron as usize, gain, quiet)
@@ -250,7 +249,7 @@ impl<R: Real> Fly<R> {
                         R::ZERO
                     };
                     if let Some(graded) = graded.as_deref_mut()
-                        && graded.is[neuron as usize]
+                        && graded.is_graded(neuron as usize)
                         && graded.is_adapting()
                     {
                         graded.step_neuron_adapt(
@@ -265,7 +264,7 @@ impl<R: Real> Fly<R> {
                 cell.at = next;
                 let is_graded = graded
                     .as_deref()
-                    .is_some_and(|graded| graded.is[neuron as usize]);
+                    .is_some_and(|graded| graded.is_graded(neuron as usize));
                 if !is_graded && cell.u > k.threshold {
                     cell.flags = FIRED;
                     fired.push(neuron);
@@ -283,12 +282,11 @@ impl<R: Real> Fly<R> {
                 }
                 let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
                 let quiet = silenced.get(neuron as usize);
-                if graded_ref.is[neuron as usize] {
+                if graded_ref.is_graded(neuron as usize) {
                     let release = if quiet {
                         0
                     } else {
-                        let baseline = graded_ref.baseline_for_neuron(neuron as usize);
-                        graded_ref.release.of((cell.u - baseline).to_f64())
+                        graded_ref.release_for_neuron(neuron as usize, cell.u)
                     };
                     graded_ref.send(neuron, release);
                 }
@@ -482,7 +480,7 @@ impl<R: Real> Fly<R> {
         let Some(graded) = self.graded.as_deref() else {
             return R::ZERO;
         };
-        if !graded.is[neuron] || !graded.is_adapting() {
+        if !graded.is_graded(neuron) || !graded.is_adapting() {
             return R::ZERO;
         }
         match self.kernel {

@@ -1,0 +1,615 @@
+{
+ "name": "rectified optic lobe",
+ "about": "Tests why adaptive graded release flooded spiking visual projection neurons in darkness (Finding 47; Q032 next step 4) by separating tonic early-eye/Mi9 cells (photoreceptors, L1-L3, Mi9) from half-wave rectified medulla/lobula graded cells (Yang et al. 2016; Currier et al. 2023; Borst et al. 2025), against uniform release_rest reduction (Hypothesis B) and the all-tonic baseline. Also tests blowfly cartridge potential (H5, Weckstrom & Laughlin 2010) and Q031 optic-lobe excitatory glutamate calls (Davis et al. 2020; Karuppudurai et al. 2014) on top of working ON/OFF pathways. Every condition has its own paired dark arm. Light (+20 mV, experimenter's input) runs from 0.6 to 1.1 s; summary measures cover the ON onset window [0.62, 0.72] s, and --traces records all 75 ticks (0.0 to 1.5 s) including OFF rebound after 1.1 s. Written before any code for rectified graded release existed.",
+ "source": "vault/design/rectified graded release.md; Yang et al. 2016; Behnia et al. 2014; Clark et al. 2011; Groschner et al. 2022; Fendl et al. 2020; Currier et al. 2023; Borst et al. 2025; Weckstrom & Laughlin 2010 (blowfly); Davis et al. 2020; Karuppudurai et al. 2014",
+ "base": [
+  "lineage"
+ ],
+ "variants": [
+  {
+   "name": "dark, all tonic adapt 100 ms",
+   "about": "Finding 47 baseline: all optic-lobe cells tonic graded with release_adapt = 100 ms, outer photoreceptors stand-in, dark.",
+   "model": {
+    "release_adapt": 100.0
+   },
+   "graded": [
+    {
+     "superclass": [
+      "ol_intrinsic",
+      "ol_sensory"
+     ]
+    }
+   ],
+   "stand_ins": [
+    "outer photoreceptors"
+   ]
+  },
+  {
+   "name": "light, all tonic adapt 100 ms",
+   "about": "Finding 47 baseline with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, all tonic adapt 100 ms"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, all tonic rest 5 mV",
+   "about": "Hypothesis B control: all optic-lobe cells tonic graded with release_adapt = 100 ms and uniformly lowered release_rest = 5 mV, dark.",
+   "extends": [
+    "dark, all tonic adapt 100 ms"
+   ],
+   "model": {
+    "release_rest": 5.0
+   }
+  },
+  {
+   "name": "light, all tonic rest 5 mV",
+   "about": "Hypothesis B control with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, all tonic rest 5 mV"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "about": "Hypothesis A1: photoreceptors (ol_sensory), L1-L3, and Mi9 release tonically (rest = 20 mV); all other ol_intrinsic cells half-wave rectify at their adapted baseline (rest = 0 mV), release_adapt = 100 ms, dark.",
+   "model": {
+    "release_adapt": 100.0
+   },
+   "graded_rectified": [
+    {
+     "superclass": [
+      "ol_intrinsic",
+      "ol_sensory"
+     ]
+    }
+   ],
+   "graded": [
+    {
+     "superclass": [
+      "ol_sensory"
+     ]
+    },
+    {
+     "type": [
+      "L1",
+      "L2",
+      "L3",
+      "Mi9"
+     ]
+    }
+   ],
+   "stand_ins": [
+    "outer photoreceptors"
+   ]
+  },
+  {
+   "name": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "about": "Hypothesis A1 with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, minimal tonic (PR+L1-L3+Mi9)"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, lamina tonic (PR+lamina+Mi9)",
+   "about": "Hypothesis A2: photoreceptors, full lamina (L1-L5, C2, C3, Lai), and Mi9 tonic; deeper medulla and lobula cells rectified; release_adapt = 100 ms, dark.",
+   "model": {
+    "release_adapt": 100.0
+   },
+   "graded_rectified": [
+    {
+     "superclass": [
+      "ol_intrinsic",
+      "ol_sensory"
+     ]
+    }
+   ],
+   "graded": [
+    {
+     "superclass": [
+      "ol_sensory"
+     ]
+    },
+    {
+     "type": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "C2",
+      "C3",
+      "Lai",
+      "Mi9"
+     ]
+    }
+   ],
+   "stand_ins": [
+    "outer photoreceptors"
+   ]
+  },
+  {
+   "name": "light, lamina tonic (PR+lamina+Mi9)",
+   "about": "Hypothesis A2 with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, lamina tonic (PR+lamina+Mi9)"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, minimal tonic + H5",
+   "about": "Hypothesis A1 combined with blowfly cartridge extracellular field potential stand-in (Weckstrom & Laughlin 2010), dark.",
+   "extends": [
+    "dark, minimal tonic (PR+L1-L3+Mi9)"
+   ],
+   "stand_ins": [
+    "cartridge potential"
+   ]
+  },
+  {
+   "name": "light, minimal tonic + H5",
+   "about": "Hypothesis A1 + H5 (blowfly) with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, minimal tonic + H5"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "single column 18_19, minimal tonic + H5",
+   "about": "Hypothesis A1 + H5 (blowfly) with light (+20 mV from 0.6 to 1.1 s) on one column (R 18_19).",
+   "extends": [
+    "dark, minimal tonic + H5"
+   ],
+   "light": [
+    {
+     "side": [
+      "R"
+     ],
+     "columns": [
+      "18_19"
+     ],
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, minimal tonic + Q031 glutamate",
+   "about": "Q031 test on live ON/OFF pathways: Hypothesis A1 with glutamate made excitatory onto visual cell types lacking GluCla in Davis et al. 2020 (L1, Dm9, Tm9, T1, R1-R6, R7*, R8*) plus Tm5c (Karuppudurai et al. 2014 c13), dark.",
+   "extends": [
+    "dark, minimal tonic (PR+L1-L3+Mi9)"
+   ],
+   "edges": [
+    {
+     "from": {
+      "transmitter": [
+       "glutamate"
+      ]
+     },
+     "to": {
+      "type": [
+       "L1",
+       "Dm9",
+       "Tm9",
+       "T1",
+       "R1-R6",
+       "R7y",
+       "R7p",
+       "R7d",
+       "R7_unclear",
+       "R8y",
+       "R8p",
+       "R8d",
+       "R8_unclear",
+       "R7R8_unclear",
+       "Tm5c"
+      ]
+     },
+     "scale": -1.0
+    }
+   ]
+  },
+  {
+   "name": "light, minimal tonic + Q031 glutamate",
+   "about": "Q031 optic-lobe excitatory glutamate calls with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, minimal tonic + Q031 glutamate"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, minimal tonic, L1 excitatory",
+   "about": "Paired mechanism control: Hypothesis A1 with L1 flipped to excitatory, dark.",
+   "extends": [
+    "dark, minimal tonic (PR+L1-L3+Mi9)"
+   ],
+   "signs": [
+    {
+     "where": {
+      "type": [
+       "L1"
+      ]
+     },
+     "sign": 1
+    }
+   ]
+  },
+  {
+   "name": "light, minimal tonic, L1 excitatory",
+   "about": "Paired mechanism control: Hypothesis A1 with L1 flipped to excitatory, wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, minimal tonic, L1 excitatory"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  }
+ ],
+ "protocol": {
+  "brain": {
+   "seconds": 1.5,
+   "window": [
+    0.62,
+    0.72
+   ]
+  }
+ },
+ "read": {
+  "visual projection neurons": {
+   "superclass": [
+    "visual_projection"
+   ]
+  },
+  "visual centrifugal": {
+   "superclass": [
+    "visual_centrifugal"
+   ]
+  },
+  "central brain": {
+   "superclass": [
+    "cb_intrinsic"
+   ]
+  },
+  "HSN": {
+   "type": [
+    "HSN"
+   ]
+  },
+  "H2": {
+   "type": [
+    "H2"
+   ]
+  },
+  "VS": {
+   "type": [
+    "VS"
+   ]
+  },
+  "LPLC2": {
+   "type": [
+    "LPLC2"
+   ]
+  },
+  "LC4": {
+   "type": [
+    "LC4"
+   ]
+  },
+  "LC10a": {
+   "type": [
+    "LC10a"
+   ]
+  }
+ },
+ "read_voltage": {
+  "outer photoreceptors": {
+   "type": [
+    "R1-R6"
+   ]
+  },
+  "L1": {
+   "type": [
+    "L1"
+   ]
+  },
+  "L2": {
+   "type": [
+    "L2"
+   ]
+  },
+  "L3": {
+   "type": [
+    "L3"
+   ]
+  },
+  "L5": {
+   "type": [
+    "L5"
+   ]
+  },
+  "Mi1": {
+   "type": [
+    "Mi1"
+   ]
+  },
+  "Tm3": {
+   "type": [
+    "Tm3"
+   ]
+  },
+  "Tm1": {
+   "type": [
+    "Tm1"
+   ]
+  },
+  "Tm2": {
+   "type": [
+    "Tm2"
+   ]
+  },
+  "Mi4": {
+   "type": [
+    "Mi4"
+   ]
+  },
+  "Mi9": {
+   "type": [
+    "Mi9"
+   ]
+  },
+  "Tm9": {
+   "type": [
+    "Tm9"
+   ]
+  },
+  "Dm9": {
+   "type": [
+    "Dm9"
+   ]
+  },
+  "Tm5c": {
+   "type": [
+    "Tm5c"
+   ]
+  },
+  "T4": {
+   "type": [
+    "T4a",
+    "T4b",
+    "T4c",
+    "T4d"
+   ]
+  },
+  "T5": {
+   "type": [
+    "T5a",
+    "T5b",
+    "T5c",
+    "T5d"
+   ]
+  },
+  "L1 of 18_19": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Mi1 of 18_19": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Tm1 of 18_19": {
+   "type": [
+    "Tm1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Tm2 of 18_19": {
+   "type": [
+    "Tm2"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  }
+ },
+ "expect": [
+  {
+   "measure": "visual projection neurons",
+   "variant": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "lower",
+   "than": "dark, all tonic adapt 100 ms",
+   "by": 40.0,
+   "in_fly": "rectifying medulla and lobula outputs removes the unphysiological dark DC flood onto spiking VPNs",
+   "source": "vault/design/rectified graded release.md; Yang et al. 2016 (c39-c44)"
+  },
+  {
+   "measure": "visual projection neurons",
+   "variant": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "below",
+   "value": 2.0,
+   "in_fly": "spiking visual projection neurons stay quiet in total darkness when deeper optic-lobe cells rectify at rest",
+   "source": "vault/design/rectified graded release.md"
+  },
+  {
+   "measure": "central brain",
+   "variant": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "below",
+   "value": 1.0,
+   "in_fly": "central brain remains quiet in total darkness without tonic drive from deeper optic-lobe cells",
+   "source": "vault/design/rectified graded release.md"
+  },
+  {
+   "measure": "v:L1",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "lower",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises to light",
+   "source": "Yang et al. 2016 (c20); Pang et al. 2024 (c01)"
+  },
+  {
+   "measure": "v:L2",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "lower",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "L2 hyperpolarises to light",
+   "source": "Yang et al. 2016 (c01); Pang et al. 2024 (c01)"
+  },
+  {
+   "measure": "v:Mi1",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "higher",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "Mi1 depolarises to light",
+   "source": "Behnia et al. 2014 (c01)"
+  },
+  {
+   "measure": "v:Tm3",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "higher",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "Tm3 depolarises to light",
+   "source": "Behnia et al. 2014 (c01)"
+  },
+  {
+   "measure": "v:Tm1",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "lower",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "Tm1 hyperpolarises to light",
+   "source": "Behnia et al. 2014 (c05)"
+  },
+  {
+   "measure": "v:Tm2",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "lower",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "Tm2 hyperpolarises to light",
+   "source": "Behnia et al. 2014 (c05)"
+  },
+  {
+   "measure": "v:T4",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "higher",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "T4 depolarises to light onset via rectified Mi1/Tm3 excitation and Mi9 disinhibition",
+   "source": "Gruntman et al. 2018 (c01); Groschner et al. 2022 (c08); Fendl et al. 2020 (c29)"
+  },
+  {
+   "measure": "visual projection neurons",
+   "variant": "light, minimal tonic (PR+L1-L3+Mi9)",
+   "is": "higher",
+   "than": "dark, minimal tonic (PR+L1-L3+Mi9)",
+   "by": 0.5,
+   "in_fly": "light onset drives spiking visual projection neurons above their quiet dark baseline",
+   "source": "vault/design/rectified graded release.md"
+  },
+  {
+   "measure": "v:Mi1",
+   "variant": "light, minimal tonic, L1 excitatory",
+   "is": "lower",
+   "than": "dark, minimal tonic, L1 excitatory",
+   "by": 0.5,
+   "in_fly": "paired mechanism control: flipping L1 to excitatory inverts Mi1 from depolarising to hyperpolarising at light onset",
+   "source": "vault/design/rectified graded release.md"
+  },
+  {
+   "measure": "v:Tm3",
+   "variant": "light, minimal tonic, L1 excitatory",
+   "is": "lower",
+   "than": "dark, minimal tonic, L1 excitatory",
+   "by": 0.5,
+   "in_fly": "paired mechanism control: flipping L1 to excitatory inverts Tm3 from depolarising to hyperpolarising at light onset",
+   "source": "vault/design/rectified graded release.md"
+  },
+  {
+   "measure": "v:Mi1 of 18_19",
+   "variant": "single column 18_19, minimal tonic + H5",
+   "is": "higher",
+   "than": "dark, minimal tonic + H5",
+   "by": 0.5,
+   "in_fly": "Mi1 in column 18_19 depolarises to single-column light under A1 + H5",
+   "source": "Behnia et al. 2014 (c01); Weckstrom & Laughlin 2010 (c32)"
+  },
+  {
+   "measure": "v:Tm1 of 18_19",
+   "variant": "single column 18_19, minimal tonic + H5",
+   "is": "lower",
+   "than": "dark, minimal tonic + H5",
+   "by": 0.5,
+   "in_fly": "Tm1 in column 18_19 hyperpolarises to single-column light under A1 + H5",
+   "source": "Behnia et al. 2014 (c05); Weckstrom & Laughlin 2010 (c32)"
+  }
+ ],
+ "seeds": 2,
+ "tick_ms": 20.0
+}

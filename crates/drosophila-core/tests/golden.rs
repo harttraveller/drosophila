@@ -24,13 +24,14 @@ use common::network::{Golden, golden_directory, logged};
 use drosophila_core::kernel::{Fly, Kernel};
 
 /// Every golden file. A new file must be added here to be tested.
-const FILES: [&str; 19] = [
+const FILES: [&str; 20] = [
     "delay-and-refractory",
     "four-neurons-with-self-connection",
     "graded-adapt-chain",
     "graded-adapt-events",
     "graded-chain-passes-a-rise",
     "graded-holds-its-targets",
+    "graded-rectified-adapt",
     "graded-release-has-a-floor-and-a-ceiling",
     "held-current",
     "input-erased-by-reset",
@@ -272,6 +273,13 @@ fn the_files_show_the_rules_the_kernel_follows() {
     assert_eq!(golden.graded.len(), 13);
     assert!(golden.spike_neurons.iter().all(|neuron| neuron % 3 == 0));
     assert!(golden.spike_neurons.len() > 150);
+
+    // Mixed tonic and rectified adaptive graded neurons: spiking neuron 4 stays
+    // silent during dark settling and fires once light disinhibits rectified neuron 2.
+    let golden = Golden::load("graded-rectified-adapt");
+    assert_eq!(golden.rectified, [2, 3]);
+    let fired = spikes_of(&golden, 4);
+    assert!(!fired.is_empty() && fired.iter().all(|&step| step > 3000));
 
     // The piece of the real graph is busy enough to be a test, beyond its inputs.
     let golden = Golden::load("real-piece-sugar");

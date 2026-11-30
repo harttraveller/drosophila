@@ -46,13 +46,14 @@ The model makes every [[glutamate]] neuron inhibitory at every target. The user:
     - *What transcripts can give:* a sign only where the inhibitory channel is absent. That is 10 of 77 profiled cell types: [[L1]], Dm9, Tm9, T1, the four kinds of photoreceptor, a population of peptide neurons and a muscle sample. Everywhere else both kinds of receptor are transcribed.
     - *H2 stands, and is narrower than hoped:* the sign goes with the receiving cell, and for most cells no data on this machine says which way.
     - *Run:* the model's sign reversed onto those types changes nothing, because the cells are silent.
+- 2026-11-30: tested those same optic-lobe excitatory glutamate calls (`L1`, `Dm9`, `Tm9`, `T1`, `R1-R6`, `R7*`, `R8*`, plus `Tm5c` from [[Karuppudurai 2014#^c13]]) on **live** graded ON/OFF visual pathways (`crates/drosophila-core/experiments/rectified-optic-lobe.json`, [[fidelity]], section [[fidelity#35. Rectified graded release in the optic lobe and Q031 excitatory glutamate|35]]; [[findings#48. Half-wave rectifying medulla and lobula graded outputs cuts the dark spiking flood by 120× while preserving ON/OFF pathways and testing Q031 excitatory glutamate|finding 48]]).
+    - *Run:* reversing glutamate onto those receiving types is no longer silent — it reduces dark whole-brain firing by 26% (`8,400` vs `11,400 spikes/s`; dark VPNs `0.337` vs `0.442 Hz`), strengthens ON hyperpolarisation in `Tm9` (peak −2.38 vs −1.50 mV) and `T5` (peak −3.31 vs −1.76 mV), increases `Tm5c` OFF rebound 2.9× (+3.13 vs +1.08 mV), sustains `Dm9` OFF depolarisation (+14 to +21 mV), and leaves `L1`/`Mi1`/`Tm3` intact.
 
 ## Next step
 
-- **The signs of [[glutamate receptor calls by cell type]] go into the eye's work**, with graded cells that have a resting level ([[Q023 photoreceptor columns|Q023]]): glutamate excites [[L1]], Dm9, Tm9, T1 and the photoreceptors. Until those cells can be active the signs cannot be tested.
+- **Done 2026-11-30 (first live eye test):** [[glutamate receptor calls by cell type]] tested on active graded ON/OFF pathways ([[fidelity]], section [[fidelity#35. Rectified graded release in the optic lobe and Q031 excitatory glutamate|35]]). Next visual test: chromatic/UV-green stimuli on `R7`/`R8` -> `Dm8`/`Dm9`/`Tm5c` once the real eye geometry and photoreceptor transduction ([[Q023 photoreceptor columns|Q023]]) are connected.
 - For the rest of the brain, something other than transcripts: tagged receptors seen at synapses (Kondo 2020, not fetched; [[Fendl 2020]] for T4 and T5) or recordings.
 - Liu 2013 when its text is on this machine: the antennal lobe is the one central brain region with a direct test (by its title).
-- An experiment through the eye waits on a resting level for [[L1]] and its targets ([[Q016 resting state|Q016]], [[Q023 photoreceptor columns|Q023]]): with a silent, spiking [[L1]] no sign of its glutamate can pass light on.
 - Where a whole sending cell type's sign is established (Dm8, if a recording confirms it), an arm that gives that type its sign, against the published rule.
 
 ## When answered, update

@@ -1181,4 +1181,56 @@ fn silence_beats_gain_and_overlapping_holds_restore_when_a_step_ends() {
     ))
     .unwrap();
     assert!(bench.run(&timed_world, Keep::default()).is_err());
+
+    // Rectified graded neurons in Variant: `graded_rectified` is applied before `graded`,
+    // so `graded` overrides `graded_rectified` for neurons matched by both.
+    let rect_exp = Experiment::from_json(
+        r#"{
+            "name": "rectified via bench",
+            "variants": [
+                {
+                    "name": "all rectified",
+                    "graded_rectified": [{"type": ["LB3c", "DNa02"]}],
+                    "model": {"release_adapt": 40.0}
+                },
+                {
+                    "name": "taste tonic, relay rectified",
+                    "graded_rectified": [{"type": ["LB3c", "DNa02"]}],
+                    "graded": [{"type": ["LB3c"]}],
+                    "model": {"release_adapt": 40.0}
+                }
+            ],
+            "protocol": {
+                "brain": {
+                    "seconds": 0.4,
+                    "window": [0.2, 0.4]
+                }
+            },
+            "read": {"motor": {"type": ["MN9"]}},
+            "read_voltage": {"relay": {"type": ["DNa02"], "side": ["L"]}},
+            "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    let rect_report = bench.run(&rect_exp, Keep::default()).unwrap();
+    // All rectified in dark: relay stays at 0 mV, motor stays silent.
+    assert_eq!(
+        rect_report.arm("all rectified").unwrap().measures["v:relay"].mean,
+        0.0
+    );
+    assert_eq!(
+        rect_report.arm("all rectified").unwrap().measures["motor"].mean,
+        0.0
+    );
+    // Taste tonic, relay rectified: tonic taste raises relay voltage in dark,
+    // while rectified relay settles to its adapted baseline and releases 0 -> motor stays silent!
+    let mixed = rect_report.arm("taste tonic, relay rectified").unwrap();
+    assert!(mixed.measures["v:relay"].mean > 1.0);
+    assert_eq!(mixed.measures["motor"].mean, 0.0);
+    assert!(mixed.changes.iter().any(|line| line.contains("rectified")));
+    assert!(
+        Variant::presets()
+            .iter()
+            .all(|preset| preset.graded_rectified.is_empty())
+    );
 }

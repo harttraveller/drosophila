@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use super::KernelError;
-use super::graded::{FieldCompartment, FieldPools, Graded, Release, Sender};
+use super::graded::{FieldCompartment, FieldPools, Graded, GradedKind, Release, Sender};
 use super::graph::Graph;
 use super::hash::StateHasher;
 use super::input::Input;
@@ -602,7 +602,7 @@ impl<R: Real> Fly<R> {
         Ok(())
     }
 
-    /// Marks a neuron graded, or makes it a spiking neuron again.
+    /// Marks a neuron graded (tonic), or makes it a spiking neuron again.
     ///
     /// A graded neuron never fires. It releases by its voltage
     /// ([`Release::of`]), and each change of its release reaches its targets a
@@ -610,22 +610,38 @@ impl<R: Real> Fly<R> {
     /// sends its release at the next step. One unmarked takes back at once what
     /// it was releasing, and what it had in transit is dropped.
     pub fn set_graded(&mut self, neuron: u32, graded: bool) -> Result<(), KernelError> {
+        self.set_graded_kind(
+            neuron,
+            if graded {
+                GradedKind::Tonic
+            } else {
+                GradedKind::Spiking
+            },
+        )
+    }
+
+    /// Sets how a neuron signals: spiking, tonic graded, or half-wave rectified
+    /// graded ([`GradedKind`]).
+    pub fn set_graded_kind(&mut self, neuron: u32, kind: GradedKind) -> Result<(), KernelError> {
         let index = self.check(neuron)?;
-        if self.is_graded(neuron) == graded {
+        let current = self.graded_kind(neuron);
+        if current == kind {
             return Ok(());
         }
         self.touch(index);
-        if graded {
-            // A graded neuron has no refractory period; clear any left over
-            // from spiking so Dense and Lazy send its release on the same step.
-            self.cells[index].frozen_until = 0;
+        if kind.is_graded() {
+            if !current.is_graded() {
+                // A graded neuron has no refractory period; clear any left over
+                // from spiking so Dense and Lazy send its release on the same step.
+                self.cells[index].frozen_until = 0;
+            }
             let neurons = self.neuron_count();
             let (model, release) = (self.net.model, self.release);
             let state = self
                 .graded
                 .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
-            state.is[index] = true;
-            if !state.adapt.is_empty() {
+            state.kind[index] = kind;
+            if !current.is_graded() && !state.adapt.is_empty() {
                 state.adapt[index] = R::ZERO;
             }
             return Ok(());
@@ -648,7 +664,7 @@ impl<R: Real> Fly<R> {
         if !state.adapt.is_empty() {
             state.adapt[index] = R::ZERO;
         }
-        state.is[index] = false;
+        state.kind[index] = GradedKind::Spiking;
         if state.is_neutral() {
             self.graded = None;
         }
@@ -746,7 +762,7 @@ impl<R: Real> Fly<R> {
     pub fn sender_sent(&self, sender: u32) -> Result<i32, KernelError> {
         self.sender(sender)?;
         let graded = self.graded.as_deref().expect("a fly with a sender");
-        Ok(graded.sent[graded.is.len() + sender as usize])
+        Ok(graded.sent[graded.kind.len() + sender as usize])
     }
 
     /// A sender's adapted baseline voltage above rest, in millivolts.
@@ -851,19 +867,42 @@ impl<R: Real> Fly<R> {
         self.state_adapt(index).to_f64()
     }
 
-    /// Whether a neuron is graded.
-    pub fn is_graded(&self, neuron: u32) -> bool {
-        self.graded
-            .as_deref()
-            .is_some_and(|graded| graded.is.get(neuron as usize).copied().unwrap_or(false))
+    /// How a neuron signals: spiking, tonic graded, or rectified graded.
+    pub fn graded_kind(&self, neuron: u32) -> GradedKind {
+        self.graded.as_deref().map_or(GradedKind::Spiking, |g| {
+            g.kind
+                .get(neuron as usize)
+                .copied()
+                .unwrap_or(GradedKind::Spiking)
+        })
     }
 
-    /// The graded neurons, ascending.
+    /// Whether a neuron is graded (either tonic or rectified).
+    pub fn is_graded(&self, neuron: u32) -> bool {
+        self.graded_kind(neuron).is_graded()
+    }
+
+    /// Whether a neuron is a half-wave rectified graded neuron.
+    pub fn is_rectified(&self, neuron: u32) -> bool {
+        self.graded_kind(neuron).is_rectified()
+    }
+
+    /// The graded neurons (both tonic and rectified), ascending.
     pub fn graded_neurons(&self) -> Vec<u32> {
         self.graded.as_deref().map_or_else(Vec::new, |graded| {
             (0u32..)
-                .zip(&graded.is)
-                .filter_map(|(neuron, &is)| is.then_some(neuron))
+                .zip(&graded.kind)
+                .filter_map(|(neuron, &kind)| kind.is_graded().then_some(neuron))
+                .collect()
+        })
+    }
+
+    /// The half-wave rectified graded neurons, ascending.
+    pub fn rectified_neurons(&self) -> Vec<u32> {
+        self.graded.as_deref().map_or_else(Vec::new, |graded| {
+            (0u32..)
+                .zip(&graded.kind)
+                .filter_map(|(neuron, &kind)| kind.is_rectified().then_some(neuron))
                 .collect()
         })
     }
@@ -1025,7 +1064,7 @@ impl<R: Real> Fly<R> {
                             })
                             .sum::<usize>()
                 });
-                graded.is.capacity()
+                graded.kind.capacity()
                     + graded.sent.capacity() * 4
                     + graded.pull.capacity() * 8
                     + graded.adapt.capacity() * size_of::<R>()
@@ -1122,8 +1161,11 @@ impl<R: Real> Fly<R> {
         // Graded neurons come last and only if there are any, so that a fly
         // without them has the checkpoint it had before they existed.
         if let Some(graded) = self.graded.as_deref().filter(|graded| !graded.is_neutral()) {
+            let has_rectified = graded.has_rectified();
             let extended = graded.needs_extended_checkpoint();
-            out.bytes(if extended {
+            out.bytes(if has_rectified {
+                GRADED_WITH_KINDS
+            } else if extended {
                 GRADED_EXTENDED
             } else if graded.senders.is_empty() {
                 GRADED
@@ -1145,6 +1187,9 @@ impl<R: Real> Fly<R> {
                 .collect();
             out.u32s(&marked);
             out.u32s(&sent);
+            if has_rectified {
+                out.u32s(&self.rectified_neurons());
+            }
             if extended && graded.release.is_adapting() {
                 let adapted: Vec<R> = marked
                     .iter()
@@ -1168,7 +1213,7 @@ impl<R: Real> Fly<R> {
             if extended || !graded.senders.is_empty() {
                 // What each has sent, then each one's current, voltage, (adapt if
                 // extended) and targets.
-                let sent: Vec<u32> = graded.sent[graded.is.len()..]
+                let sent: Vec<u32> = graded.sent[graded.kind.len()..]
                     .iter()
                     .map(|&sent| sent as u32)
                     .collect();
@@ -1344,10 +1389,15 @@ impl<R: Real> Fly<R> {
             None
         } else {
             let heading = read.take(GRADED.len())?;
-            if heading != GRADED && heading != GRADED_WITH_SENDERS && heading != GRADED_EXTENDED {
+            if heading != GRADED
+                && heading != GRADED_WITH_SENDERS
+                && heading != GRADED_EXTENDED
+                && heading != GRADED_WITH_KINDS
+            {
                 return fail("what follows its weight changes is not a list of graded neurons");
             }
-            let extended = heading == GRADED_EXTENDED;
+            let has_kinds = heading == GRADED_WITH_KINDS;
+            let extended = heading == GRADED_EXTENDED || has_kinds;
             let with_senders = heading == GRADED_WITH_SENDERS || extended;
             let mut release = Release::proposed();
             let names: &[&str] = if extended {
@@ -1362,6 +1412,7 @@ impl<R: Real> Fly<R> {
             let mut graded = Graded::new(neurons, &self.net.model, release);
             let marked = read.u32s()?;
             let sent = read.u32s()?;
+            let rectified = if has_kinds { read.u32s()? } else { Vec::new() };
             let adapted = if extended && release.is_adapting() {
                 read.reals::<R>()?
             } else {
@@ -1370,6 +1421,7 @@ impl<R: Real> Fly<R> {
             let pulled = read.u32s()?;
             let pulls = read.u32s()?;
             if !in_range(&marked)
+                || !in_range(&rectified)
                 || !in_range(&pulled)
                 || sent.len() != marked.len()
                 || (extended && release.is_adapting() && adapted.len() != marked.len())
@@ -1381,11 +1433,17 @@ impl<R: Real> Fly<R> {
                 if !(0..=release.ceiling()).contains(&(sent as i32)) {
                     return fail("it holds a release beyond the ceiling");
                 }
-                graded.is[neuron as usize] = true;
+                graded.kind[neuron as usize] = GradedKind::Tonic;
                 graded.sent[neuron as usize] = sent as i32;
                 if extended && release.is_adapting() {
                     graded.adapt[neuron as usize] = adapted[idx];
                 }
+            }
+            for &neuron in &rectified {
+                if graded.kind[neuron as usize] != GradedKind::Tonic {
+                    return fail("it lists a rectified neuron that is not marked graded");
+                }
+                graded.kind[neuron as usize] = GradedKind::Rectified;
             }
             for (&neuron, pull) in pulled.iter().zip(pulls.chunks_exact(2)) {
                 let pull = u64::from(pull[0]) | (u64::from(pull[1]) << 32);
@@ -1525,6 +1583,8 @@ const GRADED: &[u8] = b"GRADED\x00\x01";
 const GRADED_WITH_SENDERS: &[u8] = b"GRADED\x00\x02";
 /// The same for a fly with adaptive graded release or extracellular field pools.
 const GRADED_EXTENDED: &[u8] = b"GRADED\x00\x03";
+/// The same for a fly that also has half-wave rectified graded neurons.
+const GRADED_WITH_KINDS: &[u8] = b"GRADED\x00\x04";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

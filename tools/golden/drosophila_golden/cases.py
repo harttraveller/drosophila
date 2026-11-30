@@ -47,6 +47,8 @@ class Case:
     graded: Sequence[int] = ()
     """Neurons that do not spike and release by their voltage, which the published
     model does not have. A silenced one releases nothing."""
+    rectified: Sequence[int] = ()
+    """Subset of `graded` whose release is half-wave rectified (zero at rest/baseline)."""
     release: Release = Release()
     """The constants the graded neurons release by."""
     trace: bool = False
@@ -282,6 +284,28 @@ def graded_cases() -> list[Case]:
             release=Release(adapt=30.0),
             trace=True,
             min_spikes=15,
+        ),
+        Case(
+            name="graded-rectified-adapt",
+            description=(
+                "Mixed tonic and half-wave rectified adaptive graded release (release_adapt = "
+                "50 ms): tonic neuron 0 inhibits tonic neuron 1 (-120 contacts), which feeds "
+                "rectified ON neuron 2 (-60 contacts) and rectified OFF neuron 3 (+60 contacts); "
+                "both rectified neurons excite spiking neuron 4 (+80 contacts each). In dark "
+                "settling neuron 4 stays silent because rectified neurons release nothing at "
+                "or below their adapted baseline; input events to neuron 0 at steps 3000-3200 "
+                "hyperpolarise neuron 1, disinhibiting neuron 2 above its baseline to fire "
+                "neuron 4 while neuron 3 stays rectified at zero."
+            ),
+            neurons=5,
+            edges=[(0, 1, -120), (1, 2, -60), (1, 3, 60), (2, 4, 80), (3, 4, 80)],
+            steps=6000,
+            events=train(0, [3000, 3100, 3200]),
+            graded=[0, 1, 2, 3],
+            rectified=[2, 3],
+            release=Release(adapt=50.0),
+            trace=True,
+            min_spikes=1,
         ),
         random_graded_case(1),
     ]
