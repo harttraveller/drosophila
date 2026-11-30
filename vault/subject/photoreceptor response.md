@@ -54,7 +54,7 @@ How a photoreceptor's voltage follows light: its level in the dark, its gain, it
 ## In the project
 
 - In every preset a photoreceptor is the model's one spiking neuron. Light on an ommatidium is an event rate on its R7 and R8, off unless a run switches it on, and it reaches nothing further ([[limitations#^E3|limitation E3]]).
-- A run can mark photoreceptors graded ([graded.rs:61](../../crates/drosophila-core/src/kernel/graded.rs#L61) `pub struct Release {`; [[graded neurons]]): they then hold a voltage and release at rest. Their rest and their time constant are the model's, not the fly's, and nothing yet turns light into their voltage: the first run holds a current on them ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]).
+- A run can mark photoreceptors graded ([graded.rs:76](../../crates/drosophila-core/src/kernel/graded.rs#L76) `pub struct Release {`; [[graded neurons]]): they then hold a voltage and release at rest. Their rest and their time constant are the model's, not the fly's, and nothing yet turns light into their voltage: the first run holds a current on them ([[fidelity]], section [[fidelity#32. Light through graded cells: the first run|32]]).
 - No adaptation to the light level ([[limitations#^B10|limitation B10]]; [[Q023 photoreceptor columns|Q023]], step 5). The claims here are weighed by no decision yet.
 
 ## Claims

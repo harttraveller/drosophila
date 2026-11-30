@@ -1272,3 +1272,56 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 - **With the stand-in, the L2 of a whole column was to stay where it was in the dark.** It sits 1.5 mV lower (L1 0.5 mV lower). Something reaches a column from its neighbours once they are no longer empty.
 
 **Cost.** Seven arms of two runs each took 79 s on twelve cores.
+
+## 34. Adaptive graded release (H2) and blowfly cartridge field potential (H5)
+
+2026-11-30, for [[Q032 where a graded cell rests|Q032]], Next Step 3 ([[adaptive graded release]] is the design). `crates/drosophila-core/experiments/adaptive-graded-release.json`, written before any code for H2 or H5 existed, run via `cargo run --release -p drosophila-core --bin flybench -- run --traces crates/drosophila-core/experiments/adaptive-graded-release.json` on MaleCNS graph `48585d6a`, harness `f80da04e`, under preset `lineage`. Every arm except `intact` marks all optic-lobe cells (`ol_intrinsic`, `ol_sensory`) graded and installs `"outer photoreceptors"`. **Light is an experimenter's input**: `+20 mV` held on lit photoreceptors and their stand-in senders from `0.6 s` to `1.1 s`, after `0.6 s` of dark settling, followed by `0.4 s` back in the dark (1.5 s total, `tick_ms = 20.0`, 2 deterministic seeds). Summary window: onset `[0.62, 0.72] s`.
+
+**Onset window `[0.62, 0.72] s`: light minus dark (dark baseline in parentheses), in millivolts above rest.**
+
+| Cell type | In the fly, to light | Fixed release | H2, 50 ms | H2, 100 ms | H2, 250 ms | H5 (blowfly) | H5 + H2 100 ms |
+|---|---|---|---|---|---|---|---|
+| [[L1]] | falls | −28.5 (−36.2) | −12.8 (−28.2) | −17.8 (−27.6) | −22.1 (−31.1) | −9.3 (−36.0) | −8.8 (−27.6) |
+| L2 | falls | −28.6 (−63.9) | −10.4 (−63.4) | −14.1 (−68.8) | −19.2 (−70.5) | −8.7 (−63.7) | −6.4 (−68.8) |
+| L3 | falls | −3.6 (−17.3) | −2.2 (−18.2) | −3.1 (−16.1) | −3.4 (−18.8) | −1.5 (−17.3) | −2.0 (−16.0) |
+| Mi1 | rises | −0.65 (−19.1) | +2.27 (−31.7) | +5.86 (−43.2) | +9.93 (−43.3) | −0.61 (−19.1) | +2.72 (−43.2) |
+| Tm3 | rises | −0.07 (−5.8) | +3.61 (−1.4) | +8.22 (−7.0) | +14.42 (−16.0) | −0.09 (−5.8) | +4.32 (−7.1) |
+| Tm1 | falls | +0.52 (−23.9) | −1.65 (−23.0) | −3.01 (−36.2) | −4.38 (−48.9) | +0.49 (−23.9) | −0.98 (−36.3) |
+| Tm2 | falls | +0.05 (−29.9) | −1.24 (−8.4) | −1.74 (−22.1) | −2.64 (−33.9) | +0.05 (−29.8) | −0.73 (−22.1) |
+| Mi4 | rises (ON) | −1.23 (−15.0) | +0.44 (−2.8) | +2.39 (−3.5) | +3.40 (−12.8) | −1.28 (−15.0) | +1.01 (−3.3) |
+| Mi9 | falls (OFF) | −0.43 (−7.6) | −0.85 (+1.4) | −1.03 (+0.7) | −1.15 (−4.7) | −0.33 (−7.6) | −0.96 (+0.9) |
+| Tm9 | falls (OFF) | −0.19 (−5.5) | −0.40 (+1.1) | −1.04 (−0.7) | −1.27 (−1.8) | −0.13 (−5.5) | −0.55 (−0.7) |
+| T4 | rises (ON) | +0.05 (−10.9) | +0.71 (+2.5) | +2.46 (−3.9) | +5.22 (−14.0) | +0.02 (−10.9) | +1.36 (−3.9) |
+| T5 | falls (OFF) | −0.04 (−11.8) | −0.58 (+13.4) | −1.90 (+6.3) | −2.00 (−1.7) | −0.03 (−11.8) | −0.83 (+6.2) |
+
+- **Under H2, all six recorded cell types and all five downstream ON/OFF types move in the fly's direction at all three time constants (50, 100 and 250 ms).** At `tau_adapt = 100 ms`, matched-tick `light − dark` traces show crisp ON transients, adaptation in sustained light (`0.9–1.1 s`), and opposite-sign OFF rebounds after `1.1 s`:
+  - `L1`: ON peak −19.9 mV at 80 ms, late −1.5 mV, OFF peak +20.1 mV at 80 ms.
+  - `L2`: ON peak −15.3 mV at 120 ms, late −1.9 mV, OFF peak +17.8 mV at 80 ms.
+  - `Mi1`: ON peak +8.7 mV at 80 ms, late +1.5 mV, OFF peak −6.1 mV at 100 ms.
+  - `Tm3`: ON peak +11.3 mV at 80 ms, late −0.15 mV, OFF peak −12.3 mV at 100 ms.
+  - `Tm1`: ON peak −3.8 mV at 120 ms, late +3.1 mV, OFF peak +16.1 mV at 80 ms.
+  - `Tm2`: ON peak −4.7 mV at 120 ms, late +2.6 mV, OFF peak +11.1 mV at 80 ms.
+  - `T4`: ON peak +4.0 mV at 140 ms, late −0.03 mV, OFF peak −4.1 mV at 120 ms.
+  - `T5`: ON peak −3.1 mV at 120 ms, late +1.6 mV, OFF peak +4.2 mV at 100 ms.
+- **Blowfly cartridge potential (H5, [[Weckstrom 2010]], *Calliphora*, 30 ms, radius 4 hex steps ≈ 45°):**
+  - Pure H5 (`release_adapt = 0`): wide-field light gives transient `L1` (−12.4 mV at 60 ms, back to −1.2 mV late, OFF rebound +11.2 mV) and `L2` (−12.0 mV, late −0.1 mV, OFF +11.8 mV). Lighting only column `18_19` barely moves the 45° pool, so `L1 of 18_19` drops −36.9 mV sustained (vs −13.7 mV peak wide-field). Because L1 and L2 remain below −20 mV in the dark, medulla responses remain absent (`Mi1` −0.61 mV, `Tm1` +0.49 mV).
+  - H5 + H2 (`100 ms`): single-column light on `18_19` produces strong, locally enhanced medulla ON/OFF responses (`L1 of 18_19` −35.4 mV, `L2` −41.8 mV, `Mi1` +13.8 mV ON / −15.4 mV OFF, `Tm1` −24.7 mV ON / +25.2 mV OFF, `Tm2` −24.4 mV ON / +23.5 mV OFF) — 2.6× larger in `Mi1` and >10× larger in `Tm1` than wide-field light (`Mi1` +5.3 mV, `Tm1` −2.2 mV at `[0.62, 0.72]`).
+- **Mechanism controls (`adapt 100 ms`, pre-light `0.50–0.60 s` to onset `0.62–0.72 s`):**
+  - `L1 excitatory`: `Mi1` moves from −13.05 to −13.83 mV (−0.78 mV) and `Tm3` from +20.16 to +12.90 mV (−7.26 mV), reversing the ON response as predicted.
+  - `no release at rest` (`release_rest = 0`): `Mi1` moves from 0.00 to −0.60 mV (direct inner-photoreceptor inhibition), `Tm3` −0.01 mV, `Tm1`/`Tm2`/`T4`/`T5` 0.00 mV, abolishing disinhibition as predicted.
+- **Spiking brain in the dark (new problem uncovered by H2):**
+
+| Arm (dark, `[0.62, 0.72] s`) | Whole network, spikes/s | Visual projection neurons, Hz | Central brain, Hz |
+|---|---|---|---|
+| `dark, fixed release` | 102,370 | 3.29 | 1.45 |
+| `dark, blowfly cartridge potential` | 102,740 | 3.30 | 1.45 |
+| `dark, adapt 50 ms` | 996,860 | 58.8 | 9.78 |
+| `dark, adapt 100 ms` | 930,480 | 54.6 | 9.18 |
+| `dark, adapt 250 ms` | 559,540 | 29.9 | 5.74 |
+
+  - Restoring tonic `release_rest = 20 mV` (200 Hz spiking equivalent) to all 95,501 optic-lobe cells drives `visual_projection` neurons 17× harder in total darkness and drives spontaneous motor commands (`act:flight_yaw` 1.00, `act:walk_forward` 0.55), swamping wide-field light changes in the central brain (`9.18` to `9.16 Hz`).
+  - **Slow dark settling:** under `dark, adapt 100 ms`, multi-hop recurrent medulla voltages are still drifting upward through 1.4 s (`Mi1` −44.9 at 0.4 s to −28.2 at 1.4 s; `Tm2` −30.0 to −4.4 mV); `adapt 50 ms` finishes settling around 1.0 to 1.2 s.
+
+**Expectations: 10 of 13 met.** All 6 fly ON/OFF expectations for H2 (`L1`, `L2`, `Mi1`, `Tm3`, `Tm1`, `Tm2`) and all 4 H5 / H5+H2 expectations are met. The 3 not met are the two `L1 excitatory` controls and the `no release at rest` control: the experiment compared their lit absolute voltages against `light, adapt 100 ms` rather than against their own dark arms, and both manipulations shifted dark `Mi1`/`Tm3` upward by 30 to 43 mV even though the light-evoked changes reversed/vanished in the traces above. Left as written rather than altered after running.
+
+**Verification & cost.** Dense `f64` matches Brian2 (`method="exact"` on `dv/dt`, `dg/dt`, `da/dt`) to `< 1e-9` mV on two new golden files (`graded-adapt-chain`, `graded-adapt-events`; 19/19 golden files pass `uv run generate-golden --check`). All eight `bench_kernel` hashes are bit-identical ([[benchmarks]]). Seventeen arms × 2 seeds × 1.5 s took 391.6 s on twelve cores.

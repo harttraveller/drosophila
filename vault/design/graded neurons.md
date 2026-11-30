@@ -1,4 +1,4 @@
-How a neuron that does not spike is simulated: one that holds a voltage about its resting level and releases transmitter all the time, more or less of it as the voltage moves. Designed and built on 2026-11-24 for the eye ([[Q023 photoreceptor columns|Q023]], limitations [[limitations#^B2|B2]] and [[limitations#^E3|E3]]); the code is [graded.rs:61](../../crates/drosophila-core/src/kernel/graded.rs#L61) `pub struct Release {`. It is something a run switches on, off in every preset, and the published model is untouched. **The first run showed that its one rule of release does not leave the cells in their working range** (section 10); that is open as [[Q032 where a graded cell rests|Q032]], and nothing was changed to hide it.
+How a neuron that does not spike is simulated: one that holds a voltage about its resting level and releases transmitter all the time, more or less of it as the voltage moves. Designed and built on 2026-11-24 for the eye ([[Q023 photoreceptor columns|Q023]], limitations [[limitations#^B2|B2]] and [[limitations#^E3|E3]]); the code is [graded.rs:76](../../crates/drosophila-core/src/kernel/graded.rs#L76) `pub struct Release {`. It is something a run switches on, off in every preset, and the published model is untouched. **The first run showed that its one rule of release does not leave the cells in their working range** (section 10); that is open as [[Q032 where a graded cell rests|Q032]], and nothing was changed to hide it.
 
 ## Contents
 
@@ -98,7 +98,7 @@ The cost is set by 10.9 million connections leaving the neurons of the optic lob
 
 ## 7. The lazy kernel
 
-The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:48](../../crates/drosophila-core/src/kernel/lazy.rs#L48) `fn can_sleep(`). With a pull:
+The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:49](../../crates/drosophila-core/src/kernel/lazy.rs#L49) `fn can_sleep(`). With a pull:
 
 - **A spiking neuron may sleep** when its voltage, its synaptic variable and its level are all at or below the threshold. The voltage moves towards the synaptic variable and that towards the level, so none of them can carry it over. A level above the threshold keeps the neuron awake: it fires for as long as its graded inputs hold it there.
 - **A graded neuron may sleep** when its voltage, its synaptic variable and its level all give the release it last sent. Its voltage stays between those three, and release never falls as voltage rises, so its release cannot change without new input.

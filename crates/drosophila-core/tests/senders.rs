@@ -270,3 +270,43 @@ fn what_cannot_be_a_sender_is_refused() {
     })
     .unwrap();
 }
+
+#[test]
+fn an_adapting_sender_matches_an_adapting_graded_neuron_to_the_last_bit() {
+    let release = Release {
+        adapt: 50.0,
+        ..Release::proposed()
+    };
+    let mut with_sender = Fly::<f64>::new(network(&graph(2, &[(0, 1, -40)])), Kernel::Dense, 0);
+    with_sender.set_release(release).unwrap();
+    with_sender.set_graded(0, true).unwrap();
+    with_sender.set_graded(1, true).unwrap();
+    let sender = with_sender.add_sender(&[(0, -80)]).unwrap();
+    with_sender.set_sender_current(sender, 18.0).unwrap();
+
+    let mut as_neuron = Fly::<f64>::new(
+        network(&graph(3, &[(0, 1, -40), (2, 0, -80)])),
+        Kernel::Dense,
+        0,
+    );
+    as_neuron.set_release(release).unwrap();
+    for n in 0..3 {
+        as_neuron.set_graded(n, true).unwrap();
+    }
+    as_neuron.set_current(2, 18.0).unwrap();
+
+    with_sender.advance(4_000).unwrap();
+    as_neuron.advance(4_000).unwrap();
+    assert_eq!(
+        with_sender.voltage(0).to_bits(),
+        as_neuron.voltage(0).to_bits()
+    );
+    assert_eq!(
+        with_sender.voltage(1).to_bits(),
+        as_neuron.voltage(1).to_bits()
+    );
+    assert_eq!(
+        with_sender.sender_adapt(sender).unwrap().to_bits(),
+        as_neuron.adapt(2).to_bits()
+    );
+}

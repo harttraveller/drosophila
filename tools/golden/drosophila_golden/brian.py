@@ -70,6 +70,19 @@ spiking                                 : boolean
 is drawn to; a graded neuron has `spiking` false and never crosses the threshold."""
 
 
+EQUATIONS_WITH_ADAPTIVE_GRADED = """
+dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
+dg/dt = (rho - g) / tau                 : volt (unless refractory)
+da/dt = (v - v_0 - a) / tau_adapt       : volt (unless refractory)
+rfc                                     : second
+i_held                                  : volt
+rho                                     : volt
+spiking                                 : boolean
+"""
+"""Used only by a case with adaptive graded release (`release.adapt > 0`). Brian2
+integrates `a` (the slow baseline voltage above rest) exactly alongside `v` and `g`."""
+
+
 @dataclass(frozen=True, kw_only=True)
 class Result:
     """What Brian2 made of a case. Voltages are in millivolts."""
@@ -100,10 +113,19 @@ def run(case: Case, model: Model) -> Result:
         "t_mbr": model.tau_membrane * ms,
         "tau": model.tau_synapse * ms,
     }
+    adapting = bool(case.graded) and case.release.adapt > 0.0
+    if adapting:
+        namespace["tau_adapt"] = case.release.adapt * ms
     equations = EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS
+    if adapting:
+        chosen = EQUATIONS_WITH_ADAPTIVE_GRADED
+    elif case.graded:
+        chosen = EQUATIONS_WITH_GRADED
+    else:
+        chosen = equations
     neurons = NeuronGroup(
         case.neurons,
-        EQUATIONS_WITH_GRADED if case.graded else equations,
+        chosen,
         method="exact",
         threshold="v > v_th and spiking" if case.graded else "v > v_th",
         reset="v = v_rst; g = 0 * mV",
@@ -115,6 +137,8 @@ def run(case: Case, model: Model) -> Result:
     )
     neurons.v = model.v_rest * mV
     neurons.g = 0 * mV
+    if adapting:
+        neurons.a = 0 * mV
     neurons.rfc = model.refractory * ms
     for neuron in case.exempt:
         neurons[neuron].rfc = 0 * ms
@@ -218,6 +242,8 @@ def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOpe
 
     def step() -> None:
         above_rest = np.asarray(neurons.v / mV, dtype=np.float64) - model.v_rest
+        if release.adapt > 0.0:
+            above_rest = above_rest - np.asarray(neurons.a / mV, dtype=np.float64)
         steps = np.floor((above_rest + release.rest) / release.step + 0.5)
         now = np.clip(steps, 0.0, ceiling).astype(np.int64)
         now[~graded | quiet] = 0

@@ -1124,4 +1124,61 @@ fn silence_beats_gain_and_overlapping_holds_restore_when_a_step_ends() {
     let prob = &trace.series["act:proboscis_extend"];
     assert_eq!(prob.len(), 20);
     assert!(prob[..10].iter().all(|&v| v == 0.0));
+
+    // Adaptive graded release through Variant and Bench: a held input depolarises
+    // taste neurons, and the downstream relay responds transiently then adapts back.
+    let adapt_exp = Experiment::from_json(
+        r#"{
+            "name": "adaptive graded via bench",
+            "variants": [
+                {
+                    "name": "adapting",
+                    "graded": [{"type": ["LB3c", "DNa02"]}],
+                    "model": {"release_adapt": 40.0}
+                }
+            ],
+            "protocol": {
+                "brain": {
+                    "seconds": 0.6,
+                    "steps": [
+                        {"from": 0.2, "until": 0.5, "hold": [{"where": {"type": ["LB3c"]}, "current": 20.0}]}
+                    ],
+                    "window": [0.22, 0.30]
+                }
+            },
+            "read_voltage": {"taste": {"type": ["LB3c"]}, "relay": {"type": ["DNa02"]}},
+            "seeds": 1
+        }"#,
+    )
+    .unwrap();
+    let adapt_report = bench
+        .run(
+            &adapt_exp,
+            Keep {
+                traces: true,
+                recordings: false,
+            },
+        )
+        .unwrap();
+    let arm = adapt_report.arm("adapting").unwrap();
+    let relay = &arm.trace.as_ref().unwrap().series["v:relay"];
+    assert_eq!(relay.len(), 30);
+    // Settled in dark before 0.2 s, peaks shortly after 0.2 s, adapts back by 0.5 s.
+    let dark = f64::from(relay[9]);
+    let onset = relay[11..15].iter().copied().fold(f32::MIN, f32::max) as f64;
+    let late = f64::from(relay[24]);
+    assert!(onset > dark + 1.0, "onset {onset} vs dark {dark}");
+    assert!(late < onset - 1.0, "late {late} vs onset {onset}");
+
+    // Timed light is refused in a world protocol.
+    let timed_world = Experiment::from_json(&format!(
+        r#"{{
+            "name": "timed world light",
+            "variants": [{{"name": "timed", "light": [{{"current": 10.0, "from": 0.2}}]}}],
+            "protocol": {{"world": {{"scenario": {DRINK}}}}},
+            "seeds": 1
+        }}"#
+    ))
+    .unwrap();
+    assert!(bench.run(&timed_world, Keep::default()).is_err());
 }

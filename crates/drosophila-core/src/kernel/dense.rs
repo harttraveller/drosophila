@@ -16,11 +16,13 @@
 //!    spike put in transit.
 //!
 //! A fly with graded neurons ([`super::graded`]) does three things more. In part
-//! 1 a neuron is updated about the level its graded inputs hold it at. In part 2 a
-//! graded neuron does not fire: its release is worked out from its voltage, and if
-//! that differs from what it last sent, the difference is put in transit. In part
-//! 3 the changes sent `delay` steps ago are added to their targets' pulls, frozen
-//! or not, since a pull is a state and not an event.
+//! 1 a neuron is updated about the level its graded inputs hold it at (and its
+//! adapted baseline if adaptive release is on). In part 2 a graded neuron does
+//! not fire: its release is worked out from its voltage (less its baseline or
+//! extracellular field potential), and if that differs from what it last sent,
+//! the difference is put in transit. In part 3 the changes sent `delay` steps ago
+//! are added to their targets' pulls, frozen or not, since a pull is a state and
+//! not an event.
 //!
 //! Two consequences worth knowing. A spike fired at step `t` changes its targets'
 //! synaptic variable at step `t + delay` and their voltage one step later. And
@@ -54,6 +56,7 @@ impl<R: Real> Fly<R> {
         } = self;
         let k = &net.k;
         let now = *step;
+        let has_fields = graded.as_deref().is_some_and(Graded::has_fields);
 
         // 1. Update, and 2. threshold.
         fired.clear();
@@ -61,19 +64,37 @@ impl<R: Real> Fly<R> {
             if now < cell.frozen_until {
                 continue;
             }
+            let u_old = cell.u;
+            let g_old = cell.g;
             let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
-            (cell.u, cell.g) = about(level, cell.u, cell.g, |u, g| k.step.apply(u, g));
-            if !current.is_empty() {
-                cell.u += current[neuron] * k.charge;
-            }
+            (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
+            let held = if current.is_empty() {
+                R::ZERO
+            } else {
+                let c = current[neuron];
+                cell.u += c * k.charge;
+                c
+            };
             match graded.as_deref_mut() {
                 Some(graded) if graded.is[neuron] => {
-                    let release = if silenced.get(neuron) {
-                        0
-                    } else {
-                        graded.release.of(cell.u.to_f64())
-                    };
-                    graded.send(neuron as u32, release);
+                    if graded.is_adapting() {
+                        graded.step_neuron_adapt(
+                            neuron,
+                            u_old,
+                            g_old,
+                            level.unwrap_or(R::ZERO),
+                            held,
+                        );
+                    }
+                    if !has_fields {
+                        let release = if silenced.get(neuron) {
+                            0
+                        } else {
+                            let baseline = graded.baseline_for_neuron(neuron);
+                            graded.release.of((cell.u - baseline).to_f64())
+                        };
+                        graded.send(neuron as u32, release);
+                    }
                 }
                 _ => {
                     if cell.u > k.threshold {
@@ -84,7 +105,24 @@ impl<R: Real> Fly<R> {
         }
         stats.updates += cells.len() as u64;
         if let Some(graded) = graded.as_deref_mut() {
-            graded.step_senders(k);
+            if has_fields {
+                graded.step_senders_state(k);
+                graded.step_fields(cells);
+                for (neuron, cell) in cells.iter().enumerate() {
+                    if graded.is[neuron] && now >= cell.frozen_until {
+                        let release = if silenced.get(neuron) {
+                            0
+                        } else {
+                            let baseline = graded.baseline_for_neuron(neuron);
+                            graded.release.of((cell.u - baseline).to_f64())
+                        };
+                        graded.send(neuron as u32, release);
+                    }
+                }
+                graded.send_senders_release();
+            } else {
+                graded.step_senders(k);
+            }
         }
 
         // 3. Arrivals. Contacts are summed per target as integers, then turned into

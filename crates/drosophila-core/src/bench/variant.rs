@@ -26,7 +26,7 @@ use crate::data::container::{hex, sha256};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{ActionEntry, Condition, Harness, InputKind, SenseEntry};
 use crate::kernel::{Graph, Model, Real, Release};
-use crate::sim::lamina::OUTER_PHOTORECEPTORS;
+use crate::sim::lamina::{CARTRIDGE_POTENTIAL, OUTER_PHOTORECEPTORS};
 use crate::sim::{Edit, Fly, Lamina, Light, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
@@ -506,8 +506,14 @@ impl Variant {
                     .as_ref()
                     .map_or_else(|| all.to_owned(), |names| names.join(", "))
             };
+            let timing = match (light.from, light.until) {
+                (None, None) => String::new(),
+                (Some(from), None) => format!(" from {from} s"),
+                (None, Some(until)) => format!(" until {until} s"),
+                (Some(from), Some(until)) => format!(" from {from} to {until} s"),
+            };
             out.push(format!(
-                "light, a current of {} mV on the photoreceptors of columns {} on side {}",
+                "light, a current of {} mV on the photoreceptors of columns {} on side {}{timing}",
                 light.current,
                 list(&light.columns, "all"),
                 list(&light.side, "L and R")
@@ -936,29 +942,45 @@ impl Variant {
         if let Some(unknown) = self
             .stand_ins
             .iter()
-            .find(|name| *name != OUTER_PHOTORECEPTORS)
+            .find(|name| !matches!(name.as_str(), OUTER_PHOTORECEPTORS | CARTRIDGE_POTENTIAL))
         {
             return Err(wrong(format!(
-                "variant {}: no stand-in called {unknown}; there is {OUTER_PHOTORECEPTORS}",
+                "variant {}: no stand-in called {unknown}; there are {OUTER_PHOTORECEPTORS} and {CARTRIDGE_POTENTIAL}",
                 self.name
             )));
         }
-        if !self.stand_ins.is_empty() || !self.light.is_empty() {
+        let has_outer = self
+            .stand_ins
+            .iter()
+            .any(|name| name == OUTER_PHOTORECEPTORS);
+        let has_fp = self
+            .stand_ins
+            .iter()
+            .any(|name| name == CARTRIDGE_POTENTIAL);
+        if has_outer || has_fp || !self.light.is_empty() {
             let graph = Arc::clone(fly.brain().network().graph());
             let lamina = Lamina::of(file, &graph)?;
-            let senders = if self.stand_ins.is_empty() {
-                None
-            } else {
-                // The stand-in releases by the run's constants, as the graded
-                // neurons do, and those cannot be set once it is there.
+            if has_outer || has_fp {
+                // Release constants cannot be set once senders or field pools exist.
                 let release = self.release();
                 if fly.brain().release() != release {
                     fly.brain_mut().set_release(release)?;
                 }
+            }
+            let senders = if has_outer {
                 Some(lamina.install(fly.brain_mut())?)
+            } else {
+                None
             };
+            if has_fp {
+                lamina.install_cartridge_potential(fly.brain_mut(), senders.as_deref())?;
+            }
             for light in &self.light {
-                lamina.light(fly, light, senders.as_deref())?;
+                if light.is_timed() {
+                    lamina.light_targets(light, senders.as_deref())?;
+                } else {
+                    lamina.light(fly, light, senders.as_deref())?;
+                }
             }
         }
         Ok(())

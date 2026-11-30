@@ -254,7 +254,7 @@ impl<R: Real> Decay<R> {
 }
 
 /// How many gaps have their own entry in the table of decay factors.
-const SHORT: usize = 1024;
+pub(crate) const SHORT: usize = 1024;
 
 /// Everything the step needs, derived once from a [`Model`] in the kernel's
 /// floating-point type.
@@ -318,6 +318,16 @@ impl<R: Real> Coefficients<R> {
             k += 1;
         }
         self.short[steps as usize % SHORT].apply(u, g)
+    }
+
+    #[inline]
+    pub(crate) fn decay_short(&self, steps: usize) -> &Decay<R> {
+        &self.short[steps]
+    }
+
+    #[inline]
+    pub(crate) fn decay_long_block(&self, bit: usize) -> &Decay<R> {
+        &self.long[bit]
     }
 }
 

@@ -5,19 +5,32 @@
 //! fly's eye do not work that way. They hold a voltage about a resting level and
 //! release transmitter all the time, more of it or less as the voltage moves. This
 //! module is what a fly needs to have such neurons; `vault/design/graded neurons.md`
-//! says why each choice was made and what no source measures.
+//! and `vault/design/adaptive graded release.md` say why each choice was made and
+//! what no source measures.
 //!
 //! **A graded neuron** has the same two equations as any other and never fires:
 //! no threshold, no reset, no refractory period. A neuron is graded if a fly
 //! marks it so ([`super::Fly::set_graded`]); none is unless marked.
 //!
-//! **Its release** is a whole number of steps, from its voltage `u` above rest:
+//! **Its release** is a whole number of steps, from its voltage `u` above rest
+//! (or above its adapted baseline `a` when [`Release::adapt`] is positive, or
+//! above its extracellular compartment potential when field pools are installed):
 //!
 //! ```text
-//! release = clamp( floor( (u + rest) / step + 1/2 ), 0, ceiling )
+//! release = clamp( floor( (u - baseline + rest) / step + 1/2 ), 0, ceiling )
 //! ```
 //!
 //! It is above zero at rest when [`Release::rest`] is.
+//!
+//! **Adaptive release** (opt-in, [`Release::adapt`] > 0): each graded cell holds
+//! a slow baseline voltage `a` that tracks `u` with time constant `release_adapt`:
+//!
+//! ```text
+//! da/dt = (u - a) / release_adapt
+//! ```
+//!
+//! Together with `du/dt` and `dg/dt`, this is a linear lower-triangular system
+//! with an exact closed-form solution over any number of steps.
 //!
 //! **A receiving neuron** holds its *pull*: the sum, over its graded senders, of
 //! signed contacts times the sender's release as it last arrived. Its synaptic
@@ -52,7 +65,9 @@
 //! checkpoint and its results are bit for bit what they are without this module.
 
 use super::KernelError;
-use super::model::{Coefficients, Model};
+use super::exact::exp;
+use super::fly::Cell;
+use super::model::{Coefficients, Model, SHORT};
 use super::real::Real;
 
 /// The constants of graded release, the same for every graded neuron. None of
@@ -70,37 +85,49 @@ pub struct Release {
     pub rate: f64,
     /// The grain of release, in millivolts. A number for the arithmetic.
     pub step: f64,
+    /// The time constant over which a graded cell's release baseline follows
+    /// its voltage, in milliseconds. Zero means no adaptation (fixed release).
+    pub adapt: f64,
 }
 
 impl Release {
-    /// The constants proposed in the design.
+    /// The constants proposed in the design. Adaptation is off by default.
     pub fn proposed() -> Self {
         Self {
             rest: 20.0,
             span: 40.0,
             rate: 10.0,
             step: 0.25,
+            adapt: 0.0,
         }
     }
 
     /// The names of the constants, as [`Release::set`] takes them.
-    pub const NAMES: [&'static str; 4] = [
+    pub const NAMES: [&'static str; 5] = [
         "release_rest",
         "release_span",
         "release_rate",
         "release_step",
+        "release_adapt",
     ];
 
     /// The unit of each constant, in the order of [`Release::NAMES`].
-    pub const UNITS: [&'static str; 4] = ["mV", "mV", "Hz/mV", "mV"];
+    pub const UNITS: [&'static str; 5] = ["mV", "mV", "Hz/mV", "mV", "ms"];
 
     /// What each constant is, in the order of [`Release::NAMES`].
-    pub const ABOUT: [&'static str; 4] = [
+    pub const ABOUT: [&'static str; 5] = [
         "how far above the voltage where its release stops a graded neuron rests",
         "the range of voltage over which a graded neuron's release grows",
         "what a millivolt of release is worth, as the rate of a spiking neuron",
         "the grain of a graded neuron's release",
+        "time constant over which a graded cell's release baseline adapts to its voltage; zero is off",
     ];
+
+    /// Whether adaptive graded release is switched on.
+    #[inline]
+    pub fn is_adapting(&self) -> bool {
+        self.adapt > 0.0
+    }
 
     /// One constant by its name. `None` if there is no constant of that name.
     pub fn get(&self, name: &str) -> Option<f64> {
@@ -109,6 +136,7 @@ impl Release {
             "release_span" => self.span,
             "release_rate" => self.rate,
             "release_step" => self.step,
+            "release_adapt" => self.adapt,
             _ => return None,
         })
     }
@@ -120,6 +148,7 @@ impl Release {
             "release_span" => &mut self.span,
             "release_rate" => &mut self.rate,
             "release_step" => &mut self.step,
+            "release_adapt" => &mut self.adapt,
             _ => return None,
         };
         *field = value;
@@ -131,9 +160,9 @@ impl Release {
         (self.span / self.step + 0.5).floor() as i32
     }
 
-    /// The release, in steps, of a graded neuron `u` millivolts above rest. The
-    /// nearest whole step, so that a neuron exactly at rest is in the middle of
-    /// a step and not on the edge of one.
+    /// The release, in steps, of a graded neuron `u` millivolts above its
+    /// baseline. The nearest whole step, so that a neuron exactly at rest is in
+    /// the middle of a step and not on the edge of one.
     #[inline]
     pub fn of(&self, u: f64) -> i32 {
         let steps = ((u + self.rest) / self.step + 0.5).floor();
@@ -167,6 +196,12 @@ impl Release {
         if self.rest < 0.0 || self.rate < 0.0 {
             return fail("release_rest and release_rate cannot be negative".to_owned());
         }
+        if self.adapt < 0.0 {
+            return fail(format!(
+                "release_adapt is {}; it cannot be negative",
+                self.adapt
+            ));
+        }
         if self.span < self.step {
             return fail(format!(
                 "release_span is {} and release_step {}; the span must hold at least one step",
@@ -183,8 +218,260 @@ impl Release {
     }
 }
 
+/// Evaluates `K(tau_x, tau_a; t) = (1/tau_a) * integral_0^t exp(-(t-s)/tau_a) exp(-s/tau_x) ds`
+/// using only [`exp`] and IEEE arithmetic, staying accurate even when `tau_x == tau_a`.
+fn adapt_kernel(tau_x: f64, tau_a: f64, t: f64) -> f64 {
+    if t == 0.0 {
+        return 0.0;
+    }
+    let ea = exp(-t / tau_a);
+    let z = t * (1.0 / tau_a - 1.0 / tau_x);
+    if z.abs() < 1e-2 {
+        // (exp(z) - 1) / z = 1 + z/2! + z^2/3! + ... ; 8 terms is exact to f64 precision for |z| < 1e-2.
+        let series = 1.0
+            + z * (1.0 / 2.0
+                + z * (1.0 / 6.0
+                    + z * (1.0 / 24.0
+                        + z * (1.0 / 120.0
+                            + z * (1.0 / 720.0 + z * (1.0 / 5040.0 + z / 40320.0))))));
+        (t / tau_a) * ea * series
+    } else {
+        let ex = exp(-t / tau_x);
+        (tau_x / (tau_x - tau_a)) * (ex - ea)
+    }
+}
+
+/// The factors that carry a graded cell's adapted baseline `a` over a number of
+/// steps without input: `a~' = a~ p + u~ d + g~ e`.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct AdaptDecay<R> {
+    pub(super) p: R,
+    pub(super) d: R,
+    pub(super) e: R,
+}
+
+impl<R: Real> AdaptDecay<R> {
+    fn over(model: &Model, tau_adapt: f64, steps: u64) -> Self {
+        let t = (steps as f64) * model.dt;
+        let p = exp(-t / tau_adapt);
+        let d = adapt_kernel(model.tau_membrane, tau_adapt, t);
+        let k_s = adapt_kernel(model.tau_synapse, tau_adapt, t);
+        let e = (model.tau_synapse / (model.tau_membrane - model.tau_synapse)) * (d - k_s);
+        Self {
+            p: R::from_f64(p),
+            d: R::from_f64(d),
+            e: R::from_f64(e),
+        }
+    }
+
+    #[inline]
+    pub(super) fn apply(&self, u_tilde: R, g_tilde: R, a_tilde: R) -> R {
+        a_tilde * self.p + u_tilde * self.d + g_tilde * self.e
+    }
+}
+
+/// Precomputed exact adaptation tables, mirroring [`Coefficients`].
+#[derive(Debug, Clone)]
+pub(super) struct AdaptTables<R> {
+    pub(super) step: AdaptDecay<R>,
+    short: Vec<AdaptDecay<R>>,
+    long: Vec<AdaptDecay<R>>,
+}
+
+impl<R: Real> AdaptTables<R> {
+    fn new(model: &Model, tau_adapt: f64) -> Self {
+        Self {
+            step: AdaptDecay::over(model, tau_adapt, 1),
+            short: (0..SHORT as u64)
+                .map(|n| AdaptDecay::over(model, tau_adapt, n))
+                .collect(),
+            long: (0..22)
+                .map(|bit| AdaptDecay::over(model, tau_adapt, (SHORT as u64) << bit))
+                .collect(),
+        }
+    }
+
+    /// Carries `(u, g, a)` forward over `steps` steps with constant `level` and
+    /// zero held current, in closed form.
+    #[inline]
+    pub(super) fn carry(
+        &self,
+        k: &Coefficients<R>,
+        u: R,
+        g: R,
+        a: R,
+        level: R,
+        steps: u32,
+    ) -> (R, R, R) {
+        if steps == 0 {
+            return (u, g, a);
+        }
+        let mut ut = u - level;
+        let mut gt = g - level;
+        let mut at = a - level;
+        if (steps as usize) < SHORT {
+            let n = steps as usize;
+            let next_a = self.short[n].apply(ut, gt, at);
+            let (next_u, next_g) = k.decay_short(n).apply(ut, gt);
+            return (next_u + level, next_g + level, next_a + level);
+        }
+        let mut blocks = steps as usize / SHORT;
+        let mut bit = 0;
+        while blocks > 0 {
+            if blocks & 1 == 1 {
+                let next_a = self.long[bit].apply(ut, gt, at);
+                let (next_u, next_g) = k.decay_long_block(bit).apply(ut, gt);
+                (ut, gt, at) = (next_u, next_g, next_a);
+            }
+            blocks >>= 1;
+            bit += 1;
+        }
+        let rem = steps as usize % SHORT;
+        let next_a = self.short[rem].apply(ut, gt, at);
+        let (next_u, next_g) = k.decay_short(rem).apply(ut, gt);
+        (next_u + level, next_g + level, next_a + level)
+    }
+}
+
+/// One extracellular compartment that pools graded cells' voltages and
+/// subtracts its slow potential from its members' voltages before release.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FieldCompartment {
+    /// Weighted sources whose voltages drive this compartment's local mean:
+    /// `(id, weight)`, where `id < neurons` is a graph neuron and
+    /// `id >= neurons` is sender `id - neurons`.
+    pub sources: Vec<(u32, u32)>,
+    /// Indices of compartments whose local means are averaged to drive this
+    /// compartment's field potential.
+    pub neighbours: Vec<u32>,
+    /// Graded cells (`id < neurons` for graph neurons, `id >= neurons` for
+    /// senders) whose release subtracts this compartment's field potential.
+    pub members: Vec<u32>,
+}
+
+/// Internal runtime state of one extracellular compartment.
+#[derive(Debug, Clone)]
+pub(super) struct CompartmentState<R> {
+    pub(super) sources: Vec<(u32, u32)>,
+    pub(super) inv_weight_sum: R,
+    pub(super) neighbours: Vec<u32>,
+    pub(super) inv_neighbours: R,
+    pub(super) members: Vec<u32>,
+    pub(super) potential: R,
+}
+
+/// Extracellular field pools installed on a fly (e.g., blowfly lamina cartridge
+/// potentials, `Weckstrom 2010`).
+#[derive(Debug, Clone)]
+pub(super) struct FieldPools<R> {
+    pub(super) tau_ms: f64,
+    keep: R,
+    take: R,
+    pub(super) compartments: Vec<CompartmentState<R>>,
+    /// Per cell or sender (`0..neurons + senders.len()`): its compartment index,
+    /// or `u32::MAX` if not a member of any compartment.
+    pub(super) membership: Vec<u32>,
+    /// Per graph neuron (`0..neurons`): whether it is referenced as a source or
+    /// member of any compartment and must therefore stay awake in the lazy kernel.
+    pub(super) tracked: Vec<bool>,
+    /// Scratch buffer holding each compartment's current local mean `v_c`.
+    pub(super) values: Vec<R>,
+}
+
+impl<R: Real> FieldPools<R> {
+    pub(super) fn new(
+        model: &Model,
+        neurons: usize,
+        senders: usize,
+        tau_ms: f64,
+        specs: &[FieldCompartment],
+    ) -> Result<Self, KernelError> {
+        if !tau_ms.is_finite() || tau_ms <= 0.0 {
+            return Err(KernelError::Release(format!(
+                "field pool time constant is {tau_ms} ms; it must be positive"
+            )));
+        }
+        let total = neurons + senders;
+        let count = specs.len();
+        let mut membership = vec![u32::MAX; total];
+        let mut tracked = vec![false; neurons];
+        let mut compartments = Vec::with_capacity(count);
+        for (index, spec) in specs.iter().enumerate() {
+            let mut weight_sum: u64 = 0;
+            for &(id, weight) in &spec.sources {
+                if (id as usize) >= total {
+                    return Err(KernelError::Release(format!(
+                        "field compartment {index} names cell {id} out of {total}"
+                    )));
+                }
+                if (id as usize) < neurons {
+                    tracked[id as usize] = true;
+                }
+                weight_sum += u64::from(weight);
+            }
+            for &neighbour in &spec.neighbours {
+                if (neighbour as usize) >= count {
+                    return Err(KernelError::Release(format!(
+                        "field compartment {index} names neighbour {neighbour} out of {count}"
+                    )));
+                }
+            }
+            for &member in &spec.members {
+                if (member as usize) >= total {
+                    return Err(KernelError::Release(format!(
+                        "field compartment {index} names member {member} out of {total}"
+                    )));
+                }
+                if membership[member as usize] != u32::MAX {
+                    return Err(KernelError::Release(format!(
+                        "cell {member} belongs to more than one field compartment"
+                    )));
+                }
+                membership[member as usize] = index as u32;
+                if (member as usize) < neurons {
+                    tracked[member as usize] = true;
+                }
+            }
+            let inv_weight_sum = if weight_sum > 0 {
+                R::from_f64(1.0 / (weight_sum as f64))
+            } else {
+                R::ZERO
+            };
+            let inv_neighbours = if !spec.neighbours.is_empty() {
+                R::from_f64(1.0 / (spec.neighbours.len() as f64))
+            } else {
+                R::ZERO
+            };
+            compartments.push(CompartmentState {
+                sources: spec.sources.clone(),
+                inv_weight_sum,
+                neighbours: spec.neighbours.clone(),
+                inv_neighbours,
+                members: spec.members.clone(),
+                potential: R::ZERO,
+            });
+        }
+        let keep = exp(-model.dt / tau_ms);
+        Ok(Self {
+            tau_ms,
+            keep: R::from_f64(keep),
+            take: R::from_f64(1.0 - keep),
+            compartments,
+            membership,
+            tracked,
+            values: vec![R::ZERO; count],
+        })
+    }
+
+    pub(super) fn rest(&mut self) {
+        for compartment in &mut self.compartments {
+            compartment.potential = R::ZERO;
+        }
+    }
+}
+
 /// A fly's graded neurons and what they have sent. A fly has one only once a
-/// neuron is marked graded.
+/// neuron is marked graded, a sender is added, or field pools are installed.
 #[derive(Debug, Clone)]
 pub(super) struct Graded<R> {
     pub(super) release: Release,
@@ -192,8 +479,8 @@ pub(super) struct Graded<R> {
     pub(super) scale: R,
     /// Whether each neuron is graded.
     pub(super) is: Vec<bool>,
-    /// Per neuron, the release it last sent, in steps. Zero for a neuron that
-    /// is not graded.
+    /// Per neuron (and then per sender), the release it last sent, in steps.
+    /// Zero for a neuron that is not graded.
     pub(super) sent: Vec<i32>,
     /// Per neuron, the signed contacts times release of its graded senders, as
     /// arrived.
@@ -207,6 +494,13 @@ pub(super) struct Graded<R> {
     /// The senders that are not neurons. Sender `i` is known to `sent` and to
     /// the changes in transit as number `is.len() + i`.
     pub(super) senders: Vec<Sender<R>>,
+    /// Per neuron, the slow adapted baseline voltage `a` above rest. Empty when
+    /// `release.adapt == 0.0`.
+    pub(super) adapt: Vec<R>,
+    /// Precomputed exact adaptation factors. `None` when `release.adapt == 0.0`.
+    pub(super) adapt_tables: Option<AdaptTables<R>>,
+    /// Optional extracellular field pools (H5). `None` unless installed.
+    pub(super) fields: Option<FieldPools<R>>,
 }
 
 /// A graded cell that is not a neuron of the graph: see the module's
@@ -217,12 +511,22 @@ pub(super) struct Sender<R> {
     pub(super) current: R,
     /// Its voltage above rest.
     pub(super) u: R,
+    /// Its adapted baseline voltage above rest (zero when adaptation is off).
+    pub(super) adapt: R,
     /// Its targets with their signed contacts, ascending by target.
     pub(super) edges: Vec<(u32, i32)>,
 }
 
 impl<R: Real> Graded<R> {
     pub(super) fn new(neurons: usize, model: &Model, release: Release) -> Self {
+        let (adapt, adapt_tables) = if release.is_adapting() {
+            (
+                vec![R::ZERO; neurons],
+                Some(AdaptTables::new(model, release.adapt)),
+            )
+        } else {
+            (Vec::new(), None)
+        };
         Self {
             release,
             scale: R::from_f64(release.millivolts(model)),
@@ -232,20 +536,148 @@ impl<R: Real> Graded<R> {
             ring: vec![Vec::new(); model.delay_steps() as usize],
             changed: Vec::new(),
             senders: Vec::new(),
+            adapt,
+            adapt_tables,
+            fields: None,
         }
     }
 
-    /// One step of every sender: the step of a neuron that receives nothing
-    /// but its current, then its release. Run after the neurons' own, in both
-    /// kernels.
-    pub(super) fn step_senders(&mut self, k: &Coefficients<R>) {
+    #[inline]
+    pub(super) fn is_adapting(&self) -> bool {
+        self.adapt_tables.is_some()
+    }
+
+    #[inline]
+    pub(super) fn has_fields(&self) -> bool {
+        self.fields.is_some()
+    }
+
+    /// Whether a graph neuron is referenced by any extracellular field pool
+    /// (as a source or a member) and therefore must stay awake in the lazy kernel.
+    #[inline]
+    pub(super) fn is_field_tracked(&self, neuron: usize) -> bool {
+        self.fields
+            .as_ref()
+            .is_some_and(|fields| fields.tracked[neuron])
+    }
+
+    /// The baseline voltage subtracted from a graded cell's voltage before
+    /// computing release: its field compartment's potential if it belongs to
+    /// one, else its adapted baseline `a` if adaptation is on, else zero.
+    #[inline]
+    pub(super) fn baseline_for_neuron(&self, neuron: usize) -> R {
+        if let Some(fields) = &self.fields {
+            let pool = fields.membership[neuron];
+            if pool != u32::MAX {
+                return fields.compartments[pool as usize].potential;
+            }
+        }
+        if !self.adapt.is_empty() {
+            self.adapt[neuron]
+        } else {
+            R::ZERO
+        }
+    }
+
+    #[inline]
+    pub(super) fn baseline_for_sender(&self, index: usize) -> R {
+        if let Some(fields) = &self.fields {
+            let pool = fields.membership[self.is.len() + index];
+            if pool != u32::MAX {
+                return fields.compartments[pool as usize].potential;
+            }
+        }
+        if self.is_adapting() {
+            self.senders[index].adapt
+        } else {
+            R::ZERO
+        }
+    }
+
+    /// Advances one graded neuron's adapted baseline `a` by one step using its
+    /// pre-update `(u_old, g_old, a_old)`, its graded `level` and held `current`.
+    #[inline]
+    pub(super) fn step_neuron_adapt(
+        &mut self,
+        neuron: usize,
+        u_old: R,
+        g_old: R,
+        level: R,
+        current: R,
+    ) {
+        if let Some(tables) = &self.adapt_tables {
+            let eq = level + current;
+            let a_old = self.adapt[neuron];
+            self.adapt[neuron] = tables.step.apply(u_old - eq, g_old - level, a_old - eq) + eq;
+        }
+    }
+
+    /// Updates every sender's state `(u, adapt)` by one step, without yet
+    /// computing or queueing its release.
+    pub(super) fn step_senders_state(&mut self, k: &Coefficients<R>) {
+        let adapt_step = self.adapt_tables.as_ref().map(|t| t.step);
+        for sender in &mut self.senders {
+            let u_old = sender.u;
+            let (u, _) = k.step.apply(u_old, R::ZERO);
+            sender.u = u + sender.current * k.charge;
+            if let Some(step) = adapt_step {
+                let eq = sender.current;
+                sender.adapt = step.apply(u_old - eq, R::ZERO, sender.adapt - eq) + eq;
+            }
+        }
+    }
+
+    /// Computes and queues the release of every sender.
+    pub(super) fn send_senders_release(&mut self) {
         let first = self.is.len();
         for index in 0..self.senders.len() {
-            let sender = &mut self.senders[index];
-            let (u, _) = k.step.apply(sender.u, R::ZERO);
-            sender.u = u + sender.current * k.charge;
-            let release = self.release.of(sender.u.to_f64());
+            let u = self.senders[index].u;
+            let baseline = self.baseline_for_sender(index);
+            let release = self.release.of((u - baseline).to_f64());
             self.send((first + index) as u32, release);
+        }
+    }
+
+    /// One step of every sender when no extracellular field pools are installed:
+    /// state update followed immediately by release.
+    pub(super) fn step_senders(&mut self, k: &Coefficients<R>) {
+        self.step_senders_state(k);
+        self.send_senders_release();
+    }
+
+    /// Updates every extracellular compartment's potential from the current
+    /// voltages of its sources and neighbours.
+    pub(super) fn step_fields(&mut self, cells: &[Cell<R>]) {
+        let Some(fields) = self.fields.as_mut() else {
+            return;
+        };
+        let neurons = self.is.len();
+        for (index, compartment) in fields.compartments.iter().enumerate() {
+            if compartment.sources.is_empty() {
+                fields.values[index] = R::ZERO;
+                continue;
+            }
+            let mut sum = R::ZERO;
+            for &(id, weight) in &compartment.sources {
+                let u = if (id as usize) < neurons {
+                    cells[id as usize].u
+                } else {
+                    self.senders[id as usize - neurons].u
+                };
+                sum += u * R::from_f64(f64::from(weight));
+            }
+            fields.values[index] = sum * compartment.inv_weight_sum;
+        }
+        for compartment in &mut fields.compartments {
+            if compartment.neighbours.is_empty() {
+                continue;
+            }
+            let mut sum = R::ZERO;
+            for &neighbour in &compartment.neighbours {
+                sum += fields.values[neighbour as usize];
+            }
+            let mean = sum * compartment.inv_neighbours;
+            compartment.potential = compartment.potential * fields.keep + mean * fields.take;
         }
     }
 
@@ -288,15 +720,33 @@ impl<R: Real> Graded<R> {
     }
 
     /// Whether a graded neuron in this state will go on releasing what it last
-    /// sent for as long as nothing reaches it. Its voltage moves towards its
-    /// synaptic variable and that towards its level, so it stays between the
-    /// three, and release never falls as voltage rises.
+    /// sent for as long as nothing reaches it.
+    ///
+    /// Without adaptation, `u` stays between `u`, `g` and `level`, and release
+    /// is monotone. With adaptation, both `u` and `a` stay inside
+    /// `[min(u, g, level, a), max(u, g, level, a)]`, so `|u(t) - a(t)| <= hi - lo`
+    /// for all `t >= 0`. A neuron tracked by an extracellular field pool never
+    /// sleeps.
     #[inline]
     pub(super) fn settled(&self, neuron: usize, u: R, g: R, level: R) -> bool {
+        if self.is_field_tracked(neuron) {
+            return false;
+        }
         let sent = self.sent[neuron];
-        self.release.of(u.to_f64()) == sent
-            && self.release.of(g.to_f64()) == sent
-            && self.release.of(level.to_f64()) == sent
+        if !self.adapt.is_empty() {
+            let a = self.adapt[neuron].to_f64();
+            let uf = u.to_f64();
+            let gf = g.to_f64();
+            let lf = level.to_f64();
+            let lo = uf.min(gf).min(lf).min(a);
+            let hi = uf.max(gf).max(lf).max(a);
+            let span = hi - lo;
+            self.release.of(-span) == sent && self.release.of(span) == sent
+        } else {
+            self.release.of(u.to_f64()) == sent
+                && self.release.of(g.to_f64()) == sent
+                && self.release.of(level.to_f64()) == sent
+        }
     }
 
     /// The release of a sender that has reached its targets: what it last sent,
@@ -321,19 +771,32 @@ impl<R: Real> Graded<R> {
     }
 
     /// Whether nothing here would change what the fly does: no neuron graded,
-    /// no sender, no pull, nothing in transit.
+    /// no sender, no field pools, no pull, nothing in transit.
     pub(super) fn is_neutral(&self) -> bool {
         !self.is.contains(&true)
             && self.senders.is_empty()
+            && self.fields.is_none()
             && self.pull.iter().all(|&pull| pull == 0)
             && self.ring.iter().all(Vec::is_empty)
     }
 
-    /// Back to the start: nothing sent, nothing pulled, nothing in transit. Which
-    /// neurons are graded is kept, and so are the senders with their currents.
+    /// Whether checkpoints need the extended marker (`GRADED\x00\x03`) rather
+    /// than the earlier markers that know neither adaptation nor field pools.
+    pub(super) fn needs_extended_checkpoint(&self) -> bool {
+        self.release.is_adapting() || self.fields.is_some()
+    }
+
+    /// Back to the start: nothing sent, nothing pulled, nothing in transit,
+    /// adapted baselines and field potentials at zero. Which neurons are graded,
+    /// senders with their currents, and field pools are kept.
     pub(super) fn rest(&mut self) {
         for sender in &mut self.senders {
             sender.u = R::ZERO;
+            sender.adapt = R::ZERO;
+        }
+        self.adapt.fill(R::ZERO);
+        if let Some(fields) = &mut self.fields {
+            fields.rest();
         }
         self.sent.fill(0);
         self.pull.fill(0);
@@ -408,6 +871,8 @@ mod tests {
         assert!(broken(|r| r.step = 0.0));
         assert!(broken(|r| r.rest = -1.0));
         assert!(broken(|r| r.rate = f64::NAN));
+        assert!(broken(|r| r.adapt = -1.0));
+        assert!(broken(|r| r.adapt = f64::INFINITY));
         assert!(broken(|r| r.span = 0.1));
         assert!(broken(|r| r.step = 1e-9));
         let mut release = Release::proposed();
@@ -426,5 +891,30 @@ mod tests {
         assert_eq!(about(Some(8.0), 4.0, 8.0, step), (6.0, 8.0));
         // A neuron at its level stays there.
         assert_eq!(about(Some(-3.0), -3.0, -3.0, step), (-3.0, -3.0));
+    }
+
+    #[test]
+    fn closed_form_adapt_agrees_with_single_stepping_including_confluent_tau() {
+        let model = Model::shiu();
+        let k = Coefficients::<f64>::new(&model).unwrap();
+        // Test distinct tau_a, tau_a == tau_membrane (20 ms), and tau_a == tau_synapse (5 ms).
+        for tau_a in [5.0, 20.0, 50.0, 100.0, 1400.0] {
+            let tables = AdaptTables::<f64>::new(&model, tau_a);
+            let level = -35.0;
+            for steps in [0u32, 1, 2, 17, 1023, 1024, 1025, 5_000, 70_000] {
+                let (mut u, mut g, mut a) = (4.0, -25.0, -10.0);
+                for _ in 0..steps {
+                    let (u0, g0, a0) = (u, g, a);
+                    let (un, gn) = about(Some(level), u0, g0, |uu, gg| k.step.apply(uu, gg));
+                    let an = tables.step.apply(u0 - level, g0 - level, a0 - level) + level;
+                    (u, g, a) = (un, gn, an);
+                }
+                let (cu, cg, ca) = tables.carry(&k, 4.0, -25.0, -10.0, level, steps);
+                assert!(
+                    (cu - u).abs() < 1e-10 && (cg - g).abs() < 1e-10 && (ca - a).abs() < 1e-10,
+                    "tau_a={tau_a}, steps={steps}: ({cu},{cg},{ca}) vs ({u},{g},{a})"
+                );
+            }
+        }
     }
 }

@@ -153,7 +153,7 @@ impl Bench<'_> {
                     hold: Vec::new(),
                 }];
                 all.extend(steps.iter().cloned());
-                let run = self.brain(fly, meter, *seconds, &all, *window)?;
+                let run = self.brain(fly, meter, *seconds, &all, &variant.light, *window)?;
                 film.seconds = *seconds;
                 film.measures = run.measures;
                 if let Some(trace) = run.trace {

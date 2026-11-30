@@ -180,7 +180,11 @@ impl Golden {
         }
         if !self.graded.is_empty() {
             let mut release = Release::proposed();
-            assert_eq!(self.release.len(), Release::NAMES.len());
+            assert!(
+                self.release.len() == 4 || self.release.len() == Release::NAMES.len(),
+                "unexpected release constant count: {}",
+                self.release.len()
+            );
             for (name, &value) in &self.release {
                 release.set(name, value).unwrap();
             }

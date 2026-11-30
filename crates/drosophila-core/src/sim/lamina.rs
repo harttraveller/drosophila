@@ -30,7 +30,7 @@ use serde::{Deserialize, Serialize};
 use super::{Fly, SimError};
 use crate::data::{GraphFile, Table};
 use crate::harness::InputKind;
-use crate::kernel::{self, Graph, Real};
+use crate::kernel::{self, FieldCompartment, Graph, Real};
 
 /// The cell types of a column the outer photoreceptors release onto and the
 /// dataset places in columns. The amacrine cells and L4 are reached too and
@@ -40,8 +40,21 @@ pub const RECEIVERS: [&str; 4] = ["L1", "L2", "L3", "T1"];
 /// The outer photoreceptors of a whole column of the fly.
 pub const WHOLE: u32 = 6;
 
-/// The name of the stand-in, as a variant lists it.
+/// The name of the stand-in for missing outer photoreceptors, as a variant lists it.
 pub const OUTER_PHOTORECEPTORS: &str = "outer photoreceptors";
+
+/// The name of the blowfly lamina cartridge extracellular field potential stand-in
+/// (`Weckstrom 2010`, *Calliphora vicina*; hypothesis H5 of Q032), as a variant lists it.
+pub const CARTRIDGE_POTENTIAL: &str = "cartridge potential";
+
+/// First-order time constant of the blowfly lamina cartridge field potential
+/// to dim steps (`Weckstrom 2010#^c24`, *Calliphora*, not *Drosophila*), in ms.
+pub const BLOWFLY_FP_TAU_MS: f64 = 30.0;
+
+/// Hexagonal-grid radius of the spatial pool for the blowfly cartridge field
+/// potential: radius 4 (diameter 9 columns ≈ 45° at 5° spacing,
+/// `Weckstrom 2010#^c32`, *Calliphora*, not *Drosophila*).
+pub const BLOWFLY_FP_HEX_RADIUS: i32 = 4;
 
 /// One column of the lamina on one side.
 #[derive(Debug, Clone, PartialEq)]
@@ -52,6 +65,9 @@ pub struct Cartridge {
     /// Every photoreceptor the dataset has for it, outer and inner, as rows of
     /// the neuron table.
     pub photoreceptors: Vec<u32>,
+    /// The outer photoreceptors (`R1-R6`) the dataset has for it, as rows of
+    /// the neuron table.
+    pub outer_photoreceptors: Vec<u32>,
     /// How many of them are outer photoreceptors.
     pub outer: u32,
     /// Its cells of each of [`RECEIVERS`].
@@ -71,6 +87,33 @@ pub struct Light {
     /// The current held on each photoreceptor of a lit column, and on its
     /// sender, in the millivolts it would settle at.
     pub current: f64,
+    /// Seconds from the start when light turns on. Whole run if both `from`
+    /// and `until` are absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<f64>,
+    /// Seconds from the start when light turns off. Until the end if absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub until: Option<f64>,
+}
+
+impl Light {
+    /// Whether this light is timed rather than held for the whole run.
+    pub fn is_timed(&self) -> bool {
+        self.from.is_some() || self.until.is_some()
+    }
+}
+
+/// Parses a column name like `"12_07"` into its two hex coordinates `(12, 7)`.
+fn parse_hex(column: &str) -> Option<(i32, i32)> {
+    let (h1, h2) = column.split_once('_')?;
+    Some((h1.parse().ok()?, h2.parse().ok()?))
+}
+
+/// Hexagonal distance on MaleCNS `(hex1, hex2)` coordinates.
+fn hex_distance(a: (i32, i32), b: (i32, i32)) -> i32 {
+    let dh1 = a.0 - b.0;
+    let dh2 = a.1 - b.1;
+    dh1.abs().max(dh2.abs()).max((dh1 - dh2).abs())
 }
 
 /// The columns of the lamina of one graph file under one graph.
@@ -126,6 +169,7 @@ impl Lamina {
                 left: key.0,
                 column: key.1.clone(),
                 photoreceptors: Vec::new(),
+                outer_photoreceptors: Vec::new(),
                 outer: 0,
                 cells: Default::default(),
             });
@@ -136,7 +180,10 @@ impl Lamina {
             };
             if !classes.is_null(row) && classes.value(row) == "ol_sensory" {
                 cartridge.photoreceptors.push(row as u32);
-                cartridge.outer += u32::from(kind == "R1-R6");
+                if kind == "R1-R6" {
+                    cartridge.outer_photoreceptors.push(row as u32);
+                    cartridge.outer += 1;
+                }
             } else if let Some(which) = RECEIVERS.iter().position(|&name| name == kind) {
                 cartridge.cells[which].push(row as u32);
             }
@@ -248,18 +295,126 @@ impl Lamina {
         Ok(senders)
     }
 
-    /// Puts light on the columns it names: its current on every photoreceptor
-    /// of each, and on the column's sender where `senders` (from
-    /// [`Lamina::install`]) has one. A side or a column it names that the
-    /// dataset does not have is refused.
-    pub fn light<R: Real>(
+    /// Returns the cartridge sender mapping (matching [`Lamina::install`]) when
+    /// senders are already installed on `brain`, without modifying `brain`.
+    pub fn installed_senders<R: Real>(
         &self,
-        fly: &mut Fly<R>,
-        light: &Light,
+        brain: &kernel::Fly<R>,
+    ) -> Result<Option<Vec<Option<u32>>>, SimError> {
+        if brain.senders() == 0 {
+            return Ok(None);
+        }
+        let wanted: Vec<bool> = self
+            .cartridges
+            .iter()
+            .map(|cartridge| !self.stand_in(cartridge).is_empty())
+            .collect();
+        let count = wanted.iter().filter(|&&needed| needed).count();
+        if brain.senders() != count {
+            return Err(wrong(format!(
+                "the fly has {} senders and the stand-in for the outer photoreceptors is {count}",
+                brain.senders()
+            )));
+        }
+        let mut next = 0u32;
+        let senders = wanted
+            .into_iter()
+            .map(|needed| {
+                needed.then(|| {
+                    next += 1;
+                    next - 1
+                })
+            })
+            .collect();
+        Ok(Some(senders))
+    }
+
+    /// Installs the blowfly lamina cartridge extracellular field potential
+    /// (`Weckstrom 2010`, *Calliphora vicina*; hypothesis H5 of Q032): each
+    /// cartridge pools the outer photoreceptors (`R1-R6` and, where present,
+    /// its stand-in sender) over all cartridges on the same eye within
+    /// [`BLOWFLY_FP_HEX_RADIUS`] hex steps (~45° diameter) with time constant
+    /// [`BLOWFLY_FP_TAU_MS`] (30 ms), and subtracts that potential from its
+    /// outer photoreceptors' voltages before computing release.
+    pub fn install_cartridge_potential<R: Real>(
+        &self,
+        brain: &mut kernel::Fly<R>,
         senders: Option<&[Option<u32>]>,
     ) -> Result<(), SimError> {
+        let neurons = brain.neuron_count() as u32;
+        let mut coords: Vec<Option<(i32, i32)>> = Vec::with_capacity(self.cartridges.len());
+        let mut sources_list: Vec<Vec<(u32, u32)>> = Vec::with_capacity(self.cartridges.len());
+        let mut members_list: Vec<Vec<u32>> = Vec::with_capacity(self.cartridges.len());
+        for (index, cartridge) in self.cartridges.iter().enumerate() {
+            coords.push(parse_hex(&cartridge.column));
+            let mut sources: Vec<(u32, u32)> = cartridge
+                .outer_photoreceptors
+                .iter()
+                .map(|&row| (row, 1))
+                .collect();
+            let mut members: Vec<u32> = cartridge.outer_photoreceptors.clone();
+            if let Some(sender) = senders.and_then(|s| s[index]) {
+                let missing = WHOLE.saturating_sub(cartridge.outer).max(1);
+                let id = neurons + sender;
+                sources.push((id, missing));
+                members.push(id);
+            }
+            sources_list.push(sources);
+            members_list.push(members);
+        }
+        let mut compartments = Vec::with_capacity(self.cartridges.len());
+        for (index, cartridge) in self.cartridges.iter().enumerate() {
+            let mut neighbours = Vec::new();
+            if let Some(here) = coords[index] {
+                for (other_idx, other) in self.cartridges.iter().enumerate() {
+                    if other.left != cartridge.left || sources_list[other_idx].is_empty() {
+                        continue;
+                    }
+                    if let Some(there) = coords[other_idx]
+                        && hex_distance(here, there) <= BLOWFLY_FP_HEX_RADIUS
+                    {
+                        neighbours.push(other_idx as u32);
+                    }
+                }
+            } else if !sources_list[index].is_empty() {
+                neighbours.push(index as u32);
+            }
+            compartments.push(FieldCompartment {
+                sources: sources_list[index].clone(),
+                neighbours,
+                members: members_list[index].clone(),
+            });
+        }
+        brain.set_field_pools(BLOWFLY_FP_TAU_MS, &compartments)?;
+        Ok(())
+    }
+
+    /// Validates `light` and returns the photoreceptor neuron rows and stand-in
+    /// sender indices it selects.
+    pub fn light_targets(
+        &self,
+        light: &Light,
+        senders: Option<&[Option<u32>]>,
+    ) -> Result<(Vec<u32>, Vec<u32>), SimError> {
         if !light.current.is_finite() {
             return Err(wrong(format!("light of {} mV", light.current)));
+        }
+        if let Some(from) = light.from
+            && (!from.is_finite() || from < 0.0)
+        {
+            return Err(wrong(format!("light from {from} s is invalid")));
+        }
+        if let Some(until) = light.until
+            && (!until.is_finite() || until < 0.0)
+        {
+            return Err(wrong(format!("light until {until} s is invalid")));
+        }
+        if let (Some(from), Some(until)) = (light.from, light.until)
+            && until <= from
+        {
+            return Err(wrong(format!(
+                "light from {from} s until {until} s is empty"
+            )));
         }
         if let Some(side) = light
             .side
@@ -290,20 +445,38 @@ impl Lamina {
                 "light on column {missing}: there is no such column"
             )));
         }
-        let suppressed = matches!(
-            fly.condition(),
-            crate::harness::Condition::BlankInput | crate::harness::Condition::NoInput
-        );
         let mut rows = Vec::new();
+        let mut chosen_senders = Vec::new();
         for (index, cartridge) in self.cartridges.iter().enumerate() {
             if !lit(cartridge) {
                 continue;
             }
             rows.extend_from_slice(&cartridge.photoreceptors);
             if let Some(sender) = senders.and_then(|senders| senders[index]) {
-                let current = if suppressed { 0.0 } else { light.current };
-                fly.brain_mut().set_sender_current(sender, current)?;
+                chosen_senders.push(sender);
             }
+        }
+        Ok((rows, chosen_senders))
+    }
+
+    /// Puts light on the columns it names: its current on every photoreceptor
+    /// of each, and on the column's sender where `senders` (from
+    /// [`Lamina::install`]) has one. A side or a column it names that the
+    /// dataset does not have is refused.
+    pub fn light<R: Real>(
+        &self,
+        fly: &mut Fly<R>,
+        light: &Light,
+        senders: Option<&[Option<u32>]>,
+    ) -> Result<(), SimError> {
+        let (rows, chosen_senders) = self.light_targets(light, senders)?;
+        let suppressed = matches!(
+            fly.condition(),
+            crate::harness::Condition::BlankInput | crate::harness::Condition::NoInput
+        );
+        for sender in chosen_senders {
+            let current = if suppressed { 0.0 } else { light.current };
+            fly.brain_mut().set_sender_current(sender, current)?;
         }
         if !rows.is_empty() {
             fly.drive(InputKind::Current, &rows, light.current)?;
@@ -456,6 +629,7 @@ mod tests {
             left: false,
             column: "01_01".to_owned(),
             photoreceptors: Vec::new(),
+            outer_photoreceptors: Vec::new(),
             outer,
             cells,
         };

@@ -87,12 +87,15 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
     if case.graded:
         # Likewise only where there are any.
         out["graded"] = list(case.graded)
-        out["release"] = {
+        release_doc: dict[str, float] = {
             "release_rest": case.release.rest,
             "release_span": case.release.span,
             "release_rate": case.release.rate,
             "release_step": case.release.step,
         }
+        if case.release.adapt > 0.0:
+            release_doc["release_adapt"] = case.release.adapt
+        out["release"] = release_doc
     if result.v_trace is not None and result.g_trace is not None:
         out["v_trace"] = result.v_trace.tolist()
         out["g_trace"] = result.g_trace.tolist()

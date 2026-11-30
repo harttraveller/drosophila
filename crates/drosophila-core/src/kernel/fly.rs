@@ -9,7 +9,7 @@
 use std::sync::Arc;
 
 use super::KernelError;
-use super::graded::{Graded, Release, Sender};
+use super::graded::{FieldCompartment, FieldPools, Graded, Release, Sender};
 use super::graph::Graph;
 use super::hash::StateHasher;
 use super::input::Input;
@@ -408,19 +408,18 @@ impl<R: Real> Fly<R> {
     /// the current can carry it to threshold with no input arriving. This brings
     /// its stored state up to date and puts it on the list of awake neurons.
     fn keep_awake(&mut self, neuron: usize) {
-        let step = self.step;
-        let (u, g) = self.state(neuron);
+        self.catch_up_stored(neuron);
         let cell = &mut self.cells[neuron];
-        (cell.u, cell.g, cell.at) = (u, g, step);
         if cell.flags & AWAKE == 0 {
             cell.flags |= AWAKE;
             self.awake.push(neuron as u32);
         }
     }
 
-    /// Lazy kernel: wakes every neuron that holds a current and every graded
-    /// neuron, after the cells were put to rest. A graded neuron at rest has
-    /// still to send its release at rest.
+    /// Lazy kernel: wakes every neuron that holds a current, every graded
+    /// neuron, and every neuron tracked by an extracellular field pool, after
+    /// the cells were put to rest. A graded neuron at rest has still to send
+    /// its release at rest.
     fn wake_driven(&mut self) {
         if self.kernel == Kernel::Lazy {
             for neuron in 0..self.current.len() {
@@ -430,6 +429,20 @@ impl<R: Real> Fly<R> {
             }
             let graded = self.graded_neurons();
             for neuron in graded {
+                self.keep_awake(neuron as usize);
+            }
+            let tracked: Vec<u32> = self
+                .graded
+                .as_deref()
+                .and_then(|g| g.fields.as_ref())
+                .map(|fields| {
+                    (0u32..)
+                        .zip(&fields.tracked)
+                        .filter_map(|(neuron, &on)| on.then_some(neuron))
+                        .collect()
+                })
+                .unwrap_or_default();
+            for neuron in tracked {
                 self.keep_awake(neuron as usize);
             }
         }
@@ -612,6 +625,9 @@ impl<R: Real> Fly<R> {
                 .graded
                 .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
             state.is[index] = true;
+            if !state.adapt.is_empty() {
+                state.adapt[index] = R::ZERO;
+            }
             return Ok(());
         }
         let net = Arc::clone(&self.net);
@@ -629,6 +645,9 @@ impl<R: Real> Fly<R> {
             list.retain(|&(sender, _)| sender != neuron);
         }
         state.sent[index] = 0;
+        if !state.adapt.is_empty() {
+            state.adapt[index] = R::ZERO;
+        }
         state.is[index] = false;
         if state.is_neutral() {
             self.graded = None;
@@ -670,9 +689,13 @@ impl<R: Real> Fly<R> {
         state.senders.push(Sender {
             current: R::ZERO,
             u: R::ZERO,
+            adapt: R::ZERO,
             edges,
         });
         state.sent.push(0);
+        if let Some(fields) = &mut state.fields {
+            fields.membership.push(u32::MAX);
+        }
         Ok(state.senders.len() as u32 - 1)
     }
 
@@ -726,6 +749,11 @@ impl<R: Real> Fly<R> {
         Ok(graded.sent[graded.is.len() + sender as usize])
     }
 
+    /// A sender's adapted baseline voltage above rest, in millivolts.
+    pub fn sender_adapt(&self, sender: u32) -> Result<f64, KernelError> {
+        Ok(self.sender(sender)?.adapt.to_f64())
+    }
+
     /// Removes every sender. Each takes back at once what it was releasing, and
     /// what it had in transit is dropped, as for a neuron no longer graded.
     pub fn clear_senders(&mut self) {
@@ -750,9 +778,77 @@ impl<R: Real> Fly<R> {
             list.retain(|&(sender, _)| (sender as usize) < neurons);
         }
         state.sent.truncate(neurons);
+        if let Some(fields) = &mut state.fields {
+            let references_sender = fields.compartments.iter().any(|c| {
+                c.sources.iter().any(|&(id, _)| id as usize >= neurons)
+                    || c.members.iter().any(|&id| id as usize >= neurons)
+            });
+            if references_sender {
+                state.fields = None;
+            } else {
+                fields.membership.truncate(neurons);
+            }
+        }
         if state.is_neutral() {
             self.graded = None;
         }
+    }
+
+    // ---- extracellular field pools --------------------------------------------
+
+    /// Installs extracellular field compartments whose slow pooled potentials
+    /// are subtracted from their member graded cells' voltages before release.
+    pub fn set_field_pools(
+        &mut self,
+        tau_ms: f64,
+        compartments: &[FieldCompartment],
+    ) -> Result<(), KernelError> {
+        let neurons = self.neuron_count();
+        let senders = self.senders();
+        let model = self.net.model;
+        let pools = FieldPools::new(&model, neurons, senders, tau_ms, compartments)?;
+        let tracked: Vec<u32> = (0u32..)
+            .zip(&pools.tracked)
+            .filter_map(|(neuron, &on)| on.then_some(neuron))
+            .collect();
+        let release = self.release;
+        let state = self
+            .graded
+            .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
+        state.fields = Some(pools);
+        for neuron in tracked {
+            self.touch(neuron as usize);
+        }
+        Ok(())
+    }
+
+    /// Removes any installed extracellular field pools.
+    pub fn clear_field_pools(&mut self) {
+        if let Some(state) = self.graded.as_deref_mut() {
+            state.fields = None;
+            if state.is_neutral() {
+                self.graded = None;
+            }
+        }
+    }
+
+    /// The current extracellular potential of one compartment, in millivolts.
+    pub fn field_potential(&self, compartment: usize) -> Option<f64> {
+        self.graded
+            .as_deref()
+            .and_then(|g| g.fields.as_ref())
+            .and_then(|fields| fields.compartments.get(compartment))
+            .map(|c| c.potential.to_f64())
+    }
+
+    /// A graded neuron's adapted baseline voltage above rest, in millivolts.
+    /// Zero when adaptation is off or the neuron is not graded.
+    pub fn adapt(&self, neuron: u32) -> f64 {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return 0.0;
+        }
+        self.state_adapt(index).to_f64()
     }
 
     /// Whether a neuron is graded.
@@ -915,10 +1011,26 @@ impl<R: Real> Fly<R> {
             + self.silenced.0.capacity()
             + self.graded.as_deref().map_or(0, |graded| {
                 let ring: usize = graded.ring.iter().map(|list| list.capacity() * 8).sum();
+                let fields = graded.fields.as_ref().map_or(0, |fields| {
+                    fields.membership.capacity() * 4
+                        + fields.tracked.capacity()
+                        + fields.values.capacity() * size_of::<R>()
+                        + fields
+                            .compartments
+                            .iter()
+                            .map(|c| {
+                                c.sources.capacity() * 8
+                                    + c.neighbours.capacity() * 4
+                                    + c.members.capacity() * 4
+                            })
+                            .sum::<usize>()
+                });
                 graded.is.capacity()
                     + graded.sent.capacity() * 4
                     + graded.pull.capacity() * 8
+                    + graded.adapt.capacity() * size_of::<R>()
                     + ring
+                    + fields
                     + graded
                         .senders
                         .iter()
@@ -1010,12 +1122,20 @@ impl<R: Real> Fly<R> {
         // Graded neurons come last and only if there are any, so that a fly
         // without them has the checkpoint it had before they existed.
         if let Some(graded) = self.graded.as_deref().filter(|graded| !graded.is_neutral()) {
-            out.bytes(if graded.senders.is_empty() {
+            let extended = graded.needs_extended_checkpoint();
+            out.bytes(if extended {
+                GRADED_EXTENDED
+            } else if graded.senders.is_empty() {
                 GRADED
             } else {
                 GRADED_WITH_SENDERS
             });
-            for name in Release::NAMES {
+            let names: &[&str] = if extended {
+                &Release::NAMES
+            } else {
+                &Release::NAMES[..4]
+            };
+            for &name in names {
                 out.f64(graded.release.get(name).expect("a name of its own"));
             }
             let marked = self.graded_neurons();
@@ -1025,6 +1145,13 @@ impl<R: Real> Fly<R> {
                 .collect();
             out.u32s(&marked);
             out.u32s(&sent);
+            if extended && graded.release.is_adapting() {
+                let adapted: Vec<R> = marked
+                    .iter()
+                    .map(|&neuron| graded.adapt[neuron as usize])
+                    .collect();
+                out.reals(&adapted);
+            }
             let pulled: Vec<u32> = (0u32..)
                 .zip(&graded.pull)
                 .filter_map(|(neuron, &pull)| (pull != 0).then_some(neuron))
@@ -1038,8 +1165,9 @@ impl<R: Real> Fly<R> {
                 .collect();
             out.u32s(&pulled);
             out.u32s(&pulls);
-            if !graded.senders.is_empty() {
-                // What each has sent, then each one's current, voltage and targets.
+            if extended || !graded.senders.is_empty() {
+                // What each has sent, then each one's current, voltage, (adapt if
+                // extended) and targets.
                 let sent: Vec<u32> = graded.sent[graded.is.len()..]
                     .iter()
                     .map(|&sent| sent as u32)
@@ -1048,12 +1176,35 @@ impl<R: Real> Fly<R> {
                 for sender in &graded.senders {
                     out.f64(sender.current.to_f64());
                     out.f64(sender.u.to_f64());
+                    if extended {
+                        out.f64(sender.adapt.to_f64());
+                    }
                     let flat: Vec<u32> = sender
                         .edges
                         .iter()
                         .flat_map(|&(target, contacts)| [target, contacts as u32])
                         .collect();
                     out.u32s(&flat);
+                }
+            }
+            if extended {
+                if let Some(fields) = &graded.fields {
+                    out.u64(1);
+                    out.f64(fields.tau_ms);
+                    out.u64(fields.compartments.len() as u64);
+                    for c in &fields.compartments {
+                        out.f64(c.potential.to_f64());
+                        let sources: Vec<u32> = c
+                            .sources
+                            .iter()
+                            .flat_map(|&(id, weight)| [id, weight])
+                            .collect();
+                        out.u32s(&sources);
+                        out.u32s(&c.neighbours);
+                        out.u32s(&c.members);
+                    }
+                } else {
+                    out.u64(0);
                 }
             }
             for list in &graded.ring {
@@ -1193,33 +1344,48 @@ impl<R: Real> Fly<R> {
             None
         } else {
             let heading = read.take(GRADED.len())?;
-            if heading != GRADED && heading != GRADED_WITH_SENDERS {
+            if heading != GRADED && heading != GRADED_WITH_SENDERS && heading != GRADED_EXTENDED {
                 return fail("what follows its weight changes is not a list of graded neurons");
             }
-            let with_senders = heading == GRADED_WITH_SENDERS;
+            let extended = heading == GRADED_EXTENDED;
+            let with_senders = heading == GRADED_WITH_SENDERS || extended;
             let mut release = Release::proposed();
-            for name in Release::NAMES {
+            let names: &[&str] = if extended {
+                &Release::NAMES
+            } else {
+                &Release::NAMES[..4]
+            };
+            for &name in names {
                 release.set(name, read.f64()?).expect("a name of its own");
             }
             release.validate()?;
             let mut graded = Graded::new(neurons, &self.net.model, release);
             let marked = read.u32s()?;
             let sent = read.u32s()?;
+            let adapted = if extended && release.is_adapting() {
+                read.reals::<R>()?
+            } else {
+                Vec::new()
+            };
             let pulled = read.u32s()?;
             let pulls = read.u32s()?;
             if !in_range(&marked)
                 || !in_range(&pulled)
                 || sent.len() != marked.len()
+                || (extended && release.is_adapting() && adapted.len() != marked.len())
                 || pulls.len() != pulled.len() * 2
             {
                 return fail("its graded neurons do not fit the network");
             }
-            for (&neuron, &sent) in marked.iter().zip(&sent) {
+            for (idx, (&neuron, &sent)) in marked.iter().zip(&sent).enumerate() {
                 if !(0..=release.ceiling()).contains(&(sent as i32)) {
                     return fail("it holds a release beyond the ceiling");
                 }
                 graded.is[neuron as usize] = true;
                 graded.sent[neuron as usize] = sent as i32;
+                if extended && release.is_adapting() {
+                    graded.adapt[neuron as usize] = adapted[idx];
+                }
             }
             for (&neuron, pull) in pulled.iter().zip(pulls.chunks_exact(2)) {
                 let pull = u64::from(pull[0]) | (u64::from(pull[1]) << 32);
@@ -1234,9 +1400,11 @@ impl<R: Real> Fly<R> {
                 }
                 for _ in neurons..graded.sent.len() {
                     let (current, u) = (read.f64()?, read.f64()?);
+                    let adapt = if extended { read.f64()? } else { 0.0 };
                     let flat = read.u32s()?;
                     if !current.is_finite()
                         || !u.is_finite()
+                        || !adapt.is_finite()
                         || flat.len() % 2 != 0
                         || !flat.iter().step_by(2).all(|&n| (n as usize) < neurons)
                     {
@@ -1245,11 +1413,59 @@ impl<R: Real> Fly<R> {
                     graded.senders.push(Sender {
                         current: R::from_f64(current),
                         u: R::from_f64(u),
+                        adapt: R::from_f64(adapt),
                         edges: flat
                             .chunks_exact(2)
                             .map(|pair| (pair[0], pair[1] as i32))
                             .collect(),
                     });
+                }
+            }
+            if extended {
+                match read.u64()? {
+                    0 => {}
+                    1 => {
+                        let tau_ms = read.f64()?;
+                        let count = usize::try_from(read.u64()?).map_err(|_| {
+                            KernelError::Checkpoint("too many field pools".to_owned())
+                        })?;
+                        let mut specs = Vec::with_capacity(count);
+                        let mut potentials = Vec::with_capacity(count);
+                        for _ in 0..count {
+                            let potential = read.f64()?;
+                            if !potential.is_finite() {
+                                return fail("a field pool potential is not finite");
+                            }
+                            let sources_flat = read.u32s()?;
+                            if sources_flat.len() % 2 != 0 {
+                                return fail("a field pool source list is cut short");
+                            }
+                            let sources = sources_flat
+                                .chunks_exact(2)
+                                .map(|pair| (pair[0], pair[1]))
+                                .collect();
+                            let neighbours = read.u32s()?;
+                            let members = read.u32s()?;
+                            specs.push(FieldCompartment {
+                                sources,
+                                neighbours,
+                                members,
+                            });
+                            potentials.push(R::from_f64(potential));
+                        }
+                        let mut pools = FieldPools::new(
+                            &self.net.model,
+                            neurons,
+                            graded.senders.len(),
+                            tau_ms,
+                            &specs,
+                        )?;
+                        for (c, potential) in pools.compartments.iter_mut().zip(potentials) {
+                            c.potential = potential;
+                        }
+                        graded.fields = Some(pools);
+                    }
+                    _ => return fail("unknown field pool flag in checkpoint"),
                 }
             }
             let known = graded.sent.len();
@@ -1307,6 +1523,8 @@ const GRADED: &[u8] = b"GRADED\x00\x01";
 /// follows the pulls. A fly without senders writes the first form, so that its
 /// checkpoint is what it was before there were senders.
 const GRADED_WITH_SENDERS: &[u8] = b"GRADED\x00\x02";
+/// The same for a fly with adaptive graded release or extracellular field pools.
+const GRADED_EXTENDED: &[u8] = b"GRADED\x00\x03";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

@@ -7,7 +7,7 @@
 mod common;
 
 use common::network::{graph, network, random_edges};
-use drosophila_core::kernel::{Fly, Kernel, KernelError, Model, Release};
+use drosophila_core::kernel::{FieldCompartment, Fly, Kernel, KernelError, Model, Release};
 
 const KERNELS: [Kernel; 2] = [Kernel::Dense, Kernel::Lazy];
 
@@ -528,4 +528,205 @@ fn graded_weight_swing_and_f32_overflow_are_safe() {
     assert!(f32_fly.set_gain(0, 1e100).is_err());
     let sender = f32_fly.add_sender(&[(1, 10)]).unwrap();
     assert!(f32_fly.set_sender_current(sender, 1e100).is_err());
+}
+
+#[test]
+fn adaptive_release_recovers_from_dark_floor_and_agrees_between_dense_and_lazy() {
+    // Neuron 0 strongly inhibits neuron 1 (-120 contacts -> -33 mV in the dark,
+    // well below the -20 mV fixed floor), and neuron 1 inhibits neuron 2 (-40).
+    // With adaptation (tau = 50 ms), neuron 1 adapts to -33 mV, recovers tonic
+    // release, and disinhibits neuron 2 transiently when neuron 0 depolarises.
+    let edges = [(0, 1, -120), (1, 2, -40)];
+    let make = |kernel| {
+        let mut fly = Fly::<f64>::new(network(&graph(3, &edges)), kernel, 0);
+        fly.set_release(Release {
+            adapt: 50.0,
+            ..Release::proposed()
+        })
+        .unwrap();
+        for neuron in 0..3 {
+            fly.set_graded(neuron, true).unwrap();
+        }
+        fly
+    };
+    let mut dense = make(Kernel::Dense);
+    let mut lazy = make(Kernel::Lazy);
+    // Dark settle: 600 ms so both hops (0 -> 1 -> 2) finish adapting.
+    dense.advance(6_000).unwrap();
+    lazy.advance(6_000).unwrap();
+    for neuron in 0..3 {
+        assert!(
+            (dense.voltage(neuron) - lazy.voltage(neuron)).abs() < 1e-6,
+            "dark settle neuron {neuron}: {} vs {}",
+            dense.voltage(neuron),
+            lazy.voltage(neuron)
+        );
+        assert!(
+            (dense.adapt(neuron) - lazy.adapt(neuron)).abs() < 1e-6,
+            "dark adapt neuron {neuron}: {} vs {}",
+            dense.adapt(neuron),
+            lazy.adapt(neuron)
+        );
+    }
+    // Neuron 1 sits at -33 mV below rest, yet its adapted baseline caught up so
+    // it releases tonic 80 steps and holds neuron 2 at -11 mV.
+    assert!((dense.voltage(1) + 52.0 + 33.0).abs() < 1e-3);
+    assert!((dense.adapt(1) + 33.0).abs() < 0.05);
+    assert_eq!(dense.sent(1), 80);
+    assert!((dense.voltage(2) + 52.0 + 11.0).abs() < 0.05);
+    // Settled in the dark: lazy kernel puts all three graded cells to sleep.
+    assert_eq!(lazy.awake_count(), 0);
+
+    // Light step (+20 mV on neuron 0): neuron 1 falls below its adapted baseline
+    // and withdraws release, so neuron 2 rises transiently.
+    let dark_v2 = dense.voltage(2);
+    dense.set_current(0, 20.0).unwrap();
+    lazy.set_current(0, 20.0).unwrap();
+    dense.advance(500).unwrap();
+    lazy.advance(500).unwrap();
+    assert!(
+        dense.voltage(2) > dark_v2 + 3.0,
+        "expected neuron 2 disinhibition: {} vs dark {}",
+        dense.voltage(2),
+        dark_v2
+    );
+    for neuron in 0..3 {
+        assert!((dense.voltage(neuron) - lazy.voltage(neuron)).abs() < 1e-6);
+        assert!((dense.adapt(neuron) - lazy.adapt(neuron)).abs() < 1e-6);
+        assert_eq!(dense.sent(neuron), lazy.sent(neuron));
+    }
+
+    // Checkpoint round-trip preserves exact future evolution.
+    let checkpoint = lazy.checkpoint();
+    let mut restored = Fly::<f64>::new(network(&graph(3, &edges)), Kernel::Lazy, 99);
+    restored.restore(&checkpoint).unwrap();
+    assert_eq!(restored.state_hash(), lazy.state_hash());
+    lazy.advance(5_000).unwrap();
+    restored.advance(5_000).unwrap();
+    for neuron in 0..3 {
+        assert_eq!(lazy.voltage(neuron), restored.voltage(neuron));
+        assert_eq!(lazy.adapt(neuron), restored.adapt(neuron));
+    }
+
+    // After sustained light (500 ms), neuron 2 adapts back towards its dark level.
+    assert!((lazy.voltage(2) - dark_v2).abs() < 0.5);
+    // Reset returns adapt to 0.
+    restored.reset();
+    assert_eq!(restored.adapt(1), 0.0);
+}
+
+#[test]
+fn adaptive_random_mixed_network_agrees_between_dense_and_lazy() {
+    let edges = random_edges(42, 30, 120);
+    let make = |kernel| {
+        let mut fly = Fly::<f64>::new(network(&graph(30, &edges)), kernel, 7);
+        fly.set_release(Release {
+            adapt: 40.0,
+            ..Release::proposed()
+        })
+        .unwrap();
+        for neuron in 0..30 {
+            if neuron % 3 != 0 {
+                fly.set_graded(neuron, true).unwrap();
+            }
+        }
+        for neuron in 0..6 {
+            fly.drive(neuron, 40.0).unwrap();
+        }
+        fly.set_silenced(2, true).unwrap();
+        fly.set_current(1, 10.0).unwrap();
+        fly.readout_mut().count_neurons(Some(30));
+        fly
+    };
+    let mut dense = make(Kernel::Dense);
+    let mut lazy = make(Kernel::Lazy);
+    dense.advance(3_000).unwrap();
+    lazy.advance(3_000).unwrap();
+    // Unsilence neuron 2 mid-run to verify silenced sleeping adapt catch-up.
+    dense.set_silenced(2, false).unwrap();
+    lazy.set_silenced(2, false).unwrap();
+    dense.advance(2_000).unwrap();
+    lazy.advance(2_000).unwrap();
+    assert_eq!(
+        dense.readout().neuron_counts(),
+        lazy.readout().neuron_counts()
+    );
+    for neuron in 0..30 {
+        assert!(
+            (dense.voltage(neuron) - lazy.voltage(neuron)).abs() < 1e-5,
+            "neuron {neuron}: {} vs {}",
+            dense.voltage(neuron),
+            lazy.voltage(neuron)
+        );
+        assert!(
+            (dense.adapt(neuron) - lazy.adapt(neuron)).abs() < 1e-5,
+            "neuron {neuron} adapt: {} vs {}",
+            dense.adapt(neuron),
+            lazy.adapt(neuron)
+        );
+    }
+}
+
+#[test]
+fn field_pools_distinguish_wide_field_from_single_column_and_agree_between_kernels() {
+    // 4 photoreceptors (0..4) each inhibiting its own lamina cell (4..8).
+    // All 4 share a spatial pool (neighbours 0..4), tau = 30 ms.
+    let edges = [(0, 4, -40), (1, 5, -40), (2, 6, -40), (3, 7, -40)];
+    let compartments: Vec<FieldCompartment> = (0u32..4)
+        .map(|i| FieldCompartment {
+            sources: vec![(i, 1)],
+            neighbours: vec![0, 1, 2, 3],
+            members: vec![i],
+        })
+        .collect();
+    let run = |kernel, lit: &[u32], adapt: f64| {
+        let mut fly = Fly::<f64>::new(network(&graph(8, &edges)), kernel, 0);
+        fly.set_release(Release {
+            adapt,
+            ..Release::proposed()
+        })
+        .unwrap();
+        for n in 0..8 {
+            fly.set_graded(n, true).unwrap();
+        }
+        fly.set_field_pools(30.0, &compartments).unwrap();
+        fly.advance(1_000).unwrap();
+        for &n in lit {
+            fly.set_current(n, 20.0).unwrap();
+        }
+        fly.advance(3_000).unwrap();
+        fly
+    };
+
+    // Wide-field light: field potential follows mean (+20 mV) so photoreceptor
+    // terminal voltage u - f_c returns near 0 and L1 (neuron 4) returns to dark level.
+    let wide_dense = run(Kernel::Dense, &[0, 1, 2, 3], 0.0);
+    let wide_lazy = run(Kernel::Lazy, &[0, 1, 2, 3], 0.0);
+    assert!((wide_dense.field_potential(0).unwrap() - 20.0).abs() < 0.05);
+    assert!((wide_dense.voltage(4) - (-52.0 - 11.0)).abs() < 0.1);
+    for n in 0..8 {
+        assert!((wide_dense.voltage(n) - wide_lazy.voltage(n)).abs() < 1e-6);
+    }
+
+    // Single-column light: only 1 of 4 photoreceptors is lit, so f_c settles at +5 mV,
+    // leaving +15 mV across photoreceptor 0's terminal -> neuron 4 stays much lower!
+    let single_dense = run(Kernel::Dense, &[0], 0.0);
+    let single_lazy = run(Kernel::Lazy, &[0], 0.0);
+    assert!((single_dense.field_potential(0).unwrap() - 5.0).abs() < 0.05);
+    assert!(single_dense.voltage(4) < wide_dense.voltage(4) - 6.0);
+    for n in 0..8 {
+        assert!((single_dense.voltage(n) - single_lazy.voltage(n)).abs() < 1e-6);
+    }
+
+    // Combined H5 + H2: photoreceptor uses f_c (no double-subtraction -> steady
+    // wide-field release stays at tonic 80, NOT below tonic!).
+    let combo = run(Kernel::Lazy, &[0, 1, 2, 3], 50.0);
+    assert_eq!(combo.sent(0), 80);
+
+    // Checkpoint round-trip with field pools.
+    let bytes = single_lazy.checkpoint();
+    let mut restored = Fly::<f64>::new(network(&graph(8, &edges)), Kernel::Lazy, 99);
+    restored.restore(&bytes).unwrap();
+    assert_eq!(restored.state_hash(), single_lazy.state_hash());
+    assert_eq!(restored.field_potential(0), single_lazy.field_potential(0));
 }

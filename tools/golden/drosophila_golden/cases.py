@@ -19,6 +19,7 @@ class Release:
     span: float = 40.0
     rate: float = 10.0
     step: float = 0.25
+    adapt: float = 0.0
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -241,6 +242,46 @@ def graded_cases() -> list[Case]:
             graded=[0, 1, 2],
             trace=True,
             min_spikes=3,
+        ),
+        Case(
+            name="graded-adapt-chain",
+            description=(
+                "Adaptive graded release (release_adapt = 50 ms). Graded neuron 0 strongly "
+                "inhibits graded neuron 1 with -120 contacts, holding neuron 1 at -33 mV "
+                "(below the -20 mV fixed floor). Because release adapts to the steady voltage, "
+                "neuron 1 recovers tonic release onto graded neuron 2 (-40 contacts); when "
+                "input events raise neuron 0, neuron 1 hyperpolarises below its adapted "
+                "baseline and withdraws release, depolarising neuron 2 and firing spiking "
+                "neuron 3."
+            ),
+            neurons=4,
+            edges=[(0, 1, -120), (1, 2, -40), (2, 3, 25)],
+            steps=6000,
+            events=train(0, [3000, 3100, 3200]),
+            graded=[0, 1, 2],
+            release=Release(adapt=50.0),
+            trace=True,
+            min_spikes=1,
+        ),
+        Case(
+            name="graded-adapt-events",
+            description=(
+                "Adaptive graded release (release_adapt = 30 ms) with spikes, held currents "
+                "and silencing: spiking neuron 0 fires onto adapting graded neuron 1, which "
+                "excites spiking neuron 2; graded neuron 3 holds a current of +25 mV and "
+                "adapts back towards tonic release; silenced graded neuron 4 releases nothing."
+            ),
+            neurons=5,
+            edges=[(0, 1, 100), (1, 2, 25), (3, 2, 10), (4, 2, 100)],
+            steps=4000,
+            events=train(0, range(1000, 1600, 40)),
+            currents=[(3, 25.0)],
+            exempt=[0],
+            silenced=[4],
+            graded=[1, 3, 4],
+            release=Release(adapt=30.0),
+            trace=True,
+            min_spikes=15,
         ),
         random_graded_case(1),
     ]

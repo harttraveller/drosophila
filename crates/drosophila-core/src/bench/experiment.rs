@@ -37,7 +37,7 @@ use super::variant::{Hold, Variant};
 use crate::data::{GraphFile, Selector};
 use crate::harness::{Direction, Harness, Layout};
 use crate::kernel::{Kernel, Model};
-use crate::sim::{Fly, Options, Scenario, SimError, WorldRecording};
+use crate::sim::{Fly, Lamina, Light, Options, Scenario, SimError, WorldRecording};
 
 fn wrong(message: String) -> SimError {
     SimError::World(message)
@@ -841,9 +841,15 @@ impl Bench<'_> {
                                 hold: arms[arm].hold.clone(),
                             }];
                             all.extend(steps.iter().cloned());
-                            self.brain(fly, meter, *seconds, &all, *window)
+                            self.brain(fly, meter, *seconds, &all, &arms[arm].light, *window)
                         }
                         Protocol::World { scenario, .. } => {
+                            if arms[arm].light.iter().any(Light::is_timed) {
+                                return Err(wrong(format!(
+                                    "{}: variant {} uses timed light, which is only for a brain protocol",
+                                    experiment.name, arms[arm].name
+                                )));
+                            }
                             let scenario = scenario.as_deref().ok_or_else(|| {
                                 wrong(format!(
                                     "{}: the world protocol has no scenario",
@@ -936,6 +942,7 @@ impl Bench<'_> {
         mut meter: Meter,
         seconds: f64,
         steps: &[Step],
+        lights: &[Light],
         window: Option<[f64; 2]>,
     ) -> Result<Run, SimError> {
         let layout = fly.layout().clone();
@@ -975,10 +982,40 @@ impl Bench<'_> {
             }
             plans.push((step, slots, holds, false));
         }
-        // Collect all neurons touched by any step hold so overlapping holds sum
-        // rather than overwrite each other when a step starts or ends.
+        struct LightPlan {
+            from: f64,
+            until: Option<f64>,
+            current: f64,
+            rows: Vec<u32>,
+            senders: Vec<u32>,
+            on: bool,
+        }
+        let mut light_plans: Vec<LightPlan> = Vec::with_capacity(lights.len());
+        if !lights.is_empty() {
+            let graph = Arc::clone(fly.brain().network().graph());
+            let lamina = Lamina::of(self.file, &graph)?;
+            let senders = lamina.installed_senders(fly.brain())?;
+            for light in lights {
+                let (rows, chosen_senders) = lamina.light_targets(light, senders.as_deref())?;
+                light_plans.push(LightPlan {
+                    from: light.from.unwrap_or(0.0),
+                    until: light.until,
+                    current: light.current,
+                    rows,
+                    senders: chosen_senders,
+                    on: false,
+                });
+            }
+        }
+        let suppress_senders = matches!(
+            fly.condition(),
+            crate::harness::Condition::BlankInput | crate::harness::Condition::NoInput
+        );
+        // Collect all neurons and senders touched by any hold or light so
+        // overlapping holds/lights sum rather than overwrite each other.
         let mut held_rates: BTreeMap<u32, f64> = BTreeMap::new();
         let mut held_currents: BTreeMap<u32, f64> = BTreeMap::new();
+        let mut held_sender_currents: BTreeMap<u32, f64> = BTreeMap::new();
         for (_, _, holds, _) in &plans {
             for (hold, rows) in holds {
                 if hold.rate.is_none() && hold.current.is_none() {
@@ -997,6 +1034,14 @@ impl Bench<'_> {
                         held_currents.insert(row, 0.0);
                     }
                 }
+            }
+        }
+        for plan in &light_plans {
+            for &row in &plan.rows {
+                held_currents.insert(row, 0.0);
+            }
+            for &sender in &plan.senders {
+                held_sender_currents.insert(sender, 0.0);
             }
         }
         for index in 0..ticks {
@@ -1018,9 +1063,18 @@ impl Bench<'_> {
                     }
                 }
             }
+            for plan in &mut light_plans {
+                let active =
+                    now + 1e-9 >= plan.from && plan.until.is_none_or(|until| now + 1e-9 < until);
+                if active != plan.on {
+                    holds_changed = true;
+                    plan.on = active;
+                }
+            }
             if holds_changed {
                 held_rates.values_mut().for_each(|v| *v = 0.0);
                 held_currents.values_mut().for_each(|v| *v = 0.0);
+                held_sender_currents.values_mut().for_each(|v| *v = 0.0);
                 for (_, _, holds, on) in &plans {
                     if !*on {
                         continue;
@@ -1038,11 +1092,26 @@ impl Bench<'_> {
                         }
                     }
                 }
+                for plan in &light_plans {
+                    if !plan.on {
+                        continue;
+                    }
+                    for &row in &plan.rows {
+                        *held_currents.entry(row).or_insert(0.0) += plan.current;
+                    }
+                    let sender_current = if suppress_senders { 0.0 } else { plan.current };
+                    for &sender in &plan.senders {
+                        *held_sender_currents.entry(sender).or_insert(0.0) += sender_current;
+                    }
+                }
                 for (&row, &value) in &held_rates {
                     fly.drive(crate::harness::InputKind::Rate, &[row], value)?;
                 }
                 for (&row, &value) in &held_currents {
                     fly.drive(crate::harness::InputKind::Current, &[row], value)?;
+                }
+                for (&sender, &value) in &held_sender_currents {
+                    fly.brain_mut().set_sender_current(sender, value)?;
                 }
             }
             let acted = fly.tick(&sensors)?;

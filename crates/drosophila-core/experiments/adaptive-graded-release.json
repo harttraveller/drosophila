@@ -1,0 +1,528 @@
+{
+ "name": "adaptive graded release",
+ "about": "Tests hypotheses H2 (per-cell adaptive graded release that forgets a steady voltage) and H5 (blowfly lamina cartridge extracellular field potential, Weckstrom & Laughlin 2010, Calliphora) for Q032. The brain alone under the preset lineage, with every optic lobe cell graded and the outer photoreceptors stand-in installed in every arm so every column has six outer photoreceptors. Light is an experimenter's input: a current of 20 mV held on lit photoreceptors and their senders from 0.6 s to 1.1 s, after 0.6 s of dark settling, followed by 0.4 s back in the dark. Measures are averaged over the 100 ms onset window [0.62, 0.72] s; traces record all 75 ticks (0.0 to 1.5 s) to inspect dark settling, onset transients, steady-light adaptation, and OFF rebounds. Written before any code for H2 or H5 existed.",
+ "source": "vault/design/adaptive graded release.md; Yang et al. 2016; Pang et al. 2024; Behnia et al. 2014; Zheng et al. 2006; Zheng et al. 2009; Clark et al. 2011; Weckstrom & Laughlin 2010 (blowfly)",
+ "base": [
+  "lineage"
+ ],
+ "variants": [
+  {
+   "name": "dark, fixed release",
+   "about": "Every optic lobe cell graded, outer photoreceptors stand-in, fixed release (release_adapt = 0), no light.",
+   "graded": [
+    {
+     "superclass": [
+      "ol_intrinsic",
+      "ol_sensory"
+     ]
+    }
+   ],
+   "stand_ins": [
+    "outer photoreceptors"
+   ]
+  },
+  {
+   "name": "light, fixed release",
+   "about": "Wide-field light (+20 mV on all columns from 0.6 to 1.1 s) under fixed release.",
+   "extends": [
+    "dark, fixed release"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, adapt 100 ms",
+   "about": "H2: every graded cell's release baseline adapts to its voltage with tau = 100 ms (Clark et al. 2011, 50-100 ms high-pass in blowfly), dark.",
+   "extends": [
+    "dark, fixed release"
+   ],
+   "model": {
+    "release_adapt": 100.0
+   }
+  },
+  {
+   "name": "light, adapt 100 ms",
+   "about": "H2 at tau = 100 ms with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, adapt 100 ms"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "light, adapt 100 ms, L1 excitatory",
+   "about": "Mechanism control: H2 at tau = 100 ms with L1 made excitatory instead of inhibitory.",
+   "extends": [
+    "light, adapt 100 ms"
+   ],
+   "signs": [
+    {
+     "where": {
+      "type": [
+       "L1"
+      ]
+     },
+     "sign": 1
+    }
+   ]
+  },
+  {
+   "name": "light, adapt 100 ms, no release at rest",
+   "about": "Mechanism control: H2 at tau = 100 ms with release_rest = 0, so a cell at its adapted baseline releases nothing and cannot signal hyperpolarisation.",
+   "extends": [
+    "light, adapt 100 ms"
+   ],
+   "model": {
+    "release_rest": 0.0
+   }
+  },
+  {
+   "name": "dark, adapt 50 ms",
+   "about": "H2 at a faster time constant (tau = 50 ms), dark.",
+   "extends": [
+    "dark, fixed release"
+   ],
+   "model": {
+    "release_adapt": 50.0
+   }
+  },
+  {
+   "name": "light, adapt 50 ms",
+   "about": "H2 at tau = 50 ms with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, adapt 50 ms"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, adapt 250 ms",
+   "about": "H2 at a slower time constant (tau = 250 ms), dark.",
+   "extends": [
+    "dark, fixed release"
+   ],
+   "model": {
+    "release_adapt": 250.0
+   }
+  },
+  {
+   "name": "light, adapt 250 ms",
+   "about": "H2 at tau = 250 ms with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, adapt 250 ms"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, blowfly cartridge potential",
+   "about": "H5 (Weckstrom & Laughlin 2010, Calliphora blowfly): outer photoreceptor release subtracts a slow (30 ms) spatial mean (radius 4 hex steps, ~45 deg) of outer photoreceptors; no downstream adaptation, dark.",
+   "extends": [
+    "dark, fixed release"
+   ],
+   "stand_ins": [
+    "cartridge potential"
+   ]
+  },
+  {
+   "name": "light, blowfly cartridge potential",
+   "about": "H5 (blowfly) with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, blowfly cartridge potential"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "single column 18_19, blowfly cartridge potential",
+   "about": "H5 (blowfly) with light (+20 mV from 0.6 to 1.1 s) on one column (R 18_19), which barely moves the 45 deg field potential.",
+   "extends": [
+    "dark, blowfly cartridge potential"
+   ],
+   "light": [
+    {
+     "side": [
+      "R"
+     ],
+     "columns": [
+      "18_19"
+     ],
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "dark, blowfly cartridge potential + adapt 100 ms",
+   "about": "H5 (blowfly cartridge potential on outer photoreceptors) combined with H2 (tau = 100 ms adaptation on downstream graded cells), dark.",
+   "extends": [
+    "dark, blowfly cartridge potential"
+   ],
+   "model": {
+    "release_adapt": 100.0
+   }
+  },
+  {
+   "name": "light, blowfly cartridge potential + adapt 100 ms",
+   "about": "H5 + H2 with wide-field light (+20 mV from 0.6 to 1.1 s).",
+   "extends": [
+    "dark, blowfly cartridge potential + adapt 100 ms"
+   ],
+   "light": [
+    {
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  },
+  {
+   "name": "single column 18_19, blowfly cartridge potential + adapt 100 ms",
+   "about": "H5 + H2 with light (+20 mV from 0.6 to 1.1 s) on one column (R 18_19).",
+   "extends": [
+    "dark, blowfly cartridge potential + adapt 100 ms"
+   ],
+   "light": [
+    {
+     "side": [
+      "R"
+     ],
+     "columns": [
+      "18_19"
+     ],
+     "current": 20.0,
+     "from": 0.6,
+     "until": 1.1
+    }
+   ]
+  }
+ ],
+ "protocol": {
+  "brain": {
+   "seconds": 1.5,
+   "window": [
+    0.62,
+    0.72
+   ]
+  }
+ },
+ "read": {
+  "visual projection neurons": {
+   "superclass": [
+    "visual_projection"
+   ]
+  },
+  "central brain": {
+   "superclass": [
+    "cb_intrinsic"
+   ]
+  }
+ },
+ "read_voltage": {
+  "outer photoreceptors": {
+   "type": [
+    "R1-R6"
+   ]
+  },
+  "L1": {
+   "type": [
+    "L1"
+   ]
+  },
+  "L2": {
+   "type": [
+    "L2"
+   ]
+  },
+  "L3": {
+   "type": [
+    "L3"
+   ]
+  },
+  "L4": {
+   "type": [
+    "L4"
+   ]
+  },
+  "L5": {
+   "type": [
+    "L5"
+   ]
+  },
+  "Mi1": {
+   "type": [
+    "Mi1"
+   ]
+  },
+  "Tm3": {
+   "type": [
+    "Tm3"
+   ]
+  },
+  "Tm1": {
+   "type": [
+    "Tm1"
+   ]
+  },
+  "Tm2": {
+   "type": [
+    "Tm2"
+   ]
+  },
+  "Mi4": {
+   "type": [
+    "Mi4"
+   ]
+  },
+  "Mi9": {
+   "type": [
+    "Mi9"
+   ]
+  },
+  "Tm9": {
+   "type": [
+    "Tm9"
+   ]
+  },
+  "T4": {
+   "type": [
+    "T4a",
+    "T4b",
+    "T4c",
+    "T4d"
+   ]
+  },
+  "T5": {
+   "type": [
+    "T5a",
+    "T5b",
+    "T5c",
+    "T5d"
+   ]
+  },
+  "L1 of 18_19": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "L2 of 18_19": {
+   "type": [
+    "L2"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Mi1 of 18_19": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Tm1 of 18_19": {
+   "type": [
+    "Tm1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "Tm2 of 18_19": {
+   "type": [
+    "Tm2"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "18_19"
+   ]
+  },
+  "L1 of 13_16": {
+   "type": [
+    "L1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  },
+  "Mi1 of 13_16": {
+   "type": [
+    "Mi1"
+   ],
+   "side": [
+    "R"
+   ],
+   "optic_column": [
+    "13_16"
+   ]
+  }
+ },
+ "expect": [
+  {
+   "measure": "v:L1",
+   "variant": "light, adapt 100 ms",
+   "is": "lower",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises to light",
+   "source": "Yang et al. 2016 (c21); Pang et al. 2024 (c01)"
+  },
+  {
+   "measure": "v:L2",
+   "variant": "light, adapt 100 ms",
+   "is": "lower",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "L2 hyperpolarises to light",
+   "source": "Yang et al. 2016 (c21); Pang et al. 2024 (c01)"
+  },
+  {
+   "measure": "v:Mi1",
+   "variant": "light, adapt 100 ms",
+   "is": "higher",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Mi1 depolarises to light",
+   "source": "Behnia et al. 2014 (c01)"
+  },
+  {
+   "measure": "v:Tm3",
+   "variant": "light, adapt 100 ms",
+   "is": "higher",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Tm3 depolarises to light",
+   "source": "Behnia et al. 2014 (c01)"
+  },
+  {
+   "measure": "v:Tm1",
+   "variant": "light, adapt 100 ms",
+   "is": "lower",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Tm1 hyperpolarises to light",
+   "source": "Behnia et al. 2014 (c05)"
+  },
+  {
+   "measure": "v:Tm2",
+   "variant": "light, adapt 100 ms",
+   "is": "lower",
+   "than": "dark, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Tm2 hyperpolarises to light",
+   "source": "Behnia et al. 2014 (c05)"
+  },
+  {
+   "measure": "v:Mi1",
+   "variant": "light, adapt 100 ms, L1 excitatory",
+   "is": "lower",
+   "than": "light, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "mechanism control: flipping L1's sign to excitatory must remove disinhibition of Mi1",
+   "source": "vault/design/adaptive graded release.md"
+  },
+  {
+   "measure": "v:Tm3",
+   "variant": "light, adapt 100 ms, L1 excitatory",
+   "is": "lower",
+   "than": "light, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "mechanism control: flipping L1's sign to excitatory must remove disinhibition of Tm3",
+   "source": "vault/design/adaptive graded release.md"
+  },
+  {
+   "measure": "v:Mi1",
+   "variant": "light, adapt 100 ms, no release at rest",
+   "is": "lower",
+   "than": "light, adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "mechanism control: with release_rest = 0 a cell at its adapted baseline has no release to withdraw when hyperpolarised",
+   "source": "vault/design/adaptive graded release.md"
+  },
+  {
+   "measure": "v:L1",
+   "variant": "light, blowfly cartridge potential",
+   "is": "lower",
+   "than": "dark, blowfly cartridge potential",
+   "by": 0.5,
+   "in_fly": "L1 hyperpolarises transiently to light onset before the blowfly cartridge FP catches up",
+   "source": "Weckstrom & Laughlin 2010 (c24, c36, c44; blowfly)"
+  },
+  {
+   "measure": "v:L1 of 18_19",
+   "variant": "single column 18_19, blowfly cartridge potential",
+   "is": "lower",
+   "than": "light, blowfly cartridge potential",
+   "by": 0.5,
+   "in_fly": "spatial pooling over ~45 deg means a single lit column raises the cartridge FP much less than wide-field light, leaving a larger photoreceptor signal",
+   "source": "Weckstrom & Laughlin 2010 (c32, c43; blowfly)"
+  },
+  {
+   "measure": "v:Mi1 of 18_19",
+   "variant": "single column 18_19, blowfly cartridge potential + adapt 100 ms",
+   "is": "higher",
+   "than": "dark, blowfly cartridge potential + adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Mi1 depolarises to light in its column when H5 sets presynaptic terminal subtraction and H2 restores downstream working points",
+   "source": "Behnia et al. 2014 (c01); Weckstrom & Laughlin 2010 (c32)"
+  },
+  {
+   "measure": "v:Tm1 of 18_19",
+   "variant": "single column 18_19, blowfly cartridge potential + adapt 100 ms",
+   "is": "lower",
+   "than": "dark, blowfly cartridge potential + adapt 100 ms",
+   "by": 0.5,
+   "in_fly": "Tm1 hyperpolarises to light in its column under H5 + H2",
+   "source": "Behnia et al. 2014 (c05); Weckstrom & Laughlin 2010 (c32)"
+  }
+ ],
+ "seeds": 2,
+ "tick_ms": 20.0
+}

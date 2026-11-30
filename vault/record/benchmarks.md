@@ -251,3 +251,11 @@ The same command on the commit that gave the kernel senders, graded cells that a
 - **Every result hash is the one in the table above**, for all eight rows, with the same spikes and edges delivered: a fly with no sender runs as it did.
 - **Times** (wall seconds per simulated second, best of the runs; the machine was doing other work, and the dense rows are slower than above by more than this change could explain): silent 2.31 dense and 0.000 lazy; sugar 4.07 and 3.15; hubs 4.60 and 4.19; visual 4.46 and 4.00. Not repeated on a quiet machine.
 - **With the stand-in**: seven arms of two runs of one simulated second, every cell of the optic lobes graded, four of the arms with the stand-in's senders, took 79 s on twelve cores ([[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]]). One fly with senders against one without has not been timed ([[backlog]]).
+
+## Adaptive graded release and field pools in the kernel (2026-11-30)
+
+The same `bench_kernel` command after adding opt-in adaptive graded release (`release_adapt`) and extracellular field pools ([[adaptive graded release]]). No fly in the benchmark uses graded neurons, senders, adaptation or field pools.
+
+- **Every result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts and edges delivered.
+- **Times** (wall seconds per simulated second, best of 3): silent 2.284 dense and 0.000 lazy; sugar 3.749 dense and 2.905 lazy; hubs 4.174 dense and 3.981 lazy; visual 4.052 dense and 3.638 lazy. Lazy is slightly faster than on 2026-11-24.
+- **With adaptive graded release and cartridge field pools**: seventeen arms × 2 seeds × 1.5 s (16 arms with 95,501 graded optic-lobe neurons and 1,531 stand-in senders) took 391.6 s on twelve cores ([[fidelity]], section [[fidelity#34. Adaptive graded release (H2) and blowfly cartridge field potential (H5)|34]]). Adaptive runs cost more than fixed-release runs because cells remain inside their release range and active across the optic lobe instead of hitting the −20 mV floor and sleeping.
