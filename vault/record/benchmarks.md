@@ -284,3 +284,11 @@ The same `bench_kernel` command after adding opt-in per-neuron `release_adapt` (
 - **Baseline times** (`--seconds 1.0 --settle 0.5 --repeats 1`): silent 2.015 dense and 0.000 lazy; sugar 3.730 dense and 3.282 lazy; hubs 4.262 dense and 4.331 lazy; visual 4.082 dense and 3.963 lazy.
 - **Graded vision (`bench_kernel --vision`, 0.2 s, 3.45 billion graded edges delivered/s, 98,404 neurons awake/step under Lazy):** Dense runs in **24.973 s/sim-s** (`c2c13545532838e4`) vs Lazy **46.448 s/sim-s** (`a698255539ee549c`) — Dense is **1.86× faster** with identical spike counts (`200,325/s`).
 - **`vision` preset in `flybench` (`turn.json`, 1.0 s, seed 0):** dropped from **58.1 s** (Lazy, before optimisation) to **42.1 s** (Lazy, after release/overlay/hoist optimisations) to **22.1 s** (Dense, after `Bench::fly` selects Dense for graded variants) — **2.63× faster** end-to-end.
+
+## Per-neuron leak reversal potential (`v_leak`, 2026-12-01)
+
+The same `bench_kernel` command after adding opt-in per-neuron leak reversal potential offsets (`Fly::set_v_leak`, [[shunting and cell kinetics]], section [[shunting and cell kinetics#10. Per-neuron leak reversal potential|10]]). No fly in the benchmark sets `v_leak`.
+
+- **Every baseline result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts, edges delivered, and memory (`4.63 MiB` dense, `4.66 MiB` lazy).
+- **Times** (wall seconds per simulated second, best of 3): silent `2.132` dense and `0.000` lazy; sugar `3.737` dense and `3.170` lazy; hubs `4.350` dense and `4.278` lazy; visual `4.214` dense and `3.985` lazy.
+- **With `v_leak` + whole-optic-lobe shunting:** `lamina-leak-potential.json` (10 arms × 1 seed × 2.0 s) took `135.4 s` on twelve cores ([[fidelity]], section [[fidelity#39. Per-neuron leak potential (Borst 2025) and wide-field optic-lobe fan-in on MaleCNS|39]]).

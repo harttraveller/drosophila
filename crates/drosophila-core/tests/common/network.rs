@@ -115,6 +115,10 @@ pub struct Golden {
     pub cond_e_exc: Vec<f64>,
     #[serde(default)]
     pub cond_e_inh: Vec<f64>,
+    #[serde(default)]
+    pub v_leak_neurons: Vec<u32>,
+    #[serde(default)]
+    pub v_leak_mv: Vec<f64>,
     pub spike_steps: Vec<u32>,
     pub spike_neurons: Vec<u32>,
     pub v: Vec<f64>,
@@ -225,6 +229,9 @@ impl Golden {
             .zip(&self.cond_e_inh)
         {
             fly.set_conductance(neuron, e_exc, e_inh).unwrap();
+        }
+        for (&neuron, &mv) in self.v_leak_neurons.iter().zip(&self.v_leak_mv) {
+            fly.set_v_leak(neuron, mv).unwrap();
         }
         let events: Vec<(u64, u32)> = self
             .event_steps

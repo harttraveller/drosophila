@@ -226,6 +226,9 @@ pub struct Fly<R: Real> {
     pub(super) gain: Vec<R>,
     /// Per neuron, a held current in millivolts. Empty means none anywhere.
     pub(super) current: Vec<R>,
+    /// Per neuron, leak reversal potential offset relative to `v_rest`, in
+    /// millivolts (`Borst 2025#^c10`). Empty means 0 everywhere.
+    pub(super) v_leak: Vec<R>,
     pub(super) overlay: Overlay,
     /// The constants graded neurons release by.
     pub(super) release: Release,
@@ -270,6 +273,7 @@ impl<R: Real> Fly<R> {
             silenced: Flags::default(),
             gain: Vec::new(),
             current: Vec::new(),
+            v_leak: Vec::new(),
             overlay: Overlay::default(),
             release: Release::proposed(),
             graded: None,
@@ -434,6 +438,11 @@ impl<R: Real> Fly<R> {
         if self.kernel == Kernel::Lazy {
             for neuron in 0..self.current.len() {
                 if self.current[neuron] != R::ZERO {
+                    self.keep_awake(neuron);
+                }
+            }
+            for neuron in 0..self.v_leak.len() {
+                if self.v_leak[neuron] != R::ZERO {
                     self.keep_awake(neuron);
                 }
             }
@@ -638,6 +647,47 @@ impl<R: Real> Fly<R> {
         self.kinetics
             .as_deref()
             .map_or(self.net.model.tau_membrane, |k| k.tau_ms(index))
+    }
+
+    /// Sets one neuron's leak reversal potential offset relative to `v_rest`,
+    /// in millivolts (`0.0` restores the published default).
+    ///
+    /// Unlike [`Fly::set_current`] (an experimenter's stimulus), this is an
+    /// intrinsic membrane property (for instance, `L1`–`L3`'s `+30 mV`
+    /// depolarised leak reversal relative to medulla cells in `Borst 2025`).
+    pub fn set_v_leak(&mut self, neuron: u32, offset_mv: f64) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        let value = R::from_f64(offset_mv);
+        if !offset_mv.is_finite() || !value.to_f64().is_finite() {
+            return Err(KernelError::Model(format!(
+                "v_leak for neuron {neuron} is {offset_mv}; it must be finite"
+            )));
+        }
+        if self.v_leak.is_empty() && value == R::ZERO {
+            return Ok(());
+        }
+        if self.kernel == Kernel::Lazy {
+            if value != R::ZERO {
+                self.keep_awake(index);
+            } else {
+                self.catch_up_stored(index);
+            }
+        }
+        if self.v_leak.is_empty() {
+            self.v_leak = vec![R::ZERO; self.neuron_count()];
+        }
+        self.v_leak[index] = value;
+        if value == R::ZERO && self.v_leak.iter().all(|&v| v == R::ZERO) {
+            self.v_leak.clear();
+        }
+        Ok(())
+    }
+
+    /// One neuron's leak reversal potential offset relative to `v_rest`, in
+    /// millivolts (`0.0` by default).
+    pub fn v_leak(&self, neuron: u32) -> f64 {
+        let index = neuron as usize;
+        self.v_leak.get(index).map_or(0.0, |v| v.to_f64())
     }
 
     /// Marks one neuron as conductance-based with reversal potentials `e_exc`
@@ -1276,7 +1326,8 @@ impl<R: Real> Fly<R> {
         use std::mem::size_of;
         let ring: usize = self.ring.iter().map(|list| list.capacity() * 4).sum();
         self.cells.capacity() * size_of::<Cell<R>>()
-            + (self.gain.capacity() + self.current.capacity()) * size_of::<R>()
+            + (self.gain.capacity() + self.current.capacity() + self.v_leak.capacity())
+                * size_of::<R>()
             + (self.awake.capacity()
                 + self.touched.capacity()
                 + self.fired.capacity()
@@ -1594,6 +1645,16 @@ impl<R: Real> Fly<R> {
             } else {
                 out.u64(0);
             }
+        }
+        if !self.v_leak.is_empty() {
+            out.bytes(VLEAK);
+            let changed: Vec<u32> = (0u32..)
+                .zip(&self.v_leak)
+                .filter_map(|(neuron, &val)| (val != R::ZERO).then_some(neuron))
+                .collect();
+            let vals: Vec<R> = changed.iter().map(|&n| self.v_leak[n as usize]).collect();
+            out.u32s(&changed);
+            out.reals(&vals);
         }
         out.0
     }
@@ -1972,6 +2033,21 @@ impl<R: Real> Fly<R> {
                 _ => return fail("unknown per-neuron adapt flag in checkpoint"),
             }
         }
+        let mut v_leak = Vec::new();
+        if read.peek(VLEAK.len()) == Some(VLEAK) {
+            let _ = read.take(VLEAK.len())?;
+            let changed = read.u32s()?;
+            let vals: Vec<R> = read.reals()?;
+            if changed.len() != vals.len() || !in_range(&changed) {
+                return fail("its v_leak values do not fit the network");
+            }
+            if !changed.is_empty() {
+                v_leak = vec![R::ZERO; neurons];
+                for (&n, &v) in changed.iter().zip(&vals) {
+                    v_leak[n as usize] = v;
+                }
+            }
+        }
         read.finish()?;
 
         self.seed = seed;
@@ -1984,6 +2060,7 @@ impl<R: Real> Fly<R> {
         self.silenced = silenced;
         self.gain = gain;
         self.current = current;
+        self.v_leak = v_leak;
         self.overlay = overlay;
         if let Some(graded) = &graded {
             self.release = graded.release;
@@ -2026,6 +2103,8 @@ const KINETICS: &[u8] = b"KINETIC1";
 const CONDUCTANCE: &[u8] = b"COND\x00\x00\x01\x00";
 /// Per-neuron graded release adaptation overrides.
 const PER_ADAPT: &[u8] = b"ADAPT\x00\x01\x00";
+/// Per-neuron leak reversal potential offsets relative to `v_rest`.
+const VLEAK: &[u8] = b"VLEAK\x00\x01\x00";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

@@ -84,27 +84,29 @@ integrates `a` (the slow baseline voltage above rest) exactly alongside `v` and 
 
 
 EQUATIONS_WITH_PER_TAU = """
-dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
-dg/dt = (rho - g) / tau                 : volt (unless refractory)
-da/dt = (v - v_0 - a) / tau_adapt       : volt (unless refractory)
-t_mbr                                   : second
-tau_adapt                               : second
-rfc                                     : second
-i_held                                  : volt
-rho                                     : volt
-spiking                                 : boolean
+dv/dt = (v_0 + v_leak - v + g + i_held) / t_mbr : volt (unless refractory)
+dg/dt = (rho - g) / tau                          : volt (unless refractory)
+da/dt = (v - v_0 - a) / tau_adapt                : volt (unless refractory)
+t_mbr                                            : second
+tau_adapt                                        : second
+v_leak                                           : volt
+rfc                                              : second
+i_held                                           : volt
+rho                                              : volt
+spiking                                          : boolean
 """
-"""Used by a case with per-neuron `tau_membrane` and/or per-neuron `release_adapt`."""
+"""Used by a case with per-neuron `tau_membrane`, `release_adapt`, or `v_leak`."""
 
 
 EQUATIONS_CONDUCTANCE = """
-dv/dt = (v_0 - v + (g_e / e_exc) * (e_exc - (v - v_0)) + (g_i / (-e_inh)) * (e_inh - (v - v_0)) + i_held) / t_mbr : volt (unless refractory)
+dv/dt = (v_0 + v_leak - v + (g_e / e_exc) * (e_exc - (v - v_0)) + (g_i / (-e_inh)) * (e_inh - (v - v_0)) + i_held) / t_mbr : volt (unless refractory)
 dg_e/dt = (rho_e - g_e) / tau : volt (unless refractory)
 dg_i/dt = (rho_i - g_i) / tau : volt (unless refractory)
 g = g_e - g_i : volt
 t_mbr : second
 e_exc : volt
 e_inh : volt
+v_leak : volt
 rfc : second
 i_held : volt
 rho_e : volt
@@ -149,16 +151,17 @@ def run(case: Case, model: Model) -> Result:
     has_cond = bool(case.conductance)
     has_tau = bool(case.tau_membrane)
     has_per_adapt = bool(case.release_adapt)
-    if adapting and not (has_tau or has_per_adapt):
+    has_v_leak = bool(case.v_leak)
+    if adapting and not (has_tau or has_per_adapt or has_v_leak):
         namespace["tau_adapt"] = case.release.adapt * ms
-    if has_cond or has_tau or has_per_adapt:
+    if has_cond or has_tau or has_per_adapt or has_v_leak:
         namespace.pop("t_mbr", None)
     equations = EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS
     if has_cond:
         chosen = EQUATIONS_CONDUCTANCE
         method = "exponential_euler"
         reset_code = "v = v_rst; g_e = 0 * mV; g_i = 0 * mV"
-    elif has_tau or has_per_adapt:
+    elif has_tau or has_per_adapt or has_v_leak:
         chosen = EQUATIONS_WITH_PER_TAU
         method = "exact"
         reset_code = "v = v_rst; g = 0 * mV"
@@ -179,7 +182,7 @@ def run(case: Case, model: Model) -> Result:
         chosen,
         method=method,
         threshold="v > v_th and spiking"
-        if (case.graded or has_cond or has_tau or has_per_adapt)
+        if (case.graded or has_cond or has_tau or has_per_adapt or has_v_leak)
         else "v > v_th",
         reset=reset_code,
         # The name of the per-neuron variable holding the period. Brian2 has no type
@@ -193,20 +196,24 @@ def run(case: Case, model: Model) -> Result:
         neurons.g_e = 0 * mV
         neurons.g_i = 0 * mV
         neurons.t_mbr = model.tau_membrane * ms
+        neurons.v_leak = 0 * mV
         for neuron, exc_mv, inh_mv in case.conductance:
             neurons[neuron].e_exc = exc_mv * mV
             neurons[neuron].e_inh = inh_mv * mV
     else:
         neurons.g = 0 * mV
-        if has_tau or has_per_adapt:
+        if has_tau or has_per_adapt or has_v_leak:
             neurons.t_mbr = model.tau_membrane * ms
+            neurons.v_leak = 0 * mV
             default_tau_adapt = case.release.adapt if case.release.adapt > 0.0 else 100.0
             neurons.tau_adapt = default_tau_adapt * ms
             for neuron, adapt_ms in case.release_adapt:
                 neurons[neuron].tau_adapt = (adapt_ms if adapt_ms > 0.0 else 100.0) * ms
     for neuron, tau_ms in case.tau_membrane:
         neurons[neuron].t_mbr = tau_ms * ms
-    if adapting or ((has_tau or has_per_adapt) and not has_cond):
+    for neuron, leak_mv in case.v_leak:
+        neurons[neuron].v_leak = leak_mv * mV
+    if adapting or ((has_tau or has_per_adapt or has_v_leak) and not has_cond):
         neurons.a = 0 * mV
     neurons.rfc = model.refractory * ms
     for neuron in case.exempt:
@@ -214,7 +221,7 @@ def run(case: Case, model: Model) -> Result:
     for neuron, millivolts in case.currents:
         neurons[neuron].i_held = millivolts * mV
     objects: list[object] = [neurons]
-    if case.graded or has_cond or has_tau or has_per_adapt:
+    if case.graded or has_cond or has_tau or has_per_adapt or has_v_leak:
         neurons.spiking = [neuron not in set(case.graded) for neuron in range(case.neurons)]
     if case.graded:
         objects.append(graded_release(case, model, neurons, split_conductance=has_cond))

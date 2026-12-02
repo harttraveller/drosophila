@@ -46,6 +46,7 @@ impl<R: Real> Fly<R> {
             silenced,
             gain,
             current,
+            v_leak,
             overlay,
             graded,
             kinetics,
@@ -74,12 +75,23 @@ impl<R: Real> Fly<R> {
                 let g_old = cell.g;
                 let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
                 (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-                let held = if current.is_empty() {
+                let held = if current.is_empty() && v_leak.is_empty() {
                     R::ZERO
                 } else {
-                    let c = current[neuron];
-                    cell.u += c * k.charge;
-                    c
+                    let c = if current.is_empty() {
+                        R::ZERO
+                    } else {
+                        current[neuron]
+                    };
+                    let d = if v_leak.is_empty() {
+                        c
+                    } else {
+                        c + v_leak[neuron]
+                    };
+                    if d != R::ZERO {
+                        cell.u += d * k.charge;
+                    }
+                    d
                 };
                 match graded.as_deref_mut() {
                     Some(graded) if graded.is_graded(neuron) => {
@@ -113,6 +125,7 @@ impl<R: Real> Fly<R> {
             let any_adapting = graded.any_adapting();
             let has_gain = !gain.is_empty();
             let has_current = !current.is_empty();
+            let has_v_leak = !v_leak.is_empty();
             let scale = graded.scale;
             let rest = graded.release.rest;
             let rel_step = graded.release.step;
@@ -124,11 +137,14 @@ impl<R: Real> Fly<R> {
                 }
                 let u_old = cell.u;
                 let g_old = cell.g;
-                let held = if has_current {
+                let mut held = if has_current {
                     current[neuron]
                 } else {
                     R::ZERO
                 };
+                if has_v_leak {
+                    held += v_leak[neuron];
+                }
                 let kind = graded.kind[neuron];
                 if let Some(cond) = conductance.as_deref_mut()
                     && let Some(params) = cond.params(neuron)
@@ -237,11 +253,14 @@ impl<R: Real> Fly<R> {
                 }
                 let u_old = cell.u;
                 let g_old = cell.g;
-                let held = if current.is_empty() {
+                let mut held = if current.is_empty() {
                     R::ZERO
                 } else {
                     current[neuron]
                 };
+                if !v_leak.is_empty() {
+                    held += v_leak[neuron];
+                }
                 if let Some(cond) = conductance.as_deref_mut()
                     && let Some(params) = cond.params(neuron)
                 {

@@ -1,0 +1,334 @@
+{
+  "name": "lamina leak potential",
+  "about": "Tests Borst 2025's biophysical optic-lobe resting architecture (c09-c10, c22-c23, c35): every ol_intrinsic neuron is half-wave rectified at u = 0 mV (shared -50 mV release threshold), while lamina cells L1-L3 have a +30 mV depolarised leak reversal potential (v_leak = +30 mV, E_leak = -20 mV vs -50 mV elsewhere). Compares pure Borst 2025 (zero release_adapt, release_rest = 0 mV, whole-ol_intrinsic conductance shunting +44 / -20 mV with -6 mV on T4/T5, slow tau_m = 100 ms on L3/Mi4/Mi9/Tm9/CT1/C3) across release_rate = 10, 25, 40 Hz/mV, plus a tonic-adapting L1/L2 variant (100 ms high-pass on L1/L2 approximating the H-current sag), against the current vision preset on a rotating striped drum (turn.json, 2.0 s, photoreceptors only).",
+  "source": "Borst 2025 (c09 shared -50 mV rectified release threshold, c10 E_leak = -20 mV in L1-L3 vs -50 mV elsewhere, c22-c23/c35 lamina-only H-current vs sustained L3/Mi4/Mi9/Tm9), Fendl 2020 (c28-c33), Groschner 2022 (c19), Gruntman 2018 (c16, c22, c36), Zhao 2025",
+  "base": [
+    "lineage"
+  ],
+  "variants": [
+    {
+      "name": "intact",
+      "about": "Current vision preset baseline (tonic L1-L3/Mi9, global release_adapt = 100 ms, T4/T5 shunting only), drum left (+1 rad/s)",
+      "extends": [
+        "vision"
+      ],
+      "scenario": {
+        "seconds": 2.0,
+        "flip": false
+      }
+    },
+    {
+      "name": "vision_right",
+      "about": "Current vision preset baseline, drum right (-1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "borst_pure_rate10_left",
+      "about": "Pure Borst 2025 architecture at release_rate = 10 Hz/mV: all ol_intrinsic half-wave rectified, release_adapt = 0 ms, release_rest = 0 mV, v_leak = +30 mV on L1-L3, whole-ol_intrinsic shunting (+44 / -20 mV; -6 mV on T4/T5), slow tau_m = 100 ms on L3/Mi4/Mi9/Tm9/CT1/C3, drum left (+1 rad/s)",
+      "model": {
+        "release_adapt": 0.0,
+        "release_rest": 0.0,
+        "release_rate": 10.0
+      },
+      "graded_rectified": [
+        {
+          "superclass": [
+            "ol_intrinsic"
+          ]
+        }
+      ],
+      "graded": [
+        {
+          "superclass": [
+            "ol_sensory"
+          ]
+        }
+      ],
+      "v_leak": [
+        {
+          "where": {
+            "type": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "mv": 30.0
+        }
+      ],
+      "tau_membrane": [
+        {
+          "where": {
+            "type": [
+              "L3",
+              "Mi4",
+              "Mi9",
+              "Tm9",
+              "CT1",
+              "C3"
+            ]
+          },
+          "tau_ms": 100.0
+        }
+      ],
+      "conductance": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -20.0
+        },
+        {
+          "where": {
+            "type": [
+              "T4a",
+              "T4b",
+              "T4c",
+              "T4d",
+              "T5a",
+              "T5b",
+              "T5c",
+              "T5d"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -6.0
+        }
+      ],
+      "stand_ins": [
+        "outer photoreceptors",
+        "phototransduction"
+      ],
+      "scenario": {
+        "seconds": 2.0,
+        "flip": false,
+        "optics": {
+          "geometry": "measured",
+          "acceptance_deg": 5.7
+        },
+        "hear": {
+          "ommatidium": true,
+          "flow_yaw": false,
+          "flow_pitch": false,
+          "loom_size": false,
+          "loom_expansion": false,
+          "target_size": false
+        }
+      }
+    },
+    {
+      "name": "borst_pure_rate10_right",
+      "about": "Pure Borst 2025 architecture at release_rate = 10 Hz/mV, drum right (-1 rad/s)",
+      "extends": [
+        "borst_pure_rate10_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "borst_pure_rate25_left",
+      "about": "Pure Borst 2025 architecture at release_rate = 25 Hz/mV, drum left (+1 rad/s)",
+      "extends": [
+        "borst_pure_rate10_left"
+      ],
+      "model": {
+        "release_rate": 25.0
+      }
+    },
+    {
+      "name": "borst_pure_rate25_right",
+      "about": "Pure Borst 2025 architecture at release_rate = 25 Hz/mV, drum right (-1 rad/s)",
+      "extends": [
+        "borst_pure_rate25_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "borst_pure_rate40_left",
+      "about": "Pure Borst 2025 architecture at release_rate = 40 Hz/mV, drum left (+1 rad/s)",
+      "extends": [
+        "borst_pure_rate10_left"
+      ],
+      "model": {
+        "release_rate": 40.0
+      }
+    },
+    {
+      "name": "borst_pure_rate40_right",
+      "about": "Pure Borst 2025 architecture at release_rate = 40 Hz/mV, drum right (-1 rad/s)",
+      "extends": [
+        "borst_pure_rate40_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "borst_adapt_l1l2_left",
+      "about": "Borst 2025 v_leak = +30 mV on L1-L3 with tonic adapting L1/L2 (release_rest = 20 mV, release_adapt = 100 ms on L1/L2 only, all other ol_intrinsic rectified non-adapting) at release_rate = 25 Hz/mV, drum left (+1 rad/s)",
+      "extends": [
+        "borst_pure_rate25_left"
+      ],
+      "model": {
+        "release_rest": 20.0
+      },
+      "graded": [
+        {
+          "type": [
+            "L1",
+            "L2"
+          ]
+        }
+      ],
+      "release_adapt": [
+        {
+          "where": {
+            "type": [
+              "L1",
+              "L2"
+            ]
+          },
+          "tau_ms": 100.0
+        }
+      ]
+    },
+    {
+      "name": "borst_adapt_l1l2_right",
+      "about": "Borst 2025 v_leak = +30 mV on L1-L3 with tonic adapting L1/L2 at release_rate = 25 Hz/mV, drum right (-1 rad/s)",
+      "extends": [
+        "borst_adapt_l1l2_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "HS_L": { "type": ["HSE", "HSN", "HSS"], "side": ["L"] },
+    "HS_R": { "type": ["HSE", "HSN", "HSS"], "side": ["R"] },
+    "H2_L": { "type": ["H2"], "side": ["L"] },
+    "H2_R": { "type": ["H2"], "side": ["R"] },
+    "VS_L": { "type": ["VS"], "side": ["L"] },
+    "VS_R": { "type": ["VS"], "side": ["R"] }
+  },
+  "read_voltage": {
+    "L1_L": { "type": ["L1"], "side": ["L"] },
+    "L2_L": { "type": ["L2"], "side": ["L"] },
+    "L3_L": { "type": ["L3"], "side": ["L"] },
+    "L5_L": { "type": ["L5"], "side": ["L"] },
+    "Mi1_L": { "type": ["Mi1"], "side": ["L"] },
+    "Tm3_L": { "type": ["Tm3"], "side": ["L"] },
+    "Mi4_L": { "type": ["Mi4"], "side": ["L"] },
+    "Mi9_L": { "type": ["Mi9"], "side": ["L"] },
+    "Tm1_L": { "type": ["Tm1"], "side": ["L"] },
+    "Tm9_L": { "type": ["Tm9"], "side": ["L"] },
+    "T4a_L": { "type": ["T4a"], "side": ["L"] },
+    "T4b_L": { "type": ["T4b"], "side": ["L"] },
+    "T4a_R": { "type": ["T4a"], "side": ["R"] },
+    "T4b_R": { "type": ["T4b"], "side": ["R"] },
+    "T5a_L": { "type": ["T5a"], "side": ["L"] },
+    "T5b_L": { "type": ["T5b"], "side": ["L"] },
+    "T5a_R": { "type": ["T5a"], "side": ["R"] },
+    "T5b_R": { "type": ["T5b"], "side": ["R"] }
+  },
+  "expect": [
+    {
+      "variant": "borst_pure_rate25_left",
+      "measure": "v:T4a_L",
+      "is": "higher",
+      "than": "borst_pure_rate25_right",
+      "by": 0.1
+    },
+    {
+      "variant": "borst_pure_rate25_right",
+      "measure": "v:T4b_L",
+      "is": "higher",
+      "than": "borst_pure_rate25_left",
+      "by": 0.1
+    },
+    {
+      "variant": "borst_pure_rate25_left",
+      "measure": "v:T5a_L",
+      "is": "higher",
+      "than": "borst_pure_rate25_right",
+      "by": 0.1
+    },
+    {
+      "variant": "borst_pure_rate25_left",
+      "measure": "HS_L",
+      "is": "higher",
+      "than": "borst_pure_rate25_right",
+      "by": 0.5
+    },
+    {
+      "variant": "borst_pure_rate25_right",
+      "measure": "HS_R",
+      "is": "higher",
+      "than": "borst_pure_rate25_left",
+      "by": 0.5
+    },
+    {
+      "variant": "borst_pure_rate25_left",
+      "measure": "v:Mi9_L",
+      "is": "above",
+      "value": 0.5
+    }
+  ],
+  "seeds": 1
+}

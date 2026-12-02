@@ -1492,3 +1492,56 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 2. **Raising the unmeasured global `release_rate` (`graded-gain-shunt`, 6 arms, 119.3 s):**
    - `tonic_mi4_50ms` at `release_rate = 25 Hz/mV` (`T4`/`T5` shunting only): **all four horizontal LPTC groups fired higher in their biological preferred direction** (`HS_L` `16.8` vs `16.2 Hz`; `HS_R` `30.2` vs `15.7 Hz` [`+14.5 Hz`]; `H2_L` `10.5` vs `8.00 Hz` [`+2.5 Hz`]; `H2_R` `5.00` vs `2.00 Hz` [`+3.0 Hz`]), and `v:T5a_R` (`−2.36` vs `−2.50 mV`, `+0.14 mV`) and `v:T5b_R` (`−2.73` vs `−2.85 mV`, `+0.12 mV`) exceeded `0.1 mV` — at the cost of additive `L1` blowing up to `−158 mV` and whole-brain spikes jumping to `183,716–194,016 spikes/s`.
    - Adding whole-`ol_intrinsic` shunting (`+44 / −20 mV`, `−6 mV` on `T4`/`T5`) at `release_rate = 25 Hz/mV` kept `L1` bounded at `−17.6 mV` and spikes quiet at `12,248–12,885 spikes/s` while keeping both `HS_L` (`1.50` vs `1.33 Hz`) and `HS_R` (`2.50` vs `1.83 Hz`) preferring front-to-back motion — but tonic `release_rest = 20 mV` (`80` resting steps) on inhibitory `Mi4`/`CT1`/`C3`/`Mi9` against rectified `0`-step `Mi1`/`Tm3` pinned `T4` near `e_inh = −6 mV` (`−4.18` to `−4.44 mV`; `−4.68` to `−4.87 mV` at `release_rate = 40 Hz/mV`).
+
+## 39. Per-neuron leak potential (Borst 2025) and wide-field optic-lobe fan-in on MaleCNS
+
+2026-12-01, for [[Q023 photoreceptor columns|Q023]] and [[Q032 where a graded cell rests|Q032]] ([[shunting and cell kinetics]], section [[shunting and cell kinetics#10. Per-neuron leak reversal potential|10]]). `crates/drosophila-core/experiments/lamina-leak-potential.json`, run via `target/release/flybench run crates/drosophila-core/experiments/lamina-leak-potential.json --seeds 1` on MaleCNS graph `48585d6a`, harness `f80da04e`, base `lineage` (`turn.json`, `2.0 s`, `flip = false`, `walk_drive = 0.5`, photoreceptors only, `Zhao 2025` measured optics, `5.7°` blur, `"outer photoreceptors"`, `"phototransduction"`). Compares `vision` baseline against pure [[Borst 2025]] (`release_adapt = 0 ms`, `release_rest = 0 mV`, all `ol_intrinsic` half-wave rectified, `v_leak = +30 mV` on `L1`–`L3`, whole-`ol_intrinsic` conductance shunting `+44 / −20 mV` with `−6 mV` on `T4`/`T5`, slow `tau_m = 100 ms` on `L3`/`Mi4`/`Mi9`/`Tm9`/`CT1`/`C3`) at `release_rate = 10, 25, 40 Hz/mV`, plus a tonic-adapting `L1`/`L2` arm (`release_rest = 20 mV`, `release_adapt = 100 ms` on `L1`/`L2` only, `release_rate = 25 Hz/mV`).
+
+**Main experiment (`lamina-leak-potential.json`, 10 arms × 1 seed × 2.0 s, 135.4 s).** Left = `+1 rad/s`, Right = `−1 rad/s`.
+
+| Measure | `vision` L | `vision` R | `pure10` L | `pure10` R | `pure25` L | `pure25` R | `pure40` L | `pure40` R | `adaptL1L2` L | `adaptL1L2` R |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v:L1_L` | −37.0 | −36.9 | **+0.906** | **+0.890** | −8.31 | −8.32 | −11.8 | −11.8 | −14.1 | −14.1 |
+| `v:L2_L` | −43.1 | −43.1 | **+0.085** | **+0.069** | −8.53 | −8.54 | −11.9 | −11.9 | −14.9 | −14.9 |
+| `v:L3_L` | −4.64 | −4.63 | **+13.0** | **+13.0** | **+4.97** | **+4.98** | **+2.09** | **+2.09** | +3.82 | +3.82 |
+| `v:L5_L` | −4.30 | −4.31 | −0.696 | −0.688 | −0.782 | −0.782 | −1.11 | −1.11 | −3.94 | −3.94 |
+| `v:Mi1_L` | −14.1 | −14.3 | −1.50 | −1.49 | −2.64 | −2.64 | −4.20 | −4.20 | −13.4 | −13.4 |
+| `v:Tm3_L` | −13.2 | −13.4 | −1.99 | −1.98 | −2.13 | −2.12 | −2.49 | −2.49 | −12.5 | −12.5 |
+| `v:Mi4_L` | −6.82 | −6.78 | −3.07 | −3.07 | −5.29 | −5.30 | −6.67 | −6.67 | −8.74 | −8.74 |
+| `v:Mi9_L` | +6.81 | +6.82 | **+1.78** | **+1.79** | −0.533 | −0.530 | −2.08 | −2.08 | −3.04 | −3.04 |
+| `v:Tm1_L` | +9.31 | +9.18 | −2.15 | −2.16 | −4.02 | −4.02 | −4.75 | −4.74 | +1.63 | +1.63 |
+| `v:Tm9_L` | +3.83 | +3.86 | **+0.634** | **+0.634** | −0.981 | −0.996 | −2.15 | −2.14 | −2.74 | −2.74 |
+| `v:T4a_L` | −2.06 | −2.05 | −1.43 | −1.43 | −2.20 | −2.21 | −2.61 | −2.61 | −3.16 | −3.16 |
+| `v:T4b_L` | −2.51 | −2.44 | −1.38 | −1.38 | −2.13 | −2.13 | −2.55 | −2.54 | −3.05 | −3.05 |
+| `v:T5a_L` | −0.264 | −0.235 | −1.68 | −1.68 | −2.70 | −2.71 | −3.17 | −3.16 | −2.79 | −2.79 |
+| `v:T5b_L` | −0.784 | −0.657 | −1.68 | −1.68 | −2.73 | −2.74 | −3.22 | −3.21 | −2.86 | −2.86 |
+| `HS_L` | 4.50 | 4.83 | 0.00 | 0.00 | 0.00 | 0.00 | 0.333 | 0.333 | 0.833 | 0.833 |
+| `HS_R` | 8.00 | 7.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.333 | 0.333 | 0.833 | 0.833 |
+| `H2_L` / `H2_R` | 2.50 / 0.00 | 0.500 / 0.00 | 0 / 0 | 0 / 0 | 0.50 / 0.50 | 0.50 / 0.50 | 0.50 / 0.50 | 0.50 / 0.50 | 0.50 / 0.50 | 0.50 / 0.50 |
+| `leaps` | 2.00 | 1.00 | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | 1.00 | 1.00 |
+| `act:takeoff` | 0.500 | 0.500 | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | 0.500 | 0.500 |
+| `spikes` | 14,050 | 13,520 | **7,592** | **7,805** | 8,959 | 9,074 | 8,641 | 8,550 | 19,831 | 19,836 |
+
+- **Expectations: 0 of 6 met.** Every `borst_pure_*` arm had `0` spurious motor bursts (`leaps`, `takeoff`, `jump`, `abdomen_bend`, `proboscis_extend`, `song.pulse` all `0.000`) and quiet whole-brain spiking (`7,592–9,074 spikes/s`), and at `release_rate = 10` `L1`–`L3` rested positive (`+0.91 / +0.085 / +13.0 mV`) and naturally drove `Mi9` (`+1.78 mV`) and `Tm9` (`+0.634 mV`). Yet `Mi1`, `Tm3`, `Mi4`, `Tm1`, `T4`, and `T5` sat negative (`−1.38` to `−6.67 mV`) and `HS` was silent (`0–0.33 Hz`).
+
+**Follow-up diagnostics (MaleCNS connectome fan-in + scratch runs on `turn.json`, seed 0):**
+
+1. **Operating-point check (`diag-borst-operating-point`, 4 arms × 1.5 s, 47.0 s):** applying input gain `0.25` to `L1`/`L2` under `borst_pure_rate25` lifted `L1`/`L2`/`L3` to `+6.46 / +4.62 / +5.05 mV` (preventing uniform-weight `R1-R6`'s ~`135–145` contacts from pinning `L1`/`L2` negative), yet `L5` (`−3.47 mV`), `Mi1` (`−7.57 mV`), `Tm3` (`−7.15 mV`), `Tm1` (`−2.87 mV`), `Tm2` (`−3.67 mV`), `T4a_L` (`−2.49 mV`), and `T5a_L` (`−2.84 mV`) remained negative (even with `+10 mV` `v_leak` added on `Mi1`/`Tm3`, `Mi1` was `−3.38 mV` and `Tm3` `−1.54 mV`).
+2. **Wide-field inhibitor fan-in and voltage check (`diag-widefield-voltages`, 1.0 s, 29.4 s):** inspecting MaleCNS incoming contact counts and measuring cell voltages under the same `L1`/`L2` gain `0.25` run revealed why columnar medulla and `T4`/`T5` cells were pinned below `0 mV`:
+
+| Cell type (L side) | Cells (`n_L`) | Exc contacts/cell | Inh contacts/cell | `L2+L3` contacts/cell | Mean voltage (mV) |
+|---|---:|---:|---:|---:|---:|
+| `CT1` (GABA) | 1 | **77,156** | 4,162 | 0 | **+17.7** |
+| `Dm4` (Glu) | 51 | 354 | 193 | 237 | **+11.2** |
+| `Dm12` (Glu) | 139 | 335 | 256 | 256 | **+10.9** |
+| `Dm17` (Glu) | 4 | **6,430** | 2,308 | **3,640** | **+9.92** |
+| `Dm6` (Glu) | 33 | **2,456** | 637 | **2,022** | **+6.47** |
+| `Dm15` (Glu) | 243 | 124 | 62 | 115 | **+5.24** |
+| `Pm2b` (GABA) | 59 | **3,567** | 643 | 0 | **+3.45** |
+| `Pm2a` (GABA) | 110 | **2,452** | 636 | 0 | **+2.95** |
+| `Tm1` (ACh, columnar) | 887 | 130 | 231 | 108 | −2.82 |
+| `Mi1` (ACh, columnar) | 886 | 124 | 254 | 21 | −7.61 |
+| `T4a` (ACh, columnar) | 835 | 122 | 105 | 0 | −2.48 |
+| `T5a` (ACh, columnar) | 826 | 122 | 77 | 0 | −2.82 |
+
+**Verification.** `graded-v-leak` matches Brian2 `method="exponential_euler"` spike-for-spike and within `< 1e-9 mV` at every step (24/24 golden files passing). All 8 baseline `bench_kernel` hashes remain bit-identical ([[benchmarks]]).

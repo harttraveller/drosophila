@@ -1,4 +1,5 @@
 .local
+.claude
 
 # the vault: what was fetched for each source (papers, data, cloned repositories) is not committed
 vault/source/*/data/

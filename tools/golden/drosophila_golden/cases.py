@@ -55,6 +55,8 @@ class Case:
     """Per-neuron graded release adaptation time constants as (neuron, ms), overriding release.adapt (0.0 = sustained)."""
     conductance: Sequence[tuple[int, float, float]] = ()
     """Conductance-based neurons as (neuron, e_exc_mv, e_inh_mv) relative to v_rest."""
+    v_leak: Sequence[tuple[int, float]] = ()
+    """Per-neuron leak reversal potential offsets as (neuron, mv) relative to v_rest."""
     release: Release = Release()
     """The constants the graded neurons release by."""
     trace: bool = False
@@ -403,6 +405,44 @@ def graded_cases() -> list[Case]:
             release=Release(adapt=100.0),
             trace=True,
             min_spikes=10,
+        ),
+        Case(
+            name="graded-v-leak",
+            description=(
+                "Per-neuron leak reversal potential offset (Borst 2025: v_leak = +30 mV on "
+                "lamina-like neuron 1) combined with conductance-based shunting and slow membrane "
+                "kinetics. Tonic photoreceptor-like neuron 0 inhibits neuron 1 (-60 contacts); "
+                "neuron 1 (v_leak = +30 mV, rectified) inhibits neuron 2 (-80 contacts, v_leak = "
+                "+12 mV, tau_m = 60 ms) and excites neuron 3 (+40 contacts, T4-like e_inh = -6 mV); "
+                "neurons 2 and 3 excite spiking readout neuron 4. Light-like events on neuron 0 "
+                "hyperpolarise neuron 1 across its elevated leak-to-chloride driving force and "
+                "disinhibit neuron 2."
+            ),
+            neurons=5,
+            edges=[
+                (0, 1, -60),
+                (1, 2, -80),
+                (1, 3, 40),
+                (2, 3, 50),
+                (2, 4, 80),
+                (3, 4, 80),
+            ],
+            steps=4000,
+            events=train(0, [1000, 1100, 1200, 1300, 1400, 1500]),
+            graded=[0, 1, 2, 3],
+            rectified=[1, 2, 3],
+            tau_membrane=[(2, 60.0)],
+            conductance=[
+                (0, 44.0, -20.0),
+                (1, 44.0, -20.0),
+                (2, 44.0, -20.0),
+                (3, 44.0, -6.0),
+                (4, 44.0, -20.0),
+            ],
+            v_leak=[(1, 30.0), (2, 12.0)],
+            release=Release(adapt=0.0),
+            trace=True,
+            min_spikes=5,
         ),
         random_graded_case(1),
     ]

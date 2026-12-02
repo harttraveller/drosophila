@@ -3,8 +3,7 @@
   "showUnsupportedFiles": true,
   "userIgnoreFilters": [
     "/source/.*/repo/",
-    "/source/.*/data/",
-    "/source/.*/paper/"
+    "/source/.*/data/"
   ],
   "readableLineLength": false
 }

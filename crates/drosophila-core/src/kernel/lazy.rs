@@ -249,6 +249,7 @@ impl<R: Real> Fly<R> {
             silenced,
             gain,
             current,
+            v_leak,
             overlay,
             graded,
             kinetics,
@@ -265,6 +266,8 @@ impl<R: Real> Fly<R> {
         // Once this step's update is done, a neuron's state accounts for this many.
         let next = now + 1;
         let has_fields = graded.as_deref().is_some_and(Graded::has_fields);
+        let has_current = !current.is_empty();
+        let has_v_leak = !v_leak.is_empty();
 
         // 1. Update and 2. threshold, for the neurons that are awake. Each then
         // stays awake, goes to sleep, or fires.
@@ -277,19 +280,18 @@ impl<R: Real> Fly<R> {
                     let neuron = awake[index];
                     let idx = neuron as usize;
                     let cell = &mut cells[idx];
-                    let held = !current.is_empty() && current[idx] != R::ZERO;
+                    let cur = if has_current { current[idx] } else { R::ZERO };
+                    let leak = if has_v_leak { v_leak[idx] } else { R::ZERO };
+                    let held = cur != R::ZERO || leak != R::ZERO;
+                    let held_val = cur + leak;
                     let level = graded.as_deref().map(|graded| graded.level(idx, gain));
                     if now >= cell.frozen_until {
                         let u_old = cell.u;
                         let g_old = cell.g;
                         (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-                        let held_val = if held {
-                            let c = current[idx];
-                            cell.u += c * k.charge;
-                            c
-                        } else {
-                            R::ZERO
-                        };
+                        if held_val != R::ZERO {
+                            cell.u += held_val * k.charge;
+                        }
                         if let Some(graded) = graded.as_deref_mut()
                             && graded.is_graded(idx)
                             && graded.any_adapting()
@@ -335,7 +337,6 @@ impl<R: Real> Fly<R> {
             } else if let Some(graded) = graded.as_deref_mut() {
                 let any_adapting = graded.any_adapting();
                 let has_gain = !gain.is_empty();
-                let has_current = !current.is_empty();
                 let scale = graded.scale;
                 let rest = graded.release.rest;
                 let rel_step = graded.release.step;
@@ -354,8 +355,10 @@ impl<R: Real> Fly<R> {
                     let neuron = awake[index];
                     let idx = neuron as usize;
                     let cell = &mut cells[idx];
-                    let held_val = if has_current { current[idx] } else { R::ZERO };
-                    let held = held_val != R::ZERO;
+                    let cur = if has_current { current[idx] } else { R::ZERO };
+                    let leak = if has_v_leak { v_leak[idx] } else { R::ZERO };
+                    let held_val = cur + leak;
+                    let held = cur != R::ZERO || leak != R::ZERO;
                     let kind = graded.kind[idx];
                     let cond_params = conductance.as_deref().and_then(|c| c.params(idx));
                     let level = if cond_params.is_none() {
@@ -538,12 +541,10 @@ impl<R: Real> Fly<R> {
                     let neuron = awake[index];
                     let idx = neuron as usize;
                     let cell = &mut cells[idx];
-                    let held_val = if current.is_empty() {
-                        R::ZERO
-                    } else {
-                        current[idx]
-                    };
-                    let held = held_val != R::ZERO;
+                    let cur = if has_current { current[idx] } else { R::ZERO };
+                    let leak = if has_v_leak { v_leak[idx] } else { R::ZERO };
+                    let held_val = cur + leak;
+                    let held = cur != R::ZERO || leak != R::ZERO;
                     if now >= cell.frozen_until {
                         step_awake_cell(
                             idx,
@@ -592,11 +593,9 @@ impl<R: Real> Fly<R> {
             for &neuron in awake.iter() {
                 let idx = neuron as usize;
                 let cell = &mut cells[idx];
-                let held_val = if current.is_empty() {
-                    R::ZERO
-                } else {
-                    current[idx]
-                };
+                let cur = if has_current { current[idx] } else { R::ZERO };
+                let leak = if has_v_leak { v_leak[idx] } else { R::ZERO };
+                let held_val = cur + leak;
                 if now >= cell.frozen_until {
                     let level = graded.as_deref().map(|g| g.level(idx, gain));
                     step_awake_cell(
@@ -633,7 +632,8 @@ impl<R: Real> Fly<R> {
                 if cell.flags & FIRED != 0 {
                     continue;
                 }
-                let held = !current.is_empty() && current[idx] != R::ZERO;
+                let held = (has_current && current[idx] != R::ZERO)
+                    || (has_v_leak && v_leak[idx] != R::ZERO);
                 let quiet = silenced.get(idx);
                 if graded_ref.is_graded(idx) {
                     let release = if quiet {
@@ -935,7 +935,8 @@ impl<R: Real> Fly<R> {
             cell.frozen_until = now + refractory;
             cell.flags = 0;
             let level = graded.as_deref().map(|graded| graded.level(idx, gain));
-            let held = !current.is_empty() && current[idx] != R::ZERO;
+            let held =
+                (has_current && current[idx] != R::ZERO) || (has_v_leak && v_leak[idx] != R::ZERO);
             let tracked = graded
                 .as_deref()
                 .is_some_and(|graded| graded.is_field_tracked(idx));

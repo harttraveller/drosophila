@@ -108,6 +108,9 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
         out["cond_neurons"] = [neuron for neuron, _, _ in case.conductance]
         out["cond_e_exc"] = [e_exc for _, e_exc, _ in case.conductance]
         out["cond_e_inh"] = [e_inh for _, _, e_inh in case.conductance]
+    if case.v_leak:
+        out["v_leak_neurons"] = [neuron for neuron, _ in case.v_leak]
+        out["v_leak_mv"] = [mv for _, mv in case.v_leak]
     if result.v_trace is not None and result.g_trace is not None:
         out["v_trace"] = result.v_trace.tolist()
         out["g_trace"] = result.g_trace.tolist()

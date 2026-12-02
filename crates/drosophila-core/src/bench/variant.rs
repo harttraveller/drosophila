@@ -139,6 +139,16 @@ pub struct ConductanceRule {
     pub e_inh: f64,
 }
 
+/// Sets the leak reversal potential offset relative to `v_rest` in millivolts
+/// for a group of neurons (`v_leak = 0.0` restores the model default).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LeakRule {
+    #[serde(rename = "where")]
+    pub neurons: Selector,
+    pub mv: f64,
+}
+
 /// A change to the harness: to what a sense reaches, or to what an action is
 /// read from. An edit that matches no entry is refused.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -258,6 +268,10 @@ pub struct Variant {
     /// `v_rest` in mV, applied in order (`vault/design/shunting and cell kinetics.md`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub conductance: Vec<ConductanceRule>,
+    /// Per-neuron leak reversal potential offsets relative to `v_rest` in mV,
+    /// applied in order (`vault/design/shunting and cell kinetics.md`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub v_leak: Vec<LeakRule>,
     /// Stand-ins the fly is given, by name: parts of the fly the dataset lacks,
     /// each declared in `vault/record/deviations.md`. `outer photoreceptors` is
     /// the one there is (`vault/design/outer photoreceptors.md`). In no preset.
@@ -425,6 +439,7 @@ impl Variant {
         self.release_adapt
             .extend(other.release_adapt.iter().cloned());
         self.conductance.extend(other.conductance.iter().cloned());
+        self.v_leak.extend(other.v_leak.iter().cloned());
         for name in &other.stand_ins {
             if !self.stand_ins.contains(name) {
                 self.stand_ins.push(name.clone());
@@ -460,6 +475,7 @@ impl Variant {
             && self.tau_membrane.is_empty()
             && self.release_adapt.is_empty()
             && self.conductance.is_empty()
+            && self.v_leak.is_empty()
             && self.stand_ins.is_empty()
             && self.light.is_empty()
             && self.sensors.is_empty()
@@ -575,6 +591,9 @@ impl Variant {
                 rule.e_inh,
                 rule.neurons.to_json()
             ));
+        }
+        for rule in &self.v_leak {
+            out.push(format!("v_leak {} mV: {}", rule.mv, rule.neurons.to_json()));
         }
         for name in &self.stand_ins {
             out.push(format!("stand-in: {name}"));
@@ -1038,6 +1057,11 @@ impl Variant {
             for row in self.rows(file, &rule.neurons)? {
                 fly.brain_mut()
                     .set_conductance(row, rule.e_exc, rule.e_inh)?;
+            }
+        }
+        for rule in &self.v_leak {
+            for row in self.rows(file, &rule.neurons)? {
+                fly.brain_mut().set_v_leak(row, rule.mv)?;
             }
         }
         if let Some(unknown) = self.stand_ins.iter().find(|name| {

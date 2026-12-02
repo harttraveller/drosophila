@@ -222,3 +222,97 @@ fn per_neuron_release_adapt_sustained_vs_transient_and_checkpoints() {
     toggled.reset();
     assert_eq!(plain.checkpoint(), toggled.checkpoint());
 }
+
+#[test]
+fn v_leak_additive_conductance_reset_and_checkpoints() {
+    // 0 (tonic inhibitory sender) -> 1 (conductance, v_leak = 0) and 2 (conductance, v_leak = +30 mV)
+    // 3 (additive graded, v_leak = +30 mV)
+    let g = graph(4, &[(0, 1, -40), (0, 2, -40)]);
+    let net = network::<f64>(&g);
+
+    let mut dense = Fly::new(net.clone(), Kernel::Dense, 0);
+    let mut lazy = Fly::new(net.clone(), Kernel::Lazy, 0);
+    for fly in [&mut dense, &mut lazy] {
+        for n in 0..4u32 {
+            fly.set_graded_kind(n, GradedKind::Rectified).unwrap();
+        }
+        fly.set_graded_kind(0, GradedKind::Tonic).unwrap();
+        fly.set_conductance(1, 44.0, -20.0).unwrap();
+        fly.set_conductance(2, 44.0, -20.0).unwrap();
+        fly.set_v_leak(2, 30.0).unwrap();
+        fly.set_v_leak(3, 30.0).unwrap();
+        // Temporarily cancel v_leak on neuron 3 with an opposite held current,
+        // to confirm lazy never loses track of v_leak when current is cleared.
+        fly.set_current(3, -30.0).unwrap();
+    }
+    dense.advance(1500).unwrap();
+    lazy.advance(1500).unwrap();
+    for n in 0..4u32 {
+        assert!(
+            (dense.voltage(n) - lazy.voltage(n)).abs() < 1e-10,
+            "neuron {n} mismatch before clearing current"
+        );
+    }
+    // Clear current on neuron 3: it must now drift to v_rest + 30 mV in BOTH Dense and Lazy.
+    dense.clear_currents();
+    lazy.clear_currents();
+    dense.advance(3000).unwrap();
+    lazy.advance(3000).unwrap();
+    for n in 0..4u32 {
+        assert!(
+            (dense.voltage(n) - lazy.voltage(n)).abs() < 1e-10,
+            "neuron {n} mismatch after clearing current"
+        );
+    }
+    let v_rest = Model::shiu().v_rest;
+    // Additive neuron 3 settles at v_rest + 30 mV.
+    assert!((dense.voltage(3) - (v_rest + 30.0)).abs() < 1e-4);
+
+    // Conductance equilibrium on neurons 1 (v_leak=0) and 2 (v_leak=+30):
+    // u_inf = (v_leak - g_i) / (1 + g_i / 20.0)
+    // Note: deflection from v_leak is (u_inf - v_leak) = -(v_leak + 20) * (g_i/20) / (1 + g_i/20),
+    // which is exactly 50/20 = 2.5x larger for neuron 2 than neuron 1!
+    let (_, gi1) = dense.conductances(1);
+    let (_, gi2) = dense.conductances(2);
+    assert!((gi1 - gi2).abs() < 1e-10 && gi1 > 0.5);
+    let u1_expected = -gi1 / (1.0 + gi1 / 20.0);
+    let u2_expected = (30.0 - gi2) / (1.0 + gi2 / 20.0);
+    assert!((dense.voltage(1) - (v_rest + u1_expected)).abs() < 1e-4);
+    assert!((dense.voltage(2) - (v_rest + u2_expected)).abs() < 1e-4);
+    let defl1 = (dense.voltage(1) - v_rest).abs();
+    let defl2 = (dense.voltage(2) - (v_rest + 30.0)).abs();
+    assert!(
+        ((defl2 / defl1) - 2.5).abs() < 1e-4,
+        "expected 2.5x inhibitory deflection, got {}",
+        defl2 / defl1
+    );
+
+    // reset() preserves v_leak and re-wakes driven neurons in Lazy.
+    dense.reset();
+    lazy.reset();
+    assert_eq!(dense.v_leak(2), 30.0);
+    assert_eq!(lazy.v_leak(2), 30.0);
+    dense.advance(1000).unwrap();
+    lazy.advance(1000).unwrap();
+    for n in 0..4u32 {
+        assert!((dense.voltage(n) - lazy.voltage(n)).abs() < 1e-10);
+    }
+
+    // Checkpoint round-trip mid-run.
+    let saved = lazy.checkpoint();
+    let mut restored = Fly::new(net.clone(), Kernel::Lazy, 99);
+    restored.restore(&saved).unwrap();
+    assert_eq!(lazy.state_hash(), restored.state_hash());
+    assert_eq!(restored.v_leak(2), 30.0);
+    lazy.advance(1000).unwrap();
+    restored.advance(1000).unwrap();
+    assert_eq!(lazy.state_hash(), restored.state_hash());
+
+    // Neutrality: setting and restoring v_leak to 0.0 leaves checkpoint bit-identical.
+    let plain = Fly::new(net.clone(), Kernel::Lazy, 5);
+    let mut toggled = Fly::new(net, Kernel::Lazy, 5);
+    toggled.set_v_leak(2, 30.0).unwrap();
+    toggled.set_v_leak(2, 0.0).unwrap();
+    toggled.reset();
+    assert_eq!(plain.checkpoint(), toggled.checkpoint());
+}
