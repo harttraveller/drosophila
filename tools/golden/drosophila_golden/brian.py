@@ -88,12 +88,13 @@ dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
 dg/dt = (rho - g) / tau                 : volt (unless refractory)
 da/dt = (v - v_0 - a) / tau_adapt       : volt (unless refractory)
 t_mbr                                   : second
+tau_adapt                               : second
 rfc                                     : second
 i_held                                  : volt
 rho                                     : volt
 spiking                                 : boolean
 """
-"""Used by a case with per-neuron `tau_membrane` and adaptive graded release."""
+"""Used by a case with per-neuron `tau_membrane` and/or per-neuron `release_adapt`."""
 
 
 EQUATIONS_CONDUCTANCE = """
@@ -147,21 +148,20 @@ def run(case: Case, model: Model) -> Result:
     adapting = bool(case.graded) and case.release.adapt > 0.0
     has_cond = bool(case.conductance)
     has_tau = bool(case.tau_membrane)
-    if adapting:
+    has_per_adapt = bool(case.release_adapt)
+    if adapting and not (has_tau or has_per_adapt):
         namespace["tau_adapt"] = case.release.adapt * ms
-    if has_cond or has_tau:
+    if has_cond or has_tau or has_per_adapt:
         namespace.pop("t_mbr", None)
     equations = EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS
     if has_cond:
         chosen = EQUATIONS_CONDUCTANCE
         method = "exponential_euler"
         reset_code = "v = v_rst; g_e = 0 * mV; g_i = 0 * mV"
-    elif has_tau:
+    elif has_tau or has_per_adapt:
         chosen = EQUATIONS_WITH_PER_TAU
         method = "exact"
         reset_code = "v = v_rst; g = 0 * mV"
-        if not adapting:
-            namespace["tau_adapt"] = 100.0 * ms
     elif adapting:
         chosen = EQUATIONS_WITH_ADAPTIVE_GRADED
         method = "exact"
@@ -178,7 +178,9 @@ def run(case: Case, model: Model) -> Result:
         case.neurons,
         chosen,
         method=method,
-        threshold="v > v_th and spiking" if (case.graded or has_cond or has_tau) else "v > v_th",
+        threshold="v > v_th and spiking"
+        if (case.graded or has_cond or has_tau or has_per_adapt)
+        else "v > v_th",
         reset=reset_code,
         # The name of the per-neuron variable holding the period. Brian2 has no type
         # annotations, and its default of `False` makes a checker expect a bool here.
@@ -196,11 +198,15 @@ def run(case: Case, model: Model) -> Result:
             neurons[neuron].e_inh = inh_mv * mV
     else:
         neurons.g = 0 * mV
-        if has_tau:
+        if has_tau or has_per_adapt:
             neurons.t_mbr = model.tau_membrane * ms
+            default_tau_adapt = case.release.adapt if case.release.adapt > 0.0 else 100.0
+            neurons.tau_adapt = default_tau_adapt * ms
+            for neuron, adapt_ms in case.release_adapt:
+                neurons[neuron].tau_adapt = (adapt_ms if adapt_ms > 0.0 else 100.0) * ms
     for neuron, tau_ms in case.tau_membrane:
         neurons[neuron].t_mbr = tau_ms * ms
-    if adapting or (has_tau and not has_cond):
+    if adapting or ((has_tau or has_per_adapt) and not has_cond):
         neurons.a = 0 * mV
     neurons.rfc = model.refractory * ms
     for neuron in case.exempt:
@@ -208,7 +214,7 @@ def run(case: Case, model: Model) -> Result:
     for neuron, millivolts in case.currents:
         neurons[neuron].i_held = millivolts * mV
     objects: list[object] = [neurons]
-    if case.graded or has_cond or has_tau:
+    if case.graded or has_cond or has_tau or has_per_adapt:
         neurons.spiking = [neuron not in set(case.graded) for neuron in range(case.neurons)]
     if case.graded:
         objects.append(graded_release(case, model, neurons, split_conductance=has_cond))
@@ -333,10 +339,16 @@ def graded_release(
     pull_inh = np.zeros(case.neurons, dtype=np.int64)
     in_transit: list[Ints] = []
 
+    adapting_mask = np.full(case.neurons, release.adapt > 0.0, dtype=bool)
+    for neuron, adapt_ms in case.release_adapt:
+        adapting_mask[neuron] = adapt_ms > 0.0
+    any_adapting = bool(np.any(adapting_mask))
+
     def step() -> None:
         above_rest = np.asarray(neurons.v / mV, dtype=np.float64) - model.v_rest
-        if release.adapt > 0.0:
-            above_rest = above_rest - np.asarray(neurons.a / mV, dtype=np.float64)
+        if any_adapting:
+            a_mv = np.asarray(neurons.a / mV, dtype=np.float64)
+            above_rest = above_rest - np.where(adapting_mask, a_mv, 0.0)
         steps = np.floor((above_rest + rest) / release.step + 0.5)
         now = np.clip(steps, 0.0, ceiling).astype(np.int64)
         now[~graded | quiet] = 0

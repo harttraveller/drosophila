@@ -710,9 +710,17 @@ impl Bench<'_> {
     /// ([`Variant::resolved`]); a [`Report`]'s arms carry theirs resolved. This
     /// is the fly to replay an arm's recording on.
     pub fn fly(&self, variant: &Variant, tick_ms: f64, seed: u64) -> Result<Fly<f32>, SimError> {
+        // Graded optic-lobe presets keep >50% of the brain active every step,
+        // where Dense's sequential sweep without sleep/wake checks is ~2-4x
+        // faster than Lazy while producing the same dynamics.
+        let kernel = if !variant.graded.is_empty() || !variant.graded_rectified.is_empty() {
+            Kernel::Dense
+        } else {
+            Kernel::Lazy
+        };
         let options = Options {
             model: variant.model(Model::shiu())?,
-            kernel: Kernel::Lazy,
+            kernel,
             seed,
             condition: variant.condition()?,
             control_seed: variant.control_seed,

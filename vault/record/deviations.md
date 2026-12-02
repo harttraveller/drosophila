@@ -193,7 +193,7 @@ Added 2026-11-24 ([[graded neurons]] is the design; [[fidelity]], section [[fide
 
 ## 11. Outer photoreceptors the dataset lacks: a stand-in
 
-Added 2026-11-24 ([[outer photoreceptors]] is the design; [[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]], the counts and the first run). A column of the fly's lamina has six outer photoreceptors. MaleCNS holds a third of them, and more than half of its columns have none. A run can give the fly one sender for each column with fewer than six ([lamina.rs:281](../../crates/drosophila-core/src/sim/lamina.rs#L281) `pub fn install<R: Real>(`; [graded.rs:613](../../crates/drosophila-core/src/kernel/graded.rs#L613) `pub(super) struct Sender<R> {`), with `"stand_ins": ["outer photoreceptors"]` in a variant. No preset has it, and without it nothing is changed.
+Added 2026-11-24 ([[outer photoreceptors]] is the design; [[fidelity]], section [[fidelity#33. The columns of the lamina, and the stand-in for their missing photoreceptors|33]], the counts and the first run). A column of the fly's lamina has six outer photoreceptors. MaleCNS holds a third of them, and more than half of its columns have none. A run can give the fly one sender for each column with fewer than six ([lamina.rs:281](../../crates/drosophila-core/src/sim/lamina.rs#L281) `pub fn install<R: Real>(`; [graded.rs:757](../../crates/drosophila-core/src/kernel/graded.rs#L757) `pub(super) struct Sender<R> {`), with `"stand_ins": ["outer photoreceptors"]` in a variant. No preset has it, and without it nothing is changed.
 
 | Stand-in | What it stands for | Numbers and where they are from | What would replace it |
 |---|---|---|---|

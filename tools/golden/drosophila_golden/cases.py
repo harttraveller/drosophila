@@ -51,6 +51,8 @@ class Case:
     """Subset of `graded` whose release is half-wave rectified (zero at rest/baseline)."""
     tau_membrane: Sequence[tuple[int, float]] = ()
     """Per-neuron membrane time constants as (neuron, ms), overriding model.tau_membrane."""
+    release_adapt: Sequence[tuple[int, float]] = ()
+    """Per-neuron graded release adaptation time constants as (neuron, ms), overriding release.adapt (0.0 = sustained)."""
     conductance: Sequence[tuple[int, float, float]] = ()
     """Conductance-based neurons as (neuron, e_exc_mv, e_inh_mv) relative to v_rest."""
     release: Release = Release()
@@ -371,6 +373,36 @@ def graded_cases() -> list[Case]:
             release=Release(adapt=0.0),
             trace=True,
             min_spikes=5,
+        ),
+        Case(
+            name="graded-per-neuron-adapt",
+            description=(
+                "Per-neuron release adaptation (global release_adapt = 100 ms) combined with "
+                "per-neuron membrane time constants. Sustained tonic neuron 0 (release_adapt = 0 ms, "
+                "held +15 mV) drives slow sustained rectified neuron 1 (tau_m = 60 ms, "
+                "release_adapt = 0 ms), fast transient rectified neuron 2 (tau_m = 20 ms, "
+                "release_adapt = 100 ms), and custom adapting rectified neuron 3 (tau_m = 40 ms, "
+                "release_adapt = 50 ms); neurons 1, 2 and 3 converge onto spiking neuron 4."
+            ),
+            neurons=5,
+            edges=[
+                (0, 1, 50),
+                (0, 2, 50),
+                (0, 3, 50),
+                (1, 4, 45),
+                (2, 4, 45),
+                (3, 4, 45),
+            ],
+            steps=4000,
+            currents=[(0, 15.0)],
+            events=train(2, [1500, 1600, 1700]),
+            graded=[0, 1, 2, 3],
+            rectified=[1, 2, 3],
+            tau_membrane=[(1, 60.0), (3, 40.0)],
+            release_adapt=[(0, 0.0), (1, 0.0), (3, 50.0)],
+            release=Release(adapt=100.0),
+            trace=True,
+            min_spikes=10,
         ),
         random_graded_case(1),
     ]

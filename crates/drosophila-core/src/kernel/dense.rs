@@ -30,7 +30,7 @@
 //! fires is erased.
 
 use super::fly::{Fly, gather};
-use super::graded::{Graded, about};
+use super::graded::{Graded, about, release_of_kind_parts};
 use super::kinetics::{for_each_effective_edge, gather_conductance};
 use super::real::Real;
 
@@ -83,13 +83,14 @@ impl<R: Real> Fly<R> {
                 };
                 match graded.as_deref_mut() {
                     Some(graded) if graded.is_graded(neuron) => {
-                        if graded.is_adapting() {
-                            graded.step_neuron_adapt(
+                        if graded.any_adapting() {
+                            graded.step_neuron_adapt_any(
                                 neuron,
                                 u_old,
                                 g_old,
                                 level.unwrap_or(R::ZERO),
                                 held,
+                                None,
                             );
                         }
                         if !has_fields {
@@ -108,24 +109,31 @@ impl<R: Real> Fly<R> {
                     }
                 }
             }
-        } else {
+        } else if let Some(graded) = graded.as_deref_mut() {
+            let any_adapting = graded.any_adapting();
+            let has_gain = !gain.is_empty();
+            let has_current = !current.is_empty();
+            let scale = graded.scale;
+            let rest = graded.release.rest;
+            let rel_step = graded.release.step;
+            let inv_step = graded.inv_step_exact;
+            let ceiling_f64 = graded.ceiling_f64;
             for (neuron, cell) in cells.iter_mut().enumerate() {
                 if now < cell.frozen_until {
                     continue;
                 }
                 let u_old = cell.u;
                 let g_old = cell.g;
-                let held = if current.is_empty() {
-                    R::ZERO
-                } else {
+                let held = if has_current {
                     current[neuron]
+                } else {
+                    R::ZERO
                 };
-                let is_cond = if let Some(cond) = conductance.as_deref_mut()
+                let kind = graded.kind[neuron];
+                if let Some(cond) = conductance.as_deref_mut()
                     && let Some(params) = cond.params(neuron)
                 {
-                    let (l_e, l_i) = graded
-                        .as_deref()
-                        .map_or((R::ZERO, R::ZERO), |g| cond.levels(neuron, g.scale, gain));
+                    let (l_e, l_i) = cond.levels(neuron, scale, gain);
                     let tau_m = kinetics
                         .as_deref()
                         .map_or(net.model.tau_membrane, |kin| kin.tau_ms(neuron));
@@ -140,61 +148,131 @@ impl<R: Real> Fly<R> {
                         tau_m,
                         k.step.b,
                     );
-                    true
-                } else {
-                    let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
-                    if let Some(kin) = kinetics.as_deref() {
-                        let entry = kin.entry(neuron);
-                        (cell.u, cell.g) =
-                            about(level, u_old, g_old, |u, g| entry.step.apply(u, g));
-                        if held != R::ZERO {
-                            cell.u += held * entry.charge;
-                        }
-                    } else {
-                        (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-                        if held != R::ZERO {
-                            cell.u += held * k.charge;
-                        }
-                    }
-                    false
-                };
-                match graded.as_deref_mut() {
-                    Some(graded) if graded.is_graded(neuron) => {
-                        if graded.is_adapting() {
-                            if is_cond {
-                                graded.step_neuron_adapt_exp_euler(neuron, u_old);
-                            } else {
-                                let level = graded.level(neuron, gain);
-                                if let Some(kin) = kinetics.as_deref() {
-                                    if let Some(tables) = &kin.entry(neuron).adapt {
-                                        graded.step_neuron_adapt_with(
-                                            neuron,
-                                            u_old,
-                                            g_old,
-                                            level,
-                                            held,
-                                            tables.step,
-                                        );
-                                    }
-                                } else {
-                                    graded.step_neuron_adapt(neuron, u_old, g_old, level, held);
-                                }
-                            }
+                    if kind.is_graded() {
+                        if any_adapting {
+                            graded.step_neuron_adapt_exp_euler(neuron, u_old);
                         }
                         if !has_fields {
                             let release = if silenced.get(neuron) {
                                 0
                             } else {
-                                graded.release_for_neuron(neuron, cell.u)
+                                let base = if any_adapting && graded.neuron_adapts(neuron) {
+                                    graded.adapt[neuron]
+                                } else {
+                                    R::ZERO
+                                };
+                                release_of_kind_parts(
+                                    kind,
+                                    (cell.u - base).to_f64(),
+                                    rest,
+                                    rel_step,
+                                    inv_step,
+                                    ceiling_f64,
+                                )
                             };
                             graded.send(neuron as u32, release);
                         }
+                    } else if cell.u > k.threshold {
+                        fired.push(neuron as u32);
                     }
-                    _ => {
-                        if cell.u > k.threshold {
-                            fired.push(neuron as u32);
+                } else {
+                    let mut level = R::from_f64(graded.pull[neuron] as f64) * scale;
+                    if has_gain {
+                        level = level * gain[neuron];
+                    }
+                    if let Some(kin) = kinetics.as_deref() {
+                        let entry = kin.entry(neuron);
+                        (cell.u, cell.g) =
+                            about(Some(level), u_old, g_old, |u, g| entry.step.apply(u, g));
+                        if held != R::ZERO {
+                            cell.u += held * entry.charge;
+                        }
+                    } else {
+                        (cell.u, cell.g) =
+                            about(Some(level), u_old, g_old, |u, g| k.step.apply(u, g));
+                        if held != R::ZERO {
+                            cell.u += held * k.charge;
                         }
                     }
+                    if kind.is_graded() {
+                        if any_adapting {
+                            graded.step_neuron_adapt_any(
+                                neuron,
+                                u_old,
+                                g_old,
+                                level,
+                                held,
+                                kinetics.as_deref(),
+                            );
+                        }
+                        if !has_fields {
+                            let release = if silenced.get(neuron) {
+                                0
+                            } else {
+                                let base = if any_adapting && graded.neuron_adapts(neuron) {
+                                    graded.adapt[neuron]
+                                } else {
+                                    R::ZERO
+                                };
+                                release_of_kind_parts(
+                                    kind,
+                                    (cell.u - base).to_f64(),
+                                    rest,
+                                    rel_step,
+                                    inv_step,
+                                    ceiling_f64,
+                                )
+                            };
+                            graded.send(neuron as u32, release);
+                        }
+                    } else if cell.u > k.threshold {
+                        fired.push(neuron as u32);
+                    }
+                }
+            }
+        } else {
+            for (neuron, cell) in cells.iter_mut().enumerate() {
+                if now < cell.frozen_until {
+                    continue;
+                }
+                let u_old = cell.u;
+                let g_old = cell.g;
+                let held = if current.is_empty() {
+                    R::ZERO
+                } else {
+                    current[neuron]
+                };
+                if let Some(cond) = conductance.as_deref_mut()
+                    && let Some(params) = cond.params(neuron)
+                {
+                    let tau_m = kinetics
+                        .as_deref()
+                        .map_or(net.model.tau_membrane, |kin| kin.tau_ms(neuron));
+                    (cell.u, cell.g) = cond.step_neuron(
+                        neuron,
+                        params,
+                        u_old,
+                        held,
+                        R::ZERO,
+                        R::ZERO,
+                        net.model.dt,
+                        tau_m,
+                        k.step.b,
+                    );
+                } else if let Some(kin) = kinetics.as_deref() {
+                    let entry = kin.entry(neuron);
+                    (cell.u, cell.g) = entry.step.apply(u_old, g_old);
+                    if held != R::ZERO {
+                        cell.u += held * entry.charge;
+                    }
+                } else {
+                    (cell.u, cell.g) = k.step.apply(u_old, g_old);
+                    if held != R::ZERO {
+                        cell.u += held * k.charge;
+                    }
+                }
+                if cell.u > k.threshold {
+                    fired.push(neuron as u32);
                 }
             }
         }

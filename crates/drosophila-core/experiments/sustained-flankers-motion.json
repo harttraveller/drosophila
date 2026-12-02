@@ -1,0 +1,481 @@
+{
+  "name": "sustained flankers motion",
+  "about": "Tests whether separating sustained low-pass flanking cells (R1-R8, L3, Mi4, Mi9, Tm9: release_adapt = 0 ms, tau_m = 100 ms) from transient band-pass cells (L1, L2, L4, L5, Mi1, Tm3, Tm1, Tm2, Tm4: release_adapt = 50 or 100 ms) unlocks emergent direction selectivity in T4/T5 and HS/H2 under the vision preset (Zhao 2025 measured eye + 5.7 deg blur + phototransduction + lineage signs + Groschner 2022 T4/T5 shunting). Directly tests Borst 2025's hypothesis that high-pass filtering in L1/L2 (but not L3) determines downstream transient vs sustained medulla dynamics, and tests restoring lamina contrast gain under whole-optic-lobe conductance shunting.",
+  "source": "Borst 2025 (c23, c35, c40, c42, c43: transient L1/L2/L4/Mi1/Tm3/Tm1/Tm2/Tm4 vs sustained L3/Mi4/Mi9/Tm9; lamina high-pass in L1/L2 not L3), Currier 2023 (c70, c77, c88: fast biphasic center vs slow monophasic flankers), Fendl 2020 (c28-c33: sustained dark Mi9 GluCl-alpha inhibition onto T4), Clark 2011 (c44: 50-100 ms lamina high-pass), Groschner 2022 (c19: T4 shunting reversal potentials), Gruntman 2018 (c16, c22, c36)",
+  "base": [
+    "vision"
+  ],
+  "variants": [
+    {
+      "name": "intact",
+      "about": "Current vision preset (global release_adapt = 100 ms on all graded cells and outer photoreceptors, slow flanking tau_m = 100 ms, T4/T5 shunting), drum turning left (+1 rad/s: front-to-back on left eye, back-to-front on right eye)",
+      "scenario": {
+        "seconds": 2.0,
+        "flip": false
+      }
+    },
+    {
+      "name": "vision_right",
+      "about": "Current vision preset, drum turning right (-1 rad/s: back-to-front on left eye, front-to-back on right eye)",
+      "extends": [
+        "intact"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "sustained_flankers_left",
+      "about": "Sustained photoreceptors (model.release_adapt = 0 ms) + sustained slow flankers (L3, Mi4, Mi9, Tm9: 0 ms) while other ol_intrinsic cells keep 100 ms release adaptation, drum left (+1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "model": {
+        "release_adapt": 0.0
+      },
+      "release_adapt": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic"
+            ]
+          },
+          "tau_ms": 100.0
+        },
+        {
+          "where": {
+            "type": [
+              "L3",
+              "Mi4",
+              "Mi9",
+              "Tm9"
+            ]
+          },
+          "tau_ms": 0.0
+        }
+      ]
+    },
+    {
+      "name": "sustained_flankers_right",
+      "about": "Sustained photoreceptors + sustained slow flankers (L3, Mi4, Mi9, Tm9: 0 ms), drum right (-1 rad/s)",
+      "extends": [
+        "sustained_flankers_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "lamina_adapt_100_left",
+      "about": "Borst 2025 lamina-only high-pass: release_adapt = 100 ms ONLY on L1, L2, L4, L5; photoreceptors, L3, and all medulla/lobula cells sustained (0 ms), drum left (+1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "model": {
+        "release_adapt": 0.0
+      },
+      "release_adapt": [
+        {
+          "where": {
+            "type": [
+              "L1",
+              "L2",
+              "L4",
+              "L5"
+            ]
+          },
+          "tau_ms": 100.0
+        }
+      ]
+    },
+    {
+      "name": "lamina_adapt_100_right",
+      "about": "Borst 2025 lamina-only high-pass (100 ms on L1/L2/L4/L5), drum right (-1 rad/s)",
+      "extends": [
+        "lamina_adapt_100_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "lamina_adapt_50_left",
+      "about": "Faster lamina high-pass (Clark 2011: release_adapt = 50 ms on L1/L2/L4/L5; photoreceptors, L3, and medulla/lobula sustained), drum left (+1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "model": {
+        "release_adapt": 0.0
+      },
+      "release_adapt": [
+        {
+          "where": {
+            "type": [
+              "L1",
+              "L2",
+              "L4",
+              "L5"
+            ]
+          },
+          "tau_ms": 50.0
+        }
+      ]
+    },
+    {
+      "name": "lamina_adapt_50_right",
+      "about": "Faster lamina high-pass (50 ms on L1/L2/L4/L5), drum right (-1 rad/s)",
+      "extends": [
+        "lamina_adapt_50_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ol_shunt_lamina_gain_left",
+      "about": "Whole-ol_intrinsic conductance shunting (+44 / -20 mV; -6 mV on T4/T5) + Borst 2025 lamina-only 100 ms adaptation + 3x input gain on L1/L2/L3 to offset resting photoreceptor shunting (G_tot ~ 3.1), drum left (+1 rad/s)",
+      "extends": [
+        "lamina_adapt_100_left"
+      ],
+      "conductance": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -20.0
+        },
+        {
+          "where": {
+            "type": [
+              "T4a",
+              "T4b",
+              "T4c",
+              "T4d",
+              "T5a",
+              "T5b",
+              "T5c",
+              "T5d"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -6.0
+        }
+      ],
+      "gain": [
+        {
+          "where": {
+            "type": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "gain": 3.0
+        }
+      ]
+    },
+    {
+      "name": "ol_shunt_lamina_gain_right",
+      "about": "Whole-ol_intrinsic shunting + Borst 2025 lamina-only 100 ms adaptation + 3x L1/L2/L3 gain, drum right (-1 rad/s)",
+      "extends": [
+        "ol_shunt_lamina_gain_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "HS_L": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "HS_R": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "H2_L": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "H2_R": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "VS_L": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "VS_R": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "DNa02_L": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "DNa02_R": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "R"
+      ]
+    }
+  },
+  "read_voltage": {
+    "L1_L": {
+      "type": [
+        "L1"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "L2_L": {
+      "type": [
+        "L2"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "L3_L": {
+      "type": [
+        "L3"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "Mi1_L": {
+      "type": [
+        "Mi1"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "Mi4_L": {
+      "type": [
+        "Mi4"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "Mi9_L": {
+      "type": [
+        "Mi9"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "Tm1_L": {
+      "type": [
+        "Tm1"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "Tm9_L": {
+      "type": [
+        "Tm9"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4a_L": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4b_L": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4a_R": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T4b_R": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5a_L": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5b_L": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5a_R": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5b_R": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "R"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "variant": "sustained_flankers_left",
+      "measure": "v:T4a_L",
+      "is": "higher",
+      "than": "sustained_flankers_right",
+      "by": 0.1
+    },
+    {
+      "variant": "sustained_flankers_right",
+      "measure": "v:T4b_L",
+      "is": "higher",
+      "than": "sustained_flankers_left",
+      "by": 0.1
+    },
+    {
+      "variant": "lamina_adapt_100_left",
+      "measure": "v:T4a_L",
+      "is": "higher",
+      "than": "lamina_adapt_100_right",
+      "by": 0.1
+    },
+    {
+      "variant": "lamina_adapt_100_right",
+      "measure": "v:T4b_L",
+      "is": "higher",
+      "than": "lamina_adapt_100_left",
+      "by": 0.1
+    },
+    {
+      "variant": "lamina_adapt_100_left",
+      "measure": "HS_L",
+      "is": "higher",
+      "than": "lamina_adapt_100_right",
+      "by": 0.5
+    },
+    {
+      "variant": "ol_shunt_lamina_gain_left",
+      "measure": "v:T4a_L",
+      "is": "higher",
+      "than": "ol_shunt_lamina_gain_right",
+      "by": 0.1
+    }
+  ],
+  "seeds": 1
+}

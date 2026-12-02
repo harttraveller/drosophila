@@ -89,8 +89,9 @@ pub struct Stats {
 pub(super) struct Flags(Vec<bool>);
 
 impl Flags {
+    #[inline(always)]
     pub(super) fn get(&self, neuron: usize) -> bool {
-        self.0.get(neuron).copied().unwrap_or(false)
+        !self.0.is_empty() && self.0[neuron]
     }
 
     fn set(&mut self, neuron: usize, neurons: usize, value: bool) {
@@ -622,6 +623,9 @@ impl<R: Real> Fly<R> {
         if kinetics.is_neutral() {
             self.kinetics = None;
         }
+        if let Some(graded) = self.graded.as_deref_mut() {
+            graded.refresh_neuron_adapt_tau_m(index, &model, tau_ms)?;
+        }
         Ok(())
     }
 
@@ -760,6 +764,57 @@ impl<R: Real> Fly<R> {
             kinetics.refresh_adapt(&self.net.model, release.adapt);
         }
         Ok(())
+    }
+
+    /// Sets one neuron's graded release adaptation time constant, in
+    /// milliseconds (`0.0` = sustained / non-adapting).
+    ///
+    /// Setting it back to [`Release::adapt`] restores the default. A fly whose
+    /// neurons all share [`Release::adapt`] pays no overhead and produces
+    /// bit-for-bit identical results and checkpoints.
+    pub fn set_release_adapt(&mut self, neuron: u32, tau_ms: f64) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if !tau_ms.is_finite() || tau_ms < 0.0 {
+            return Err(KernelError::Release(format!(
+                "release_adapt for neuron {neuron} is {tau_ms}; it cannot be negative or non-finite"
+            )));
+        }
+        if self
+            .graded
+            .as_deref()
+            .is_none_or(|g| g.per_neuron_adapt.is_none())
+            && tau_ms.to_bits() == self.release.adapt.to_bits()
+        {
+            return Ok(());
+        }
+        // Bring any sleeping state up to `self.step` under the old adaptation
+        // setting first, and wake the neuron so Dense and Lazy agree.
+        self.touch(index);
+        let neurons = self.neuron_count();
+        let model = self.net.model;
+        let release = self.release;
+        let tau_m = self.tau_membrane(neuron);
+        let kinetics = self.kinetics.as_deref();
+        let graded = self
+            .graded
+            .get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
+        graded.set_neuron_adapt(index, tau_ms, &model, tau_m, kinetics)?;
+        if graded.is_neutral() {
+            self.graded = None;
+        }
+        Ok(())
+    }
+
+    /// One neuron's graded release adaptation time constant, in milliseconds
+    /// (`0.0` = sustained / non-adapting).
+    pub fn release_adapt(&self, neuron: u32) -> f64 {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return self.release.adapt;
+        }
+        self.graded
+            .as_deref()
+            .map_or(self.release.adapt, |g| g.neuron_adapt_tau(index))
     }
 
     /// Marks a neuron graded (tonic), or makes it a spiking neuron again.
@@ -1250,6 +1305,10 @@ impl<R: Real> Fly<R> {
                     + graded.sent.capacity() * 4
                     + graded.pull.capacity() * 8
                     + graded.adapt.capacity() * size_of::<R>()
+                    + graded
+                        .per_neuron_adapt
+                        .as_ref()
+                        .map_or(0, super::graded::PerNeuronAdapt::memory)
                     + ring
                     + fields
                     + graded
@@ -1508,6 +1567,34 @@ impl<R: Real> Fly<R> {
             out.u32s(&pi_idx);
             out.u32s(&pi_vals);
         }
+        if let Some(graded) = self.graded.as_deref()
+            && let Some(per) = &graded.per_neuron_adapt
+            && !per.is_neutral()
+        {
+            out.bytes(PER_ADAPT);
+            let changed: Vec<u32> = (0u32..)
+                .zip(&per.tau_idx)
+                .filter_map(|(neuron, &idx)| (idx != 0).then_some(neuron))
+                .collect();
+            out.u32s(&changed);
+            for &neuron in &changed {
+                out.f64(graded.neuron_adapt_tau(neuron as usize));
+            }
+            if !graded.release.is_adapting() && !graded.adapt.is_empty() {
+                out.u64(1);
+                let active: Vec<u32> = (0u32..)
+                    .zip(&per.pair_slot)
+                    .filter_map(|(neuron, &slot)| {
+                        (slot != 0 && graded.adapt[neuron as usize] != R::ZERO).then_some(neuron)
+                    })
+                    .collect();
+                let vals: Vec<R> = active.iter().map(|&n| graded.adapt[n as usize]).collect();
+                out.u32s(&active);
+                out.reals(&vals);
+            } else {
+                out.u64(0);
+            }
+        }
         out.0
     }
 
@@ -1639,7 +1726,7 @@ impl<R: Real> Fly<R> {
                 || tag == GRADED_EXTENDED
                 || tag == GRADED_WITH_KINDS
         };
-        let graded = if read.peek(GRADED.len()).is_some_and(is_graded_tag) {
+        let mut graded = if read.peek(GRADED.len()).is_some_and(is_graded_tag) {
             let heading = read.take(GRADED.len())?;
             let has_kinds = heading == GRADED_WITH_KINDS;
             let extended = heading == GRADED_EXTENDED || has_kinds;
@@ -1851,6 +1938,40 @@ impl<R: Real> Fly<R> {
         } else {
             None
         };
+        if read.peek(PER_ADAPT.len()) == Some(PER_ADAPT) {
+            let _ = read.take(PER_ADAPT.len())?;
+            let changed = read.u32s()?;
+            if !in_range(&changed) {
+                return fail("its per-neuron release_adapt list does not fit the network");
+            }
+            let model = self.net.model;
+            let release = graded.as_deref().map_or(self.release, |g| g.release);
+            let g = graded.get_or_insert_with(|| Box::new(Graded::new(neurons, &model, release)));
+            for &neuron in &changed {
+                let tau_ms = read.f64()?;
+                let tau_m = kinetics
+                    .as_deref()
+                    .map_or(model.tau_membrane, |k| k.tau_ms(neuron as usize));
+                g.set_neuron_adapt(neuron as usize, tau_ms, &model, tau_m, kinetics.as_deref())?;
+            }
+            match read.u64()? {
+                0 => {}
+                1 => {
+                    let active = read.u32s()?;
+                    let vals: Vec<R> = read.reals()?;
+                    if active.len() != vals.len() || !in_range(&active) {
+                        return fail("its per-neuron adapt state does not fit the network");
+                    }
+                    if g.adapt.is_empty() && !active.is_empty() {
+                        g.adapt = vec![R::ZERO; neurons];
+                    }
+                    for (&n, &v) in active.iter().zip(&vals) {
+                        g.adapt[n as usize] = v;
+                    }
+                }
+                _ => return fail("unknown per-neuron adapt flag in checkpoint"),
+            }
+        }
         read.finish()?;
 
         self.seed = seed;
@@ -1903,6 +2024,8 @@ const GRADED_WITH_KINDS: &[u8] = b"GRADED\x00\x04";
 const KINETICS: &[u8] = b"KINETIC1";
 /// Per-neuron conductance-based shunting state.
 const CONDUCTANCE: &[u8] = b"COND\x00\x00\x01\x00";
+/// Per-neuron graded release adaptation overrides.
+const PER_ADAPT: &[u8] = b"ADAPT\x00\x01\x00";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

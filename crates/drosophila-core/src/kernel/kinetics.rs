@@ -188,6 +188,10 @@ impl CondParams {
 #[derive(Debug, Clone)]
 pub(super) struct Conductance<R> {
     pub(super) index: Vec<u16>,
+    /// Bitset mirroring `index[i] != 0` (~20 KB for 166k neurons, L1-resident)
+    /// so graded edge delivery skips non-conductance targets without touching
+    /// the larger `index` / `pull_exc` / `pull_inh` arrays.
+    pub(super) bits: Vec<u64>,
     pub(super) table: Vec<CondParams>,
     /// Non-negative excitatory conductance in mV of resting driving force.
     pub(super) g_e: Vec<R>,
@@ -246,6 +250,7 @@ impl<R: Real> Conductance<R> {
     pub(super) fn new(neurons: usize) -> Self {
         Self {
             index: vec![0; neurons],
+            bits: vec![0; neurons.div_ceil(64)],
             table: Vec::new(),
             g_e: vec![R::ZERO; neurons],
             g_i: vec![R::ZERO; neurons],
@@ -281,28 +286,29 @@ impl<R: Real> Conductance<R> {
             self.table.len()
         };
         self.index[neuron] = slot as u16;
+        self.bits[neuron >> 6] |= 1u64 << (neuron & 63);
         Ok(())
     }
 
     pub(super) fn clear(&mut self, neuron: usize) {
         self.index[neuron] = 0;
+        self.bits[neuron >> 6] &= !(1u64 << (neuron & 63));
         self.g_e[neuron] = R::ZERO;
         self.g_i[neuron] = R::ZERO;
     }
 
-    #[inline]
+    #[inline(always)]
     pub(super) fn params(&self, neuron: usize) -> Option<CondParams> {
-        let slot = self.index[neuron] as usize;
-        if slot == 0 {
-            None
-        } else {
-            Some(self.table[slot - 1])
+        if (self.bits[neuron >> 6] & (1u64 << (neuron & 63))) == 0 {
+            return None;
         }
+        let slot = self.index[neuron] as usize;
+        Some(self.table[slot - 1])
     }
 
-    #[inline]
+    #[inline(always)]
     pub(super) fn is_conductance(&self, neuron: usize) -> bool {
-        self.index[neuron] != 0
+        (self.bits[neuron >> 6] & (1u64 << (neuron & 63))) != 0
     }
 
     pub(super) fn is_neutral(&self) -> bool {
@@ -323,7 +329,7 @@ impl<R: Real> Conductance<R> {
 
     /// Whether a conductance neuron has zero conductance and zero graded pull,
     /// so `G == 1` and exact passive decay tables apply.
-    #[inline]
+    #[inline(always)]
     pub(super) fn is_quiet_conductance(&self, neuron: usize) -> bool {
         self.g_e[neuron] == R::ZERO
             && self.g_i[neuron] == R::ZERO
@@ -377,9 +383,9 @@ impl<R: Real> Conductance<R> {
 
     /// Adds a signed contact count times a graded release delta to `pull_exc`
     /// or `pull_inh` if `target` is a conductance-based neuron.
-    #[inline]
+    #[inline(always)]
     pub(super) fn add_pull(&mut self, target: usize, contacts: i32, change: i32) {
-        if self.index[target] == 0 {
+        if (self.bits[target >> 6] & (1u64 << (target & 63))) == 0 {
             return;
         }
         if contacts > 0 {
@@ -421,6 +427,7 @@ impl<R: Real> Conductance<R> {
 
     pub(super) fn memory(&self) -> usize {
         self.index.capacity() * 2
+            + self.bits.capacity() * 8
             + self.table.capacity() * size_of::<CondParams>()
             + (self.g_e.capacity() + self.g_i.capacity()) * size_of::<R>()
             + (self.pull_exc.capacity() + self.pull_inh.capacity()) * 8
@@ -430,7 +437,7 @@ impl<R: Real> Conductance<R> {
 
 /// Visits every outgoing effective edge `(target, net_contacts)` of `source`
 /// (combining `graph` and `overlay` cleanly so opposite-sign changes cancel).
-#[inline]
+#[inline(always)]
 pub(super) fn for_each_effective_edge(
     graph: &Graph,
     overlay: &Overlay,

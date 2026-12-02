@@ -101,6 +101,9 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
     if case.tau_membrane:
         out["tau_neurons"] = [neuron for neuron, _ in case.tau_membrane]
         out["tau_ms"] = [tau_ms for _, tau_ms in case.tau_membrane]
+    if case.release_adapt:
+        out["adapt_neurons"] = [neuron for neuron, _ in case.release_adapt]
+        out["adapt_ms"] = [adapt_ms for _, adapt_ms in case.release_adapt]
     if case.conductance:
         out["cond_neurons"] = [neuron for neuron, _, _ in case.conductance]
         out["cond_e_exc"] = [e_exc for _, e_exc, _ in case.conductance]

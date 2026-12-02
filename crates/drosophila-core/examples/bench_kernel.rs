@@ -21,7 +21,7 @@ use std::sync::Arc;
 use std::time::Instant;
 
 use drosophila_core::data::{GraphFile, Selector};
-use drosophila_core::kernel::{Fly, Kernel, Model, Network, Population};
+use drosophila_core::kernel::{Fly, GradedKind, Kernel, Model, Network, Population, Release};
 
 const SEED: u64 = 2026;
 const RATE: f64 = 150.0;
@@ -33,6 +33,7 @@ struct Options {
     repeats: usize,
     flies: Vec<usize>,
     dense: bool,
+    vision: bool,
 }
 
 fn options() -> Options {
@@ -43,10 +44,11 @@ fn options() -> Options {
         repeats: 3,
         flies: vec![1, 2, 4, 8, 12],
         dense: true,
+        vision: false,
     };
     let mut args = std::env::args().skip(1);
     let usage = "usage: bench_kernel <graph file> [--seconds S] [--settle S] [--repeats N] \
-                 [--flies 1,2,4] [--skip-dense]";
+                 [--flies 1,2,4] [--skip-dense] [--vision]";
     while let Some(arg) = args.next() {
         let mut value = || {
             args.next()
@@ -63,6 +65,7 @@ fn options() -> Options {
                     .collect();
             }
             "--skip-dense" => options.dense = false,
+            "--vision" => options.vision = true,
             _ if options.graph.as_os_str().is_empty() => options.graph = PathBuf::from(&arg),
             _ => panic!("unexpected argument {arg}\n{usage}"),
         }
@@ -208,6 +211,11 @@ fn main() {
         std::thread::available_parallelism().map_or(1, usize::from)
     );
 
+    if options.vision {
+        bench_vision(&file, &net, &options);
+        return;
+    }
+
     let conditions = conditions(&file);
     let step_count = steps(net.model(), 1.0) as f64;
     println!("\n## One fly\n");
@@ -300,6 +308,71 @@ fn main() {
             "| One fly, {} kernel, after a busy run | {:.2} |",
             kernel.name(),
             megabytes(fly.memory())
+        );
+    }
+}
+
+fn bench_vision(file: &GraphFile, net: &Arc<Network<f32>>, options: &Options) {
+    let select = |pairs: &[(&str, Vec<&str>)]| -> Vec<u32> {
+        file.neurons()
+            .select(&Selector::new(pairs.iter().cloned()))
+            .unwrap_or_default()
+    };
+    let ol_intrinsic = select(&[("superclass", vec!["ol_intrinsic"])]);
+    let ol_sensory = select(&[("superclass", vec!["ol_sensory"])]);
+    let tonic_ol = select(&[("type", vec!["L1", "L2", "L3", "Mi9"])]);
+    let slow_tau = select(&[("type", vec!["L3", "Mi4", "Mi9", "Tm9", "CT1", "C3"])]);
+    let t4_t5 = select(&[(
+        "type",
+        vec!["T4a", "T4b", "T4c", "T4d", "T5a", "T5b", "T5c", "T5d"],
+    )]);
+    let step_count = steps(net.model(), 1.0) as f64;
+    let settle_steps = steps(net.model(), options.settle);
+    let timed_steps = steps(net.model(), options.seconds);
+
+    println!("\n## Vision graded optics (dense vs lazy)\n");
+    println!(
+        "| Kernel | Spikes/s | Edges delivered/s | Neurons stepped/step | Wall s/sim s | Times real time | Result hash |"
+    );
+    println!("|---|---|---|---|---|---|---|");
+    for kernel in [Kernel::Dense, Kernel::Lazy] {
+        let mut fly: Fly<f32> = Fly::new(Arc::clone(net), kernel, SEED);
+        let mut rel = Release::proposed();
+        rel.adapt = 100.0;
+        fly.set_release(rel).unwrap();
+        for &n in &ol_intrinsic {
+            fly.set_graded_kind(n, GradedKind::Rectified).unwrap();
+        }
+        for &n in ol_sensory.iter().chain(&tonic_ol) {
+            fly.set_graded_kind(n, GradedKind::Tonic).unwrap();
+        }
+        for &n in &slow_tau {
+            fly.set_tau_membrane(n, 100.0).unwrap();
+        }
+        for &n in &t4_t5 {
+            fly.set_conductance(n, 44.0, -6.0).unwrap();
+        }
+        for (i, &n) in ol_sensory.iter().enumerate() {
+            // Alternating bright/dark columns (like a grating)
+            let mv = if i % 2 == 0 { 18.0 } else { 2.0 };
+            fly.set_current(n, mv).unwrap();
+        }
+        fly.advance(settle_steps).unwrap();
+        fly.readout_mut().clear_counts();
+        let before = fly.stats();
+        let started = Instant::now();
+        fly.advance(timed_steps).unwrap();
+        let wall = started.elapsed().as_secs_f64() / options.seconds;
+        let after = fly.stats();
+        println!(
+            "| {} | {} | {} | {} | {:.3} | {:.2} | `{:016x}` |",
+            kernel.name(),
+            grouped(fly.readout().total() as f64 / options.seconds),
+            grouped((after.delivered - before.delivered) as f64 / options.seconds),
+            grouped((after.updates - before.updates) as f64 / (options.seconds * step_count)),
+            wall,
+            1.0 / wall,
+            fly.state_hash()
         );
     }
 }

@@ -574,11 +574,153 @@ impl<R: Real> FieldPools<R> {
     }
 }
 
+/// Per-neuron release adaptation time constants (`tau_adapt`, in ms).
+///
+/// `tau_idx[i] == 0` inherits [`Release::adapt`]; `tau_idx[i] >= 1` overrides it
+/// with `taus[tau_idx[i] as usize]` (where `0.0` means sustained / non-adapting).
+/// `pair_slot[i]` indexes directly into `pair_tables` (1-based; `0` means
+/// neuron `i` does not adapt) with exact tables precomputed for each distinct
+/// `(tau_membrane, tau_adapt)` pair.
+#[derive(Debug, Clone)]
+pub(super) struct PerNeuronAdapt<R> {
+    pub(super) taus: Vec<f64>,
+    pub(super) tau_idx: Vec<u16>,
+    pub(super) pair_slot: Vec<u16>,
+    pub(super) pair_tables: Vec<((u64, u64), AdaptTables<R>)>,
+}
+
+impl<R: Real> PerNeuronAdapt<R> {
+    fn new(
+        neurons: usize,
+        model: &Model,
+        default_adapt: f64,
+        kinetics: Option<&super::kinetics::MembraneKinetics<R>>,
+    ) -> Self {
+        let mut pair_tables = Vec::new();
+        let mut pair_slot = vec![0u16; neurons];
+        if default_adapt > 0.0 {
+            if let Some(kin) = kinetics {
+                for entry in &kin.table {
+                    let key = (entry.tau_ms.to_bits(), default_adapt.to_bits());
+                    let tables = AdaptTables::new_for_tau(model, entry.tau_ms, default_adapt);
+                    pair_tables.push((key, tables));
+                }
+                for (slot, &k_idx) in pair_slot.iter_mut().zip(&kin.index) {
+                    *slot = k_idx + 1;
+                }
+            } else {
+                let key = (model.tau_membrane.to_bits(), default_adapt.to_bits());
+                pair_tables.push((key, AdaptTables::new(model, default_adapt)));
+                pair_slot.fill(1);
+            }
+        }
+        Self {
+            taus: vec![default_adapt],
+            tau_idx: vec![0; neurons],
+            pair_slot,
+            pair_tables,
+        }
+    }
+
+    fn slot_for_pair(&mut self, model: &Model, tau_m: f64, tau_a: f64) -> Result<u16, KernelError> {
+        if tau_a == 0.0 {
+            return Ok(0);
+        }
+        let key = (tau_m.to_bits(), tau_a.to_bits());
+        if let Some(pos) = self.pair_tables.iter().position(|(k, _)| *k == key) {
+            return Ok((pos + 1) as u16);
+        }
+        if self.pair_tables.len() >= usize::from(u16::MAX) {
+            return Err(KernelError::Release(
+                "too many distinct (tau_membrane, release_adapt) pairs".to_owned(),
+            ));
+        }
+        self.pair_tables
+            .push((key, AdaptTables::new_for_tau(model, tau_m, tau_a)));
+        Ok(self.pair_tables.len() as u16)
+    }
+
+    fn effective_tau(&self, neuron: usize, default_adapt: f64) -> f64 {
+        let idx = self.tau_idx[neuron] as usize;
+        if idx == 0 {
+            default_adapt
+        } else {
+            self.taus[idx]
+        }
+    }
+
+    fn set(
+        &mut self,
+        neuron: usize,
+        tau_adapt: f64,
+        default_adapt: f64,
+        model: &Model,
+        tau_m: f64,
+    ) -> Result<(), KernelError> {
+        if !tau_adapt.is_finite() || tau_adapt < 0.0 {
+            return Err(KernelError::Release(format!(
+                "release_adapt for neuron {neuron} is {tau_adapt}; it cannot be negative or non-finite"
+            )));
+        }
+        let idx = if tau_adapt.to_bits() == default_adapt.to_bits() {
+            0u16
+        } else if let Some(pos) = self.taus[1..]
+            .iter()
+            .position(|t| t.to_bits() == tau_adapt.to_bits())
+        {
+            (pos + 1) as u16
+        } else {
+            if self.taus.len() >= usize::from(u16::MAX) {
+                return Err(KernelError::Release(
+                    "too many distinct per-neuron release_adapt values".to_owned(),
+                ));
+            }
+            self.taus.push(tau_adapt);
+            (self.taus.len() - 1) as u16
+        };
+        self.tau_idx[neuron] = idx;
+        self.pair_slot[neuron] = self.slot_for_pair(model, tau_m, tau_adapt)?;
+        Ok(())
+    }
+
+    fn refresh_tau_m(
+        &mut self,
+        neuron: usize,
+        default_adapt: f64,
+        model: &Model,
+        tau_m: f64,
+    ) -> Result<(), KernelError> {
+        let tau_a = self.effective_tau(neuron, default_adapt);
+        self.pair_slot[neuron] = self.slot_for_pair(model, tau_m, tau_a)?;
+        Ok(())
+    }
+
+    pub(super) fn is_neutral(&self) -> bool {
+        self.tau_idx.iter().all(|&idx| idx == 0)
+    }
+
+    pub(super) fn memory(&self) -> usize {
+        self.taus.capacity() * 8
+            + (self.tau_idx.capacity() + self.pair_slot.capacity()) * 2
+            + self.pair_tables.len()
+                * (std::mem::size_of::<((u64, u64), AdaptTables<R>)>()
+                    + (SHORT + 22) * std::mem::size_of::<AdaptDecay<R>>())
+    }
+}
+
 /// A fly's graded neurons and what they have sent. A fly has one only once a
 /// neuron is marked graded, a sender is added, or field pools are installed.
 #[derive(Debug, Clone)]
 pub(super) struct Graded<R> {
     pub(super) release: Release,
+    /// Precomputed `f64::from(release.ceiling())` so stepping avoids repeated
+    /// division and `floor` calls.
+    pub(super) ceiling_f64: f64,
+    /// `Some(1.0 / release.step)` when `release.step` is an exact power of two
+    /// (bit-for-bit identical to `/ release.step` in IEEE-754).
+    pub(super) inv_step_exact: Option<f64>,
+    /// `0.5 * release.step`, used as a fast reject in [`Graded::settled`].
+    pub(super) half_step: f64,
     /// Millivolts of level for one unit of pull.
     pub(super) scale: R,
     /// How each neuron signals (spiking, tonic graded, or rectified graded).
@@ -599,10 +741,12 @@ pub(super) struct Graded<R> {
     /// the changes in transit as number `kind.len() + i`.
     pub(super) senders: Vec<Sender<R>>,
     /// Per neuron, the slow adapted baseline voltage `a` above rest. Empty when
-    /// `release.adapt == 0.0`.
+    /// no neuron adapts (`release.adapt == 0.0` and no per-neuron override > 0).
     pub(super) adapt: Vec<R>,
     /// Precomputed exact adaptation factors. `None` when `release.adapt == 0.0`.
     pub(super) adapt_tables: Option<AdaptTables<R>>,
+    /// Optional per-neuron release adaptation overrides. `None` when uniform.
+    pub(super) per_neuron_adapt: Option<PerNeuronAdapt<R>>,
     /// Optional extracellular field pools (H5). `None` unless installed.
     pub(super) fields: Option<FieldPools<R>>,
 }
@@ -631,8 +775,14 @@ impl<R: Real> Graded<R> {
         } else {
             (Vec::new(), None)
         };
+        let inv_step_exact = (release.step.is_normal()
+            && (release.step.to_bits() & ((1u64 << 52) - 1)) == 0)
+            .then_some(1.0 / release.step);
         Self {
             release,
+            ceiling_f64: f64::from(release.ceiling()),
+            inv_step_exact,
+            half_step: 0.5 * release.step,
             scale: R::from_f64(release.millivolts(model)),
             kind: vec![GradedKind::Spiking; neurons],
             sent: vec![0; neurons],
@@ -642,11 +792,12 @@ impl<R: Real> Graded<R> {
             senders: Vec::new(),
             adapt,
             adapt_tables,
+            per_neuron_adapt: None,
             fields: None,
         }
     }
 
-    #[inline]
+    #[inline(always)]
     pub(super) fn is_graded(&self, neuron: usize) -> bool {
         self.kind[neuron].is_graded()
     }
@@ -656,26 +807,136 @@ impl<R: Real> Graded<R> {
         self.kind.iter().any(|k| k.is_rectified())
     }
 
-    #[inline]
-    pub(super) fn release_for_neuron(&self, neuron: usize, u: R) -> i32 {
-        let baseline = self.baseline_for_neuron(neuron);
-        self.release
-            .of_kind(self.kind[neuron], (u - baseline).to_f64())
+    /// Bit-for-bit equivalent to [`Release::of_kind`], using the cached ceiling,
+    /// branchless clamping, and (when `release.step` is a power of two) exact
+    /// reciprocal multiply.
+    #[inline(always)]
+    pub(super) fn release_of_kind(&self, kind: GradedKind, u: f64) -> i32 {
+        release_of_kind_parts(
+            kind,
+            u,
+            self.release.rest,
+            self.release.step,
+            self.inv_step_exact,
+            self.ceiling_f64,
+        )
     }
 
-    #[inline]
+    #[inline(always)]
+    pub(super) fn release_for_neuron(&self, neuron: usize, u: R) -> i32 {
+        let baseline = self.baseline_for_neuron(neuron);
+        self.release_of_kind(self.kind[neuron], (u - baseline).to_f64())
+    }
+
+    /// Whether any neuron adapts (globally or via a per-neuron override).
+    #[inline(always)]
+    pub(super) fn any_adapting(&self) -> bool {
+        !self.adapt.is_empty()
+    }
+
+    /// Whether global `release_adapt` is on (used for senders and uniform defaults).
+    #[inline(always)]
     pub(super) fn is_adapting(&self) -> bool {
         self.adapt_tables.is_some()
     }
 
-    #[inline]
+    /// Whether one specific neuron adapts its release baseline.
+    #[inline(always)]
+    pub(super) fn neuron_adapts(&self, neuron: usize) -> bool {
+        match &self.per_neuron_adapt {
+            Some(per) => per.pair_slot[neuron] != 0,
+            None => !self.adapt.is_empty(),
+        }
+    }
+
+    /// One neuron's effective release adaptation time constant, in ms (`0.0` = sustained).
+    pub(super) fn neuron_adapt_tau(&self, neuron: usize) -> f64 {
+        match &self.per_neuron_adapt {
+            Some(per) => per.effective_tau(neuron, self.release.adapt),
+            None => self.release.adapt,
+        }
+    }
+
+    /// Exact adaptation tables for one neuron, or `None` if it is sustained.
+    #[inline(always)]
+    pub(super) fn neuron_adapt_tables<'a>(
+        &'a self,
+        neuron: usize,
+        kinetics: Option<&'a super::kinetics::MembraneKinetics<R>>,
+    ) -> Option<&'a AdaptTables<R>> {
+        if let Some(per) = &self.per_neuron_adapt {
+            let slot = per.pair_slot[neuron] as usize;
+            return (slot != 0).then(|| &per.pair_tables[slot - 1].1);
+        }
+        if let Some(kin) = kinetics {
+            kin.entry(neuron).adapt.as_ref()
+        } else {
+            self.adapt_tables.as_ref()
+        }
+    }
+
+    /// Sets one neuron's release adaptation time constant (`0.0` = sustained).
+    pub(super) fn set_neuron_adapt(
+        &mut self,
+        neuron: usize,
+        tau_adapt: f64,
+        model: &Model,
+        tau_m: f64,
+        kinetics: Option<&super::kinetics::MembraneKinetics<R>>,
+    ) -> Result<(), KernelError> {
+        if !tau_adapt.is_finite() || tau_adapt < 0.0 {
+            return Err(KernelError::Release(format!(
+                "release_adapt for neuron {neuron} is {tau_adapt}; it cannot be negative or non-finite"
+            )));
+        }
+        if self.per_neuron_adapt.is_none() && tau_adapt.to_bits() == self.release.adapt.to_bits() {
+            return Ok(());
+        }
+        let neurons = self.kind.len();
+        let default_adapt = self.release.adapt;
+        let per = self
+            .per_neuron_adapt
+            .get_or_insert_with(|| PerNeuronAdapt::new(neurons, model, default_adapt, kinetics));
+        per.set(neuron, tau_adapt, default_adapt, model, tau_m)?;
+        let slot = per.pair_slot[neuron];
+        let neutral = per.is_neutral();
+        if slot != 0 && self.adapt.is_empty() {
+            self.adapt = vec![R::ZERO; neurons];
+        } else if slot == 0 && !self.adapt.is_empty() {
+            self.adapt[neuron] = R::ZERO;
+        }
+        if neutral {
+            self.per_neuron_adapt = None;
+            if !self.release.is_adapting() {
+                self.adapt.clear();
+            }
+        }
+        Ok(())
+    }
+
+    /// Updates one neuron's cached `(tau_m, tau_adapt)` table slot after its
+    /// membrane time constant changes.
+    pub(super) fn refresh_neuron_adapt_tau_m(
+        &mut self,
+        neuron: usize,
+        model: &Model,
+        tau_m: f64,
+    ) -> Result<(), KernelError> {
+        let default_adapt = self.release.adapt;
+        if let Some(per) = &mut self.per_neuron_adapt {
+            per.refresh_tau_m(neuron, default_adapt, model, tau_m)?;
+        }
+        Ok(())
+    }
+
+    #[inline(always)]
     pub(super) fn has_fields(&self) -> bool {
         self.fields.is_some()
     }
 
     /// Whether a graph neuron is referenced by any extracellular field pool
     /// (as a source or a member) and therefore must stay awake in the lazy kernel.
-    #[inline]
+    #[inline(always)]
     pub(super) fn is_field_tracked(&self, neuron: usize) -> bool {
         self.fields
             .as_ref()
@@ -684,8 +945,8 @@ impl<R: Real> Graded<R> {
 
     /// The baseline voltage subtracted from a graded cell's voltage before
     /// computing release: its field compartment's potential if it belongs to
-    /// one, else its adapted baseline `a` if adaptation is on, else zero.
-    #[inline]
+    /// one, else its adapted baseline `a` if this neuron adapts, else zero.
+    #[inline(always)]
     pub(super) fn baseline_for_neuron(&self, neuron: usize) -> R {
         if let Some(fields) = &self.fields {
             let pool = fields.membership[neuron];
@@ -693,7 +954,7 @@ impl<R: Real> Graded<R> {
                 return fields.compartments[pool as usize].potential;
             }
         }
-        if !self.adapt.is_empty() {
+        if self.neuron_adapts(neuron) {
             self.adapt[neuron]
         } else {
             R::ZERO
@@ -716,35 +977,34 @@ impl<R: Real> Graded<R> {
     }
 
     /// Advances one graded neuron's adapted baseline `a` by one step using its
-    /// pre-update `(u_old, g_old, a_old)`, its graded `level` and held `current`.
-    #[inline]
-    pub(super) fn step_neuron_adapt(
+    /// pre-update `(u_old, g_old, a_old)`, its graded `level` and held `current`,
+    /// handling uniform, per-neuron `tau_m`, and per-neuron `tau_adapt`.
+    #[inline(always)]
+    pub(super) fn step_neuron_adapt_any(
         &mut self,
         neuron: usize,
         u_old: R,
         g_old: R,
         level: R,
         current: R,
+        kinetics: Option<&super::kinetics::MembraneKinetics<R>>,
     ) {
-        if let Some(tables) = &self.adapt_tables {
-            let eq = level + current;
-            let a_old = self.adapt[neuron];
-            self.adapt[neuron] = tables.step.apply(u_old - eq, g_old - level, a_old - eq) + eq;
-        }
-    }
-
-    /// Like [`Graded::step_neuron_adapt`], using a custom [`AdaptDecay`] for a
-    /// neuron whose membrane time constant differs from the model default.
-    #[inline]
-    pub(super) fn step_neuron_adapt_with(
-        &mut self,
-        neuron: usize,
-        u_old: R,
-        g_old: R,
-        level: R,
-        current: R,
-        step: AdaptDecay<R>,
-    ) {
+        let step = if let Some(per) = &self.per_neuron_adapt {
+            let slot = per.pair_slot[neuron] as usize;
+            if slot == 0 {
+                return;
+            }
+            per.pair_tables[slot - 1].1.step
+        } else if let Some(kin) = kinetics {
+            let Some(tables) = &kin.entry(neuron).adapt else {
+                return;
+            };
+            tables.step
+        } else if let Some(tables) = &self.adapt_tables {
+            tables.step
+        } else {
+            return;
+        };
         let eq = level + current;
         let a_old = self.adapt[neuron];
         self.adapt[neuron] = step.apply(u_old - eq, g_old - level, a_old - eq) + eq;
@@ -752,12 +1012,21 @@ impl<R: Real> Graded<R> {
 
     /// Exponential-Euler update of `a` (`da/dt = (u - a) / tau_adapt`) for a
     /// conductance-based graded neuron, matching Brian2's `exponential_euler`.
-    #[inline]
+    #[inline(always)]
     pub(super) fn step_neuron_adapt_exp_euler(&mut self, neuron: usize, u_old: R) {
-        if let Some(tables) = &self.adapt_tables {
-            let a_old = self.adapt[neuron];
-            self.adapt[neuron] = u_old + (a_old - u_old) * tables.step.p;
-        }
+        let p = if let Some(per) = &self.per_neuron_adapt {
+            let slot = per.pair_slot[neuron] as usize;
+            if slot == 0 {
+                return;
+            }
+            per.pair_tables[slot - 1].1.step.p
+        } else if let Some(tables) = &self.adapt_tables {
+            tables.step.p
+        } else {
+            return;
+        };
+        let a_old = self.adapt[neuron];
+        self.adapt[neuron] = u_old + (a_old - u_old) * p;
     }
 
     /// Updates every sender's state `(u, adapt)` by one step, without yet
@@ -781,7 +1050,7 @@ impl<R: Real> Graded<R> {
         for index in 0..self.senders.len() {
             let u = self.senders[index].u;
             let baseline = self.baseline_for_sender(index);
-            let release = self.release.of((u - baseline).to_f64());
+            let release = self.release_of_kind(GradedKind::Tonic, (u - baseline).to_f64());
             self.send((first + index) as u32, release);
         }
     }
@@ -875,14 +1144,18 @@ impl<R: Real> Graded<R> {
     /// `[min(u, g, level, a), max(u, g, level, a)]`, so `|u(t) - a(t)| <= hi - lo`
     /// for all `t >= 0`. A neuron tracked by an extracellular field pool never
     /// sleeps.
-    #[inline]
+    #[inline(always)]
     pub(super) fn settled(&self, neuron: usize, u: R, g: R, level: R) -> bool {
         if self.is_field_tracked(neuron) {
             return false;
         }
         let kind = self.kind[neuron];
         let sent = self.sent[neuron];
-        if !self.adapt.is_empty() {
+        if self.neuron_adapts(neuron) {
+            let zero_rel = self.release_of_kind(kind, 0.0);
+            if sent != zero_rel {
+                return false;
+            }
             let a = self.adapt[neuron].to_f64();
             let uf = u.to_f64();
             let gf = g.to_f64();
@@ -890,11 +1163,17 @@ impl<R: Real> Graded<R> {
             let lo = uf.min(gf).min(lf).min(a);
             let hi = uf.max(gf).max(lf).max(a);
             let span = hi - lo;
-            self.release.of_kind(kind, -span) == sent && self.release.of_kind(kind, span) == sent
+            if kind == GradedKind::Rectified {
+                return span < self.half_step;
+            }
+            if span >= self.release.step {
+                return false;
+            }
+            self.release_of_kind(kind, -span) == sent && self.release_of_kind(kind, span) == sent
         } else {
-            self.release.of_kind(kind, u.to_f64()) == sent
-                && self.release.of_kind(kind, g.to_f64()) == sent
-                && self.release.of_kind(kind, level.to_f64()) == sent
+            self.release_of_kind(kind, u.to_f64()) == sent
+                && self.release_of_kind(kind, g.to_f64()) == sent
+                && self.release_of_kind(kind, level.to_f64()) == sent
         }
     }
 
@@ -920,11 +1199,16 @@ impl<R: Real> Graded<R> {
     }
 
     /// Whether nothing here would change what the fly does: no neuron graded,
-    /// no sender, no field pools, no pull, nothing in transit.
+    /// no sender, no field pools, no per-neuron adaptation override, no pull,
+    /// nothing in transit.
     pub(super) fn is_neutral(&self) -> bool {
         !self.kind.iter().any(|k| k.is_graded())
             && self.senders.is_empty()
             && self.fields.is_none()
+            && self
+                .per_neuron_adapt
+                .as_ref()
+                .is_none_or(PerNeuronAdapt::is_neutral)
             && self.pull.iter().all(|&pull| pull == 0)
             && self.ring.iter().all(Vec::is_empty)
     }
@@ -952,6 +1236,36 @@ impl<R: Real> Graded<R> {
         self.ring.iter_mut().for_each(Vec::clear);
         self.changed.clear();
     }
+}
+
+/// Branchless, bit-for-bit equivalent to [`Release::of_kind`] for a graded
+/// neuron (`kind` is `Tonic` or `Rectified`), taking preloaded scalar fields so
+/// LLVM keeps them in registers across loops that mutate `sent` / `changed`.
+#[inline(always)]
+pub(super) fn release_of_kind_parts(
+    kind: GradedKind,
+    u: f64,
+    rest: f64,
+    step: f64,
+    inv_step_exact: Option<f64>,
+    ceiling_f64: f64,
+) -> i32 {
+    if kind == GradedKind::Spiking {
+        return 0;
+    }
+    let shifted = if kind == GradedKind::Tonic {
+        u + rest
+    } else {
+        u
+    };
+    let scaled = match inv_step_exact {
+        Some(inv) => shifted * inv,
+        None => shifted / step,
+    };
+    let steps = (scaled + 0.5).floor();
+    // IEEE-754 `max`/`min` maps NaN and <= 0.0 to 0.0, and > ceiling to ceiling,
+    // compiling to branchless `fmaxnm` + `fminnm` on ARM64.
+    steps.max(0.0).min(ceiling_f64) as i32
 }
 
 /// One exact step of a neuron's state about a level: the published step on

@@ -249,6 +249,11 @@ pub struct Variant {
     /// (`vault/design/shunting and cell kinetics.md`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub tau_membrane: Vec<TauRule>,
+    /// Per-neuron graded release adaptation time constants in ms (`0.0` =
+    /// sustained / non-adapting), applied in order
+    /// (`vault/design/shunting and cell kinetics.md`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub release_adapt: Vec<TauRule>,
     /// Per-neuron conductance-based shunting reversal potentials relative to
     /// `v_rest` in mV, applied in order (`vault/design/shunting and cell kinetics.md`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -417,6 +422,8 @@ impl Variant {
         self.graded_rectified
             .extend(other.graded_rectified.iter().cloned());
         self.tau_membrane.extend(other.tau_membrane.iter().cloned());
+        self.release_adapt
+            .extend(other.release_adapt.iter().cloned());
         self.conductance.extend(other.conductance.iter().cloned());
         for name in &other.stand_ins {
             if !self.stand_ins.contains(name) {
@@ -451,6 +458,7 @@ impl Variant {
             && self.graded.is_empty()
             && self.graded_rectified.is_empty()
             && self.tau_membrane.is_empty()
+            && self.release_adapt.is_empty()
             && self.conductance.is_empty()
             && self.stand_ins.is_empty()
             && self.light.is_empty()
@@ -549,6 +557,13 @@ impl Variant {
         for rule in &self.tau_membrane {
             out.push(format!(
                 "tau_membrane {} ms: {}",
+                rule.tau_ms,
+                rule.neurons.to_json()
+            ));
+        }
+        for rule in &self.release_adapt {
+            out.push(format!(
+                "release_adapt {} ms: {}",
                 rule.tau_ms,
                 rule.neurons.to_json()
             ));
@@ -1012,6 +1027,11 @@ impl Variant {
         for rule in &self.tau_membrane {
             for row in self.rows(file, &rule.neurons)? {
                 fly.brain_mut().set_tau_membrane(row, rule.tau_ms)?;
+            }
+        }
+        for rule in &self.release_adapt {
+            for row in self.rows(file, &rule.neurons)? {
+                fly.brain_mut().set_release_adapt(row, rule.tau_ms)?;
             }
         }
         for rule in &self.conductance {

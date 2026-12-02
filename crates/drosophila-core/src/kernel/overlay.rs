@@ -18,6 +18,10 @@ pub struct Overlay {
     /// Per source neuron: targets ascending, each with the contacts to add. No
     /// entry is zero and no row is empty.
     rows: BTreeMap<u32, Vec<(u32, i32)>>,
+    /// Bitset of sources present in `rows`, so `row(source)` skips the B-tree
+    /// lookup in O(1) when a neuron has no weight override. Empty when `rows`
+    /// is empty.
+    has_row: Vec<u64>,
     /// The sum of the magnitudes of every entry.
     magnitude: u64,
 }
@@ -95,6 +99,19 @@ impl Overlay {
         }
         if row.is_empty() {
             self.rows.remove(&source);
+            let word = (source as usize) >> 6;
+            if word < self.has_row.len() {
+                self.has_row[word] &= !(1u64 << (source & 63));
+                while self.has_row.last() == Some(&0) {
+                    self.has_row.pop();
+                }
+            }
+        } else {
+            let word = (source as usize) >> 6;
+            if word >= self.has_row.len() {
+                self.has_row.resize(word + 1, 0);
+            }
+            self.has_row[word] |= 1u64 << (source & 63);
         }
         Ok(())
     }
@@ -105,7 +122,12 @@ impl Overlay {
     }
 
     /// The changes on edges leaving a neuron: targets ascending.
+    #[inline(always)]
     pub(crate) fn row(&self, source: u32) -> Option<&[(u32, i32)]> {
+        let word = (source as usize) >> 6;
+        if word >= self.has_row.len() || (self.has_row[word] & (1u64 << (source & 63))) == 0 {
+            return None;
+        }
         self.rows.get(&source).map(Vec::as_slice)
     }
 

@@ -106,6 +106,10 @@ pub struct Golden {
     #[serde(default)]
     pub tau_ms: Vec<f64>,
     #[serde(default)]
+    pub adapt_neurons: Vec<u32>,
+    #[serde(default)]
+    pub adapt_ms: Vec<f64>,
+    #[serde(default)]
     pub cond_neurons: Vec<u32>,
     #[serde(default)]
     pub cond_e_exc: Vec<f64>,
@@ -210,6 +214,9 @@ impl Golden {
         }
         for (&neuron, &tau_ms) in self.tau_neurons.iter().zip(&self.tau_ms) {
             fly.set_tau_membrane(neuron, tau_ms).unwrap();
+        }
+        for (&neuron, &adapt_ms) in self.adapt_neurons.iter().zip(&self.adapt_ms) {
+            fly.set_release_adapt(neuron, adapt_ms).unwrap();
         }
         for ((&neuron, &e_exc), &e_inh) in self
             .cond_neurons

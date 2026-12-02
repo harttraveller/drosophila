@@ -171,3 +171,54 @@ fn kinetics_and_conductance_checkpoints_round_trip_and_neutral_is_bit_identical(
         }
     }
 }
+
+#[test]
+fn per_neuron_release_adapt_sustained_vs_transient_and_checkpoints() {
+    // Neuron 0 drives neuron 1 (sustained, adapt=0), neuron 2 (transient, adapt=50),
+    // and neuron 3 (conductance-based, adapt=40).
+    let g = graph(4, &[(0, 1, 60), (0, 2, 60), (0, 3, 60)]);
+    let net = network::<f64>(&g);
+
+    // 1. Global adapt = 0.0, selectively enabling adaptation on neurons 2 and 3.
+    let mut dense = Fly::new(net.clone(), Kernel::Dense, 0);
+    let mut lazy = Fly::new(net.clone(), Kernel::Lazy, 0);
+    for fly in [&mut dense, &mut lazy] {
+        for n in 0..4u32 {
+            fly.set_graded_kind(n, GradedKind::Rectified).unwrap();
+        }
+        fly.set_tau_membrane(1, 100.0).unwrap();
+        fly.set_release_adapt(2, 50.0).unwrap();
+        fly.set_release_adapt(3, 40.0).unwrap();
+        // Set tau_membrane AFTER set_release_adapt on neuron 2 to verify refresh.
+        fly.set_tau_membrane(2, 35.0).unwrap();
+        fly.set_conductance(3, 44.0, -6.0).unwrap();
+        fly.set_current(0, 20.0).unwrap();
+    }
+    dense.advance(2500).unwrap();
+    lazy.advance(2500).unwrap();
+    for n in 0..4u32 {
+        assert!((dense.voltage(n) - lazy.voltage(n)).abs() < 1e-10);
+        assert!((dense.adapt(n) - lazy.adapt(n)).abs() < 1e-10);
+    }
+    // Sustained neuron 1 has adapt == 0, while adapting neurons 2 and 3 tracked their voltage.
+    assert_eq!(dense.adapt(1), 0.0);
+    assert!(dense.adapt(2) > 5.0);
+    assert!(dense.adapt(3) > 5.0);
+
+    // Checkpoint round-trip when global release_adapt == 0.0 and per-neuron > 0.0.
+    let saved = lazy.checkpoint();
+    let mut restored = Fly::new(net.clone(), Kernel::Lazy, 99);
+    restored.restore(&saved).unwrap();
+    assert_eq!(lazy.state_hash(), restored.state_hash());
+    lazy.advance(1000).unwrap();
+    restored.advance(1000).unwrap();
+    assert_eq!(lazy.state_hash(), restored.state_hash());
+
+    // 2. Neutrality: setting and restoring per-neuron release_adapt leaves checkpoint identical.
+    let plain = Fly::new(net.clone(), Kernel::Lazy, 3);
+    let mut toggled = Fly::new(net, Kernel::Lazy, 3);
+    toggled.set_release_adapt(2, 50.0).unwrap();
+    toggled.set_release_adapt(2, 0.0).unwrap();
+    toggled.reset();
+    assert_eq!(plain.checkpoint(), toggled.checkpoint());
+}

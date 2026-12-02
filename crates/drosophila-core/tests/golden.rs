@@ -24,7 +24,7 @@ use common::network::{Golden, golden_directory, logged};
 use drosophila_core::kernel::{Fly, Kernel};
 
 /// Every golden file. A new file must be added here to be tested.
-const FILES: [&str; 22] = [
+const FILES: [&str; 23] = [
     "delay-and-refractory",
     "four-neurons-with-self-connection",
     "graded-adapt-chain",
@@ -32,6 +32,7 @@ const FILES: [&str; 22] = [
     "graded-chain-passes-a-rise",
     "graded-conductance-shunting",
     "graded-holds-its-targets",
+    "graded-per-neuron-adapt",
     "graded-rectified-adapt",
     "graded-release-has-a-floor-and-a-ceiling",
     "graded-tau-membrane",

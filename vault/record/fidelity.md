@@ -1455,3 +1455,40 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
   - `feed`: whole-brain firing drops `39×` from `717,690 spikes/s` (`lineage`, `MN9 = 0`, `time_on_food = 0.52 s`) to `18,319 spikes/s` (`vision`, `MN9 = 2.00 Hz`, `time_on_food = 0.84 s`, `leaps = 0`), vs `8,440 spikes/s` (`vision_ol_shunt`, 2 spurious leaps, `time_on_food = 0`).
 
 **Verification & cost.** `graded-tau-membrane` (`method="exact"`) and `graded-conductance-shunting` (`method="exponential_euler"`) match Brian2 spike-for-spike and within `< 1e-9 mV` at every step (22/22 golden files passing). All 8 baseline `bench_kernel` hashes remain bit-identical ([[benchmarks]]). Eleven arms × 1 seed × 2.0 s took 554.6 s (with an orphaned process competing for CPU during the first 5 min).
+
+## 38. Per-neuron release adaptation, sustained flankers, and graded cascade gain
+
+2026-12-01, for [[Q023 photoreceptor columns|Q023]] and [[Q032 where a graded cell rests|Q032]] ([[shunting and cell kinetics]], section [[shunting and cell kinetics#9. Per-neuron release adaptation and graded stepping speed|9]]). `crates/drosophila-core/experiments/sustained-flankers-motion.json`, run via `target/release/flybench run --seeds 1 --traces crates/drosophila-core/experiments/sustained-flankers-motion.json` on MaleCNS graph `48585d6a`, harness `f80da04e`, starting from the `vision` preset (`lineage`, `Zhao 2025` measured optics, `5.7°` blur, `"outer photoreceptors"`, `"phototransduction"`, `tau_m = 100 ms` on `L3`/`Mi4`/`Mi9`/`Tm9`/`CT1`/`C3`, `Groschner 2022` `T4`/`T5` shunting `+44 / −6 mV`, `turn.json` `2.0 s`, `flip = false`, `walk_drive = 0.5`).
+
+**Main experiment (`sustained-flankers-motion.json`, 10 arms × 1 seed × 2.0 s, 115.1 s on 12 cores).** Left = `+1 rad/s` (front-to-back on left eye), Right = `−1 rad/s` (back-to-front on left eye).
+
+| Measure | `vision` L | `vision` R | `sust_flank` L | `sust_flank` R | `lam100` L | `lam100` R | `lam50` L | `lam50` R | `ol_shunt+3x` L | `ol_shunt+3x` R |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v:L1_L` | −37.0 | −36.9 | −65.1 | −65.1 | −65.3 | −65.4 | −65.3 | −65.4 | **−17.9** | **−17.9** |
+| `v:L2_L` | −43.1 | −43.1 | −72.3 | −72.3 | −80.1 | −80.2 | −81.0 | −81.0 | **−18.2** | **−18.2** |
+| `v:L3_L` | −4.64 | −4.63 | −6.29 | −6.29 | −12.7 | −12.7 | −12.7 | −12.7 | −11.4 | −11.4 |
+| `v:Mi1_L` | −14.1 | −14.3 | −15.0 | −15.3 | −19.0 | −19.0 | −19.9 | −19.9 | −8.78 | −8.78 |
+| `v:Mi4_L` | −6.82 | −6.78 | −8.89 | −8.83 | −10.7 | −10.7 | −11.0 | −11.0 | −5.92 | −5.92 |
+| `v:Mi9_L` | +6.81 | +6.82 | +4.59 | +4.62 | −1.84 | −1.84 | −1.97 | −1.97 | −0.216 | −0.215 |
+| `v:Tm1_L` | +9.31 | +9.18 | +7.67 | +7.44 | −0.939 | −0.918 | −0.082 | −0.065 | +1.75 | +1.75 |
+| `v:Tm9_L` | +3.83 | +3.86 | +2.01 | +2.01 | +0.891 | +0.892 | +0.885 | +0.885 | +1.12 | +1.12 |
+| `v:T4a_L` | −2.06 | −2.05 | −2.53 | −2.53 | −2.08 | −2.08 | −2.09 | −2.10 | −2.23 | −2.23 |
+| `v:T4b_L` | −2.51 | −2.44 | −2.80 | −2.81 | −2.38 | −2.39 | −2.36 | −2.37 | −2.47 | −2.47 |
+| `v:T5a_L` | −0.264 | −0.235 | −0.902 | −0.917 | +0.472 | +0.472 | +0.486 | +0.484 | +0.767 | +0.763 |
+| `v:T5b_L` | −0.784 | −0.657 | −1.13 | −1.17 | −0.161 | −0.165 | −0.117 | −0.124 | +0.360 | +0.361 |
+| `HS_L` | 4.50 | 4.83 | 2.00 | 2.17 | **85.5** | 85.2 | **86.3** | 85.8 | 104 | 104 |
+| `HS_R` | 8.00 | 7.33 | 7.00 | 7.00 | 94.7 | **95.3** | 94.3 | **94.8** | 117 | **118** |
+| `H2_L` | 2.50 | 0.500 | 0.500 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `leaps` | 2.00 | 1.00 | 2.00 | 2.00 | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** |
+| `act:takeoff` | 0.500 | 0.500 | 1.00 | 0.500 | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** | **0.00** |
+| `spikes` | 14,050 | 13,520 | 13,722 | 14,280 | **9,656** | **9,868** | 10,062 | 9,758 | 12,178 | 12,497 |
+
+- **Expectations: 0 of 6 met.**
+- **What `lamina_adapt` (`Borst 2025` lamina-only high-pass) showed:** restricting `release_adapt` to `L1`/`L2`/`L4`/`L5` (100 or 50 ms) while leaving photoreceptors, `L3`, and all medulla/lobula cells sustained (`0 ms`) eliminated every spurious motor burst (`leaps`, `act:takeoff`, `act:jump`, `act:abdomen_bend`, `act:song.pulse`, `act:proboscis_extend` all `0.000` across all 6 arms), cut whole-brain spiking from `14,050` to `9,656 spikes/s`, raised `T5` above rest (`+0.47` to `+0.96 mV`), and moved both `HS_L` and `HS_R` slightly in their preferred front-to-back direction (`+0.3` to `+0.6 Hz`). However, tonic inhibitory `L1` (`80` resting steps of glutamate) held non-adapting rectified `Mi1` (`−19.0 mV`) and `Mi4` (`−10.7 mV`) far below `0 mV`, leaving both silent (`release = 0`).
+
+**Follow-up diagnostics (same `turn.json`, `2.0 s`, seed 0; scratch runs):**
+
+1. **Keeping `Mi4`/`CT1`/`C3` alive above `L1` inhibition (`sustained-alive-mi4`, 8 arms, 77.0 s):** making `Mi4`/`CT1`/`C3` tonic and sustained (`release_adapt = 0 ms`, `tau_m = 100 ms`) while giving `L1`/`L2`/`Mi1`/`Tm3`/`Tm1`/`Tm2`/`Tm4` `release_adapt = 50 ms` (`tonic_mi4_50ms`) eliminated all spurious `leaps`/`takeoff`/`jump` (`0.00`), held spikes at `11,346–12,015/s`, and leaned all four left-eye motion detectors plus `HS_L` in the preferred direction (`v:T4a_L` `−2.65` vs `−2.67 mV`, `v:T4b_L` `−2.95` vs `−2.96 mV`, `v:T5a_L` `−0.125` vs `−0.199 mV` [`+0.074 mV`], `v:T5b_L` `−0.605` vs `−0.620 mV`, `HS_L` `6.17` vs `6.00 Hz`), still below `0.1 mV` because at `lineage`'s `weight = 0.16748 mV` and placeholder `release_rate = 10 Hz/mV` the 3-synapse graded voltage gain is `~0.04 mV/mV`.
+2. **Raising the unmeasured global `release_rate` (`graded-gain-shunt`, 6 arms, 119.3 s):**
+   - `tonic_mi4_50ms` at `release_rate = 25 Hz/mV` (`T4`/`T5` shunting only): **all four horizontal LPTC groups fired higher in their biological preferred direction** (`HS_L` `16.8` vs `16.2 Hz`; `HS_R` `30.2` vs `15.7 Hz` [`+14.5 Hz`]; `H2_L` `10.5` vs `8.00 Hz` [`+2.5 Hz`]; `H2_R` `5.00` vs `2.00 Hz` [`+3.0 Hz`]), and `v:T5a_R` (`−2.36` vs `−2.50 mV`, `+0.14 mV`) and `v:T5b_R` (`−2.73` vs `−2.85 mV`, `+0.12 mV`) exceeded `0.1 mV` — at the cost of additive `L1` blowing up to `−158 mV` and whole-brain spikes jumping to `183,716–194,016 spikes/s`.
+   - Adding whole-`ol_intrinsic` shunting (`+44 / −20 mV`, `−6 mV` on `T4`/`T5`) at `release_rate = 25 Hz/mV` kept `L1` bounded at `−17.6 mV` and spikes quiet at `12,248–12,885 spikes/s` while keeping both `HS_L` (`1.50` vs `1.33 Hz`) and `HS_R` (`2.50` vs `1.83 Hz`) preferring front-to-back motion — but tonic `release_rest = 20 mV` (`80` resting steps) on inhibitory `Mi4`/`CT1`/`C3`/`Mi9` against rectified `0`-step `Mi1`/`Tm3` pinned `T4` near `e_inh = −6 mV` (`−4.18` to `−4.44 mV`; `−4.68` to `−4.87 mV` at `release_rate = 40 Hz/mV`).
