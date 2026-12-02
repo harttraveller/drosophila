@@ -13,6 +13,7 @@ use super::graded::{FieldCompartment, FieldPools, Graded, GradedKind, Release, S
 use super::graph::Graph;
 use super::hash::StateHasher;
 use super::input::Input;
+use super::kinetics::{Conductance, MembraneKinetics};
 use super::model::{Coefficients, Model};
 use super::overlay::Overlay;
 use super::readout::Readout;
@@ -231,6 +232,12 @@ pub struct Fly<R: Real> {
     /// marked graded, and the fly then runs exactly as if graded neurons did not
     /// exist.
     pub(super) graded: Option<Box<Graded<R>>>,
+    /// Per-neuron membrane time constants. `None` until a neuron is given a
+    /// `tau_membrane` different from the model default.
+    pub(super) kinetics: Option<Box<MembraneKinetics<R>>>,
+    /// Per-neuron conductance-based shunting state. `None` until a neuron is
+    /// marked conductance-based.
+    pub(super) conductance: Option<Box<Conductance<R>>>,
 
     pub(super) readout: Readout,
     pub(super) stats: Stats,
@@ -265,6 +272,8 @@ impl<R: Real> Fly<R> {
             overlay: Overlay::default(),
             release: Release::proposed(),
             graded: None,
+            kinetics: None,
+            conductance: None,
             readout: Readout::default(),
             stats: Stats::default(),
             touched: vec![0; neurons + 1],
@@ -544,6 +553,9 @@ impl<R: Real> Fly<R> {
             let graded = self.graded.as_deref_mut().expect("a graded neuron");
             let arrived = i64::from(graded.arrived(source));
             graded.pull[target as usize] += (i64::from(contacts) - i64::from(before)) * arrived;
+            if let Some(cond) = self.conductance.as_deref_mut() {
+                cond.recompute_pulls(&self.net.graph, &self.overlay, graded);
+            }
         }
         Ok(())
     }
@@ -574,6 +586,151 @@ impl<R: Real> Fly<R> {
             graded.pull[target as usize] -= i64::from(change) * arrived;
         }
         self.overlay.clear();
+        if let (Some(cond), Some(graded)) =
+            (self.conductance.as_deref_mut(), self.graded.as_deref())
+        {
+            cond.recompute_pulls(&self.net.graph, &self.overlay, graded);
+        }
+    }
+
+    // ---- per-neuron kinetics and conductance-based shunting --------------------
+
+    /// Sets one neuron's membrane time constant, in milliseconds.
+    ///
+    /// Setting it back to the model's `tau_membrane` restores the default. A fly
+    /// whose neurons all use the model default pays no overhead and produces
+    /// bit-for-bit identical results and checkpoints.
+    pub fn set_tau_membrane(&mut self, neuron: u32, tau_ms: f64) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if !tau_ms.is_finite() || tau_ms <= 0.0 {
+            return Err(KernelError::Model(format!(
+                "tau_membrane for neuron {neuron} is {tau_ms}; it must be positive and finite"
+            )));
+        }
+        if self.kinetics.is_none() && tau_ms.to_bits() == self.net.model.tau_membrane.to_bits() {
+            return Ok(());
+        }
+        // Bring any sleeping state up to `self.step` under the old tau_m first.
+        self.touch(index);
+        let neurons = self.neuron_count();
+        let model = self.net.model;
+        let tau_adapt = self.release.adapt;
+        let kinetics = self
+            .kinetics
+            .get_or_insert_with(|| Box::new(MembraneKinetics::new(neurons, &model, tau_adapt)));
+        kinetics.set(index, tau_ms, &model, tau_adapt)?;
+        if kinetics.is_neutral() {
+            self.kinetics = None;
+        }
+        Ok(())
+    }
+
+    /// One neuron's membrane time constant, in milliseconds.
+    pub fn tau_membrane(&self, neuron: u32) -> f64 {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return self.net.model.tau_membrane;
+        }
+        self.kinetics
+            .as_deref()
+            .map_or(self.net.model.tau_membrane, |k| k.tau_ms(index))
+    }
+
+    /// Marks one neuron as conductance-based with reversal potentials `e_exc`
+    /// (`> 0`) and `e_inh` (`< 0`), both in millivolts relative to `v_rest`.
+    ///
+    /// At `u = 0` (rest), synaptic driving force matches the published
+    /// current-based model; away from rest, excitatory and inhibitory
+    /// conductances add in the total conductance denominator, creating divisive
+    /// shunting inhibition and bounding voltage within `[e_inh, e_exc]` when no
+    /// external current is held (`vault/design/shunting and cell kinetics.md`).
+    pub fn set_conductance(
+        &mut self,
+        neuron: u32,
+        e_exc: f64,
+        e_inh: f64,
+    ) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if !e_exc.is_finite() || e_exc <= 0.0 {
+            return Err(KernelError::Model(format!(
+                "e_exc for neuron {neuron} is {e_exc}; it must be positive and finite"
+            )));
+        }
+        if !e_inh.is_finite() || e_inh >= 0.0 {
+            return Err(KernelError::Model(format!(
+                "e_inh for neuron {neuron} is {e_inh}; it must be negative and finite"
+            )));
+        }
+        self.touch(index);
+        let neurons = self.neuron_count();
+        let cond = self
+            .conductance
+            .get_or_insert_with(|| Box::new(Conductance::new(neurons)));
+        let was_cond = cond.is_conductance(index);
+        cond.set(index, e_exc, e_inh)?;
+        if !was_cond {
+            if let Some(graded) = self.graded.as_deref()
+                && (graded.pull[index] != 0 || self.step > 0)
+            {
+                cond.recompute_pulls(&self.net.graph, &self.overlay, graded);
+            }
+            let g = self.cells[index].g;
+            if g > R::ZERO {
+                cond.g_e[index] = g;
+                cond.g_i[index] = R::ZERO;
+            } else {
+                cond.g_e[index] = R::ZERO;
+                cond.g_i[index] = R::ZERO - g;
+            }
+        }
+        Ok(())
+    }
+
+    /// Returns one neuron to the published additive current-based synapse model.
+    pub fn clear_conductance(&mut self, neuron: u32) -> Result<(), KernelError> {
+        let index = self.check(neuron)?;
+        if let Some(cond) = self.conductance.as_deref_mut()
+            && cond.is_conductance(index)
+        {
+            self.touch(index);
+            let cond = self
+                .conductance
+                .as_deref_mut()
+                .expect("conductance present");
+            cond.clear(index);
+            if cond.is_neutral() {
+                self.conductance = None;
+            }
+        }
+        Ok(())
+    }
+
+    /// One neuron's conductance reversal potentials `(e_exc, e_inh)` relative to
+    /// `v_rest` in millivolts, or `None` if it uses additive current synapses.
+    pub fn conductance(&self, neuron: u32) -> Option<(f64, f64)> {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return None;
+        }
+        self.conductance
+            .as_deref()
+            .and_then(|c| c.params(index))
+            .map(|p| (p.e_exc, p.e_inh))
+    }
+
+    /// One neuron's current excitatory and inhibitory conductances `(g_e, g_i)`
+    /// in millivolts of resting driving force. `(0.0, 0.0)` for additive neurons.
+    pub fn conductances(&self, neuron: u32) -> (f64, f64) {
+        let index = neuron as usize;
+        if index >= self.neuron_count() {
+            return (0.0, 0.0);
+        }
+        self.conductance
+            .as_deref()
+            .filter(|c| c.is_conductance(index))
+            .map_or((0.0, 0.0), |c| {
+                (c.g_e[index].to_f64(), c.g_i[index].to_f64())
+            })
     }
 
     // ---- graded neurons --------------------------------------------------------
@@ -599,6 +756,9 @@ impl<R: Real> Fly<R> {
         }
         self.release = release;
         self.graded = None;
+        if let Some(kinetics) = self.kinetics.as_deref_mut() {
+            kinetics.refresh_adapt(&self.net.model, release.adapt);
+        }
         Ok(())
     }
 
@@ -667,6 +827,14 @@ impl<R: Real> Fly<R> {
         state.kind[index] = GradedKind::Spiking;
         if state.is_neutral() {
             self.graded = None;
+            if let Some(cond) = self.conductance.as_deref_mut() {
+                cond.pull_exc.fill(0);
+                cond.pull_inh.fill(0);
+            }
+        } else if let (Some(cond), Some(graded)) =
+            (self.conductance.as_deref_mut(), self.graded.as_deref())
+        {
+            cond.recompute_pulls(&self.net.graph, &self.overlay, graded);
         }
         Ok(())
     }
@@ -807,6 +975,14 @@ impl<R: Real> Fly<R> {
         }
         if state.is_neutral() {
             self.graded = None;
+            if let Some(cond) = self.conductance.as_deref_mut() {
+                cond.pull_exc.fill(0);
+                cond.pull_inh.fill(0);
+            }
+        } else if let (Some(cond), Some(graded)) =
+            (self.conductance.as_deref_mut(), self.graded.as_deref())
+        {
+            cond.recompute_pulls(&self.net.graph, &self.overlay, graded);
         }
     }
 
@@ -967,6 +1143,9 @@ impl<R: Real> Fly<R> {
         if let Some(graded) = self.graded.as_deref_mut() {
             graded.rest();
         }
+        if let Some(cond) = self.conductance.as_deref_mut() {
+            cond.rest();
+        }
         self.wake_driven();
     }
 
@@ -982,6 +1161,9 @@ impl<R: Real> Fly<R> {
         self.awake.clear();
         if let Some(graded) = self.graded.as_deref_mut() {
             graded.rest();
+        }
+        if let Some(cond) = self.conductance.as_deref_mut() {
+            cond.rest();
         }
         self.wake_driven();
     }
@@ -1076,6 +1258,8 @@ impl<R: Real> Fly<R> {
                         .map(|sender| size_of::<Sender<R>>() + sender.edges.capacity() * 8)
                         .sum::<usize>()
             })
+            + self.kinetics.as_deref().map_or(0, MembraneKinetics::memory)
+            + self.conductance.as_deref().map_or(0, Conductance::memory)
             + self
                 .readout
                 .neuron_counts()
@@ -1260,6 +1444,70 @@ impl<R: Real> Fly<R> {
                 out.u32s(&flat);
             }
         }
+        if let Some(kinetics) = self.kinetics.as_deref().filter(|k| !k.is_neutral()) {
+            out.bytes(KINETICS);
+            let changed: Vec<u32> = (0u32..)
+                .zip(&kinetics.index)
+                .filter_map(|(neuron, &slot)| (slot != 0).then_some(neuron))
+                .collect();
+            out.u32s(&changed);
+            for &neuron in &changed {
+                out.f64(kinetics.tau_ms(neuron as usize));
+            }
+        }
+        if let Some(cond) = self.conductance.as_deref().filter(|c| !c.is_neutral()) {
+            out.bytes(CONDUCTANCE);
+            let marked: Vec<u32> = (0u32..)
+                .zip(&cond.index)
+                .filter_map(|(neuron, &slot)| (slot != 0).then_some(neuron))
+                .collect();
+            out.u32s(&marked);
+            for &neuron in &marked {
+                let p = cond.params(neuron as usize).expect("marked neuron");
+                out.f64(p.e_exc);
+                out.f64(p.e_inh);
+            }
+            let ge_idx: Vec<u32> = (0u32..)
+                .zip(&cond.g_e)
+                .filter_map(|(neuron, &g)| (g != R::ZERO).then_some(neuron))
+                .collect();
+            let ge_vals: Vec<R> = ge_idx.iter().map(|&n| cond.g_e[n as usize]).collect();
+            out.u32s(&ge_idx);
+            out.reals(&ge_vals);
+            let gi_idx: Vec<u32> = (0u32..)
+                .zip(&cond.g_i)
+                .filter_map(|(neuron, &g)| (g != R::ZERO).then_some(neuron))
+                .collect();
+            let gi_vals: Vec<R> = gi_idx.iter().map(|&n| cond.g_i[n as usize]).collect();
+            out.u32s(&gi_idx);
+            out.reals(&gi_vals);
+            let pe_idx: Vec<u32> = (0u32..)
+                .zip(&cond.pull_exc)
+                .filter_map(|(neuron, &p)| (p != 0).then_some(neuron))
+                .collect();
+            let pe_vals: Vec<u32> = pe_idx
+                .iter()
+                .flat_map(|&n| {
+                    let p = cond.pull_exc[n as usize] as u64;
+                    [p as u32, (p >> 32) as u32]
+                })
+                .collect();
+            out.u32s(&pe_idx);
+            out.u32s(&pe_vals);
+            let pi_idx: Vec<u32> = (0u32..)
+                .zip(&cond.pull_inh)
+                .filter_map(|(neuron, &p)| (p != 0).then_some(neuron))
+                .collect();
+            let pi_vals: Vec<u32> = pi_idx
+                .iter()
+                .flat_map(|&n| {
+                    let p = cond.pull_inh[n as usize] as u64;
+                    [p as u32, (p >> 32) as u32]
+                })
+                .collect();
+            out.u32s(&pi_idx);
+            out.u32s(&pi_vals);
+        }
         out.0
     }
 
@@ -1385,17 +1633,14 @@ impl<R: Real> Fly<R> {
                 .chunks_exact(3)
                 .map(|entry| (entry[0], entry[1], entry[2] as i32)),
         )?;
-        let graded = if read.is_empty() {
-            None
-        } else {
+        let is_graded_tag = |tag: &[u8]| {
+            tag == GRADED
+                || tag == GRADED_WITH_SENDERS
+                || tag == GRADED_EXTENDED
+                || tag == GRADED_WITH_KINDS
+        };
+        let graded = if read.peek(GRADED.len()).is_some_and(is_graded_tag) {
             let heading = read.take(GRADED.len())?;
-            if heading != GRADED
-                && heading != GRADED_WITH_SENDERS
-                && heading != GRADED_EXTENDED
-                && heading != GRADED_WITH_KINDS
-            {
-                return fail("what follows its weight changes is not a list of graded neurons");
-            }
             let has_kinds = heading == GRADED_WITH_KINDS;
             let extended = heading == GRADED_EXTENDED || has_kinds;
             let with_senders = heading == GRADED_WITH_SENDERS || extended;
@@ -1538,6 +1783,73 @@ impl<R: Real> Fly<R> {
                     .collect();
             }
             Some(Box::new(graded))
+        } else {
+            None
+        };
+        let tau_adapt = graded.as_deref().map_or(0.0, |g| g.release.adapt);
+        let kinetics = if read.peek(KINETICS.len()) == Some(KINETICS) {
+            let _ = read.take(KINETICS.len())?;
+            let changed = read.u32s()?;
+            if !in_range(&changed) {
+                return fail("its per-neuron tau_membrane list does not fit the network");
+            }
+            let mut k = MembraneKinetics::new(neurons, &self.net.model, tau_adapt);
+            for &neuron in &changed {
+                let tau_ms = read.f64()?;
+                k.set(neuron as usize, tau_ms, &self.net.model, tau_adapt)?;
+            }
+            Some(Box::new(k))
+        } else {
+            None
+        };
+        let conductance = if read.peek(CONDUCTANCE.len()) == Some(CONDUCTANCE) {
+            let _ = read.take(CONDUCTANCE.len())?;
+            let marked = read.u32s()?;
+            if !in_range(&marked) {
+                return fail("its conductance neurons do not fit the network");
+            }
+            let mut cond = Conductance::new(neurons);
+            for &neuron in &marked {
+                let e_exc = read.f64()?;
+                let e_inh = read.f64()?;
+                cond.set(neuron as usize, e_exc, e_inh)?;
+            }
+            let ge_idx = read.u32s()?;
+            let ge_vals: Vec<R> = read.reals()?;
+            let gi_idx = read.u32s()?;
+            let gi_vals: Vec<R> = read.reals()?;
+            let pe_idx = read.u32s()?;
+            let pe_vals = read.u32s()?;
+            let pi_idx = read.u32s()?;
+            let pi_vals = read.u32s()?;
+            if ge_idx.len() != ge_vals.len()
+                || gi_idx.len() != gi_vals.len()
+                || pe_vals.len() != pe_idx.len() * 2
+                || pi_vals.len() != pi_idx.len() * 2
+                || !in_range(&ge_idx)
+                || !in_range(&gi_idx)
+                || !in_range(&pe_idx)
+                || !in_range(&pi_idx)
+            {
+                return fail("its conductance state does not fit the network");
+            }
+            for (&n, &v) in ge_idx.iter().zip(&ge_vals) {
+                cond.g_e[n as usize] = v;
+            }
+            for (&n, &v) in gi_idx.iter().zip(&gi_vals) {
+                cond.g_i[n as usize] = v;
+            }
+            for (&n, pair) in pe_idx.iter().zip(pe_vals.chunks_exact(2)) {
+                let v = u64::from(pair[0]) | (u64::from(pair[1]) << 32);
+                cond.pull_exc[n as usize] = v as i64;
+            }
+            for (&n, pair) in pi_idx.iter().zip(pi_vals.chunks_exact(2)) {
+                let v = u64::from(pair[0]) | (u64::from(pair[1]) << 32);
+                cond.pull_inh[n as usize] = v as i64;
+            }
+            Some(Box::new(cond))
+        } else {
+            None
         };
         read.finish()?;
 
@@ -1556,6 +1868,8 @@ impl<R: Real> Fly<R> {
             self.release = graded.release;
         }
         self.graded = graded;
+        self.kinetics = kinetics;
+        self.conductance = conductance;
         Ok(())
     }
 
@@ -1585,6 +1899,10 @@ const GRADED_WITH_SENDERS: &[u8] = b"GRADED\x00\x02";
 const GRADED_EXTENDED: &[u8] = b"GRADED\x00\x03";
 /// The same for a fly that also has half-wave rectified graded neurons.
 const GRADED_WITH_KINDS: &[u8] = b"GRADED\x00\x04";
+/// Per-neuron membrane time constants.
+const KINETICS: &[u8] = b"KINETIC1";
+/// Per-neuron conductance-based shunting state.
+const CONDUCTANCE: &[u8] = b"COND\x00\x00\x01\x00";
 
 fn model_values(model: &Model) -> [f64; 10] {
     [

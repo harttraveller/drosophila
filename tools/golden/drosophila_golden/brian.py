@@ -83,6 +83,37 @@ spiking                                 : boolean
 integrates `a` (the slow baseline voltage above rest) exactly alongside `v` and `g`."""
 
 
+EQUATIONS_WITH_PER_TAU = """
+dv/dt = (v_0 - v + g + i_held) / t_mbr : volt (unless refractory)
+dg/dt = (rho - g) / tau                 : volt (unless refractory)
+da/dt = (v - v_0 - a) / tau_adapt       : volt (unless refractory)
+t_mbr                                   : second
+rfc                                     : second
+i_held                                  : volt
+rho                                     : volt
+spiking                                 : boolean
+"""
+"""Used by a case with per-neuron `tau_membrane` and adaptive graded release."""
+
+
+EQUATIONS_CONDUCTANCE = """
+dv/dt = (v_0 - v + (g_e / e_exc) * (e_exc - (v - v_0)) + (g_i / (-e_inh)) * (e_inh - (v - v_0)) + i_held) / t_mbr : volt (unless refractory)
+dg_e/dt = (rho_e - g_e) / tau : volt (unless refractory)
+dg_i/dt = (rho_i - g_i) / tau : volt (unless refractory)
+g = g_e - g_i : volt
+t_mbr : second
+e_exc : volt
+e_inh : volt
+rfc : second
+i_held : volt
+rho_e : volt
+rho_i : volt
+spiking : boolean
+"""
+"""Used by a case with conductance-based shunting synapses, integrated by Brian2's
+`exponential_euler` method."""
+
+
 @dataclass(frozen=True, kw_only=True)
 class Result:
     """What Brian2 made of a case. Voltages are in millivolts."""
@@ -114,21 +145,41 @@ def run(case: Case, model: Model) -> Result:
         "tau": model.tau_synapse * ms,
     }
     adapting = bool(case.graded) and case.release.adapt > 0.0
+    has_cond = bool(case.conductance)
+    has_tau = bool(case.tau_membrane)
     if adapting:
         namespace["tau_adapt"] = case.release.adapt * ms
+    if has_cond or has_tau:
+        namespace.pop("t_mbr", None)
     equations = EQUATIONS_WITH_CURRENT if case.currents else EQUATIONS
-    if adapting:
+    if has_cond:
+        chosen = EQUATIONS_CONDUCTANCE
+        method = "exponential_euler"
+        reset_code = "v = v_rst; g_e = 0 * mV; g_i = 0 * mV"
+    elif has_tau:
+        chosen = EQUATIONS_WITH_PER_TAU
+        method = "exact"
+        reset_code = "v = v_rst; g = 0 * mV"
+        if not adapting:
+            namespace["tau_adapt"] = 100.0 * ms
+    elif adapting:
         chosen = EQUATIONS_WITH_ADAPTIVE_GRADED
+        method = "exact"
+        reset_code = "v = v_rst; g = 0 * mV"
     elif case.graded:
         chosen = EQUATIONS_WITH_GRADED
+        method = "exact"
+        reset_code = "v = v_rst; g = 0 * mV"
     else:
         chosen = equations
+        method = "exact"
+        reset_code = "v = v_rst; g = 0 * mV"
     neurons = NeuronGroup(
         case.neurons,
         chosen,
-        method="exact",
-        threshold="v > v_th and spiking" if case.graded else "v > v_th",
-        reset="v = v_rst; g = 0 * mV",
+        method=method,
+        threshold="v > v_th and spiking" if (case.graded or has_cond or has_tau) else "v > v_th",
+        reset=reset_code,
         # The name of the per-neuron variable holding the period. Brian2 has no type
         # annotations, and its default of `False` makes a checker expect a bool here.
         refractory=cast("bool", "rfc"),
@@ -136,8 +187,20 @@ def run(case: Case, model: Model) -> Result:
         dt=dt,
     )
     neurons.v = model.v_rest * mV
-    neurons.g = 0 * mV
-    if adapting:
+    if has_cond:
+        neurons.g_e = 0 * mV
+        neurons.g_i = 0 * mV
+        neurons.t_mbr = model.tau_membrane * ms
+        for neuron, exc_mv, inh_mv in case.conductance:
+            neurons[neuron].e_exc = exc_mv * mV
+            neurons[neuron].e_inh = inh_mv * mV
+    else:
+        neurons.g = 0 * mV
+        if has_tau:
+            neurons.t_mbr = model.tau_membrane * ms
+    for neuron, tau_ms in case.tau_membrane:
+        neurons[neuron].t_mbr = tau_ms * ms
+    if adapting or (has_tau and not has_cond):
         neurons.a = 0 * mV
     neurons.rfc = model.refractory * ms
     for neuron in case.exempt:
@@ -145,20 +208,41 @@ def run(case: Case, model: Model) -> Result:
     for neuron, millivolts in case.currents:
         neurons[neuron].i_held = millivolts * mV
     objects: list[object] = [neurons]
-    if case.graded:
+    if case.graded or has_cond or has_tau:
         neurons.spiking = [neuron not in set(case.graded) for neuron in range(case.neurons)]
-        objects.append(graded_release(case, model, neurons))
+    if case.graded:
+        objects.append(graded_release(case, model, neurons, split_conductance=has_cond))
 
     if case.edges:
-        synapses = Synapses(
-            neurons, neurons, "w : volt", on_pre="g += w", delay=model.delay * ms, dt=dt
-        )
-        synapses.connect(i=[edge[0] for edge in case.edges], j=[edge[1] for edge in case.edges])
-        # A graded neuron sends no spikes, so its weights are never used.
         silenced = set(case.silenced)
-        synapses.w = [
-            0.0 if source in silenced else count * model.weight for source, _, count in case.edges
-        ] * mV
+        if has_cond:
+            synapses = Synapses(
+                neurons,
+                neurons,
+                "w_e : volt\nw_i : volt",
+                on_pre="g_e += w_e; g_i += w_i",
+                delay=model.delay * ms,
+                dt=dt,
+            )
+            synapses.connect(i=[edge[0] for edge in case.edges], j=[edge[1] for edge in case.edges])
+            synapses.w_e = [
+                0.0 if (source in silenced or count <= 0) else count * model.weight
+                for source, _, count in case.edges
+            ] * mV
+            synapses.w_i = [
+                0.0 if (source in silenced or count >= 0) else (-count) * model.weight
+                for source, _, count in case.edges
+            ] * mV
+        else:
+            synapses = Synapses(
+                neurons, neurons, "w : volt", on_pre="g += w", delay=model.delay * ms, dt=dt
+            )
+            synapses.connect(i=[edge[0] for edge in case.edges], j=[edge[1] for edge in case.edges])
+            # A graded neuron sends no spikes, so its weights are never used.
+            synapses.w = [
+                0.0 if source in silenced else count * model.weight
+                for source, _, count in case.edges
+            ] * mV
         objects.append(synapses)
 
     if case.events:
@@ -215,14 +299,16 @@ def run(case: Case, model: Model) -> Result:
     )
 
 
-def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOperation:
+def graded_release(
+    case: Case, model: Model, neurons: NeuronGroup, *, split_conductance: bool = False
+) -> NetworkOperation:
     """What graded neurons do at each step, run after Brian2's threshold and before
     its synapses: after the voltages are updated and before input events are added.
 
     At step `t` each graded neuron's release is worked out from its voltage. The
     change from what it last sent is put in transit. The changes sent at step
     `t - delay` arrive: each adds its size times the contacts to its targets'
-    pulls, and the pulls set `rho` for the update of step `t + 1`.
+    pulls, and the pulls set `rho` (or `rho_e`, `rho_i`) for the update of step `t + 1`.
     """
     release = case.release
     graded = np.zeros(case.neurons, dtype=bool)
@@ -235,12 +321,16 @@ def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOpe
     contacts = np.zeros((case.neurons, case.neurons), dtype=np.int64)
     for source, target, count in case.edges:
         contacts[source, target] += count
+    contacts_exc = np.maximum(contacts, 0)
+    contacts_inh = np.maximum(-contacts, 0)
     ceiling = float(np.floor(release.span / release.step + 0.5))
     # One contact from a sender whose release is one step, in millivolts.
     worth = release.step * (release.rate / 1000.0) * model.tau_synapse * model.weight
     delay = round(model.delay / model.dt)
     sent = np.zeros(case.neurons, dtype=np.int64)
     pull = np.zeros(case.neurons, dtype=np.int64)
+    pull_exc = np.zeros(case.neurons, dtype=np.int64)
+    pull_inh = np.zeros(case.neurons, dtype=np.int64)
     in_transit: list[Ints] = []
 
     def step() -> None:
@@ -253,7 +343,14 @@ def graded_release(case: Case, model: Model, neurons: NeuronGroup) -> NetworkOpe
         in_transit.append(now - sent)
         sent[:] = now
         if len(in_transit) > delay:
-            pull[:] += in_transit.pop(0) @ contacts
-            neurons.rho = pull.astype(np.float64) * worth * mV
+            arrived = in_transit.pop(0)
+            if split_conductance:
+                pull_exc[:] += arrived @ contacts_exc
+                pull_inh[:] += arrived @ contacts_inh
+                neurons.rho_e = pull_exc.astype(np.float64) * worth * mV
+                neurons.rho_i = pull_inh.astype(np.float64) * worth * mV
+            else:
+                pull[:] += arrived @ contacts
+                neurons.rho = pull.astype(np.float64) * worth * mV
 
     return NetworkOperation(step, dt=model.dt * ms, when="thresholds", order=1)

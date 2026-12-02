@@ -188,7 +188,7 @@ def test_the_golden_files_are_all_here() -> None:
     assert len(FILES) == 12
     assert "real-piece-sugar" in FILES
     # Each file left out says it has graded neurons, and no other file does.
-    assert len(GRADED) == 8
+    assert len(GRADED) == 10
     for name in EVERY_FILE:
         document = json.loads((GOLDEN / f"{name}.json").read_text())
         assert ("graded" in document) == (name in GRADED), name

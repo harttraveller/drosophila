@@ -1,0 +1,480 @@
+{
+  "name": "emergent direction selectivity",
+  "about": "A tethered fly views a rotating striped drum through its photoreceptors alone (all geometry-measured motion and loom channels off, Zhao 2025 measured eye + 5.7 deg blur + phototransduction + graded/rectified optic lobe). Isolates whether slow membrane kinetics (tau_m = 100 ms on sustained flanking cells L3, Mi4, Mi9, Tm9, CT1, C3) and conductance-based shunting inhibition (Groschner 2022 reversal potentials e_exc = +44 mV, e_inh = -6 mV on T4/T5, and whole-optic-lobe shunting) produce emergent motion direction selectivity in T4a/T4b, T5a/T5b, HS/H2, and optomotor turning.",
+  "source": "Groschner 2022 (T4 conductance shunting, E_ACh = +44 mV, E_Glu = -6 mV, E_GABA = -3 mV relative to E_leak), Gruntman 2018 (slow trailing inhibition and shunting suppression), Behnia 2014 (fast central vs slow delay arm, 5.7 deg acceptance), Zhao 2025 (ommatidial directions)",
+  "base": [
+    "settled"
+  ],
+  "variants": [
+    {
+      "name": "intact",
+      "about": "Task 4 photoreceptor-vision baseline (uniform tau_m = 20 ms, additive synapses), drum turning left (+1 rad/s: front-to-back on left eye, back-to-front on right eye)",
+      "model": {
+        "release_adapt": 100.0
+      },
+      "graded_rectified": [
+        {
+          "superclass": [
+            "ol_intrinsic"
+          ]
+        }
+      ],
+      "graded": [
+        {
+          "superclass": [
+            "ol_sensory"
+          ]
+        },
+        {
+          "type": [
+            "L1",
+            "L2",
+            "L3",
+            "Mi9"
+          ]
+        }
+      ],
+      "stand_ins": [
+        "outer photoreceptors",
+        "phototransduction"
+      ],
+      "scenario": {
+        "seconds": 2.0,
+        "flip": false,
+        "hear": {
+          "flow_pitch": false,
+          "flow_yaw": false,
+          "loom_expansion": false,
+          "loom_size": false,
+          "target_size": false,
+          "ommatidium": true
+        },
+        "optics": {
+          "geometry": "measured",
+          "acceptance_deg": 5.7
+        }
+      }
+    },
+    {
+      "name": "baseline_right",
+      "about": "Task 4 baseline with drum turning right (-1 rad/s: back-to-front on left eye, front-to-back on right eye)",
+      "extends": [
+        "intact"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tau_only_left",
+      "about": "slow membrane time constant (tau_m = 100 ms) on sustained flanking inputs (L3, Mi4, Mi9, Tm9, CT1, C3), additive synapses, drum left (+1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "tau_membrane": [
+        {
+          "where": {
+            "type": [
+              "L3",
+              "Mi4",
+              "Mi9",
+              "Tm9",
+              "CT1",
+              "C3"
+            ]
+          },
+          "tau_ms": 100.0
+        }
+      ]
+    },
+    {
+      "name": "tau_only_right",
+      "about": "slow flanking tau_m = 100 ms, additive synapses, drum right (-1 rad/s)",
+      "extends": [
+        "tau_only_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "shunt_only_left",
+      "about": "Groschner 2022 conductance shunting (e_exc = +44 mV, e_inh = -6 mV) on T4a-d and T5a-d, uniform tau_m = 20 ms, drum left (+1 rad/s)",
+      "extends": [
+        "intact"
+      ],
+      "conductance": [
+        {
+          "where": {
+            "type": [
+              "T4a",
+              "T4b",
+              "T4c",
+              "T4d",
+              "T5a",
+              "T5b",
+              "T5c",
+              "T5d"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -6.0
+        }
+      ]
+    },
+    {
+      "name": "shunt_only_right",
+      "about": "Groschner 2022 conductance shunting on T4/T5, uniform tau_m = 20 ms, drum right (-1 rad/s)",
+      "extends": [
+        "shunt_only_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tau_and_shunt_left",
+      "about": "slow flanking tau_m = 100 ms AND Groschner 2022 conductance shunting on T4/T5, drum left (+1 rad/s)",
+      "extends": [
+        "tau_only_left",
+        "shunt_only_left"
+      ]
+    },
+    {
+      "name": "tau_and_shunt_right",
+      "about": "slow flanking tau_m = 100 ms AND Groschner 2022 conductance shunting on T4/T5, drum right (-1 rad/s)",
+      "extends": [
+        "tau_and_shunt_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tau_shunt_ol_left",
+      "about": "slow flanking tau_m = 100 ms + conductance shunting across all ol_intrinsic (e_exc = +44, e_inh = -20; -6 on T4/T5), drum left (+1 rad/s)",
+      "extends": [
+        "tau_only_left"
+      ],
+      "conductance": [
+        {
+          "where": {
+            "superclass": [
+              "ol_intrinsic"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -20.0
+        },
+        {
+          "where": {
+            "type": [
+              "T4a",
+              "T4b",
+              "T4c",
+              "T4d",
+              "T5a",
+              "T5b",
+              "T5c",
+              "T5d"
+            ]
+          },
+          "e_exc": 44.0,
+          "e_inh": -6.0
+        }
+      ]
+    },
+    {
+      "name": "tau_shunt_ol_right",
+      "about": "slow flanking tau_m = 100 ms + whole optic-lobe shunting, drum right (-1 rad/s)",
+      "extends": [
+        "tau_shunt_ol_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": -1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tau_shunt_still",
+      "about": "slow flanking tau_m = 100 ms + whole optic-lobe shunting with stationary striped drum (0 rad/s)",
+      "extends": [
+        "tau_shunt_ol_left"
+      ],
+      "scenario": {
+        "world": {
+          "arena": {
+            "wall": {
+              "stripes": {
+                "turn_rate": 0.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "protocol": {
+    "world": {
+      "scenario_file": "../scenarios/turn.json"
+    }
+  },
+  "read": {
+    "HS_L": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "HS_R": {
+      "type": [
+        "HSE",
+        "HSN",
+        "HSS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "H2_L": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "H2_R": {
+      "type": [
+        "H2"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "VS_L": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "VS_R": {
+      "type": [
+        "VS"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "DNa02_L": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "DNa02_R": {
+      "type": [
+        "DNa02"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "visual_projection": {
+      "superclass": [
+        "visual_projection"
+      ]
+    },
+    "central_brain": {
+      "superclass": [
+        "cb_intrinsic"
+      ]
+    }
+  },
+  "read_voltage": {
+    "L1": {
+      "type": [
+        "L1"
+      ]
+    },
+    "L2": {
+      "type": [
+        "L2"
+      ]
+    },
+    "Mi1": {
+      "type": [
+        "Mi1"
+      ]
+    },
+    "Mi4": {
+      "type": [
+        "Mi4"
+      ]
+    },
+    "Mi9": {
+      "type": [
+        "Mi9"
+      ]
+    },
+    "T4a_L": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4a_R": {
+      "type": [
+        "T4a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T4b_L": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T4b_R": {
+      "type": [
+        "T4b"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5a_L": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5a_R": {
+      "type": [
+        "T5a"
+      ],
+      "side": [
+        "R"
+      ]
+    },
+    "T5b_L": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "L"
+      ]
+    },
+    "T5b_R": {
+      "type": [
+        "T5b"
+      ],
+      "side": [
+        "R"
+      ]
+    }
+  },
+  "expect": [
+    {
+      "measure": "v:T4a_L",
+      "variant": "tau_and_shunt_left",
+      "is": "higher",
+      "than": "tau_and_shunt_right",
+      "by": 0.1,
+      "in_fly": "left-eye T4a prefers front-to-back motion (drum turning left > right)",
+      "source": "Groschner 2022"
+    },
+    {
+      "measure": "v:T4a_R",
+      "variant": "tau_and_shunt_right",
+      "is": "higher",
+      "than": "tau_and_shunt_left",
+      "by": 0.1,
+      "in_fly": "right-eye T4a prefers front-to-back motion (drum turning right > left)",
+      "source": "Groschner 2022"
+    },
+    {
+      "measure": "v:T4b_L",
+      "variant": "tau_and_shunt_right",
+      "is": "higher",
+      "than": "tau_and_shunt_left",
+      "by": 0.1,
+      "in_fly": "left-eye T4b prefers back-to-front motion (drum turning right > left)",
+      "source": "Groschner 2022"
+    },
+    {
+      "measure": "HS_L",
+      "variant": "tau_and_shunt_left",
+      "is": "higher",
+      "than": "tau_and_shunt_right",
+      "by": 0.5,
+      "in_fly": "left HS cells prefer front-to-back motion (drum turning left > right)",
+      "source": "Zhao 2025"
+    },
+    {
+      "measure": "HS_R",
+      "variant": "tau_and_shunt_right",
+      "is": "higher",
+      "than": "tau_and_shunt_left",
+      "by": 0.5,
+      "in_fly": "right HS cells prefer front-to-back motion (drum turning right > left)",
+      "source": "Zhao 2025"
+    }
+  ],
+  "seeds": 2
+}

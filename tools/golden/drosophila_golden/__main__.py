@@ -98,6 +98,13 @@ def document(case: Case, model: Model, result: brian.Result) -> Json:
         if case.release.adapt > 0.0:
             release_doc["release_adapt"] = case.release.adapt
         out["release"] = release_doc
+    if case.tau_membrane:
+        out["tau_neurons"] = [neuron for neuron, _ in case.tau_membrane]
+        out["tau_ms"] = [tau_ms for _, tau_ms in case.tau_membrane]
+    if case.conductance:
+        out["cond_neurons"] = [neuron for neuron, _, _ in case.conductance]
+        out["cond_e_exc"] = [e_exc for _, e_exc, _ in case.conductance]
+        out["cond_e_inh"] = [e_inh for _, _, e_inh in case.conductance]
     if result.v_trace is not None and result.g_trace is not None:
         out["v_trace"] = result.v_trace.tolist()
         out["g_trace"] = result.g_trace.tolist()

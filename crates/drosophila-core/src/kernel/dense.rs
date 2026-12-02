@@ -31,6 +31,7 @@
 
 use super::fly::{Fly, gather};
 use super::graded::{Graded, about};
+use super::kinetics::{for_each_effective_edge, gather_conductance};
 use super::real::Real;
 
 impl<R: Real> Fly<R> {
@@ -47,6 +48,8 @@ impl<R: Real> Fly<R> {
             current,
             overlay,
             graded,
+            kinetics,
+            conductance,
             readout,
             stats,
             touched,
@@ -60,44 +63,137 @@ impl<R: Real> Fly<R> {
 
         // 1. Update, and 2. threshold.
         fired.clear();
-        for (neuron, cell) in cells.iter_mut().enumerate() {
-            if now < cell.frozen_until {
-                continue;
-            }
-            let u_old = cell.u;
-            let g_old = cell.g;
-            let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
-            (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-            let held = if current.is_empty() {
-                R::ZERO
-            } else {
-                let c = current[neuron];
-                cell.u += c * k.charge;
-                c
-            };
-            match graded.as_deref_mut() {
-                Some(graded) if graded.is_graded(neuron) => {
-                    if graded.is_adapting() {
-                        graded.step_neuron_adapt(
-                            neuron,
-                            u_old,
-                            g_old,
-                            level.unwrap_or(R::ZERO),
-                            held,
-                        );
+        if kinetics.is_none() && conductance.is_none() {
+            // Fast path: uniform tau_membrane and additive synapses (no extra
+            // branches inside the per-neuron loop).
+            for (neuron, cell) in cells.iter_mut().enumerate() {
+                if now < cell.frozen_until {
+                    continue;
+                }
+                let u_old = cell.u;
+                let g_old = cell.g;
+                let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
+                (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
+                let held = if current.is_empty() {
+                    R::ZERO
+                } else {
+                    let c = current[neuron];
+                    cell.u += c * k.charge;
+                    c
+                };
+                match graded.as_deref_mut() {
+                    Some(graded) if graded.is_graded(neuron) => {
+                        if graded.is_adapting() {
+                            graded.step_neuron_adapt(
+                                neuron,
+                                u_old,
+                                g_old,
+                                level.unwrap_or(R::ZERO),
+                                held,
+                            );
+                        }
+                        if !has_fields {
+                            let release = if silenced.get(neuron) {
+                                0
+                            } else {
+                                graded.release_for_neuron(neuron, cell.u)
+                            };
+                            graded.send(neuron as u32, release);
+                        }
                     }
-                    if !has_fields {
-                        let release = if silenced.get(neuron) {
-                            0
-                        } else {
-                            graded.release_for_neuron(neuron, cell.u)
-                        };
-                        graded.send(neuron as u32, release);
+                    _ => {
+                        if cell.u > k.threshold {
+                            fired.push(neuron as u32);
+                        }
                     }
                 }
-                _ => {
-                    if cell.u > k.threshold {
-                        fired.push(neuron as u32);
+            }
+        } else {
+            for (neuron, cell) in cells.iter_mut().enumerate() {
+                if now < cell.frozen_until {
+                    continue;
+                }
+                let u_old = cell.u;
+                let g_old = cell.g;
+                let held = if current.is_empty() {
+                    R::ZERO
+                } else {
+                    current[neuron]
+                };
+                let is_cond = if let Some(cond) = conductance.as_deref_mut()
+                    && let Some(params) = cond.params(neuron)
+                {
+                    let (l_e, l_i) = graded
+                        .as_deref()
+                        .map_or((R::ZERO, R::ZERO), |g| cond.levels(neuron, g.scale, gain));
+                    let tau_m = kinetics
+                        .as_deref()
+                        .map_or(net.model.tau_membrane, |kin| kin.tau_ms(neuron));
+                    (cell.u, cell.g) = cond.step_neuron(
+                        neuron,
+                        params,
+                        u_old,
+                        held,
+                        l_e,
+                        l_i,
+                        net.model.dt,
+                        tau_m,
+                        k.step.b,
+                    );
+                    true
+                } else {
+                    let level = graded.as_deref().map(|graded| graded.level(neuron, gain));
+                    if let Some(kin) = kinetics.as_deref() {
+                        let entry = kin.entry(neuron);
+                        (cell.u, cell.g) =
+                            about(level, u_old, g_old, |u, g| entry.step.apply(u, g));
+                        if held != R::ZERO {
+                            cell.u += held * entry.charge;
+                        }
+                    } else {
+                        (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
+                        if held != R::ZERO {
+                            cell.u += held * k.charge;
+                        }
+                    }
+                    false
+                };
+                match graded.as_deref_mut() {
+                    Some(graded) if graded.is_graded(neuron) => {
+                        if graded.is_adapting() {
+                            if is_cond {
+                                graded.step_neuron_adapt_exp_euler(neuron, u_old);
+                            } else {
+                                let level = graded.level(neuron, gain);
+                                if let Some(kin) = kinetics.as_deref() {
+                                    if let Some(tables) = &kin.entry(neuron).adapt {
+                                        graded.step_neuron_adapt_with(
+                                            neuron,
+                                            u_old,
+                                            g_old,
+                                            level,
+                                            held,
+                                            tables.step,
+                                        );
+                                    }
+                                } else {
+                                    graded.step_neuron_adapt(neuron, u_old, g_old, level, held);
+                                }
+                            }
+                        }
+                        if !has_fields {
+                            let release = if silenced.get(neuron) {
+                                0
+                            } else {
+                                graded.release_for_neuron(neuron, cell.u)
+                            };
+                            graded.send(neuron as u32, release);
+                        }
+                    }
+                    _ => {
+                        if cell.u > k.threshold {
+                            fired.push(neuron as u32);
+                        }
                     }
                 }
             }
@@ -126,24 +222,71 @@ impl<R: Real> Fly<R> {
         // 3. Arrivals. Contacts are summed per target as integers, then turned into
         // millivolts once, so the order of the spikes cannot change the result.
         let slot = (now % k.delay) as usize;
-        let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
-        stats.delivered += delivered;
-        for &target in &touched[..reached] {
-            let cell = &mut cells[target as usize];
-            cell.flags = 0;
-            if cell.contacts == 0 {
-                continue;
+        if let Some(cond) = conductance.as_deref_mut() {
+            let (reached, delivered) =
+                gather_conductance(cells, cond, touched, &net.graph, overlay, &ring[slot]);
+            stats.delivered += delivered;
+            for &target in &touched[..reached] {
+                let idx = target as usize;
+                let cell = &mut cells[idx];
+                cell.flags = 0;
+                if cond.is_conductance(idx) {
+                    let pos = cond.contacts_pos[idx];
+                    let neg = cond.contacts_neg[idx];
+                    if pos == 0 && neg == 0 {
+                        continue;
+                    }
+                    if now < cell.frozen_until {
+                        stats.dropped += 1;
+                        continue;
+                    }
+                    stats.inhibited += u64::from(cell.contacts < 0);
+                    let mut ge_add = R::from_i32(pos) * k.weight;
+                    let mut gi_add = R::from_i32(neg) * k.weight;
+                    if !gain.is_empty() {
+                        let g = gain[idx];
+                        ge_add = ge_add * g;
+                        gi_add = gi_add * g;
+                    }
+                    cond.g_e[idx] += ge_add;
+                    cond.g_i[idx] += gi_add;
+                    cell.g = cond.g_e[idx] - cond.g_i[idx];
+                } else {
+                    if cell.contacts == 0 {
+                        continue;
+                    }
+                    if now < cell.frozen_until {
+                        stats.dropped += 1;
+                        continue;
+                    }
+                    stats.inhibited += u64::from(cell.contacts < 0);
+                    let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+                    if !gain.is_empty() {
+                        millivolts = millivolts * gain[idx];
+                    }
+                    cell.g += millivolts;
+                }
             }
-            if now < cell.frozen_until {
-                stats.dropped += 1;
-                continue;
+        } else {
+            let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
+            stats.delivered += delivered;
+            for &target in &touched[..reached] {
+                let cell = &mut cells[target as usize];
+                cell.flags = 0;
+                if cell.contacts == 0 {
+                    continue;
+                }
+                if now < cell.frozen_until {
+                    stats.dropped += 1;
+                    continue;
+                }
+                stats.inhibited += u64::from(cell.contacts < 0);
+                let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+                if !gain.is_empty() {
+                    millivolts = millivolts * gain[target as usize];
+                }
+                cell.g += millivolts;
             }
-            stats.inhibited += u64::from(cell.contacts < 0);
-            let mut millivolts = R::from_i32(cell.contacts) * k.weight;
-            if !gain.is_empty() {
-                millivolts = millivolts * gain[target as usize];
-            }
-            cell.g += millivolts;
         }
 
         // Changes of release sent `delay` steps ago reach their targets' pulls, and
@@ -156,18 +299,32 @@ impl<R: Real> Fly<R> {
                     let index = source as usize - cells.len();
                     let Graded { pull, senders, .. } = &mut *graded;
                     stats.delivered += senders[index].edges.len() as u64;
-                    for &(target, contacts) in &senders[index].edges {
-                        pull[target as usize] += i64::from(contacts) * i64::from(change);
+                    if let Some(cond) = conductance.as_deref_mut() {
+                        for &(target, contacts) in &senders[index].edges {
+                            pull[target as usize] += i64::from(contacts) * i64::from(change);
+                            cond.add_pull(target as usize, contacts, change);
+                        }
+                    } else {
+                        for &(target, contacts) in &senders[index].edges {
+                            pull[target as usize] += i64::from(contacts) * i64::from(change);
+                        }
                     }
                     continue;
                 }
                 let (targets, counts) = net.graph.out_edges(source);
                 stats.delivered += targets.len() as u64;
-                for (&target, &contacts) in targets.iter().zip(counts) {
-                    graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
-                }
-                for &(target, contacts) in overlay.row(source).unwrap_or(&[]) {
-                    graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                if let Some(cond) = conductance.as_deref_mut() {
+                    for_each_effective_edge(&net.graph, overlay, source, |target, contacts| {
+                        graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                        cond.add_pull(target as usize, contacts, change);
+                    });
+                } else {
+                    for (&target, &contacts) in targets.iter().zip(counts) {
+                        graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                    }
+                    for &(target, contacts) in overlay.row(source).unwrap_or(&[]) {
+                        graded.pull[target as usize] += i64::from(contacts) * i64::from(change);
+                    }
                 }
             }
             graded.dispatch(slot, arriving);
@@ -193,6 +350,9 @@ impl<R: Real> Fly<R> {
             let cell = &mut cells[neuron as usize];
             cell.u = k.reset;
             cell.g = R::ZERO;
+            if let Some(cond) = conductance.as_deref_mut() {
+                cond.reset_neuron(neuron as usize);
+            }
             let refractory = if exempt.get(neuron as usize) {
                 0
             } else {

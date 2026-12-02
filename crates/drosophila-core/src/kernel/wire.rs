@@ -57,6 +57,10 @@ impl<'a> Reader<'a> {
         Self { bytes }
     }
 
+    pub(crate) fn peek(&self, length: usize) -> Option<&'a [u8]> {
+        self.bytes.get(..length)
+    }
+
     pub(crate) fn take(&mut self, length: usize) -> Result<&'a [u8], KernelError> {
         if length > self.bytes.len() {
             return Err(short());
@@ -109,11 +113,6 @@ impl<'a> Reader<'a> {
                 R::from_bits(u64::from_le_bytes(wide))
             })
             .collect())
-    }
-
-    /// Whether every byte has been read.
-    pub(crate) fn is_empty(&self) -> bool {
-        self.bytes.is_empty()
     }
 
     /// Fails unless every byte has been read.

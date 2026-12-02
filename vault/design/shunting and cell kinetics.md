@@ -1,0 +1,109 @@
+How per-neuron membrane time constants (`tau_m`, [[limitations#^B1]]) and conductance-based shunting synapses (`e_exc`, `e_inh`, [[limitations#^B4]], [[limitations#^B12]]) are added as opt-in kernel extensions — testing whether real motion direction selectivity in `T4a`/`T4b`, `T5a`/`T5b`, `HS`, `H2` and optomotor turning emerge from the MaleCNS connectome when a tethered fly views a rotating striped drum through its photoreceptors alone ([[Q023 photoreceptor columns|Q023]], [[Q032 where a graded cell rests|Q032]]). Designed on 2026-11-30 before any code was written; both mechanisms are off unless explicitly set, leaving the published model and earlier graded runs bit for bit unchanged.
+
+## Contents
+
+1. The problem to test
+2. What the read sources say
+3. Mathematical model
+4. Kernel and checkpoint design
+5. Variant JSON schema
+6. How it is checked
+7. The experiment, written before the code
+
+## 1. The problem to test
+
+In [[fidelity]], section [[fidelity#36. Seeing through the eye: Zhao 2025 optics and graded phototransduction in a striped drum|36]] ([[findings#49. Real Zhao 2025 eye optics and graded phototransduction drive the optic lobe and lobula plate from a striped drum without runaway, but direction selectivity does not yet emerge from uniform-tau additive graded cells|finding 49]]), a tethered fly viewing a striped drum through real measured ommatidial optics ([[Zhao 2025]]), 5.7° Gaussian acceptance blur ([[Behnia 2014]]), graded phototransduction, and the graded/rectified MaleCNS optic lobe produced clean contrast-driven responses in `L1`, `L2`, `Mi1`, `Mi4`, `Mi9`, `T4`, `T5`, `HS`, `H2`, and `VS`, with quiet darkness (`0.16 Hz` VPNs).
+
+However, **no motion direction selectivity emerged**: `T4a`, `T4b`, `T5a`, `T5b`, `HS`, and `H2` showed the same response to left (`+1 rad/s`) and right (`-1 rad/s`) drum rotation, and `turn_gain` stayed near `0.00`.
+
+Two missing biophysical ingredients directly explain why:
+
+1. **Uniform temporal filtering ([[limitations#^B1]]):** every neuron in the published kernel shares `tau_membrane = 20 ms`, so the spatially offset flanking inputs to `T4` (`Mi9` leading, `Mi4`/`C3`/`CT1` trailing) and `T5` (`Tm9` leading, `CT1` trailing) have the same temporal filter as the fast central inputs (`Mi1`/`Tm3`, `Tm1`/`Tm2`). Without a temporal delay asymmetry between spatially offset arms, a motion detector cannot distinguish preferred from null direction.
+2. **Additive current-based synapses ([[limitations#^B4]], [[limitations#^B12]]):** in a linear current-based membrane, excitation and inhibition simply add and voltage is unbounded. In real *Drosophila* `T4` neurons, inhibition acts as a **conductance shunt** whose reversal potential sits only a few millivolts below rest, creating both preferred-direction supralinear enhancement (release from tonic `Mi9` shunting) and null-direction divisive suppression (coincident `Mi4`/`C3`/`CT1` shunting).
+
+## 2. What the read sources say
+
+- **Temporal filter asymmetry across motion-detector inputs:**
+  - `Mi1` (71 ms peak), `Tm3` (53 ms), `Tm1` (56 ms), and `Tm2` (43 ms) are fast band-pass inputs ([[Behnia 2014#^c15]]–[[Behnia 2014#^c18]]), whereas the idealised low-pass delay arm has a time constant around 150 ms for a 1 Hz optimum ([[Behnia 2014#^c43]]).
+  - In `T4` receptive-field mapping, fast excitatory inputs on the leading/central side combine with slower inhibitory inputs on the trailing side ([[Gruntman 2018#^c16]]); fitted inhibitory conductance time constants are 150–307 ms versus 6–87 ms for excitation ([[Gruntman 2018#^c29]], [[Gruntman 2018#^c30]]).
+  - Sustained low-pass flanking cells (`L3`, `Mi4`, `Mi9`, `Tm9`, `CT1`, `C3`) have slower temporal dynamics than the fast transient central arms (`Mi1`, `Tm3`, `Tm1`, `Tm2`).
+- **Conductance-based shunting and reversal potentials:**
+  - In *Drosophila* `T4` voltage-clamp recordings and modelling, `E_leak = −65.0 mV`, `E_ACh = −21 mV` (`+44 mV` above leak), `E_Glu = −71 mV` (`−6 mV` below leak), and `E_GABA = −68 mV` (`−3 mV` below leak) ([[Groschner 2022#^c18]], [[Groschner 2022#^c19]]).
+  - In [[Gruntman 2018]], `E_rest = −65 mV`, `E_exc = 0 mV` (`+65 mV` above rest), and `E_inh = −70 mV` (`−5 mV` below rest) ([[Gruntman 2018#^c26]]); linear summation accounts for only about half of `T4`'s direction selectivity because it overestimates null-direction responses that shunting inhibition divisively suppresses ([[Gruntman 2018#^c21]], [[Gruntman 2018#^c22]]).
+  - In a passive conductance membrane, coinciding excitation with release from tonic inhibition combines supralinearly whenever `|E_inh − E_leak| < E_exc − E_leak` ([[Groschner 2022#^c26]]); `T4`'s input resistance rises to ~147% of baseline just before preferred-direction depolarisation as tonic `Mi9` glutamate inhibition withdraws, and dips under null-direction motion ([[Groschner 2022#^c27]]).
+
+## 3. Mathematical model
+
+### 3.1 Per-neuron membrane time constant (`tau_m`)
+
+Each neuron $i$ has a positive membrane time constant $\tau_{m,i} > 0$ (defaulting to the model's `tau_membrane`). For non-conductance neurons, the exact linear step over $n$ steps of length $\Delta t$ uses:
+
+$$a_i(n) = e^{-n \Delta t / \tau_{m,i}}, \qquad b(n) = e^{-n \Delta t / \tau_s}$$
+$$c_i(n) = \frac{\tau_s}{\tau_{m,i} - \tau_s}\bigl(a_i(n) - b(n)\bigr)$$
+
+with the smooth Taylor limit $c_i(n) = (n \Delta t / \tau_{m,i}) a_i(n) (1 + z/2! + z^2/3! + \dots)$ where $z = n \Delta t (1/\tau_{m,i} - 1/\tau_s)$ when $|z| < 10^{-2}$, so $\tau_{m,i} = \tau_s$ is also handled accurately to machine precision. When `release_adapt > 0`, exact `AdaptTables` are computed per distinct $\tau_{m,i}$ so `Dense` and `Lazy` kernels remain exact.
+
+### 3.2 Conductance-based shunting (`e_exc`, `e_inh`)
+
+When a neuron $i$ is marked conductance-based with reversal potentials $e_{\text{exc},i} > 0$ and $e_{\text{inh},i} < 0$ (in millivolts relative to $v_{\text{rest}}$), its synaptic input is split into two non-negative conductances $g_{e,i} \ge 0$ and $g_{i,i} \ge 0$, expressed in units of millivolts of driving force at rest ($u = 0$):
+
+$$\frac{dg_{e,i}}{dt} = \frac{L_{e,i} - g_{e,i}}{\tau_s}, \qquad \frac{dg_{i,i}}{dt} = \frac{L_{i,i} - g_{i,i}}{\tau_s}$$
+
+$$\tau_{m,i}\frac{du_i}{dt} = -u_i + \frac{g_{e,i}}{e_{\text{exc},i}}(e_{\text{exc},i} - u_i) + \frac{g_{i,i}}{|e_{\text{inh},i}|}(e_{\text{inh},i} - u_i) + I_i$$
+
+Simplifying, with total dimensionless conductance $G_i = 1 + g_{e,i}/e_{\text{exc},i} + g_{i,i}/|e_{\text{inh},i}| \ge 1$ and steady-state target $u_{\infty,i} = (g_{e,i} - g_{i,i} + I_i)/G_i$:
+
+$$\tau_{m,i}\frac{du_i}{dt} = -G_i (u_i - u_{\infty,i})$$
+
+Properties:
+
+1. **Zero weight rescaling at rest:** at $u = 0$, the synaptic current equals $g_e - g_i$, matching the published additive model identically for small signals without inventing a new weight constant.
+2. **Natural voltage bounds ([[limitations#^B12]]):** with $I_i = 0$ and $g_{e,i}, g_{i,i} \ge 0$, $u_{\infty,i}$ is a convex combination of $0$, $e_{\text{exc},i}$, and $e_{\text{inh},i}$, so $u_i$ stays strictly inside $[e_{\text{inh},i}, e_{\text{exc},i}]$.
+3. **True divisive shunting ([[limitations#^B4]]):** excitatory and inhibitory conductances both increase $G_i$ in the denominator while opposing in the numerator. Tonic inhibition ($g_i > 0$ with small $|e_{\text{inh}}|$) holds $G_i$ high; its withdrawal drops $G_i$ (raising input resistance as in [[Groschner 2022#^c27]]), while coincident trailing inhibition spikes $G_i$ and divisively shunts excitation ([[Gruntman 2018#^c22]]).
+4. **Exact exponential Euler step (matching Brian2's `method="exponential_euler"`):**
+   $$u_i' = u_{\infty,i} + (u_i - u_{\infty,i}) \exp\!\left(-\frac{\Delta t \, G_i}{\tau_{m,i}}\right)$$
+   $$g_{e,i}' = L_{e,i} + (g_{e,i} - L_{e,i}) b, \qquad g_{i,i}' = L_{i,i} + (g_{i,i} - L_{i,i}) b$$
+   and when adaptive graded release is active, $a_i' = u_i + (a_i - u_i) \exp(-\Delta t / \tau_{\text{adapt}})$ using pre-step $u_i$. Unconditionally stable for any $G_i \ge 1$.
+5. **Arrivals and resets:** positive-contact spikes add to $g_e$ and negative-contact spikes add $|c| w$ to $g_i$ (scaled by `gain`); positive-contact graded changes add to `pull_exc` and negative-contact graded changes add to `pull_inh`. The observable `cell.g` is maintained as $g_e - g_i$ and reset along with $g_e = g_i = 0$ on a spike.
+
+## 4. Kernel and checkpoint design
+
+- **Zero overhead when off:** `Fly<R>` stores `kinetics: Option<Box<MembraneKinetics<R>>>` and `conductance: Option<Box<Conductance<R>>>`. Both are `None` until `Fly::set_tau_membrane` or `Fly::set_conductance` is called. When both are `None`, `step_dense`, `step_lazy`, `checkpoint`, and `bench_kernel` hashes are bit-for-bit identical to the published kernel.
+- **Compact `MembraneKinetics<R>`:** stores `index: Vec<u16>` (per neuron, `0` = model default) and `table: Vec<TauEntry<R>>` (one precomputed `Decay` short/long table and optional `AdaptTables` per distinct $\tau_m$). Lookup is a single `u16` load with zero `exp` calls during stepping.
+- **`Conductance<R>` in `Lazy`:** a conductance-based neuron sleeps cleanly when $g_e = g_i = L_e = L_i = 0$ (where $G \equiv 1$, so exact decay tables apply) and stays awake whenever any of $g_e, g_i, L_e, L_i$ is non-zero, guaranteeing bit-for-bit agreement between `Dense` and `Lazy` for every active conductance cell.
+- **Checkpointing:** optional trailing sections (`KINETICS` / `COND\x00\x01`) are appended after any graded section only when non-neutral, so checkpoints of flies without custom kinetics or conductance remain bit-for-bit unchanged.
+
+## 5. Variant JSON schema
+
+Two opt-in fields on `Variant` (`crates/drosophila-core/src/bench/variant.rs`):
+
+- `tau_membrane`: list of `{"where": Selector, "tau_ms": f64}` applied in order (later overrides earlier).
+- `conductance`: list of `{"where": Selector, "e_exc": f64, "e_inh": f64}` applied in order, with `e_exc > 0` and `e_inh < 0` in millivolts relative to `v_rest`.
+
+## 6. How it is checked
+
+1. **Brian2 golden tests (`tools/golden/`):**
+   - `tau-membrane.json`: mixed fast (`5 ms`), default (`20 ms`), and slow (`100 ms`) neurons with spikes, held currents, and graded cells, checked against Brian2 `method="exact"`.
+   - `conductance-shunting.json`: conductance-based spiking and graded neurons (including a minimal 3-arm `T4`-like motif with tonic leading inhibition, central excitation, and delayed trailing inhibition) checked against Brian2 `method="exponential_euler"`.
+2. **Rust unit & integration tests:** `Dense == Lazy` exact equivalence, checkpoint/restore round-trip, voltage boundedness within `[e_inh, e_exc]`, supralinear disinhibition vs divisive shunting, and bit-identical baseline `bench_kernel` hashes.
+
+## 7. The experiment, written before the code
+
+`crates/drosophila-core/experiments/emergent-direction-selectivity.json` tests a tethered fly viewing a rotating striped drum (`+1 rad/s` left vs `-1 rad/s` right, and `0 rad/s` still) through its photoreceptors alone (`ommatidium: true`, all geometry-measured visual channels off), using real [[Zhao 2025]] eye geometry, 5.7° acceptance blur, `"outer photoreceptors"`, `"phototransduction"`, and the graded/rectified optic lobe (`seeing-through-the-eye.json` baseline). Arms isolate:
+
+1. `intact` / `baseline_right`: uniform `tau_m = 20 ms`, additive current-based synapses (Task 4 baseline).
+2. `tau_only_left` / `tau_only_right`: slow `tau_m = 100 ms` on sustained flanking types (`L3`, `Mi4`, `Mi9`, `Tm9`, `CT1`, `C3`), additive synapses.
+3. `shunt_only_left` / `shunt_only_right`: [[Groschner 2022#^c19]] conductance shunting (`e_exc = +44 mV`, `e_inh = -6 mV`) on `T4a`–`T4d` and `T5a`–`T5d`, uniform `tau_m = 20 ms`.
+4. `tau_and_shunt_left` / `tau_and_shunt_right`: both slow flanking `tau_m = 100 ms` and [[Groschner 2022#^c19]] shunting on `T4`/`T5`.
+5. `tau_shunt_ol_left` / `tau_shunt_ol_right`: conductance shunting across all `ol_intrinsic` (`e_exc = +44 mV`, `e_inh = -20 mV`, overridden to `e_inh = -6 mV` on `T4`/`T5`) plus slow flanking `tau_m = 100 ms`.
+6. `tau_shunt_still`: stationary drum control (`0 rad/s`).
+
+## 8. What it gave
+
+Full results are recorded in [[fidelity]], section [[fidelity#37. Per-neuron membrane kinetics and conductance-based shunting on MaleCNS|37]] and [[findings#50. Conductance-based shunting bounds optic-lobe voltages and eliminates the ~12–15 Hz dark ripple, while emergent direction selectivity remains below 0.1 mV|finding 50]]:
+
+- **Brian2 verification:** `graded-tau-membrane` (`method="exact"`) and `graded-conductance-shunting` (`method="exponential_euler"`) both match Brian2 spike-for-spike and to `< 1e-9 mV` at every step across Dense `f64`, Lazy `f64`, Dense `f32`, and Lazy `f32` (22/22 golden files passing). All 8 baseline `bench_kernel` hashes remain bit-identical.
+- **Whole-optic-lobe shunting resolves [[limitations#^B12|B12]] and the ~12–15 Hz dark ripple ([[Q032 where a graded cell rests|Q032]] H4):** putting `e_exc = +44 mV, e_inh = -20 mV` across `ol_intrinsic` (`-6 mV` on `T4`/`T5`) keeps `L1`/`L2` at physiological voltages (`-13.4` / `-13.6 mV` vs `-43.2` / `-52.3 mV`), collapses the `L2` oscillation from `±4.4 mV` to `±0.010 mV`, and drops whole-brain spikes `2.1×` (`25,326` to `11,878 spikes/s`), but at the additive-calibrated `release_rate = 10 Hz/mV` it also shunts `L1`/`L2` contrast gain by `1/G_tot² ≈ 1/10`, silencing post-transient `HS`/`H2` (`0.00 Hz`).
+- **`T4`/`T5`-only shunting + slow flanking `tau_m`:** keeps `L1`/`L2` contrast gain intact, bounds `T4`/`T5` cleanly inside `[-6, +44] mV`, cuts `H2`/`VS` background noise `4–10×`, and nudges 3 of 4 `T4` populations (`T4a_L`, `T4b_L`, `T4b_R`) in the preferred direction (`+0.014` to `+0.077 mV` post-transient), with `H2_L` `2.0×` higher in its preferred direction (`4.29` vs `2.14 Hz`), but misses all 5 quantitative `0.1 mV` / `0.5 Hz` expectations (`0 of 5` met) because global `release_adapt = 100 ms` adds `+40°` high-pass phase lead that cancels most of the `-50°` low-pass lag of `tau_m = 100 ms` on sustained flanking cells (`L3`, `Mi4`, `Mi9`, `Tm9`).
+- **Desktop app default (`vision` preset):** at the user's request to wire real photoreceptor vision as the default app mode, `crates/drosophila-core/presets/vision.json` packages `lineage` + `Zhao 2025` measured optics + `5.7°` blur + `"outer photoreceptors"` + `"phototransduction"` + graded/rectified optic lobes + slow flanking `tau_m = 100 ms` + `Groschner 2022` `T4`/`T5` shunting with `ommatidium: true` and geometry-measured visual features off ([[deviations]], section [[deviations#15. Per-neuron membrane kinetics, conductance-based shunting, and the vision preset|15]]).
+

@@ -1418,3 +1418,40 @@ Twenty-five expectations were written and fifteen were met. The ten not met: the
 **Expectations: 3 of 9 met** (`v:R1-R6 > 5`, `v:L1 < −1`, `v:T4b_L` higher for right than left drum). The 6 not met are `v:T4a_L`, `v:T4a_R`, `v:T4b_R`, `HS_L`, `H2_R`, and `turn_gain > 0.05`.
 
 **Cost.** Ten arms × 2 seeds × 2.0 s took 404.4 s on eight cores.
+
+## 37. Per-neuron membrane kinetics and conductance-based shunting on MaleCNS
+
+2026-12-01, for [[Q023 photoreceptor columns|Q023]] and [[Q032 where a graded cell rests|Q032]] H4 ([[shunting and cell kinetics]] is the design). `crates/drosophila-core/experiments/emergent-direction-selectivity.json`, written before any kernel code for `tau_membrane` or `conductance` existed, run via `target/release/flybench run --seeds 1 --traces crates/drosophila-core/experiments/emergent-direction-selectivity.json` on MaleCNS graph `48585d6a`, harness `f80da04e`, under preset `settled`. Same tethered striped-drum protocol as section [[fidelity#36. Seeing through the eye: Zhao 2025 optics and graded phototransduction in a striped drum|36]] (`turn.json`, `2.0 s`, `flip = false`, `walk_drive = 0.5`, all geometry-measured visual features off, `ommatidium: true`, `Zhao 2025` measured optics, `5.7°` Gaussian blur, `"outer photoreceptors"`, `"phototransduction"`, `release_adapt = 100 ms`, graded/rectified optic lobe).
+
+**Whole-run means (`0–2.0 s`, seed 0) and post-transient means (`[0.6, 2.0] s` in parentheses for `T4`/`HS`/`H2`).** Voltages are mV above rest; rates are Hz per neuron; `spikes` is whole-network spikes/s.
+
+| Measure | `intact` (L) | `base_R` | `tau_L` | `tau_R` | `shunt_L` | `shunt_R` | `tau+shunt_L` | `tau+shunt_R` | `ol_shunt_L` | `ol_shunt_R` | `ol_still` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v:L1` | −43.2 | −43.2 | −43.2 | −43.2 | −43.2 | −43.2 | −43.2 | −43.2 | **−13.4** | **−13.4** | **−13.4** |
+| `v:L2` | −52.3 | −52.2 | −52.1 | −52.1 | −52.3 | −52.2 | −52.1 | −52.1 | **−13.6** | **−13.6** | **−13.7** |
+| `v:Mi1` | −20.4 | −20.3 | −20.2 | −20.2 | −20.1 | −20.2 | −20.4 | −20.3 | **−6.79** | **−6.78** | **−6.78** |
+| `v:Mi4` | −9.69 | −9.64 | −9.25 | −9.25 | −9.65 | −9.68 | −9.46 | −9.45 | −4.31 | −4.32 | −4.31 |
+| `v:Mi9` | +8.25 | +8.24 | +8.00 | +8.00 | +8.23 | +8.18 | +7.87 | +7.88 | +7.15 | +7.15 | +7.15 |
+| `v:T4a_L` | −6.26 (−6.46) | −6.20 (−6.43) | −5.26 (−5.39) | −5.13 (−5.23) | −2.66 (−2.64) | −2.65 (−2.63) | −2.29 (−2.210) | −2.30 (−2.224) | −2.20 (−2.165) | −2.19 (−2.155) | −2.20 (−2.166) |
+| `v:T4b_L` | −8.37 (−8.78) | −8.25 (−8.66) | −7.35 (−7.77) | −7.33 (−7.80) | −3.07 (−3.08) | −3.06 (−3.07) | −2.80 (−2.792) | −2.79 (−2.774) | −2.46 (−2.419) | −2.46 (−2.415) | −2.48 (−2.431) |
+| `v:T4a_R` | −8.86 (−8.96) | −9.00 (−9.16) | −8.72 (−9.06) | −8.82 (−9.20) | −3.19 (−3.14) | −3.22 (−3.19) | −2.99 (−2.910) | −2.99 (−2.910) | −2.83 (−2.786) | −2.83 (−2.787) | −2.83 (−2.794) |
+| `v:T4b_R` | −11.4 (−11.75) | −11.6 (−11.92) | −11.3 (−11.78) | −11.4 (−11.92) | −3.52 (−3.50) | −3.55 (−3.55) | −3.35 (−3.283) | −3.40 (−3.360) | −3.01 (−2.964) | −3.02 (−2.973) | −3.02 (−2.983) |
+| `v:T5a_L` | −3.56 | −3.51 | −1.88 | −1.74 | −1.49 | −1.48 | −0.511 | −0.480 | +0.248 | +0.271 | +0.258 |
+| `v:T5b_L` | −5.00 | −4.88 | −3.26 | −3.18 | −1.89 | −1.88 | −1.10 | −1.07 | +0.137 | +0.152 | +0.124 |
+| `HS_L` | 7.17 (6.90) | 8.50 (8.10) | 14.2 (15.2) | 16.5 (18.3) | 6.00 (5.95) | 7.00 (7.14) | 6.17 (7.14) | 6.17 (7.14) | 3.83 (0.00) | 4.00 (0.00) | 4.00 (0.00) |
+| `HS_R` | 10.3 (10.7) | 9.67 (9.76) | 14.0 (12.6) | 12.7 (10.7) | 6.33 (7.62) | 8.50 (10.7) | 10.2 (8.33) | 9.33 (6.43) | 4.33 (0.00) | 4.50 (0.00) | 4.00 (0.00) |
+| `H2_L` | 19.5 (26.4) | 19.5 (27.1) | 11.0 (15.7) | 16.5 (23.6) | 1.00 (0.71) | 1.50 (1.43) | 1.50 (2.14) | 3.00 (4.29) | 2.00 (0.00) | 3.00 (0.00) | 3.00 (0.00) |
+| `H2_R` | 27.0 (37.9) | 22.0 (30.7) | 24.5 (30.7) | 24.5 (30.7) | 1.50 (2.14) | 1.50 (2.14) | 2.00 (2.86) | 2.00 (2.86) | 4.00 (0.00) | 4.50 (0.00) | 5.50 (0.00) |
+| `VS_L` / `VS_R` | 26.7 / 36.2 | 26.4 / 34.7 | 22.5 / 35.0 | 22.8 / 33.4 | 11.2 / 10.4 | 11.2 / 10.4 | 7.72 / 8.83 | 7.67 / 7.67 | 3.72 / 4.78 | 3.72 / 4.50 | 3.50 / 4.50 |
+| `visual_projection` | 0.510 | 0.523 | 0.472 | 0.500 | 0.392 | 0.406 | 0.387 | 0.378 | **0.154** | **0.145** | **0.154** |
+| `central_brain` | 0.266 | 0.254 | 0.271 | 0.267 | 0.256 | 0.266 | 0.244 | 0.228 | **0.093** | **0.087** | **0.094** |
+| `spikes` | 25,326 | 23,609 | 28,040 | 24,588 | 23,900 | 22,408 | 25,040 | 24,546 | **11,878** | **11,698** | **12,466** |
+| `turn_gain` | −0.057 | +0.242 | −0.151 | −0.375 | +0.435 | −0.307 | +0.372 | +0.094 | −0.260 | +0.219 | — |
+
+- **Whole-optic-lobe conductance shunting (`ol_shunt_*`) eliminates the ~12–15 Hz dark oscillation ([[Q032 where a graded cell rests|Q032]] H4) and bounds every voltage ([[limitations#^B12|B12]]):** `L1` and `L2` move from unphysiological `−43.2` / `−52.3 mV` to `−13.4` / `−13.6 mV`, `L2`'s post-transient temporal SD collapses `450×` (`±4.43 mV` to `±0.0098 mV`), `Mi1` drops from `±1.39` to `±0.016 mV`, `T4a_L` from `±1.28` to `±0.031 mV`, and whole-brain firing drops `2.1×` (`25,326` to `11,878 spikes/s`). However, at the additive-calibrated `release_rate = 10 Hz/mV`, tonic resting photoreceptor conductance (`~42 mV` vs `e_inh = −20 mV`) gives `G_tot ≈ 3.1` on `L1`/`L2`, compressing their contrast gain by `1/G_tot² ≈ 1/10` and leaving post-transient `HS`/`H2` at `0.00 Hz`.
+- **`T4`/`T5` conductance shunting + slow flanking `tau_m` (`tau_and_shunt_*`):** bounds `T4`/`T5` cleanly inside `[−6, +44] mV`, cuts `H2` background firing `9–13×` (`19.5–27.0` to `1.5–3.0 Hz`) and `VS` `3–4×` (`26.7–36.2` to `7.7–8.8 Hz`), and nudges 3 of 4 `T4` populations (`T4a_L`, `T4b_L`, `T4b_R`) in the preferred direction (`+0.014`, `+0.018`, `+0.077 mV` post-transient) with `H2_L` `2.0×` higher in its preferred direction (`4.29` vs `2.14 Hz`), but misses all 5 quantitative `0.1 mV` / `0.5 Hz` expectations (**0 of 5 met**). One direct cause: global `release_adapt = 100 ms` applies `+40°` high-pass phase lead to the slow flanking cells (`Mi9`, `Mi4`, `L3`, `Tm9`) too, cancelling most of the `−50°` low-pass lag of `tau_m = 100 ms` at the drum's `1.91 Hz` stripe frequency.
+- **Scenario sanity check under `lineage` (seed 0, `2.0 s`, `escape.json` and `feed.json`):** comparing `lineage` (geometry-measured visual features) vs `vision` (`lineage` + `tau_and_shunt`, photoreceptors only) vs `vision_ol_shunt`:
+  - `escape`: whole-brain firing drops `56×` from `715,134 spikes/s` (`lineage` with fake optic flow; `act:land = 1.00`) to `12,794 spikes/s` (`vision`; `act:land = 0`, `leaps_outside = 0`, `LC4 = 0.123 Hz`, `DNp01 = 1.00 Hz`), vs `8,212 spikes/s` (`vision_ol_shunt`, 1 spurious leap).
+  - `feed`: whole-brain firing drops `39×` from `717,690 spikes/s` (`lineage`, `MN9 = 0`, `time_on_food = 0.52 s`) to `18,319 spikes/s` (`vision`, `MN9 = 2.00 Hz`, `time_on_food = 0.84 s`, `leaps = 0`), vs `8,440 spikes/s` (`vision_ol_shunt`, 2 spurious leaps, `time_on_food = 0`).
+
+**Verification & cost.** `graded-tau-membrane` (`method="exact"`) and `graded-conductance-shunting` (`method="exponential_euler"`) match Brian2 spike-for-spike and within `< 1e-9 mV` at every step (22/22 golden files passing). All 8 baseline `bench_kernel` hashes remain bit-identical ([[benchmarks]]). Eleven arms × 1 seed × 2.0 s took 554.6 s (with an orphaned process competing for CPU during the first 5 min).

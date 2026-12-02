@@ -304,12 +304,29 @@ pub(super) struct AdaptDecay<R> {
 }
 
 impl<R: Real> AdaptDecay<R> {
-    fn over(model: &Model, tau_adapt: f64, steps: u64) -> Self {
-        let t = (steps as f64) * model.dt;
+    pub(super) fn over_tau(
+        dt: f64,
+        tau_membrane: f64,
+        tau_synapse: f64,
+        tau_adapt: f64,
+        steps: u64,
+    ) -> Self {
+        let t = (steps as f64) * dt;
         let p = exp(-t / tau_adapt);
-        let d = adapt_kernel(model.tau_membrane, tau_adapt, t);
-        let k_s = adapt_kernel(model.tau_synapse, tau_adapt, t);
-        let e = (model.tau_synapse / (model.tau_membrane - model.tau_synapse)) * (d - k_s);
+        let d = adapt_kernel(tau_membrane, tau_adapt, t);
+        let k_s = adapt_kernel(tau_synapse, tau_adapt, t);
+        let e = if steps == 0 {
+            0.0
+        } else if (tau_membrane - tau_synapse).abs() < 1e-6 * tau_synapse {
+            // Limit of tau_s/(tau_m - tau_s) * (K(tau_m, tau_a; t) - K(tau_s, tau_a; t))
+            // as tau_m -> tau_s: numerical central difference with tiny h is exact to ~1e-12.
+            let h = 1e-4 * tau_synapse;
+            let hi = adapt_kernel(tau_synapse + h, tau_adapt, t);
+            let lo = adapt_kernel(tau_synapse - h, tau_adapt, t);
+            tau_synapse * (hi - lo) / (2.0 * h)
+        } else {
+            (tau_synapse / (tau_membrane - tau_synapse)) * (d - k_s)
+        };
         Self {
             p: R::from_f64(p),
             d: R::from_f64(d),
@@ -332,16 +349,70 @@ pub(super) struct AdaptTables<R> {
 }
 
 impl<R: Real> AdaptTables<R> {
-    fn new(model: &Model, tau_adapt: f64) -> Self {
+    pub(super) fn new_for_tau(model: &Model, tau_membrane: f64, tau_adapt: f64) -> Self {
         Self {
-            step: AdaptDecay::over(model, tau_adapt, 1),
+            step: AdaptDecay::over_tau(model.dt, tau_membrane, model.tau_synapse, tau_adapt, 1),
             short: (0..SHORT as u64)
-                .map(|n| AdaptDecay::over(model, tau_adapt, n))
+                .map(|n| {
+                    AdaptDecay::over_tau(model.dt, tau_membrane, model.tau_synapse, tau_adapt, n)
+                })
                 .collect(),
             long: (0..22)
-                .map(|bit| AdaptDecay::over(model, tau_adapt, (SHORT as u64) << bit))
+                .map(|bit| {
+                    AdaptDecay::over_tau(
+                        model.dt,
+                        tau_membrane,
+                        model.tau_synapse,
+                        tau_adapt,
+                        (SHORT as u64) << bit,
+                    )
+                })
                 .collect(),
         }
+    }
+
+    fn new(model: &Model, tau_adapt: f64) -> Self {
+        Self::new_for_tau(model, model.tau_membrane, tau_adapt)
+    }
+
+    /// Carries `(u, g, a)` forward over `steps` steps with constant `level` and
+    /// zero held current, in closed form, using the given short/long `Decay` lookup.
+    #[inline]
+    pub(super) fn carry_with(
+        &self,
+        short_decay: impl Fn(usize) -> super::model::Decay<R>,
+        long_decay: impl Fn(usize) -> super::model::Decay<R>,
+        (u, g, a): (R, R, R),
+        level: R,
+        steps: u32,
+    ) -> (R, R, R) {
+        if steps == 0 {
+            return (u, g, a);
+        }
+        let mut ut = u - level;
+        let mut gt = g - level;
+        let mut at = a - level;
+        if (steps as usize) < SHORT {
+            let n = steps as usize;
+            let next_a = self.short[n].apply(ut, gt, at);
+            let (next_u, next_g) = short_decay(n).apply(ut, gt);
+            return (next_u + level, next_g + level, next_a + level);
+        }
+        let mut blocks = steps as usize / SHORT;
+        let mut bit = 0;
+        while blocks > 0 {
+            if blocks & 1 == 1 {
+                let next_a = self.long[bit].apply(ut, gt, at);
+                let (next_u, next_g) = long_decay(bit).apply(ut, gt);
+                (ut, gt, at) = (next_u, next_g, next_a);
+            }
+            blocks >>= 1;
+            bit += 1;
+        }
+        let rem = steps as usize % SHORT;
+        let next_a = self.short[rem].apply(ut, gt, at);
+        let (next_u, next_g) = short_decay(rem).apply(ut, gt);
+        (next_u + level, next_g + level, next_a + level)
     }
 
     /// Carries `(u, g, a)` forward over `steps` steps with constant `level` and
@@ -356,33 +427,13 @@ impl<R: Real> AdaptTables<R> {
         level: R,
         steps: u32,
     ) -> (R, R, R) {
-        if steps == 0 {
-            return (u, g, a);
-        }
-        let mut ut = u - level;
-        let mut gt = g - level;
-        let mut at = a - level;
-        if (steps as usize) < SHORT {
-            let n = steps as usize;
-            let next_a = self.short[n].apply(ut, gt, at);
-            let (next_u, next_g) = k.decay_short(n).apply(ut, gt);
-            return (next_u + level, next_g + level, next_a + level);
-        }
-        let mut blocks = steps as usize / SHORT;
-        let mut bit = 0;
-        while blocks > 0 {
-            if blocks & 1 == 1 {
-                let next_a = self.long[bit].apply(ut, gt, at);
-                let (next_u, next_g) = k.decay_long_block(bit).apply(ut, gt);
-                (ut, gt, at) = (next_u, next_g, next_a);
-            }
-            blocks >>= 1;
-            bit += 1;
-        }
-        let rem = steps as usize % SHORT;
-        let next_a = self.short[rem].apply(ut, gt, at);
-        let (next_u, next_g) = k.decay_short(rem).apply(ut, gt);
-        (next_u + level, next_g + level, next_a + level)
+        self.carry_with(
+            |n| *k.decay_short(n),
+            |bit| *k.decay_long_block(bit),
+            (u, g, a),
+            level,
+            steps,
+        )
     }
 }
 
@@ -679,6 +730,33 @@ impl<R: Real> Graded<R> {
             let eq = level + current;
             let a_old = self.adapt[neuron];
             self.adapt[neuron] = tables.step.apply(u_old - eq, g_old - level, a_old - eq) + eq;
+        }
+    }
+
+    /// Like [`Graded::step_neuron_adapt`], using a custom [`AdaptDecay`] for a
+    /// neuron whose membrane time constant differs from the model default.
+    #[inline]
+    pub(super) fn step_neuron_adapt_with(
+        &mut self,
+        neuron: usize,
+        u_old: R,
+        g_old: R,
+        level: R,
+        current: R,
+        step: AdaptDecay<R>,
+    ) {
+        let eq = level + current;
+        let a_old = self.adapt[neuron];
+        self.adapt[neuron] = step.apply(u_old - eq, g_old - level, a_old - eq) + eq;
+    }
+
+    /// Exponential-Euler update of `a` (`da/dt = (u - a) / tau_adapt`) for a
+    /// conductance-based graded neuron, matching Brian2's `exponential_euler`.
+    #[inline]
+    pub(super) fn step_neuron_adapt_exp_euler(&mut self, neuron: usize, u_old: R) {
+        if let Some(tables) = &self.adapt_tables {
+            let a_old = self.adapt[neuron];
+            self.adapt[neuron] = u_old + (a_old - u_old) * tables.step.p;
         }
     }
 

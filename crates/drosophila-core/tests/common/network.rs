@@ -101,6 +101,16 @@ pub struct Golden {
     pub rectified: Vec<u32>,
     #[serde(default)]
     pub release: BTreeMap<String, f64>,
+    #[serde(default)]
+    pub tau_neurons: Vec<u32>,
+    #[serde(default)]
+    pub tau_ms: Vec<f64>,
+    #[serde(default)]
+    pub cond_neurons: Vec<u32>,
+    #[serde(default)]
+    pub cond_e_exc: Vec<f64>,
+    #[serde(default)]
+    pub cond_e_inh: Vec<f64>,
     pub spike_steps: Vec<u32>,
     pub spike_neurons: Vec<u32>,
     pub v: Vec<f64>,
@@ -197,6 +207,17 @@ impl Golden {
             for &neuron in &self.rectified {
                 fly.set_graded_kind(neuron, GradedKind::Rectified).unwrap();
             }
+        }
+        for (&neuron, &tau_ms) in self.tau_neurons.iter().zip(&self.tau_ms) {
+            fly.set_tau_membrane(neuron, tau_ms).unwrap();
+        }
+        for ((&neuron, &e_exc), &e_inh) in self
+            .cond_neurons
+            .iter()
+            .zip(&self.cond_e_exc)
+            .zip(&self.cond_e_inh)
+        {
+            fly.set_conductance(neuron, e_exc, e_inh).unwrap();
         }
         let events: Vec<(u64, u32)> = self
             .event_steps

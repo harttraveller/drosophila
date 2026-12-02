@@ -88,19 +88,25 @@ fn presets_are_variants_and_variants_fold_what_they_extend() {
     assert_eq!(settled.signs.len(), 4);
     assert!(Variant::preset("shiu").unwrap().is_plain());
     assert!(Variant::preset("nothing").is_none());
-    assert_eq!(Variant::presets().len(), 3);
+    assert_eq!(Variant::presets().len(), 4);
     // `lineage` is written by a tool from the dataset: its weight is the published one
     // carried over, and its signs name lineages.
     let lineage = Variant::preset("lineage").unwrap();
     assert!(lineage.model["weight"] < 0.275);
     assert!(lineage.edge_table.is_none());
     assert_eq!(lineage.signs.len(), 10);
+    // `vision` extends `lineage` with photoreceptor-driven optics and graded/shunting optic lobes.
+    let vision = Variant::preset("vision").unwrap();
+    assert_eq!(vision.extends, ["lineage"]);
+    assert!(vision.stand_ins.iter().any(|s| s == "phototransduction"));
+    assert!(!vision.tau_membrane.is_empty());
+    assert!(!vision.conductance.is_empty());
     // `latest` points to a preset the crate carries and gives it under its own name.
     assert_eq!(
         Variant::preset(Variant::LATEST).unwrap().name,
         Variant::LATEST_IS
     );
-    assert_eq!(Variant::fixed("latest"), "lineage");
+    assert_eq!(Variant::fixed("latest"), "vision");
     assert_eq!(Variant::fixed("settled"), "settled");
     assert!(
         Variant::presets()
@@ -113,8 +119,8 @@ fn presets_are_variants_and_variants_fold_what_they_extend() {
             "protocol": {"brain": {"seconds": 0.1}}, "read": {}, "expect": []}"#,
     )
     .unwrap();
-    assert_eq!(through.base, ["lineage"]);
-    assert_eq!(through.variants[0].extends, ["lineage"]);
+    assert_eq!(through.base, ["vision"]);
+    assert_eq!(through.variants[0].extends, ["vision"]);
 
     // A variant that leaves one addition of a preset out says so by overriding
     // it: later rules win.
@@ -1016,6 +1022,7 @@ fn a_variant_marks_neurons_graded_and_an_experiment_reads_their_voltage() {
     assert!(
         Variant::presets()
             .iter()
+            .filter(|preset| preset.name != "vision")
             .all(|preset| preset.graded.is_empty())
     );
 
@@ -1231,6 +1238,7 @@ fn silence_beats_gain_and_overlapping_holds_restore_when_a_step_ends() {
     assert!(
         Variant::presets()
             .iter()
+            .filter(|preset| preset.name != "vision")
             .all(|preset| preset.graded_rectified.is_empty())
     );
 }

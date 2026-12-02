@@ -233,17 +233,37 @@ pub(crate) struct Decay<R> {
 }
 
 impl<R: Real> Decay<R> {
-    fn over(model: &Model, steps: u64) -> Self {
+    pub(crate) fn over_tau(dt: f64, tau_membrane: f64, tau_synapse: f64, steps: u64) -> Self {
         // Always from the model's own constants in 64 bits, so the 32-bit kernel
         // rounds each factor once and the same way everywhere.
-        let a = exp(-(steps as f64) * (model.dt / model.tau_membrane));
-        let b = exp(-(steps as f64) * (model.dt / model.tau_synapse));
-        let c = (a - b) * (model.tau_synapse / (model.tau_membrane - model.tau_synapse));
+        let t = (steps as f64) * dt;
+        let a = exp(-(steps as f64) * (dt / tau_membrane));
+        let b = exp(-(steps as f64) * (dt / tau_synapse));
+        let c = if steps == 0 {
+            0.0
+        } else {
+            let z = t * (1.0 / tau_membrane - 1.0 / tau_synapse);
+            if z.abs() < 1e-2 && (tau_membrane - tau_synapse).abs() < 1e-3 * tau_synapse {
+                let series = 1.0
+                    + z * (1.0 / 2.0
+                        + z * (1.0 / 6.0
+                            + z * (1.0 / 24.0
+                                + z * (1.0 / 120.0
+                                    + z * (1.0 / 720.0 + z * (1.0 / 5040.0 + z / 40320.0))))));
+                (t / tau_membrane) * a * series
+            } else {
+                (a - b) * (tau_synapse / (tau_membrane - tau_synapse))
+            }
+        };
         Self {
             a: R::from_f64(a),
             b: R::from_f64(b),
             c: R::from_f64(c),
         }
+    }
+
+    fn over(model: &Model, steps: u64) -> Self {
+        Self::over_tau(model.dt, model.tau_membrane, model.tau_synapse, steps)
     }
 
     /// The state `(u, g)` after these steps.

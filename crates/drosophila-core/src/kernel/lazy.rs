@@ -38,6 +38,7 @@
 
 use super::fly::{AWAKE, Cell, FIRED, Fly, Kernel, TOUCHED, gather};
 use super::graded::{Graded, about};
+use super::kinetics::{Conductance, MembraneKinetics, for_each_effective_edge, gather_conductance};
 use super::model::Coefficients;
 use super::real::Real;
 
@@ -55,12 +56,22 @@ impl<R: Real> Cell<R> {
     /// The state `(u, g)` as it is once `to` steps are accounted for. Steps at
     /// which the neuron is frozen change nothing.
     #[inline]
-    fn carried(&self, k: &Coefficients<R>, to: u32, level: Option<R>) -> (R, R) {
+    fn carried(
+        &self,
+        k: &Coefficients<R>,
+        kinetics: Option<&MembraneKinetics<R>>,
+        neuron: usize,
+        to: u32,
+        level: Option<R>,
+    ) -> (R, R) {
         let from = self.at.max(self.frozen_until);
         // A neuron exactly at rest stays there, which is the common case.
         let rest = level.unwrap_or(R::ZERO);
         if to <= from || (self.u == rest && self.g == rest) {
             (self.u, self.g)
+        } else if let Some(kin) = kinetics {
+            let entry = kin.entry(neuron);
+            about(level, self.u, self.g, |u, g| entry.decay(u, g, to - from))
         } else {
             about(level, self.u, self.g, |u, g| k.decay(u, g, to - from))
         }
@@ -72,6 +83,7 @@ impl<R: Real> Cell<R> {
     fn catch_up(
         &mut self,
         k: &Coefficients<R>,
+        kinetics: Option<&MembraneKinetics<R>>,
         to: u32,
         level: Option<R>,
         graded: Option<&mut Graded<R>>,
@@ -79,36 +91,60 @@ impl<R: Real> Cell<R> {
     ) {
         if let Some(graded) = graded
             && graded.is_graded(neuron)
-            && let Some(tables) = &graded.adapt_tables
+            && graded.is_adapting()
         {
             let from = self.at.max(self.frozen_until);
             let rest = level.unwrap_or(R::ZERO);
             if to > from && !(self.u == rest && self.g == rest && graded.adapt[neuron] == rest) {
-                let (u, g, a) =
-                    tables.carry(k, self.u, self.g, graded.adapt[neuron], rest, to - from);
+                let (u, g, a) = if let Some(kin) = kinetics {
+                    let entry = kin.entry(neuron);
+                    entry
+                        .adapt
+                        .as_ref()
+                        .expect("adapting has per-tau tables")
+                        .carry_with(
+                            |n| entry.decay_short(n),
+                            |bit| entry.decay_long_block(bit),
+                            (self.u, self.g, graded.adapt[neuron]),
+                            rest,
+                            to - from,
+                        )
+                } else {
+                    graded
+                        .adapt_tables
+                        .as_ref()
+                        .expect("adapting has tables")
+                        .carry(k, self.u, self.g, graded.adapt[neuron], rest, to - from)
+                };
                 (self.u, self.g) = (u, g);
                 graded.adapt[neuron] = a;
             }
             self.at = to;
             return;
         }
-        (self.u, self.g) = self.carried(k, to, level);
+        (self.u, self.g) = self.carried(k, kinetics, neuron, to, level);
         self.at = to;
     }
 
     /// Whether the neuron needs no stepping until something reaches it: a
     /// spiking neuron that cannot fire, or a graded one whose release cannot
     /// change. A silenced graded neuron releases nothing whatever its voltage,
-    /// unless an extracellular field pool tracks its voltage.
+    /// unless an extracellular field pool tracks its voltage. A conductance
+    /// neuron with any active conductance or graded pull stays awake so Dense
+    /// and Lazy execute the exact same exponential-Euler steps.
     #[inline]
     fn idle(
         &self,
         k: &Coefficients<R>,
         graded: Option<&Graded<R>>,
+        cond: Option<&Conductance<R>>,
         neuron: usize,
         gain: &[R],
         silenced: bool,
     ) -> bool {
+        if cond.is_some_and(|c| c.is_conductance(neuron) && !c.is_quiet_conductance(neuron)) {
+            return false;
+        }
         match graded {
             None => self.can_sleep(k, None),
             Some(graded) => {
@@ -121,6 +157,78 @@ impl<R: Real> Cell<R> {
                 } else {
                     self.can_sleep(k, Some(level))
                 }
+            }
+        }
+    }
+}
+
+/// Steps one awake, unfrozen neuron forward by `dt` (conductance-based, custom
+/// `tau_m`, or default model), updating its adapted baseline if it is an
+/// adapting graded neuron.
+#[inline]
+#[allow(clippy::too_many_arguments)]
+fn step_awake_cell<R: Real>(
+    neuron: usize,
+    cell: &mut Cell<R>,
+    k: &Coefficients<R>,
+    dt: f64,
+    default_tau_m: f64,
+    gain: &[R],
+    held_val: R,
+    graded: Option<&mut Graded<R>>,
+    kinetics: Option<&MembraneKinetics<R>>,
+    conductance: Option<&mut Conductance<R>>,
+) {
+    let u_old = cell.u;
+    let g_old = cell.g;
+    let is_cond = if let Some(cond) = conductance
+        && let Some(params) = cond.params(neuron)
+    {
+        let (l_e, l_i) = graded
+            .as_deref()
+            .map_or((R::ZERO, R::ZERO), |g| cond.levels(neuron, g.scale, gain));
+        let tau_m = kinetics.map_or(default_tau_m, |kin| kin.tau_ms(neuron));
+        (cell.u, cell.g) = cond.step_neuron(
+            neuron, params, u_old, held_val, l_e, l_i, dt, tau_m, k.step.b,
+        );
+        true
+    } else {
+        let level = graded.as_deref().map(|g| g.level(neuron, gain));
+        if let Some(kin) = kinetics {
+            let entry = kin.entry(neuron);
+            (cell.u, cell.g) = about(level, u_old, g_old, |u, g| entry.step.apply(u, g));
+            if held_val != R::ZERO {
+                cell.u += held_val * entry.charge;
+            }
+        } else {
+            (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
+            if held_val != R::ZERO {
+                cell.u += held_val * k.charge;
+            }
+        }
+        false
+    };
+    if let Some(graded) = graded
+        && graded.is_graded(neuron)
+        && graded.is_adapting()
+    {
+        if is_cond {
+            graded.step_neuron_adapt_exp_euler(neuron, u_old);
+        } else {
+            let level = graded.level(neuron, gain);
+            if let Some(kin) = kinetics {
+                if let Some(tables) = &kin.entry(neuron).adapt {
+                    graded.step_neuron_adapt_with(
+                        neuron,
+                        u_old,
+                        g_old,
+                        level,
+                        held_val,
+                        tables.step,
+                    );
+                }
+            } else {
+                graded.step_neuron_adapt(neuron, u_old, g_old, level, held_val);
             }
         }
     }
@@ -141,6 +249,8 @@ impl<R: Real> Fly<R> {
             current,
             overlay,
             graded,
+            kinetics,
+            conductance,
             readout,
             stats,
             touched,
@@ -160,67 +270,128 @@ impl<R: Real> Fly<R> {
         stats.updates += awake.len() as u64;
         if !has_fields {
             let mut staying = 0;
-            for index in 0..awake.len() {
-                let neuron = awake[index];
-                let cell = &mut cells[neuron as usize];
-                // A neuron holding a current is never put to sleep: the current can
-                // carry it to threshold without any input arriving.
-                let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
-                let level = graded
-                    .as_deref()
-                    .map(|graded| graded.level(neuron as usize, gain));
-                if now >= cell.frozen_until {
-                    let u_old = cell.u;
-                    let g_old = cell.g;
-                    (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-                    let held_val = if held {
-                        let c = current[neuron as usize];
-                        cell.u += c * k.charge;
-                        c
-                    } else {
-                        R::ZERO
+            if kinetics.is_none() && conductance.is_none() {
+                for index in 0..awake.len() {
+                    let neuron = awake[index];
+                    let idx = neuron as usize;
+                    let cell = &mut cells[idx];
+                    let held = !current.is_empty() && current[idx] != R::ZERO;
+                    let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+                    if now >= cell.frozen_until {
+                        let u_old = cell.u;
+                        let g_old = cell.g;
+                        (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
+                        let held_val = if held {
+                            let c = current[idx];
+                            cell.u += c * k.charge;
+                            c
+                        } else {
+                            R::ZERO
+                        };
+                        if let Some(graded) = graded.as_deref_mut()
+                            && graded.is_graded(idx)
+                            && graded.is_adapting()
+                        {
+                            graded.step_neuron_adapt(
+                                idx,
+                                u_old,
+                                g_old,
+                                level.unwrap_or(R::ZERO),
+                                held_val,
+                            );
+                        }
+                    }
+                    cell.at = next;
+                    let quiet = silenced.get(idx);
+                    let sleeps = match graded.as_deref_mut() {
+                        Some(graded) if graded.is_graded(idx) => {
+                            let release = if quiet {
+                                0
+                            } else {
+                                graded.release_for_neuron(idx, cell.u)
+                            };
+                            graded.send(neuron, release);
+                            cell.idle(k, Some(graded), None, idx, gain, quiet)
+                        }
+                        _ => {
+                            if cell.u > k.threshold {
+                                cell.flags = FIRED;
+                                fired.push(neuron);
+                                continue;
+                            }
+                            cell.can_sleep(k, level)
+                        }
                     };
-                    if let Some(graded) = graded.as_deref_mut()
-                        && graded.is_graded(neuron as usize)
-                        && graded.is_adapting()
-                    {
-                        graded.step_neuron_adapt(
-                            neuron as usize,
-                            u_old,
-                            g_old,
-                            level.unwrap_or(R::ZERO),
-                            held_val,
-                        );
+                    if sleeps && !held {
+                        cell.flags = 0;
+                    } else {
+                        awake[staying] = neuron;
+                        staying += 1;
                     }
                 }
-                cell.at = next;
-                let quiet = silenced.get(neuron as usize);
-                let sleeps = match graded.as_deref_mut() {
-                    // A graded neuron does not fire. It sends its release if that has
-                    // changed.
-                    Some(graded) if graded.is_graded(neuron as usize) => {
-                        let release = if quiet {
-                            0
-                        } else {
-                            graded.release_for_neuron(neuron as usize, cell.u)
-                        };
-                        graded.send(neuron, release);
-                        cell.idle(k, Some(graded), neuron as usize, gain, quiet)
+            } else {
+                for index in 0..awake.len() {
+                    let neuron = awake[index];
+                    let idx = neuron as usize;
+                    let cell = &mut cells[idx];
+                    // A neuron holding a current is never put to sleep: the current can
+                    // carry it to threshold without any input arriving.
+                    let held_val = if current.is_empty() {
+                        R::ZERO
+                    } else {
+                        current[idx]
+                    };
+                    let held = held_val != R::ZERO;
+                    if now >= cell.frozen_until {
+                        step_awake_cell(
+                            idx,
+                            cell,
+                            k,
+                            net.model.dt,
+                            net.model.tau_membrane,
+                            gain,
+                            held_val,
+                            graded.as_deref_mut(),
+                            kinetics.as_deref(),
+                            conductance.as_deref_mut(),
+                        );
                     }
-                    _ => {
-                        if cell.u > k.threshold {
-                            cell.flags = FIRED;
-                            fired.push(neuron);
-                            continue;
+                    cell.at = next;
+                    let quiet = silenced.get(idx);
+                    let sleeps = match graded.as_deref_mut() {
+                        // A graded neuron does not fire. It sends its release if that has
+                        // changed.
+                        Some(graded) if graded.is_graded(idx) => {
+                            let release = if quiet {
+                                0
+                            } else {
+                                graded.release_for_neuron(idx, cell.u)
+                            };
+                            graded.send(neuron, release);
+                            cell.idle(k, Some(graded), conductance.as_deref(), idx, gain, quiet)
                         }
-                        cell.can_sleep(k, level)
+                        _ => {
+                            if cell.u > k.threshold {
+                                cell.flags = FIRED;
+                                fired.push(neuron);
+                                continue;
+                            }
+                            cell.idle(
+                                k,
+                                graded.as_deref(),
+                                conductance.as_deref(),
+                                idx,
+                                gain,
+                                quiet,
+                            )
+                        }
+                    };
+                    if sleeps && !held {
+                        cell.flags = 0;
+                    } else {
+                        awake[staying] = neuron;
+                        staying += 1;
                     }
-                };
-                if sleeps && !held {
-                    cell.flags = 0;
-                } else {
-                    awake[staying] = neuron;
-                    staying += 1;
                 }
             }
             awake.truncate(staying);
@@ -232,39 +403,31 @@ impl<R: Real> Fly<R> {
             // With extracellular field pools: update all awake neurons and senders
             // first, update the field pools, then compute graded releases and sleep.
             for &neuron in awake.iter() {
-                let cell = &mut cells[neuron as usize];
-                let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
-                let level = graded
-                    .as_deref()
-                    .map(|graded| graded.level(neuron as usize, gain));
+                let idx = neuron as usize;
+                let cell = &mut cells[idx];
+                let held_val = if current.is_empty() {
+                    R::ZERO
+                } else {
+                    current[idx]
+                };
                 if now >= cell.frozen_until {
-                    let u_old = cell.u;
-                    let g_old = cell.g;
-                    (cell.u, cell.g) = about(level, u_old, g_old, |u, g| k.step.apply(u, g));
-                    let held_val = if held {
-                        let c = current[neuron as usize];
-                        cell.u += c * k.charge;
-                        c
-                    } else {
-                        R::ZERO
-                    };
-                    if let Some(graded) = graded.as_deref_mut()
-                        && graded.is_graded(neuron as usize)
-                        && graded.is_adapting()
-                    {
-                        graded.step_neuron_adapt(
-                            neuron as usize,
-                            u_old,
-                            g_old,
-                            level.unwrap_or(R::ZERO),
-                            held_val,
-                        );
-                    }
+                    step_awake_cell(
+                        idx,
+                        cell,
+                        k,
+                        net.model.dt,
+                        net.model.tau_membrane,
+                        gain,
+                        held_val,
+                        graded.as_deref_mut(),
+                        kinetics.as_deref(),
+                        conductance.as_deref_mut(),
+                    );
                 }
                 cell.at = next;
                 let is_graded = graded
                     .as_deref()
-                    .is_some_and(|graded| graded.is_graded(neuron as usize));
+                    .is_some_and(|graded| graded.is_graded(idx));
                 if !is_graded && cell.u > k.threshold {
                     cell.flags = FIRED;
                     fired.push(neuron);
@@ -276,21 +439,29 @@ impl<R: Real> Fly<R> {
             let mut staying = 0;
             for index in 0..awake.len() {
                 let neuron = awake[index];
-                let cell = &mut cells[neuron as usize];
+                let idx = neuron as usize;
+                let cell = &mut cells[idx];
                 if cell.flags & FIRED != 0 {
                     continue;
                 }
-                let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
-                let quiet = silenced.get(neuron as usize);
-                if graded_ref.is_graded(neuron as usize) {
+                let held = !current.is_empty() && current[idx] != R::ZERO;
+                let quiet = silenced.get(idx);
+                if graded_ref.is_graded(idx) {
                     let release = if quiet {
                         0
                     } else {
-                        graded_ref.release_for_neuron(neuron as usize, cell.u)
+                        graded_ref.release_for_neuron(idx, cell.u)
                     };
                     graded_ref.send(neuron, release);
                 }
-                let sleeps = cell.idle(k, Some(graded_ref), neuron as usize, gain, quiet);
+                let sleeps = cell.idle(
+                    k,
+                    Some(graded_ref),
+                    conductance.as_deref(),
+                    idx,
+                    gain,
+                    quiet,
+                );
                 if sleeps && !held {
                     cell.flags = 0;
                 } else {
@@ -312,37 +483,129 @@ impl<R: Real> Fly<R> {
 
         // 3. Arrivals.
         let slot = (now % k.delay) as usize;
-        let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
-        stats.delivered += delivered;
         let (mut dropped, mut woken, mut inhibited) = (0u64, 0u64, 0u64);
-        for &target in &touched[..reached] {
-            let cell = &mut cells[target as usize];
-            cell.flags &= !TOUCHED;
-            if cell.contacts == 0 || cell.flags & FIRED != 0 {
-                continue;
+        if let Some(cond) = conductance.as_deref_mut() {
+            let (reached, delivered) =
+                gather_conductance(cells, cond, touched, &net.graph, overlay, &ring[slot]);
+            stats.delivered += delivered;
+            for &target in &touched[..reached] {
+                let idx = target as usize;
+                let cell = &mut cells[idx];
+                cell.flags &= !TOUCHED;
+                if cell.flags & FIRED != 0 {
+                    continue;
+                }
+                if cond.is_conductance(idx) {
+                    let pos = cond.contacts_pos[idx];
+                    let neg = cond.contacts_neg[idx];
+                    if pos == 0 && neg == 0 {
+                        continue;
+                    }
+                    if now < cell.frozen_until {
+                        dropped += 1;
+                        continue;
+                    }
+                    let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+                    cell.catch_up(
+                        k,
+                        kinetics.as_deref(),
+                        next,
+                        level,
+                        graded.as_deref_mut(),
+                        idx,
+                    );
+                    let mut ge_add = R::from_i32(pos) * k.weight;
+                    let mut gi_add = R::from_i32(neg) * k.weight;
+                    if !gain.is_empty() {
+                        let g = gain[idx];
+                        ge_add = ge_add * g;
+                        gi_add = gi_add * g;
+                    }
+                    cond.g_e[idx] += ge_add;
+                    cond.g_i[idx] += gi_add;
+                    cell.g = cond.g_e[idx] - cond.g_i[idx];
+                    let quiet = silenced.get(idx);
+                    if cell.flags & AWAKE == 0
+                        && !cell.idle(k, graded.as_deref(), Some(cond), idx, gain, quiet)
+                    {
+                        cell.flags |= AWAKE;
+                        awake.push(target);
+                        woken += 1;
+                    } else {
+                        inhibited += u64::from(cell.contacts < 0);
+                    }
+                } else {
+                    if cell.contacts == 0 {
+                        continue;
+                    }
+                    if now < cell.frozen_until {
+                        dropped += 1;
+                        continue;
+                    }
+                    let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+                    if !gain.is_empty() {
+                        millivolts = millivolts * gain[idx];
+                    }
+                    let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+                    cell.catch_up(
+                        k,
+                        kinetics.as_deref(),
+                        next,
+                        level,
+                        graded.as_deref_mut(),
+                        idx,
+                    );
+                    cell.g += millivolts;
+                    let quiet = silenced.get(idx);
+                    if cell.flags & AWAKE == 0
+                        && !cell.idle(k, graded.as_deref(), Some(cond), idx, gain, quiet)
+                    {
+                        cell.flags |= AWAKE;
+                        awake.push(target);
+                        woken += 1;
+                    } else {
+                        inhibited += u64::from(cell.contacts < 0);
+                    }
+                }
             }
-            if now < cell.frozen_until {
-                dropped += 1;
-                continue;
-            }
-            let mut millivolts = R::from_i32(cell.contacts) * k.weight;
-            if !gain.is_empty() {
-                millivolts = millivolts * gain[target as usize];
-            }
-            let level = graded
-                .as_deref()
-                .map(|graded| graded.level(target as usize, gain));
-            cell.catch_up(k, next, level, graded.as_deref_mut(), target as usize);
-            cell.g += millivolts;
-            let quiet = silenced.get(target as usize);
-            if cell.flags & AWAKE == 0
-                && !cell.idle(k, graded.as_deref(), target as usize, gain, quiet)
-            {
-                cell.flags |= AWAKE;
-                awake.push(target);
-                woken += 1;
-            } else {
-                inhibited += u64::from(cell.contacts < 0);
+        } else {
+            let (reached, delivered) = gather(cells, touched, &net.graph, overlay, &ring[slot]);
+            stats.delivered += delivered;
+            for &target in &touched[..reached] {
+                let idx = target as usize;
+                let cell = &mut cells[idx];
+                cell.flags &= !TOUCHED;
+                if cell.contacts == 0 || cell.flags & FIRED != 0 {
+                    continue;
+                }
+                if now < cell.frozen_until {
+                    dropped += 1;
+                    continue;
+                }
+                let mut millivolts = R::from_i32(cell.contacts) * k.weight;
+                if !gain.is_empty() {
+                    millivolts = millivolts * gain[idx];
+                }
+                let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+                cell.catch_up(
+                    k,
+                    kinetics.as_deref(),
+                    next,
+                    level,
+                    graded.as_deref_mut(),
+                    idx,
+                );
+                cell.g += millivolts;
+                let quiet = silenced.get(idx);
+                if cell.flags & AWAKE == 0
+                    && !cell.idle(k, graded.as_deref(), None, idx, gain, quiet)
+                {
+                    cell.flags |= AWAKE;
+                    awake.push(target);
+                    woken += 1;
+                } else {
+                    inhibited += u64::from(cell.contacts < 0);
+                }
             }
         }
 
@@ -354,35 +617,60 @@ impl<R: Real> Fly<R> {
         if let Some(graded) = graded.as_deref_mut() {
             let arriving = std::mem::take(&mut graded.ring[slot]);
             for &(source, change) in &arriving {
-                // A sender that is not a neuron has no edges in the graph: its
-                // targets are its own, taken out of it for the while.
                 let outside = source as usize >= cells.len();
+                let has_cond = conductance.is_some();
                 let own = graded.take_edges(source);
-                let (targets, counts): (&[u32], &[i16]) = if outside {
-                    (&[], &[])
-                } else {
-                    net.graph.out_edges(source)
-                };
-                stats.delivered += (targets.len() + own.len()) as u64;
-                let stored = targets.iter().zip(counts).map(|(&t, &c)| (t, i32::from(c)));
-                let changed = if outside {
-                    &own[..]
-                } else {
-                    overlay.row(source).unwrap_or(&[])
-                };
-                for (target, contacts) in stored.chain(changed.iter().copied()) {
+                let mut deliver = |target: u32, contacts: i32| {
                     let index = target as usize;
                     let cell = &mut cells[index];
                     let asleep = cell.flags & (AWAKE | FIRED) == 0;
                     if asleep {
                         let old_level = graded.level(index, gain);
-                        cell.catch_up(k, next, Some(old_level), Some(graded), index);
+                        cell.catch_up(
+                            k,
+                            kinetics.as_deref(),
+                            next,
+                            Some(old_level),
+                            Some(graded),
+                            index,
+                        );
                     }
                     graded.pull[index] += i64::from(contacts) * i64::from(change);
-                    if asleep && !cell.idle(k, Some(graded), index, gain, silenced.get(index)) {
+                    if let Some(cond) = conductance.as_deref_mut() {
+                        cond.add_pull(index, contacts, change);
+                    }
+                    if asleep
+                        && !cell.idle(
+                            k,
+                            Some(graded),
+                            conductance.as_deref(),
+                            index,
+                            gain,
+                            silenced.get(index),
+                        )
+                    {
                         cell.flags |= AWAKE;
                         awake.push(target);
                         woken += 1;
+                    }
+                };
+                if outside {
+                    stats.delivered += own.len() as u64;
+                    for &(target, contacts) in &own {
+                        deliver(target, contacts);
+                    }
+                } else if has_cond {
+                    let (targets, _) = net.graph.out_edges(source);
+                    stats.delivered += targets.len() as u64;
+                    for_each_effective_edge(&net.graph, overlay, source, deliver);
+                } else {
+                    let (targets, counts) = net.graph.out_edges(source);
+                    stats.delivered += targets.len() as u64;
+                    for (&target, &contacts) in targets.iter().zip(counts) {
+                        deliver(target, i32::from(contacts));
+                    }
+                    for &(target, contacts) in overlay.row(source).unwrap_or(&[]) {
+                        deliver(target, contacts);
                     }
                 }
                 graded.give_back(source, own);
@@ -394,7 +682,8 @@ impl<R: Real> Fly<R> {
         kicked.clear();
         input.collect(now, kicked);
         for &neuron in kicked.iter() {
-            let cell = &mut cells[neuron as usize];
+            let idx = neuron as usize;
+            let cell = &mut cells[idx];
             if cell.flags & FIRED != 0 {
                 continue;
             }
@@ -402,14 +691,26 @@ impl<R: Real> Fly<R> {
                 dropped += 1;
                 continue;
             }
-            let level = graded
-                .as_deref()
-                .map(|graded| graded.level(neuron as usize, gain));
-            cell.catch_up(k, next, level, graded.as_deref_mut(), neuron as usize);
+            let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+            cell.catch_up(
+                k,
+                kinetics.as_deref(),
+                next,
+                level,
+                graded.as_deref_mut(),
+                idx,
+            );
             cell.u += k.input_weight;
-            let quiet = silenced.get(neuron as usize);
+            let quiet = silenced.get(idx);
             if cell.flags & AWAKE == 0
-                && !cell.idle(k, graded.as_deref(), neuron as usize, gain, quiet)
+                && !cell.idle(
+                    k,
+                    graded.as_deref(),
+                    conductance.as_deref(),
+                    idx,
+                    gain,
+                    quiet,
+                )
             {
                 cell.flags |= AWAKE;
                 awake.push(neuron);
@@ -421,34 +722,35 @@ impl<R: Real> Fly<R> {
         stats.inhibited += inhibited;
 
         // 5. Reset. A neuron that has just been reset can sleep, unless it holds a
-        // current, is tracked by a field pool, or its graded inputs hold it above
-        // the threshold.
+        // current, is tracked by a field pool, has active conductance pull, or its
+        // graded inputs hold it above the threshold.
         let in_transit = &mut ring[slot];
         in_transit.clear();
         for &neuron in fired.iter() {
-            let cell = &mut cells[neuron as usize];
+            let idx = neuron as usize;
+            let cell = &mut cells[idx];
             cell.u = k.reset;
             cell.g = R::ZERO;
-            let refractory = if exempt.get(neuron as usize) {
-                0
-            } else {
-                k.refractory
-            };
+            if let Some(cond) = conductance.as_deref_mut() {
+                cond.reset_neuron(idx);
+            }
+            let refractory = if exempt.get(idx) { 0 } else { k.refractory };
             cell.frozen_until = now + refractory;
             cell.flags = 0;
-            let level = graded
-                .as_deref()
-                .map(|graded| graded.level(neuron as usize, gain));
-            let held = !current.is_empty() && current[neuron as usize] != R::ZERO;
+            let level = graded.as_deref().map(|graded| graded.level(idx, gain));
+            let held = !current.is_empty() && current[idx] != R::ZERO;
             let tracked = graded
                 .as_deref()
-                .is_some_and(|graded| graded.is_field_tracked(neuron as usize));
-            if held || tracked || !cell.can_sleep(k, level) {
+                .is_some_and(|graded| graded.is_field_tracked(idx));
+            let cond_active = conductance
+                .as_deref()
+                .is_some_and(|c| c.is_conductance(idx) && !c.is_quiet_conductance(idx));
+            if held || tracked || cond_active || !cell.can_sleep(k, level) {
                 cell.flags = AWAKE;
                 awake.push(neuron);
             }
             readout.record(now, neuron);
-            if !silenced.get(neuron as usize) {
+            if !silenced.get(idx) {
                 in_transit.push(neuron);
             }
         }
@@ -468,7 +770,13 @@ impl<R: Real> Fly<R> {
                     .graded
                     .as_deref()
                     .map(|graded| graded.level(neuron, &self.gain));
-                cell.carried(&self.net.k, self.step, level)
+                cell.carried(
+                    &self.net.k,
+                    self.kinetics.as_deref(),
+                    neuron,
+                    self.step,
+                    level,
+                )
             }
         }
     }
@@ -492,6 +800,20 @@ impl<R: Real> Fly<R> {
                 let a = graded.adapt[neuron];
                 if self.step <= from || (cell.u == level && cell.g == level && a == level) {
                     a
+                } else if let Some(kin) = self.kinetics.as_deref() {
+                    let entry = kin.entry(neuron);
+                    entry
+                        .adapt
+                        .as_ref()
+                        .expect("adapting has per-tau tables")
+                        .carry_with(
+                            |n| entry.decay_short(n),
+                            |bit| entry.decay_long_block(bit),
+                            (cell.u, cell.g, a),
+                            level,
+                            self.step - from,
+                        )
+                        .2
                 } else {
                     graded
                         .adapt_tables
@@ -511,6 +833,13 @@ impl<R: Real> Fly<R> {
             .graded
             .as_deref()
             .map(|graded| graded.level(neuron, &self.gain));
-        self.cells[neuron].catch_up(&self.net.k, step, level, self.graded.as_deref_mut(), neuron);
+        self.cells[neuron].catch_up(
+            &self.net.k,
+            self.kinetics.as_deref(),
+            step,
+            level,
+            self.graded.as_deref_mut(),
+            neuron,
+        );
     }
 }

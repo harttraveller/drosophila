@@ -49,6 +49,10 @@ class Case:
     model does not have. A silenced one releases nothing."""
     rectified: Sequence[int] = ()
     """Subset of `graded` whose release is half-wave rectified (zero at rest/baseline)."""
+    tau_membrane: Sequence[tuple[int, float]] = ()
+    """Per-neuron membrane time constants as (neuron, ms), overriding model.tau_membrane."""
+    conductance: Sequence[tuple[int, float, float]] = ()
+    """Conductance-based neurons as (neuron, e_exc_mv, e_inh_mv) relative to v_rest."""
     release: Release = Release()
     """The constants the graded neurons release by."""
     trace: bool = False
@@ -306,6 +310,67 @@ def graded_cases() -> list[Case]:
             release=Release(adapt=50.0),
             trace=True,
             min_spikes=1,
+        ),
+        Case(
+            name="graded-tau-membrane",
+            description=(
+                "Per-neuron membrane time constants (8 ms, 12 ms, 20 ms, 100 ms) across spiking "
+                "and adapting graded neurons. Fast spiking neuron 0 (8 ms) drives default neuron 1 "
+                "(20 ms) and slow neuron 2 (100 ms); slow adapting graded neuron 3 (100 ms) holds "
+                "a +15 mV current and excites fast spiking neuron 4 (12 ms)."
+            ),
+            neurons=5,
+            edges=[(0, 1, 400), (0, 2, 400), (3, 4, 30)],
+            steps=4000,
+            events=train(0, [200, 600, 1000, 1400]),
+            currents=[(3, 15.0)],
+            graded=[3],
+            tau_membrane=[(0, 8.0), (2, 100.0), (3, 100.0), (4, 12.0)],
+            release=Release(adapt=50.0),
+            trace=True,
+            min_spikes=8,
+        ),
+        Case(
+            name="graded-conductance-shunting",
+            description=(
+                "Conductance-based shunting inhibition (Groschner 2022 reversal potentials "
+                "e_exc = +44 mV, e_inh = -6 mV on neuron 3; +44 mV / -20 mV on others) with "
+                "slow flanking kinetics (100 ms on neurons 0 and 2). Tonic inhibitory neuron 0, "
+                "rectified excitatory neuron 1, and slow rectified inhibitory neuron 2 converge "
+                "onto conductance-based graded neuron 3, which excites conductance-based spiking "
+                "neuron 4; spiking neuron 5 also delivers coincident excitatory and inhibitory "
+                "spikes to neuron 4 to test spike-driven shunting."
+            ),
+            neurons=6,
+            edges=[
+                (0, 3, -40),
+                (1, 3, 120),
+                (2, 3, -60),
+                (3, 4, 100),
+                (5, 4, 300),
+                (5, 3, -150),
+            ],
+            steps=4000,
+            events=merged(
+                train(1, [1000, 1100, 1200, 2400, 2500, 2600]),
+                train(2, [2300, 2400, 2500]),
+                train(5, [1500, 2500]),
+            ),
+            currents=[(0, -10.0)],
+            graded=[0, 1, 2, 3],
+            rectified=[1, 2, 3],
+            tau_membrane=[(0, 100.0), (2, 100.0)],
+            conductance=[
+                (0, 44.0, -20.0),
+                (1, 44.0, -20.0),
+                (2, 44.0, -20.0),
+                (3, 44.0, -6.0),
+                (4, 44.0, -20.0),
+                (5, 44.0, -20.0),
+            ],
+            release=Release(adapt=0.0),
+            trace=True,
+            min_spikes=5,
         ),
         random_graded_case(1),
     ]

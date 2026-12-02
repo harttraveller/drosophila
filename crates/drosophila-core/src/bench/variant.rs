@@ -31,10 +31,11 @@ use crate::sim::{Edit, Fly, Lamina, Light, Scenario, SimError};
 
 /// The presets this crate carries, as JSON: each a variant of the published
 /// graph and model.
-const PRESETS: [&str; 3] = [
+const PRESETS: [&str; 4] = [
     include_str!("../../presets/shiu.json"),
     include_str!("../../presets/settled.json"),
     include_str!("../../presets/lineage.json"),
+    include_str!("../../presets/vision.json"),
 ];
 
 /// Gives a group of neurons one sign: every connection they make excites (1),
@@ -116,6 +117,26 @@ pub struct Gain {
     #[serde(rename = "where")]
     pub neurons: Selector,
     pub gain: f64,
+}
+
+/// Sets the membrane time constant (ms) for a group of neurons.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TauRule {
+    #[serde(rename = "where")]
+    pub neurons: Selector,
+    pub tau_ms: f64,
+}
+
+/// Marks a group of neurons as conductance-based with reversal potentials
+/// relative to `v_rest` in millivolts (`e_exc > 0`, `e_inh < 0`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConductanceRule {
+    #[serde(rename = "where")]
+    pub neurons: Selector,
+    pub e_exc: f64,
+    pub e_inh: f64,
 }
 
 /// A change to the harness: to what a sense reaches, or to what an action is
@@ -224,6 +245,14 @@ pub struct Variant {
     /// In no preset.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub graded_rectified: Vec<Selector>,
+    /// Per-neuron membrane time constants in ms, applied in order
+    /// (`vault/design/shunting and cell kinetics.md`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub tau_membrane: Vec<TauRule>,
+    /// Per-neuron conductance-based shunting reversal potentials relative to
+    /// `v_rest` in mV, applied in order (`vault/design/shunting and cell kinetics.md`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub conductance: Vec<ConductanceRule>,
     /// Stand-ins the fly is given, by name: parts of the fly the dataset lacks,
     /// each declared in `vault/record/deviations.md`. `outer photoreceptors` is
     /// the one there is (`vault/design/outer photoreceptors.md`). In no preset.
@@ -276,7 +305,7 @@ impl Variant {
     /// The preset `latest` points to now. It moves when a newer preset is
     /// added, so nothing that is kept (a report, a recording) holds `latest`:
     /// it holds the name this gives.
-    pub const LATEST_IS: &'static str = "lineage";
+    pub const LATEST_IS: &'static str = "vision";
 
     /// A preset's own name: what `latest` points to, and any other name as it is.
     pub fn fixed(name: &str) -> &str {
@@ -387,6 +416,8 @@ impl Variant {
         self.graded.extend(other.graded.iter().cloned());
         self.graded_rectified
             .extend(other.graded_rectified.iter().cloned());
+        self.tau_membrane.extend(other.tau_membrane.iter().cloned());
+        self.conductance.extend(other.conductance.iter().cloned());
         for name in &other.stand_ins {
             if !self.stand_ins.contains(name) {
                 self.stand_ins.push(name.clone());
@@ -419,6 +450,8 @@ impl Variant {
             && self.gain.is_empty()
             && self.graded.is_empty()
             && self.graded_rectified.is_empty()
+            && self.tau_membrane.is_empty()
+            && self.conductance.is_empty()
             && self.stand_ins.is_empty()
             && self.light.is_empty()
             && self.sensors.is_empty()
@@ -511,6 +544,21 @@ impl Variant {
             out.push(format!(
                 "neurons {} do not spike and release only above their baseline (rectified)",
                 selector.to_json()
+            ));
+        }
+        for rule in &self.tau_membrane {
+            out.push(format!(
+                "tau_membrane {} ms: {}",
+                rule.tau_ms,
+                rule.neurons.to_json()
+            ));
+        }
+        for rule in &self.conductance {
+            out.push(format!(
+                "conductance (e_exc = {} mV, e_inh = {} mV): {}",
+                rule.e_exc,
+                rule.e_inh,
+                rule.neurons.to_json()
             ));
         }
         for name in &self.stand_ins {
@@ -959,6 +1007,17 @@ impl Variant {
                 for row in self.rows(file, selector)? {
                     fly.brain_mut().set_graded_kind(row, GradedKind::Tonic)?;
                 }
+            }
+        }
+        for rule in &self.tau_membrane {
+            for row in self.rows(file, &rule.neurons)? {
+                fly.brain_mut().set_tau_membrane(row, rule.tau_ms)?;
+            }
+        }
+        for rule in &self.conductance {
+            for row in self.rows(file, &rule.neurons)? {
+                fly.brain_mut()
+                    .set_conductance(row, rule.e_exc, rule.e_inh)?;
             }
         }
         if let Some(unknown) = self.stand_ins.iter().find(|name| {

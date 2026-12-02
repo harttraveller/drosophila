@@ -273,7 +273,7 @@ fn last_logged(backend: &Backend) -> String {
 
 /// Waits until the live simulation has made this many ticks and stands still.
 fn at_tick(backend: &Backend, tick: u64) -> Arc<Vec<u8>> {
-    for _ in 0..6000 {
+    for _ in 0..18000 {
         let bytes = backend.snapshot().expect("a simulation is open");
         if tick_of(&bytes) >= tick {
             return bytes;
@@ -374,7 +374,9 @@ fn a_live_simulation_through_commands_is_the_one_made_without_the_app() {
     }
     .resolved(&[])
     .unwrap();
-    let scenario = Scenario::from_json(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let scenario = opened_under
+        .scenario(&Scenario::from_json(&std::fs::read_to_string(&path).unwrap()).unwrap())
+        .unwrap();
     let fly = bench.fly(&opened_under, TICK_MS, 0).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
     for _ in 0..10 {
@@ -722,7 +724,9 @@ fn a_fly_with_jointed_legs_is_drawn_from_where_the_core_says_its_parts_are() {
     }
     .resolved(&[])
     .unwrap();
-    let mut scenario = Scenario::from_json(OPEN).unwrap();
+    let mut scenario = opened_under
+        .scenario(&Scenario::from_json(OPEN).unwrap())
+        .unwrap();
     scenario.body = BodyKind::Jointed;
     let fly = bench.fly(&opened_under, TICK_MS, 0).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 0, 50).unwrap();
@@ -793,7 +797,9 @@ fn a_simulation_at_a_shorter_tick_is_the_cores_run_at_that_tick() {
     }
     .resolved(&[])
     .unwrap();
-    let scenario = Scenario::from_json(OPEN).unwrap();
+    let scenario = opened_under
+        .scenario(&Scenario::from_json(OPEN).unwrap())
+        .unwrap();
     let fly = bench.fly(&opened_under, 1.0, 3).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 3, 1000).unwrap();
     // A quarter of a second: 250 ticks, where the usual tick makes 12.
@@ -860,15 +866,23 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         .iter()
         .map(|preset| preset["name"].as_str().unwrap())
         .collect();
-    assert_eq!(names, ["shiu", "settled", "lineage"]);
+    assert_eq!(names, ["shiu", "settled", "lineage", "vision"]);
     // `latest` is a pointer to the most recent of them, and a simulation opened
     // under it says which preset that was.
-    assert_eq!(status["latest"], "lineage");
+    assert_eq!(status["latest"], "vision");
     let latest = ask(
         &backend,
         json!({"cmd": "open_session", "seed": 0, "base": ["latest"]}),
     );
-    assert_eq!(latest["base"], json!(["lineage"]));
+    assert_eq!(latest["base"], json!(["vision"]));
+    assert!(
+        !latest["unheard"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|c| c == "ommatidium"),
+        "default vision preset feeds ommatidia into the brain"
+    );
 
     // The published model: nothing changed.
     let published = ask(
@@ -907,11 +921,11 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
     // constant set by hand over it.
     let opened = ask(
         &backend,
-        json!({"cmd": "open_session", "seed": 2, "model": {"weight": 0.31}}),
+        json!({"cmd": "open_session", "seed": 2, "model": {"weight": 0.19}}),
     );
     assert_eq!(opened["base"], json!([Variant::LATEST_IS]));
     let preset_weight = Variant::preset(Variant::LATEST).unwrap().model["weight"];
-    assert_eq!(opened["set"], json!({"weight": 0.31}));
+    assert_eq!(opened["set"], json!({"weight": 0.19}));
     let weight = constant(&opened, "weight");
     assert_eq!(
         (
@@ -919,11 +933,11 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
             weight["preset"].clone(),
             weight["published"].clone()
         ),
-        (json!(0.31), json!(preset_weight), json!(0.275))
+        (json!(0.19), json!(preset_weight), json!(0.275))
     );
     assert_eq!(constant(&opened, "tau_synapse")["value"], 5.0);
     let changes = opened["changes"].to_string();
-    assert!(changes.contains("model: weight = 0.31"), "{changes}");
+    assert!(changes.contains("model: weight = 0.19"), "{changes}");
 
     // It is the core's fly of that variant.
     let file = GraphFile::open(&config.graph).unwrap();
@@ -934,12 +948,14 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
     };
     let variant = Variant {
         extends: vec![Variant::LATEST.to_owned()],
-        model: [("weight".to_owned(), 0.31)].into_iter().collect(),
+        model: [("weight".to_owned(), 0.19)].into_iter().collect(),
         ..Variant::default()
     }
     .resolved(&[])
     .unwrap();
-    let scenario = Scenario::from_json(OPEN).unwrap();
+    let scenario = variant
+        .scenario(&Scenario::from_json(OPEN).unwrap())
+        .unwrap();
     let fly = bench.fly(&variant, TICK_MS, 2).unwrap();
     let mut alone = Live::open(&scenario, vec![fly], 2, 50).unwrap();
     ask(
@@ -982,7 +998,7 @@ fn a_simulation_is_opened_under_the_model_that_is_asked_for() {
         &std::fs::read_to_string(folder.path().join(run).join("meta.json")).unwrap(),
     )
     .unwrap();
-    assert_eq!(meta["model"], json!({"weight": 0.31}));
+    assert_eq!(meta["model"], json!({"weight": 0.19}));
     let checked = ask(&backend, json!({"cmd": "check_recording", "run": run}));
     assert_eq!(checked["replays"], "exact");
     ask(&backend, json!({"cmd": "close_session"}));

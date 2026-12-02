@@ -1,0 +1,84 @@
+{
+  "name": "vision",
+  "about": "Photoreceptor-driven vision on top of lineage. Replaces geometry-measured optic flow, loom and target features with world light entering through Zhao 2025 measured ommatidial optics (5.7° Gaussian acceptance blur), compressive graded phototransduction, the outer-photoreceptors stand-in, adaptive graded/rectified optic lobes (release_adapt = 100 ms; photoreceptors, L1-L3 and Mi9 tonic, deeper ol_intrinsic half-wave rectified), slow membrane kinetics (tau_m = 100 ms) on sustained flanking motion inputs (L3, Mi4, Mi9, Tm9, CT1, C3), and Groschner 2022 conductance-based shunting (e_exc = +44 mV, e_inh = -6 mV) on T4/T5. World light drives the optic lobe and lobula plate without runaway, while emergent direction selectivity remains weak (vault/record/fidelity.md, section 37; vault/record/deviations.md, section 15).",
+  "extends": [
+    "lineage"
+  ],
+  "model": {
+    "weight": 0.16748,
+    "release_adapt": 100.0
+  },
+  "graded_rectified": [
+    {
+      "superclass": [
+        "ol_intrinsic"
+      ]
+    }
+  ],
+  "graded": [
+    {
+      "superclass": [
+        "ol_sensory"
+      ]
+    },
+    {
+      "type": [
+        "L1",
+        "L2",
+        "L3",
+        "Mi9"
+      ]
+    }
+  ],
+  "tau_membrane": [
+    {
+      "where": {
+        "type": [
+          "L3",
+          "Mi4",
+          "Mi9",
+          "Tm9",
+          "CT1",
+          "C3"
+        ]
+      },
+      "tau_ms": 100.0
+    }
+  ],
+  "conductance": [
+    {
+      "where": {
+        "type": [
+          "T4a",
+          "T4b",
+          "T4c",
+          "T4d",
+          "T5a",
+          "T5b",
+          "T5c",
+          "T5d"
+        ]
+      },
+      "e_exc": 44.0,
+      "e_inh": -6.0
+    }
+  ],
+  "stand_ins": [
+    "outer photoreceptors",
+    "phototransduction"
+  ],
+  "scenario": {
+    "hear": {
+      "flow_pitch": false,
+      "flow_yaw": false,
+      "loom_expansion": false,
+      "loom_size": false,
+      "target_size": false,
+      "ommatidium": true
+    },
+    "optics": {
+      "geometry": "measured",
+      "acceptance_deg": 5.7
+    }
+  }
+}

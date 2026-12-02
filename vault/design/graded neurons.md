@@ -98,7 +98,7 @@ The cost is set by 10.9 million connections leaving the neurons of the optic lob
 
 ## 7. The lazy kernel
 
-The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:49](../../crates/drosophila-core/src/kernel/lazy.rs#L49) `fn can_sleep(`). With a pull:
+The lazy kernel skips a neuron that cannot fire without new input and brings it up to date in one go when something reaches it ([lazy.rs:50](../../crates/drosophila-core/src/kernel/lazy.rs#L50) `fn can_sleep(`). With a pull:
 
 - **A spiking neuron may sleep** when its voltage, its synaptic variable and its level are all at or below the threshold. The voltage moves towards the synaptic variable and that towards the level, so none of them can carry it over. A level above the threshold keeps the neuron awake: it fires for as long as its graded inputs hold it there.
 - **A graded neuron may sleep** when its voltage, its synaptic variable and its level all give the release it last sent. Its voltage stays between those three, and release never falls as voltage rises, so its release cannot change without new input.

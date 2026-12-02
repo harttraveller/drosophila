@@ -19,7 +19,12 @@ license = "MIT"
 [profile.release]
 strip = "none" # as in the repository's workspace: a LINKEDIT error on macOS otherwise
 
-# The backend's tests run on the real brain. Without this the kernel is built
-# unoptimised for them and a two-second test takes minutes.
+# The backend runs on the real brain in dev and tests. Generic kernel types
+# (`Fly<f32>`) monomorphise inside `drosophila-app-backend` and its test
+# binaries, so optimise `[profile.dev]` (which `[profile.test]` inherits) as
+# well as `drosophila-core`.
+[profile.dev]
+opt-level = 2
+
 [profile.dev.package.drosophila-core]
 opt-level = 3

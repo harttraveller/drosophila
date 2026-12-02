@@ -22,6 +22,7 @@ pub mod graded;
 pub mod graph;
 pub(crate) mod hash;
 mod input;
+pub(crate) mod kinetics;
 pub mod lazy;
 pub mod model;
 pub mod overlay;

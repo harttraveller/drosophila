@@ -267,3 +267,11 @@ The same `bench_kernel` command after replacing `Graded::is: Vec<bool>` with `Gr
 - **Every result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts and edges delivered.
 - **Times** (wall seconds per simulated second, best of 3): silent 1.913 dense and 0.000 lazy; sugar 3.408 dense and 2.994 lazy; hubs 3.944 dense and 3.949 lazy; visual 3.750 dense and 3.671 lazy.
 - **With rectified optic lobes**: sixteen arms × 2 seeds × 1.5 s (15 arms with 95,501 graded optic-lobe neurons and 1,531 stand-in senders) took 477.3 s on twelve cores ([[fidelity]], section [[fidelity#35. Rectified graded release in the optic lobe and Q031 excitatory glutamate|35]]).
+
+## Per-neuron membrane kinetics and conductance-based shunting (2026-12-01)
+
+The same `bench_kernel` command after adding opt-in per-neuron `tau_membrane` (`MembraneKinetics<R>`) and conductance-based shunting (`Conductance<R>`, portable IEEE exponential Euler; [[shunting and cell kinetics]]). No fly in the benchmark uses custom `tau_membrane` or conductance synapses.
+
+- **Every result hash is bit-identical to the tables above**, for all eight rows (`67aac2566bc30e7b`, `c999de8312e29f97`, `5dec5a05592de115`, `69f198eaf6db8f4d`, `df947ca2e9eacb44`, `ef8fca6ff48dd12a`, `8f94d8b16dc2dc53`, `16dc3ac97b5dce3a`), with identical spike counts and edges delivered.
+- **Times** (wall seconds per simulated second, best of 3; measured after hoisting the `kinetics.is_none() && conductance.is_none()` fast path in `dense.rs`): silent 1.953 dense and 0.000 lazy; sugar 3.458 dense and 3.436 lazy; hubs 3.975 dense and 4.656 lazy; visual 3.932 dense and 4.334 lazy. (The same fast-path hoist was then added to `lazy.rs` as well, and `Conductance::step_neuron` switched from double-double `exact::exp` to a 12-term portable IEEE `exp_neg` polynomial.)
+- **With `T4`/`T5` conductance shunting and slow flanking `tau_m`**: 3 arms × 1 seed × 2.0 s took 96–105 s (`feed`/`escape` check; [[fidelity]], section [[fidelity#37. Per-neuron membrane kinetics and conductance-based shunting on MaleCNS|37]]).
